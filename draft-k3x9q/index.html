@@ -69,11 +69,11 @@ supMode() 10887-10887 · supTx() 10888-10891 · supStr() 10892-11043 · ORD_RULE
 ORD_MOVED 11065-11065 · ordPrereq() 11066-11072 · GTOPICS 11073-11088 · GTABLE 11089-11094 · gTopicOf() 11095-11095 · gHubPoints() 11096-11096 · gHub() 11097-11124 · AUDMISS 11125-11125
 axX() 11126-11126 · axS() 11127-11127 · axQ() 11128-11128 · axF() 11129-11129 · axAdd() 11130-11130 · axRule() 11131-11251 · SITX 11252-11357 · sitMark() 11358-11358
 sitRead() 11359-11391 · sitWho() 11392-11396 · sitMe() 11397-11397 · sitCanTalk() 11398-11398 · sitPlayAll() 11399-11406 · uxModule() 11407-11422 · wvStart() 11423-11427 · wvGrp() 11428-11428
-uxWords() 11429-11453 · sitRem() 11454-11454 · BETA_ON 11455-11455 · BETA_OK 11456-11456 · BETA_HIDE 11457-11457 · betaPage() 11458-11458 · betaApply() 11459-11589 · INPUT2 11590-11795
-LS 11796-11796 · LSPART 11797-11797 · LSKIND 11798-11798 · lsTgt() 11799-11799 · lsPlain() 11800-11800 · lsSteps() 11801-11810 · lsMem() 11811-11811 · lsSave() 11812-11812
-lesson() 11813-11815 · lsExit() 11816-11816 · lsTop() 11817-11820 · lsNeed() 11821-11821 · lsGo() 11822-11822 · lsDots() 11823-11827 · lsFoot() 11828-11832 · lsRefresh() 11833-11833
-lsRun() 11834-11838 · lsShow() 11839-11843 · lsDecorate() 11844-11848 · lsActDone() 11849-11851 · lsSit() 11852-11855 · lsConv() 11856-11856 · lsText() 11857-11859 · LSTYPE 11860-11860
-lsKey() 11861-11861 · lsQ() 11862-11869 · lsGr() 11870-11876 · lsExp() 11877-11885 · lsChecklist() 11886-11899 · lsEnd() 11900-12194 · start() 12195-12212
+uxWords() 11429-11453 · sitRem() 11454-11454 · BETA_ON 11455-11455 · BETA_OK 11456-11456 · BETA_HIDE 11457-11457 · betaPage() 11458-11458 · betaApply() 11459-11589 · INPUT2 11590-11824
+LS 11825-11825 · LSPART 11826-11826 · LSKIND 11827-11827 · lsTgt() 11828-11828 · lsPlain() 11829-11829 · lsSteps() 11830-11839 · lsMem() 11840-11840 · lsSave() 11841-11841
+lesson() 11842-11844 · lsExit() 11845-11845 · lsTop() 11846-11849 · lsNeed() 11850-11850 · lsGo() 11851-11851 · lsDots() 11852-11856 · lsFoot() 11857-11861 · lsRefresh() 11862-11862
+lsRun() 11863-11867 · lsShow() 11868-11872 · lsDecorate() 11873-11877 · lsActDone() 11878-11880 · lsSit() 11881-11884 · lsConv() 11885-11885 · lsText() 11886-11888 · LSTYPE 11889-11889
+lsKey() 11890-11890 · lsQ() 11891-11898 · lsGr() 11899-11905 · lsExp() 11906-11914 · lsChecklist() 11915-11928 · lsEnd() 11929-12223 · start() 12224-12241
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11790,7 +11790,36 @@ var INPUT2={
   ["Why did Jake write this message?",["To give the group the plan for the trip.","To cancel the boat trip.","To ask Ana for the hotel address."],"gist","It is an update about the trip. (Ele passa o plano para o grupo.)"],
   ["What must people do by Wednesday?",["Say if they want to go on the boat.","Book the hotel.","Buy sunscreen for everyone."],"paraphrase","“Who wants to come? Reply by Wednesday” = responder se vai no barco."],
   ["How many people are on the boat reservation?",["Four.","Seven.","Two."],"paraphrase","“A reservation for four people.” (7 is the time, not people.)"],
-  ["What can we guess about breakfast?",["Each person will get their own breakfast.","Jake is going to cook it every day.","The hotel has no café."],"inference","Jake won't make breakfast for everyone, so they need to get their own. (Cada um se vira.)"]]}
+  ["What can we guess about breakfast?",["Each person will get their own breakfast.","Jake is going to cook it every day.","The hotel has no café."],"inference","Jake won't make breakfast for everyone, so they need to get their own. (Cada um se vira.)"]]},
+"a2-3":{who:"Shop assistant",name:"Priya",
+ conv:[
+  ["them","Hello! Are you looking for anything special?","Olá! Procurando algo em especial?"],
+  ["me","Yes, a new phone. My phone is **older than** my car!","Sim, um celular novo. Meu celular é mais velho que o meu carro!"],
+  ["them","Ha! OK. This one is **cheaper**, and this one is **the most popular** in the shop.","Ha! Certo. Este é mais barato, e este é o mais popular da loja."],
+  ["me","What's the difference? I don't know **much** about phones.","Qual é a diferença? Eu não entendo muito de celular."],
+  ["them","The popular one has a **better** camera. It takes photos **really well** at night.","O popular tem uma câmera melhor. Tira fotos muito bem à noite."],
+  ["me","And the battery? I use my phone **a lot**.","E a bateria? Eu uso muito o celular."],
+  ["them","It's **the best** battery we have. It charges **quickly**, too.","É a melhor bateria que temos. E carrega rápido também."],
+  ["me","Hmm, but it's **too expensive** for me. I don't have **enough** money.","Hmm, mas está caro demais pra mim. Não tenho dinheiro suficiente."],
+  ["them","I understand. This cheaper one is **almost as good as** the other one.","Entendo. Este mais barato é quase tão bom quanto o outro."],
+  ["me","Is it **heavier**?","Ele é mais pesado?"],
+  ["them","**A little**. But it's **easier** to use, and there are **a few** nice colours.","Um pouco. Mas é mais fácil de usar, e tem algumas cores bonitas."],
+  ["me","I love the green one. Can I try it?","Adorei o verde. Posso testar?"],
+  ["them","Of course. Take your time. You're doing **well** — **most** people take an hour!","Claro. Fique à vontade. Você está indo bem — a maioria das pessoas leva uma hora!"],
+  ["me","Ha! OK, I'll take the green one. It's **perfect**.","Ha! Tá, vou levar o verde. É perfeito."]],
+ convQs:[
+  ["What is the conversation about?",["Choosing a phone that fits Ana's budget.","Fixing Ana's old car.","Comparing two shops in the city."],"gist","Ana compares phones and buys one she can pay for. (Ela escolhe um que cabe no bolso.)"],
+  ["Why doesn't Ana buy the most popular phone?",["She can't pay for it.","Its camera is bad at night.","It is too heavy."],"paraphrase","“Too expensive… I don't have enough money” = she can't pay for it."],
+  ["The green phone is lighter than the popular one.",["False","True","The text doesn't say"],"tfng","It is “a little” heavier. (É um pouco mais pesado.)"],
+  ["What does Priya mean with “most people take an hour”?",["Ana is choosing faster than other customers.","Ana is very slow.","The shop closes in an hour."],"inference","Ana took little time, so she is doing well. (Ela decidiu rápido.)"]],
+ text:{genre:"Online review",title:"⭐⭐⭐⭐ “Good phone, fair price”",
+  body:"I bought this phone last month. It isn't **the fastest** phone in the shop, but it works **well** for me. The camera is **better than** my old one, and the battery lasts **longer**: **almost** two days! The screen is a **little** small, and the phone is **heavier than** I expected. There are **a few** problems with the music app, but nothing serious. If you don't have **much** money and you don't need **the best** camera, it's a great choice. — Ana S.",
+  pt:"Comprei este celular no mês passado. Não é o celular mais rápido da loja, mas funciona bem para mim. A câmera é melhor que a do antigo, e a bateria dura mais: quase dois dias! A tela é um pouco pequena, e o celular é mais pesado do que eu esperava. Tem alguns problemas no app de música, mas nada sério. Se você não tem muito dinheiro e não precisa da melhor câmera, é uma ótima escolha. — Ana S."},
+ textQs:[
+  ["What is Ana's general opinion of the phone?",["Positive, with some small problems.","Very negative.","She doesn't use it any more."],"gist","Four stars: she likes it, with a few small problems. (Opinião boa, com detalhes.)"],
+  ["“The battery lasts longer.” What does this mean?",["She charges the phone less often now.","The battery is bigger and heavier.","The battery is new."],"paraphrase","Lasts longer = dura mais, so she charges it less often."],
+  ["Who should probably NOT buy this phone?",["Someone who wants a top camera.","Someone with little money.","Someone who wants a good battery."],"inference","“If you don't need the best camera, it's a great choice” — so not for camera lovers."],
+  ["Ana paid in cash.",["The text doesn't say","True","False"],"tfng","The review doesn't say how she paid. (O texto não diz.)"]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
