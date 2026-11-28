@@ -1,78 +1,79 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2587 and 2588 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-169 and 178-1821
-WIDE_LAYOUT 1830-1831 · M 1832-2082 · X 2083-2153 · ART 2154-2160 · GR 2161-2248 · GX 2249-2317 · BK 2318-2420 · PIC 2421-2421
-HOOK 2422-2435 · TLN 2436-2444 · EXP 2445-2462 · VERBS 2463-2464 · CAN 2465-2469 · CULT 2470-2490 · GYM 2491-2502 · BD 2503-2582
-TAGN 2583-2583 · LEVELS 2584-2584 · ACTS 2585-2586 · ACH 2589-2589 · PSETS 2590-2590 · faceEl() 2591-2591 · FACES 2592-2594 · T 2595-2672
-S 2673-2673 · KEY 2674-2674 · t() 2675-2675 · save() 2676-2676 · load() 2677-2681 · day() 2682-2682 · touchStreak() 2683-2685 · h() 2686-2698
-shuffle() 2699-2699 · starsFor() 2700-2700 · starEl() 2701-2701 · mod() 2702-2702 · art() 2703-2703 · modStars() 2704-2704 · PASS 2705-2705 · passed() 2706-2706
-actsDone() 2707-2707 · certOK() 2708-2708 · go() 2709-2709 · toTop() 2710-2710 · app() 2711-2711 · pick() 2712-2714 · bar() 2715-2737 · goBack() 2738-2738
-lvTag() 2739-2739 · menu() 2740-2757 · steps() 2758-2767 · nextStep() 2768-2770 · home() 2771-2839 · modulePage() 2840-2948 · backBtn() 2949-2950 · shell() 2951-2958
-swIcon() 2959-2959 · finish() 2960-2992 · run() 2993-2995 · chat() 2996-3027 · loose() 3028-3028 · writeIt() 3029-3062 · mcRun() 3063-3085 · quizItems() 3086-3086
-speedItems() 3087-3087 · quiz() 3088-3088 · cpItems() 3089-3098 · cpWhere() 3099-3106 · checkpoint() 3107-3153 · build() 3154-3200 · match() 3201-3237 · speed() 3238-3261
-HLT 3262-3275 · KW 3276-3289 · kw() 3290-3298 · caps() 3299-3299 · diffB() 3300-3301 · sents() 3302-3302 · hl() 3303-3311 · noteKind() 3312-3316
-BKIND 3317-3317 · blk() 3318-3319 · grammar() 3320-3365 · SERVE 3366-3372 · miss() 3373-3379 · ALL_LV 3380-3380 · maxLv() 3381-3381 · lvOf() 3382-3382
-bkItem() 3383-3383 · qKey() 3384-3384 · qFresh() 3385-3385 · qMark() 3386-3386 · gameQ() 3387-3387 · gameQ0() 3388-3388 · askPanel() 3389-3406 · LVN 3407-3407
-arcade() 3408-3426 · gTimer() 3427-3429 · fmtT() 3430-3430 · arcadeEnd() 3431-3453 · tennis() 3454-3547 · duel() 3548-3578 · wDiff() 3579-3583 · zap() 3584-3627
-GAMES 3628-3630 · GP 3631-3631 · gclk() 3632-3632 · gHold() 3633-3633 · gGo() 3634-3634 · gClose() 3635-3635 · gFocus() 3636-3638 · COACH 3639-3651
-gCoach() 3652-3670 · TURNG 3671-3671 · gStartNow() 3672-3672 · gReady() 3673-3677 · gOverlay() 3678-3679 · GICONS 3680-3680 · GLIST 3681-3681 · sortNeed() 3682-3682
-poolNeed() 3683-3683 · HOW 3684-3692 · gRestart() 3693-3693 · gIntro() 3694-3713 · gCount() 3714-3726 · gPause() 3727-3740 · WCL 3741-3741 · WSB 3742-3748
-wsClasses() 3749-3749 · wsBank() 3750-3752 · wsWhy() 3753-3755 · penalty() 3756-3866 · wsort() 3867-3902 · wpool() 3903-4069 · HOOPS_BOT 4070-4070 · hoops() 4071-4240
-wonOf() 4241-4241 · starsWon() 4242-4242 · gameList() 4243-4247 · WT 4248-4259 · WTL 4260-4262 · wtubes() 4263-4315 · GN 4316-4334 · GNM 4335-4335
-GNL 4336-4338 · wgenius() 4339-4380 · TUBEMODS 4381-4381 · hasQ() 4382-4382 · hasGame() 4383-4400 · gameCards() 4401-4404 · hub() 4405-4431 · bossSVG() 4432-4451
-cert() 4452-4477 · timeline() 4478-4497 · today() 4498-4498 · exList() 4499-4499 · exFind() 4500-4500 · dueList() 4501-4501 · exCard() 4502-4502 · expr() 4503-4515
-review() 4516-4537 · verbList() 4538-4538 · memBoard() 4539-4551 · verbs() 4552-4596 · mistakes() 4597-4620 · PF 4621-4630 · PQ 4631-4631 · ENTRY 4632-4632
-TRACK 4633-4633 · HELPS 4634-4634 · TIPS 4635-4650 · L2() 4651-4651 · place() 4652-4682 · placeResult() 4683-4704 · avatars() 4705-4758 · VIS 4759-4759
-funnel() 4760-4793 · MAIL 4794-4829 · mailMock() 4830-4834 · MCOL 4835-4835 · mailInbox() 4836-4851 · mailChunks() 4852-4854 · MAILX 4855-4855 · MAILEX 4856-4856
-mailExam() 4857-4863 · mailBank() 4864-4870 · mail() 4871-4901 · mailBuild() 4902-4926 · mailQuiz() 4927-5022 · canSpeak() 5023-5023 · voiceScore() 5024-5031 · voices() 5032-5035
-sayIt() 5036-5041 · voicePage() 5042-5059 · spNorm() 5060-5060 · spellDeck() 5061-5073 · spelling() 5074-5110 · gym() 5111-5160 · culture() 5161-5176 · progressCard() 5177-5186
-NUM 5187-5223 · clockSVG() 5224-5230 · numbers() 5231-5249 · numDrill() 5250-5289 · WV 5290-5304 · ADJ 5305-5311 · ADJQ 5312-5312 · ADVF 5313-5313
-ADVD 5314-5314 · ADVM 5315-5315 · ADVP 5316-5316 · ADVQ 5317-5317 · strip() 5318-5318 · meter() 5319-5319 · wvList() 5320-5320 · ILL 5321-5321
-illEl() 5322-5322 · pics() 5323-5323 · words() 5324-5367 · wDrill() 5368-5391 · LAB 5392-5543 · LAB_FIT 5544-5544 · labFits() 5545-5545 · LABMAP 5546-5546
-LSLOT 5547-5547 · LLINES 5548-5548 · labDi() 5549-5549 · labNeed() 5550-5550 · LPART 5551-5551 · labOpts() 5552-5564 · labRobot() 5565-5586 · LABCOIN 5587-5587
-labParty() 5588-5605 · labSentence() 5606-5623 · labCheck() 5624-5646 · labOneDay() 5647-5648 · isFreqT() 5649-5649 · vowelSound() 5650-5650 · labArt() 5651-5661 · labTense() 5662-5672
-ww0() 5673-5674 · labSense() 5675-5697 · labLines() 5698-5698 · lslot() 5699-5699 · labBeOpts() 5700-5708 · beForm() 5709-5709 · beFits() 5710-5711 · beSense() 5712-5720
-labBe() 5721-5742 · labContOpts() 5743-5753 · contWhere() 5754-5754 · contNow() 5755-5755 · contSense() 5756-5772 · labCont() 5773-5790 · labFutOpts() 5791-5801 · futBe() 5802-5802
-futSense() 5803-5821 · labFut() 5822-5841 · LMODE 5842-5842 · LIKEV 5843-5843 · LSTATE 5844-5844 · lab() 5845-5968 · RSWAP 5969-5969 · rVariant() 5970-5980
-race() 5981-6094 · ZAPX 6095-6113 · ideas() 6114-6121 · ownBox() 6122-6127 · applyTheme() 6128-6128 · nm() 6129-6129 · hi() 6130-6130 · welcome() 6131-6149
-choice() 6150-6163 · SG_SING 6164-6164 · SG_VERB 6165-6165 · sentenceTips() 6166-6200 · tipsBox() 6201-6209 · AI 6210-6210 · aiInit() 6211-6211 · aiReady() 6212-6212
-aiContext() 6213-6213 · aiCall() 6214-6218 · aiCheck() 6219-6223 · askTeacher() 6224-6240 · askFab() 6241-6245 · STORY 6246-6302 · storyFor() 6303-6303 · storyList() 6304-6311
-storyPage() 6312-6340 · aiStory() 6341-6346 · BDE 6347-6348 · REV 6349-6405 · ins() 6406-6555 · XQ 6556-6566 · REVIEWM 6567-6577 · TMOD 6578-6580
-SORTSET 6581-6587 · CDS 6588-6596 · CDL 6597-6599 · cdParse() 6600-6603 · wcommas() 6604-6646 · pvOf() 6647-6647 · pvPool() 6648-6650 · pvQs() 6651-6661
-arcadeMods() 6662-6662 · arcadePage() 6663-6702 · ARCMODES 6703-6703 · arcModeOf() 6704-6708 · arcModBtn() 6709-6730 · SPDICT 6731-6731 · spellDict() 6732-6746 · spKnown() 6747-6748
-spDist() 6749-6750 · spellIssues() 6751-6756 · lvMenu() 6757-6763 · COMMAMODS 6764-6765 · PSET 6766-6771 · PMODES 6772-6772 · poolSet() 6773-6773 · gD() 6774-6777
-TONE 6778-6780 · NINE 6781-6783 · soloCard() 6784-6786 · cityBank() 6787-6787 · SOLO 6788-6804 · MOVIES 6805-6861 · MVLV 6862-6863 · stuLv() 6864-6867
-wmovie() 6868-6953 · DCOL 6954-6954 · DIT 6955-6959 · DMAT 6960-6960 · dkC() 6961-6961 · dollSVG() 6962-7021 · dPiece() 7022-7022 · dArt() 7023-7023
-DVB 7024-7024 · wdoll() 7025-7130 · dartSents() 7131-7132 · dartGaps() 7133-7133 · wdarts() 7134-7195 · crossGaps() 7196-7196 · wcross() 7197-7252 · BRCAR 7253-7291
-brItems() 7292-7293 · brParse() 7294-7294 · wbridge() 7295-7389 · STAGS 7390-7417 · SGTAGS 7418-7418 · SPAGES 7419-7419 · sNorm() 7420-7420 · SIDX 7421-7421
-sIndex() 7422-7431 · sFind() 7432-7434 · searchBox() 7435-7454 · rKey() 7455-7455 · favG() 7456-7456 · favGM() 7457-7457 · togFav() 7458-7459 · gRate() 7460-7460
-heartEl() 7461-7463 · RQ 7464-7464 · rateCard() 7465-7481 · AFILT 7482-7502 · QW 7503-7580 · qwById() 7581-7581 · qwFor() 7582-7582 · qwList() 7583-7588
-qwPage() 7589-7620 · qwGameBtn() 7621-7623 · QWFF 7624-7625 · XQ_NOQW 7626-7632 · qwLow() 7633-7633 · qwDiff() 7634-7635 · qwIs() 7636-7636 · IRR 7637-7637
-QWRULES 7638-7713 · qwSent() 7714-7715 · qwFind() 7716-7718 · qwDetect() 7719-7719 · QWQUEUE 7720-7721 · qwTgt() 7722-7725 · qwToast() 7726-7742 · qwRecs() 7743-7808
-C1USES 7809-7817 · REG 7818-7859 · regFor() 7860-7860 · regFill() 7861-7861 · regForm() 7862-7862 · regGap() 7863-7865 · CAMTIP 7866-7875 · camTipEl() 7876-7908
-KWT 7909-7933 · kwtFor() 7934-7937 · INV 7938-7952 · wlift() 7953-7992 · wkwt() 7993-8029 · winv() 8030-8305 · MOCK 8306-8336 · MOCKNAME 8337-8337
-MOCKHOW 8338-8338 · wmock() 8339-8446 · PPM 8447-8447 · PPMQ 8448-8460 · ppmSlide() 8461-8474 · GSLX 8475-8663 · addTopic() 8664-9279 · sportsHub() 9280-9292
-SPK 9293-9311 · spkLang() 9312-9312 · spkImg() 9313-9313 · c1SpkEl() 9314-9352 · C1KIT 9353-9392 · c1KitEl() 9393-9425 · gMark() 9426-9427 · USES 9428-9567
-gLines() 9568-9568 · grammar() 9569-9645 · mNo() 9646-9779 · nbFind() 9780-9781 · rmItem() 9782-9785 · rmPool() 9786-9786 · rematch() 9787-9813 · ARCLV 9814-9814
-arcLvGame() 9815-9930 · nbType() 9931-9932 · nbKey() 9933-9933 · nbCard() 9934-10144 · QQ 10145-10177 · TONE_ATT 10178-10178 · TONE_NEAR 10179-10179 · TONEQ 10180-10186
-miniMC() 10187-10196 · miniBuild() 10197-10209 · qqById() 10210-10210 · qqItems() 10211-10211 · qqList() 10212-10220 · qqPage() 10221-10237 · tonePage() 10238-10249 · LVLS 10250-10250
-worldMods() 10251-10251 · worldDone() 10252-10252 · worldPerfect() 10253-10253 · MEDALS 10254-10272 · medalToast() 10273-10274 · checkMedals() 10275-10276 · achievements() 10277-10285 · SESS_KEY 10286-10286
-sessGet() 10287-10287 · sessPut() 10288-10288 · sessNew() 10289-10289 · sessCur() 10290-10290 · sessNote() 10291-10291 · sessLearned() 10292-10294 · fmtMin() 10295-10295 · hwList() 10296-10296
-hwPending() 10297-10297 · hwMake() 10298-10309 · endLesson() 10310-10317 · lessonPage() 10318-10335 · hwStart() 10336-10337 · hwScore() 10338-10344 · hwSyncQW() 10345-10345 · hwCard() 10346-10355
-homeworkPage() 10356-10386 · PLNOTE 10387-10387 · plBank() 10388-10434 · LOCKS_ON 10435-10435 · lvUnlockedIdx() 10436-10438 · lvUnlocked() 10439-10439 · modOpen() 10440-10440 · lockPage() 10441-10497
-NINE_EXTRA 10498-10499 · MESBG 10500-10501 · MESNAME 10502-10502 · MESSEA 10503-10503 · mesSpr() 10504-10504 · MESSPR 10505-10518 · mesEl() 10519-10519 · mesNodes() 10520-10520
-meseland() 10521-10601 · REPORT_ON 10602-10602 · repCtx() 10603-10606 · repOpen() 10607-10624 · repFab() 10625-10626 · MHERO 10627-10628 · mheroCur() 10629-10629 · mheroImg() 10630-10630
-mheroEl() 10631-10646 · IC_HOME 10647-10647 · IC_SHOP 10648-10648 · IC_SEARCH 10649-10649 · icBtn() 10650-10650 · profMenu() 10651-10701 · route() 10702-10717 · SUPPT 10718-10719
-GLOSS 10720-10720 · supMode() 10721-10721 · supTx() 10722-10725 · supStr() 10726-10877 · ORD_RULES 10878-10894 · ORD_ORDER 10895-10895 · ordRank() 10896-10896 · ordText() 10897-10897
-ordNeed() 10898-10898 · ORD_MOVED 10899-10899 · ordPrereq() 10900-10906 · GTOPICS 10907-10922 · GTABLE 10923-10928 · gTopicOf() 10929-10929 · gHubPoints() 10930-10930 · gHub() 10931-10958
-AUDMISS 10959-10959 · axX() 10960-10960 · axS() 10961-10961 · axQ() 10962-10962 · axF() 10963-10963 · axAdd() 10964-10964 · axRule() 10965-11085 · SITX 11086-11191
-sitMark() 11192-11192 · sitRead() 11193-11225 · sitWho() 11226-11230 · sitMe() 11231-11231 · sitCanTalk() 11232-11232 · sitPlayAll() 11233-11240 · uxModule() 11241-11256 · wvStart() 11257-11261
-wvGrp() 11262-11262 · uxWords() 11263-11287 · sitRem() 11288-11288 · BETA_ON 11289-11289 · BETA_OK 11290-11290 · BETA_HIDE 11291-11291 · betaPage() 11292-11292 · betaApply() 11293-11423
-INPUT2 11424-11571 · LS 11572-11572 · LSPART 11573-11573 · LSKIND 11574-11574 · lsTgt() 11575-11575 · lsPlain() 11576-11576 · lsSteps() 11577-11586 · lsMem() 11587-11587
-lsSave() 11588-11588 · lesson() 11589-11591 · lsExit() 11592-11592 · lsTop() 11593-11596 · lsNeed() 11597-11597 · lsGo() 11598-11598 · lsDots() 11599-11603 · lsFoot() 11604-11608
-lsRefresh() 11609-11609 · lsRun() 11610-11614 · lsShow() 11615-11619 · lsDecorate() 11620-11624 · lsActDone() 11625-11627 · lsSit() 11628-11631 · lsConv() 11632-11632 · lsText() 11633-11635
-LSTYPE 11636-11636 · lsKey() 11637-11637 · lsQ() 11638-11645 · lsGr() 11646-11652 · lsExp() 11653-11661 · lsChecklist() 11662-11675 · lsEnd() 11676-11971 · start() 11972-11982
+NEVER read lines 2588 and 2589 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-170 and 179-1822
+WIDE_LAYOUT 1831-1832 · M 1833-2083 · X 2084-2154 · ART 2155-2161 · GR 2162-2249 · GX 2250-2318 · BK 2319-2421 · PIC 2422-2422
+HOOK 2423-2436 · TLN 2437-2445 · EXP 2446-2463 · VERBS 2464-2465 · CAN 2466-2470 · CULT 2471-2491 · GYM 2492-2503 · BD 2504-2583
+TAGN 2584-2584 · LEVELS 2585-2585 · ACTS 2586-2587 · ACH 2590-2590 · PSETS 2591-2591 · faceEl() 2592-2592 · FACES 2593-2595 · T 2596-2673
+S 2674-2674 · KEY 2675-2675 · t() 2676-2676 · save() 2677-2677 · load() 2678-2682 · day() 2683-2683 · touchStreak() 2684-2686 · h() 2687-2699
+shuffle() 2700-2700 · starsFor() 2701-2701 · starEl() 2702-2702 · mod() 2703-2703 · art() 2704-2704 · modStars() 2705-2705 · PASS 2706-2706 · passed() 2707-2707
+actsDone() 2708-2708 · certOK() 2709-2709 · go() 2710-2710 · toTop() 2711-2711 · app() 2712-2712 · pick() 2713-2715 · bar() 2716-2738 · goBack() 2739-2739
+lvTag() 2740-2740 · menu() 2741-2758 · steps() 2759-2768 · nextStep() 2769-2771 · home() 2772-2840 · modulePage() 2841-2949 · backBtn() 2950-2951 · shell() 2952-2959
+swIcon() 2960-2960 · finish() 2961-2993 · run() 2994-2996 · chat() 2997-3028 · loose() 3029-3029 · writeIt() 3030-3063 · mcRun() 3064-3086 · quizItems() 3087-3087
+speedItems() 3088-3088 · quiz() 3089-3089 · cpItems() 3090-3099 · cpWhere() 3100-3107 · checkpoint() 3108-3154 · build() 3155-3201 · match() 3202-3238 · speed() 3239-3262
+HLT 3263-3276 · KW 3277-3290 · kw() 3291-3299 · caps() 3300-3300 · diffB() 3301-3302 · sents() 3303-3303 · hl() 3304-3312 · noteKind() 3313-3317
+BKIND 3318-3318 · blk() 3319-3320 · grammar() 3321-3366 · SERVE 3367-3373 · miss() 3374-3380 · ALL_LV 3381-3381 · maxLv() 3382-3382 · lvOf() 3383-3383
+bkItem() 3384-3384 · qKey() 3385-3385 · qFresh() 3386-3386 · qMark() 3387-3387 · gameQ() 3388-3388 · gameQ0() 3389-3389 · askPanel() 3390-3407 · LVN 3408-3408
+arcade() 3409-3427 · gTimer() 3428-3430 · fmtT() 3431-3431 · arcadeEnd() 3432-3454 · tennis() 3455-3548 · duel() 3549-3579 · wDiff() 3580-3584 · zap() 3585-3628
+GAMES 3629-3631 · GP 3632-3632 · gclk() 3633-3633 · gHold() 3634-3634 · gGo() 3635-3635 · gClose() 3636-3636 · gFocus() 3637-3639 · COACH 3640-3652
+gCoach() 3653-3671 · TURNG 3672-3672 · gStartNow() 3673-3673 · gReady() 3674-3678 · gOverlay() 3679-3680 · GICONS 3681-3681 · GLIST 3682-3682 · sortNeed() 3683-3683
+poolNeed() 3684-3684 · HOW 3685-3693 · gRestart() 3694-3694 · gIntro() 3695-3714 · gCount() 3715-3727 · gPause() 3728-3741 · WCL 3742-3742 · WSB 3743-3749
+wsClasses() 3750-3750 · wsBank() 3751-3753 · wsWhy() 3754-3756 · penalty() 3757-3867 · wsort() 3868-3903 · wpool() 3904-4070 · HOOPS_BOT 4071-4071 · hoops() 4072-4241
+wonOf() 4242-4242 · starsWon() 4243-4243 · gameList() 4244-4248 · WT 4249-4260 · WTL 4261-4263 · wtubes() 4264-4316 · GN 4317-4335 · GNM 4336-4336
+GNL 4337-4339 · wgenius() 4340-4381 · TUBEMODS 4382-4382 · hasQ() 4383-4383 · hasGame() 4384-4401 · gameCards() 4402-4405 · hub() 4406-4432 · bossSVG() 4433-4452
+cert() 4453-4478 · timeline() 4479-4498 · today() 4499-4499 · exList() 4500-4500 · exFind() 4501-4501 · dueList() 4502-4502 · exCard() 4503-4503 · expr() 4504-4516
+review() 4517-4538 · verbList() 4539-4539 · memBoard() 4540-4552 · verbs() 4553-4597 · mistakes() 4598-4621 · PF 4622-4631 · PQ 4632-4632 · ENTRY 4633-4633
+TRACK 4634-4634 · HELPS 4635-4635 · TIPS 4636-4651 · L2() 4652-4652 · place() 4653-4683 · placeResult() 4684-4705 · avatars() 4706-4759 · VIS 4760-4760
+funnel() 4761-4794 · MAIL 4795-4830 · mailMock() 4831-4835 · MCOL 4836-4836 · mailInbox() 4837-4852 · mailChunks() 4853-4855 · MAILX 4856-4856 · MAILEX 4857-4857
+mailExam() 4858-4864 · mailBank() 4865-4871 · mail() 4872-4902 · mailBuild() 4903-4927 · mailQuiz() 4928-5023 · canSpeak() 5024-5024 · voiceScore() 5025-5032 · voices() 5033-5036
+sayIt() 5037-5042 · voicePage() 5043-5060 · spNorm() 5061-5061 · spellDeck() 5062-5074 · spelling() 5075-5111 · gym() 5112-5161 · culture() 5162-5177 · progressCard() 5178-5187
+NUM 5188-5224 · clockSVG() 5225-5231 · numbers() 5232-5250 · numDrill() 5251-5290 · WV 5291-5305 · ADJ 5306-5312 · ADJQ 5313-5313 · ADVF 5314-5314
+ADVD 5315-5315 · ADVM 5316-5316 · ADVP 5317-5317 · ADVQ 5318-5318 · strip() 5319-5319 · meter() 5320-5320 · wvList() 5321-5321 · ILL 5322-5322
+illEl() 5323-5323 · pics() 5324-5324 · words() 5325-5368 · wDrill() 5369-5392 · LAB 5393-5544 · LAB_FIT 5545-5545 · labFits() 5546-5546 · LABMAP 5547-5547
+LSLOT 5548-5548 · LLINES 5549-5549 · labDi() 5550-5550 · labNeed() 5551-5551 · LPART 5552-5552 · labOpts() 5553-5565 · labRobot() 5566-5587 · LABCOIN 5588-5588
+labParty() 5589-5606 · labSentence() 5607-5624 · labCheck() 5625-5647 · labOneDay() 5648-5649 · isFreqT() 5650-5650 · vowelSound() 5651-5651 · labArt() 5652-5662 · labTense() 5663-5673
+ww0() 5674-5675 · labSense() 5676-5698 · labLines() 5699-5699 · lslot() 5700-5700 · labBeOpts() 5701-5709 · beForm() 5710-5710 · beFits() 5711-5712 · beSense() 5713-5721
+labBe() 5722-5743 · labContOpts() 5744-5754 · contWhere() 5755-5755 · contNow() 5756-5756 · contSense() 5757-5773 · labCont() 5774-5791 · labFutOpts() 5792-5802 · futBe() 5803-5803
+futSense() 5804-5822 · labFut() 5823-5842 · LMODE 5843-5843 · LIKEV 5844-5844 · LSTATE 5845-5845 · lab() 5846-5969 · RSWAP 5970-5970 · rVariant() 5971-5981
+race() 5982-6095 · ZAPX 6096-6114 · ideas() 6115-6122 · ownBox() 6123-6128 · applyTheme() 6129-6129 · nm() 6130-6130 · hi() 6131-6131 · welcome() 6132-6150
+choice() 6151-6164 · SG_SING 6165-6165 · SG_VERB 6166-6166 · sentenceTips() 6167-6201 · tipsBox() 6202-6210 · AI 6211-6211 · aiInit() 6212-6212 · aiReady() 6213-6213
+aiContext() 6214-6214 · aiCall() 6215-6219 · aiCheck() 6220-6224 · askTeacher() 6225-6241 · askFab() 6242-6246 · STORY 6247-6303 · storyFor() 6304-6304 · storyList() 6305-6312
+storyPage() 6313-6341 · aiStory() 6342-6347 · BDE 6348-6349 · REV 6350-6406 · ins() 6407-6556 · XQ 6557-6567 · REVIEWM 6568-6578 · TMOD 6579-6581
+SORTSET 6582-6588 · CDS 6589-6597 · CDL 6598-6600 · cdParse() 6601-6604 · wcommas() 6605-6647 · pvOf() 6648-6648 · pvPool() 6649-6651 · pvQs() 6652-6662
+arcadeMods() 6663-6663 · arcadePage() 6664-6703 · ARCMODES 6704-6704 · arcModeOf() 6705-6709 · arcModBtn() 6710-6731 · SPDICT 6732-6732 · spellDict() 6733-6747 · spKnown() 6748-6749
+spDist() 6750-6751 · spellIssues() 6752-6757 · lvMenu() 6758-6764 · COMMAMODS 6765-6766 · PSET 6767-6772 · PMODES 6773-6773 · poolSet() 6774-6774 · gD() 6775-6778
+TONE 6779-6781 · NINE 6782-6784 · soloCard() 6785-6787 · cityBank() 6788-6788 · SOLO 6789-6805 · MOVIES 6806-6862 · MVLV 6863-6864 · stuLv() 6865-6868
+wmovie() 6869-6954 · DCOL 6955-6955 · DIT 6956-6960 · DMAT 6961-6961 · dkC() 6962-6962 · dollSVG() 6963-7022 · dPiece() 7023-7023 · dArt() 7024-7024
+DVB 7025-7025 · wdoll() 7026-7131 · dartSents() 7132-7133 · dartGaps() 7134-7134 · wdarts() 7135-7196 · crossGaps() 7197-7197 · wcross() 7198-7253 · BRCAR 7254-7292
+brItems() 7293-7294 · brParse() 7295-7295 · wbridge() 7296-7390 · STAGS 7391-7418 · SGTAGS 7419-7419 · SPAGES 7420-7420 · sNorm() 7421-7421 · SIDX 7422-7422
+sIndex() 7423-7432 · sFind() 7433-7435 · searchBox() 7436-7455 · rKey() 7456-7456 · favG() 7457-7457 · favGM() 7458-7458 · togFav() 7459-7460 · gRate() 7461-7461
+heartEl() 7462-7464 · RQ 7465-7465 · rateCard() 7466-7482 · AFILT 7483-7503 · QW 7504-7581 · qwById() 7582-7582 · qwFor() 7583-7583 · qwList() 7584-7589
+qwPage() 7590-7621 · qwGameBtn() 7622-7624 · QWFF 7625-7626 · XQ_NOQW 7627-7633 · qwLow() 7634-7634 · qwDiff() 7635-7636 · qwIs() 7637-7637 · IRR 7638-7638
+QWRULES 7639-7714 · qwSent() 7715-7717 · QWT_IRR 7718-7718 · qwtBase() 7719-7719 · qwtStems() 7720-7721 · qwtSame() 7722-7722 · qwTopic() 7723-7864 · qwFind() 7865-7868
+qwDetect() 7869-7869 · QWQUEUE 7870-7871 · qwTgt() 7872-7875 · qwToast() 7876-7892 · qwRecs() 7893-7958 · C1USES 7959-7967 · REG 7968-8009 · regFor() 8010-8010
+regFill() 8011-8011 · regForm() 8012-8012 · regGap() 8013-8015 · CAMTIP 8016-8025 · camTipEl() 8026-8058 · KWT 8059-8083 · kwtFor() 8084-8087 · INV 8088-8102
+wlift() 8103-8142 · wkwt() 8143-8179 · winv() 8180-8455 · MOCK 8456-8486 · MOCKNAME 8487-8487 · MOCKHOW 8488-8488 · wmock() 8489-8596 · PPM 8597-8597
+PPMQ 8598-8610 · ppmSlide() 8611-8624 · GSLX 8625-8813 · addTopic() 8814-9429 · sportsHub() 9430-9442 · SPK 9443-9461 · spkLang() 9462-9462 · spkImg() 9463-9463
+c1SpkEl() 9464-9502 · C1KIT 9503-9542 · c1KitEl() 9543-9575 · gMark() 9576-9577 · USES 9578-9717 · gLines() 9718-9718 · grammar() 9719-9795 · mNo() 9796-9929
+nbFind() 9930-9931 · rmItem() 9932-9935 · rmPool() 9936-9936 · rematch() 9937-9963 · ARCLV 9964-9964 · arcLvGame() 9965-10080 · nbType() 10081-10082 · nbKey() 10083-10083
+nbCard() 10084-10294 · QQ 10295-10327 · TONE_ATT 10328-10328 · TONE_NEAR 10329-10329 · TONEQ 10330-10336 · miniMC() 10337-10346 · miniBuild() 10347-10359 · qqById() 10360-10360
+qqItems() 10361-10361 · qqList() 10362-10370 · qqPage() 10371-10387 · tonePage() 10388-10399 · LVLS 10400-10400 · worldMods() 10401-10401 · worldDone() 10402-10402 · worldPerfect() 10403-10403
+MEDALS 10404-10422 · medalToast() 10423-10424 · checkMedals() 10425-10426 · achievements() 10427-10435 · SESS_KEY 10436-10436 · sessGet() 10437-10437 · sessPut() 10438-10438 · sessNew() 10439-10439
+sessCur() 10440-10440 · sessNote() 10441-10441 · sessLearned() 10442-10444 · fmtMin() 10445-10445 · hwList() 10446-10446 · hwPending() 10447-10447 · hwMake() 10448-10459 · endLesson() 10460-10467
+lessonPage() 10468-10485 · hwStart() 10486-10487 · hwScore() 10488-10494 · hwSyncQW() 10495-10495 · hwCard() 10496-10505 · homeworkPage() 10506-10536 · PLNOTE 10537-10537 · plBank() 10538-10584
+LOCKS_ON 10585-10585 · lvUnlockedIdx() 10586-10588 · lvUnlocked() 10589-10589 · modOpen() 10590-10590 · lockPage() 10591-10647 · NINE_EXTRA 10648-10649 · MESBG 10650-10651 · MESNAME 10652-10652
+MESSEA 10653-10653 · mesSpr() 10654-10654 · MESSPR 10655-10668 · mesEl() 10669-10669 · mesNodes() 10670-10670 · meseland() 10671-10751 · REPORT_ON 10752-10752 · repCtx() 10753-10756
+repOpen() 10757-10774 · repFab() 10775-10776 · MHERO 10777-10778 · mheroCur() 10779-10779 · mheroImg() 10780-10780 · mheroEl() 10781-10796 · IC_HOME 10797-10797 · IC_SHOP 10798-10798
+IC_SEARCH 10799-10799 · icBtn() 10800-10800 · profMenu() 10801-10851 · route() 10852-10867 · SUPPT 10868-10869 · GLOSS 10870-10870 · supMode() 10871-10871 · supTx() 10872-10875
+supStr() 10876-11027 · ORD_RULES 11028-11044 · ORD_ORDER 11045-11045 · ordRank() 11046-11046 · ordText() 11047-11047 · ordNeed() 11048-11048 · ORD_MOVED 11049-11049 · ordPrereq() 11050-11056
+GTOPICS 11057-11072 · GTABLE 11073-11078 · gTopicOf() 11079-11079 · gHubPoints() 11080-11080 · gHub() 11081-11108 · AUDMISS 11109-11109 · axX() 11110-11110 · axS() 11111-11111
+axQ() 11112-11112 · axF() 11113-11113 · axAdd() 11114-11114 · axRule() 11115-11235 · SITX 11236-11341 · sitMark() 11342-11342 · sitRead() 11343-11375 · sitWho() 11376-11380
+sitMe() 11381-11381 · sitCanTalk() 11382-11382 · sitPlayAll() 11383-11390 · uxModule() 11391-11406 · wvStart() 11407-11411 · wvGrp() 11412-11412 · uxWords() 11413-11437 · sitRem() 11438-11438
+BETA_ON 11439-11439 · BETA_OK 11440-11440 · BETA_HIDE 11441-11441 · betaPage() 11442-11442 · betaApply() 11443-11573 · INPUT2 11574-11721 · LS 11722-11722 · LSPART 11723-11723
+LSKIND 11724-11724 · lsTgt() 11725-11725 · lsPlain() 11726-11726 · lsSteps() 11727-11736 · lsMem() 11737-11737 · lsSave() 11738-11738 · lesson() 11739-11741 · lsExit() 11742-11742
+lsTop() 11743-11746 · lsNeed() 11747-11747 · lsGo() 11748-11748 · lsDots() 11749-11753 · lsFoot() 11754-11758 · lsRefresh() 11759-11759 · lsRun() 11760-11764 · lsShow() 11765-11769
+lsDecorate() 11770-11774 · lsActDone() 11775-11777 · lsSit() 11778-11781 · lsConv() 11782-11782 · lsText() 11783-11785 · LSTYPE 11786-11786 · lsKey() 11787-11787 · lsQ() 11788-11795
+lsGr() 11796-11802 · lsExp() 11803-11811 · lsChecklist() 11812-11825 · lsEnd() 11826-12121 · start() 12122-12132
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -7713,8 +7714,157 @@ var QWRULES=[
 ];
 function qwSent(q,x){q=String(q||"");x=String(x||"");return q.indexOf("___")>=0?q.replace("___",x):(q&&x.split(" ").length<4&&!/[?.!]$/.test(x)?q+" "+x:x)}
 /* returns {rule, target} or null */
-function qwFind(q,got,right){var RAW=qwSent(q,right),G=qwLow(qwSent(q,got)),R=qwLow(RAW);if(G===R)return null;var D=qwDiff(G,R);
+/* QA-08 (28/11): last-resort router. When no QWRULES rule matches, find the grammar topic of the mistake from the words that differ and the context of the right sentence, and send the student to the module guide that teaches it. Vocabulary, facts and comprehension answers stay without a route. */
+var QWT_IRR={went:"go",gone:"go",saw:"see",seen:"see",ate:"eat",eaten:"eat",drank:"drink",drunk:"drink",took:"take",taken:"take",made:"make",came:"come",got:"get",gotten:"get",had:"have",met:"meet",found:"find",told:"tell",said:"say",gave:"give",given:"give",wrote:"write",written:"write",slept:"sleep",broke:"break",broken:"break",ran:"run",swam:"swim",swum:"swim",sang:"sing",sung:"sing",flew:"fly",flown:"fly",forgot:"forget",forgotten:"forget",paid:"pay",sent:"send",spent:"spend",felt:"feel",thought:"think",knew:"know",known:"know",heard:"hear",sold:"sell",stole:"steal",stolen:"steal",fell:"fall",fallen:"fall",won:"win",bought:"buy",brought:"bring",left:"leave",lost:"lose",kept:"keep",began:"begin",begun:"begin",became:"become",chose:"choose",chosen:"choose",drove:"drive",driven:"drive",rode:"ride",ridden:"ride",spoke:"speak",spoken:"speak",woke:"wake",woken:"wake",wore:"wear",worn:"wear",threw:"throw",thrown:"throw",grew:"grow",grown:"grow",understood:"understand",stood:"stand",sat:"sit",taught:"teach",caught:"catch",fought:"fight",built:"build",lent:"lend",meant:"mean",read:"read",put:"put",cut:"cut",hit:"hit",let:"let",set:"set",shut:"shut",was:"be",were:"be",been:"be",did:"do",done:"do",held:"hold",hid:"hide",hidden:"hide",led:"lead",slid:"slide",shot:"shoot",split:"split",quit:"quit",hurt:"hurt",cost:"cost"};
+function qwtBase(w){w=String(w||"");if(QWT_IRR[w])return QWT_IRR[w];return w.replace(/(ies)$/,"y").replace(/(ied)$/,"y").replace(/([^aeiou])\1(ed|ing)$/,"$1").replace(/(ed|ing|es|s)$/,"")}
+function qwtStems(w){w=String(w||"");var o={};o[w]=1;if(QWT_IRR[w])o[QWT_IRR[w]]=1;
+  [["ing",""],["ing","e"],["ed",""],["ed","e"],["d",""],["es",""],["s",""],["ies","y"],["ied","y"],["ier","y"],["iest","y"],["er",""],["est",""],["er","e"],["est","e"]].forEach(function(p){if(w.length>p[0].length+1&&w.slice(-p[0].length)===p[0]){var b=w.slice(0,-p[0].length)+p[1];o[b]=1;if(/([^aeiou])\1$/.test(b))o[b.slice(0,-1)]=1}});return o}
+function qwtSame(x,y){if(x===y)return false;var a=qwtStems(x),b=qwtStems(y);for(var k in a)if(b[k])return true;return false}
+function qwTopic(G,R,deep){
+  var nz=function(s){return String(s).replace(/ '(s|m|re|ll|ve|d|t)\b/g,"'$1").trim().split(" ").filter(Boolean)};
+  var a=nz(G),b=nz(R),i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;var j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
+  var dg=a.slice(i,a.length-j),dr=b.slice(i,b.length-j),W=dg.concat(dr),prev=b[i-1]||"",prev2=b[i-2]||"",next=b.slice(b.length-j,b.length-j+2).join(" "),RS=" "+b.join(" ")+" ",GS=" "+a.join(" ")+" ";
+  var has=function(l){return W.some(function(w){return l.indexOf(w)>=0})},inR=function(re){return re.test(RS)},one=dg.length===1&&dr.length===1,g1=dg[0]||"",r1=dr[0]||"";
+  var BE=["am","is","are","'m","'s","'re","isn't","aren't","be","i'm","he's","she's","it's","we're","they're","you're","that's","there's"];
+  var MOD=["must","mustn't","should","shouldn't","have","has","had","need","needn't","don't","doesn't","ought"];
+  if(!deep&&dg.length>=3&&dr.length>=3){for(var k=0;k<Math.min(dg.length,dr.length);k++){if(dg[k]!==dr[k]){var bb=b.slice();bb[i+k]=dg[k];var t=qwTopic(" "+bb.join(" ")+" ",R,1);if(t)return t;break}}
+    if(dg.length+dr.length>8)return null}
+  if(inR(/\b(can i have|could i have|i'd like|i would like|would you like|can i get|may i have|i'll have|i will have)\b/)&&!/\b(can i have|could i have|i'd like|i would like|would you like|can i get|may i have)\b/.test(GS))return "a1-4";
+  if(/\bwith (hunger|thirst|cold|fear|sleep|heat|sono)\b/.test(GS))return "a1-1";
+  if(dg.some(function(w){return w==="but"||w==="so"})&&!dr.some(function(w){return w==="but"||w==="so"})&&inR(/\b(although|though|because|even though|since|as)\b/))return "b1-5";
+  if(dg.indexOf("used")>=0&&dr.indexOf("used")<0&&!inR(/\bused\b/))return "b1-1";
+  if(one&&qwtSame(g1,r1)&&/s$/.test(g1)&&/s$/.test(r1)&&!/ss$/.test(r1))return "a1-2";
+  if(/\b(like|love|hate|enjoy|likes|loves) of\b/.test(GS)&&!/\b(like|love|hate|enjoy|likes|loves) of\b/.test(RS))return "a1-2";
+  if(dg.length<=2&&dr.length<=2&&W.indexOf("to")>=0&&W.some(function(w){return /ing$/.test(w)})&&dg.some(function(w){return dr.some(function(v){return qwtSame(w,v)})}))return "b1-5";
+  var PART=["up","off","out","down","away","back","over","on","in","around"];var PV=["put","turn","take","get","look","give","go","come","make","set","pick","bring","run","break","carry","find","fill","switch","throw","work","call","hold","let"];if(one&&PV.indexOf(qwtBase(g1))>=0&&PV.indexOf(qwtBase(r1))>=0&&PART.indexOf((next||"").split(" ")[0])>=0)return "b1-6";if(dg.length===2&&dr.length===2&&PART.indexOf(dg[1])>=0&&PART.indexOf(dr[1])>=0)return "b1-6";
+  if(dg.some(function(w){return ["has","have","'ve","he's","she's","it's"].indexOf(w)>=0})&&/\b(has|have|'ve|'s) \w+(ed|en|wn|ne|de|ght)\b/.test(GS)&&!/\b(has|have|'ve) \w+(ed|en|wn|ne|de|ght)\b/.test(RS))return /\b(last|yesterday|ago|in \d{4})\b/.test(GS+RS)?"b1-1":"a2-4";
+  if(inR(/\b(since|for \d|for (two|three|a|ages|years|months|weeks|days))\b/)&&has(["had","been","got","have","has","'ve","is","are","was"])&&inR(/\b(have|has|'ve|'s) (had|been|known|lived|worked)\b/))return "a2-4";
+  if(!dg.length&&!dr.length){if(inR(/\b(who|which|where|whose)\b/)||/\b(who|which|where|whose|that)\b/.test(GS))return "b2-1";return null}
+  /* same words, other order */
+  if(dg.length>1&&dg.slice().sort().join(" ")===dr.slice().sort().join(" ")){
+    if(has(["always","usually","often","sometimes","never","rarely","hardly","ever"]))return "a1-2";
+    if(inR(/\b(could you tell me|do you know|i wonder|can you tell me|i'd like to know)\b/))return "b1-5";
+    if(inR(/^ ?(never|rarely|seldom|hardly|no sooner|not only|had|were|should|only)\b/))return "c1-2";
+    if(has(["is","are","was","were","do","does","did","can","will","have","has"]))return "a1-1";
+    return "a2-6"}
+  if(inR(/\b(what (i|we|you|they|he|she) (need|want|like|love|hate|mean|did|said)|it was \w+ (who|that)|all (i|we) (want|need))\b/)&&has(BE.concat(["was","were","who","that","what","it"])))return "c1-2";
+  if(inR(/\b(i wish|if only|i'd rather|would rather|it's time)\b/))return "c1-1";
+  if(inR(/^ ?(never|rarely|seldom|hardly|no sooner|not only|little did|under no circumstances)\b/)||inR(/^ ?had (i|we|you|he|she|they) \w+(ed|en|wn)\b/))return "c1-2";
+  if(inR(/\b(should|could|must|might|may|can't|couldn't|would|wouldn't|shouldn't|mustn't|needn't) (not )?have (\w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ilt|old|ard)|been|seen|done|gone|had|made|said|told|left|lost|kept|sent|spent|felt|thought|bought|brought|caught|taught|met|got|put|read|cut)\b/)&&has(["have","'ve","should","could","must","might","may","can't","would","wouldn't","shouldn't","couldn't","mustn't"].concat(Object.keys(QWT_IRR)))&&!/\bif\b/.test(RS))return "b2-2";
+  if(inR(/\bif\b.*\bhad\b.*\b(would|could|might)(n't| not)? have\b|\b(would|could|might)(n't| not)? have\b.*\bif\b.*\bhad\b/))return "b2-2";
+  if(inR(/\b(said|told|asked|wanted to know|explained|promised|admitted)\b/)&&has(["can","could","couldn't","can't","will","would","won't","wouldn't","is","was","am","are","were","have","had","has","do","did","does","if","whether","i","he","she","they","we"].concat(BE)))return "b1-4";
+  if(inR(/\b(if|unless|as soon as|until|in case|provided|as long as)\b/)&&has(["will","'ll","won't","would","'d","wouldn't","were","was","had","could","might","is","are","does","do","doesn't","don't","gets","get","leave","leaves","rains","rain","i'll","he'll","she'll","we'll","they'll","it'll","you'll"])&&!has(["who","which","that"]))return "b1-3";
+  if(has(["said","told","say","tell","says","tells","saying","telling"])&&!has(["used"]))return "b1-4";
+  if(inR(/\bwill (not )?be \w+ing\b|\bwill (not )?have \w+(ed|en|wn|ne)\b|\bwon't have \w+(ed|en)\b/))return "b2-1";
+  if(inR(/\b(have|has|'ve|'s|haven't|hasn't) been \w+ing\b|\bhow long have\b/)&&has(["been","have","has","for","since","'ve","is","are","am","was","living","working","studying","waiting","learning","playing"]))return "b1-1";
+  if(inR(/\bhad been \w+ing\b/))return "b2-2";
+  if(has(["by"])&&inR(/\b(is|are|was|were|be|been|being|get|got)( not)? \w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|ilt|old|ent|un)\b/))return "b1-4";
+  if(inR(/\b(is|are|was|were|be|been|being|gets|get|got|will be|can be|must be|should be)( not)? (\w+ly )?\w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|ilt|old|ent|un|ard)\b/)&&W.some(function(w){return /(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|ilt|old|ent|un)$/.test(w)||QWT_IRR[w]})&&has(BE.concat(["was","were","been","being","get","got","gets","built","made","written","stolen","sent","spoken","invented","painted","grown","sold","taken","given","held","done","eaten","found","known","cancelled","delivered","published","discovered","directed","repaired","cleaned","checked","fixed","promoted","produced","used","served","recorded","formed","founded","opened","closed","won","played","watched","seen","bitten","shown","born"]))&&!inR(/\b(have|has|had|'ve) \w+(ed|en)\b/)&&(has(BE.concat(["was","were","been","being","get","got","gets","by"]))||(one&&qwtSame(g1,r1))))return "b1-4";
+  if(inR(/\bhad \w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|ilt|old|ent|un)\b/)&&has(["had","have","has","did","was","were"].concat(Object.keys(QWT_IRR))))return "b1-4";
+  if(has(["use","used","using","usedn't"])&&inR(/\bused to\b|\buse to\b/)){if(inR(/\b(get|got|getting|be|am|is|are|was|were|'m|'re|'s) used to\b/))return "c1-1";return "b1-1"}
+  if(has(["must","can't","might","may","could","mustn't","cannot"])&&/^be\b/.test(next||""))return "b1-7";
+  if(dr.some(function(w){return ["can","can't","cannot","could","couldn't"].indexOf(w)>=0})&&!dr.some(function(w){return ["must","should","have","has"].indexOf(w)>=0}))return "a1-3";
+  if(dr.some(function(w){return ["might","may"].indexOf(w)>=0}))return "b1-7";
+  if(has(["might","may","probably","likely","definitely","perhaps"]))return "b1-7";
+  if(has(["shall"]))return "a2-2";
+  if(has(["mustn't","must","should","shouldn't","ought","needn't"])||(has(MOD)&&inR(/\b(must|mustn't|have to|has to|had to|should|shouldn't|don't have to|doesn't have to|needn't|ought to)\b/)))return "b1-2";
+  /* extra or missing "to" */
+  if(dg.indexOf("to")>=0&&dr.indexOf("to")<0&&dg.length<=2){
+    var p=dr.length?prev:(a[i-1]||prev);
+    if(["must","mustn't","should","shouldn't"].indexOf(p)>=0)return "b1-2";
+    if(["may","might","probably","could"].indexOf(p)>=0)return "b1-7";
+    if(["will","'ll","won't","i'll","you'll","we'll","they'll","he'll","she'll","it'll"].indexOf(p)>=0||/'ll$/.test(p))return "a2-2";
+    if(["can","can't","cannot"].indexOf(p)>=0)return "a1-3";
+    if(["told","tell","said","say","asked"].indexOf(p)>=0)return "b1-4";
+    if(["like","love","hate","likes","loves","hates","enjoy","enjoys"].indexOf(p)>=0)return "a1-2";
+    if(["let","make","help","lets","makes","helps","made"].indexOf(p)>=0)return "b1-5";
+    return "b1-5"}
+  if(dr.indexOf("to")>=0&&dg.indexOf("to")<0&&dr.length<=2){
+    if(inR(/\b(have|has|had) to\b/))return "b1-2";
+    if(inR(/\bgoing to\b/))return "a2-2";
+    if(inR(/\b(want|wants|wanted|would like|'d like|need|needs)\b/)&&!inR(/\b(decide|hope|plan|agree|refuse|promise|forget|remember|try|learn|manage|afford|offer|seem)\w*\b/))return "a1-2";
+    if(dr.length<=2&&["listen","listens","listened","talk","talking","talked","go","went","going","goes","belong","belongs","explain","explained","reply","replied","speak","spoke","apologise","apologize","welcome","married","related","similar","used","close","next","due","according","thanks"].indexOf(prev)>=0)return "b1-6";
+    return "b1-5"}
+  /* gerund / infinitive / like + -ing */
+  if(one&&qwtSame(g1,r1)&&(/ing$/.test(g1)||/ing$/.test(r1))){
+    if(["like","love","hate","enjoy","likes","loves","hates","enjoys","liked","loved","hated","enjoyed","don't","doesn't"].indexOf(prev)>=0||["like","love","hate","enjoy"].indexOf(prev2)>=0)return "a1-2";
+    if(["of","for","about","at","in","on","without","before","after","by","from","instead","into"].indexOf(prev)>=0)return "b1-5";
+    if(["avoid","avoids","avoided","finish","finished","mind","stop","stopped","keep","kept","suggest","suggested","decide","decided","want","wants","plan","planned","hope","hoped","agree","agreed","refuse","refused","promise","promised","admit","deny","consider","imagine","practise","practice","miss","risk","can't stand","manage","managed","afford","learn","learned","seem","seems","need","needs","would","'d"].indexOf(prev)>=0)return "b1-5";
+    if(inR(/\b(am|is|are|'m|'re|'s|isn't|aren't|was|were|wasn't|weren't) \w+ing\b/)){if(inR(/\b(was|were|wasn't|weren't) \w+ing\b/))return "a2-1";if(inR(/\b(tomorrow|tonight|next|this (weekend|evening|summer|saturday|sunday|friday))\b/))return "a2-2";return "a1-5"}
+    if(inR(/\b(have|has|'ve)( not| never| just| already)? \w+(ed|en|wn|ne)\b/))return "a2-4";
+    if(inR(/\b(did|didn't|does|doesn't|do|don't|can|can't|will|won't|must|should|might|may|could|would|let's)\b/)){if(inR(/\b(did|didn't)\b/))return "a2-1";if(inR(/\b(can|can't)\b/))return "a1-3";if(inR(/\b(will|won't)\b/))return "a2-2";return "a1-2"}
+    if(/ing$/.test(g1)&&!/ing$/.test(r1))return "a1-5";
+    return "b1-5"}
+  if(dg.length===1&&!dr.length&&["it","him","her","them","there"].indexOf(g1)>=0&&inR(/\b(that|who|which|where)\b/))return "a2-5";
+  /* relatives */
+  if(has(["who","which","that","where","whose","whom","what"])&&!has(BE)){if(dr.indexOf("whose")>=0||inR(/, which\b/))return "b2-1";if(has(["what"])&&!inR(/\b(what is|what's|what are|what do)\b/))return "c1-2";return "a2-5"}
+  /* question tags */
+  if(inR(/\b(isn't|aren't|wasn't|weren't|don't|doesn't|didn't|won't|can't|haven't|hasn't|is|are|was|were|do|does|did|will|can|have|has|shouldn't|wouldn't|couldn't|shall) (it|he|she|they|you|we|i|there)$/)&&dr.length&&b.length-dr.length-i<=2)return "b1-6";
+  if(has(["was","were","did","have","has","'ve"])&&dr.some(function(w){return ["have","has","haven't","hasn't","'ve"].indexOf(w)>=0})&&inR(/\b(been|ever|never|yet|already|just)\b|\b(have|has) (you|he|she|they|we|it) \w+(ed|en|wn|ne)\b/))return "a2-4";
+  /* present perfect × past */
+  if(has(["since","for","ago"])&&inR(/\b(have|has|'ve|haven't|hasn't|been|ago)\b/)){if(has(["since","for"])&&!has(["ago"]))return "a2-4";return "b1-1"}
+  if(has(["ever","never","yet","already","just","been","gone","haven't","hasn't","'ve"])||(has(["have","has"])&&inR(/\b(have|has|'ve|haven't|hasn't)( not| never| ever| just| already)? \w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|ilt|old|ent|un|een)\b/))){if(inR(/\b(yesterday|last|ago|in \d{4}|when i was)\b/))return "b1-1";return "a2-4"}
+  /* comparison */
+  if(has(["more","most","than","least","less","better","best","worse","worst","as","further","farther"])||W.some(function(w){return /^(\w{2,})(er|est)$/.test(w)&&W.some(function(v){return v!==w&&(v===w.replace(/(er|est)$/,"")||v===w.replace(/(ier|iest)$/,"y")||v==="more"||v==="most"||v===w.replace(/r$/,"")||v===w.replace(/st$/,""))})}))return "a2-3";
+  if(one&&qwtSame(g1,r1)&&(/(er|est)$/.test(g1)||/(er|est)$/.test(r1))&&!/(ever|over|never|after|water|other|under|teacher|number|paper|answer|summer|winter|letter|sister|brother|mother|father|dinner|computer|player|ever)$/.test(g1+" "+r1))return "a2-3";
+  if(one&&qwtSame(g1,r1)&&/s$/.test(g1)&&!/s$/.test(r1)&&/^(new|old|big|small|red|blue|black|white|green|ugly|nice|beautiful|expensive|cheap|long|short|tall)\b/.test(next||""))return "a2-6";
+  if(one&&["this","these","that","those"].indexOf(g1)>=0&&["this","these","that","those"].indexOf(r1)>=0)return "a1-4";
+  if(has(["very","really","too","absolutely","so","quite","extremely","totally","completely","pretty"])&&!has(["much","many"]))return "a2-3";
+  if(one&&(g1+"ly"===r1||r1+"ly"===g1||g1.replace(/y$/,"ily")===r1||(g1==="good"&&r1==="well")||(g1==="well"&&r1==="good")||(g1==="hardly"&&r1==="hard")||(g1==="fastly"&&r1==="fast")))return "a2-3";
+  if(one&&qwtSame(g1,r1)&&/(ed|ing)$/.test(g1)&&/(ed|ing)$/.test(r1))return "a2-1";
+  /* quantities and articles */
+  if(has(["few","little","enough"]))return "a2-3";
+  if(has(["many","much","some","any","lot","lots","no","none"]))return "a1-4";
+  if(has(["piece","pieces","bottle","bottles","slice","slices","glass","glasses","cup","cups","kilo","kilos","carton","cartons","can","cans","bar","bars","loaf","jar","packet"])&&inR(/\b(piece|pieces|bottle|bottles|slice|slices|glass|glasses|cup|cups|kilo|kilos|carton|cartons|cans|bar|bars|loaf|jar|packet)s? of\b/))return "a1-4";
+  var NOART=function(l){return l.filter(function(w){return ["a","an","the","some"].indexOf(w)<0}).join(" ")};if(has(["a","an","the"])&&dg.length<=2&&dr.length<=2&&NOART(dg)===NOART(dr))return "a1-4";
+  if(one&&(g1===r1+"s"||g1===r1+"es"||r1===g1+"s")&&inR(/\b(information|advice|news|furniture|homework|bread|money|luggage|baggage|water|rice|cotton|hair|food|music|work|traffic|weather|equipment|research|knowledge|evidence)\b/))return "a1-4";
+  if(one&&["children","people","men","women","feet","teeth","mice","child","person","man","woman","foot","tooth","mouse","knives","wives","lives"].indexOf(r1)>=0)return "a1-4";
+  if(dg.length===dr.length&&dg.some(function(w,k){var r=dr[k];return w!==r&&qwtSame(w,r)&&(QWT_IRR[r]||/ed$/.test(r))&&!QWT_IRR[w]&&!/ed$/.test(w)})&&!inR(/\b(have|has|'ve|had)\b/))return "a2-1";
+  if(inR(/\bif\b/)&&dg.length===dr.length&&dg.some(function(w,k){return w!==dr[k]&&qwtSame(w,dr[k])}))return "b1-3";
+  /* future */
+  if(has(["will","'ll","won't","going","i'll","you'll","we'll","they'll","he'll","she'll","it'll","gonna"]))return "a2-2";
+  /* can */
+  if(has(["can","can't","cannot","could","couldn't","able"]))return "a1-3";
+  /* past */
+  if(has(["did","didn't","was","wasn't","were","weren't","yesterday","ago","last"]))return "a2-1";
+  if(one&&qwtSame(g1,r1)&&(QWT_IRR[r1]||/ed$/.test(r1)||/ed$/.test(g1)||QWT_IRR[g1])&&!/s$/.test(r1)){if(inR(/\b(have|has|'ve|had)\b/))return "a2-4";return "a2-1"}
+  /* present continuous × simple */
+  if(dr.some(function(w){return /ing$/.test(w)})&&has(BE))return "a1-5";
+  if(one&&/ing$/.test(g1)&&qwtSame(g1,r1))return "a1-5";
+  /* present simple */
+  if(has(["do","does","don't","doesn't"])&&!dr.some(function(w){return BE.indexOf(w)>=0}))return "a1-2";
+  if(one&&(g1+"s"===r1||g1+"es"===r1||r1+"s"===g1||r1+"es"===g1||g1.replace(/y$/,"ies")===r1||g1==="have"&&r1==="has"||g1==="has"&&r1==="have"||g1==="gos"||g1==="haves"))return "a1-2";
+  /* there / be / it */
+  if(has(["there","they","their","they're"])&&inR(/\bthere (is|are|was|were|'s)\b|\bis there\b|\bare there\b/))return "a1-3";
+  if(has(BE)||(has(["have","has"])&&has(BE))){if(inR(/\bthere (is|are|isn't|aren't)\b|\b(is|are) there\b/))return "a1-3";
+    if(/^going to\b/.test(next)||/^\w+ going to\b/.test(next))return "a2-2";
+    if(/^(\w+ )?\w+ing\b/.test(next)&&!/^(going to bed|boring|interesting|amazing|exciting)/.test(next)){if(inR(/\b(tomorrow|tonight|next|this (weekend|evening|summer|morning|afternoon)|at \d|on (monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/))return "a2-2";return "a1-5"}
+    if(/\b(am|is|are|'m|'s|'re) \w+ing\b/.test(GS)&&!/\b(am|is|are|'m|'s|'re) \w+ing\b/.test(RS))return "a1-5";
+    return "a1-1"}
+  if(dr.indexOf("it")>=0&&dg.indexOf("it")<0||dr.some(function(w){return /^it('s)?$/.test(w)})&&!dg.some(function(w){return /^it/.test(w)}))return "a1-1";
+  /* pronouns and possessives */
+  if(has(["me","him","them","us"])&&has(["i","he","they","we","she","my","his","their","our"]))return "a1-5";
+  if(has(["my","mine","your","yours","his","her","hers","our","ours","their","theirs","its","whose"])||W.some(function(w){return /'s$/.test(w)&&w!=="it's"&&w!=="that's"&&w!=="there's"&&w!=="what's"})||(has(["of"])&&W.some(function(w){return /'s$/.test(w)})))return "a1-1";
+  if(has(["me","him","them","us","her","it","i","he","she","we","they","you"]))return "a1-5";
+  /* prepositions */
+  var TIME=/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening|night|weekend|o'clock|noon|midnight|january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring|autumn|christmas|birthday|\d{1,2}(:\d\d)?|\d{4}|the \d+(st|nd|rd|th)|weekends|holidays)\b/;
+  if(has(["by","on","in"])&&inR(/\b(car|bus|train|plane|foot|bike|taxi|boat|subway|metro|underground|tram|ferry)\b/))return "transport";
+  if(one&&["up","off","out","down","away","back","over"].indexOf(r1)>=0)return "b1-6";
+  if(has(["in","on","at","by"])&&/^(chance|mistake|time|purpose|accident|foot|the way|first|last|holiday|sale|fire|business|average|least|once|the end)\b/.test(next))return "b1-6";
+  if(has(["in","on","at"])&&one){var after=" "+b.slice(i,i+4).join(" ")+" ";if(TIME.test(after))return "a1-2";return "a1-3"}
+  var ADJ=["afraid","good","bad","interested","tired","proud","bored","keen","fond","scared","married","full","famous","similar","different","responsible","worried","excited","angry","jealous","aware","capable","sure","nervous","crazy","kind","nice","late","ready","used","sorry","happy","sick"];
+  var PREP=["of","for","to","with","about","from","at","in","on","into","by","since","during","until","after","before","without","towards","onto","across","through","under","over","near","inside","outside"],NOP=function(l){return l.filter(function(w){return PREP.indexOf(w)<0&&["a","an","the"].indexOf(w)<0}).join(" ")};
+  if(has(PREP)&&dg.length<=2&&dr.length<=2&&(one?PREP.indexOf(g1)>=0||PREP.indexOf(r1)>=0:NOP(dg)===NOP(dr))){if(ADJ.indexOf(prev)>=0||ADJ.indexOf(prev2)>=0)return "a2-1";if(W.every(function(w){return ["in","on","at","a","an","the"].indexOf(w)>=0})){var af=" "+b.slice(i,i+4).join(" ")+" ";return TIME.test(af)?"a1-2":"a1-3"}return "b1-6"}
+  if(has(["up","out","off","down","away","back","over","after"]))return "b1-6";
+  /* wear / put on / make / do */
+  var WEAR=["wear","wears","wearing","wore","worn","put","puts","putting","try","tries","trying","tried","dress","dressed","dresses"];if(one&&WEAR.indexOf(g1)>=0&&WEAR.indexOf(r1)>=0)return "a2-6";
+  var MD=["make","makes","made","making","do","does","did","doing","done"];if(one&&MD.indexOf(g1)>=0&&MD.indexOf(r1)>=0&&!qwtSame(g1,r1))return "a2-2";
+  /* word classes */
+  if(one&&!/(teen|ty|th)$/.test(g1+" "+r1)&&g1.length>3&&r1.length>3&&g1.slice(0,4)===r1.slice(0,4)&&/(tion|sion|ment|ness|ity|ful|less|ous|ive|al|ly|ize|ise|en|ance|ence|er|or|ist|ic|able|ible|y)$/.test(r1+" "+g1))return "c1-3";
+  return null}
+function qwFind(q,got,right){var RAW=qwSent(q,right),G=qwLow(qwSent(q,got)),R=qwLow(RAW);if(G===R){var c1=String(qwSent(q,got)).replace(/[^,]/g,""),c2=String(RAW).replace(/[^,]/g,"");if(c1!==c2&&/\b(who|which|where|whose|that)\b/i.test(RAW)&&mod("b2-1")&&GR["b2-1"])return {rule:"topic",kind:"g",id:"b2-1"};return null}var D=qwDiff(G,R);
   for(var i=0;i<QWRULES.length;i++){var r=QWRULES[i];try{var rr=r[2](G,R,D,RAW);if(rr){var t=(typeof rr==="string"?rr:r[1]).split(":");if(t[0]==="qw"&&!qwById(t[1]))continue;if(t[0]==="g"&&!(mod(t[1])&&GR[t[1]]))continue;return {rule:r[0],kind:t[0],id:t[1]}}}catch(e){}}
+  try{var tp=qwTopic(G,R);if(tp&&mod(tp)&&GR[tp])return {rule:"topic",kind:"g",id:tp}}catch(e){}
   return null}
 function qwDetect(q,got,right){var f=qwFind(q,got,right);return f&&f.kind==="qw"?f.id:null}
 var QWQUEUE=[];
