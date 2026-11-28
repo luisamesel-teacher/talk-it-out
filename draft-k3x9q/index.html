@@ -72,8 +72,8 @@ wvStart() 10979-10983 · wvGrp() 10984-10984 · uxWords() 10985-11009 · sitRem(
 betaApply() 11015-11145 · INPUT2 11146-11177 · LS 11178-11178 · LSPART 11179-11179 · LSKIND 11180-11180 · lsTgt() 11181-11181 · lsPlain() 11182-11182 · lsSteps() 11183-11192
 lsMem() 11193-11193 · lsSave() 11194-11194 · lesson() 11195-11197 · lsExit() 11198-11198 · lsTop() 11199-11202 · lsNeed() 11203-11203 · lsGo() 11204-11204 · lsDots() 11205-11209
 lsFoot() 11210-11214 · lsRefresh() 11215-11215 · lsRun() 11216-11220 · lsShow() 11221-11225 · lsDecorate() 11226-11230 · lsActDone() 11231-11233 · lsSit() 11234-11237 · lsConv() 11238-11238
-lsText() 11239-11241 · LSTYPE 11242-11242 · lsKey() 11243-11243 · lsQ() 11244-11251 · lsGr() 11252-11258 · lsExp() 11259-11267 · lsChecklist() 11268-11281 · lsEnd() 11282-11332
-start() 11333-11350
+lsText() 11239-11241 · LSTYPE 11242-11242 · lsKey() 11243-11243 · lsQ() 11244-11251 · lsGr() 11252-11258 · lsExp() 11259-11267 · lsChecklist() 11268-11281 · lsEnd() 11282-11370
+start() 11371-11388
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11328,6 +11328,44 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
   ["timewill","g:b1-3",function(G,R){return /\b(when|as soon as|until|before|after|by the time)\b[^,]* (will|'ll) \w+/.test(G)&&!/\b(when|as soon as|until|before|after|by the time)\b[^,]* (will|'ll) \w+/.test(R)}],
   ["incase","g:b1-3",function(G,R){return /\bif case\b|\bfor case\b/.test(G)&&/\bin case\b/.test(R)}],
   ["timepast","g:b1-3",function(G,R,D){var g=D.g.trim();return /(\bwill|'ll) /.test(R)&&/\b(when|as soon as|until|before|after) (i|you|he|she|it|we|they) \w+/.test(R)&&/^(\w+ed|got|came|left|went|arrived|took|saw|had)$/.test(g)&&!/\b(when|as soon as|until|before|after) (i|you|he|she|it|we|they) (\w+ed|got|came|left|went|took|saw|had)\b/.test(R)}]
+ );
+})();
+/* CUR-20 (28/11) · b1-5 finalidade e contraste */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+
+ /* 2 · b1-5 · finalidade e contraste */
+ addPt("b1-5",{t:"Purpose and contrast: to, so that, despite",
+  use:"Say why you do something with to + verb, in order to + verb (formal) or so that + subject + can/could. For contrast, use despite or in spite of + noun or -ing, and although + a full sentence.",
+  pt:"Finalidade (para): to + verbo (I went to the bakery to buy bread, nunca for to buy); in order to é mais formal; so that + sujeito + can/could. Contraste: despite / in spite of + substantivo ou -ing (nunca despite of); although + frase completa.",
+  form:[["Purpose","I study at night to practise. · I left early so that I could catch the bus."],["Formal purpose","in order to + verb · so as not to + verb"],["Contrast + noun / -ing","Despite the rain… · In spite of being tired…"],["Contrast + sentence","Although it was cold, we went out."]],
+  ex:["I'm saving money to buy a new bike.","She spoke slowly so that everyone could understand.","In spite of the traffic, we arrived on time.","Despite being nervous, he gave a great talk.","We left early so as not to miss the start."],
+  bad:["Despite of the rain, we went out.","Despite the rain, we went out."]},
+  [[["**Purpose** (why): **to + verb** or **so that + subject + can/could**.",["I went out **to buy** bread.","She spoke slowly **so that** we **could** understand."]],["**Despite / in spite of + noun or -ing**; **although + sentence**.",["**Despite** the rain, we went out.","**Although** it was raining, we went out."]]],
+   {tips:["Para + verbo = to + verb. Never for to.","Despite has no of. In spite of has of.","Despite + -ing: despite being tired. Although + subject + verb: although I was tired."],tl:[["Fui à padaria para comprar pão.","I went to the bakery to buy bread."],["Apesar da chuva, fomos ao parque.","Despite the rain, we went to the park."]],note:"Portuguese says para + verbo and apesar de + noun. English uses to + verb (no for) and despite + noun with no of: in spite of is the version with of."},
+   "TO + verb for purpose (no for). DESPITE + noun (no of).","to,in order to,so that,despite,in spite of,although",["para comprar|to buy","Apesar da chuva|Despite the rain"],undefined]);
+ qc("b1-5",[["I went to the bakery ___ buy bread.",["to","for to","for"]],["___ the rain, the match continued.",["Despite","Despite of","Although"]]]);
+ quiz("b1-5",[["I'm learning English ___ get a better job.",["to","for","for to"],"Purpose = to + verb: to get a better job (never for to)."],
+  ["She left early ___ she could catch the last bus.",["so that","for","to"],"so that + subject + can/could."],
+  ["___ the traffic, we arrived on time.",["Despite","Despite of","Although"],"Despite + noun, with no of (in spite of has of)."],
+  ["Despite ___ ill, she went to work.",["being","be","she was"],"Despite + -ing: despite being ill."],
+  ["We booked early ___ not to pay more.",["so as","for","to"],"Negative purpose: so as not to / in order not to."]]);
+ bk("b1-5","g",["I use an app ___ learn new words.|to|for|for to","In ___ of the noise, I slept well.|spite|despite|case"]);
+ zap("b1-6",["I came here for to study.|I came here to study."]);
+ zap("b1-7",["Despite of the cold, we swam.|Despite the cold, we swam."]);
+ zap("b2-1",["She moved to London for to work in a bank.|She moved to London to work in a bank."]);
+
+ QWRULES.push(
+  ["forto","g:b1-5",function(G,R){return /\bfor to \w+/.test(G)&&!/\bfor to\b/.test(R)}],
+  ["forverb","g:b1-5",function(G,R,D){return qwIs(D,["for"],["to"])&&/\bto (get|buy|learn|study|catch|pay|work|see|make|practise|practice|save|improve|meet|visit|find|keep)\b/.test(R)}],
+  ["sothat","g:b1-5",function(G,R){return /\bso that\b/.test(R)&&/\b(for|to) (i|you|he|she|it|we|they) (can|could|will|would)\b/.test(G)}],
+  ["despiteof","g:b1-5",function(G,R){return /\bdespite of\b/.test(G)&&!/\bdespite of\b/.test(R)}]
  );
 })();
 function start(d){
