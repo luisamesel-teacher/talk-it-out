@@ -69,11 +69,11 @@ supMode() 10887-10887 · supTx() 10888-10891 · supStr() 10892-11043 · ORD_RULE
 ORD_MOVED 11065-11065 · ordPrereq() 11066-11072 · GTOPICS 11073-11088 · GTABLE 11089-11094 · gTopicOf() 11095-11095 · gHubPoints() 11096-11096 · gHub() 11097-11124 · AUDMISS 11125-11125
 axX() 11126-11126 · axS() 11127-11127 · axQ() 11128-11128 · axF() 11129-11129 · axAdd() 11130-11130 · axRule() 11131-11251 · SITX 11252-11357 · sitMark() 11358-11358
 sitRead() 11359-11391 · sitWho() 11392-11396 · sitMe() 11397-11397 · sitCanTalk() 11398-11398 · sitPlayAll() 11399-11406 · uxModule() 11407-11422 · wvStart() 11423-11427 · wvGrp() 11428-11428
-uxWords() 11429-11453 · sitRem() 11454-11454 · BETA_ON 11455-11455 · BETA_OK 11456-11456 · BETA_HIDE 11457-11457 · betaPage() 11458-11458 · betaApply() 11459-11589 · INPUT2 11590-11824
-LS 11825-11825 · LSPART 11826-11826 · LSKIND 11827-11827 · lsTgt() 11828-11828 · lsPlain() 11829-11829 · lsSteps() 11830-11839 · lsMem() 11840-11840 · lsSave() 11841-11841
-lesson() 11842-11844 · lsExit() 11845-11845 · lsTop() 11846-11849 · lsNeed() 11850-11850 · lsGo() 11851-11851 · lsDots() 11852-11856 · lsFoot() 11857-11861 · lsRefresh() 11862-11862
-lsRun() 11863-11867 · lsShow() 11868-11872 · lsDecorate() 11873-11877 · lsActDone() 11878-11880 · lsSit() 11881-11884 · lsConv() 11885-11885 · lsText() 11886-11888 · LSTYPE 11889-11889
-lsKey() 11890-11890 · lsQ() 11891-11898 · lsGr() 11899-11905 · lsExp() 11906-11914 · lsChecklist() 11915-11928 · lsEnd() 11929-12223 · start() 12224-12241
+uxWords() 11429-11453 · sitRem() 11454-11454 · BETA_ON 11455-11455 · BETA_OK 11456-11456 · BETA_HIDE 11457-11457 · betaPage() 11458-11458 · betaApply() 11459-11589 · INPUT2 11590-11853
+LS 11854-11854 · LSPART 11855-11855 · LSKIND 11856-11856 · lsTgt() 11857-11857 · lsPlain() 11858-11858 · lsSteps() 11859-11868 · lsMem() 11869-11869 · lsSave() 11870-11870
+lesson() 11871-11873 · lsExit() 11874-11874 · lsTop() 11875-11878 · lsNeed() 11879-11879 · lsGo() 11880-11880 · lsDots() 11881-11885 · lsFoot() 11886-11890 · lsRefresh() 11891-11891
+lsRun() 11892-11896 · lsShow() 11897-11901 · lsDecorate() 11902-11906 · lsActDone() 11907-11909 · lsSit() 11910-11913 · lsConv() 11914-11914 · lsText() 11915-11917 · LSTYPE 11918-11918
+lsKey() 11919-11919 · lsQ() 11920-11927 · lsGr() 11928-11934 · lsExp() 11935-11943 · lsChecklist() 11944-11957 · lsEnd() 11958-12252 · start() 12253-12270
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11819,7 +11819,36 @@ var INPUT2={
   ["What is Ana's general opinion of the phone?",["Positive, with some small problems.","Very negative.","She doesn't use it any more."],"gist","Four stars: she likes it, with a few small problems. (Opinião boa, com detalhes.)"],
   ["“The battery lasts longer.” What does this mean?",["She charges the phone less often now.","The battery is bigger and heavier.","The battery is new."],"paraphrase","Lasts longer = dura mais, so she charges it less often."],
   ["Who should probably NOT buy this phone?",["Someone who wants a top camera.","Someone with little money.","Someone who wants a good battery."],"inference","“If you don't need the best camera, it's a great choice” — so not for camera lovers."],
-  ["Ana paid in cash.",["The text doesn't say","True","False"],"tfng","The review doesn't say how she paid. (O texto não diz.)"]]}
+  ["Ana paid in cash.",["The text doesn't say","True","False"],"tfng","The review doesn't say how she paid. (O texto não diz.)"]]},
+"a2-4":{who:"New friend",name:"Tom",
+ conv:[
+  ["them","Hi, I'm Tom. I love this music! **Have you ever been** to a concert of this band?","Oi, sou o Tom. Adoro essa música! Você já foi a um show dessa banda?"],
+  ["me","Yes, **I have**! **I've seen** them twice in São Paulo.","Já! Vi duas vezes em São Paulo."],
+  ["them","Lucky you! **I've never seen** them live. **Have you tried** the food here?","Que sorte! Nunca vi ao vivo. Você já provou a comida daqui?"],
+  ["me","Not yet. **I've just arrived**. Is it good?","Ainda não. Acabei de chegar. É boa?"],
+  ["them","It's amazing. **Have you ever eaten** Indian food?","É incrível. Você já comeu comida indiana?"],
+  ["me","No, **I haven't**. But I love spicy food, so let's try it!","Não. Mas adoro comida apimentada, então vamos provar!"],
+  ["them","Great. By the way, **could you tell me** where the bathroom is?","Ótimo. Aliás, você poderia me dizer onde fica o banheiro?"],
+  ["me","Sure, it's upstairs, on the left. **I've been** here before.","Claro, fica lá em cima, à esquerda. Já estive aqui antes."],
+  ["them","Thanks! So, do you live in London?","Valeu! E você mora em Londres?"],
+  ["me","Yes, I moved here in March. **I've already made** some friends, but **I haven't visited** many places yet.","Sim, me mudei pra cá em março. Já fiz alguns amigos, mas ainda não visitei muitos lugares."],
+  ["them","**Have you been** to the museums? They're free.","Você já foi aos museus? São de graça."],
+  ["me","Really? I didn't know! **Could you send me** the names?","Sério? Eu não sabia! Você poderia me mandar os nomes?"],
+  ["them","Of course. And **would you like to** come to a quiz night next week?","Claro. E você gostaria de ir a uma noite de quiz semana que vem?"],
+  ["me","I'd love to! **I've never been** to one.","Adoraria! Nunca fui a uma."]],
+ convQs:[
+  ["What is the conversation about?",["Two people getting to know each other at a party.","Two old friends planning a concert.","A problem with the food at a restaurant."],"gist","They meet at a party and talk about their experiences. (Eles se conhecem na festa.)"],
+  ["Ana says “I've just arrived”. What does she mean?",["She came to the party a few minutes ago.","She arrived in London today.","She is leaving soon."],"paraphrase","Just = agora há pouco: she came to the party a short time ago."],
+  ["How does Ana feel about the museums?",["Surprised and happy to know about them.","Bored by them.","Angry that they are expensive."],"feeling","“Really? I didn't know!” — she is surprised, and she asks for the names. (Ela gostou de saber.)"],
+  ["What can we guess about Ana's life in London?",["She hasn't had time to explore the city much.","She was born in London.","She doesn't have any friends there."],"inference","She moved in March and hasn't visited many places yet. (Ainda está conhecendo a cidade.)"]],
+ text:{genre:"Blog post",title:"✍️ My new life in London",
+  body:"Hi everyone! I moved to London in March, and **I've learned** a lot! **I've taken** the Tube every day, **I've tried** fish and chips (not my favourite) and **I've made** friends from five different countries. But **I haven't seen** snow yet, and **I've never been** to a football match here. My English **has improved**, but I still get nervous on the phone. Next month my parents are coming to visit. They **have never travelled** abroad before, so I'm a bit worried… and very excited!",
+  pt:"Oi, pessoal! Me mudei para Londres em março e aprendi muita coisa! Peguei o metrô todo dia, provei fish and chips (não é meu favorito) e fiz amigos de cinco países diferentes. Mas ainda não vi neve e nunca fui a um jogo de futebol aqui. Meu inglês melhorou, mas ainda fico nervosa no telefone. Mês que vem meus pais vêm me visitar. Eles nunca viajaram para fora do país, então estou um pouco preocupada… e muito animada!"},
+ textQs:[
+  ["What is the post mainly about?",["What the writer has experienced in a new city.","A football match in London.","How to make fish and chips."],"gist","She tells her experiences after three months. (Experiências na cidade nova.)"],
+  ["What does she think of fish and chips?",["It was OK, but she prefers other food.","It is her favourite food.","She has never tried it."],"paraphrase","“Not my favourite” = ela provou, mas não amou."],
+  ["Why is she a bit worried about her parents' visit?",["It will be their first trip to another country.","They don't like London.","She has no time for them."],"inference","They have never travelled abroad before. (Será a primeira viagem deles.)"],
+  ["She speaks English perfectly now.",["False","True","The text doesn't say"],"tfng","Her English has improved, but she still gets nervous on the phone. (Não é perfeito.)"]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
