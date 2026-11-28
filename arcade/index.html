@@ -69,10 +69,10 @@ ordNeed() 10620-10620 · ORD_MOVED 10621-10621 · ordPrereq() 10622-10628 · GTO
 AUDMISS 10681-10681 · axX() 10682-10682 · axS() 10683-10683 · axQ() 10684-10684 · axF() 10685-10685 · axAdd() 10686-10686 · axRule() 10687-10807 · SITX 10808-10913
 sitMark() 10914-10914 · sitRead() 10915-10947 · sitWho() 10948-10952 · sitMe() 10953-10953 · sitCanTalk() 10954-10954 · sitPlayAll() 10955-10962 · uxModule() 10963-10978 · wvStart() 10979-10983
 wvGrp() 10984-10984 · uxWords() 10985-11009 · sitRem() 11010-11010 · BETA_ON 11011-11011 · BETA_OK 11012-11012 · BETA_HIDE 11013-11013 · betaPage() 11014-11014 · betaApply() 11015-11145
-INPUT2 11146-11177 · LS 11178-11178 · LSPART 11179-11179 · LSKIND 11180-11180 · lsTgt() 11181-11181 · lsPlain() 11182-11182 · lsSteps() 11183-11192 · lsMem() 11193-11193
-lsSave() 11194-11194 · lesson() 11195-11197 · lsExit() 11198-11198 · lsTop() 11199-11202 · lsNeed() 11203-11203 · lsGo() 11204-11204 · lsDots() 11205-11209 · lsFoot() 11210-11214
-lsRefresh() 11215-11215 · lsRun() 11216-11220 · lsShow() 11221-11225 · lsDecorate() 11226-11230 · lsActDone() 11231-11233 · lsSit() 11234-11237 · lsConv() 11238-11238 · lsText() 11239-11241
-LSTYPE 11242-11242 · lsKey() 11243-11243 · lsQ() 11244-11251 · lsGr() 11252-11258 · lsExp() 11259-11267 · lsChecklist() 11268-11281 · lsEnd() 11282-11577 · start() 11578-11588
+INPUT2 11146-11206 · LS 11207-11207 · LSPART 11208-11208 · LSKIND 11209-11209 · lsTgt() 11210-11210 · lsPlain() 11211-11211 · lsSteps() 11212-11221 · lsMem() 11222-11222
+lsSave() 11223-11223 · lesson() 11224-11226 · lsExit() 11227-11227 · lsTop() 11228-11231 · lsNeed() 11232-11232 · lsGo() 11233-11233 · lsDots() 11234-11238 · lsFoot() 11239-11243
+lsRefresh() 11244-11244 · lsRun() 11245-11249 · lsShow() 11250-11254 · lsDecorate() 11255-11259 · lsActDone() 11260-11262 · lsSit() 11263-11266 · lsConv() 11267-11267 · lsText() 11268-11270
+LSTYPE 11271-11271 · lsKey() 11272-11272 · lsQ() 11273-11280 · lsGr() 11281-11287 · lsExp() 11288-11296 · lsChecklist() 11297-11310 · lsEnd() 11311-11606 · start() 11607-11617
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11172,7 +11172,36 @@ var INPUT2={
  textQs:[
   ["What is this text?",["Ana introduces herself and her family.","Ana's teacher writes about Bia.","A list of jobs in Recife."],"gist","É um perfil: a Ana fala dela e da família."],
   ["Leo is…",["Bia's dad.","Ana's son.","a nurse."],"inference","Leo é marido da Ana, e a Bia é filha deles: então ele é o pai da Bia."],
-  ["Bia speaks English.",["The text doesn't say","True","False"],"tfng","O texto não fala nada sobre o inglês da Bia."]]}
+  ["Bia speaks English.",["The text doesn't say","True","False"],"tfng","O texto não fala nada sobre o inglês da Bia."]]},
+"a1-2":{who:"Flatmate",name:"Sam",
+ conv:[
+  ["them", "So, Ana, tell me about your day. What time **do you get up**?", "Então, Ana, me conta do seu dia. Que horas você acorda?"],
+  ["me", "**I get up at** half past six. **I start** work **at** eight.", "Eu acordo às seis e meia. Começo a trabalhar às oito."],
+  ["them", "Wow, that's early! **Do you have** breakfast at home?", "Nossa, é cedo! Você toma café da manhã em casa?"],
+  ["me", "Yes, **I do**. **I usually have** coffee and toast. And you?", "Sim. Normalmente tomo café e como torrada. E você?"],
+  ["them", "Me? **I never have** breakfast. **I'm always** late!", "Eu? Nunca tomo café da manhã. Estou sempre atrasado!"],
+  ["me", "Ha ha! What time **do you start** work?", "Haha! Que horas você começa a trabalhar?"],
+  ["them", "**I work** from home, so **I start at** ten. **I like working** in my pyjamas!", "Trabalho de casa, então começo às dez. Gosto de trabalhar de pijama!"],
+  ["me", "Lucky you! **I don't work** from home. **I go** by bus.", "Que sorte! Eu não trabalho de casa. Vou de ônibus."],
+  ["them", "**Does the bus take** a long time?", "O ônibus demora muito?"],
+  ["me", "About forty minutes. **I listen to** music on the way.", "Uns quarenta minutos. Escuto música no caminho."],
+  ["them", "Nice. Oh, and my sister **visits** me **on** Sundays. **She cooks** amazing lasagne!", "Legal. Ah, e minha irmã me visita aos domingos. Ela faz uma lasanha incrível!"],
+  ["me", "Sounds delicious! **I love cooking** too.", "Parece delicioso! Eu também adoro cozinhar."],
+  ["them", "Great! What **do you do on** weekends?", "Ótimo! O que você faz nos fins de semana?"],
+  ["me", "**I sometimes go** to the beach, and **I always call** my mum **on** Sunday evenings.", "Às vezes vou à praia, e sempre ligo para a minha mãe no domingo à noite."],
+  ["them", "That's sweet. Welcome home, Ana!", "Que fofo. Bem-vinda à sua casa, Ana!"],
+  ["me", "Thanks, Sam. See you tomorrow… early!", "Obrigada, Sam. Até amanhã… cedo!"]],
+ convQs:[
+  ["What are Sam and Ana doing?", ["Getting to know each other's daily habits.", "Planning a trip to the beach.", "Cooking lasagne together."], "gist", "Eles estão se conhecendo: um conta ao outro a rotina."],
+  ["Why does Ana say “Lucky you!”?", ["She thinks working from home is a nice thing.", "She works in her pyjamas too.", "She doesn't like Sam."], "inference", "“Lucky you!” = que sorte a sua! Ela acha bom trabalhar de casa (ela precisa pegar ônibus)."],
+  ["Sam's sister lives in the flat.", ["False", "True", "The text doesn't say"], "tfng", "Falso: ela visita o Sam aos domingos. Quem visita não mora lá."]],
+ text:{genre:"Blog post",title:"☀️ A day in my life · Marcos, bus driver",
+  body:"**I'm** Marcos and **I'm** a bus driver in São Paulo. **I get up at** 4:30 — yes, really! **I have** a quick coffee and **I start** work **at** 5:30. **I usually finish at** two. In the afternoon **I pick up** my son from school and **we often play** football in the park. **He loves playing**! **I never go** to bed late: **I'm always** in bed **at** nine. **On** Saturdays **I don't work**. **I sleep** until eight — that's late for me! 😄",
+  pt:"Eu sou o Marcos e sou motorista de ônibus em São Paulo. Acordo às 4h30, sim, é verdade! Tomo um café rápido e começo a trabalhar às 5h30. Normalmente termino às duas. À tarde, busco meu filho na escola e muitas vezes jogamos futebol no parque. Ele adora jogar! Nunca vou dormir tarde: estou sempre na cama às nove. Aos sábados não trabalho. Durmo até as oito, que é tarde para mim!"},
+ textQs:[
+  ["What is this post about?", ["Marcos describes a normal day.", "Marcos teaches his son to drive.", "A football match on TV."], "gist", "É um post sobre a rotina do Marcos, do começo ao fim do dia."],
+  ["“I never go to bed late” means…", ["He goes to sleep early.", "He sleeps until eight every day.", "He goes to bed at 4:30."], "paraphrase", "never late = nunca tarde: ele dorme cedo (às nove)."],
+  ["On Saturdays, Marcos gets up…", ["later than on work days.", "at 4:30, as usual.", "at nine in the evening."], "inference", "Aos sábados ele dorme até as oito, bem mais tarde que nos dias de trabalho (4h30)."]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
