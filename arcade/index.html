@@ -72,7 +72,7 @@ wvGrp() 10982-10982 · uxWords() 10983-11007 · sitRem() 11008-11008 · BETA_ON 
 INPUT2 11144-11175 · LS 11176-11176 · LSPART 11177-11177 · LSKIND 11178-11178 · lsTgt() 11179-11179 · lsPlain() 11180-11180 · lsSteps() 11181-11190 · lsMem() 11191-11191
 lsSave() 11192-11192 · lesson() 11193-11195 · lsExit() 11196-11196 · lsTop() 11197-11200 · lsNeed() 11201-11201 · lsGo() 11202-11202 · lsDots() 11203-11207 · lsFoot() 11208-11212
 lsRefresh() 11213-11213 · lsRun() 11214-11218 · lsShow() 11219-11223 · lsDecorate() 11224-11228 · lsActDone() 11229-11231 · lsSit() 11232-11235 · lsConv() 11236-11236 · lsText() 11237-11239
-LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11438 · start() 11439-11449
+LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11470 · start() 11471-11481
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11434,6 +11434,38 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
   ["modalpass","g:b1-4",function(G,R){var re=/\b(can|could|must|should|will|might|may)(n't)? be (\w+)\b/,a=R.match(re),b=G.match(re);return !!(a&&b&&a[3]!==b[3]&&/(ed|en|wn|ne|t|ght|ung)$/.test(a[3])&&!/(ed|en|wn|ne|ght|ung)$/.test(b[3]))}],
   ["getpass","g:b1-4",function(G,R){return /\bgot \w+(ed|en)\b/.test(R)&&/\b(was|is|has|have) (get|got)\b/.test(G)}],
   ["hadcut","g:b1-4",function(G,R){var re=/\b(had|have|has|having) (my|his|her|our|their|the|your) \w+ (cut|repaired|fixed|painted|cleaned|checked|done)\b/;return re.test(R)&&!re.test(G)}]
+ );
+})();
+/* CUR-20 (28/11) · b2-2 past perfect continuous */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+
+ /* 5a · b2-2 · past perfect continuous */
+ addPt("b2-2",{t:"Past perfect continuous: I'd been waiting for hours",
+  use:"Use had been + -ing for an action that continued up to a moment in the past. It often explains a result: I was tired because I'd been working all day.",
+  pt:"Past perfect continuous = had been + -ing: uma ação que vinha acontecendo até um momento do passado (eu estava esperando havia horas quando…). Muitas vezes explica um resultado: estava cansado porque tinha trabalhado o dia todo.",
+  form:[["Form","had been + verb-ing"],["Up to a past moment","We'd been waiting for two hours when the flight was cancelled."],["Cause of a past result","Her eyes were red. She'd been crying."],["How long","How long had you been living there when you met him?"]],
+  ex:["I'd been driving for six hours, so I stopped for a coffee.","The ground was wet. It had been raining all night.","They'd been arguing before we arrived.","How long had she been studying English before the trip?"],
+  bad:["I was waiting since two hours when they called.","I'd been waiting for two hours when they called."]},
+  [[["**had been + -ing**: an action that continued **up to** a past moment.",["We'**d been waiting** for hours when the flight was cancelled."]],["It explains a **past result**.",["The ground was wet. It **had been raining**."]]],
+   {tips:["For + period: I'd been waiting for two hours (not since two hours).","Use it for a longer action before another past event.","Verbs like know, have (possess) and like stay in the past perfect simple: I'd known him for years."],tl:[["Eu estava esperando havia duas horas quando eles ligaram.","I'd been waiting for two hours when they called."],["O chão estava molhado. Tinha chovido a noite toda.","The ground was wet. It had been raining all night."]],note:"Portuguese uses the imperfeito with havia (estava esperando havia duas horas). English needs had been + -ing, and the time takes for, not since."},
+   "HAD BEEN + -ing: a long action before a past moment.","had been,-ing,for,before,when",["estava esperando havia duas horas|'d been waiting for two hours","Tinha chovido a noite toda|had been raining all night"],undefined]);
+ qc("b2-2",[["When we arrived, they ___ for an hour.",["had been waiting","have been waiting","were waiting since"]],["Her eyes were red. She ___.",["had been crying","has been crying","cried since"]]]);
+ quiz("b2-2",[["By the time the plane took off, we ___ for three hours.",["had been waiting","have been waiting","were waiting since"],"A long action up to a past moment → had been + -ing."],
+  ["The streets were wet because it ___ all night.",["had been raining","has been raining","is raining"],"Cause of a past result → had been raining."],
+  ["I'd been working there ___ five years when I quit.",["for","since","during"],"Period of time → for (not since)."],
+  ["How long ___ you been living in Lisbon when you met her?",["had","have","did"],"Past perfect continuous question: How long had you been…?"]]);
+ bk("b2-2","g",["She was exhausted because she ___ all day.|had been running|has been running|runs","They ___ for ages when the bus finally came.|had been waiting|have waited|are waiting"]);
+ zap("c1-1",["I was living there since five years when we met.|I'd been living there for five years when we met."]);
+
+ QWRULES.push(
+  ["ppcont2","g:b2-2",function(G,R){var re=/(\bhad|'d)( \w+)? been \w+ing\b/;return re.test(R)&&!re.test(G)}]
  );
 })();
 function start(d){
