@@ -69,10 +69,10 @@ ordNeed() 10898-10898 · ORD_MOVED 10899-10899 · ordPrereq() 10900-10906 · GTO
 AUDMISS 10959-10959 · axX() 10960-10960 · axS() 10961-10961 · axQ() 10962-10962 · axF() 10963-10963 · axAdd() 10964-10964 · axRule() 10965-11085 · SITX 11086-11191
 sitMark() 11192-11192 · sitRead() 11193-11225 · sitWho() 11226-11230 · sitMe() 11231-11231 · sitCanTalk() 11232-11232 · sitPlayAll() 11233-11240 · uxModule() 11241-11256 · wvStart() 11257-11261
 wvGrp() 11262-11262 · uxWords() 11263-11287 · sitRem() 11288-11288 · BETA_ON 11289-11289 · BETA_OK 11290-11290 · BETA_HIDE 11291-11291 · betaPage() 11292-11292 · betaApply() 11293-11423
-INPUT2 11424-11513 · LS 11514-11514 · LSPART 11515-11515 · LSKIND 11516-11516 · lsTgt() 11517-11517 · lsPlain() 11518-11518 · lsSteps() 11519-11528 · lsMem() 11529-11529
-lsSave() 11530-11530 · lesson() 11531-11533 · lsExit() 11534-11534 · lsTop() 11535-11538 · lsNeed() 11539-11539 · lsGo() 11540-11540 · lsDots() 11541-11545 · lsFoot() 11546-11550
-lsRefresh() 11551-11551 · lsRun() 11552-11556 · lsShow() 11557-11561 · lsDecorate() 11562-11566 · lsActDone() 11567-11569 · lsSit() 11570-11573 · lsConv() 11574-11574 · lsText() 11575-11577
-LSTYPE 11578-11578 · lsKey() 11579-11579 · lsQ() 11580-11587 · lsGr() 11588-11594 · lsExp() 11595-11603 · lsChecklist() 11604-11617 · lsEnd() 11618-11913 · start() 11914-11924
+INPUT2 11424-11542 · LS 11543-11543 · LSPART 11544-11544 · LSKIND 11545-11545 · lsTgt() 11546-11546 · lsPlain() 11547-11547 · lsSteps() 11548-11557 · lsMem() 11558-11558
+lsSave() 11559-11559 · lesson() 11560-11562 · lsExit() 11563-11563 · lsTop() 11564-11567 · lsNeed() 11568-11568 · lsGo() 11569-11569 · lsDots() 11570-11574 · lsFoot() 11575-11579
+lsRefresh() 11580-11580 · lsRun() 11581-11585 · lsShow() 11586-11590 · lsDecorate() 11591-11595 · lsActDone() 11596-11598 · lsSit() 11599-11602 · lsConv() 11603-11603 · lsText() 11604-11606
+LSTYPE 11607-11607 · lsKey() 11608-11608 · lsQ() 11609-11616 · lsGr() 11617-11623 · lsExp() 11624-11632 · lsChecklist() 11633-11646 · lsEnd() 11647-11942 · start() 11943-11953
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11508,7 +11508,36 @@ var INPUT2={
  textQs:[
   ["Who is this text for?", ["People who are staying at the hotel.", "People who work at the pharmacy.", "Bus drivers on Main Street."], "gist", "É um guia para os hóspedes: o que há perto do hotel."],
   ["Where can guests buy medicine?", ["Near the station.", "Opposite the hotel.", "At reception."], "inference", "Não há farmácia na rua do hotel; a mais perto fica na estação."],
-  ["The hotel has a swimming pool.", ["The text doesn't say", "True", "False"], "tfng", "O texto não fala de piscina."]]}
+  ["The hotel has a swimming pool.", ["The text doesn't say", "True", "False"], "tfng", "O texto não fala de piscina."]]},
+"a1-4":{who:"Waiter",name:"Tom",
+ conv:[
+  ["them", "Hi there! **Would you like** a table for one?", "Olá! Gostaria de uma mesa para um?"],
+  ["me", "Yes, please. **Can I have** the menu?", "Sim, por favor. Pode me dar o cardápio?"],
+  ["them", "Sure, here you are. **Would you like** something to drink?", "Claro, aqui está. Gostaria de algo para beber?"],
+  ["me", "**I'd like** a glass of orange juice, please.", "Eu queria um copo de suco de laranja, por favor."],
+  ["them", "Sorry, we don't have **any** orange juice today. We have **some** apple juice.", "Desculpe, hoje não temos suco de laranja. Temos suco de maçã."],
+  ["me", "OK, apple juice is fine. And **a** cheese sandwich, please.", "Tudo bem, suco de maçã está ótimo. E um sanduíche de queijo, por favor."],
+  ["them", "**Would you like** **some** chips with that?", "Quer batata frita junto?"],
+  ["me", "No, thanks. Hmm… **Is there any** cake?", "Não, obrigada. Hmm… Tem bolo?"],
+  ["them", "Yes, **there's** chocolate cake. It's homemade!", "Sim, tem bolo de chocolate. É caseiro!"],
+  ["me", "Yum! **A piece of** chocolate cake, then.", "Hum! Uma fatia de bolo de chocolate, então."],
+  ["them", "Great choice. Anything else?", "Ótima escolha. Mais alguma coisa?"],
+  ["me", "No, that's all. **How much is it**?", "Não, é só isso. Quanto é?"],
+  ["them", "That's twelve fifty, please.", "São doze e cinquenta, por favor."],
+  ["me", "**Can I** pay by card?", "Posso pagar com cartão?"],
+  ["them", "Of course. Here's **the** card machine.", "Claro. Aqui está a maquininha."],
+  ["me", "Thank you! **The** cake looks amazing.", "Obrigada! O bolo parece incrível."]],
+ convQs:[
+  ["Where does the conversation happen?", ["In a place where you eat and drink.", "In a juice factory.", "At a bank."], "gist", "Um garçom (waiter) atende uma cliente: é um café ou restaurante."],
+  ["Why does the customer have apple juice?", ["Her first choice isn't available.", "She doesn't like orange juice.", "Apple juice is cheaper."], "inference", "Ela pediu suco de laranja, mas não tinha: então aceitou o de maçã."],
+  ["The customer has chips with her sandwich.", ["False", "True", "The text doesn't say"], "tfng", "Falso: ela diz “No, thanks” para as batatas."]],
+ text:{genre:"Text message",title:"📱 Message from Mum",
+  body:"Hi love! Can you go to the supermarket after school? We need **some** bread, **a bag of** rice and six eggs. **There isn't any** milk, so get two bottles, please. We don't need **any** apples — **there are** lots in the kitchen. Oh, and **some** cheese for **the** pizza tonight! **The** money is on **the** table. Thanks! ❤️ Mum",
+  pt:"Oi, querido(a)! Você pode ir ao supermercado depois da escola? Precisamos de pão, um pacote de arroz e seis ovos. Não tem leite, então compra duas garrafas, por favor. Não precisamos de maçãs, tem um monte na cozinha. Ah, e queijo para a pizza de hoje à noite! O dinheiro está na mesa. Obrigada! Mãe"},
+ textQs:[
+  ["Why does Mum send this message?", ["She wants someone to do the shopping.", "She is at the supermarket now.", "She wants to make a cake."], "gist", "Ela pede para alguém fazer as compras depois da escola."],
+  ["What will the family probably eat tonight?", ["Something Italian with cheese on top.", "Rice and eggs.", "Apple pie."], "inference", "Ela pede queijo “for the pizza tonight”: o jantar é pizza."],
+  ["There is no fruit at home.", ["False", "True", "The text doesn't say"], "tfng", "Falso: tem muitas maçãs na cozinha (“lots in the kitchen”)."]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
