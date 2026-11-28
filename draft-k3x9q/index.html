@@ -69,11 +69,11 @@ supMode() 10886-10886 · supTx() 10887-10890 · supStr() 10891-11042 · ORD_RULE
 ORD_MOVED 11064-11064 · ordPrereq() 11065-11071 · GTOPICS 11072-11087 · GTABLE 11088-11093 · gTopicOf() 11094-11094 · gHubPoints() 11095-11095 · gHub() 11096-11123 · AUDMISS 11124-11124
 axX() 11125-11125 · axS() 11126-11126 · axQ() 11127-11127 · axF() 11128-11128 · axAdd() 11129-11129 · axRule() 11130-11250 · SITX 11251-11356 · sitMark() 11357-11357
 sitRead() 11358-11390 · sitWho() 11391-11395 · sitMe() 11396-11396 · sitCanTalk() 11397-11397 · sitPlayAll() 11398-11405 · uxModule() 11406-11421 · wvStart() 11422-11426 · wvGrp() 11427-11427
-uxWords() 11428-11452 · sitRem() 11453-11453 · BETA_ON 11454-11454 · BETA_OK 11455-11455 · BETA_HIDE 11456-11456 · betaPage() 11457-11457 · betaApply() 11458-11588 · INPUT2 11589-11765
-LS 11766-11766 · LSPART 11767-11767 · LSKIND 11768-11768 · lsTgt() 11769-11769 · lsPlain() 11770-11770 · lsSteps() 11771-11780 · lsMem() 11781-11781 · lsSave() 11782-11782
-lesson() 11783-11785 · lsExit() 11786-11786 · lsTop() 11787-11790 · lsNeed() 11791-11791 · lsGo() 11792-11792 · lsDots() 11793-11797 · lsFoot() 11798-11802 · lsRefresh() 11803-11803
-lsRun() 11804-11808 · lsShow() 11809-11813 · lsDecorate() 11814-11818 · lsActDone() 11819-11821 · lsSit() 11822-11825 · lsConv() 11826-11826 · lsText() 11827-11829 · LSTYPE 11830-11830
-lsKey() 11831-11831 · lsQ() 11832-11839 · lsGr() 11840-11846 · lsExp() 11847-11855 · lsChecklist() 11856-11869 · lsEnd() 11870-12164 · start() 12165-12182
+uxWords() 11428-11452 · sitRem() 11453-11453 · BETA_ON 11454-11454 · BETA_OK 11455-11455 · BETA_HIDE 11456-11456 · betaPage() 11457-11457 · betaApply() 11458-11588 · INPUT2 11589-11794
+LS 11795-11795 · LSPART 11796-11796 · LSKIND 11797-11797 · lsTgt() 11798-11798 · lsPlain() 11799-11799 · lsSteps() 11800-11809 · lsMem() 11810-11810 · lsSave() 11811-11811
+lesson() 11812-11814 · lsExit() 11815-11815 · lsTop() 11816-11819 · lsNeed() 11820-11820 · lsGo() 11821-11821 · lsDots() 11822-11826 · lsFoot() 11827-11831 · lsRefresh() 11832-11832
+lsRun() 11833-11837 · lsShow() 11838-11842 · lsDecorate() 11843-11847 · lsActDone() 11848-11850 · lsSit() 11851-11854 · lsConv() 11855-11855 · lsText() 11856-11858 · LSTYPE 11859-11859
+lsKey() 11860-11860 · lsQ() 11861-11868 · lsGr() 11869-11875 · lsExp() 11876-11884 · lsChecklist() 11885-11898 · lsEnd() 11899-12193 · start() 12194-12211
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -1358,7 +1358,7 @@ body.lsn-on #app .mem.fit .mc{height:auto;aspect-ratio:1.25}
 /* QA-09 (28/11) */
 .bossbox .bosspic{min-width:110px;width:100%}
 @media (max-width:480px){.bossbox .bosspic{max-width:140px}}
-@media (max-width:700px){body[data-page="game"] #app{padding-bottom:88px}body[data-page="game"] .repfab{top:auto;bottom:96px;transform:rotate(-90deg)}
+@media (max-width:700px){body[data-page="game"] .pausebtn{position:static;display:block;margin:14px 0 0 auto;box-shadow:none}body[data-page="game"] .repfab{display:none}
   body[data-page="game"] .gtop .diff .lvpill small{font-size:8px;letter-spacing:-.02em;overflow:visible;text-overflow:clip}
   .gpick .lvpill{min-width:0}.gpick .lvpill small{font-size:9px;letter-spacing:-.02em;white-space:nowrap}}
 .lsn-meta small{font-size:13px}
@@ -3742,6 +3742,7 @@ function gPause(){
   if(GP.ov||GP.sb||!cur||!GAMES[cur.k])return;var m=mod(cur.m),k=cur.k,ui=cur.ui;gHold();
   gOverlay(h("div",{class:"gbox"},h("h2",{class:"pausedh"},h("span",{"aria-hidden":"true"},"⏸"),"Paused"),
     h("ol",{class:"ghow small"},HOW[k](lvOf(m,k)).map(function(s){return h("li",null,h("span",{class:"e","aria-hidden":"true"},s[0]),h("span",null,s[1]))})),
+    typeof repOpen==="function"&&REPORT_ON&&!window.NINTH?h("p",{style:"margin:6px 0 0"},h("button",{type:"button",class:"link",onclick:function(){gClose();repOpen()}},"🐞 Report a problem")):null,
     h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},"← Quit game"),h("button",{class:"btn ghost",onclick:function(){gRestart(m,k)}},"↻ Restart"),h("button",{class:"btn big",onclick:function(){if(TURNG.indexOf(k)>=0){gClose();gGo()}else gCount(3,ui)}},"▶ RESUME"))));
 }
 window.addEventListener("keydown",function(e){
@@ -11760,7 +11761,36 @@ var INPUT2={
   ["What is the diary mainly about?",["A conversation that changed a bad morning.","A trip by plane.","A problem at the bakery."],"gist","The rain was bad, but the talk with the pilot made the day good. (A conversa mudou o dia.)"],
   ["Why did the writer stop under a tree?",["She had nothing to keep her dry.","She wanted to meet the pilot.","The bakery was closed."],"paraphrase","She didn't have an umbrella. (Ela não tinha guarda-chuva.)"],
   ["The writer bought bread that morning.",["The text doesn't say","True","False"],"tfng","She was walking to the bakery, but the text doesn't say she bought bread. (O texto não diz.)"],
-  ["Why did she get home late?",["She enjoyed talking to the man.","She was waiting for a plane.","The bakery was far away."],"inference","They talked for half an hour, and it was interesting. (Ela ficou conversando.)"]]}
+  ["Why did she get home late?",["She enjoyed talking to the man.","She was waiting for a plane.","The bakery was far away."],"inference","They talked for half an hour, and it was interesting. (Ela ficou conversando.)"]]},
+"a2-2":{who:"Friend",name:"Jake",
+ conv:[
+  ["them","OK, Ana, our trip to Paraty is in two weeks! **What are we going to do** first?","Então, Ana, nossa viagem para Paraty é daqui a duas semanas! O que a gente vai fazer primeiro?"],
+  ["me","**I'm going to book** the hotel tonight. I found a nice one near the beach.","Vou reservar o hotel hoje à noite. Achei um bom perto da praia."],
+  ["them","Great. And the bus? **I'll check** the times now.","Ótimo. E o ônibus? Vou ver os horários agora."],
+  ["me","Thanks! **We're leaving** on Friday morning, right?","Obrigada! A gente sai sexta de manhã, né?"],
+  ["them","Yes. **The bus leaves** at seven. Oh no, look at the sky… **it's going to rain**!","Sim. O ônibus sai às sete. Ah, não, olha o céu… vai chover!"],
+  ["me","Don't worry. **It won't rain** in two weeks! It's sunny there in May.","Não se preocupa. Não vai chover daqui a duas semanas! Lá faz sol em maio."],
+  ["them","Ha, you're right. Do you have a big suitcase? I don't.","Ha, você tem razão. Você tem uma mala grande? Eu não tenho."],
+  ["me","No problem, **I'll lend** you mine. I have two.","Sem problema, eu te empresto a minha. Tenho duas."],
+  ["them","You're the best! **I'll make** dinner for you on Saturday, then.","Você é demais! Então eu faço o jantar pra você no sábado."],
+  ["me","Deal! But first I need to **do** my homework and **make** a list.","Combinado! Mas antes preciso fazer meu dever de casa e fazer uma lista."],
+  ["them","A list? For a weekend?","Uma lista? Para um fim de semana?"],
+  ["me","Yes! **I'm going to take** my camera, sunscreen and a good book.","Sim! Vou levar minha câmera, protetor solar e um bom livro."],
+  ["them","OK, OK. **I promise I won't forget** my phone charger this time.","Tá, tá. Prometo que não vou esquecer o carregador do celular dessa vez."],
+  ["me","**I'll believe** it when I see it!","Só acredito vendo!"]],
+ convQs:[
+  ["What is the conversation about?",["Two friends organising a short trip.","A friend who is afraid of the rain.","A problem with a hotel booking."],"gist","They plan their weekend in Paraty. (Eles organizam a viagem.)"],
+  ["Ana says “I'll lend you mine”. What does she mean?",["Jake can use her suitcase.","She is going to buy Jake a suitcase.","Jake has to give her a suitcase."],"paraphrase","Lend = emprestar: Jake can use her suitcase on the trip."],
+  ["Who is going to cook on Saturday?",["Jake.","Ana.","The hotel."],"paraphrase","Jake says “I'll make dinner for you”. (Quem cozinha é o Jake.)"],
+  ["Why does Ana say “I'll believe it when I see it!”?",["Jake often forgets his charger.","She thinks it is going to rain.","She doesn't like Jake's dinner."],"inference","“This time” shows he forgot it before, so she doesn't believe him. (Ele costuma esquecer.)"]],
+ text:{genre:"Message",title:"💬 Jake → Paraty trip group",
+  body:"Hi everyone! Quick update: **we're leaving** on Friday at 7 a.m. Ana **is going to book** the hotel tonight, and **I'll send** you the address tomorrow. The forecast says **it's going to be** sunny, so bring sunscreen! On Saturday **we're going to take** a boat to the islands. **I'll make** a reservation for four people. Who wants to come? Reply by Wednesday, please. PS: I **won't make** breakfast for everyone. Sorry! 😄",
+  pt:"Oi, pessoal! Atualização rápida: a gente sai na sexta às 7h. A Ana vai reservar o hotel hoje à noite, e eu mando o endereço amanhã. A previsão diz que vai fazer sol, então levem protetor! No sábado a gente vai pegar um barco até as ilhas. Vou fazer uma reserva para quatro pessoas. Quem quer ir? Respondam até quarta, por favor. PS: Não vou fazer café da manhã para todo mundo. Desculpa!"},
+ textQs:[
+  ["Why did Jake write this message?",["To give the group the plan for the trip.","To cancel the boat trip.","To ask Ana for the hotel address."],"gist","It is an update about the trip. (Ele passa o plano para o grupo.)"],
+  ["What must people do by Wednesday?",["Say if they want to go on the boat.","Book the hotel.","Buy sunscreen for everyone."],"paraphrase","“Who wants to come? Reply by Wednesday” = responder se vai no barco."],
+  ["How many people are on the boat reservation?",["Four.","Seven.","Two."],"paraphrase","“A reservation for four people.” (7 is the time, not people.)"],
+  ["What can we guess about breakfast?",["Each person will get their own breakfast.","Jake is going to cook it every day.","The hotel has no café."],"inference","Jake won't make breakfast for everyone, so they need to get their own. (Cada um se vira.)"]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
