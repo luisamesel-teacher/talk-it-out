@@ -69,11 +69,11 @@ ordText() 10899-10899 · ordNeed() 10900-10900 · ORD_MOVED 10901-10901 · ordPr
 gHub() 10933-10960 · AUDMISS 10961-10961 · axX() 10962-10962 · axS() 10963-10963 · axQ() 10964-10964 · axF() 10965-10965 · axAdd() 10966-10966 · axRule() 10967-11087
 SITX 11088-11193 · sitMark() 11194-11194 · sitRead() 11195-11227 · sitWho() 11228-11232 · sitMe() 11233-11233 · sitCanTalk() 11234-11234 · sitPlayAll() 11235-11242 · uxModule() 11243-11258
 wvStart() 11259-11263 · wvGrp() 11264-11264 · uxWords() 11265-11289 · sitRem() 11290-11290 · BETA_ON 11291-11291 · BETA_OK 11292-11292 · BETA_HIDE 11293-11293 · betaPage() 11294-11294
-betaApply() 11295-11425 · INPUT2 11426-11544 · LS 11545-11545 · LSPART 11546-11546 · LSKIND 11547-11547 · lsTgt() 11548-11548 · lsPlain() 11549-11549 · lsSteps() 11550-11559
-lsMem() 11560-11560 · lsSave() 11561-11561 · lesson() 11562-11564 · lsExit() 11565-11565 · lsTop() 11566-11569 · lsNeed() 11570-11570 · lsGo() 11571-11571 · lsDots() 11572-11576
-lsFoot() 11577-11581 · lsRefresh() 11582-11582 · lsRun() 11583-11587 · lsShow() 11588-11592 · lsDecorate() 11593-11597 · lsActDone() 11598-11600 · lsSit() 11601-11604 · lsConv() 11605-11605
-lsText() 11606-11608 · LSTYPE 11609-11609 · lsKey() 11610-11610 · lsQ() 11611-11618 · lsGr() 11619-11625 · lsExp() 11626-11634 · lsChecklist() 11635-11648 · lsEnd() 11649-11944
-start() 11945-11962
+betaApply() 11295-11425 · INPUT2 11426-11573 · LS 11574-11574 · LSPART 11575-11575 · LSKIND 11576-11576 · lsTgt() 11577-11577 · lsPlain() 11578-11578 · lsSteps() 11579-11588
+lsMem() 11589-11589 · lsSave() 11590-11590 · lesson() 11591-11593 · lsExit() 11594-11594 · lsTop() 11595-11598 · lsNeed() 11599-11599 · lsGo() 11600-11600 · lsDots() 11601-11605
+lsFoot() 11606-11610 · lsRefresh() 11611-11611 · lsRun() 11612-11616 · lsShow() 11617-11621 · lsDecorate() 11622-11626 · lsActDone() 11627-11629 · lsSit() 11630-11633 · lsConv() 11634-11634
+lsText() 11635-11637 · LSTYPE 11638-11638 · lsKey() 11639-11639 · lsQ() 11640-11647 · lsGr() 11648-11654 · lsExp() 11655-11663 · lsChecklist() 11664-11677 · lsEnd() 11678-11973
+start() 11974-11991
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11539,7 +11539,36 @@ var INPUT2={
  textQs:[
   ["Why does Mum send this message?", ["She wants someone to do the shopping.", "She is at the supermarket now.", "She wants to make a cake."], "gist", "Ela pede para alguém fazer as compras depois da escola."],
   ["What will the family probably eat tonight?", ["Something Italian with cheese on top.", "Rice and eggs.", "Apple pie."], "inference", "Ela pede queijo “for the pizza tonight”: o jantar é pizza."],
-  ["There is no fruit at home.", ["False", "True", "The text doesn't say"], "tfng", "Falso: tem muitas maçãs na cozinha (“lots in the kitchen”)."]]}
+  ["There is no fruit at home.", ["False", "True", "The text doesn't say"], "tfng", "Falso: tem muitas maçãs na cozinha (“lots in the kitchen”)."]]},
+"a1-5":{who:"Friend",name:"Lucas",
+ conv:[
+  ["them", "Hi Ana! **Can you** hear me?", "Oi, Ana! Você está me ouvindo?"],
+  ["me", "Yes! Hi, Lucas! **I can** hear you and see you.", "Sim! Oi, Lucas! Consigo te ouvir e te ver."],
+  ["them", "What **are you doing** right now?", "O que você está fazendo agora?"],
+  ["me", "**I'm cooking** dinner. Look!", "Estou fazendo o jantar. Olha!"],
+  ["them", "Wow! What **are you making**?", "Nossa! O que você está preparando?"],
+  ["me", "**I'm making** pasta. **I usually order** pizza on Fridays, but today **I'm trying** a new recipe.", "Estou fazendo macarrão. Normalmente peço pizza às sextas, mas hoje estou testando uma receita nova."],
+  ["them", "Nice! Is your brother there?", "Legal! Seu irmão está aí?"],
+  ["me", "Yes, **he's watching** a football match in the living room. **He always watches** football on Fridays!", "Sim, ele está assistindo a um jogo de futebol na sala. Ele sempre assiste futebol às sextas!"],
+  ["them", "Ha ha! Tell **him** I say hi.", "Haha! Manda um oi para ele."],
+  ["me", "OK! And you? What **are you doing**?", "Pode deixar! E você? O que está fazendo?"],
+  ["them", "**I'm sitting** on the sofa. **I'm waiting** for my sister. We usually watch a film together on Fridays.", "Estou sentado no sofá. Estou esperando minha irmã. A gente costuma ver um filme juntos às sextas."],
+  ["me", "Cool! Oh no… the pasta **is burning**!", "Legal! Ah, não… o macarrão está queimando!"],
+  ["them", "Go, go! Call **me** later!", "Vai, vai! Me liga mais tarde!"],
+  ["me", "OK, bye! Say hi to your sister for **me**!", "Tá, tchau! Manda um oi para a sua irmã por mim!"],
+  ["them", "I will. Enjoy your pasta!", "Pode deixar. Aproveite o macarrão!"],
+  ["me", "Thanks! Bye!", "Obrigada! Tchau!"]],
+ convQs:[
+  ["Why is Ana busy during the call?", ["She is preparing food.", "She is watching football.", "She is ordering pizza."], "gist", "Ela está na cozinha, fazendo o jantar (cooking dinner)."],
+  ["“Tell him I say hi” means…", ["Please give your brother my greetings.", "Please call your brother now.", "Your brother says hi to me."], "paraphrase", "É um recado: mande um “oi” meu para ele."],
+  ["Why does Ana end the call quickly?", ["Her food needs her attention.", "Her brother wants to watch a film.", "Lucas's sister is arriving."], "inference", "O macarrão está queimando: ela precisa voltar para o fogão."]],
+ text:{genre:"Photo post",title:"📸 Saturday at the park · @bia_family",
+  body:"It's Saturday morning and **we're having** a picnic in the park! Dad **is playing** football with my brother. Mum **is reading** a book under a tree. Grandma **is taking** photos of **us**. And me? **I'm writing** this post! 😄 **We usually stay** at home on Saturdays, but today the weather is perfect. Look at **them**: everyone is happy!",
+  pt:"É sábado de manhã e estamos fazendo um piquenique no parque! O papai está jogando futebol com meu irmão. A mamãe está lendo um livro debaixo de uma árvore. A vovó está tirando fotos de nós. E eu? Estou escrevendo este post! Normalmente ficamos em casa aos sábados, mas hoje o tempo está perfeito. Olha para eles: todo mundo está feliz!"},
+ textQs:[
+  ["What is the post about?", ["A family enjoying time outdoors.", "A football match on TV.", "Grandma's new book."], "gist", "Uma família aproveitando o dia ao ar livre, num piquenique."],
+  ["The family goes to the park every Saturday.", ["False", "True", "The text doesn't say"], "tfng", "Falso: “We usually stay at home on Saturdays” = normalmente ficam em casa."],
+  ["Who is probably the photographer of the family?", ["The grandmother.", "The dad.", "The brother."], "inference", "A vovó está tirando as fotos (“Grandma is taking photos of us”)."]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
