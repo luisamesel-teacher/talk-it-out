@@ -2134,18 +2134,18 @@ var CULT=[
 {k:"Song",t:"I Still Haven't Found What I'm Looking For",by:"U2",see:"Present perfect negative with still: something not finished until now.",mods:["a2-4","b1-1"]},
 {k:"Song",t:"Somebody That I Used to Know",by:"Gotye",see:"used to for a past situation, inside a relative clause with that.",mods:["b1-1","b1-5"]},
 {k:"Song",t:"If I Were a Boy",by:"Beyoncé",see:"Second conditional: If I were, not If I was.",mods:["b1-3"]},
-{k:"Song",t:"Wish You Were Here",by:"Pink Floyd",see:"wish + past for something that is not true now.",mods:["b1-3"]},
-{k:"Song",t:"Because You Loved Me",by:"Celine Dion",see:"The linker because joins a result to its reason.",mods:["a2-1"]},
-{k:"Series",t:"Orange Is the New Black",by:"",see:"Verb to be: singular subject, so is.",mods:["a1-1"]},
-{k:"Series",t:"Emily in Paris",by:"",see:"in + city. Big space: IN.",mods:["a1-3"]},
+{k:"Song",t:"Wish You Were Here",by:"Pink Floyd",see:"wish + past for something that is not true now. The same were as in If I were you.",mods:["c1-1"]},
+{k:"Song",t:"Because You Loved Me",by:"Celine Dion",see:"Past simple of a regular verb: love → loved. The linker because gives the reason.",mods:["a2-1"]},
+{k:"Series",t:"Is It Cake?",by:"",see:"A yes/no question with be: Is + it + …? English needs it: Is it cake?, never Is cake?",mods:["a1-1"]},
+{k:"Song",t:"Englishman in New York",by:"Sting",see:"in + city: in New York, in Paris, in São Paulo. Big space: IN.",mods:["a1-3"]},
 {k:"Series",t:"Anne with an E",by:"",see:"an before a vowel sound, even when it is the name of a letter.",mods:["a1-4"]},
-{k:"Series",t:"How I Met Your Mother",by:"",see:"Past simple (met), and statement order after how: how I met, not how did I meet.",mods:["a2-1","a2-4"]},
+{k:"Song",t:"Have You Ever Seen the Rain",by:"Creedence Clearwater Revival",see:"Have you ever + past participle (seen) asks about experiences. Here have is a helper. To ask what is in a place, English says Is there…?, not Have…?",mods:["a2-4"]},
 {k:"Series",t:"Stranger Things",by:"",see:"A comparative adjective before the noun: adjective first, then the thing.",mods:["a2-3"]},
-{k:"Series",t:"Better Call Saul",by:"",see:"Short for You had better call Saul: had better + base verb gives strong advice.",mods:["b1-2"]},
-{k:"Series",t:"Friends",by:"",see:"Episode titles start with The One Where… or The One with…: a relative clause in every title.",mods:["b1-5"]},
+{k:"Song",t:"Should I Stay or Should I Go",by:"The Clash",see:"should in a question asks for advice: Should I + base verb? No to after should.",mods:["b1-2"]},
+{k:"Series",t:"Friends",by:"",see:"Episode titles start with The One Where… or The One with…. After where comes a relative clause (subject + verb). After with comes only a noun.",mods:["b1-5"]},
 {k:"Series",t:"The Good Doctor",by:"",see:"Adjective before the noun, never after: good doctor.",mods:["doctor"]},
 {k:"Song",t:"Where Is My Mind?",by:"Pixies",see:"A question with be: question word + is + subject.",mods:["a1-1"]},
-{k:"Song",t:"Who Are You",by:"The Who",see:"In questions, be comes before the subject: Who are you?",mods:["a1-1"]},
+{k:"Song",t:"What Is Love",by:"Haddaway",see:"A question with be: question word + is + subject. The same order in Who are you? and Where is he?",mods:["a1-1"]},
 {k:"Series",t:"Everybody Hates Chris",by:"",see:"The adult Chris tells his story in the past. Listen for was, were and past simple verbs.",mods:["a2-1"]}];
 var GYM={
  tl:[["uma série engraçada","a funny series","engraçada|funny"],["Eu sempre assisto.","I always watch.","sempre|always"],["Ela canta muito bem.","She sings very well.","muito bem|very well"],["na festa","at the party","na|at"],["porque quero relaxar","because I want to relax","porque|because,I"]],
@@ -4818,11 +4818,11 @@ function culture(){
   var a=app();cur={k:"culture"};
   a.appendChild(backBtn());
   a.appendChild(h("div",{class:"mhead"},h("h1",null,t("cultT")),h("p",{class:"hint"},t("cultD"))));
-  [["Song","Songs","Find the song and listen with the lyrics on screen. Write down two lines with this structure and say them aloud."],["Series","Series","Watch two minutes with English subtitles. Pause, and repeat one sentence aloud."]].forEach(function(g){
+  [["Song","Songs","Find a lyric video (the words on screen, not the official clip) and listen. Write down two lines with this structure and say them aloud. 🇧🇷 Procure um lyric video (com a letra na tela), anote duas frases com essa estrutura e fale em voz alta."],["Series","Series","Check the age rating first. Watch two minutes with English subtitles. Pause, and repeat one sentence aloud. 🇧🇷 Confira a classificação indicativa. Assista a dois minutos com legenda em inglês, pause e repita uma frase em voz alta."]].forEach(function(g){
     var sec=h("section",{class:"card gpt"},h("h2",null,g[1]),h("div",{class:"hook"},g[2]));
-    CULT.filter(function(c){return c.k===g[0]}).forEach(function(c){
+    CULT.filter(function(c){return c.k===g[0]}).sort(function(a,b){var L=["A1","A2","B1","B2","C1"],lv=function(c){var m=mod(c.mods[0]);var i=L.indexOf(m&&m.lv);return i<0?9:i};return lv(a)-lv(b)}).forEach(function(c){
       sec.appendChild(h("div",{class:"expr"},h("h3",null,c.t,c.by?h("small",null," · "+c.by):null),h("p",null,c.see),
-        h("div",{class:"chips"},c.mods.map(function(id){var m=mod(id);return h("button",{class:"pillbtn",onclick:function(){go(id)}},m.t+" ("+m.lv+")")}))));
+        h("div",{class:"chips"},c.mods.filter(function(id){return mod(id)}).map(function(id){var m=mod(id);return h("button",{class:"pillbtn",onclick:function(){go(id)}},m.t+" ("+m.lv+")")}))));
     });
     a.appendChild(sec);
   });
@@ -10238,7 +10238,7 @@ function sitRead(m){var X=SITX[m.id]||{},P=X.pt||[],show=m.lv==="A1",lines=h("di
 function sitRem(m){var X=SITX[m.id];if(!X||!X.rem)return null;SUPPT[X.rem[0]]=X.rem[1];return h("div",{class:"sitrem"},h("span",{class:"label"},"💬 "+tx("From the conversation","Da conversa")),h("p",null,supTx(X.rem[0],m)))}
 var BETA_ON=true;
 var BETA_OK=["a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2","c1-1"];
-var BETA_HIDE=["sports","questions","tone","numbers","sentences","culture","verbs","spelling"];
+var BETA_HIDE=["sports","questions","tone","numbers","sentences","verbs","spelling"];
 function betaPage(k){return !BETA_ON||BETA_HIDE.indexOf(k)<0}
 function betaApply(){if(!BETA_ON)return;var ok=function(m){return BETA_OK.indexOf(m.id)>=0};
   window.M_ALL=M.slice();window.X_ALL=X.slice();M=M.filter(ok);X=X.filter(ok);
