@@ -72,7 +72,7 @@ wvGrp() 10982-10982 · uxWords() 10983-11007 · sitRem() 11008-11008 · BETA_ON 
 INPUT2 11144-11175 · LS 11176-11176 · LSPART 11177-11177 · LSKIND 11178-11178 · lsTgt() 11179-11179 · lsPlain() 11180-11180 · lsSteps() 11181-11190 · lsMem() 11191-11191
 lsSave() 11192-11192 · lesson() 11193-11195 · lsExit() 11196-11196 · lsTop() 11197-11200 · lsNeed() 11201-11201 · lsGo() 11202-11202 · lsDots() 11203-11207 · lsFoot() 11208-11212
 lsRefresh() 11213-11213 · lsRun() 11214-11218 · lsShow() 11219-11223 · lsDecorate() 11224-11228 · lsActDone() 11229-11231 · lsSit() 11232-11235 · lsConv() 11236-11236 · lsText() 11237-11239
-LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11293 · start() 11294-11304
+LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11330 · start() 11331-11341
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11291,6 +11291,43 @@ function lsEnd(m,s,b){var acts=LS.steps.filter(function(st,j){return st.k==="act
     var row=h("div",{class:"lsn-startrow"},h("button",{type:"button",class:"btn lsn-start",onclick:function(){lesson(m,R&&R.fin)}},lab),R&&R.fin&&!passed(m)?h("button",{type:"button",class:"lsn-pend",onclick:function(){run(m,"cp")}},tx("🎓 Final test pending","🎓 Teste final pendente")):null);t.parentNode.insertBefore(row,t.nextSibling)}}return r}})();
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("#app .herorow .contcard");if(!c)return;var t=(c.querySelector("h3")||{}).textContent||"";
   var m=M.filter(function(x){return t.indexOf(x.t)>=0})[0];if(m&&INPUT2[m.id]&&!((S.lsn||{})[m.id]||{}).fin){e.preventDefault();e.stopPropagation();lesson(m)}},true);
+/* CUR-20 (28/11) · b1-3 zero conditional e orações de tempo */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+
+ /* 1 · b1-3 · zero conditional e orações de tempo */
+ addPt("b1-3",{t:"Zero conditional and time words: when, as soon as, until, in case",
+  use:"Use the zero conditional for things that are always true: if/when + present, present. When you talk about the future after when, as soon as, until, before or after, use the present, not will. In case means 'because something might happen'.",
+  pt:"Zero conditional = verdades gerais: if/when + presente, presente. Depois de when, as soon as, until, before e after falando do futuro, use o presente (onde o português usa o futuro do subjuntivo: quando eu chegar = when I arrive). In case = caso aconteça, por precaução.",
+  form:[["Zero conditional","If / When you heat ice, it melts."],["Time word + present","I'll call you as soon as I arrive. (not will arrive)"],["until / before / after","Wait here until I come back. · Have a shower before you go to bed."],["in case","Take an umbrella in case it rains."]],
+  ex:["If you mix blue and yellow, you get green.","When I'm tired, I drink a lot of water.","I'll text you when I get home.","We'll wait until the rain stops.","Take some water in case you get thirsty."],
+  bad:["I'll call you as soon as I will arrive.","I'll call you as soon as I arrive."]},
+  [[["**Zero conditional**: **if/when + present, present** for things that are always true.",["**If** you **heat** ice, it **melts**.","**When** I'**m** tired, I **drink** water."]],["After **when / as soon as / until / before / after** (future), use the **present**.",["✓ I'll call you **when** I **arrive**.","✗ when I will arrive"]],["**In case** = because something might happen.",["Take a jacket **in case** it **gets** cold."]]],
+   {tips:["Time words about the future take the present: when I get, as soon as she finishes, until they arrive.","Zero conditional: if and when mean almost the same (always true).","In case is not if: take an umbrella in case it rains = take it now, because it might rain."],tl:[["Eu te ligo assim que chegar.","I'll call you as soon as I arrive."],["Leve um casaco caso esfrie.","Take a jacket in case it gets cold."]],note:"Portuguese uses the futuro do subjuntivo after quando, assim que and até que (chegar, terminar). English has no such tense: it uses the present simple after time words, even about the future."},
+   "WHEN / AS SOON AS / UNTIL + present. Never will after them.","when,as soon as,until,before,after,in case,zero conditional",["assim que chegar|as soon as I arrive","caso esfrie|in case it gets cold"],undefined]);
+ qc("b1-3",[["I'll send you the photos as soon as I ___ home.",["get","will get","got"]],["Take a jacket ___ it gets cold.",["in case","if case","in case of"]]]);
+ quiz("b1-3",[["If you heat ice, it ___.",["melts","will melts","melted"],"Zero conditional: something always true → present + present."],
+  ["I'll call you as soon as I ___ at the station.",["arrive","will arrive","would arrive"],"After as soon as (future), use the present: as soon as I arrive."],
+  ["Don't open the door ___ I tell you.",["until","in case","as soon"],"until = até: don't open it until I tell you."],
+  ["Take some water ___ you get thirsty.",["in case","because of","until"],"in case = caso (por precaução)."],
+  ["She'll call you before she ___ the office.",["leaves","will leave","left"],"After before (future), present: before she leaves."]]);
+ bk("b1-3","g",["I'll text you when I ___ there.|get|will get|got","Wait here until I ___ back.|come|will come|came","Bring a sandwich ___ you get hungry.|in case|if case|for case"]);
+ zap("b1-5",["I'll call you when I will arrive.|I'll call you when I arrive."]);
+ zap("b1-7",["As soon as I will finish, I'll help you.|As soon as I finish, I'll help you."]);
+ zap("b2-2",["We'll leave when the taxi will arrive.|We'll leave when the taxi arrives."]);
+
+ QWRULES.push(
+  ["timewill","g:b1-3",function(G,R){return /\b(when|as soon as|until|before|after|by the time)\b[^,]* (will|'ll) \w+/.test(G)&&!/\b(when|as soon as|until|before|after|by the time)\b[^,]* (will|'ll) \w+/.test(R)}],
+  ["incase","g:b1-3",function(G,R){return /\bif case\b|\bfor case\b/.test(G)&&/\bin case\b/.test(R)}],
+  ["timepast","g:b1-3",function(G,R,D){var g=D.g.trim();return /(\bwill|'ll) /.test(R)&&/\b(when|as soon as|until|before|after) (i|you|he|she|it|we|they) \w+/.test(R)&&/^(\w+ed|got|came|left|went|arrived|took|saw|had)$/.test(g)&&!/\b(when|as soon as|until|before|after) (i|you|he|she|it|we|they) (\w+ed|got|came|left|went|took|saw|had)\b/.test(R)}]
+ );
+})();
 function start(d){
   load(d);
   try{ordPrereq()}catch(e){}
