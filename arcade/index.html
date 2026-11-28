@@ -72,7 +72,7 @@ wvGrp() 10982-10982 · uxWords() 10983-11007 · sitRem() 11008-11008 · BETA_ON 
 INPUT2 11144-11175 · LS 11176-11176 · LSPART 11177-11177 · LSKIND 11178-11178 · lsTgt() 11179-11179 · lsPlain() 11180-11180 · lsSteps() 11181-11190 · lsMem() 11191-11191
 lsSave() 11192-11192 · lesson() 11193-11195 · lsExit() 11196-11196 · lsTop() 11197-11200 · lsNeed() 11201-11201 · lsGo() 11202-11202 · lsDots() 11203-11207 · lsFoot() 11208-11212
 lsRefresh() 11213-11213 · lsRun() 11214-11218 · lsShow() 11219-11223 · lsDecorate() 11224-11228 · lsActDone() 11229-11231 · lsSit() 11232-11235 · lsConv() 11236-11236 · lsText() 11237-11239
-LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11540 · start() 11541-11551
+LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11575 · start() 11576-11586
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11536,6 +11536,41 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
   ["cleftwhat","g:c1-2",function(G,R){var re=/\b(what|all)\b[^,]* it('s| 's| was| is)\b/;return re.test(G)&&/\b(what|all)\b/.test(R)&&!re.test(R)}],
   ["cleftit","g:c1-2",function(G,R){return /^ it (was|is|'s) .* (who|that) /.test(R)&&/^ (that|there|she|he|this) (was|is|'s) /.test(G)}],
   ["cleftwh","g:c1-2",function(G,R){return /^ what \w+/.test(R)&&/^ (that|which) \w+/.test(G)&&/ (is|was) /.test(R)}]
+ );
+})();
+/* CUR-20 (28/11) · c1-3 collocations */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+
+ /* 7 · c1-3 · collocations */
+ addPt("c1-3",{t:"Collocations: face a challenge, raise awareness, heavy traffic",
+  use:"Collocations are words that naturally go together. At C1, the right collocation shows control: face a challenge, raise awareness, pursue a career, meet a deadline, a daunting task, heavy traffic, culture shock.",
+  pt:"Collocations são combinações naturais de palavras. Traduzir palavra por palavra gera erros: 'trânsito pesado' = heavy traffic (não strong), 'conscientizar' = raise awareness, 'seguir carreira' = pursue a career, 'cumprir o prazo' = meet a deadline, 'choque cultural' = culture shock (não cultural shock).",
+  form:[["Verb + noun","face a challenge · raise awareness · pursue a career · meet a deadline · make progress"],["Adjective + noun","heavy traffic · a daunting task · a narrow escape · strong coffee · heavy rain"],["Noun + noun","culture shock · peer pressure · job satisfaction"],["Adverb + adjective","highly unlikely · deeply grateful · fully aware"]],
+  ex:["The campaign aims to raise awareness of plastic pollution.","Moving abroad meant facing a series of challenges.","She decided to pursue a career in medicine.","Rewriting the whole report was a daunting task.","We were stuck in heavy traffic for an hour."],
+  bad:["I had a cultural shock and strong traffic every day.","I had culture shock and heavy traffic every day."]},
+  [[["**Verb + noun**: words that go together.",["**face** a challenge · **raise** awareness · **pursue** a career"]],["**Adjective + noun**.",["**heavy** traffic · a **daunting** task · **highly** unlikely"]],["**Noun + noun**.",["**culture** shock (not cultural shock)"]]],
+   {tips:["Learn the whole chunk, not the single word: meet a deadline, not cumprir = fulfil.","Heavy goes with traffic, rain and smoker; strong goes with coffee, wind and accent.","In essays, a precise collocation scores more than a rare word."],tl:[["Trânsito pesado.","Heavy traffic."],["Conscientizar as pessoas.","Raise people's awareness."]],note:"Portuguese has its own collocations (trânsito pesado, cumprir prazo, tomar uma decisão). English often uses a different verb or adjective, so translate the whole chunk, not word by word."},
+   "Learn CHUNKS: face a challenge, raise awareness, heavy traffic.","collocation,raise awareness,face a challenge,pursue a career,meet a deadline,heavy traffic,culture shock",["Trânsito pesado|Heavy traffic","Conscientizar|Raise people's awareness"],undefined]);
+ qc("c1-3",[["She's hoping to ___ a career in law.",["pursue","follow up","chase"]],["There was ___ traffic on the way home.",["heavy","strong","big"]]]);
+ quiz("c1-3",[["The campaign aims to ___ awareness of mental health.",["raise","make","do"],"raise awareness (conscientizar)."],
+  ["Every new job means ___ new challenges.",["facing","doing","making"],"face a challenge."],
+  ["When I moved to Japan, I experienced real ___.",["culture shock","cultural shock","culture choke"],"Noun + noun: culture shock."],
+  ["Writing a thesis in a month is a ___ task.",["daunting","heavy","strong"],"a daunting task = assustadora."],
+  ["We worked all weekend to ___ the deadline.",["meet","fulfil","reach out"],"meet a deadline (cumprir o prazo)."],
+  ["It's ___ unlikely that they will win.",["highly","strongly","heavily"],"highly unlikely."]]);
+ bk("c1-3","g",["We were late because of ___ traffic.|heavy|strong|big","She works hard to ___ every deadline.|meet|fulfil|reach"]);
+ zap("c1-4",["The project aims to make awareness of recycling.|The project aims to raise awareness of recycling."]);
+ zap("c1-6",["I had a big cultural shock in London.|I had a big culture shock in London."]);
+
+ QWRULES.push(
+  ["colloc1","g:c1-3",function(G,R){return /\bcultural shock\b|\b(strong|big) traffic\b|\b(make|do|making|doing) awareness\b|\bfulfil (the |a |every )?deadlines?\b|\b(strongly|heavily) unlikely\b|\b(doing|making|do|make|did|made) (a |new |many |the )?challenges?\b|\b(heavy|strong) task\b|\b(follow up|chase) a career\b/.test(G)}]
  );
 })();
 function start(d){
