@@ -72,7 +72,7 @@ wvGrp() 10982-10982 · uxWords() 10983-11007 · sitRem() 11008-11008 · BETA_ON 
 INPUT2 11144-11175 · LS 11176-11176 · LSPART 11177-11177 · LSKIND 11178-11178 · lsTgt() 11179-11179 · lsPlain() 11180-11180 · lsSteps() 11181-11190 · lsMem() 11191-11191
 lsSave() 11192-11192 · lesson() 11193-11195 · lsExit() 11196-11196 · lsTop() 11197-11200 · lsNeed() 11201-11201 · lsGo() 11202-11202 · lsDots() 11203-11207 · lsFoot() 11208-11212
 lsRefresh() 11213-11213 · lsRun() 11214-11218 · lsShow() 11219-11223 · lsDecorate() 11224-11228 · lsActDone() 11229-11231 · lsSit() 11232-11235 · lsConv() 11236-11236 · lsText() 11237-11239
-LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11470 · start() 11471-11481
+LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11503 · start() 11504-11514
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11466,6 +11466,39 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
 
  QWRULES.push(
   ["ppcont2","g:b2-2",function(G,R){var re=/(\bhad|'d)( \w+)? been \w+ing\b/;return re.test(R)&&!re.test(G)}]
+ );
+})();
+/* CUR-20 (28/11) · b2-1 future continuous e future perfect */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+
+ /* 5b · b2-1 · future continuous e future perfect */
+ addPt("b2-1",{t:"Future continuous and future perfect: will be doing, will have done",
+  use:"Use will be + -ing for an action in progress at a moment in the future. Use will have + past participle for an action that will be finished before a moment in the future, often with by.",
+  pt:"Future continuous (will be + -ing) = estará fazendo num momento do futuro. Future perfect (will have + particípio) = terá feito antes de um momento do futuro, muitas vezes com by (até): By 2030, she will have written ten books.",
+  form:[["Future continuous","will be + verb-ing · This time tomorrow, I'll be flying to Rome."],["Future perfect","will have + past participle · By Friday, we'll have finished."],["by + time","by June · by the end of the year · by the time you arrive"]],
+  ex:["This time next week, she'll be performing in Tokyo.","Don't call at eight. I'll be having dinner.","By the end of the tour, the band will have played fifty concerts.","By the time you get here, we'll have eaten."],
+  bad:["Until Friday I will finish the project.","By Friday I will have finished the project."]},
+  [[["**will be + -ing**: in progress at a future moment.",["This time tomorrow, I'**ll be flying** to Rome."]],["**will have + participle**: finished **before** a future moment (**by**).",["**By** Friday, we'**ll have finished**."]]],
+   {tips:["Até sexta (prazo) = by Friday, not until Friday.","After by the time, use the present: by the time you arrive.","Future continuous is also polite for plans: Will you be using the car tonight?"],tl:[["Amanhã a esta hora, eu vou estar voando para Roma.","This time tomorrow, I'll be flying to Rome."],["Até sexta, nós teremos terminado.","By Friday, we'll have finished."]],note:"Portuguese até covers two ideas: until (a period that continues) and by (a deadline). For a deadline, English uses by: by Friday, we'll have finished."},
+   "WILL BE + -ing = in progress. WILL HAVE + participle = done BY then.","will be,will have,by,this time tomorrow,by the time",["vou estar voando|'ll be flying","Até sexta, nós teremos terminado|By Friday, we'll have finished"],undefined]);
+ qc("b2-1",[["This time tomorrow, I ___ on a beach.",["'ll be lying","'ll have lain","lie"]],["___ the end of the year, she'll have visited ten countries.",["By","Until","Since"]]]);
+ quiz("b2-1",[["Don't call me at nine. I ___ my favourite show.",["'ll be watching","'ll have watched","watch"],"In progress at a future moment → will be + -ing."],
+  ["By 2030, scientists ___ a cure, I hope.",["will have found","will be finding","find"],"Finished before a future moment (by) → will have + participle."],
+  ["I'll have finished the report ___ Friday.",["by","until","since"],"Deadline → by (não until)."],
+  ["By the time you ___, we'll have eaten.",["arrive","will arrive","will have arrived"],"After by the time, use the present."]]);
+ bk("b2-1","g",["By June, she ___ her degree.|will have finished|will be finishing|finishes","This time next week, we ___ in Rome.|'ll be relaxing|'ll have relaxed|relax"]);
+ zap("c1-1",["Until Friday I will have finished it.|By Friday I will have finished it."]);
+
+ QWRULES.push(
+  ["futperf","g:b2-1",function(G,R){return /(\bwill|'ll) have \w+(ed|en|wn|ne|t|ght|ung|ound)\b/.test(R)&&!/(\bwill|'ll) have\b/.test(G)}],
+  ["futcont","g:b2-1",function(G,R){return /(\bwill|'ll) be \w+ing\b/.test(R)&&/(\bwill|'ll) have \w+/.test(G)}]
  );
 })();
 function start(d){
