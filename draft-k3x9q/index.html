@@ -2485,7 +2485,7 @@ function home(){
   a.appendChild(sp);
   a.appendChild(h("h2",{class:"lvl nodot",style:"margin:44px 0 12px"},"Extra labs",h("span",null,"Practise more, any time")));
   var LABD={review:"Mark what you know, review the rest",numbers:"Prices, dates and times",words:"Vocabulary with pictures",sentences:"Build longer sentences",culture:"Songs, series and traditions",spelling:"Listen and write",emails:"Short emails for real life",verbs:"Past simple and participle",mistakes:"Your mistakes, explained"};
-  function lab(ic,name,sub,k){sub=sub||LABD[k];return h("button",{class:"card",onclick:function(){go(k)}},h("span",{class:"em","aria-hidden":"true"},ic),h("span",null,name,sub?h("small",null,sub):null))}
+  function lab(ic,name,sub,k){if(!betaPage(k))return null;sub=sub||LABD[k];return h("button",{class:"card",onclick:function(){go(k)}},h("span",{class:"em","aria-hidden":"true"},ic),h("span",null,name,sub?h("small",null,sub):null))}
   a.appendChild(h("div",{class:"labs"},
     lab("🕹️","Arcade","All the games","arcade"),lab("🔁",t("rev"),nd?nd+" "+t("revDue"):"","review"),lab("🔢",t("num"),"","numbers"),lab("🖼️",t("words"),"","words"),lab("🧱",t("gym"),"","sentences"),lab("🎬",t("cultT"),"","culture"),
     lab("🔊",t("spell"),"","spelling"),lab("✉️",t("mail"),"","emails"),lab("🔤",t("verbs"),"","verbs"),
@@ -2560,7 +2560,7 @@ function modulePage(m,part){
   var pop=CULT.filter(function(c){return c.mods.indexOf(m.id)>=0});
   if(pop.length&&betaPage("culture"))a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){go("culture")}},h("span",{class:"label"},"🎬 "+t("pop")),h("h3",null,pop.map(function(c){return c.t}).join(" · ")),h("p",null,t("popD"))));
   if(["a1-1","a1-2","a1-4","a2-3","transport","eatout","market","airport"].indexOf(m.id)>=0&&betaPage("numbers"))a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){go("numbers")}},h("span",{class:"label"},"🔢 "+t("num")),h("h3",null,"7:45 · $3.50 · 5 May · 1999"),h("p",null,t("numD"))));
-  if(["a2-4","b1-4","b1-5"].indexOf(m.id)>=0&&betaPage("emails"))a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){go("emails")}},h("span",{class:"label"},"✉️ "+t("mail")),h("h3",null,"Work · Complaint · Invitation"),h("p",null,t("mailD"))));
+  if(["a2-4","b1-4","b1-5"].indexOf(m.id)>=0&&betaPage("emails"))a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){go("emails")}},h("span",{class:"label"},"✉️ "+t("mail")),h("h3",null,"Work · Complaint · Invitation · Job application"),h("p",null,t("mailD"))));
   if(["a2-1","a2-4","b1-1","b1-4","halloween"].indexOf(m.id)>=0&&betaPage("verbs"))a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){go("verbs")}},h("span",{class:"label"},"🔤 "+t("verbs")),h("h3",null,"go · went · gone"),h("p",null,t("verbsD"))));
   }
   if(part===4){
@@ -10015,7 +10015,7 @@ function sitRead(m){var X=SITX[m.id]||{},P=X.pt||[],show=m.lv==="A1",lines=h("di
 function sitRem(m){var X=SITX[m.id];if(!X||!X.rem)return null;SUPPT[X.rem[0]]=X.rem[1];return h("div",{class:"sitrem"},h("span",{class:"label"},"💬 "+tx("From the conversation","Da conversa")),h("p",null,supTx(X.rem[0],m)))}
 var BETA_ON=true;
 var BETA_OK=["a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2"];
-var BETA_HIDE=["sports","questions","tone","numbers","sentences","emails","culture","verbs","spelling"];
+var BETA_HIDE=["sports","questions","tone","numbers","sentences","culture","verbs","spelling"];
 function betaPage(k){return !BETA_ON||BETA_HIDE.indexOf(k)<0}
 function betaApply(){if(!BETA_ON)return;var ok=function(m){return BETA_OK.indexOf(m.id)>=0};
   window.M_ALL=M.slice();window.X_ALL=X.slice();M=M.filter(ok);X=X.filter(ok);
