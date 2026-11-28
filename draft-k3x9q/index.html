@@ -1,70 +1,71 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2245 and 2246 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-161 and 170-1478
-WIDE_LAYOUT 1487-1488 · TIO_LVS 1489-1489 · M 1490-1740 · X 1741-1811 · ART 1812-1818 · GR 1819-1906 · GX 1907-1975 · BK 1976-2078
-PIC 2079-2079 · HOOK 2080-2093 · TLN 2094-2102 · EXP 2103-2120 · VERBS 2121-2122 · CAN 2123-2127 · CULT 2128-2148 · GYM 2149-2160
-BD 2161-2240 · TAGN 2241-2241 · LEVELS 2242-2242 · ACTS 2243-2244 · ACH 2247-2247 · PSETS 2248-2248 · faceEl() 2249-2249 · FACES 2250-2252
-T 2253-2330 · S 2331-2331 · KEY 2332-2332 · t() 2333-2333 · save() 2334-2334 · load() 2335-2339 · day() 2340-2340 · touchStreak() 2341-2343
-h() 2344-2356 · shuffle() 2357-2357 · starsFor() 2358-2358 · starEl() 2359-2359 · mod() 2360-2360 · art() 2361-2361 · modStars() 2362-2362 · PASS 2363-2363
-passed() 2364-2364 · actsDone() 2365-2365 · certOK() 2366-2366 · go() 2367-2367 · toTop() 2368-2368 · app() 2369-2369 · pick() 2370-2372 · bar() 2373-2395
-goBack() 2396-2396 · lvTag() 2397-2397 · menu() 2398-2415 · steps() 2416-2425 · nextStep() 2426-2428 · home() 2429-2498 · modulePage() 2499-2604 · backBtn() 2605-2606
-shell() 2607-2614 · swIcon() 2615-2615 · finish() 2616-2648 · run() 2649-2651 · chat() 2652-2683 · loose() 2684-2684 · writeIt() 2685-2718 · mcRun() 2719-2741
-quizItems() 2742-2742 · speedItems() 2743-2743 · quiz() 2744-2744 · cpItems() 2745-2754 · cpWhere() 2755-2762 · checkpoint() 2763-2809 · build() 2810-2856 · match() 2857-2893
-speed() 2894-2917 · HLT 2918-2931 · KW 2932-2945 · kw() 2946-2954 · caps() 2955-2955 · diffB() 2956-2957 · sents() 2958-2958 · hl() 2959-2967
-noteKind() 2968-2972 · BKIND 2973-2973 · blk() 2974-2975 · grammar() 2976-3021 · SERVE 3022-3028 · miss() 3029-3035 · ALL_LV 3036-3036 · maxLv() 3037-3037
-lvOf() 3038-3038 · bkItem() 3039-3039 · qKey() 3040-3040 · qFresh() 3041-3041 · qMark() 3042-3042 · gameQ() 3043-3043 · gameQ0() 3044-3044 · askPanel() 3045-3062
-LVN 3063-3063 · arcade() 3064-3082 · gTimer() 3083-3085 · fmtT() 3086-3086 · arcadeEnd() 3087-3109 · tennis() 3110-3203 · duel() 3204-3234 · wDiff() 3235-3239
-zap() 3240-3283 · GAMES 3284-3286 · GP 3287-3287 · gclk() 3288-3288 · gHold() 3289-3289 · gGo() 3290-3290 · gClose() 3291-3291 · gFocus() 3292-3294
-COACH 3295-3307 · gCoach() 3308-3326 · TURNG 3327-3327 · gStartNow() 3328-3328 · gReady() 3329-3333 · gOverlay() 3334-3335 · GICONS 3336-3336 · GLIST 3337-3337
-sortNeed() 3338-3338 · poolNeed() 3339-3339 · HOW 3340-3348 · gRestart() 3349-3349 · gIntro() 3350-3369 · gCount() 3370-3382 · gPause() 3383-3396 · WCL 3397-3397
-WSB 3398-3404 · wsClasses() 3405-3405 · wsBank() 3406-3408 · wsWhy() 3409-3411 · penalty() 3412-3522 · wsort() 3523-3558 · wpool() 3559-3725 · HOOPS_BOT 3726-3726
-hoops() 3727-3896 · wonOf() 3897-3897 · starsWon() 3898-3898 · gameList() 3899-3903 · WT 3904-3915 · WTL 3916-3918 · wtubes() 3919-3971 · GN 3972-3990
-GNM 3991-3991 · GNL 3992-3994 · wgenius() 3995-4036 · TUBEMODS 4037-4037 · hasQ() 4038-4038 · hasGame() 4039-4056 · gameCards() 4057-4060 · hub() 4061-4087
-bossSVG() 4088-4107 · cert() 4108-4133 · timeline() 4134-4153 · today() 4154-4154 · exList() 4155-4155 · exFind() 4156-4156 · dueList() 4157-4157 · exCard() 4158-4158
-expr() 4159-4171 · review() 4172-4193 · verbList() 4194-4194 · memBoard() 4195-4207 · verbs() 4208-4252 · mistakes() 4253-4276 · PF 4277-4286 · PQ 4287-4287
-ENTRY 4288-4288 · TRACK 4289-4289 · HELPS 4290-4290 · TIPS 4291-4306 · L2() 4307-4307 · place() 4308-4338 · placeResult() 4339-4360 · avatars() 4361-4414
-VIS 4415-4415 · funnel() 4416-4449 · MAIL 4450-4485 · mailMock() 4486-4490 · MCOL 4491-4491 · mailInbox() 4492-4507 · mailChunks() 4508-4510 · MAILX 4511-4511
-MAILEX 4512-4512 · mailExam() 4513-4519 · mailBank() 4520-4526 · mail() 4527-4557 · mailBuild() 4558-4582 · mailQuiz() 4583-4678 · canSpeak() 4679-4679 · voiceScore() 4680-4687
-voices() 4688-4691 · sayIt() 4692-4697 · voicePage() 4698-4715 · spNorm() 4716-4716 · spellDeck() 4717-4728 · spelling() 4729-4765 · gym() 4766-4815 · culture() 4816-4831
-progressCard() 4832-4841 · NUM 4842-4878 · clockSVG() 4879-4885 · numbers() 4886-4904 · numDrill() 4905-4944 · WV 4945-4959 · ADJ 4960-4966 · ADJQ 4967-4967
-ADVF 4968-4968 · ADVD 4969-4969 · ADVM 4970-4970 · ADVP 4971-4971 · ADVQ 4972-4972 · strip() 4973-4973 · meter() 4974-4974 · wvList() 4975-4975
-ILL 4976-4976 · illEl() 4977-4977 · pics() 4978-4978 · words() 4979-5022 · wDrill() 5023-5046 · LAB 5047-5169 · LAB_FIT 5170-5170 · labFits() 5171-5171
-LABMAP 5172-5172 · LSLOT 5173-5173 · LLINES 5174-5174 · labDi() 5175-5175 · labNeed() 5176-5176 · LPART 5177-5177 · labOpts() 5178-5190 · labRobot() 5191-5212
-LABCOIN 5213-5213 · labParty() 5214-5231 · labSentence() 5232-5248 · labCheck() 5249-5271 · isFreqT() 5272-5272 · vowelSound() 5273-5273 · labArt() 5274-5284 · labTense() 5285-5296
-labSense() 5297-5313 · LSTATE 5314-5314 · lab() 5315-5413 · RSWAP 5414-5414 · rVariant() 5415-5425 · race() 5426-5539 · ZAPX 5540-5558 · ideas() 5559-5566
-ownBox() 5567-5572 · applyTheme() 5573-5573 · nm() 5574-5574 · hi() 5575-5575 · welcome() 5576-5594 · choice() 5595-5608 · SG_SING 5609-5609 · SG_VERB 5610-5610
-sentenceTips() 5611-5645 · tipsBox() 5646-5654 · AI 5655-5655 · aiInit() 5656-5656 · aiReady() 5657-5657 · aiContext() 5658-5658 · aiCall() 5659-5663 · aiCheck() 5664-5668
-askTeacher() 5669-5685 · askFab() 5686-5690 · STORY 5691-5747 · storyFor() 5748-5748 · storyList() 5749-5756 · storyPage() 5757-5785 · aiStory() 5786-5791 · BDE 5792-5793
-REV 5794-5850 · ins() 5851-6000 · XQ 6001-6011 · REVIEWM 6012-6022 · TMOD 6023-6025 · SORTSET 6026-6032 · CDS 6033-6041 · CDL 6042-6044
-cdParse() 6045-6048 · wcommas() 6049-6091 · pvOf() 6092-6092 · pvPool() 6093-6095 · pvQs() 6096-6106 · arcadeMods() 6107-6107 · arcadePage() 6108-6147 · ARCMODES 6148-6148
-arcModeOf() 6149-6153 · arcModBtn() 6154-6175 · SPDICT 6176-6176 · spellDict() 6177-6191 · spKnown() 6192-6193 · spDist() 6194-6195 · spellIssues() 6196-6201 · lvMenu() 6202-6208
-COMMAMODS 6209-6210 · PSET 6211-6216 · PMODES 6217-6217 · poolSet() 6218-6218 · gD() 6219-6222 · TONE 6223-6225 · NINE 6226-6228 · soloCard() 6229-6231
-cityBank() 6232-6232 · SOLO 6233-6249 · MOVIES 6250-6306 · MVLV 6307-6308 · stuLv() 6309-6312 · wmovie() 6313-6398 · DCOL 6399-6399 · DIT 6400-6404
-DMAT 6405-6405 · dkC() 6406-6406 · dollSVG() 6407-6466 · dPiece() 6467-6467 · dArt() 6468-6468 · DVB 6469-6469 · wdoll() 6470-6575 · dartSents() 6576-6577
-dartGaps() 6578-6578 · wdarts() 6579-6640 · crossGaps() 6641-6641 · wcross() 6642-6697 · BRCAR 6698-6736 · brItems() 6737-6738 · brParse() 6739-6739 · wbridge() 6740-6834
-STAGS 6835-6862 · SGTAGS 6863-6863 · SPAGES 6864-6864 · sNorm() 6865-6865 · SIDX 6866-6866 · sIndex() 6867-6876 · sFind() 6877-6879 · searchBox() 6880-6899
-rKey() 6900-6900 · favG() 6901-6901 · favGM() 6902-6902 · togFav() 6903-6904 · gRate() 6905-6905 · heartEl() 6906-6908 · RQ 6909-6909 · rateCard() 6910-6926
-AFILT 6927-6947 · QW 6948-7025 · qwById() 7026-7026 · qwFor() 7027-7027 · qwList() 7028-7033 · qwPage() 7034-7065 · qwGameBtn() 7066-7068 · QWFF 7069-7070
-XQ_NOQW 7071-7077 · qwLow() 7078-7078 · qwDiff() 7079-7080 · qwIs() 7081-7081 · IRR 7082-7082 · QWRULES 7083-7149 · qwSent() 7150-7151 · qwFind() 7152-7154
-qwDetect() 7155-7155 · QWQUEUE 7156-7157 · qwTgt() 7158-7161 · qwToast() 7162-7178 · qwRecs() 7179-7244 · C1USES 7245-7253 · REG 7254-7295 · regFor() 7296-7296
-regFill() 7297-7297 · regForm() 7298-7298 · regGap() 7299-7301 · CAMTIP 7302-7311 · camTipEl() 7312-7344 · KWT 7345-7369 · kwtFor() 7370-7373 · INV 7374-7388
-wlift() 7389-7428 · wkwt() 7429-7465 · winv() 7466-7722 · MOCK 7723-7753 · MOCKNAME 7754-7754 · MOCKHOW 7755-7755 · wmock() 7756-7863 · PPM 7864-7864
-PPMQ 7865-7877 · ppmSlide() 7878-7891 · GSLX 7892-8080 · addTopic() 8081-8340 · sportsHub() 8341-8352 · SPK 8353-8371 · spkLang() 8372-8372 · spkImg() 8373-8373
-c1SpkEl() 8374-8412 · C1KIT 8413-8452 · c1KitEl() 8453-8485 · gMark() 8486-8487 · USES 8488-8627 · gLines() 8628-8628 · grammar() 8629-8705 · mNo() 8706-8839
-nbFind() 8840-8841 · rmItem() 8842-8845 · rmPool() 8846-8846 · rematch() 8847-8873 · ARCLV 8874-8874 · arcLvGame() 8875-8990 · nbType() 8991-8992 · nbKey() 8993-8993
-nbCard() 8994-9202 · QQ 9203-9235 · TONE_ATT 9236-9236 · TONEQ 9237-9243 · miniMC() 9244-9253 · miniBuild() 9254-9266 · qqById() 9267-9267 · qqItems() 9268-9268
-qqList() 9269-9277 · qqPage() 9278-9294 · tonePage() 9295-9306 · LVLS 9307-9307 · worldMods() 9308-9308 · worldDone() 9309-9309 · worldPerfect() 9310-9310 · MEDALS 9311-9329
-medalToast() 9330-9331 · checkMedals() 9332-9333 · achievements() 9334-9342 · SESS_KEY 9343-9343 · sessGet() 9344-9344 · sessPut() 9345-9345 · sessNew() 9346-9346 · sessCur() 9347-9347
-sessNote() 9348-9348 · sessLearned() 9349-9351 · fmtMin() 9352-9352 · hwList() 9353-9353 · hwPending() 9354-9354 · hwMake() 9355-9366 · endLesson() 9367-9374 · lessonPage() 9375-9392
-hwStart() 9393-9394 · hwScore() 9395-9401 · hwSyncQW() 9402-9402 · hwCard() 9403-9412 · homeworkPage() 9413-9443 · PLNOTE 9444-9444 · plBank() 9445-9491 · LOCKS_ON 9492-9492
-lvUnlockedIdx() 9493-9495 · lvUnlocked() 9496-9496 · modOpen() 9497-9497 · lockPage() 9498-9548 · NINE_EXTRA 9549-9550 · MESBG 9551-9552 · MESNAME 9553-9553 · MESSEA 9554-9554
-mesSpr() 9555-9555 · MESSPR 9556-9569 · mesEl() 9570-9570 · mesNodes() 9571-9571 · meseland() 9572-9652 · REPORT_ON 9653-9653 · repCtx() 9654-9657 · repOpen() 9658-9675
-repFab() 9676-9677 · MHERO 9678-9679 · mheroCur() 9680-9680 · mheroImg() 9681-9681 · mheroEl() 9682-9697 · IC_HOME 9698-9698 · IC_SHOP 9699-9699 · IC_SEARCH 9700-9700
-icBtn() 9701-9701 · profMenu() 9702-9752 · route() 9753-9768 · SUPPT 9769-9769 · GLOSS 9770-9770 · supMode() 9771-9771 · supTx() 9772-9775 · supStr() 9776-9927
-ORD_RULES 9928-9944 · ORD_ORDER 9945-9945 · ordRank() 9946-9946 · ordText() 9947-9947 · ordNeed() 9948-9948 · ORD_MOVED 9949-9949 · ordPrereq() 9950-9956 · GTOPICS 9957-9972
-GTABLE 9973-9978 · gTopicOf() 9979-9979 · gHubPoints() 9980-9980 · gHub() 9981-10008 · SITX 10009-10114 · sitMark() 10115-10115 · sitRead() 10116-10126 · sitRem() 10127-10127
-BETA_ON 10128-10128 · BETA_OK 10129-10129 · BETA_HIDE 10130-10130 · betaPage() 10131-10131 · betaApply() 10132-10135 · start() 10136-10153
+NEVER read lines 2246 and 2247 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-162 and 171-1479
+WIDE_LAYOUT 1488-1489 · TIO_LVS 1490-1490 · M 1491-1741 · X 1742-1812 · ART 1813-1819 · GR 1820-1907 · GX 1908-1976 · BK 1977-2079
+PIC 2080-2080 · HOOK 2081-2094 · TLN 2095-2103 · EXP 2104-2121 · VERBS 2122-2123 · CAN 2124-2128 · CULT 2129-2149 · GYM 2150-2161
+BD 2162-2241 · TAGN 2242-2242 · LEVELS 2243-2243 · ACTS 2244-2245 · ACH 2248-2248 · PSETS 2249-2249 · faceEl() 2250-2250 · FACES 2251-2253
+T 2254-2331 · S 2332-2332 · KEY 2333-2333 · t() 2334-2334 · save() 2335-2335 · load() 2336-2340 · day() 2341-2341 · touchStreak() 2342-2344
+h() 2345-2357 · shuffle() 2358-2358 · starsFor() 2359-2359 · starEl() 2360-2360 · mod() 2361-2361 · art() 2362-2362 · modStars() 2363-2363 · PASS 2364-2364
+passed() 2365-2365 · actsDone() 2366-2366 · certOK() 2367-2367 · go() 2368-2368 · toTop() 2369-2369 · app() 2370-2370 · pick() 2371-2373 · bar() 2374-2396
+goBack() 2397-2397 · lvTag() 2398-2398 · menu() 2399-2416 · steps() 2417-2426 · nextStep() 2427-2429 · home() 2430-2499 · modulePage() 2500-2605 · backBtn() 2606-2607
+shell() 2608-2615 · swIcon() 2616-2616 · finish() 2617-2649 · run() 2650-2652 · chat() 2653-2684 · loose() 2685-2685 · writeIt() 2686-2719 · mcRun() 2720-2742
+quizItems() 2743-2743 · speedItems() 2744-2744 · quiz() 2745-2745 · cpItems() 2746-2755 · cpWhere() 2756-2763 · checkpoint() 2764-2810 · build() 2811-2857 · match() 2858-2894
+speed() 2895-2918 · HLT 2919-2932 · KW 2933-2946 · kw() 2947-2955 · caps() 2956-2956 · diffB() 2957-2958 · sents() 2959-2959 · hl() 2960-2968
+noteKind() 2969-2973 · BKIND 2974-2974 · blk() 2975-2976 · grammar() 2977-3022 · SERVE 3023-3029 · miss() 3030-3036 · ALL_LV 3037-3037 · maxLv() 3038-3038
+lvOf() 3039-3039 · bkItem() 3040-3040 · qKey() 3041-3041 · qFresh() 3042-3042 · qMark() 3043-3043 · gameQ() 3044-3044 · gameQ0() 3045-3045 · askPanel() 3046-3063
+LVN 3064-3064 · arcade() 3065-3083 · gTimer() 3084-3086 · fmtT() 3087-3087 · arcadeEnd() 3088-3110 · tennis() 3111-3204 · duel() 3205-3235 · wDiff() 3236-3240
+zap() 3241-3284 · GAMES 3285-3287 · GP 3288-3288 · gclk() 3289-3289 · gHold() 3290-3290 · gGo() 3291-3291 · gClose() 3292-3292 · gFocus() 3293-3295
+COACH 3296-3308 · gCoach() 3309-3327 · TURNG 3328-3328 · gStartNow() 3329-3329 · gReady() 3330-3334 · gOverlay() 3335-3336 · GICONS 3337-3337 · GLIST 3338-3338
+sortNeed() 3339-3339 · poolNeed() 3340-3340 · HOW 3341-3349 · gRestart() 3350-3350 · gIntro() 3351-3370 · gCount() 3371-3383 · gPause() 3384-3397 · WCL 3398-3398
+WSB 3399-3405 · wsClasses() 3406-3406 · wsBank() 3407-3409 · wsWhy() 3410-3412 · penalty() 3413-3523 · wsort() 3524-3559 · wpool() 3560-3726 · HOOPS_BOT 3727-3727
+hoops() 3728-3897 · wonOf() 3898-3898 · starsWon() 3899-3899 · gameList() 3900-3904 · WT 3905-3916 · WTL 3917-3919 · wtubes() 3920-3972 · GN 3973-3991
+GNM 3992-3992 · GNL 3993-3995 · wgenius() 3996-4037 · TUBEMODS 4038-4038 · hasQ() 4039-4039 · hasGame() 4040-4057 · gameCards() 4058-4061 · hub() 4062-4088
+bossSVG() 4089-4108 · cert() 4109-4134 · timeline() 4135-4154 · today() 4155-4155 · exList() 4156-4156 · exFind() 4157-4157 · dueList() 4158-4158 · exCard() 4159-4159
+expr() 4160-4172 · review() 4173-4194 · verbList() 4195-4195 · memBoard() 4196-4208 · verbs() 4209-4253 · mistakes() 4254-4277 · PF 4278-4287 · PQ 4288-4288
+ENTRY 4289-4289 · TRACK 4290-4290 · HELPS 4291-4291 · TIPS 4292-4307 · L2() 4308-4308 · place() 4309-4339 · placeResult() 4340-4361 · avatars() 4362-4415
+VIS 4416-4416 · funnel() 4417-4450 · MAIL 4451-4486 · mailMock() 4487-4491 · MCOL 4492-4492 · mailInbox() 4493-4508 · mailChunks() 4509-4511 · MAILX 4512-4512
+MAILEX 4513-4513 · mailExam() 4514-4520 · mailBank() 4521-4527 · mail() 4528-4558 · mailBuild() 4559-4583 · mailQuiz() 4584-4679 · canSpeak() 4680-4680 · voiceScore() 4681-4688
+voices() 4689-4692 · sayIt() 4693-4698 · voicePage() 4699-4716 · spNorm() 4717-4717 · spellDeck() 4718-4729 · spelling() 4730-4766 · gym() 4767-4816 · culture() 4817-4832
+progressCard() 4833-4842 · NUM 4843-4879 · clockSVG() 4880-4886 · numbers() 4887-4905 · numDrill() 4906-4945 · WV 4946-4960 · ADJ 4961-4967 · ADJQ 4968-4968
+ADVF 4969-4969 · ADVD 4970-4970 · ADVM 4971-4971 · ADVP 4972-4972 · ADVQ 4973-4973 · strip() 4974-4974 · meter() 4975-4975 · wvList() 4976-4976
+ILL 4977-4977 · illEl() 4978-4978 · pics() 4979-4979 · words() 4980-5023 · wDrill() 5024-5047 · LAB 5048-5177 · LAB_FIT 5178-5178 · labFits() 5179-5179
+LABMAP 5180-5180 · LSLOT 5181-5181 · LLINES 5182-5182 · labDi() 5183-5183 · labNeed() 5184-5184 · LPART 5185-5185 · labOpts() 5186-5198 · labRobot() 5199-5220
+LABCOIN 5221-5221 · labParty() 5222-5239 · labSentence() 5240-5256 · labCheck() 5257-5280 · isFreqT() 5281-5281 · vowelSound() 5282-5282 · labArt() 5283-5293 · labTense() 5294-5304
+ww0() 5305-5306 · labSense() 5307-5329 · labLines() 5330-5330 · lslot() 5331-5331 · labBeOpts() 5332-5340 · beForm() 5341-5341 · beFits() 5342-5343 · beSense() 5344-5352
+labBe() 5353-5368 · LIKEV 5369-5369 · LSTATE 5370-5370 · lab() 5371-5476 · RSWAP 5477-5477 · rVariant() 5478-5488 · race() 5489-5602 · ZAPX 5603-5621
+ideas() 5622-5629 · ownBox() 5630-5635 · applyTheme() 5636-5636 · nm() 5637-5637 · hi() 5638-5638 · welcome() 5639-5657 · choice() 5658-5671 · SG_SING 5672-5672
+SG_VERB 5673-5673 · sentenceTips() 5674-5708 · tipsBox() 5709-5717 · AI 5718-5718 · aiInit() 5719-5719 · aiReady() 5720-5720 · aiContext() 5721-5721 · aiCall() 5722-5726
+aiCheck() 5727-5731 · askTeacher() 5732-5748 · askFab() 5749-5753 · STORY 5754-5810 · storyFor() 5811-5811 · storyList() 5812-5819 · storyPage() 5820-5848 · aiStory() 5849-5854
+BDE 5855-5856 · REV 5857-5913 · ins() 5914-6063 · XQ 6064-6074 · REVIEWM 6075-6085 · TMOD 6086-6088 · SORTSET 6089-6095 · CDS 6096-6104
+CDL 6105-6107 · cdParse() 6108-6111 · wcommas() 6112-6154 · pvOf() 6155-6155 · pvPool() 6156-6158 · pvQs() 6159-6169 · arcadeMods() 6170-6170 · arcadePage() 6171-6210
+ARCMODES 6211-6211 · arcModeOf() 6212-6216 · arcModBtn() 6217-6238 · SPDICT 6239-6239 · spellDict() 6240-6254 · spKnown() 6255-6256 · spDist() 6257-6258 · spellIssues() 6259-6264
+lvMenu() 6265-6271 · COMMAMODS 6272-6273 · PSET 6274-6279 · PMODES 6280-6280 · poolSet() 6281-6281 · gD() 6282-6285 · TONE 6286-6288 · NINE 6289-6291
+soloCard() 6292-6294 · cityBank() 6295-6295 · SOLO 6296-6312 · MOVIES 6313-6369 · MVLV 6370-6371 · stuLv() 6372-6375 · wmovie() 6376-6461 · DCOL 6462-6462
+DIT 6463-6467 · DMAT 6468-6468 · dkC() 6469-6469 · dollSVG() 6470-6529 · dPiece() 6530-6530 · dArt() 6531-6531 · DVB 6532-6532 · wdoll() 6533-6638
+dartSents() 6639-6640 · dartGaps() 6641-6641 · wdarts() 6642-6703 · crossGaps() 6704-6704 · wcross() 6705-6760 · BRCAR 6761-6799 · brItems() 6800-6801 · brParse() 6802-6802
+wbridge() 6803-6897 · STAGS 6898-6925 · SGTAGS 6926-6926 · SPAGES 6927-6927 · sNorm() 6928-6928 · SIDX 6929-6929 · sIndex() 6930-6939 · sFind() 6940-6942
+searchBox() 6943-6962 · rKey() 6963-6963 · favG() 6964-6964 · favGM() 6965-6965 · togFav() 6966-6967 · gRate() 6968-6968 · heartEl() 6969-6971 · RQ 6972-6972
+rateCard() 6973-6989 · AFILT 6990-7010 · QW 7011-7088 · qwById() 7089-7089 · qwFor() 7090-7090 · qwList() 7091-7096 · qwPage() 7097-7128 · qwGameBtn() 7129-7131
+QWFF 7132-7133 · XQ_NOQW 7134-7140 · qwLow() 7141-7141 · qwDiff() 7142-7143 · qwIs() 7144-7144 · IRR 7145-7145 · QWRULES 7146-7212 · qwSent() 7213-7214
+qwFind() 7215-7217 · qwDetect() 7218-7218 · QWQUEUE 7219-7220 · qwTgt() 7221-7224 · qwToast() 7225-7241 · qwRecs() 7242-7307 · C1USES 7308-7316 · REG 7317-7358
+regFor() 7359-7359 · regFill() 7360-7360 · regForm() 7361-7361 · regGap() 7362-7364 · CAMTIP 7365-7374 · camTipEl() 7375-7407 · KWT 7408-7432 · kwtFor() 7433-7436
+INV 7437-7451 · wlift() 7452-7491 · wkwt() 7492-7528 · winv() 7529-7785 · MOCK 7786-7816 · MOCKNAME 7817-7817 · MOCKHOW 7818-7818 · wmock() 7819-7926
+PPM 7927-7927 · PPMQ 7928-7940 · ppmSlide() 7941-7954 · GSLX 7955-8143 · addTopic() 8144-8403 · sportsHub() 8404-8415 · SPK 8416-8434 · spkLang() 8435-8435
+spkImg() 8436-8436 · c1SpkEl() 8437-8475 · C1KIT 8476-8515 · c1KitEl() 8516-8548 · gMark() 8549-8550 · USES 8551-8690 · gLines() 8691-8691 · grammar() 8692-8768
+mNo() 8769-8902 · nbFind() 8903-8904 · rmItem() 8905-8908 · rmPool() 8909-8909 · rematch() 8910-8936 · ARCLV 8937-8937 · arcLvGame() 8938-9053 · nbType() 9054-9055
+nbKey() 9056-9056 · nbCard() 9057-9265 · QQ 9266-9298 · TONE_ATT 9299-9299 · TONEQ 9300-9306 · miniMC() 9307-9316 · miniBuild() 9317-9329 · qqById() 9330-9330
+qqItems() 9331-9331 · qqList() 9332-9340 · qqPage() 9341-9357 · tonePage() 9358-9369 · LVLS 9370-9370 · worldMods() 9371-9371 · worldDone() 9372-9372 · worldPerfect() 9373-9373
+MEDALS 9374-9392 · medalToast() 9393-9394 · checkMedals() 9395-9396 · achievements() 9397-9405 · SESS_KEY 9406-9406 · sessGet() 9407-9407 · sessPut() 9408-9408 · sessNew() 9409-9409
+sessCur() 9410-9410 · sessNote() 9411-9411 · sessLearned() 9412-9414 · fmtMin() 9415-9415 · hwList() 9416-9416 · hwPending() 9417-9417 · hwMake() 9418-9429 · endLesson() 9430-9437
+lessonPage() 9438-9455 · hwStart() 9456-9457 · hwScore() 9458-9464 · hwSyncQW() 9465-9465 · hwCard() 9466-9475 · homeworkPage() 9476-9506 · PLNOTE 9507-9507 · plBank() 9508-9554
+LOCKS_ON 9555-9555 · lvUnlockedIdx() 9556-9558 · lvUnlocked() 9559-9559 · modOpen() 9560-9560 · lockPage() 9561-9611 · NINE_EXTRA 9612-9613 · MESBG 9614-9615 · MESNAME 9616-9616
+MESSEA 9617-9617 · mesSpr() 9618-9618 · MESSPR 9619-9632 · mesEl() 9633-9633 · mesNodes() 9634-9634 · meseland() 9635-9715 · REPORT_ON 9716-9716 · repCtx() 9717-9720
+repOpen() 9721-9738 · repFab() 9739-9740 · MHERO 9741-9742 · mheroCur() 9743-9743 · mheroImg() 9744-9744 · mheroEl() 9745-9760 · IC_HOME 9761-9761 · IC_SHOP 9762-9762
+IC_SEARCH 9763-9763 · icBtn() 9764-9764 · profMenu() 9765-9815 · route() 9816-9831 · SUPPT 9832-9832 · GLOSS 9833-9833 · supMode() 9834-9834 · supTx() 9835-9838
+supStr() 9839-9990 · ORD_RULES 9991-10007 · ORD_ORDER 10008-10008 · ordRank() 10009-10009 · ordText() 10010-10010 · ordNeed() 10011-10011 · ORD_MOVED 10012-10012 · ordPrereq() 10013-10019
+GTOPICS 10020-10035 · GTABLE 10036-10041 · gTopicOf() 10042-10042 · gHubPoints() 10043-10043 · gHub() 10044-10071 · SITX 10072-10177 · sitMark() 10178-10178 · sitRead() 10179-10189
+sitRem() 10190-10190 · BETA_ON 10191-10191 · BETA_OK 10192-10192 · BETA_HIDE 10193-10193 · betaPage() 10194-10194 · betaApply() 10195-10198 · start() 10199-10216
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -5045,12 +5046,19 @@ function wDrill(title,qs,back){
    s subject "text|person" (3 = he/she/it) · v "base|-s form|past" · o "article|noun" · f how often · a adjective · m how · w where · t "time|p (present habit) or x (past)"
    "!word|class|why" = a trap: the word does not fit that box */
 var LAB={
+hello:{name:"Hello, me",mode:"be",lines:["svro","aw","t"],names:["the base","add details","add when"],
+ labels:{s:"Who?",v:"Verb be",r:"a / an?",o:"What?",a:"Very?",w:"Where?",t:"When?"},colors:{a:"d"},nones:{a:"— no very"},
+ s:["I|1|p","You|2|p","My sister|3|p|she","His brother|3|p|he","My parents|0|p|they","My sister and I|0|p|we","It|3|i","!— no subject|s|Em inglês, toda frase tem sujeito. Em português dizemos “Está frio”, mas em inglês é It's cold. Para o tempo e a hora, use It.","!Me and my sister|s|Em inglês, use I (não me), e a outra pessoa vem primeiro: My sister and I…"],
+ o:["a|nurse|j|s","an|engineer|j|s","a|student|j|s","|students|j|p","|doctors|j|p","|from Brazil|c|x","|from Recife|c|x","|25 years old|g|x","|30|g|x","|hungry|f|x","|tired|f|x","|happy|f|x","|cold|fw|x","|late|l|x","|sunny|y|x","!from Brasil|o|Em inglês, o nome do país se escreve com z: Brazil.","!25 years|o|Para a idade, diga só o número (I'm 25) ou o número + years old (I'm 25 years old). “25 years” sozinho fica incompleto."],
+ a:["very|fwly","really|fwly","!much|d|Para “muito” antes de um adjetivo, use very: very tired, very cold (não “much tired”)."],
+ w:["at school|fw","at work|fw","at home|fw","in Recife|jfwy","!in home|d|Com home, use at: at home (não “in home”)."],
+ t:["today|fwly","now|fwly","this week|fwy","every morning|fwly","!in this week|d|Com this, today e now não vai preposição: this week, today."]},
 daily:{name:"Daily life",mode:"free",
  s:["I|1","My sister|3","Our teacher|3","My friends|0","The robot|3"],
- v:["play|plays|played|gim","watch|watches|watched|t","cook|cooks|cooked|f","eat|eats|ate|f","love|loves|loved|fgimt","listen to|listens to|listened to|m"],
- o:["|pizza|f","|series|t","a|cake|f","|video games|g","the|guitar|i","|music|m","|films|t","an|omelette|f","an|episode|t","an|instrument|i"],
+ v:["play|plays|played|gim","watch|watches|watched|t","cook|cooks|cooked|f","eat|eats|ate|fk","love|loves|loved|fgimtk","listen to|listens to|listened to|m"],
+ o:["|pizza|f","|series|t","|cake|k","|video games|g","the|guitar|i","|music|m","|films|t","an|omelette|f","an|episode|t","an|instrument|i"],
  f:["always","usually","sometimes","never","!slowly|d|Slowly says how. It goes after the verb and the object, not before the verb."],
- a:["delicious|f","funny|tg","old|igtm","strange|fgimt","loud|mi","!happily|d|Happily is an adverb. Before a noun, use an adjective: happy."],
+ a:["delicious|fk","funny|tg","old|igtm","strange|fgimtk","loud|mi","!happily|d|Happily is an adverb. Before a noun, use an adjective: happy."],
  m:["happily|play,cook,eat,watch,listen to","quickly|cook,eat","slowly|cook,eat","badly|play,cook","loudly|play","!happy|a|Happy is an adjective. After the verb, use an adverb: happily."],
  w:["at home","in the kitchen|cook,eat","in the park|play,eat,listen to","on the sofa|watch,eat,listen to,play","!in the party|d|At an event, say at: at the party."],
  t:["every day|p","on Sundays|p","yesterday|x","last night|x"]},
@@ -5167,9 +5175,9 @@ transport:{name:"Getting around",mode:"free",
  w:["at the station|catch,miss,wait for,take","at the bus stop|catch,miss,wait for","in the city centre|drive,ride,take,wait for","to work|drive,ride,take","to the airport|drive,take","!in the bus stop|d|Say at the bus stop."],
  t:["every morning|p","on weekdays|p","yesterday|x","last Monday|x"]}};
 /* Robot lab only where it trains the module's grammar (Luisa, 28/11). New modes are added by the Robot lab agent; add the module here when its mode is ready. */
-var LAB_FIT=["a1-2","a1-3","a1-4","a2-1","b1-2"];
+var LAB_FIT=["a1-1","a1-2","a1-3","a1-4","a2-1","b1-2"];
 function labFits(m){return !!m&&(LAB_FIT.indexOf(m.id)>=0||!/^[abc][12]-\d$/.test(m.id))}
-var LABMAP={"a1-1":"daily","a1-2":"daily","a1-3":"town","a1-4":"food","a2-1":"past","a2-2":"trip","a2-3":"tech","a2-4":"party","b1-1":"daily","b1-2":"health","b1-3":"work","b1-4":"news","b1-5":"work",halloween:"halloween",christmas:"christmas",fifteen:"party",transport:"transport",doctor:"health"};
+var LABMAP={"a1-1":"hello","a1-2":"daily","a1-3":"town","a1-4":"food","a2-1":"past","a2-2":"trip","a2-3":"tech","a2-4":"party","b1-1":"daily","b1-2":"health","b1-3":"work","b1-4":"news","b1-5":"work",halloween:"halloween",christmas:"christmas",fifteen:"party",transport:"transport",doctor:"health"};
 var LSLOT={s:["Subject","s"],v:["Verb","v"],r:["Article","o"],o:["What?","o"],f:["How often?","d"],a:["What kind?","a"],m:["How?","d"],w:["Where?","d"],t:["When?","d"]};
 var LLINES=[["s","v","r","o","i"],["f","a","m"],["w","t"]];LSLOT.i=["To whom?","o"];
 function labDi(v){return !!v&&(v.pat==="to"||v.pat==="for")}
@@ -5230,7 +5238,7 @@ function labParty(box,n){
   },600+j*160)})(j);
 }
 function labSentence(B,fill,upto){
-  var keys=[].concat.apply([],LLINES.slice(0,upto)),has=function(k){return keys.indexOf(k)>=0&&fill[k]},out=[];
+  var keys=[].concat.apply([],labLines(B).slice(0,upto)),has=function(k){return keys.indexOf(k)>=0&&fill[k]},out=[];
   function add(w,c){out.push([w,c])}
   if(has("s"))add(fill.s.w,"s");
   var vf=fill.v;
@@ -5247,9 +5255,10 @@ function labSentence(B,fill,upto){
   return out;
 }
 function labCheck(B,fill,line){
-  var keys=[].concat.apply([],LLINES.slice(0,line+1));
-  for(var i=0;i<keys.length;i++)if(!fill[keys[i]]&&labNeed(keys[i],fill))return {k:keys[i],why:"Choose a word for the "+LSLOT[keys[i]][0].replace("?","").toLowerCase()+" box."};
+  var keys=[].concat.apply([],labLines(B).slice(0,line+1));
+  for(var i=0;i<keys.length;i++)if(!fill[keys[i]]&&labNeed(keys[i],fill))return {k:keys[i],why:B.mode==="be"?"Escolha uma palavra para a caixa “"+lslot(B,keys[i])[0]+"”.":"Choose a word for the "+LSLOT[keys[i]][0].replace("?","").toLowerCase()+" box."};
   for(i=0;i<keys.length;i++)if(fill[keys[i]]&&labNeed(keys[i],fill)&&fill[keys[i]].bad)return {k:keys[i],why:fill[keys[i]].bad};
+  if(B.mode==="be")return labBe(B,fill,line);
   var tv=fill.v,to=fill.o,ti=labDi(tv)?fill.i:null;
   if(tv&&tv.pat==="i"&&to&&!to.none)return {k:"o",why:"“"+tv.base+"” doesn't take a thing after it. Choose “— nothing”. Then say where: "+tv.base+" at the hotel."};
   if(tv&&tv.pat==="i"&&fill.r&&!fill.r.none)return {k:"r",why:"“"+tv.base+"” has no thing after it, so no article. Choose “— no article”."};
@@ -5293,12 +5302,18 @@ function labTense(B,fill){
   if(v&&t&&t.tm==="p"&&v.form===2)return {k:"t",why:"“"+t.w+"” is a habit, but “"+v.w+"” is past. Choose a past time like yesterday."};
   return null;
 }
+function ww0(x){return !!x&&!x.none&&!x.bad}
 /* does it make sense? the verb must go with the object, and the adjective with the noun */
 function labSense(B,fill,line){
   var v=fill.v,o=fill.o,ad=fill.a,objs=B.o.map(function(x){var p=x.split("|");return {n:(p[0]?p[0]+" ":"")+p[1],cat:p[2]}}),vbs=B.v.map(function(x){var p=x.split("|");return {b:p[0],cats:p[3]||""}});
   if(v&&o&&v.cats&&o.cat&&v.cats.indexOf(o.cat)<0){
     var okO=objs.filter(function(x){return v.cats.indexOf(x.cat)>=0}).map(function(x){return x.n}).slice(0,3),okV=vbs.filter(function(x){return x.cats.indexOf(o.cat)>=0}).map(function(x){return x.b});
     return {k:"o",why:"The grammar is fine, but we don't say “"+v.base+" "+o.w+"”. "+v.base.charAt(0).toUpperCase()+v.base.slice(1)+" goes with: "+okO.join(", ")+"."+(okV.length?" For "+o.w+", try: "+okV.join(", ")+".":"")}}
+  if(v&&LIKEV.indexOf(v.base)>=0){
+    if(fill.r&&(fill.r.w==="a"||fill.r.w==="an")&&o&&!o.none)return {k:"r",why:"With “"+v.base+"”, we talk about things in general: "+v.base+" films, "+v.base+" pizza (no a/an). Use the for one thing we know: "+v.base+" the "+o.w+"."};
+    if(line>=1&&fill.f&&!fill.f.none&&!fill.f.bad)return {k:"f",why:"“"+v.base+"” is a feeling, not a habit, so no frequency word. Choose “— no frequency word”."};
+    if(line>=2&&ww0(fill.w))return {k:"w",why:"“"+v.base+"” is a feeling: we don't say where. Choose “— no place”."};
+    if(line>=2&&ww0(fill.t))return {k:"t",why:"“"+v.base+"” is a feeling: we don't say when. Choose “— no time”."}}
   if(line>=1&&ad&&!ad.none&&o&&o.none)return {k:"a",why:"There is no thing after the verb, so there is nothing to describe. Choose “— no adjective”."};
   if(line>=1&&ad&&!ad.none&&ad.cats&&o&&o.cat&&ad.cats.indexOf(o.cat)<0){
     var okA=B.a.filter(function(x){return x.charAt(0)!=="!"}).map(function(x){return x.split("|")}).filter(function(p){return (p[1]||"").indexOf(o.cat)>=0}).map(function(p){return p[0]});
@@ -5311,82 +5326,130 @@ function labSense(B,fill,line){
   if(line>=2&&v&&ww&&!ww.none&&!ww.bad&&ww.vb&&ww.vb.indexOf(v.base)<0)return {k:"w",why:"“"+v.base+" … "+ww.w+"” doesn't make sense. “"+ww.w.charAt(0).toUpperCase()+ww.w.slice(1)+"” goes with: "+ww.vb.join(", ")+"."};
   return null;
 }
+/* Robot lab · mode "be" (a1-1 Hello, me). Own boxes per mode (B.lines), Portuguese feedback for A1 (LAB-01). Bank: s "word|person|cat" (person 1 = I, 2 = you, 3 = he/she/it, 0 = plural; cat p = people, i = It), v am/is/are rows, o "article|word|cat|kind" (kind s = one job, p = plural, x = not a noun; cat j job, c origin, g age, f feeling, w weather, l late), a/w/t "word|complement cats" */
+function labLines(B){return B.lines?B.lines.map(function(x){return x.split("")}):LLINES}
+function lslot(B,k){var L=B.labels&&B.labels[k];return L?[L,(B.colors&&B.colors[k])||LSLOT[k][1]]:LSLOT[k]}
+function labBeOpts(B){
+  var O={},tr=function(x){var p=x.slice(1).split("|");return {w:p[0],c:p[1],bad:p[2]}};
+  O.s=B.s.map(function(x){if(x.charAt(0)==="!")return tr(x);var p=x.split("|");return {w:p[0],c:"s",per:+p[1],cat:p[2],pro:p[3]||""}});
+  O.o=B.o.map(function(x){if(x.charAt(0)==="!")return tr(x);var p=x.split("|");return {w:p[1],art:p[0],c:"o",cat:p[2],kind:p[3]}});
+  O.r=[{w:"a",c:"o"},{w:"an",c:"o"},{w:"",c:"o",none:true}];
+  ["a","w","t"].forEach(function(k){O[k]=B[k].map(function(x){if(x.charAt(0)==="!")return tr(x);var p=x.split("|");return {w:p[0],c:"d",cats:p[1]}}).concat([{w:"",c:"d",none:true}])});
+  O.v=[{forms:["am","is","are"],neg:false},{forms:["am not","isn't","aren't"],neg:true},{forms:["have","has"],have:true}];
+  return O;
+}
+function beForm(s,neg){var i=s.per===1?0:s.per===3?1:2;return (neg?["am not","isn't","aren't"]:["am","is","are"])[i]}
+function beFits(cats,cat){if(!cats||!cat)return true;for(var i=0;i<cat.length;i++)if(cats.indexOf(cat.charAt(i))>=0)return true;return false}
+/* sense: which words go together. Returns [{k, other, why}] for the filled boxes */
+function beSense(fill,line){
+  var s=fill.s,o=fill.o,a=fill.a,w=fill.w,t=fill.t,out=[],ok=function(x){return x&&!x.bad&&!x.none};
+  if(ok(s)&&ok(o)&&!beFits(s.cat==="i"?"wly":"jcgfl",o.cat))out.push({k:"o",other:"s",why:s.cat==="i"?"It é para o tempo e a hora: It's cold. It's late. Para falar de pessoas, use I, You, My sister…":"“"+o.w+"” é para o tempo, não para pessoas: It's "+o.w+". Para pessoas: happy, tired, cold…"});
+  if(line>=1&&ok(a)&&ok(o)&&!beFits(a.cats,o.cat))out.push({k:"a",other:"o",why:"“"+a.w+"” vai antes de um adjetivo: "+a.w+" tired, "+a.w+" cold. Com profissão, origem ou idade, escolha “— no very”."});
+  if(line>=1&&ok(w)&&ok(o)&&!beFits(w.cats,o.cat))out.push({k:"w",other:"o",why:"“… "+o.w+" "+w.w+"” não faz sentido. Escolha outro lugar ou “— no place”."});
+  if(line>=2&&ok(t)&&ok(o)&&ok(s)&&s.cat==="i"&&o.cat==="l"&&t.w!=="now")out.push({k:"t",other:"o",why:"“It's late” fala da hora agora: It's late now. Com “"+t.w+"”, não faz sentido."});
+  if(line>=2&&ok(t)&&ok(o)&&!beFits(t.cats,o.cat))out.push({k:"t",other:"o",why:"“… "+o.w+" "+t.w+"” não faz sentido. Escolha outro tempo ou “— no time”."});
+  return out;
+}
+function labBe(B,fill,line){
+  var s=fill.s,v=fill.v,r=fill.r,o=fill.o,se=beSense(fill,0);
+  if(se.length)return {k:se[0].k,why:se[0].why};
+  if(v.have)return {k:"v",why:s.cat==="i"?"Para o tempo e a hora, use be: It is "+o.w+" (não “It has”).":o.cat==="g"?"Idade em inglês usa be, não have: "+s.w+" "+beForm(s)+" "+o.w+". (Nunca “I have 25 years”.)":"Para dizer quem a pessoa é, de onde é, a idade, a profissão e como ela está, use be (am, is, are), não have: "+s.w+" "+beForm(s)+"…"};
+  var need=beForm(s,v.neg);
+  if(v.w!==need)return {k:"v",why:(s.per===1?"Com I, use am: I "+need+".":s.per===2?"Com you, sempre are: You "+need+".":s.w==="It"?"It → is: It "+need+".":s.per===3?s.w+" = "+s.pro+" (uma pessoa) → is: "+s.w+" "+need+".":s.w+" = "+s.pro+" (mais de uma pessoa) → are: "+s.w+" "+need+".")};
+  var an=vowelSound(o.w)?"an":"a";
+  if(o.kind==="s"&&s.per===0)return {k:"o",why:s.w+" = mais de uma pessoa, então a profissão vai para o plural, sem a/an: "+s.w+" "+v.w+" students."};
+  if(o.kind==="p"&&(s.per===1||s.per===3))return {k:"o",why:s.w+" = uma pessoa só, então a profissão fica no singular, com a/an: "+s.w+" "+v.w+" a student."};
+  if(o.kind==="s"&&r.none)return {k:"r",why:"Profissão no singular leva a/an: "+s.w+" "+v.w+" "+an+" "+o.w+". Em português dizemos “é enfermeira”, sem artigo; em inglês, o a/an é obrigatório."};
+  if(o.kind==="s"&&r.w!==an)return {k:"r",why:"“"+o.w+"” começa com som de "+(an==="an"?"vogal, então é an: an ":"consoante, então é a: a ")+o.w+"."};
+  if(o.kind==="p"&&!r.none)return {k:"r",why:"“"+o.w+"” é plural (mais de uma pessoa): sem a/an. "+s.w+" "+v.w+" "+o.w+"."};
+  if(o.kind==="x"&&!r.none)return {k:"r",why:"a/an só vai antes de uma profissão no singular (a nurse). Antes de “"+o.w+"”, sem artigo: “— no article”."};
+  se=beSense(fill,line);if(se.length)return {k:se[0].k,why:se[0].why};
+  return null;
+}
+var LIKEV=["love","like","hate","prefer"];
 var LSTATE=["need","want","love","like","know","have","hate","prefer"];
 function lab(m){
   var a=app(),B=LAB[LABMAP[m.id]||"daily"],fill={},line=0,open=null,bad=null,done=[],last=null,party=false,lastSay="";cur={m:m.id,k:"lab"};
-  var O={};"sofamwt".split("").forEach(function(k){O[k]=labOpts(B,k)});
+  var O={},BE=B.mode==="be",LL=labLines(B);
+  if(BE)O=labBeOpts(B);else{"sofamwt".split("").forEach(function(k){O[k]=labOpts(B,k)});
   O.i=(B.i?labOpts(B,"i"):[]).concat([{w:"",c:"o",none:true}]);
   O.o=O.o.concat([{w:"",c:"o",none:true}]);
   O.a=O.a.concat([{w:"",c:"a",none:true}]);
   O.r=[{w:"a",c:"o"},{w:"an",c:"o"},{w:"the",c:"o"},{w:"",c:"o",none:true}];
   ["m","w","t"].forEach(function(k){O[k]=O[k].concat([{w:"",c:"d",none:true}])});
   if(B.mode==="free")O.f=O.f.concat([{w:"",c:"d",none:true}]);
-  if(B.mode==="free"){var hasOnce=O.t.some(function(x){return /^once/.test(x.w)});if(!hasOnce)O.t.splice(O.t.length-1,0,{w:"once a week",c:"d",tm:"p"})}
-  function artOff(op){if(["r","o"].indexOf(open)<0||op.none||op.bad)return false;var f2={};for(var kk in fill)f2[kk]=fill[kk];f2[open]=op;return !!labArt(f2)}
-  function sOff(op){var v=fill.v;
+  if(B.mode==="free"){var hasOnce=O.t.some(function(x){return /^once/.test(x.w)});if(!hasOnce)O.t.splice(O.t.length-1,0,{w:"once a week",c:"d",tm:"p"})}}
+  function artOff(op){if(BE||["r","o"].indexOf(open)<0||op.none||op.bad)return false;var f2={};for(var kk in fill)f2[kk]=fill[kk];f2[open]=op;return !!labArt(f2)}
+  function beOff(op){if(!open||op.none||op.bad)return false;var f2={};for(var kk in fill)f2[kk]=fill[kk];f2[open]=op;return beSense(f2,2).some(function(e){return e.k===open||e.other===open})}
+  function sOff(op){if(BE)return beOff(op);var v=fill.v;
     if(open==="o"&&op.none)return !(v&&v.pat==="i");
     if(open==="o"&&v&&v.pat==="i"&&!op.bad)return true;
     if(open==="r"&&v&&v.pat==="i"&&!op.none)return true;
     if(open==="a"&&fill.o&&fill.o.none&&!op.none)return true;
     if(op.none||op.bad)return false;
+    if(v&&LIKEV.indexOf(v.base)>=0&&((open==="r"&&(op.w==="a"||op.w==="an")&&!(fill.o&&fill.o.none))||open==="w"))return true;
     if(open==="o"&&v&&v.cats&&op.cat&&v.cats.indexOf(op.cat)<0)return true;
     if(open==="a"&&fill.o&&op.cats&&fill.o.cat&&op.cats.indexOf(fill.o.cat)<0)return true;
     if(open==="m"&&v&&(LSTATE.indexOf(v.base)>=0||(op.vb&&op.vb.indexOf(v.base)<0)))return true;
     if(open==="w"&&v&&op.vb&&op.vb.indexOf(v.base)<0)return true;
     if(open==="r"&&!fill.o){var any=O.o.some(function(x){if(x.bad||x.none)return false;if(v&&v.cats&&x.cat&&v.cats.indexOf(x.cat)<0)return false;return !labArt({o:x,r:op})});return !any}
     return false}
-  function fOff(op){return open==="f"&&B.mode==="free"&&!op.none&&!op.bad&&((fill.v&&fill.v.form===2)||!!freqClash(op,fill.t))}
+  function fOff(op){return open==="f"&&B.mode==="free"&&!op.none&&!op.bad&&((fill.v&&(fill.v.form===2||LIKEV.indexOf(fill.v.base)>=0))||!!freqClash(op,fill.t))}
   function tOff(op){if(open!=="t"||B.mode!=="free"||op.none||op.bad)return false;var v=fill.v,fq=fill.f&&!fill.f.none&&!fill.f.bad;
-    if(v&&v.form===2&&op.tm==="p")return true;if(v&&v.form!==2&&op.tm==="x")return true;if(fq&&freqClash(fill.f,op))return true;return false}
-  O.v=B.v.map(function(x){var f=x.split("|");return {base:f[0],cats:f[3]||"",pat:f[4]||"",forms:B.mode==="free"?f.slice(0,3):[B.mode+" "+f[0],B.mode+" "+f[1],B.mode+" to "+f[0]]}});
-  function mkV(vb,fi){return {w:vb.forms[fi],c:"v",base:vb.base,cats:vb.cats,pat:vb.pat,forms:vb.forms,form:fi,parts:B.mode==="free"?null:[B.mode,vb.forms[fi].slice(B.mode.length+1)]}}
+    if(v&&LIKEV.indexOf(v.base)>=0)return true;if(v&&v.form===2&&op.tm==="p")return true;if(v&&v.form!==2&&op.tm==="x")return true;if(fq&&freqClash(fill.f,op))return true;return false}
+  if(!BE)O.v=B.v.map(function(x){var f=x.split("|");return {base:f[0],cats:f[3]||"",pat:f[4]||"",forms:B.mode==="free"?f.slice(0,3):[B.mode+" "+f[0],B.mode+" "+f[1],B.mode+" to "+f[0]]}});
+  function mkV(vb,fi){if(BE)return {w:vb.forms[fi],c:"v",base:"be",form:fi,neg:!!vb.neg,have:!!vb.have,forms:vb.forms};return {w:vb.forms[fi],c:"v",base:vb.base,cats:vb.cats,pat:vb.pat,forms:vb.forms,form:fi,parts:B.mode==="free"?null:[B.mode,vb.forms[fi].slice(B.mode.length+1)]}}
   a.appendChild(h("p",null,h("button",{class:"link",onclick:function(){go(window.FROMA||m.id)}},"← "+t("back"))));
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},lvTag(m.lv)," "+m.t+(B.name!==m.t?" · "+B.name:"")),h("h1",null,"🤖 "+t("lab")),h("p",{class:"hint"},t("labD"))));
   var key=h("div",{class:"train labkey"},[["subject","s"],["verb","v"],["what","o"],["adjective","a"],["how · how often · where · when","d"]].map(function(x){return h("span",{class:"t-"+x[1]},x[0])}));
   var bot=h("div",{class:"labbotbox"}),say=h("p",{class:"labsay",role:"status"},"Click a box, or a part of my body, and choose a word."),rows=h("div",{class:"labrows"}),out=h("div",{class:"labout"});
   a.appendChild(key);
   a.appendChild(h("section",{class:"card labcard"},h("div",{class:"labgrid"},h("div",null,bot,say),rows),out));
-  function upto(li){return "sfvraoimwt".split("").filter(function(k){return LLINES.slice(0,li+1).join().indexOf(k)>=0&&labNeed(k,fill)})}
-  function pickSlot(k){if(line>2)return;if(upto(line).indexOf(k)<0){say.textContent="First finish line "+(line+1)+".";return}open=open===k?null:k;draw()}
+  function upto(li){return "sfvraoimwt".split("").filter(function(k){return LL.slice(0,li+1).join().indexOf(k)>=0&&labNeed(k,fill)})}
+  function pickSlot(k){if(line>2)return;if(LL.join().indexOf(k)<0)return;if(upto(line).indexOf(k)<0){say.textContent="First finish line "+(line+1)+".";return}open=open===k?null:k;draw()}
   function choose(k,opt){fill[k]=opt;bad=null;open=null;last=k;
     if(k==="v"){if(!labDi(opt))delete fill.i;if(opt.pat==="i"){fill.r={w:"",c:"o",none:true};fill.o={w:"",c:"o",none:true};if(fill.a)fill.a={w:"",c:"a",none:true}}else{if(fill.o&&fill.o.none)delete fill.o;if(fill.r&&fill.r.none&&!fill.o)delete fill.r}}
     if(opt.bad){bad=k;say.textContent="Hmm… "+opt.bad;draw();return}
-    var q=labArt(fill)||labTense(B,fill);if(q&&q.k==="r"&&k==="a"){var nw=opt.none?fill.o.w:opt.w;bad=null;open="r";var ar=vowelSound(nw)?"an":"a",ph=opt.none?nw:nw+" "+fill.o.w;say.textContent="The article now goes before “"+nw+"”, so we say “"+ar+" "+ph+"”. Choose the article again.";draw();return}
+    var q=BE?null:labArt(fill)||labTense(B,fill);if(q&&q.k==="r"&&k==="a"){var nw=opt.none?fill.o.w:opt.w;bad=null;open="r";var ar=vowelSound(nw)?"an":"a",ph=opt.none?nw:nw+" "+fill.o.w;say.textContent="The article now goes before “"+nw+"”, so we say “"+ar+" "+ph+"”. Choose the article again.";draw();return}
     if(q){bad=q.k;say.textContent="Wait… "+q.why;draw();return}
-    say.textContent="Good. Keep going!";
-    var keys=[].concat.apply([],LLINES.slice(0,line+1));for(var i=0;i<keys.length;i++)if(!fill[keys[i]]&&labNeed(keys[i],fill)){open=keys[i];break}
+    say.textContent=BE?"Ok! Continue. No fim, clique em ✓ Check.":"Good. Keep going!";
+    var keys=[].concat.apply([],LL.slice(0,line+1));for(var i=0;i<keys.length;i++)if(!fill[keys[i]]&&labNeed(keys[i],fill)){open=keys[i];break}
     draw()}
   function draw(){
     if(say.textContent!==lastSay){lastSay=say.textContent;say.classList.remove("pop");void say.offsetWidth;say.classList.add("pop")}
-    bot.innerHTML=labRobot(fill,bad,open,done.length,last,line===3);last=null;
+    var rf=fill;if(BE){rf={};for(var kk in fill)rf[kk]=fill[kk];rf.f={c:"x"};rf.m={c:"x"}}
+    bot.innerHTML=labRobot(rf,bad,open,done.length,last,line===3);last=null;
     [].forEach.call(bot.querySelectorAll(".rp"),function(g){var k=g.getAttribute("data-k");g.addEventListener("click",function(){pickSlot(k)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pickSlot(k)}})});
     rows.innerHTML="";
-    LLINES.forEach(function(ks,li){
+    LL.forEach(function(ks,li){
       if(li>line)return;
-      var row=h("div",{class:"labrow"+(li<line?" ok":"")},h("span",{class:"label"},"Line "+(li+1)+(li===0?" · the base":li===1?" · add details":" · add where and when")));
+      var row=h("div",{class:"labrow"+(li<line?" ok":"")},h("span",{class:"label"},"Line "+(li+1)+(B.names?" · "+B.names[li]:li===0?" · the base":li===1?" · add details":" · add where and when")));
       var boxes=h("div",{class:"slots"});
       upto(li).forEach(function(k){
         var f=fill[k],mine=ks.indexOf(k)>=0;
-        boxes.appendChild(h("button",{class:"slot t-"+(f?f.c:LSLOT[k][1])+(mine?"":" old")+(open===k&&li===line?" on":"")+(bad===k?" bad":""),disabled:li<line,onclick:function(){if(li===line)pickSlot(k)}},
-          h("small",null,LSLOT[k][0]),h("b",null,f?(f.none?"—":f.w):"＋")));
+        boxes.appendChild(h("button",{class:"slot t-"+(f?f.c:lslot(B,k)[1])+(mine?"":" old")+(open===k&&li===line?" on":"")+(bad===k?" bad":""),disabled:li<line,onclick:function(){if(li===line)pickSlot(k)}},
+          h("small",null,lslot(B,k)[0]),h("b",null,f?(f.none?"—":f.w):"＋")));
       });
       row.appendChild(boxes);
       if(open&&li===line&&upto(li).indexOf(open)>=0){
-        var pan=h("div",{class:"optpan"},h("span",{class:"label"},"Choose: "+LSLOT[open][0]));
+        var pan=h("div",{class:"optpan"},h("span",{class:"label"},"Choose: "+lslot(B,open)[0]));
         if(open==="v")O.v.forEach(function(vb){pan.appendChild(h("div",{class:"vrow2"},vb.forms.map(function(fm,fi){return h("button",{class:"tile t-v",onclick:function(){choose("v",mkV(vb,fi))}},fm)})))});
-        else{pan.appendChild(h("div",{class:"tiles"},O[open].map(function(op){var off=fOff(op);off=off||tOff(op)||artOff(op)||sOff(op);return h("button",{class:"tile t-"+(op.none?"o none":op.c)+(off?" off":""),disabled:off,title:off?"Not with the words you chose":"",onclick:function(){choose(open,op)}},op.none?{a:"— no adjective",f:"— no frequency word",r:"— no article",m:"— no adverb",w:"— no place",t:"— no time",o:"— nothing",i:"— nobody"}[open]:op.w)})));
-          if(open==="f"&&B.mode==="free")pan.appendChild(h("p",{class:"hint"},fill.v&&fill.v.form===2?"Your verb is in the past: one finished action. Frequency words (always, usually…) are for habits, so they are off.":fill.t&&!fill.t.none&&fill.t.tm==="p"?"You already say when at the end (“"+fill.t.w+"”). Choose one: a frequency word here, or the time at the end. Choose “— no frequency word”.":"Always, usually, sometimes, never: for habits in the present. They go before the main verb."));
-          if(["o","a","m","w"].indexOf(open)>=0&&O[open].some(sOff))pan.appendChild(h("p",{class:"hint"},open==="m"&&fill.v&&LSTATE.indexOf(fill.v.base)>=0?"“"+fill.v.base+"” is a state, not an action: no “how”. Choose “— no adverb”.":"Grey words don't go with your "+(open==="a"?"word":"verb")+"."));
+        else{pan.appendChild(h("div",{class:"tiles"},O[open].map(function(op){var off=fOff(op);off=off||tOff(op)||artOff(op)||sOff(op);return h("button",{class:"tile t-"+(op.none?"o none":op.c)+(off?" off":""),disabled:off,title:off?"Not with the words you chose":"",onclick:function(){choose(open,op)}},op.none?(B.nones&&B.nones[open])||{a:"— no adjective",f:"— no frequency word",r:"— no article",m:"— no adverb",w:"— no place",t:"— no time",o:"— nothing",i:"— nobody"}[open]:op.w)})));
+          if(open==="f"&&B.mode==="free")pan.appendChild(h("p",{class:"hint"},fill.v&&LIKEV.indexOf(fill.v.base)>=0?"“"+fill.v.base+"” is a feeling, not a habit: no frequency word. Choose “— no frequency word”.":fill.v&&fill.v.form===2?"Your verb is in the past: one finished action. Frequency words (always, usually…) are for habits, so they are off.":fill.t&&!fill.t.none&&fill.t.tm==="p"?"You already say when at the end (“"+fill.t.w+"”). Choose one: a frequency word here, or the time at the end. Choose “— no frequency word”.":"Always, usually, sometimes, never: for habits in the present. They go before the main verb."));
+          if(BE&&open==="s")pan.appendChild(h("p",{class:"hint"},"Em inglês, a frase sempre tem sujeito. Para o tempo e a hora: It (It's cold, It's late)."));
+          if(BE&&(open==="o"||open==="r"))pan.appendChild(h("p",{class:"hint"},"Profissão: a/an + profissão (a nurse, an engineer). Plural: sem a/an (doctors). Origem: from + lugar. Idade: be + número (I'm 25)."));
+          if(BE&&["s","o","a","w","t"].indexOf(open)>=0&&O[open].some(sOff))pan.appendChild(h("p",{class:"hint"},"Palavras cinza não combinam com o resto da sua frase."));
+          if(!BE&&["o","a","m","w"].indexOf(open)>=0&&O[open].some(sOff))pan.appendChild(h("p",{class:"hint"},open==="m"&&fill.v&&LSTATE.indexOf(fill.v.base)>=0?"“"+fill.v.base+"” is a state, not an action: no “how”. Choose “— no adverb”.":"Grey words don't go with your "+(open==="a"?"word":"verb")+"."));
           if(["r","o"].indexOf(open)>=0&&O[open].some(artOff))pan.appendChild(h("p",{class:"hint"},open==="r"?"Grey articles don't fit your word: a + consonant sound, an + vowel sound, no a/an with plurals.":"Grey words don't fit your article: a + consonant sound, an + vowel sound, no a/an with plurals."));
           if(open==="t"&&B.mode==="free"&&fill.v)pan.appendChild(h("p",{class:"hint"},(fill.v.form===2?"Your verb is in the past: only past times (yesterday, last week…).":"Your verb is in the present: only habit times (every day, once a week…).")+(fill.f&&!fill.f.none&&!fill.f.bad?" You already have “"+fill.f.w+"”: choose one, so no habit time here. Choose “— no time”.":" Every… / on weekends / once a week = how often, at the end of the sentence.")))}
         if(open==="i")pan.appendChild(h("p",{class:"hint"},"Two ways: "+(fill.v?fill.v.base:"give")+" my mom a present · "+(fill.v?fill.v.base:"give")+" a present "+(fill.v&&fill.v.pat==="for"?"for":"to")+" my mom. With to/for, the person goes at the end."));
         if(open==="o"&&fill.v&&fill.v.pat==="i")pan.appendChild(h("p",{class:"hint"},"“"+fill.v.base+"” has no thing after it. Choose “— nothing” and say where later."));
-        if(open==="v")pan.appendChild(h("p",{class:"hint"},B.mode==="free"?"Each verb has three forms: base · -s · past.":"Only one form is right after "+B.mode+"."));
+        if(open==="v")pan.appendChild(h("p",{class:"hint"},B.mode==="free"?"Each verb has three forms: base · -s · past.":BE?"I → am · he, she, it → is · you, we, they → are. Negativa: am not, isn't, aren't.":"Only one form is right after "+B.mode+"."));
         row.appendChild(pan);
       }
       if(li===line)row.appendChild(h("div",{class:"rowend"},
-        h("button",{class:"btn ghost",onclick:function(){for(var tries=0;tries<12;tries++){LLINES[line].forEach(function(k){if(k!=="v")fill[k]=pick(O[k]);else fill.v=mkV(pick(O.v),Math.floor(Math.random()*3))});
-            if(fill.v&&fill.v.form===2&&fill.f&&!fill.f.bad&&O.f[O.f.length-1].none)fill.f=O.f[O.f.length-1];if(Math.random()<.2||!labSense(B,fill,line)&&!labTense(B,fill))break}
+        h("button",{class:"btn ghost",onclick:function(){for(var tries=0;tries<12;tries++){LL[line].forEach(function(k){if(k!=="v")fill[k]=pick(O[k]);else{var vb=pick(O.v);fill.v=mkV(vb,Math.floor(Math.random()*vb.forms.length))}});
+            if(fill.v&&fill.v.form===2&&fill.f&&!fill.f.bad&&O.f[O.f.length-1].none)fill.f=O.f[O.f.length-1];if(Math.random()<.2||(BE?!labCheck(B,fill,line):!labSense(B,fill,line)&&!labTense(B,fill)))break}
           bad=null;open=null;say.textContent="🎲 A surprise sentence! Is it correct? Check it.";draw()}},"🎲 Surprise me"),
         h("button",{class:"btn",onclick:check},"✓ Check line "+(li+1))));
       rows.appendChild(row);
@@ -5401,7 +5464,7 @@ function lab(m){
     var e=labCheck(B,fill,line);
     if(e){bad=e.k;open=null;say.textContent="Hmm… "+e.why;miss(m,"lab",labSentence(B,fill,line+1).map(function(x){return x[0]}).join(" "),"","",e.why);draw();return}
     bad=null;done.push({n:line,sn:labSentence(B,fill,line+1)});
-    if(line<2){line++;open=LLINES[line][0];say.textContent=pick(["Correct! My "+(line===1?"head, body and legs work":"arms and hands work")+". Now make the sentence longer.","Beep! Perfect. Let's grow the sentence."])}
+    if(line<2){line++;open=LL[line][0];say.textContent=pick(["Correct! My "+(line===1?"head, body and legs work":"arms and hands work")+". Now make the sentence longer.","Beep! Perfect. Let's grow the sentence."])}
     else{open=null;touchStreak();S.coins+=5;S.xp+=10;save();bar();say.textContent=hi("I'm complete! Great sentence, {n}.");var cc=h("span",{class:"labcoins"},h("span"),"+5 coins");cc.firstChild.innerHTML=LABCOIN;say.appendChild(cc);line=3;party=true}
     draw();
     if(party){party=false;labParty(bot,5)}
