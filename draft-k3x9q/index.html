@@ -69,11 +69,11 @@ supMode() 10887-10887 · supTx() 10888-10891 · supStr() 10892-11043 · ORD_RULE
 ORD_MOVED 11065-11065 · ordPrereq() 11066-11072 · GTOPICS 11073-11088 · GTABLE 11089-11094 · gTopicOf() 11095-11095 · gHubPoints() 11096-11096 · gHub() 11097-11124 · AUDMISS 11125-11125
 axX() 11126-11126 · axS() 11127-11127 · axQ() 11128-11128 · axF() 11129-11129 · axAdd() 11130-11130 · axRule() 11131-11251 · SITX 11252-11357 · sitMark() 11358-11358
 sitRead() 11359-11391 · sitWho() 11392-11396 · sitMe() 11397-11397 · sitCanTalk() 11398-11398 · sitPlayAll() 11399-11406 · uxModule() 11407-11422 · wvStart() 11423-11427 · wvGrp() 11428-11428
-uxWords() 11429-11453 · sitRem() 11454-11454 · BETA_ON 11455-11455 · BETA_OK 11456-11456 · BETA_HIDE 11457-11457 · betaPage() 11458-11458 · betaApply() 11459-11589 · INPUT2 11590-11911
-LS 11912-11912 · LSPART 11913-11913 · LSKIND 11914-11914 · lsTgt() 11915-11915 · lsPlain() 11916-11916 · lsSteps() 11917-11926 · lsMem() 11927-11927 · lsSave() 11928-11928
-lesson() 11929-11931 · lsExit() 11932-11932 · lsTop() 11933-11936 · lsNeed() 11937-11937 · lsGo() 11938-11938 · lsDots() 11939-11943 · lsFoot() 11944-11948 · lsRefresh() 11949-11949
-lsRun() 11950-11954 · lsShow() 11955-11959 · lsDecorate() 11960-11964 · lsActDone() 11965-11967 · lsSit() 11968-11971 · lsConv() 11972-11972 · lsText() 11973-11975 · LSTYPE 11976-11976
-lsKey() 11977-11977 · lsQ() 11978-11985 · lsGr() 11986-11992 · lsExp() 11993-12001 · lsChecklist() 12002-12015 · lsEnd() 12016-12310 · start() 12311-12328
+uxWords() 11429-11453 · sitRem() 11454-11454 · BETA_ON 11455-11455 · BETA_OK 11456-11456 · BETA_HIDE 11457-11457 · betaPage() 11458-11458 · betaApply() 11459-11589 · INPUT2 11590-11943
+LS 11944-11944 · LSPART 11945-11945 · LSKIND 11946-11946 · lsTgt() 11947-11947 · lsPlain() 11948-11948 · lsSteps() 11949-11958 · lsMem() 11959-11959 · lsSave() 11960-11960
+lesson() 11961-11963 · lsExit() 11964-11964 · lsTop() 11965-11968 · lsNeed() 11969-11969 · lsGo() 11970-11970 · lsDots() 11971-11975 · lsFoot() 11976-11980 · lsRefresh() 11981-11981
+lsRun() 11982-11986 · lsShow() 11987-11991 · lsDecorate() 11992-11996 · lsActDone() 11997-11999 · lsSit() 12000-12003 · lsConv() 12004-12004 · lsText() 12005-12007 · LSTYPE 12008-12008
+lsKey() 12009-12009 · lsQ() 12010-12017 · lsGr() 12018-12024 · lsExp() 12025-12033 · lsChecklist() 12034-12047 · lsEnd() 12048-12342 · start() 12343-12360
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -1315,7 +1315,7 @@ body.lsn-on .partnav,body.lsn-on .nextbar,body.lsn-on .stickynext{display:none!i
 .lsn-big{font-size:46px;line-height:1}
 .lsn-p{margin:0;font-size:18px;line-height:1.55}
 .lsn-pt{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.lsn-text{font-size:19px;line-height:1.7}
+.lsn-text{font-size:19px;line-height:1.7;white-space:pre-line}
 .lsn-text b{color:var(--track);text-shadow:0 0 10px color-mix(in srgb,var(--track) 60%,transparent)}
 :root[data-theme="light"] .lsn-text b{color:#b35900;text-shadow:0 0 10px rgba(255,170,50,.5)}
 .lsn-q{margin:0;font:700 21px/1.35 var(--display,inherit)}
@@ -11906,7 +11906,39 @@ var INPUT2={
   ["What is the main advice of the blog?",["Choose one special item and keep the rest simple.","Buy a lot of new clothes for every party.","Always wear trainers to dinner."],"gist","“Keep it simple! Choose one special piece.” (Uma peça especial e o resto simples.)"],
   ["Why should you choose comfortable shoes?",["You will be moving and sitting for a long time.","They are cheaper than other shoes.","Restaurants don't allow other shoes."],"paraphrase","You're going to sit, eat and maybe dance. (Você vai se mexer a noite toda.)"],
   ["Why is it a bad idea to wear new white trainers?",["They can get dirty easily with food.","They are not comfortable.","They are too expensive."],"inference","Tomato sauce + white trainers = stains! (Sujam fácil.)"],
-  ["The writer went to a birthday dinner last night.",["The text doesn't say","True","False"],"tfng","The blog gives advice; it doesn't say where the writer went. (O texto não diz.)"]]}
+  ["The writer went to a birthday dinner last night.",["The text doesn't say","True","False"],"tfng","The blog gives advice; it doesn't say where the writer went. (O texto não diz.)"]]},
+"c1-4":{who:"Writing tutor",name:"Helen",
+ conv:[
+  ["them","Right, let's look at your draft. Your opening line is “I think social media is bad.” It's clear, but it reads a bit like a text message, doesn't it?",""],
+  ["me","Fair enough. Maybe: “**It is widely believed that** social media **harms** young people.”",""],
+  ["them","Much better. That's impersonal, and you've avoided “bad”. Now, in paragraph two you wrote “Schools should get rid of phones.”",""],
+  ["me","Ah, a phrasal verb. Would “Schools should **eliminate** phones” work?",""],
+  ["them","It's correct, but it sounds rather extreme. What about “**restrict** the use of phones”?",""],
+  ["me","Yes, that's more precise. I'd rather not sound as if I'm shouting.",""],
+  ["them","Exactly. A good essay persuades; it doesn't shout. Next: “Lots of teens get stuff online.”",""],
+  ["me","Hmm. “**A significant number of** teenagers **purchase** goods online.”",""],
+  ["them","Lovely. And where you say “I think the government should look into it”?",""],
+  ["me","“**I would argue that** the government should **investigate** the issue.”",""],
+  ["them","Good. One last thing: you never mention the other side. Examiners love a concession.",""],
+  ["me","So something like: “**While some argue that** phones help students learn, I believe the risks are greater”?",""],
+  ["them","Perfect. And to finish?",""],
+  ["me","“**On balance**, **it could be argued that** the benefits do **not** outweigh the drawbacks.” No contractions, I promise!",""]],
+ convQs:[
+  ["What is the main purpose of the meeting?",["To help the student write in a more formal style.","To decide whether social media should be banned.","To correct the student's spelling mistakes."],"gist","The tutor helps the student upgrade the register of a draft."],
+  ["Why does Helen reject “eliminate” even though it is correct?",["It makes the writer's position seem too extreme.","It is a phrasal verb, which is too informal.","Examiners do not know the word."],"inference","“It sounds rather extreme”: the problem is the tone, not the grammar."],
+  ["How does Helen react to the opening line at first?",["She finds it understandable but too informal for academic writing.","She is irritated that it was copied.","She thinks it cannot be improved."],"feeling","“It's clear, but it reads a bit like a text message.”"],
+  ["“A good essay persuades; it doesn't shout.” What does Helen mean?",["Measured language convinces readers more than strong words.","Writers should never use exclamation marks or capitals.","An essay must be read aloud quietly."],"paraphrase","Calm, precise wording is more convincing than extreme claims."],
+  ["In the conversation, “concession” means…",["admitting that the opposite view has some value","a reduction in the price of something","the final paragraph of an essay"],"vocab","A concession recognises the other side before you disagree."],
+  ["The student plans to keep using contractions in the final version.",["False","True","The text doesn't say"],"tfng","“No contractions, I promise!”"]],
+ text:{genre:"Opinion essay (extract)",title:"📝 Should schools ban smartphones?",
+  body:"**It is widely believed that** smartphones have become an obstacle to learning. **There is no denying that** constant notifications reduce concentration; **furthermore**, several studies suggest that students who are permitted to use phones in class obtain lower marks. **While some argue that** a complete ban would be unfair to families who **require** contact with their children, this concern can be addressed by asking students to keep phones in lockers. **Admittedly**, technology can enrich lessons when it is used with clear goals. **However**, teachers already have laptops and projectors at their disposal. **On balance**, **I would argue that** schools should **restrict** personal devices during lessons, as the benefits for concentration clearly **outweigh** the drawbacks."},
+ textQs:[
+  ["What is the writer's overall position?",["Pupils' gadgets should be put away at certain times, not prohibited altogether.","Smartphones should disappear from schools completely.","Teachers should use more technology in class."],"gist","Phones go in lockers during lessons: a restriction, not a total ban."],
+  ["Why does the writer mention lockers?",["To show that a parent's worry has a practical solution.","To complain that schools have no space for bags.","To suggest that phones are often stolen at school."],"inference","It answers the objection about families needing contact."],
+  ["Why does the writer begin one sentence with “Admittedly”?",["To accept a point from the other side before disagreeing.","To introduce the strongest argument for a ban.","To show that the writer has changed their mind."],"inference","“Admittedly” = I accept this, but… (concession)."],
+  ["“at their disposal” means that teachers…",["can already use these tools whenever they need them","have to throw away old equipment","are not allowed to use projectors"],"vocab","At your disposal = available for you to use."],
+  ["According to the writer, research links phone use in class with poorer results.",["True","False","The text doesn't say"],"tfng","“…students who are permitted to use phones in class obtain lower marks.”"],
+  ["In the text, to “address” a concern means to…",["deal with it","write it on an envelope","speak to a large audience"],"vocab","Address a problem/concern = deal with it."]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
@@ -11919,7 +11951,7 @@ function lsSteps(m){var D=INPUT2[m.id],G=GR[m.id],st=[];
   st.push({k:"conv",n:"The conversation",g:"conv"});
   (D.convQs||[]).forEach(function(q){st.push({k:"q",n:"Check · conversation",q:q,g:"conv"})});
   if(D.text){st.push({k:"text",n:"Read more",g:"text"});(D.textQs||[]).forEach(function(q){st.push({k:"q",n:"Check · read more",q:q,g:"text"})})}
-  if(G){G.pts.slice(0,3).forEach(function(p){st.push({k:"gr",n:"Grammar · "+p.t,p:p,g:"gram"})});
+  if(G){G.pts.slice(0,D.grN||3).forEach(function(p){st.push({k:"gr",n:"Grammar · "+p.t,p:p,g:"gram"})});
     (G.qc||[]).slice(0,2).forEach(function(q){st.push({k:"q",n:"Grammar check",q:[q[0],q[1],"grammar",q[2]||""],g:"gram"})})}
   LSACTS.forEach(function(a){st.push({k:"act",n:"Practise · "+a[1],act:a[0],g:"prac"})});
   if((EXP[m.id]||[]).length)st.push({k:"exp",n:"New expressions (optional)",g:"prac"});
