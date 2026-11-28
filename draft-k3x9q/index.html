@@ -1,74 +1,75 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2288 and 2289 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-165 and 174-1521
-WIDE_LAYOUT 1530-1531 · TIO_LVS 1532-1532 · M 1533-1783 · X 1784-1854 · ART 1855-1861 · GR 1862-1949 · GX 1950-2018 · BK 2019-2121
-PIC 2122-2122 · HOOK 2123-2136 · TLN 2137-2145 · EXP 2146-2163 · VERBS 2164-2165 · CAN 2166-2170 · CULT 2171-2191 · GYM 2192-2203
-BD 2204-2283 · TAGN 2284-2284 · LEVELS 2285-2285 · ACTS 2286-2287 · ACH 2290-2290 · PSETS 2291-2291 · faceEl() 2292-2292 · FACES 2293-2295
-T 2296-2373 · S 2374-2374 · KEY 2375-2375 · t() 2376-2376 · save() 2377-2377 · load() 2378-2382 · day() 2383-2383 · touchStreak() 2384-2386
-h() 2387-2399 · shuffle() 2400-2400 · starsFor() 2401-2401 · starEl() 2402-2402 · mod() 2403-2403 · art() 2404-2404 · modStars() 2405-2405 · PASS 2406-2406
-passed() 2407-2407 · actsDone() 2408-2408 · certOK() 2409-2409 · go() 2410-2410 · toTop() 2411-2411 · app() 2412-2412 · pick() 2413-2415 · bar() 2416-2438
-goBack() 2439-2439 · lvTag() 2440-2440 · menu() 2441-2458 · steps() 2459-2468 · nextStep() 2469-2471 · home() 2472-2540 · modulePage() 2541-2647 · backBtn() 2648-2649
-shell() 2650-2657 · swIcon() 2658-2658 · finish() 2659-2691 · run() 2692-2694 · chat() 2695-2726 · loose() 2727-2727 · writeIt() 2728-2761 · mcRun() 2762-2784
-quizItems() 2785-2785 · speedItems() 2786-2786 · quiz() 2787-2787 · cpItems() 2788-2797 · cpWhere() 2798-2805 · checkpoint() 2806-2852 · build() 2853-2899 · match() 2900-2936
-speed() 2937-2960 · HLT 2961-2974 · KW 2975-2988 · kw() 2989-2997 · caps() 2998-2998 · diffB() 2999-3000 · sents() 3001-3001 · hl() 3002-3010
-noteKind() 3011-3015 · BKIND 3016-3016 · blk() 3017-3018 · grammar() 3019-3064 · SERVE 3065-3071 · miss() 3072-3078 · ALL_LV 3079-3079 · maxLv() 3080-3080
-lvOf() 3081-3081 · bkItem() 3082-3082 · qKey() 3083-3083 · qFresh() 3084-3084 · qMark() 3085-3085 · gameQ() 3086-3086 · gameQ0() 3087-3087 · askPanel() 3088-3105
-LVN 3106-3106 · arcade() 3107-3125 · gTimer() 3126-3128 · fmtT() 3129-3129 · arcadeEnd() 3130-3152 · tennis() 3153-3246 · duel() 3247-3277 · wDiff() 3278-3282
-zap() 3283-3326 · GAMES 3327-3329 · GP 3330-3330 · gclk() 3331-3331 · gHold() 3332-3332 · gGo() 3333-3333 · gClose() 3334-3334 · gFocus() 3335-3337
-COACH 3338-3350 · gCoach() 3351-3369 · TURNG 3370-3370 · gStartNow() 3371-3371 · gReady() 3372-3376 · gOverlay() 3377-3378 · GICONS 3379-3379 · GLIST 3380-3380
-sortNeed() 3381-3381 · poolNeed() 3382-3382 · HOW 3383-3391 · gRestart() 3392-3392 · gIntro() 3393-3412 · gCount() 3413-3425 · gPause() 3426-3439 · WCL 3440-3440
-WSB 3441-3447 · wsClasses() 3448-3448 · wsBank() 3449-3451 · wsWhy() 3452-3454 · penalty() 3455-3565 · wsort() 3566-3601 · wpool() 3602-3768 · HOOPS_BOT 3769-3769
-hoops() 3770-3939 · wonOf() 3940-3940 · starsWon() 3941-3941 · gameList() 3942-3946 · WT 3947-3958 · WTL 3959-3961 · wtubes() 3962-4014 · GN 4015-4033
-GNM 4034-4034 · GNL 4035-4037 · wgenius() 4038-4079 · TUBEMODS 4080-4080 · hasQ() 4081-4081 · hasGame() 4082-4099 · gameCards() 4100-4103 · hub() 4104-4130
-bossSVG() 4131-4150 · cert() 4151-4176 · timeline() 4177-4196 · today() 4197-4197 · exList() 4198-4198 · exFind() 4199-4199 · dueList() 4200-4200 · exCard() 4201-4201
-expr() 4202-4214 · review() 4215-4236 · verbList() 4237-4237 · memBoard() 4238-4250 · verbs() 4251-4295 · mistakes() 4296-4319 · PF 4320-4329 · PQ 4330-4330
-ENTRY 4331-4331 · TRACK 4332-4332 · HELPS 4333-4333 · TIPS 4334-4349 · L2() 4350-4350 · place() 4351-4381 · placeResult() 4382-4403 · avatars() 4404-4457
-VIS 4458-4458 · funnel() 4459-4492 · MAIL 4493-4528 · mailMock() 4529-4533 · MCOL 4534-4534 · mailInbox() 4535-4550 · mailChunks() 4551-4553 · MAILX 4554-4554
-MAILEX 4555-4555 · mailExam() 4556-4562 · mailBank() 4563-4569 · mail() 4570-4600 · mailBuild() 4601-4625 · mailQuiz() 4626-4721 · canSpeak() 4722-4722 · voiceScore() 4723-4730
-voices() 4731-4734 · sayIt() 4735-4740 · voicePage() 4741-4758 · spNorm() 4759-4759 · spellDeck() 4760-4772 · spelling() 4773-4809 · gym() 4810-4859 · culture() 4860-4875
-progressCard() 4876-4885 · NUM 4886-4922 · clockSVG() 4923-4929 · numbers() 4930-4948 · numDrill() 4949-4988 · WV 4989-5003 · ADJ 5004-5010 · ADJQ 5011-5011
-ADVF 5012-5012 · ADVD 5013-5013 · ADVM 5014-5014 · ADVP 5015-5015 · ADVQ 5016-5016 · strip() 5017-5017 · meter() 5018-5018 · wvList() 5019-5019
-ILL 5020-5020 · illEl() 5021-5021 · pics() 5022-5022 · words() 5023-5066 · wDrill() 5067-5090 · LAB 5091-5242 · LAB_FIT 5243-5243 · labFits() 5244-5244
-LABMAP 5245-5245 · LSLOT 5246-5246 · LLINES 5247-5247 · labDi() 5248-5248 · labNeed() 5249-5249 · LPART 5250-5250 · labOpts() 5251-5263 · labRobot() 5264-5285
-LABCOIN 5286-5286 · labParty() 5287-5304 · labSentence() 5305-5322 · labCheck() 5323-5345 · labOneDay() 5346-5347 · isFreqT() 5348-5348 · vowelSound() 5349-5349 · labArt() 5350-5360
-labTense() 5361-5371 · ww0() 5372-5373 · labSense() 5374-5396 · labLines() 5397-5397 · lslot() 5398-5398 · labBeOpts() 5399-5407 · beForm() 5408-5408 · beFits() 5409-5410
-beSense() 5411-5419 · labBe() 5420-5441 · labContOpts() 5442-5452 · contWhere() 5453-5453 · contNow() 5454-5454 · contSense() 5455-5471 · labCont() 5472-5489 · labFutOpts() 5490-5500
-futBe() 5501-5501 · futSense() 5502-5520 · labFut() 5521-5540 · LMODE 5541-5541 · LIKEV 5542-5542 · LSTATE 5543-5543 · lab() 5544-5667 · RSWAP 5668-5668
-rVariant() 5669-5679 · race() 5680-5793 · ZAPX 5794-5812 · ideas() 5813-5820 · ownBox() 5821-5826 · applyTheme() 5827-5827 · nm() 5828-5828 · hi() 5829-5829
-welcome() 5830-5848 · choice() 5849-5862 · SG_SING 5863-5863 · SG_VERB 5864-5864 · sentenceTips() 5865-5899 · tipsBox() 5900-5908 · AI 5909-5909 · aiInit() 5910-5910
-aiReady() 5911-5911 · aiContext() 5912-5912 · aiCall() 5913-5917 · aiCheck() 5918-5922 · askTeacher() 5923-5939 · askFab() 5940-5944 · STORY 5945-6001 · storyFor() 6002-6002
-storyList() 6003-6010 · storyPage() 6011-6039 · aiStory() 6040-6045 · BDE 6046-6047 · REV 6048-6104 · ins() 6105-6254 · XQ 6255-6265 · REVIEWM 6266-6276
-TMOD 6277-6279 · SORTSET 6280-6286 · CDS 6287-6295 · CDL 6296-6298 · cdParse() 6299-6302 · wcommas() 6303-6345 · pvOf() 6346-6346 · pvPool() 6347-6349
-pvQs() 6350-6360 · arcadeMods() 6361-6361 · arcadePage() 6362-6401 · ARCMODES 6402-6402 · arcModeOf() 6403-6407 · arcModBtn() 6408-6429 · SPDICT 6430-6430 · spellDict() 6431-6445
-spKnown() 6446-6447 · spDist() 6448-6449 · spellIssues() 6450-6455 · lvMenu() 6456-6462 · COMMAMODS 6463-6464 · PSET 6465-6470 · PMODES 6471-6471 · poolSet() 6472-6472
-gD() 6473-6476 · TONE 6477-6479 · NINE 6480-6482 · soloCard() 6483-6485 · cityBank() 6486-6486 · SOLO 6487-6503 · MOVIES 6504-6560 · MVLV 6561-6562
-stuLv() 6563-6566 · wmovie() 6567-6652 · DCOL 6653-6653 · DIT 6654-6658 · DMAT 6659-6659 · dkC() 6660-6660 · dollSVG() 6661-6720 · dPiece() 6721-6721
-dArt() 6722-6722 · DVB 6723-6723 · wdoll() 6724-6829 · dartSents() 6830-6831 · dartGaps() 6832-6832 · wdarts() 6833-6894 · crossGaps() 6895-6895 · wcross() 6896-6951
-BRCAR 6952-6990 · brItems() 6991-6992 · brParse() 6993-6993 · wbridge() 6994-7088 · STAGS 7089-7116 · SGTAGS 7117-7117 · SPAGES 7118-7118 · sNorm() 7119-7119
-SIDX 7120-7120 · sIndex() 7121-7130 · sFind() 7131-7133 · searchBox() 7134-7153 · rKey() 7154-7154 · favG() 7155-7155 · favGM() 7156-7156 · togFav() 7157-7158
-gRate() 7159-7159 · heartEl() 7160-7162 · RQ 7163-7163 · rateCard() 7164-7180 · AFILT 7181-7201 · QW 7202-7279 · qwById() 7280-7280 · qwFor() 7281-7281
-qwList() 7282-7287 · qwPage() 7288-7319 · qwGameBtn() 7320-7322 · QWFF 7323-7324 · XQ_NOQW 7325-7331 · qwLow() 7332-7332 · qwDiff() 7333-7334 · qwIs() 7335-7335
-IRR 7336-7336 · QWRULES 7337-7412 · qwSent() 7413-7414 · qwFind() 7415-7417 · qwDetect() 7418-7418 · QWQUEUE 7419-7420 · qwTgt() 7421-7424 · qwToast() 7425-7441
-qwRecs() 7442-7507 · C1USES 7508-7516 · REG 7517-7558 · regFor() 7559-7559 · regFill() 7560-7560 · regForm() 7561-7561 · regGap() 7562-7564 · CAMTIP 7565-7574
-camTipEl() 7575-7607 · KWT 7608-7632 · kwtFor() 7633-7636 · INV 7637-7651 · wlift() 7652-7691 · wkwt() 7692-7728 · winv() 7729-8004 · MOCK 8005-8035
-MOCKNAME 8036-8036 · MOCKHOW 8037-8037 · wmock() 8038-8145 · PPM 8146-8146 · PPMQ 8147-8159 · ppmSlide() 8160-8173 · GSLX 8174-8362 · addTopic() 8363-8700
-sportsHub() 8701-8713 · SPK 8714-8732 · spkLang() 8733-8733 · spkImg() 8734-8734 · c1SpkEl() 8735-8773 · C1KIT 8774-8813 · c1KitEl() 8814-8846 · gMark() 8847-8848
-USES 8849-8988 · gLines() 8989-8989 · grammar() 8990-9066 · mNo() 9067-9200 · nbFind() 9201-9202 · rmItem() 9203-9206 · rmPool() 9207-9207 · rematch() 9208-9234
-ARCLV 9235-9235 · arcLvGame() 9236-9351 · nbType() 9352-9353 · nbKey() 9354-9354 · nbCard() 9355-9565 · QQ 9566-9598 · TONE_ATT 9599-9599 · TONE_NEAR 9600-9600
-TONEQ 9601-9607 · miniMC() 9608-9617 · miniBuild() 9618-9630 · qqById() 9631-9631 · qqItems() 9632-9632 · qqList() 9633-9641 · qqPage() 9642-9658 · tonePage() 9659-9670
-LVLS 9671-9671 · worldMods() 9672-9672 · worldDone() 9673-9673 · worldPerfect() 9674-9674 · MEDALS 9675-9693 · medalToast() 9694-9695 · checkMedals() 9696-9697 · achievements() 9698-9706
-SESS_KEY 9707-9707 · sessGet() 9708-9708 · sessPut() 9709-9709 · sessNew() 9710-9710 · sessCur() 9711-9711 · sessNote() 9712-9712 · sessLearned() 9713-9715 · fmtMin() 9716-9716
-hwList() 9717-9717 · hwPending() 9718-9718 · hwMake() 9719-9730 · endLesson() 9731-9738 · lessonPage() 9739-9756 · hwStart() 9757-9758 · hwScore() 9759-9765 · hwSyncQW() 9766-9766
-hwCard() 9767-9776 · homeworkPage() 9777-9807 · PLNOTE 9808-9808 · plBank() 9809-9855 · LOCKS_ON 9856-9856 · lvUnlockedIdx() 9857-9859 · lvUnlocked() 9860-9860 · modOpen() 9861-9861
-lockPage() 9862-9918 · NINE_EXTRA 9919-9920 · MESBG 9921-9922 · MESNAME 9923-9923 · MESSEA 9924-9924 · mesSpr() 9925-9925 · MESSPR 9926-9939 · mesEl() 9940-9940
-mesNodes() 9941-9941 · meseland() 9942-10022 · REPORT_ON 10023-10023 · repCtx() 10024-10027 · repOpen() 10028-10045 · repFab() 10046-10047 · MHERO 10048-10049 · mheroCur() 10050-10050
-mheroImg() 10051-10051 · mheroEl() 10052-10067 · IC_HOME 10068-10068 · IC_SHOP 10069-10069 · IC_SEARCH 10070-10070 · icBtn() 10071-10071 · profMenu() 10072-10122 · route() 10123-10138
-SUPPT 10139-10140 · GLOSS 10141-10141 · supMode() 10142-10142 · supTx() 10143-10146 · supStr() 10147-10298 · ORD_RULES 10299-10315 · ORD_ORDER 10316-10316 · ordRank() 10317-10317
-ordText() 10318-10318 · ordNeed() 10319-10319 · ORD_MOVED 10320-10320 · ordPrereq() 10321-10327 · GTOPICS 10328-10343 · GTABLE 10344-10349 · gTopicOf() 10350-10350 · gHubPoints() 10351-10351
-gHub() 10352-10379 · AUDMISS 10380-10380 · axX() 10381-10381 · axS() 10382-10382 · axQ() 10383-10383 · axF() 10384-10384 · axAdd() 10385-10385 · axRule() 10386-10506
-SITX 10507-10612 · sitMark() 10613-10613 · sitRead() 10614-10624 · sitRem() 10625-10625 · BETA_ON 10626-10626 · BETA_OK 10627-10627 · BETA_HIDE 10628-10628 · betaPage() 10629-10629
-betaApply() 10630-10633 · start() 10634-10651
+NEVER read lines 2488 and 2489 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-166 and 175-1721
+WIDE_LAYOUT 1730-1731 · TIO_LVS 1732-1732 · M 1733-1983 · X 1984-2054 · ART 2055-2061 · GR 2062-2149 · GX 2150-2218 · BK 2219-2321
+PIC 2322-2322 · HOOK 2323-2336 · TLN 2337-2345 · EXP 2346-2363 · VERBS 2364-2365 · CAN 2366-2370 · CULT 2371-2391 · GYM 2392-2403
+BD 2404-2483 · TAGN 2484-2484 · LEVELS 2485-2485 · ACTS 2486-2487 · ACH 2490-2490 · PSETS 2491-2491 · faceEl() 2492-2492 · FACES 2493-2495
+T 2496-2573 · S 2574-2574 · KEY 2575-2575 · t() 2576-2576 · save() 2577-2577 · load() 2578-2582 · day() 2583-2583 · touchStreak() 2584-2586
+h() 2587-2599 · shuffle() 2600-2600 · starsFor() 2601-2601 · starEl() 2602-2602 · mod() 2603-2603 · art() 2604-2604 · modStars() 2605-2605 · PASS 2606-2606
+passed() 2607-2607 · actsDone() 2608-2608 · certOK() 2609-2609 · go() 2610-2610 · toTop() 2611-2611 · app() 2612-2612 · pick() 2613-2615 · bar() 2616-2638
+goBack() 2639-2639 · lvTag() 2640-2640 · menu() 2641-2658 · steps() 2659-2668 · nextStep() 2669-2671 · home() 2672-2740 · modulePage() 2741-2847 · backBtn() 2848-2849
+shell() 2850-2857 · swIcon() 2858-2858 · finish() 2859-2891 · run() 2892-2894 · chat() 2895-2926 · loose() 2927-2927 · writeIt() 2928-2961 · mcRun() 2962-2984
+quizItems() 2985-2985 · speedItems() 2986-2986 · quiz() 2987-2987 · cpItems() 2988-2997 · cpWhere() 2998-3005 · checkpoint() 3006-3052 · build() 3053-3099 · match() 3100-3136
+speed() 3137-3160 · HLT 3161-3174 · KW 3175-3188 · kw() 3189-3197 · caps() 3198-3198 · diffB() 3199-3200 · sents() 3201-3201 · hl() 3202-3210
+noteKind() 3211-3215 · BKIND 3216-3216 · blk() 3217-3218 · grammar() 3219-3264 · SERVE 3265-3271 · miss() 3272-3278 · ALL_LV 3279-3279 · maxLv() 3280-3280
+lvOf() 3281-3281 · bkItem() 3282-3282 · qKey() 3283-3283 · qFresh() 3284-3284 · qMark() 3285-3285 · gameQ() 3286-3286 · gameQ0() 3287-3287 · askPanel() 3288-3305
+LVN 3306-3306 · arcade() 3307-3325 · gTimer() 3326-3328 · fmtT() 3329-3329 · arcadeEnd() 3330-3352 · tennis() 3353-3446 · duel() 3447-3477 · wDiff() 3478-3482
+zap() 3483-3526 · GAMES 3527-3529 · GP 3530-3530 · gclk() 3531-3531 · gHold() 3532-3532 · gGo() 3533-3533 · gClose() 3534-3534 · gFocus() 3535-3537
+COACH 3538-3550 · gCoach() 3551-3569 · TURNG 3570-3570 · gStartNow() 3571-3571 · gReady() 3572-3576 · gOverlay() 3577-3578 · GICONS 3579-3579 · GLIST 3580-3580
+sortNeed() 3581-3581 · poolNeed() 3582-3582 · HOW 3583-3591 · gRestart() 3592-3592 · gIntro() 3593-3612 · gCount() 3613-3625 · gPause() 3626-3639 · WCL 3640-3640
+WSB 3641-3647 · wsClasses() 3648-3648 · wsBank() 3649-3651 · wsWhy() 3652-3654 · penalty() 3655-3765 · wsort() 3766-3801 · wpool() 3802-3968 · HOOPS_BOT 3969-3969
+hoops() 3970-4139 · wonOf() 4140-4140 · starsWon() 4141-4141 · gameList() 4142-4146 · WT 4147-4158 · WTL 4159-4161 · wtubes() 4162-4214 · GN 4215-4233
+GNM 4234-4234 · GNL 4235-4237 · wgenius() 4238-4279 · TUBEMODS 4280-4280 · hasQ() 4281-4281 · hasGame() 4282-4299 · gameCards() 4300-4303 · hub() 4304-4330
+bossSVG() 4331-4350 · cert() 4351-4376 · timeline() 4377-4396 · today() 4397-4397 · exList() 4398-4398 · exFind() 4399-4399 · dueList() 4400-4400 · exCard() 4401-4401
+expr() 4402-4414 · review() 4415-4436 · verbList() 4437-4437 · memBoard() 4438-4450 · verbs() 4451-4495 · mistakes() 4496-4519 · PF 4520-4529 · PQ 4530-4530
+ENTRY 4531-4531 · TRACK 4532-4532 · HELPS 4533-4533 · TIPS 4534-4549 · L2() 4550-4550 · place() 4551-4581 · placeResult() 4582-4603 · avatars() 4604-4657
+VIS 4658-4658 · funnel() 4659-4692 · MAIL 4693-4728 · mailMock() 4729-4733 · MCOL 4734-4734 · mailInbox() 4735-4750 · mailChunks() 4751-4753 · MAILX 4754-4754
+MAILEX 4755-4755 · mailExam() 4756-4762 · mailBank() 4763-4769 · mail() 4770-4800 · mailBuild() 4801-4825 · mailQuiz() 4826-4921 · canSpeak() 4922-4922 · voiceScore() 4923-4930
+voices() 4931-4934 · sayIt() 4935-4940 · voicePage() 4941-4958 · spNorm() 4959-4959 · spellDeck() 4960-4972 · spelling() 4973-5009 · gym() 5010-5059 · culture() 5060-5075
+progressCard() 5076-5085 · NUM 5086-5122 · clockSVG() 5123-5129 · numbers() 5130-5148 · numDrill() 5149-5188 · WV 5189-5203 · ADJ 5204-5210 · ADJQ 5211-5211
+ADVF 5212-5212 · ADVD 5213-5213 · ADVM 5214-5214 · ADVP 5215-5215 · ADVQ 5216-5216 · strip() 5217-5217 · meter() 5218-5218 · wvList() 5219-5219
+ILL 5220-5220 · illEl() 5221-5221 · pics() 5222-5222 · words() 5223-5266 · wDrill() 5267-5290 · LAB 5291-5442 · LAB_FIT 5443-5443 · labFits() 5444-5444
+LABMAP 5445-5445 · LSLOT 5446-5446 · LLINES 5447-5447 · labDi() 5448-5448 · labNeed() 5449-5449 · LPART 5450-5450 · labOpts() 5451-5463 · labRobot() 5464-5485
+LABCOIN 5486-5486 · labParty() 5487-5504 · labSentence() 5505-5522 · labCheck() 5523-5545 · labOneDay() 5546-5547 · isFreqT() 5548-5548 · vowelSound() 5549-5549 · labArt() 5550-5560
+labTense() 5561-5571 · ww0() 5572-5573 · labSense() 5574-5596 · labLines() 5597-5597 · lslot() 5598-5598 · labBeOpts() 5599-5607 · beForm() 5608-5608 · beFits() 5609-5610
+beSense() 5611-5619 · labBe() 5620-5641 · labContOpts() 5642-5652 · contWhere() 5653-5653 · contNow() 5654-5654 · contSense() 5655-5671 · labCont() 5672-5689 · labFutOpts() 5690-5700
+futBe() 5701-5701 · futSense() 5702-5720 · labFut() 5721-5740 · LMODE 5741-5741 · LIKEV 5742-5742 · LSTATE 5743-5743 · lab() 5744-5867 · RSWAP 5868-5868
+rVariant() 5869-5879 · race() 5880-5993 · ZAPX 5994-6012 · ideas() 6013-6020 · ownBox() 6021-6026 · applyTheme() 6027-6027 · nm() 6028-6028 · hi() 6029-6029
+welcome() 6030-6048 · choice() 6049-6062 · SG_SING 6063-6063 · SG_VERB 6064-6064 · sentenceTips() 6065-6099 · tipsBox() 6100-6108 · AI 6109-6109 · aiInit() 6110-6110
+aiReady() 6111-6111 · aiContext() 6112-6112 · aiCall() 6113-6117 · aiCheck() 6118-6122 · askTeacher() 6123-6139 · askFab() 6140-6144 · STORY 6145-6201 · storyFor() 6202-6202
+storyList() 6203-6210 · storyPage() 6211-6239 · aiStory() 6240-6245 · BDE 6246-6247 · REV 6248-6304 · ins() 6305-6454 · XQ 6455-6465 · REVIEWM 6466-6476
+TMOD 6477-6479 · SORTSET 6480-6486 · CDS 6487-6495 · CDL 6496-6498 · cdParse() 6499-6502 · wcommas() 6503-6545 · pvOf() 6546-6546 · pvPool() 6547-6549
+pvQs() 6550-6560 · arcadeMods() 6561-6561 · arcadePage() 6562-6601 · ARCMODES 6602-6602 · arcModeOf() 6603-6607 · arcModBtn() 6608-6629 · SPDICT 6630-6630 · spellDict() 6631-6645
+spKnown() 6646-6647 · spDist() 6648-6649 · spellIssues() 6650-6655 · lvMenu() 6656-6662 · COMMAMODS 6663-6664 · PSET 6665-6670 · PMODES 6671-6671 · poolSet() 6672-6672
+gD() 6673-6676 · TONE 6677-6679 · NINE 6680-6682 · soloCard() 6683-6685 · cityBank() 6686-6686 · SOLO 6687-6703 · MOVIES 6704-6760 · MVLV 6761-6762
+stuLv() 6763-6766 · wmovie() 6767-6852 · DCOL 6853-6853 · DIT 6854-6858 · DMAT 6859-6859 · dkC() 6860-6860 · dollSVG() 6861-6920 · dPiece() 6921-6921
+dArt() 6922-6922 · DVB 6923-6923 · wdoll() 6924-7029 · dartSents() 7030-7031 · dartGaps() 7032-7032 · wdarts() 7033-7094 · crossGaps() 7095-7095 · wcross() 7096-7151
+BRCAR 7152-7190 · brItems() 7191-7192 · brParse() 7193-7193 · wbridge() 7194-7288 · STAGS 7289-7316 · SGTAGS 7317-7317 · SPAGES 7318-7318 · sNorm() 7319-7319
+SIDX 7320-7320 · sIndex() 7321-7330 · sFind() 7331-7333 · searchBox() 7334-7353 · rKey() 7354-7354 · favG() 7355-7355 · favGM() 7356-7356 · togFav() 7357-7358
+gRate() 7359-7359 · heartEl() 7360-7362 · RQ 7363-7363 · rateCard() 7364-7380 · AFILT 7381-7401 · QW 7402-7479 · qwById() 7480-7480 · qwFor() 7481-7481
+qwList() 7482-7487 · qwPage() 7488-7519 · qwGameBtn() 7520-7522 · QWFF 7523-7524 · XQ_NOQW 7525-7531 · qwLow() 7532-7532 · qwDiff() 7533-7534 · qwIs() 7535-7535
+IRR 7536-7536 · QWRULES 7537-7612 · qwSent() 7613-7614 · qwFind() 7615-7617 · qwDetect() 7618-7618 · QWQUEUE 7619-7620 · qwTgt() 7621-7624 · qwToast() 7625-7641
+qwRecs() 7642-7707 · C1USES 7708-7716 · REG 7717-7758 · regFor() 7759-7759 · regFill() 7760-7760 · regForm() 7761-7761 · regGap() 7762-7764 · CAMTIP 7765-7774
+camTipEl() 7775-7807 · KWT 7808-7832 · kwtFor() 7833-7836 · INV 7837-7851 · wlift() 7852-7891 · wkwt() 7892-7928 · winv() 7929-8204 · MOCK 8205-8235
+MOCKNAME 8236-8236 · MOCKHOW 8237-8237 · wmock() 8238-8345 · PPM 8346-8346 · PPMQ 8347-8359 · ppmSlide() 8360-8373 · GSLX 8374-8562 · addTopic() 8563-8900
+sportsHub() 8901-8913 · SPK 8914-8932 · spkLang() 8933-8933 · spkImg() 8934-8934 · c1SpkEl() 8935-8973 · C1KIT 8974-9013 · c1KitEl() 9014-9046 · gMark() 9047-9048
+USES 9049-9188 · gLines() 9189-9189 · grammar() 9190-9266 · mNo() 9267-9400 · nbFind() 9401-9402 · rmItem() 9403-9406 · rmPool() 9407-9407 · rematch() 9408-9434
+ARCLV 9435-9435 · arcLvGame() 9436-9551 · nbType() 9552-9553 · nbKey() 9554-9554 · nbCard() 9555-9765 · QQ 9766-9798 · TONE_ATT 9799-9799 · TONE_NEAR 9800-9800
+TONEQ 9801-9807 · miniMC() 9808-9817 · miniBuild() 9818-9830 · qqById() 9831-9831 · qqItems() 9832-9832 · qqList() 9833-9841 · qqPage() 9842-9858 · tonePage() 9859-9870
+LVLS 9871-9871 · worldMods() 9872-9872 · worldDone() 9873-9873 · worldPerfect() 9874-9874 · MEDALS 9875-9893 · medalToast() 9894-9895 · checkMedals() 9896-9897 · achievements() 9898-9906
+SESS_KEY 9907-9907 · sessGet() 9908-9908 · sessPut() 9909-9909 · sessNew() 9910-9910 · sessCur() 9911-9911 · sessNote() 9912-9912 · sessLearned() 9913-9915 · fmtMin() 9916-9916
+hwList() 9917-9917 · hwPending() 9918-9918 · hwMake() 9919-9930 · endLesson() 9931-9938 · lessonPage() 9939-9956 · hwStart() 9957-9958 · hwScore() 9959-9965 · hwSyncQW() 9966-9966
+hwCard() 9967-9976 · homeworkPage() 9977-10007 · PLNOTE 10008-10008 · plBank() 10009-10055 · LOCKS_ON 10056-10056 · lvUnlockedIdx() 10057-10059 · lvUnlocked() 10060-10060 · modOpen() 10061-10061
+lockPage() 10062-10118 · NINE_EXTRA 10119-10120 · MESBG 10121-10122 · MESNAME 10123-10123 · MESSEA 10124-10124 · mesSpr() 10125-10125 · MESSPR 10126-10139 · mesEl() 10140-10140
+mesNodes() 10141-10141 · meseland() 10142-10222 · REPORT_ON 10223-10223 · repCtx() 10224-10227 · repOpen() 10228-10245 · repFab() 10246-10247 · MHERO 10248-10249 · mheroCur() 10250-10250
+mheroImg() 10251-10251 · mheroEl() 10252-10267 · IC_HOME 10268-10268 · IC_SHOP 10269-10269 · IC_SEARCH 10270-10270 · icBtn() 10271-10271 · profMenu() 10272-10322 · route() 10323-10338
+SUPPT 10339-10340 · GLOSS 10341-10341 · supMode() 10342-10342 · supTx() 10343-10346 · supStr() 10347-10498 · ORD_RULES 10499-10515 · ORD_ORDER 10516-10516 · ordRank() 10517-10517
+ordText() 10518-10518 · ordNeed() 10519-10519 · ORD_MOVED 10520-10520 · ordPrereq() 10521-10527 · GTOPICS 10528-10543 · GTABLE 10544-10549 · gTopicOf() 10550-10550 · gHubPoints() 10551-10551
+gHub() 10552-10579 · AUDMISS 10580-10580 · axX() 10581-10581 · axS() 10582-10582 · axQ() 10583-10583 · axF() 10584-10584 · axAdd() 10585-10585 · axRule() 10586-10706
+SITX 10707-10812 · sitMark() 10813-10813 · sitRead() 10814-10845 · sitWho() 10846-10850 · sitMe() 10851-10851 · sitCanTalk() 10852-10852 · sitPlayAll() 10853-10860 · uxModule() 10861-10876
+wvStart() 10877-10881 · wvGrp() 10882-10882 · uxWords() 10883-10902 · sitRem() 10903-10903 · BETA_ON 10904-10904 · BETA_OK 10905-10905 · BETA_HIDE 10906-10906 · betaPage() 10907-10907
+betaApply() 10908-10911 · start() 10912-10929
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -1290,6 +1291,205 @@ html.wide .gwrap,html.wide [data-page="guide"] #app{max-width:1000px;margin-left
 body[data-page="module"] .mparts{margin-bottom:26px}
 .stop.mcard::before,.stop.mcard::after{display:none}
 .herorow .hero .row>.btn:not(.ghost){display:none}
+/* UX-10 (28/11): página do módulo e Word lab mais limpos */
+/* UX proposta — página do módulo (Talk It Out). Usa com ux/module.js (classe #app.uxm). */
+
+/* ---------- topo ---------- */
+#app.uxm > nav.crumbs{flex-wrap:wrap;row-gap:6px}
+#app.uxm .uxptchip{margin-left:auto;font:600 13px/1 var(--label);padding:7px 12px;border-radius:999px;cursor:pointer;
+  background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
+#app.uxm .uxptchip:hover{box-shadow:0 0 12px color-mix(in srgb,var(--good) 45%,transparent)}
+#app.uxm .mhead2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center;margin:0 0 12px}
+#app.uxm .mhead2 .mhl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:0}
+#app.uxm .mhead2 h1{font-size:42px;line-height:1.05;margin:0}
+#app.uxm .mhead2 .chips{margin:0;gap:6px}
+#app.uxm .mhead2 .chip{font-size:12px;padding:4px 10px}
+#app.uxm .mhead2 .mhl > p.hint{flex-basis:100%;margin:0;font-size:15px}
+#app.uxm .mbox{padding:12px 16px;display:grid;gap:8px}
+#app.uxm .mbox .mprog{display:grid;gap:6px}
+#app.uxm .mbox .goalline{margin:0;font-size:13px;line-height:1.3}
+#app.uxm .mbox .lg{display:none}
+
+/* etapas: uma linha, compacta */
+#app.uxm nav.mparts{gap:8px;margin:0 0 14px}
+#app.uxm nav.mparts .mpart{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:7px 10px;min-height:0}
+#app.uxm nav.mparts .mpart .n{flex:none;width:22px;height:22px;font-size:12px;line-height:22px;margin:0}
+#app.uxm nav.mparts .mpart b{font-size:15px;white-space:nowrap}
+#app.uxm nav.mparts .mpart small{display:none}
+#app.uxm nav.mparts .mpart.on{box-shadow:0 0 0 1px var(--track),0 0 16px color-mix(in srgb,var(--track) 45%,transparent)}
+
+/* ---------- situação + conversa ---------- */
+#app.uxm .card.uxconv{display:grid;gap:10px;padding:14px 18px;text-align:left;
+  box-shadow:0 10px 30px color-mix(in srgb,var(--track) 18%,transparent)}
+#app.uxm .uxchead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:14px;align-items:center}
+#app.uxm .uxchead .pic{grid-column:1;grid-row:1/4;position:static;font-size:26px;padding:8px 10px;margin:0}
+#app.uxm .uxchead .label{grid-column:2;grid-row:1}
+#app.uxm .uxchead h2{grid-column:2;grid-row:2;font-size:21px;margin:0}
+#app.uxm .uxchead > p{grid-column:2;grid-row:3;margin:0;font-size:15px;color:var(--muted)}
+#app.uxm .uxtools{grid-column:3;grid-row:1/4;display:flex;gap:8px}
+#app.uxm .uxtool{font:700 13px/1 var(--label);padding:8px 12px;border-radius:999px;cursor:pointer;color:var(--ink);
+  background:transparent;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+#app.uxm .uxtool[aria-pressed="true"],#app.uxm .uxtool.on{background:var(--track);color:#12152e;border-color:var(--track);box-shadow:0 0 14px color-mix(in srgb,var(--track) 60%,transparent)}
+#app.uxm .uxcbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+
+#app.uxm .uxchat{display:grid;gap:4px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+#app.uxm .uxb{display:flex;align-items:flex-end;gap:8px;max-width:86%}
+#app.uxm .uxb.me{flex-direction:row-reverse;margin-left:auto}
+#app.uxm .uxav{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;overflow:hidden;
+  background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#app.uxm .uxb.me .uxav{background:color-mix(in srgb,var(--track) 30%,transparent)}
+#app.uxm .uxav > *{width:100%;height:100%;max-width:34px;max-height:34px}
+#app.uxm .uxbb{padding:5px 13px 6px;border-radius:16px 16px 16px 4px;cursor:pointer;line-height:1.3;
+  background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);transition:box-shadow .2s,transform .2s}
+#app.uxm .uxb.me .uxbb{border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--track) 13%,var(--surface));border-color:color-mix(in srgb,var(--track) 55%,transparent)}
+#app.uxm .uxbb:hover,#app.uxm .uxbb:focus-visible,#app.uxm .uxb.talking .uxbb{box-shadow:0 0 0 1px var(--track),0 0 16px color-mix(in srgb,var(--track) 45%,transparent);outline:none}
+#app.uxm .uxb.talking .uxbb{transform:scale(1.02)}
+#app.uxm .uxwho{display:block;font:700 11px/1.2 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#app.uxm .uxen{margin:1px 0 0;font-size:17px}
+#app.uxm .uxpt{margin:4px 0 0;padding-top:4px;border-top:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);font-size:14px;color:var(--muted)}
+#app.uxm .uxen .tgt{background:none;padding:0;color:var(--track);text-shadow:0 0 10px color-mix(in srgb,var(--track) 70%,transparent)}
+#app.uxm .uxspk{flex:none;align-self:center;width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;font-size:14px;opacity:.55;
+  background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#app.uxm .uxb:hover .uxspk,#app.uxm .uxspk:focus-visible{opacity:1}
+
+#app.uxm .sitq.uxq{display:grid;gap:8px;padding:14px;margin:0;border-radius:14px;border:1px solid color-mix(in srgb,var(--track) 45%,transparent);
+  background:color-mix(in srgb,var(--track) 7%,transparent)}
+#app.uxm .uxq .q{font-size:18px;line-height:1.3;margin:0;font-family:var(--body);font-weight:700}
+#app.uxm .uxq .opts{display:grid;gap:6px;margin:0}
+#app.uxm .uxq .opt{padding:9px 12px;font-size:15px;min-height:0;text-align:left}
+#app.uxm .uxq .fb,#app.uxm .uxq .fbar{margin:0;font-size:14px}
+
+/* ---------- cards de baixo: 4 iguais ---------- */
+#app.uxm .uxrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+#app.uxm .uxrow > .card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;align-content:center;align-items:center;
+  column-gap:10px;row-gap:2px;padding:12px 14px;margin:0;min-height:84px;text-align:left;width:auto;max-width:none}
+#app.uxm .uxrow > .card > *{grid-column:1;margin:0}
+#app.uxm .uxrow > .card > .gplay{grid-column:2;grid-row:1/span 3;align-self:center;font:800 12px/1 var(--label);padding:6px 11px;border-radius:999px;
+  background:var(--track);color:#12152e;white-space:nowrap;box-shadow:0 0 12px color-mix(in srgb,var(--track) 50%,transparent)}
+#app.uxm .uxrow h3{font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.uxm .uxrow .label{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.uxm .uxrow .qwmod{grid-template-columns:auto minmax(0,1fr) auto}
+#app.uxm .uxrow .qwmod > .qwic{grid-column:1;font-size:26px}
+#app.uxm .uxrow .qwmod > span:not(.qwic):not(.gplay){grid-column:2;display:grid;gap:2px}
+#app.uxm .uxrow .qwmod > span:not(.qwic):not(.gplay){min-width:0}
+#app.uxm .uxrow .qwmod > span:not(.qwic):not(.gplay) b{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.uxm .uxrow .qwmod > .gplay{grid-column:3;grid-row:1}
+#app.uxm .uxrow .act .nexttag{justify-self:start;font-size:10px;padding:2px 7px}
+#app.uxm .uxrow .act .foot{display:none}
+#app.uxm .uxrow .act.isnext{box-shadow:0 0 0 2px var(--track),0 0 22px color-mix(in srgb,var(--track) 40%,transparent)}
+#app.uxm .partnav.uxhide{display:none}
+#app.uxm .uxem{letter-spacing:2px}
+
+/* ---------- modo claro: cards claros, brilho mantido ---------- */
+/* o .qwmod original força fundo escuro com !important, até no modo claro */
+:root[data-theme="light"] #app.uxm .uxrow .qwmod{background:linear-gradient(90deg,rgba(255,190,70,.22),rgba(255,209,102,.05)),#fff!important;color:var(--ink)}
+:root[data-theme="light"] #app.uxm .uxrow .qwmod b,:root[data-theme="light"] #app.uxm .uxrow .qwmod .label{color:var(--ink)}
+:root[data-theme="light"] #app.uxm .uxen .tgt{color:#b35900;text-shadow:0 0 10px rgba(255,170,50,.55)}
+:root[data-theme="light"] #app.uxm .uxchat{background:#f7f5ff}
+:root[data-theme="light"] #app.uxm .uxb.me .uxbb{background:#fff6e3}
+:root[data-theme="light"] #app.uxm .uxrow > .card > .gplay{background:#ffd166}
+
+/* ---------- telas menores ---------- */
+@media (max-width:1180px){#app.uxm .uxrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  #app.uxm .mhead2{grid-template-columns:1fr;gap:10px}
+  #app.uxm .uxcbody{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #app.uxm .mhead2 h1{font-size:32px}
+  #app.uxm .mhead2 .mhl > p.hint{font-size:14px}
+  #app.uxm .mbox{padding:10px 12px}
+  #app.uxm nav.mparts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #app.uxm nav.mparts .mpart{padding:6px;gap:5px}
+  #app.uxm nav.mparts .mpart .n{display:none}
+  #app.uxm nav.mparts .mpart b{font-size:13px}
+  #app.uxm nav.mparts > :not(.mpart){display:none}
+  #app.uxm .card.uxconv{padding:12px}
+  #app.uxm .uxchead{grid-template-columns:auto minmax(0,1fr)}
+  #app.uxm .uxchead .pic{grid-row:1/3;font-size:20px;padding:6px}
+  #app.uxm .uxchead > p{grid-column:1/-1;grid-row:3;margin-top:6px}
+  #app.uxm .uxtools{grid-column:1/-1;grid-row:4;margin-top:8px}
+  #app.uxm .uxchat{padding:8px}
+  #app.uxm .uxb{max-width:94%}
+  #app.uxm .uxav{width:28px;height:28px;font-size:16px}
+  #app.uxm .uxen{font-size:16px}
+  #app.uxm .uxspk{width:26px;height:26px;opacity:.8}
+  #app.uxm .uxrow{grid-template-columns:1fr;gap:10px}
+  #app.uxm .uxrow > .card{min-height:0}
+  #app.uxm .uxchead > p,#app.uxm .uxq .q{text-align:left}
+}
+@media (min-width:901px){#app.uxm .uxchead > p{text-align:justify}}
+
+/* UX proposta — Word lab (Talk It Out). Usa com ux/words.js (classe #app.uxw). */
+
+#app.uxw > p:first-child{margin:0 0 6px}
+#app.uxw .uxwhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 12px}
+#app.uxw .uxwhead h1{font-size:40px;line-height:1.05;margin:0}
+
+/* abas: controle segmentado pequeno */
+#app.uxw .uxtabs{display:inline-flex;gap:4px;padding:4px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+#app.uxw .uxtabs .pillbtn{padding:7px 14px;font-size:14px;border:0;background:transparent;box-shadow:none;min-height:0}
+#app.uxw .uxtabs .pillbtn.on{background:var(--track);color:#12152e;box-shadow:0 0 14px color-mix(in srgb,var(--track) 55%,transparent)}
+
+/* filtro: nível + módulos do nível */
+#app.uxw .uxwfilt{display:flex;align-items:center;gap:10px 14px;margin:0 0 14px;flex-wrap:wrap}
+#app.uxw .uxlv{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);flex:none}
+#app.uxw .uxlvb{font:800 13px/1 var(--label);padding:7px 12px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:var(--ink)}
+#app.uxw .uxlvb.on{color:#fff;box-shadow:0 0 14px color-mix(in srgb,var(--c,#2e9e5b) 70%,transparent);background:var(--c,#2e9e5b)}
+#app.uxw .uxlvb[data-lv="A1"]{--c:#1f8a5b}#app.uxw .uxlvb[data-lv="A2"]{--c:#c0620b}#app.uxw .uxlvb[data-lv="B1"]{--c:#6a45c9}
+#app.uxw .uxlvb[data-lv="B2"]{--c:#c23f7a}#app.uxw .uxlvb[data-lv="X"]{--c:#2f7fb8}
+#app.uxw .uxmods,#app.uxw > .chips.uxmods{display:flex;flex-wrap:wrap;gap:6px;margin:0;min-width:0}
+#app.uxw .uxmod,#app.uxw .uxmods .pillbtn{font:600 13.5px/1 var(--label);padding:7px 12px;border-radius:999px;cursor:pointer;color:var(--ink);
+  background:transparent;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);white-space:nowrap;min-height:0}
+#app.uxw .uxmod.here{border-color:color-mix(in srgb,var(--track) 70%,transparent)}
+#app.uxw .uxmod.on,#app.uxw .uxmods .pillbtn.on{background:var(--track);border-color:var(--track);color:#12152e;box-shadow:0 0 14px color-mix(in srgb,var(--track) 55%,transparent)}
+
+/* card do módulo */
+#app.uxw section.gpt{padding:14px 18px 18px;gap:0}
+#app.uxw section.gpt .gh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px}
+#app.uxw section.gpt .gh h2{font-size:22px;margin:0}
+#app.uxw .uxcount{font-size:14px;color:var(--muted)}
+#app.uxw .uxwacts{margin-left:auto;display:flex;gap:8px;align-items:center}
+#app.uxw .uxwbtn{font:800 13px/1 var(--label);padding:8px 13px;border-radius:999px;cursor:pointer;border:1.5px solid var(--track);
+  background:var(--track);color:#12152e;box-shadow:0 0 12px color-mix(in srgb,var(--track) 45%,transparent)}
+#app.uxw .uxwbtn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent);box-shadow:none}
+#app.uxw .uxwbtn.ghost[aria-pressed="false"]{opacity:.7}
+
+/* cards de palavra: compactos, imagem à esquerda, 4 colunas */
+#app.uxw .pics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#app.uxw .pics .pic{grid-template-columns:60px minmax(0,1fr);grid-auto-rows:auto;column-gap:12px;row-gap:1px;justify-items:start;align-content:center;align-items:center;
+  text-align:left;padding:10px 12px;min-height:84px;border-width:1.5px;transition:box-shadow .2s,border-color .2s}
+#app.uxw .pics .pic > .ill,#app.uxw .pics .pic > .em{grid-column:1;grid-row:1/span 3;width:60px;height:60px;margin:0;font-size:38px;display:grid;place-items:center}
+#app.uxw .pics .pic > b{grid-column:2;font-size:18px;line-height:1.15}
+#app.uxw .pics .pic > .def{grid-column:2;background:none;padding:0;font-size:13.5px;font-weight:500;color:var(--muted);width:auto;line-height:1.25}
+#app.uxw .pics .pic > i{grid-column:2;font-size:13px}
+#app.uxw .pics .pic:hover,#app.uxw .pics .pic:focus-visible{border-color:var(--track);box-shadow:0 0 0 1px var(--track),0 0 18px color-mix(in srgb,var(--track) 40%,transparent);outline:none}
+#app.uxw section.uxnopt .pics .pic > i{visibility:hidden}
+
+:root[data-theme="light"] #app.uxw .uxmod.on,:root[data-theme="light"] #app.uxw .uxtabs .pillbtn.on,:root[data-theme="light"] #app.uxw .uxwbtn:not(.ghost){background:#ffd166;border-color:#f0a92b}
+
+@media (max-width:1180px){#app.uxw .pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){#app.uxw .pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  #app.uxw .uxwhead h1{font-size:30px}
+  #app.uxw .uxtabs{width:100%;justify-content:space-between}
+  #app.uxw .uxtabs .pillbtn{flex:1;padding:7px 6px;font-size:13px}
+  #app.uxw .uxwfilt{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
+  #app.uxw .uxlv{align-self:flex-start}
+  /* módulos numa linha só, rolando para o lado dentro da faixa (a página não rola na horizontal) */
+  #app.uxw .uxmods{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-right:-16px;padding-right:16px}
+  #app.uxw .uxmods::-webkit-scrollbar{display:none}
+  #app.uxw section.gpt{padding:12px}
+  #app.uxw section.gpt .gh h2{font-size:20px}
+  #app.uxw .uxwacts{margin-left:0;width:100%}
+  #app.uxw .uxwacts .uxwbtn:last-child{margin-left:auto}
+  #app.uxw .pics{grid-template-columns:1fr;gap:8px}
+  #app.uxw .pics .pic{min-height:0;padding:8px 10px;grid-template-columns:52px minmax(0,1fr)}
+  #app.uxw .pics .pic > .ill,#app.uxw .pics .pic > .em{width:52px;height:52px}
+}
+
+#app.uxm .card.uxconv .pic{position:static}
+#app.uxm .uxbb:not(.tap){cursor:default}
 /* HOME3 (Luisa 28/11): topo com titulo em 2 linhas + texto ao lado, faixa Start here de ponta a ponta, 4 atalhos e 4 modulos por linha */
 #app .homequick{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:4px 0 20px}
 #app .homequick .arcbanner,#app .homequick .placecard{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px;padding:14px;text-align:left}
@@ -2409,7 +2609,7 @@ function actsDone(m){var s=S.stars[m.id]||{};return ACTS.filter(function(k){retu
 function certOK(m){return passed(m)&&actsDone(m).length===ACTS.length}
 function go(hash){if(location.hash.replace("#","")===hash){route()}else{location.hash=hash}}
 function toTop(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
-function app(){var a=document.getElementById("app");a.innerHTML="";document.body.removeAttribute("data-page");tok++;toTop();setTimeout(toTop,0);if(timer){clearInterval(timer);timer=null}if(raf){cancelAnimationFrame(raf);raf=null}if(keyh){window.removeEventListener("keydown",keyh);keyh=null}return a}
+function app(){var a=document.getElementById("app");a.innerHTML="";a.classList.remove("uxm","uxw");document.body.removeAttribute("data-page");tok++;toTop();setTimeout(toTop,0);if(timer){clearInterval(timer);timer=null}if(raf){cancelAnimationFrame(raf);raf=null}if(keyh){window.removeEventListener("keydown",keyh);keyh=null}return a}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 
 /* ---------- top bar ---------- */
@@ -2574,7 +2774,7 @@ function modulePage(m,part){
   if(m.lv==="A1"&&S.lang==="en")a.appendChild(h("p",{class:"fb ok"},"Novo no inglês? ",h("button",{class:"link",onclick:function(){S.lang="pt";save();route()}},"Ative a ajuda em português")));
   if(S.lang==="pt")a.appendChild(h("p",{class:"fb ok"},"🇧🇷 Ajuda em português ligada. ",h("button",{class:"link",onclick:function(){S.lang="en";save();route()}},"🇬🇧 Switch back to English")));
   if(ART[m.id])a.appendChild(art(m.id));
-  a.appendChild(h("div",{class:"card sit notch"},PIC[m.id]?h("span",{class:"pic","aria-hidden":"true"},PIC[m.id]):null,h("span",{class:"label"},t("sit")),h("h2",null,m.sit.t),h("p",null,S.lang==="pt"?m.sit.pt:m.sit.en)));
+  if(!(m.sit&&m.sit.turns&&m.sit.turns.length))a.appendChild(h("div",{class:"card sit notch"},PIC[m.id]?h("span",{class:"pic","aria-hidden":"true"},PIC[m.id]):null,h("span",{class:"label"},t("sit")),h("h2",null,m.sit.t),h("p",null,S.lang==="pt"?m.sit.pt:m.sit.en)));
   if(m.cul){
     var tb=h("table",{class:"ctab"}),hr=h("tr");
     m.cul.head.forEach(function(x){hr.appendChild(h("th",null,x))});tb.appendChild(hr);
@@ -2583,7 +2783,7 @@ function modulePage(m,part){
   }
   /* ORD-02: read the conversation first (context before the rule) */
   if(m.sit&&m.sit.turns&&m.sit.turns.length)a.appendChild(sitRead(m));
-  if(WV[m.id])a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){location.hash="words";words("v",wvList().indexOf(m))}},h("span",{class:"label"},"🖼️ "+t("words")),h("h3",null,WV[m.id].slice(0,5).map(function(x){return x.split("|")[0]}).join(" ")+"  "+WV[m.id].length+" picture words"),h("p",null,"The words of this module, with pictures and a quick game.")));
+  if(WV[m.id])a.appendChild(h("button",{class:"card guide notch ty-study wlcard",onclick:function(){go("words/"+m.id)}},h("span",{class:"label"},"🖼️ "+t("words")),h("h3",null,WV[m.id].slice(0,5).map(function(x){return x.split("|")[0]}).join(" ")+"  "+WV[m.id].length+" picture words"),h("p",null,"The words of this module, with pictures and a quick game.")));
   a.appendChild(h("div",{class:"grid"},["match"].map(card)));
   }
   if(part===2){
@@ -10611,17 +10811,95 @@ var SITX={
  rem:["Remember the exam tutor? Every answer is a strategy: \"I'll write something anyway\", \"I'll acknowledge their point first\". The guide shows the strategy for each part.","Lembra da tutora do exame? Cada resposta é uma estratégia: \"I'll write something anyway\", \"I'll acknowledge their point first\". O guia mostra a estratégia de cada parte."]}
 };
 function sitMark(s,id){var B=(SITX[id]&&SITX[id].b)||[],out=[],i=0;while(i<s.length){var best=null,bi=-1;B.forEach(function(p){var j=s.indexOf(p,i);if(j>=0&&(bi<0||j<bi||(j===bi&&p.length>best.length))){bi=j;best=p}});if(bi<0){out.push(s.slice(i));break}if(bi>i)out.push(s.slice(i,bi));out.push(h("b",{class:"tgt"},best));i=bi+best.length}return out}
-function sitRead(m){var X=SITX[m.id]||{},P=X.pt||[],show=m.lv==="A1",lines=h("div",{class:"sitlines"});
-  m.sit.turns.forEach(function(tu,ix){var p=P[ix]||[],tr=[];
-    function row(who,en,pt){var sp=pt?h("span",{class:"sitpt",hidden:!show},"🇧🇷 "+pt):null;tr.push(sp);return h("p",null,h("b",null,who+": "),sitMark(en,m.id),sp)}
-    lines.appendChild(h("div",null,row(m.sit.who||"Robot",tu[0],p[0]),row(tx("You","Você"),tu[1][0],p[1])))});
-  var tb=P.length?h("button",{type:"button",class:"supbtn sittr","aria-pressed":show?"true":"false"},show?tx("Hide translation","Esconder tradução"):"🇧🇷 "+tx("Translation","Tradução")):null;
-  if(tb)tb.onclick=function(){show=!show;lines.querySelectorAll(".sitpt").forEach(function(x){x.hidden=!show});tb.setAttribute("aria-pressed",show?"true":"false");tb.textContent=show?tx("Hide translation","Esconder tradução"):"🇧🇷 "+tx("Translation","Tradução")};
-  var qb=null;if(X.q){var fb=h("p",{class:"fbar","aria-live":"polite"}),ops=h("div",{class:"opts"}),done=false;
-    shuffle(X.q[1].slice()).forEach(function(o){var b=h("button",{class:"opt",type:"button"},o);b.onclick=function(){if(done)return;var ok=o===X.q[1][0];if(ok){done=true;b.classList.add("ok");ops.querySelectorAll("button").forEach(function(x){x.disabled=true});fb.className="fb ok";fb.textContent=tx("Right! ","Isso! ")+tx("Now you know the situation. Time for the grammar.","Agora você conhece a situação. Vamos à gramática.")}else{b.classList.add("no");b.disabled=true;fb.className="fb no";fb.textContent=tx("Not quite. Read the conversation again.","Ainda não. Leia a conversa de novo.")}};ops.appendChild(b)});
-    qb=h("div",{class:"sitq"},h("p",{class:"q"},"❓ "+X.q[0]),ops,fb)}
-  return h("details",{class:"card sitread notch",open:m.lv==="A1"},h("summary",null,h("span",{class:"label"},"👀 "+tx("Read the conversation first","Leia a conversa primeiro")),h("h3",null,tx("Who says what, before the grammar","Quem diz o quê, antes da gramática"))),
-    h("p",{class:"hint"},tx("The words in bold are the grammar of this module.","As palavras em negrito são a gramática deste módulo."),tb?" ":null,tb),lines,qb)}
+function sitRead(m){var X=SITX[m.id]||{},P=X.pt||[],L=m.lv,lvN=["A1","A2","B1","B2","C1"].indexOf(L);
+  /* LUISA-29: o aluno é sempre "You"; tradução por nível: A1/A2 ao tocar (A1 já aberta com a ajuda PT ligada), B1–B2 só pelo botão, C1 sem tradução */
+  var hasPt=P.length>0&&lvN!==4,tap=hasPt&&lvN<=1,show=hasPt&&L==="A1"&&S.lang==="pt",who=(m.sit&&m.sit.who)||"Robot",items=[];
+  var list=h("div",{class:"uxchat",role:"list"});
+  function bubble(me,name,en,pt){
+    var ptp=hasPt&&pt?h("p",{class:"uxpt",lang:"pt",hidden:!show},pt):null;
+    var bb=h("div",{class:"uxbb"+(ptp&&show?" open":"")+(tap&&ptp?" tap":""),role:tap&&ptp?"button":null,tabindex:tap&&ptp?"0":null,"aria-expanded":tap&&ptp?(show?"true":"false"):null,
+        title:tap&&ptp?tx("Tap to see the translation","Toque para ver a tradução"):null},
+      h("small",{class:"uxwho"},name),h("p",{class:"uxen",lang:"en"},sitMark(en,m.id)),ptp);
+    function flip(){if(!ptp)return;ptp.hidden=!ptp.hidden;bb.setAttribute("aria-expanded",ptp.hidden?"false":"true");bb.classList.toggle("open",!ptp.hidden)}
+    if(tap&&ptp){bb.onclick=flip;bb.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}}}
+    var row=h("div",{class:"uxb "+(me?"me":"them"),role:"listitem"},
+      h("span",{class:"uxav","aria-hidden":"true"},me?sitMe():sitWho(who)),bb,
+      sitCanTalk()?h("button",{type:"button",class:"uxspk","aria-label":"Listen: "+en,onclick:function(){sayIt(en,.9)}},"🔊"):null);
+    items.push({el:row,text:en,me:me});return row}
+  (m.sit.turns||[]).forEach(function(tu,ix){var p=P[ix]||[];
+    list.appendChild(bubble(false,who,tu[0],p[0]));
+    if(tu[1]&&tu[1][0])list.appendChild(bubble(true,"You",tu[1][0],p[1]))});
+  var tools=h("div",{class:"uxtools"});
+  if(hasPt){var all=show,tb=h("button",{type:"button",class:"uxtool","aria-pressed":all?"true":"false"},all?"🇬🇧 English only":"🇧🇷 "+tx("Translation","Tradução"));
+    tb.onclick=function(){all=!all;tb.setAttribute("aria-pressed",all?"true":"false");tb.textContent=all?"🇬🇧 English only":"🇧🇷 "+tx("Translation","Tradução");
+      list.querySelectorAll(".uxbb").forEach(function(b){var p=b.querySelector(".uxpt");if(p){p.hidden=!all;b.classList.toggle("open",all);if(b.hasAttribute("aria-expanded"))b.setAttribute("aria-expanded",all?"true":"false")}})};
+    tools.appendChild(tb)}
+  if(sitCanTalk()){var pb=h("button",{type:"button",class:"uxtool play"},"▶ Listen");pb.onclick=function(){sitPlayAll(items,pb)};tools.appendChild(pb)}
+  var head=h("div",{class:"uxchead"},PIC[m.id]?h("span",{class:"pic","aria-hidden":"true"},PIC[m.id]):null,h("span",{class:"label"},t("sit")),h("h2",null,m.sit.t),h("p",null,S.lang==="pt"?m.sit.pt:m.sit.en),tools);
+  var body=h("div",{class:"uxcbody"},list);
+  if(X.q){var fb=h("p",{class:"fbar","aria-live":"polite"}),ops=h("div",{class:"opts"}),done=false;
+    /* QA-07: ordem fixa (não muda ao ligar o PT nem ao redesenhar) */
+    var key=function(s){var n=0;for(var i=0;i<s.length;i++)n=(n*31+s.charCodeAt(i))%9973;return n};
+    X.q[1].slice().sort(function(a,b){return key(m.id+a)-key(m.id+b)}).forEach(function(o){var b=h("button",{class:"opt",type:"button"},o);b.onclick=function(){if(done)return;var ok=o===X.q[1][0];if(ok){done=true;b.classList.add("ok");ops.querySelectorAll("button").forEach(function(x){x.disabled=true});fb.className="fb ok";fb.textContent=tx("Right! ","Isso! ")+tx("Now you know the situation. Time for the grammar.","Agora você conhece a situação. Vamos à gramática.")}else{b.classList.add("no");b.disabled=true;fb.className="fb no";fb.textContent=tx("Not quite. Read the conversation again.","Ainda não. Leia a conversa de novo.")}};ops.appendChild(b)});
+    body.appendChild(h("div",{class:"sitq uxq"},h("span",{class:"label"},"❓ Quick check"),h("p",{class:"q"},X.q[0]),ops,fb))}
+  return h("section",{class:"card sit notch uxconv sitread"},head,body)}
+function sitWho(w){w=String(w||"").toLowerCase();
+  var A=[[/recep/,"🧑‍💼"],[/cowork|colleague|boss|manager|team/,"👩‍💼"],[/waiter|server|chef/,"🧑‍🍳"],[/doctor|nurse/,"🧑‍⚕️"],
+    [/teacher|tutor|examiner|coach/,"👩‍🏫"],[/flatmate|friend|mate|cousin|sister|brother/,"🧑"],[/guide/,"🧑‍🏫"],[/robot/,"🤖"],
+    [/officer|agent|police|customs/,"👮"],[/mum|mom|mother|grand/,"👩"],[/dad|father/,"👨"],[/shop|cashier|seller|assistant|clerk|pharmac/,"🧑‍💼"],[/driver|pilot/,"🧑‍✈️"]];
+  for(var i=0;i<A.length;i++)if(A[i][0].test(w))return A[i][1];return "🗨️"}
+function sitMe(){var b=document.querySelector("#bar .avatar, #bar .profbtn .pf");if(b&&b.firstChild)return b.firstChild.cloneNode(true);return document.createTextNode("🙂")}
+function sitCanTalk(){return typeof canSpeak==="function"&&canSpeak()}
+function sitPlayAll(items,btn){if(!sitCanTalk())return;
+  if(speechSynthesis.speaking){speechSynthesis.cancel();items.forEach(function(x){x.el.classList.remove("talking")});btn.classList.remove("on");return}
+  var vs=typeof voices==="function"?voices():[],v1=vs.filter(function(v){return v.name===S.voice})[0]||vs[0],v2=vs.filter(function(v){return v!==v1})[0]||v1;
+  btn.classList.add("on");
+  items.forEach(function(x,i){var u=new SpeechSynthesisUtterance(x.text),v=x.me?v2:v1;if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=.9*(S.rate||1);
+    u.onstart=function(){items.forEach(function(y){y.el.classList.remove("talking")});x.el.classList.add("talking");x.el.scrollIntoView({block:"nearest",behavior:"smooth"})};
+    u.onend=function(){x.el.classList.remove("talking");if(i===items.length-1)btn.classList.remove("on")};speechSynthesis.speak(u)})}
+/* UX-10: página do módulo compacta (topo, ajuda PT como chip, 4 cards iguais embaixo) */
+function uxModule(m){var a=document.getElementById("app");if(!a)return;a.classList.add("uxm");
+  var cr=a.querySelector(":scope > nav.crumbs");
+  [].slice.call(a.querySelectorAll(":scope > p.fb.ok")).forEach(function(fb){var hb=fb.querySelector("button");
+    if(cr&&hb){hb.className="uxptchip";hb.textContent=S.lang==="pt"?"🇬🇧 Switch back to English":"🇧🇷 Ajuda em português";cr.appendChild(hb)}fb.remove()});
+  var gl=a.querySelector(".mbox .goalline");if(gl&&!passed(m)){gl.title=gl.textContent;gl.textContent="🎓 Final test 70% → certificate"}
+  var wl=a.querySelector(":scope > .card.guide.wlcard"),qw=a.querySelector(":scope > .card.qwmod"),gr=a.querySelector(":scope > .grid"),pn=a.querySelector(":scope > .partnav");
+  if(!(wl||qw)||!gr)return;
+  var row=h("div",{class:"uxrow"});a.insertBefore(row,wl||qw||gr);
+  if(wl){var h3=wl.querySelector("h3");if(h3&&WV[m.id]){h3.textContent="";h3.appendChild(h("span",{class:"uxem"},WV[m.id].slice(0,3).map(function(x){return x.split("|")[0]}).join("")));h3.appendChild(document.createTextNode(" "+WV[m.id].length+" words"))}
+    var wp=wl.querySelector("p");if(wp)wp.remove();wl.appendChild(h("span",{class:"gplay"},"OPEN ▸"));row.appendChild(wl)}
+  if(qw){var qh=qw.querySelector(".hint");if(qh)qh.remove();row.appendChild(qw)}
+  [].slice.call(gr.children).forEach(function(c){var cp=c.querySelector("p");if(cp)cp.remove();if(!c.querySelector(".gplay"))c.appendChild(h("span",{class:"gplay"},"PLAY ▸"));row.appendChild(c)});gr.remove();
+  if(pn){var nb=[].slice.call(pn.querySelectorAll("button")).pop();
+    if(nb){var lbl=nb.textContent.replace(/→\s*$/,"").split(":");row.appendChild(h("button",{type:"button",class:"card uxnext notch",onclick:function(){nb.click()}},h("span",{class:"label"},"Next part"),h("h3",null,(lbl[1]||lbl[0]).trim()),h("span",{class:"gplay"},"GO ▸")));pn.classList.add("uxhide")}}}
+(function(){var mp0=modulePage;modulePage=function(m,part){try{if(m&&m.id){S.lastMod=m.id;save()}}catch(e){}var r=mp0.apply(this,arguments);try{uxModule(m)}catch(e){console.error(e)}return r}})();
+/* UX-10: Word lab abre no módulo da aula (#words/<id>), senão no último aberto, senão no próximo a concluir */
+function wvStart(){var Lw=wvList(),kp=location.hash.replace("#","").split("/"),mm=null;
+  if(kp[0]==="words"&&kp[1])mm=mod(kp[1]);
+  if((!mm||!WV[mm.id])&&S.lastMod)mm=mod(S.lastMod);
+  if(!mm||!WV[mm.id]){mm=null;M.forEach(function(x){if(!mm&&WV[x.id]&&!passed(x))mm=x})}
+  var i=mm?Lw.indexOf(mm):0;return i<0?0:i}
+function wvGrp(x){return M.indexOf(x)>=0?x.lv:"Extra"}
+function uxWords(tab,ix){var a=document.getElementById("app");if(!a)return;a.classList.add("uxw");
+  var mh=a.querySelector(":scope > .mhead"),rows=a.querySelectorAll(":scope > .chips"),tabs=rows[0],sub=rows[1];
+  if(mh&&tabs){var h1=mh.querySelector("h1");tabs.classList.add("uxtabs");tabs.removeAttribute("style");tabs.setAttribute("role","tablist");mh.parentNode.replaceChild(h("div",{class:"uxwhead"},h1,tabs),mh)}
+  if(tab!=="v"){if(sub){sub.classList.add("uxmods");sub.removeAttribute("style")}return}
+  var Lw=wvList(),mm=Lw[ix]||Lw[0],g=wvGrp(mm),groups=[];Lw.forEach(function(x){var k=wvGrp(x);if(groups.indexOf(k)<0)groups.push(k)});
+  var here=S.lastMod&&mod(S.lastMod),hereIx=here?Lw.indexOf(here):-1;
+  function idxIn(k){if(here&&wvGrp(here)===k&&hereIx>=0)return hereIx;for(var i=0;i<Lw.length;i++)if(wvGrp(Lw[i])===k)return i;return 0}
+  var lv=h("div",{class:"uxlv",role:"group","aria-label":"Level"},groups.map(function(k){return h("button",{type:"button",class:"uxlvb"+(k===g?" on":""),"aria-pressed":k===g?"true":"false","data-lv":k==="Extra"?"X":k,onclick:function(){words("v",idxIn(k))}},k==="Extra"?"Extras":k)}));
+  var mods=h("div",{class:"uxmods",role:"group","aria-label":"Module"},Lw.map(function(x,i){if(wvGrp(x)!==g)return null;var me=here&&x===here;
+    return h("button",{type:"button",class:"uxmod"+(i===ix?" on":"")+(me?" here":""),"aria-pressed":i===ix?"true":"false",title:me?"Your module":null,onclick:function(){words("v",i)}},(me?"📍 ":"")+(M.indexOf(x)>=0?mNo(x)+". ":"")+x.t)}));
+  if(sub)sub.parentNode.replaceChild(h("div",{class:"uxwfilt"},lv,mods),sub);
+  var sec=a.querySelector("section.gpt");if(!sec)return;
+  var gh=sec.querySelector(".gh"),h2=gh&&gh.querySelector("h2"),hint=sec.querySelector(":scope > p.hint"),re=sec.querySelector(":scope > .rowend");
+  if(h2){h2.textContent=mm.t;gh.appendChild(h("span",{class:"uxcount"},WV[mm.id].length+" words"+(sitCanTalk()?" · 🔊 tap to listen":"")))}
+  if(hint)hint.remove();
+  var acts=h("div",{class:"uxwacts"}),hide=false,pt=h("button",{type:"button",class:"uxwbtn ghost","aria-pressed":"true",title:"Show or hide the Portuguese"},"🇧🇷 on");
+  pt.onclick=function(){hide=!hide;sec.classList.toggle("uxnopt",hide);pt.setAttribute("aria-pressed",hide?"false":"true");pt.textContent="🇧🇷 "+(hide?"off":"on")};acts.appendChild(pt);
+  if(re){var bs=re.querySelectorAll("button");if(bs[0]){bs[0].className="uxwbtn ghost";bs[0].textContent="📘 Module";acts.appendChild(bs[0])}if(bs[1]){bs[1].className="uxwbtn";bs[1].textContent="🎯 Practise ▸";acts.appendChild(bs[1])}re.remove()}
+  if(gh)gh.appendChild(acts)}
+(function(){var w0=words;words=function(tab,ix){if(tab===undefined){tab="v";ix=wvStart()}var r=w0(tab,ix);try{uxWords(tab,ix||0)}catch(e){console.error(e)}return r}})();
 function sitRem(m){var X=SITX[m.id];if(!X||!X.rem)return null;SUPPT[X.rem[0]]=X.rem[1];return h("div",{class:"sitrem"},h("span",{class:"label"},"💬 "+tx("From the conversation","Da conversa")),h("p",null,supTx(X.rem[0],m)))}
 var BETA_ON=true;
 var BETA_OK=["a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2","c1-1","sp-football","sp-volley","sp-swim","c1-2","c1-3","c1-4","c1-5","c1-6","halloween","christmas","fifteen","transport","doctor","eatout","airport","market","sp-basket","sp-tennis","sp-surf","sp-f1","sp-mma"];
