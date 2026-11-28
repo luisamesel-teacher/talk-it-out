@@ -68,11 +68,11 @@ GLOSS 10440-10440 · supMode() 10441-10441 · supTx() 10442-10445 · supStr() 10
 ordNeed() 10618-10618 · ORD_MOVED 10619-10619 · ordPrereq() 10620-10626 · GTOPICS 10627-10642 · GTABLE 10643-10648 · gTopicOf() 10649-10649 · gHubPoints() 10650-10650 · gHub() 10651-10678
 AUDMISS 10679-10679 · axX() 10680-10680 · axS() 10681-10681 · axQ() 10682-10682 · axF() 10683-10683 · axAdd() 10684-10684 · axRule() 10685-10805 · SITX 10806-10911
 sitMark() 10912-10912 · sitRead() 10913-10945 · sitWho() 10946-10950 · sitMe() 10951-10951 · sitCanTalk() 10952-10952 · sitPlayAll() 10953-10960 · uxModule() 10961-10976 · wvStart() 10977-10981
-wvGrp() 10982-10982 · uxWords() 10983-11007 · sitRem() 11008-11008 · BETA_ON 11009-11009 · BETA_OK 11010-11010 · BETA_HIDE 11011-11011 · betaPage() 11012-11012 · betaApply() 11013-11017
-INPUT2 11018-11049 · LS 11050-11050 · LSPART 11051-11051 · LSKIND 11052-11052 · lsTgt() 11053-11053 · lsPlain() 11054-11054 · lsSteps() 11055-11064 · lsMem() 11065-11065
-lsSave() 11066-11066 · lesson() 11067-11069 · lsExit() 11070-11070 · lsTop() 11071-11074 · lsNeed() 11075-11075 · lsGo() 11076-11076 · lsDots() 11077-11081 · lsFoot() 11082-11086
-lsRefresh() 11087-11087 · lsRun() 11088-11092 · lsShow() 11093-11097 · lsDecorate() 11098-11102 · lsActDone() 11103-11105 · lsSit() 11106-11109 · lsConv() 11110-11110 · lsText() 11111-11113
-LSTYPE 11114-11114 · lsKey() 11115-11115 · lsQ() 11116-11123 · lsGr() 11124-11130 · lsExp() 11131-11139 · lsChecklist() 11140-11153 · lsEnd() 11154-11167 · start() 11168-11178
+wvGrp() 10982-10982 · uxWords() 10983-11007 · sitRem() 11008-11008 · BETA_ON 11009-11009 · BETA_OK 11010-11010 · BETA_HIDE 11011-11011 · betaPage() 11012-11012 · betaApply() 11013-11143
+INPUT2 11144-11175 · LS 11176-11176 · LSPART 11177-11177 · LSKIND 11178-11178 · lsTgt() 11179-11179 · lsPlain() 11180-11180 · lsSteps() 11181-11190 · lsMem() 11191-11191
+lsSave() 11192-11192 · lesson() 11193-11195 · lsExit() 11196-11196 · lsTop() 11197-11200 · lsNeed() 11201-11201 · lsGo() 11202-11202 · lsDots() 11203-11207 · lsFoot() 11208-11212
+lsRefresh() 11213-11213 · lsRun() 11214-11218 · lsShow() 11219-11223 · lsDecorate() 11224-11228 · lsActDone() 11229-11231 · lsSit() 11232-11235 · lsConv() 11236-11236 · lsText() 11237-11239
+LSTYPE 11240-11240 · lsKey() 11241-11241 · lsQ() 11242-11249 · lsGr() 11250-11256 · lsExp() 11257-11265 · lsChecklist() 11266-11279 · lsEnd() 11280-11293 · start() 11294-11304
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11015,6 +11015,132 @@ function betaApply(){if(!BETA_ON)return;var ok=function(m){return BETA_OK.indexO
   if(typeof SOLO!=="undefined")SOLO.splice(0,SOLO.length);
   if(typeof SPAGES!=="undefined")for(var i=SPAGES.length-1;i>=0;i--)if(!betaPage(SPAGES[i][0]))SPAGES.splice(i,1)}
 /* LUISA-29 item 3 (28/11): input mais rico do módulo, começando pelo a1-1 (conversa de 16 falas, 2º texto, perguntas de interpretação). conv: [them|me, fala com **forma-alvo**, PT]; qs: [pergunta, [certa, errada, errada], tipo, why] */
+/* ---------- CUR-20 (accepted 28/11, "sim, faça as aulas") · part A: topics the games train but no lesson explained ---------- */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,hook,kw){var g=GR[id];if(!g)return;if(g.pts.some(function(p){return p.t===pt.t}))return;var n=g.pts.length;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o){if(!o)return;var a=arr(o,id,n),v;if(o===GX)v={tips:[],tl:[]};if(o===HOOK)v=hook;if(o===KW)v=kw;a.push(v)})}
+ function addQc(id,L){var g=GR[id];if(!g)return;g.qc=g.qc||[];L.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function addQuiz(id,L){var m=(typeof M_ALL!=="undefined"?M_ALL:M).filter(function(x){return x.id===id})[0]||M.filter(function(x){return x.id===id})[0];if(!m)return;m.quiz=m.quiz||[];L.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function addZap(id,L){ZAPX[id]=ZAPX[id]||[];L.forEach(function(z){if(ZAPX[id].indexOf(z)<0)ZAPX[id].push(z)})}
+ function tag(id,w){if(typeof STAGS!=="undefined")STAGS[id]=(STAGS[id]||"")+" "+w}
+
+ /* a2-1 Past stories: adjective + preposition, -ed sounds */
+ addPt("a2-1",{t:"Adjective + preposition: afraid of, good at, interested in",use:"Some adjectives need a fixed preposition before a noun or -ing: afraid of, good at, interested in. Learn them as one chunk.",
+  pt:"Alguns adjetivos pedem uma preposição fixa, que nem sempre é a do português: interested IN (interessado em), good AT (bom em), afraid OF (com medo de). Depois da preposição, o verbo vai com -ing: good at cooking.",
+  form:[["of","afraid of · tired of · proud of · full of"],["at","good at · bad at"],["in","interested in"],["about","worried about · excited about · sorry about"],["with","bored with · angry with (a person)"],["+ -ing","She was good at drawing. (not good at draw)"]],
+  ex:["When I was a child, I was afraid of the dark.","She was really good at drawing.","We were excited about the trip.","I'm tired of waiting!"],bad:["I'm interested about music.","I'm interested in music."]},
+  "Learn the chunk: interested IN, good AT, afraid OF.","afraid of,good at,interested in,tired of,proud of,excited about,worried about");
+ addPt("a2-1",{t:"-ed sounds: /t/, /d/ or /ɪd/",use:"The -ed ending of regular verbs has three sounds. Only after t or d does it add a new syllable: /ɪd/.",
+  pt:"O -ed tem três sons. Só depois de t ou d ele vira uma sílaba nova (/ɪd/: wanted, needed). Nos outros verbos, não diga \"é-d\": worked soa /wɜːkt/ e played soa /pleɪd/.",
+  form:[["/t/","after p, k, s, sh, ch, f: worked, stopped, watched, laughed"],["/d/","after vowels and other sounds: played, cleaned, lived, called"],["/ɪd/","after t and d: wanted, needed, visited, decided"]],
+  ex:["I watched a film. (watcht)","She played tennis. (playd)","We visited my aunt. (visit-id)"],bad:["I work-ed all day. (extra syllable)","I worked all day. (one syllable: /wɜːkt/)"]},
+  "Extra syllable only after T or D: want-ed, need-ed.","worked,watched,played,wanted,needed,visited");
+ addQc("a2-1",[["I'm really good ___ maths.",["at","in","on"]],["She was afraid ___ the big dog.",["of","from","with"]],["Which verb ends with an extra syllable /ɪd/?",["needed","stopped","cleaned"]]]);
+ addQuiz("a2-1",[["My son was very interested ___ dinosaurs.",["in","about","for"],"Interested IN: I'm interested in science."],
+  ["I'm tired ___ waiting for the bus.",["of","from","with"],"Tired OF + -ing = cansado de."],
+  ["She was good at ___ when she was young.",["dancing","dance","to dance"],"After a preposition (at, of, in…) → verb + -ing."],
+  ["We were really excited ___ the holiday.",["about","with","for"],"Excited ABOUT something."],
+  ["Which verb has the /ɪd/ sound at the end?",["decided","walked","opened"],"Only after t or d: decid-ed. Walked = /t/, opened = /d/."],
+  ["How many syllables does \"watched\" have?",["one","two","three"],"After ch, -ed = /t/, with no extra syllable: /wɒtʃt/."]]);
+ tag("a2-1","adjective preposition afraid of good at interested in tired of -ed pronunciation pronúncia /t/ /d/ /id/");
+
+ /* a2-2 Plans: make or do */
+ addPt("a2-2",{t:"Make or do?",use:"Use make when you create or produce something (make a cake, make a plan). Use do for tasks, jobs and activities (do homework, do the shopping).",
+  pt:"Em português é tudo \"fazer\". Em inglês, MAKE = criar ou produzir algo (make a cake, make a mistake, make a decision) e DO = tarefas, trabalho e atividades (do homework, do the dishes, do exercise). Muitas são expressões fixas: aprenda em blocos.",
+  form:[["make","a cake · dinner · a plan · a mistake · a decision · a phone call · friends · noise"],["do","homework · the shopping · the dishes · housework · exercise · a course · your best"],["general","What are you doing this weekend? (do = any activity)"]],
+  ex:["I'm going to make a cake for her birthday.","I'm going to do my homework after dinner.","We need to make a decision today.","He always does the shopping on Saturdays."],bad:["I'm going to make my homework.","I'm going to do my homework."]},
+  "MAKE = create something. DO = a task or activity.","make,do,does,makes,made,did");
+ addQc("a2-2",[["I'm going to ___ the dishes after dinner.",["do","make","have"]],["Don't worry, we all ___ mistakes.",["make","do","have"]]]);
+ addQuiz("a2-2",[["I'm going to ___ my homework after dinner.",["do","make","have"],"Homework is a task → do."],
+  ["She's going to ___ a cake for the party.",["make","do","take"],"A cake is something you create → make."],
+  ["We need to ___ a decision before Friday.",["make","do","have"],"Make a decision (fixed expression)."],
+  ["My dad always ___ the shopping on Saturdays.",["does","makes","takes"],"Shopping, housework, the dishes → do."],
+  ["Sorry, I ___ a mistake.",["made","did","had"],"Make a mistake → past: made."]]);
+ tag("a2-2","make do fazer make a mistake do homework");
+
+ /* a2-3 Compare: adjective or adverb, quantifiers */
+ addPt("a2-3",{t:"Adjective or adverb? quick / quickly, good / well",use:"Adjectives describe a noun (a quick lunch). Adverbs describe a verb (she eats quickly). Most adverbs are adjective + -ly.",
+  pt:"O adjetivo descreve o substantivo (a careful driver); o advérbio descreve a ação (he drives carefully). Em português usamos muito \"bem\" e \"-mente\". Atenção: good vira well, e fast e hard não mudam.",
+  form:[["+ -ly","quick → quickly · slow → slowly · careful → carefully"],["-y → -ily","easy → easily · happy → happily"],["irregular","good → well · fast → fast · hard → hard · late → late"],["hardly","hardly = quase não (≠ hard): I hardly slept."]],
+  ex:["She speaks English very well.","He's a fast runner. He runs fast.","Please drive carefully.","I worked hard yesterday."],bad:["She speaks English very good.","She speaks English very well."]},
+  "Noun → adjective (a careful driver). Verb → adverb (drive carefully).","quickly,slowly,carefully,well,fast,hard,hardly");
+ addPt("a2-3",{t:"How much? a few, a little, too much, enough",use:"Use a few with plural nouns and a little with uncountable nouns. Too much / too many = more than you want. Enough = the right amount.",
+  pt:"A few (alguns, poucos) vai com plural; a little (um pouco) vai com incontável. Too much / too many = demais. Enough vem ANTES do substantivo (enough money) e DEPOIS do adjetivo (old enough).",
+  form:[["countable","a few friends · too many cars · not enough chairs"],["uncountable","a little milk · too much sugar · enough time"],["enough","enough + noun: enough money · adjective + enough: big enough"]],
+  ex:["There are a few good cafés near here.","Can I have a little milk, please?","There's too much traffic in the city.","This bag isn't big enough."],bad:["He isn't enough old to drive.","He isn't old enough to drive."]},
+  "A FEW + plural. A LITTLE + uncountable. Adjective + ENOUGH.","a few,a little,too much,too many,enough");
+ addQc("a2-3",[["She sings really ___.",["well","good","goodly"]],["Drive ___! The road is wet.",["carefully","careful","care"]],["There are only ___ students in the class today.",["a few","a little","much"]],["Is this room big ___ for ten people?",["enough","too","very"]]]);
+ addQuiz("a2-3",[["My brother is a ___ driver.",["careful","carefully","care"],"Driver is a noun → adjective: a careful driver."],
+  ["Can you speak more ___, please?",["slowly","slow","slowlier"],"Speak is a verb → adverb: slowly."],
+  ["He plays the guitar very ___.",["well","good","nice"],"Good is an adjective. For a verb, use well."],
+  ["We have ___ time before the train. Let's get a coffee.",["a little","a few","many"],"Time is uncountable → a little."],
+  ["There are ___ cars in the city centre. It's always busy.",["too many","too much","enough"],"Cars = plural → too many."],
+  ["I'm not tall ___ to reach the shelf.",["enough","too","very"],"Adjective + enough: tall enough."]]);
+ tag("a2-3","adjective adverb -ly well good quickly a few a little too much too many enough quantifiers");
+
+ /* a2-5 People & places: word classes */
+ addPt("a2-5",{t:"Word classes: noun, verb, adjective, adverb",use:"Every word has a job in the sentence. Knowing the job helps you choose the right form: help (noun or verb), helpful (adjective), helpfully (adverb).",
+  pt:"Classes de palavras: noun = substantivo (pessoa, coisa, ideia); verb = verbo (ação); adjective = adjetivo (descreve o substantivo); adverb = advérbio (descreve o verbo). Muitas palavras têm família: help, helpful, helpfully.",
+  form:[["noun · substantivo","teacher, city, happiness: after a / the / my"],["verb · verbo","teach, live, decide: after I / you / to"],["adjective · adjetivo","happy, beautiful, helpful: before a noun or after be"],["adverb · advérbio","quickly, well, often: with a verb"],["word families","help (n/v) · helpful (adj) · helpfully (adv)"]],
+  ex:["She is a teacher (noun). She teaches (verb) English.","It's a beautiful (adjective) city.","He spoke quietly (adverb)."],bad:["She is very success.","She is very successful."]},
+  "Find the job of the word: noun, verb, adjective or adverb?","noun,verb,adjective,adverb");
+ addQc("a2-5",[["She is a very ___ person. She always helps me.",["helpful","help","helpfully"]],["Which word is a noun?",["happiness","happy","happily"]]]);
+ addQuiz("a2-5",[["My grandmother was a very ___ woman.",["kind","kindly","kindness"],"Before a noun → adjective: a kind woman."],
+  ["Which word is a verb?",["live","life","lively"],"Live = verbo. Life = noun. Lively = adjective."],
+  ["Thank you for your ___!",["help","helpful","helpfully"],"After your → noun: your help."],
+  ["The children played ___ in the park.",["happily","happy","happiness"],"Played is a verb → adverb: happily."]]);
+ tag("a2-5","word classes classes de palavras noun verb adjective adverb substantivo adjetivo advérbio word family");
+
+ /* b1-6 Small talk: verb + preposition, phrasal verbs */
+ addPt("b1-6",{t:"Verb + preposition: depend on, wait for, listen to",use:"Many verbs need a fixed preposition before an object, and it is often not the Portuguese one. Some verbs take no preposition at all: discuss the plan, enter the room. The noun can still take one: a discussion about.",
+  pt:"Muitos verbos pedem uma preposição fixa, muitas vezes diferente do português: depend ON (depender DE), dream ABOUT / OF (sonhar COM), think ABOUT (pensar EM). Alguns verbos não levam preposição nenhuma (discuss the plan, enter the room, call someone), mas o substantivo pode levar: a discussion about.",
+  form:[["on","depend on · rely on · insist on · concentrate on"],["for","wait for · apologise for · pay for · look for"],["to","listen to · talk to · belong to · reply to"],["about / of","think about / of · dream about / of · hear about"],["no preposition","discuss the plan · enter the room · call your mum · marry someone"],["noun + preposition","a discussion about · the answer to · an impact on"]],
+  ex:["It depends on the weather.","I'm waiting for a reply.","She apologised for being late.","We discussed the problem. (not discussed about)"],bad:["It depends of the price.","It depends on the price."]},
+  "Learn verb + preposition together: depend ON, wait FOR, listen TO.","depend on,rely on,insist on,wait for,apologise for,listen to,think about,discuss");
+ addPt("b1-6",{t:"Phrasal verbs: turn it off, look after",use:"A phrasal verb is a verb + a small word (up, off, on, out) with its own meaning. Separable ones can take the object in the middle or at the end, but a pronoun (it, them, him) always goes in the middle: turn it off.",
+  pt:"Phrasal verb = verbo + partícula (up, off, out…) com sentido próprio. Os separáveis aceitam o objeto no meio ou no fim, mas o pronome (it, them, him) vai SEMPRE no meio: turn it off (nunca turn off it). Os inseparáveis não se separam: look after the kids, get on the bus.",
+  form:[["separable","turn off the light → turn the light off → turn it off"],["pronoun","pick them up · put it on · give it back"],["inseparable","look after the kids · get on the bus · run into a friend"],["no object","wake up · sit down · get up"]],
+  ex:["It's cold. Put your coat on. Put it on!","I'll pick you up at eight.","Can you look after my cat this weekend?"],bad:["Turn off it, please.","Turn it off, please."]},
+  "Pronoun in the MIDDLE: turn it off, pick them up.","turn off,turn it off,pick up,look after,put on,give back");
+ addQc("b1-6",[["It depends ___ the weather.",["on","of","from"]],["The TV is too loud. Please turn ___.",["it down","down it","it"]],["She apologised ___ the mistake.",["for","about","to"]]]);
+ addQuiz("b1-6",[["I can't decide now. It depends ___ my boss.",["on","of","from"],"Depend ON (not of): depender DE."],
+  ["We need to discuss ___ before the meeting.",["the plan","about the plan","on the plan"],"Discuss + object, with no preposition. (But: a discussion about the plan.)"],
+  ["Who are you waiting ___?",["for","to","by"],"Wait FOR someone or something."],
+  ["The music is too loud. Can you turn ___?",["it down","down it","it"],"The pronoun goes in the middle: turn it down."],
+  ["My neighbour looks ___ my dog when I travel.",["after","for","at"],"Look after = take care of (cuidar de)."],
+  ["Listen ___ this song, it's amazing!",["to","at","on"],"Listen TO something."]]);
+ tag("b1-6","verb preposition depend on wait for listen to discuss phrasal verbs turn it off look after pick up");
+
+ /* spiral review in later modules (only grammar already taught there) */
+ addZap("a2-4",["I'm interested about history.|I'm interested in history.","She sings very good.|She sings very well."]);
+ addZap("a2-6",["I need to make my homework.|I need to do my homework.","There are a little shops near here.|There are a few shops near here."]);
+ addZap("b1-2",["He isn't enough old to drive.|He isn't old enough to drive.","She is very success.|She is very successful."]);
+ addZap("b1-7",["It depends of the traffic.|It depends on the traffic.","Turn off it, please.|Turn it off, please."]);
+ addZap("b2-1",["She apologised about being late.|She apologised for being late.","We discussed about the problem.|We discussed the problem."]);
+
+ /* mini-glossary (ORD-09) */
+ if(typeof GLOSS!=="undefined")[["verb","verbo (palavra de ação: go, eat, decide)"],["phrasal verb","verbo + partícula com sentido próprio (turn off, look after)"],["word family","família de palavras (help, helpful, helpfully)"],["quantifier","quantificador (a few, a little, enough)"],["syllable","sílaba (want-ed = 2 sílabas)"]].forEach(function(x){if(!GLOSS.some(function(y){return y[0]===x[0]}))GLOSS.push(x)});
+
+ /* detector: new rules at the END, so no old route changes */
+ var ADJP=[["interested","in"],["afraid","of"],["good","at"],["bad","at"],["tired","of"],["proud","of"],["excited","about"],["worried","about"],["full","of"],["bored","with"]];
+ var VP=[["depend","on"],["rely","on"],["insist","on"],["concentrate","on"],["wait","for"],["apologise","for"],["apologize","for"],["listen","to"],["belong","to"],["reply","to"],["think","about"],["dream","about"],["look","after"]];
+ function vre(v){return "\\b"+v+"(s|es|ed|d|ing)?"}
+ function before(name,rule){var i=QWRULES.findIndex(function(r){return r[0]===name});if(i<0)QWRULES.push(rule);else QWRULES.splice(i,0,rule)}
+ var WFAM=[["help","helpful","helpfully"],["happy","happily","happiness"],["kind","kindly","kindness"],["success","successful","successfully","succeed"],["care","careful","carefully"],["live","life","lively"],["slow","slowly","slowlier"],["quick","quickly"],["beautiful","beautifully","beauty"],["quiet","quietly"],["easy","easily"]];
+ before("insteadto",["adjprep","g:a2-1",function(G,R){for(var i=0;i<ADJP.length;i++){var a=ADJP[i][0],p=ADJP[i][1];if(new RegExp("\\b"+a+" "+p+" ").test(R)&&new RegExp("\\b"+a+" (in|on|at|of|about|for|with|from|to|by) ").test(G)&&!new RegExp("\\b"+a+" "+p+" ").test(G))return true}return false}]);
+ before("formalprep",["discussA","g:b1-6",function(G,R){return /\bdiscuss(es|ed|ing)? about /.test(G)&&!/\bdiscuss(es|ed|ing)? about /.test(R)&&/\bdiscuss(es|ed|ing)? /.test(R)}]);
+ before("wordform",["wcA2","g:a2-5",function(G,R,D){var g=D.g.trim(),r=D.r.trim();if(!g||!r||g.indexOf(" ")>=0||r.indexOf(" ")>=0)return false;for(var i=0;i<WFAM.length;i++){var F=WFAM[i];if(F.indexOf(g)>=0&&F.indexOf(r)>=0)return (r===g+"ly"||r===g.replace(/y$/,"ily")||(g==="slowlier"))?"g:a2-3":true}return false}]);
+ QWRULES.push(
+  ["verbprep","g:b1-6",function(G,R){for(var i=0;i<VP.length;i++){var v=vre(VP[i][0]),p=VP[i][1];if(new RegExp(v+" "+p+" ").test(R)&&new RegExp(v+" (in|on|at|of|about|for|with|from|to|by|after) ").test(G)&&!new RegExp(v+" "+p+" ").test(G))return true}
+   if(/\bdiscuss(es|ed|ing)? about /.test(G)&&!/\bdiscuss(es|ed|ing)? about /.test(R))return true;
+   if(/\benter(s|ed|ing)? in (the|a|my|our|your) /.test(G)&&/\benter(s|ed|ing)? (the|a|my|our|your) /.test(R))return true;return false}],
+  ["phrpron","g:b1-6",function(G,R){var m=G.match(/\b(turn|put|pick|give|take|switch|throw|try|wake|fill|look|bring|write|call) (off|on|up|down|back|out|away) (it|them|him|her|me|us|you) /);return !!m&&new RegExp("\\b"+m[1]+" "+m[3]+" "+m[2]+" ").test(R)}],
+  ["adjadv","g:a2-3",function(G,R,D){var g=D.g.trim(),r=D.r.trim();if(!g||!r||g.indexOf(" ")>=0||r.indexOf(" ")>=0)return false;if(g==="good"&&r==="well")return true;return r===g+"ly"||(/y$/.test(g)&&r===g.slice(0,-1)+"ily")||(/le$/.test(g)&&r===g.slice(0,-1)+"y")}],
+  ["quant","g:a2-3",function(G,R,D){if(qwIs(D,["a little","much","too much","little"],["a few","many","too many","few"])||qwIs(D,["a few","many","too many","few"],["a little","much","too much","little"]))return true;var m=G.match(/\benough ([a-z]+) /);return !!m&&new RegExp("\\b"+m[1]+" enough ").test(R)}],
+  ["makedo","g:a2-2",function(G,R,D){var MK=["make","makes","made","making"],DO=["do","does","did","doing","done"],g=D.g.trim(),r=D.r.trim();var i=MK.indexOf(g),j=DO.indexOf(r);if(i>=0&&j>=0)return true;i=DO.indexOf(g);j=MK.indexOf(r);return i>=0&&j>=0}]
+ );
+})();
 var INPUT2={
 "a1-1":{who:"Receptionist",name:"Kate",
  conv:[
