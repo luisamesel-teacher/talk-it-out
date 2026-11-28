@@ -9742,8 +9742,8 @@ function lockPage(m){var a=app();cur={k:"lock"};var prev=LVLS[LVLS.indexOf(m.lv)
   var tabs=document.querySelector("#app .lvtabs"),head=document.querySelector("#app .pathhead");
   if(tabs&&head){var line=h("p",{class:"hint worldline"},"");head.parentNode.insertBefore(line,head.nextSibling);
     function upd(){var on=tabs.querySelector(".lvtab.on"),lv=on?on.getAttribute("data-lv"):"A1",ms=worldMods(lv),d=ms.filter(passed).length;
-      line.textContent=d===ms.length&&ms.length?"🌍 "+lv+" World complete! 🏅":"🌍 "+lv+" World: "+d+" / "+ms.length+" Final tests passed"+(LVLS.indexOf(lv)<4?" · pass them all to open "+LVLS[LVLS.indexOf(lv)+1]:"")}
-    [].forEach.call(tabs.children,function(b){var lv=b.getAttribute("data-lv");if(!lvUnlocked(lv)){b.insertBefore(h("span",{"aria-hidden":"true"},"🔒 "),b.firstChild);b.title="Opens when you pass all the "+LVLS[LVLS.indexOf(lv)-1]+" Final tests"}b.addEventListener("click",function(){setTimeout(upd,0)})});upd()}
+      line.textContent=d===ms.length&&ms.length?"🌍 "+lv+" World complete! 🏅":"🌍 "+lv+" World: "+d+" / "+ms.length+" Final tests passed"+(LOCKS_ON&&LVLS.indexOf(lv)<4?" · pass them all to open "+LVLS[LVLS.indexOf(lv)+1]:"")}
+    [].forEach.call(tabs.children,function(b){var lv=b.getAttribute("data-lv");if(LOCKS_ON&&!lvUnlocked(lv)){b.insertBefore(h("span",{"aria-hidden":"true"},"🔒 "),b.firstChild);b.title="Opens when you pass all the "+LVLS[LVLS.indexOf(lv)-1]+" Final tests"}b.addEventListener("click",function(){setTimeout(upd,0)})});upd()}
   var hq=document.querySelector("#app .homequick");
   if(hq&&betaPage("questions")){hq.appendChild(h("button",{class:"arcbanner qwbanner",onclick:function(){go("questions")}},h("span",{class:"ab-ic","aria-hidden":"true"},"❓"),h("span",{class:"ab-tx"},h("b",null,"ONLY QUESTIONS"),h("span",null,"Ask it right, from A1 to C1.")),h("span",{class:"ab-go"},"ASK ▸")));
     var extra=[],P=hwPending(),ready=(S.err||[]).filter(function(e){var r=e.rw||[];return r.length&&today()-r[0]>=2}).length,LA=S.lastAuto&&(S.lessons||[]).filter(function(l){return l.id===S.lastAuto})[0];
