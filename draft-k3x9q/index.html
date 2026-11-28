@@ -69,11 +69,11 @@ ordText() 10899-10899 · ordNeed() 10900-10900 · ORD_MOVED 10901-10901 · ordPr
 gHub() 10933-10960 · AUDMISS 10961-10961 · axX() 10962-10962 · axS() 10963-10963 · axQ() 10964-10964 · axF() 10965-10965 · axAdd() 10966-10966 · axRule() 10967-11087
 SITX 11088-11193 · sitMark() 11194-11194 · sitRead() 11195-11227 · sitWho() 11228-11232 · sitMe() 11233-11233 · sitCanTalk() 11234-11234 · sitPlayAll() 11235-11242 · uxModule() 11243-11258
 wvStart() 11259-11263 · wvGrp() 11264-11264 · uxWords() 11265-11289 · sitRem() 11290-11290 · BETA_ON 11291-11291 · BETA_OK 11292-11292 · BETA_HIDE 11293-11293 · betaPage() 11294-11294
-betaApply() 11295-11425 · INPUT2 11426-11486 · LS 11487-11487 · LSPART 11488-11488 · LSKIND 11489-11489 · lsTgt() 11490-11490 · lsPlain() 11491-11491 · lsSteps() 11492-11501
-lsMem() 11502-11502 · lsSave() 11503-11503 · lesson() 11504-11506 · lsExit() 11507-11507 · lsTop() 11508-11511 · lsNeed() 11512-11512 · lsGo() 11513-11513 · lsDots() 11514-11518
-lsFoot() 11519-11523 · lsRefresh() 11524-11524 · lsRun() 11525-11529 · lsShow() 11530-11534 · lsDecorate() 11535-11539 · lsActDone() 11540-11542 · lsSit() 11543-11546 · lsConv() 11547-11547
-lsText() 11548-11550 · LSTYPE 11551-11551 · lsKey() 11552-11552 · lsQ() 11553-11560 · lsGr() 11561-11567 · lsExp() 11568-11576 · lsChecklist() 11577-11590 · lsEnd() 11591-11886
-start() 11887-11904
+betaApply() 11295-11425 · INPUT2 11426-11515 · LS 11516-11516 · LSPART 11517-11517 · LSKIND 11518-11518 · lsTgt() 11519-11519 · lsPlain() 11520-11520 · lsSteps() 11521-11530
+lsMem() 11531-11531 · lsSave() 11532-11532 · lesson() 11533-11535 · lsExit() 11536-11536 · lsTop() 11537-11540 · lsNeed() 11541-11541 · lsGo() 11542-11542 · lsDots() 11543-11547
+lsFoot() 11548-11552 · lsRefresh() 11553-11553 · lsRun() 11554-11558 · lsShow() 11559-11563 · lsDecorate() 11564-11568 · lsActDone() 11569-11571 · lsSit() 11572-11575 · lsConv() 11576-11576
+lsText() 11577-11579 · LSTYPE 11580-11580 · lsKey() 11581-11581 · lsQ() 11582-11589 · lsGr() 11590-11596 · lsExp() 11597-11605 · lsChecklist() 11606-11619 · lsEnd() 11620-11915
+start() 11916-11933
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -11481,7 +11481,36 @@ var INPUT2={
  textQs:[
   ["What is this post about?", ["Marcos describes a normal day.", "Marcos teaches his son to drive.", "A football match on TV."], "gist", "É um post sobre a rotina do Marcos, do começo ao fim do dia."],
   ["“I never go to bed late” means…", ["He goes to sleep early.", "He sleeps until eight every day.", "He goes to bed at 4:30."], "paraphrase", "never late = nunca tarde: ele dorme cedo (às nove)."],
-  ["On Saturdays, Marcos gets up…", ["later than on work days.", "at 4:30, as usual.", "at nine in the evening."], "inference", "Aos sábados ele dorme até as oito, bem mais tarde que nos dias de trabalho (4h30)."]]}
+  ["On Saturdays, Marcos gets up…", ["later than on work days.", "at 4:30, as usual.", "at nine in the evening."], "inference", "Aos sábados ele dorme até as oito, bem mais tarde que nos dias de trabalho (4h30)."]]},
+"a1-3":{who:"Local",name:"Mia",
+ conv:[
+  ["them", "Hi! You look lost. **Can I** help you?", "Oi! Você parece perdida. Posso ajudar?"],
+  ["me", "Yes, please! **Is there** a pharmacy near here?", "Sim, por favor! Tem uma farmácia aqui perto?"],
+  ["them", "Hmm… **there's** one **on** Park Street. **It's next to** the bank.", "Hmm… tem uma na Park Street. Fica ao lado do banco."],
+  ["me", "**Is it** far?", "É longe?"],
+  ["them", "No, **it isn't**. **You can** walk there in five minutes.", "Não. Dá para ir a pé em cinco minutos."],
+  ["me", "Great. How **can I** get there?", "Ótimo. Como eu chego lá?"],
+  ["them", "Go straight on and turn left **at** the traffic lights.", "Siga reto e vire à esquerda no semáforo."],
+  ["me", "Straight on, then left. OK.", "Reto, depois à esquerda. Certo."],
+  ["them", "Then you're **on** Park Street. The pharmacy **is opposite** the supermarket.", "Aí você está na Park Street. A farmácia fica em frente ao supermercado."],
+  ["me", "Opposite the supermarket… **Are there** any cafés on Park Street too? I'm so thirsty!", "Em frente ao supermercado… Tem cafés na Park Street também? Estou com muita sede!"],
+  ["them", "Yes, **there are** two. **There's** a nice one **on the corner**.", "Sim, tem dois. Tem um legal na esquina."],
+  ["me", "Perfect. **Can I** pay by card there?", "Perfeito. Dá para pagar com cartão lá?"],
+  ["them", "I think so. Are you on holiday here?", "Acho que sim. Você está de férias aqui?"],
+  ["me", "Yes, **I'm** from Brazil. **I can't** read this map very well!", "Sim, sou do Brasil. Não consigo ler bem este mapa!"],
+  ["them", "Ha ha! Me neither. Good luck!", "Haha! Nem eu. Boa sorte!"],
+  ["me", "Thanks a lot. Bye!", "Muito obrigada. Tchau!"]],
+ convQs:[
+  ["What does the visitor need?", ["Directions to a place where she can buy medicine.", "A map of the supermarket.", "A bus to the bank."], "gist", "Ela procura uma farmácia (onde se compra remédio) e pede o caminho."],
+  ["“Is it far?” — “No, it isn't.” This means…", ["The pharmacy is close.", "The pharmacy is closed.", "There isn't a pharmacy."], "paraphrase", "not far = perto (close). Cuidado: closed = fechado(a)."],
+  ["The visitor wants a drink.", ["True", "False", "The text doesn't say"], "tfng", "Verdadeiro: “I'm so thirsty” = estou com muita sede, por isso ela pergunta dos cafés."]],
+ text:{genre:"Hotel guide",title:"🏨 Hotel Sol · Around the hotel",
+  body:"Welcome to Hotel Sol! **There's** a big park **next to** the hotel. **You can** walk or run there every morning. **There are** three restaurants **on** Main Street, and **there's** a small market **opposite** the hotel. **There isn't** a pharmacy **on** our street, but **there's** one **at** the station — five minutes by bus. **You can** buy bus tickets **at** reception. Questions? **You can** call us **at** any time, 24 hours a day!",
+  pt:"Bem-vindo ao Hotel Sol! Tem um parque grande ao lado do hotel. Você pode caminhar ou correr lá todas as manhãs. Tem três restaurantes na Main Street, e tem um mercadinho em frente ao hotel. Não tem farmácia na nossa rua, mas tem uma na estação, a cinco minutos de ônibus. Você pode comprar passagens de ônibus na recepção. Dúvidas? Pode ligar para nós a qualquer hora, 24 horas por dia!"},
+ textQs:[
+  ["Who is this text for?", ["People who are staying at the hotel.", "People who work at the pharmacy.", "Bus drivers on Main Street."], "gist", "É um guia para os hóspedes: o que há perto do hotel."],
+  ["Where can guests buy medicine?", ["Near the station.", "Opposite the hotel.", "At reception."], "inference", "Não há farmácia na rua do hotel; a mais perto fica na estação."],
+  ["The hotel has a swimming pool.", ["The text doesn't say", "True", "False"], "tfng", "O texto não fala de piscina."]]}
 };
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
