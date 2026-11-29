@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17478 · dwHit() 17479-17479
-dwLine() 17480-17825 · start() 17826-17836
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17508 · dwHit() 17509-17509
+dwLine() 17510-17855 · start() 17856-17866
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17476,6 +17476,36 @@ INPUT2["market"]={who:"Store clerk",name:"Dana",grN:2,
   ["What does the writer think of the people who work there?",["They are kind and useful.","They don't know where things are.","They sell expensive bread."],"feeling","“The staff are great.”"],
   ["Paper bags are free at FreshMart.",["False","True","The text doesn't say"],"tfng","They cost 10 cents each."],
   ["Why does the writer give four stars and not five?",["Some products cost a lot.","The bakery was closed.","There were no apples."],"inference","“Some things are expensive: a box of cereal is $6!”"]]};
+/* LUISA-29/30 (29/11) · aula extra pharmacy: A2 — o farmacêutico Mr Shah em Londres, posologia e xarope do filho; rótulo do xarope como 2º texto; 4+4 perguntas */
+INPUT2["pharmacy"]={who:"Pharmacist",name:"Mr Shah",grN:2,
+ conv:[
+  ["them","Hi there. Can I help you?","Olá. Posso ajudar?"],
+  ["me","Yes, please. **Can I have something for** a headache? I woke up with a terrible one.","Sim, por favor. Pode me dar algo para dor de cabeça? Acordei com uma dor horrível."],
+  ["them","Of course. **Have you got** any other symptoms?","Claro. Tem algum outro sintoma?"],
+  ["me","Yes, I **have a sore throat** and **a runny nose**. I think it's the cold weather!","Sim, estou com dor de garganta e nariz escorrendo. Acho que é o frio!"],
+  ["them","London in winter! These tablets are good for both. Are you allergic to anything?","Londres no inverno! Estes comprimidos servem para as duas coisas. Você tem alergia a alguma coisa?"],
+  ["me","No, I'm not. **How often** do I take them?","Não. De quanto em quanto tempo eu tomo?"],
+  ["them","**Take two tablets three times a day**, **after meals**.","Tome dois comprimidos três vezes por dia, depois das refeições."],
+  ["me","Sorry, how many times a day?","Desculpe, quantas vezes por dia?"],
+  ["them","Three times a day. And **don't take** more than six in 24 hours.","Três vezes por dia. E não tome mais de seis em 24 horas."],
+  ["me","OK, got it. **Do you have any** cough syrup? My son has a cough.","Tá, entendi. Vocês têm xarope para tosse? Meu filho está com tosse."],
+  ["them","Yes, this one is for children. **Take one spoon at bedtime.** **Shake well** before use.","Sim, este é infantil. Tome uma colher na hora de dormir. Agite bem antes de usar."],
+  ["me","Great. **Do I need a prescription** for it?","Ótimo. Preciso de receita para ele?"],
+  ["them","No, you don't. That's £8.50 altogether. And drink lots of water!","Não precisa. Fica £8,50 no total. E beba bastante água!"],
+  ["me","Thanks a lot. Here you are.","Muito obrigado. Aqui está."]],
+ convQs:[
+  ["What does the customer get at the pharmacy?",["Medicine for themselves and for their child.","A prescription from a doctor.","Some water and food."],"gist","Tablets for them and cough syrup for the son."],
+  ["“Take two tablets three times a day” means…",["six tablets every day, in three moments.","three tablets, two times a day.","two tablets every three days."],"paraphrase","2 tablets × 3 times = 6 a day."],
+  ["The customer needs a prescription for the cough syrup.",["False","True","The text doesn't say"],"tfng","“Do I need a prescription?” — “No, you don't.”"],
+  ["Why does the customer say “Sorry, how many times a day?”",["They want to be sure about the instructions.","They don't want to take the tablets.","They think the tablets are for a cough."],"inference","They ask again to check: medicine instructions are important."]],
+ text:{genre:"Medicine label",title:"💊 Cough syrup for children (6–12)",
+  body:"How to use: **Shake well before use.** Children 6–12 years: **take** one 5 ml spoon **three times a day**, **after meals**. For a better night, **take** the last spoon **at bedtime**. **Don't take** more than four spoons **in 24 hours**. **Don't give** to children under 6. If you **have** a fever for more than three days, see a doctor. Keep the bottle in a cool, dry place, and keep it away from young children. **You don't need a prescription** for this medicine.",
+  pt:"Modo de usar: agite bem antes de usar. Crianças de 6 a 12 anos: tomar uma colher de 5 ml três vezes ao dia, depois das refeições. Para uma noite melhor, tome a última colher na hora de dormir. Não tome mais de quatro colheres em 24 horas. Não dê a crianças menores de 6 anos. Se tiver febre por mais de três dias, procure um médico. Guarde o frasco em local fresco e seco, longe de crianças pequenas. Este remédio não precisa de receita."},
+ textQs:[
+  ["What is the purpose of this text?",["To explain how to give the medicine safely.","To sell more medicine for children.","To describe a visit to the doctor."],"gist","Instructions: how much, how often, and warnings."],
+  ["“Keep it away from young children” means…",["put it in a place little kids can't reach.","give it only to young children.","throw it away after a day."],"paraphrase","Away from = longe de."],
+  ["A five-year-old child can take this syrup.",["False","True","The text doesn't say"],"tfng","“Don't give to children under 6.”"],
+  ["When should parents see a doctor?",["If the child stays hot and ill for several days.","Before they open the bottle.","When the child sleeps well."],"inference","“If you have a fever for more than three days, see a doctor.”"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
