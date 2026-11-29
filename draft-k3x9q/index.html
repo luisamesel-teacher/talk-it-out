@@ -89,7 +89,7 @@ lsConv() 15036-15036 · lsText() 15037-15039 · LSTYPE 15040-15040 · lsKey() 15
 lsEnd() 15079-15879 · lsK() 15880-15880 · lsD() 15881-15881 · lsCount() 15882-15882 · lsFinN() 15883-15883 · lsNextN() 15884-15884 · lsSoonN() 15885-15885 · lsSoonTx() 15886-15886
 lsL1Fin() 15887-15887 · lsL2Soon() 15888-15888 · lessonN() 15889-15889 · lesson2() 15890-15890 · lsSteps2() 15891-15898 · lsNuList() 15899-15899 · lsNu() 15900-15900 · lsProdCheck() 15901-15931
 lsProd() 15932-15939 · lsEnd2() 15940-16185 · DWN 16186-16204 · DWNL 16205-16205 · dwBox() 16206-16208 · dwIdx() 16209-16210 · USUK 16211-16239 · ukNotes() 16240-16244
-todoStrip() 16245-16250 · xLabels() 16251-18828 · dwHit() 18829-18829 · dwLine() 18830-19449 · start() 19450-19467
+todoStrip() 16245-16250 · xLabels() 16251-18890 · dwHit() 18891-18891 · dwLine() 18892-19511 · start() 19512-19529
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -16414,6 +16414,68 @@ INPUT2["b1-2"].l2={ who:"Physiotherapist",
   ["I can understand and explain rules: have to, must, mustn't.", "Eu sei entender e explicar regras: have to, must, mustn't."],
   ["I can say what is not necessary with don't have to.", "Eu sei dizer o que não é necessário com don't have to."],
   ["I can give health advice with should and shouldn't.", "Eu sei dar conselhos de saúde com should e shouldn't."]]};
+/* ALU-b1-2-01 (29/11) · b1-2: Lesson 3 (Use it: primeiro dia num emprego de férias na sorveteria — regras com have to / don't have to / mustn't / should, had to no passado, e escrever as regras para um colega novo) */
+INPUT2["b1-2"].l3={ who:"Manager",
+ name:"Jo",
+ sit:{"t": "Rules at a new job", "en": "It's your first day at a summer job in an ice-cream shop. Jo, the manager, explains the rules.", "pt": "É seu primeiro dia num emprego de férias numa sorveteria. A Jo, a gerente, explica as regras."},
+ warmDone:["Warm-up: you remembered Lessons 1 and 2", "Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["In Lesson 2, why did the patient go to the physiotherapist?", ["Because of an ankle injury.", "Because of a sore throat.", "To buy new shoes."], "recall", "A football injury: “How's the ankle today?”"],
+  ["Mark: “You ___ play football for three weeks.” (It's not allowed.)", ["mustn't", "don't have to", "shouldn't to"], "recall", "Not allowed → mustn't."],
+  ["Nadia, in Lesson 1: “You ___ see a doctor.” (It isn't necessary.)", ["don't have to", "mustn't", "haven't to"], "recall", "Not necessary → don't have to."],
+  ["Which is right?", ["She has to come back on Thursday.", "She have to come back on Thursday.", "She must to come back on Thursday."], "recall", "she → has to; must has no to."]],
+ conv:[
+  ["them", "Hi! It's your first day, right? Don't worry, it's easy.", "Oi! É seu primeiro dia, né? Não se preocupe, é fácil."],
+  ["me", "Thanks! I'm a bit nervous. **What do I have to do** first?", "Valeu! Bate um nervoso. O que eu tenho que fazer primeiro?"],
+  ["them", "First, you **have to wash** your hands and put on this cap.", "Primeiro, você tem que lavar as mãos e colocar esta touca."],
+  ["me", "OK. **Do I have to wear** a uniform?", "Tá. Eu tenho que usar uniforme?"],
+  ["them", "Just the T-shirt. You **don't have to wear** black trousers – jeans are fine.", "Só a camiseta. Você não precisa usar calça preta – jeans pode."],
+  ["me", "Great. Can I use my phone at the counter?", "Ótimo. Posso usar o celular no balcão?"],
+  ["them", "No, you **mustn't use** it when there are customers. You can check it on your break.", "Não, você não pode usar quando tiver cliente. Pode olhar no intervalo."],
+  ["me", "**Fair enough.** What about the ice cream? Can I try the flavours?", "Justo. E o sorvete? Posso provar os sabores?"],
+  ["them", "Ha ha, yes, but only one a day! And you **must give** customers a clean spoon every time.", "Haha, pode, mas só um por dia! E você tem que dar uma colher limpa para o cliente toda vez."],
+  ["me", "**Got it.** Any tips for the first week?", "Entendi. Alguma dica para a primeira semana?"],
+  ["them", "You **should smile** a lot and learn the prices. And you **shouldn't fill** the cones too much – they break!", "Você deveria sorrir bastante e aprender os preços. E não deveria encher demais as casquinhas – elas quebram!"],
+  ["me", "Ha ha! OK, careful with the cones. **Do I have to close** the shop tonight?", "Haha! Tá, cuidado com as casquinhas. Eu tenho que fechar a loja hoje?"],
+  ["them", "No, you **don't have to** stay late today. Sam closes on Mondays.", "Não, você não precisa ficar até tarde hoje. O Sam fecha às segundas."],
+  ["me", "Perfect. So: hands, cap, smile… and no phone!", "Perfeito. Então: mãos, touca, sorriso… e nada de celular!"],
+  ["them", "Exactly. You're going to be great!", "Isso aí. Você vai se sair muito bem!"]],
+ convQs:[
+  ["What is Jo doing?", ["Explaining the job to a new employee.", "Selling ice cream to a customer.", "Choosing a uniform for Sam."], "gist", "It's the first day: Jo explains the rules."],
+  ["“You don't have to wear black trousers” means…", ["That item of clothing isn't necessary.", "Black trousers are not allowed.", "You must wear jeans."], "paraphrase", "don't have to = not necessary. Jeans are fine, but you can wear black trousers too."],
+  ["When is it OK to look at messages?", ["Only during a pause, not while serving.", "When there are customers at the counter.", "At the end of the first week."], "inference", "“You can check it on your break.”"],
+  ["How does the speaker feel at the start?", ["A little worried about this new work.", "Bored with the ice cream.", "Angry about the cap."], "feeling", "“I'm a bit nervous.”"],
+  ["True, false or not given: the speaker has to close the shop tonight.", ["False – a colleague does it.", "True – Jo says the shop closes late.", "Not given – the shop doesn't close on Mondays."], "tfng", "“You don't have to stay late today. Sam closes on Mondays.”"]],
+ nu:{t:"Had to / didn't have to: rules in the past",use:"For rules in the past, use had to (it was necessary) and didn't have to (it wasn't necessary). Must has no past form: use had to.",
+  pt:"Para regras no passado, use had to (tive / tinha que) e didn't have to (não precisei). Must não tem passado: use had to. Na pergunta: Did you have to…? (have, não had, depois de did).",
+  form:[["necessary","I had to wear a uniform at my last job."],["not necessary","We didn't have to work on Sundays."],["question","Did you have to work at the weekend? — Yes, I did."],["must → had to","Now: I must finish this. Yesterday: I had to finish it (not I musted)."]],
+  ex:["At my old school, we had to wear a uniform.","She didn't have to pay for the course.","Did you have to work late yesterday?"],bad:["I must to work yesterday.","I had to work yesterday."],
+  warn:["After did / didn't, use **have to** (not had to): We **didn't have to** pay. · **Did** you **have to** wait?"]},
+ nuLabel:"Same rules, new situation",
+ prodStep:"Your turn: rules for a new colleague",
+ prodTitle:["Write the rules for a new colleague", "Escreva as regras para um colega novo"],
+ prodIntro:["A new person starts at your work or school tomorrow. Write 3 short notes for them.", "Uma pessoa nova começa amanhã no seu trabalho ou escola. Escreva 3 recados curtos para ela."],
+ prodDone:["Real task: rules for a new colleague", "Tarefa real: regras para um colega novo"],
+ prod:[
+  ["Something necessary and something not necessary (have to / don't have to)", "Algo necessário e algo que não é (have to / don't have to)", "You have to arrive at eight, but you don't have to wear a uniform."],
+  ["Something not allowed (mustn't) and a tip (should)", "Algo proibido (mustn't) e uma dica (should)", "You mustn't eat at the counter. You should bring a water bottle."],
+  ["A rule at an old job or school (had to / didn't have to)", "Uma regra de um emprego ou escola antiga (had to / didn't have to)", "At my old school, we had to wear a uniform, but we didn't have to study on Saturdays."]],
+ checks:[
+  ["\\b(should|shouldn't|must|mustn't)\\s+to\\b", "No to after should / must: You should rest.", "Sem to depois de should / must: You should rest."],
+  ["\\b(he|she|it|my \\w+)\\s+(have|don't have)\\s+to\\b", "He / she → has to / doesn't have to.", "He / she → has to / doesn't have to."],
+  ["\\b(i|you|we|they)\\s+has\\s+to\\b", "I / you / we / they → have to.", "I / you / we / they → have to."],
+  ["\\bmusted\\b|\\bmust\\b[^.!?]*\\b(yesterday|last (week|year|month|summer))\\b|\\b(yesterday|last (week|year|month|summer))\\b[^.!?]*\\bmust\\b", "Must has no past: use had to (I had to work yesterday).", "Must não tem passado: use had to (I had to work yesterday)."],
+  ["\\b(didn't|did not|did (i|you|we|they|he|she))\\s+had\\s+to\\b", "After did / didn't: have to (We didn't have to pay).", "Depois de did / didn't: have to (We didn't have to pay)."]],
+ prac:[
+  ["Last summer I ___ work every Saturday.", ["had to", "must", "have to"], "grammar", "Past → had to."],
+  ["We ___ wear a uniform at my old school. We wore our normal clothes.", ["didn't have to", "mustn't", "hadn't to"], "grammar", "Not necessary in the past → didn't have to."],
+  ["You ___ touch the ice cream with your hands. Use the spoon!", ["mustn't", "don't have to", "didn't have to"], "grammar", "Not allowed → mustn't."],
+  ["___ you have to work late yesterday?", ["Did", "Do", "Had"], "grammar", "Past question: Did you have to…?"],
+  ["You look tired. You ___ take a break.", ["should", "must to", "have"], "grammar", "Advice → should + verb."]],
+ cans:[
+  ["I can understand the rules on my first day at a new job.", "Eu sei entender as regras no primeiro dia de um emprego novo."],
+  ["I can write rules for a new colleague with have to, mustn't and should.", "Eu sei escrever regras para um colega novo com have to, mustn't e should."],
+  ["I can talk about rules in the past with had to / didn't have to.", "Eu sei falar de regras no passado com had to / didn't have to."]]};
 /* LUISA-33 (29/11) · b1-3 What if…: Lesson 2 (Remember it: acampamento com o Max, zero conditional e time words) + Lesson 3 (Use it: conselho para a colega Sara sobre comprar carro) */
 INPUT2["b1-3"].l2={ who:"Friend",
  name:"Max",
