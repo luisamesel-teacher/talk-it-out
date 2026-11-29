@@ -7128,7 +7128,7 @@ var KWT=[
 ["I don't think we should postpone the meeting.","PUT","I don't think the meeting","off.",["should be put"],["puts","be postponed","is"],"Passive with a modal: should be put off.","c1-4"],
 ["My opinion is that the plan will fail.","VIEW","In","the plan will fail.",["my view,","my view"],["the","I","opinion"],"In my view = I think (formal).","c1-4"],
 ["Everyone knows that sleep is important.","DENYING","There","that sleep is important.",["is no denying"],["isn't","to deny","denies"],"There is no denying that…","c1-4"]];
-function kwtFor(m){var id=m&&m.id||"";var a=KWT.filter(function(r){return r[7]===id});return a.length>=5?a:KWT.slice()}
+function kwtFor(m){var id=m&&m.id||"";var a=KWT.filter(function(r){return r[7]===id});if(a.length>=6)return a;if(a.length>=3)return a.concat(shuffle(KWT.filter(function(r){return a.indexOf(r)<0})).slice(0,6-a.length));return KWT.slice()}
 
 /* ---------- 5. Inversion bank ----------
    [normal sentence, opener (auxiliary or adverb+auxiliary), tiles of the middle in order, end, wrong openers, explanation] */
@@ -7169,7 +7169,7 @@ function wlift(m){
       ans.appendChild(h("p",{class:"hint"},"Type the formal word (base form). Clue: "+hint+" · "+r[1].length+" letters"));ans.appendChild(inp);
       ans.appendChild(h("button",{class:"btn",onclick:function(){judge(inp.value.trim().toLowerCase())}},"Go up ▲"));setTimeout(function(){try{inp.focus()}catch(e){}},50)}
     score();startT();ui.talk(lvl>=4?"No options now. Type the formal word!":"Which word is the formal version?")}
-  function judge(o,b){if(lock)return;lock=true;stopT();var good=o!=null&&o===r[1];
+  function judge(o,b){if(lock)return;lock=true;stopT();var good=o!=null&&(o===r[1]||(function(){try{var fl=regFill(r),pr=r[2].split("___")[0],po=r[2].split("___")[1].replace(/^[a-z]*/,"");return o===fl.slice(pr.length,fl.length-po.length).toLowerCase()}catch(e){return false}})());
     if(b)b.classList.add(good?"ok":"no");[].forEach.call(ans.querySelectorAll(".opt"),function(x){x.disabled=true;if(x.textContent===r[1])x.classList.add("ok")});
     if(good){ok++;floor(2);setTimeout(function(){floor(3);car.textContent=r[1]},250);ui.talk(pick(["Going up! Very formal.","Ding! Formal floor.","Perfect register."]))}
     else{lives--;floor(1);miss(m,"lift",regGap(r),o||"—",r[1],r[3]);ui.talk("The formal word is "+r[1]+".")}
@@ -7181,7 +7181,7 @@ function wlift(m){
 }
 GAMES.lift=wlift;GICONS.lift="🛗";GLIST.push("lift");
 HOW.lift=function(l){var a=[["🛗","An everyday word is on the ground floor. Take it up to the FORMAL floor."],["📝","Read the formal sentence. Which word fits?"],["💡","After each word, learn how it is used: purchase a ticket (not purchase for)."],["❤️","3 hearts. Upgrade 6 of 8 words to win."]];
-  if(l>=4)a.splice(1,1,["⌨️","Level "+l+": no options. Type the formal word (you see the first letter)."]);if(l===5)a.push(["⏱","20 seconds per word."]);return a};
+  if(l>=4)a.splice(1,1,["⌨️","Level "+l+": no options. Type the formal word (you see the first letter)."]);if(l>=3)a.push(["⏱",[0,0,0,25,30,20][l]+" seconds per word."]);return a};
 COACH.lift=[[".lshaft","The lift starts on the EVERYDAY floor. Your job: take the word up to FORMAL."],[".ltask","Read the formal sentence. The gap needs the formal word."]];
 Object.assign(T.en,{lift:"Register Lift",liftD:"Upgrade everyday words to formal English, from the ground floor to the top."});
 Object.assign(T.pt,{lift:"Register Lift",liftD:"Leve palavras do dia a dia ao inglês formal, do térreo ao último andar."});
@@ -7189,7 +7189,7 @@ Object.assign(T.pt,{lift:"Register Lift",liftD:"Leve palavras do dia a dia ao in
 /* ---------- 7. GAME: Key Word Squeeze (Cambridge Part 4) ---------- */
 function wkwt(m){
   var ui=arcade(m,"kwt"),lvl=lvOf(m,"kwt"),my=tok,_tm=gTimer(ui,m,"kwt",lvl);
-  var ROUNDS=6,NEED=[0,3,4,4,5,5][lvl],XTRA=[0,1,2,3,4,4][lvl],SEC=[0,0,0,0,90,60][lvl],pool=shuffle(kwtFor(m)).slice(0,ROUNDS),ri=0,pts=0,it=null,built=[],lock=false,tmr=null,left=0;
+  var ROUNDS=6,NEED=[0,3,4,4,5,5][lvl],XTRA=[0,1,2,3,4,4][lvl],SEC=[0,0,0,0,90,60][lvl],pool=shuffle(kwtFor(m)).slice(0,ROUNDS),ri=0,pts=0,it=null,built=[],lock=false,tmr=null,left=0;ROUNDS=pool.length;
   var task=h("div",{class:"kwtask"}),line=h("div",{class:"kwline"}),bank=h("div",{class:"kwbank"}),cnt=h("p",{class:"kwcnt"}),after=h("div",{class:"lafter"}),tim=h("div",{class:"mvtime"});
   var ctr=h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){if(lock||!built.length)return;built.pop();used.pop();draw()}},"⌫ Undo"),h("button",{class:"btn shoot",onclick:function(){check()}},"✓ Check"));
   ui.stage.appendChild(h("div",{class:"kwstage"},task,tim,line,cnt,bank,ctr,after));
@@ -7226,7 +7226,8 @@ Object.assign(T.pt,{kwt:"Key Word Squeeze",kwtD:"Parte 4 do Cambridge: reescreva
 /* ---------- 8. GAME: Inversion Switch ---------- */
 function winv(m){
   var ui=arcade(m,"inv"),lvl=lvOf(m,"inv"),my=tok,_tm=gTimer(ui,m,"inv",lvl);
-  var ROUNDS=8,NEED=[0,5,6,6,7,7][lvl],pool=shuffle(INV.filter(function(x,i){return lvl<=2?i<4||i===4||i===6:true})).slice(0,ROUNDS),ri=0,pts=0,it=null,step=0,built=[],lock=false,errs=0,T0=[];
+  var ROUNDS=8,NEED=[0,4,5,6,7,7][lvl],pool=shuffle(INV.filter(function(x,i){return lvl<=2?i<4||i===4||i===6:true})).slice(0,ROUNDS),ri=0,pts=0,it=null,step=0,built=[],lock=false,errs=0,T0=[];
+  ROUNDS=pool.length;
   var task=h("div",{class:"kwtask"}),line=h("div",{class:"kwline"}),opts=h("div",{class:"mvopts"}),bank=h("div",{class:"kwbank"}),after=h("div",{class:"lafter"});
   ui.stage.appendChild(h("div",{class:"kwstage"},task,line,opts,bank,after));
   function score(){ui.board([faceEl()," "+t("you")],pts+" / "+ROUNDS,[t("level")+" "+lvl,"Sentence "+Math.min(ri+1,ROUNDS)+" / "+ROUNDS],"🎯 Goal",NEED+" right")}
@@ -7249,7 +7250,7 @@ function winv(m){
   score();ui.ready(function(){if(my===tok)round()});
 }
 GAMES.inv=winv;GICONS.inv="🔄";GLIST.push("inv");
-HOW.inv=function(l){return [["🔄","Read the normal sentence. Make it formal with inversion."],["1️⃣","First choose how the sentence starts: the auxiliary (Had, Should, Were) or the adverb + auxiliary (Never have…)."],["2️⃣","Then tap the rest of the words in order."],["🎯","A sentence with no mistakes = 1 point. Get "+[0,5,6,6,7,7][l]+" of 8."]].concat(l>=3?[["⚠️","One tile is a trap: a wrong verb form."]]:[])};
+HOW.inv=function(l){return [["🔄","Read the normal sentence. Make it formal with inversion."],["1️⃣","First choose how the sentence starts: the auxiliary (Had, Should, Were) or the adverb + auxiliary (Never have…)."],["2️⃣","Then tap the rest of the words in order."],["🎯","A sentence with no mistakes = 1 point. Get "+[0,4,5,6,7,7][l]+" of "+(l<=2?6:8)+"."]].concat(l>=3?[["⚠️","One tile is a trap: a wrong verb form."]]:[])};
 COACH.inv=[[".kwtask","Read the normal sentence."],[".mvopts","Choose the formal opening: auxiliary before the subject."]];
 Object.assign(T.en,{inv:"Inversion Switch",invD:"Make sentences formal: Had I known… · Never have I… · Not only does…"});
 Object.assign(T.pt,{inv:"Inversion Switch",invD:"Deixe frases formais com inversão: Had I known… · Never have I…"});
