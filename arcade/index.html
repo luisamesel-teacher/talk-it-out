@@ -79,10 +79,10 @@ goalOk() 13879-13879 · goalMine() 13880-13880 · goalsPage() 13881-13890 · goa
 LSPART 13911-13911 · LSKIND 13912-13912 · lsTgt() 13913-13913 · lsPlain() 13914-13914 · lsSteps() 13915-13924 · lsMem() 13925-13925 · lsSave() 13926-13926 · lesson() 13927-13929
 lsExit() 13930-13930 · lsTop() 13931-13934 · lsNeed() 13935-13935 · lsGo() 13936-13936 · lsDots() 13937-13941 · lsFoot() 13942-13946 · lsRefresh() 13947-13947 · lsRun() 13948-13952
 lsShow() 13953-13957 · lsDecorate() 13958-13962 · lsActDone() 13963-13965 · lsSit() 13966-13969 · lsConv() 13970-13970 · lsText() 13971-13973 · LSTYPE 13974-13974 · lsKey() 13975-13975
-lsQ() 13976-13983 · lsGr() 13984-13990 · lsExp() 13991-13999 · lsChecklist() 14000-14012 · lsEnd() 14013-14742 · lsK() 14743-14743 · lsD() 14744-14744 · lsCount() 14745-14745
-lsFinN() 14746-14746 · lsNextN() 14747-14747 · lsSoonN() 14748-14748 · lsSoonTx() 14749-14749 · lsL1Fin() 14750-14750 · lsL2Soon() 14751-14751 · lessonN() 14752-14752 · lesson2() 14753-14753
-lsSteps2() 14754-14761 · lsNuList() 14762-14762 · lsNu() 14763-14763 · lsProdCheck() 14764-14794 · lsProd() 14795-14802 · lsEnd2() 14803-15048 · DWN 15049-15067 · DWNL 15068-15068
-dwBox() 15069-15071 · dwIdx() 15072-15072 · dwHit() 15073-15073 · dwLine() 15074-15417 · start() 15418-15428
+lsQ() 13976-13983 · lsGr() 13984-13990 · lsExp() 13991-13999 · lsChecklist() 14000-14012 · lsEnd() 14013-14813 · lsK() 14814-14814 · lsD() 14815-14815 · lsCount() 14816-14816
+lsFinN() 14817-14817 · lsNextN() 14818-14818 · lsSoonN() 14819-14819 · lsSoonTx() 14820-14820 · lsL1Fin() 14821-14821 · lsL2Soon() 14822-14822 · lessonN() 14823-14823 · lesson2() 14824-14824
+lsSteps2() 14825-14832 · lsNuList() 14833-14833 · lsNu() 14834-14834 · lsProdCheck() 14835-14865 · lsProd() 14866-14873 · lsEnd2() 14874-15119 · DWN 15120-15138 · DWNL 15139-15139
+dwBox() 15140-15142 · dwIdx() 15143-15143 · dwHit() 15144-15144 · dwLine() 15145-15488 · start() 15489-15499
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -14740,6 +14740,77 @@ INPUT2["a1-4"].l3={who:"Bakery",name:"Mike",
   ["“Anything else?” means…",["Mais alguma coisa?","Tudo bem?","É só isso?"],"vocab","Anything else? = Mais alguma coisa?"],
   ["Can I pick it up ___ ten?",["at","in","on"],"grammar","Hora → at."]],
  cans:["I can order food on the phone.","I can ask for things politely: I'd like… / Can I have…?","I can ask the price."]};
+/* LUISA-33 a1-5 (Lesson 2/3) */
+INPUT2["a1-5"].l2={who:"Friend",name:"Lucas",
+ sit:{t:"Photo messages",en:"Lucas is on holiday. He sends you photos and you talk about them.",pt:"O Lucas está de férias. Ele manda fotos e vocês conversam sobre elas."},
+ warm:[
+  ["Lesson 1: What is Ana doing on the video call?",["She's cooking dinner.","She's watching football.","She's sitting on the sofa."],"recall","Ela está fazendo o jantar: I'm cooking dinner."],
+  ["Lesson 1: “He always ___ football on Fridays.”",["watches","is watching","watch"],"recall","Rotina (always) → present simple: he watches."],
+  ["Lesson 1: “Tell ___ I say hi.” (o irmão)",["him","he","his"],"recall","Depois do verbo, use o pronome objeto: tell him."],
+  ["Right now: “I ___ pasta.”",["'m making","make","making"],"recall","Agora → am/is/are + -ing: I'm making."]],
+ conv:[
+  ["them","Hi Ana! Look at this photo. **I'm sitting** on the beach!","Oi, Ana! Olha essa foto. Estou sentado na praia!"],
+  ["me","Wow! Who's the girl? **Is she swimming**?","Uau! Quem é a menina? Ela está nadando?"],
+  ["them","Yes, **she is**. That's my sister. **She swims** every day here.","Sim. É a minha irmã. Ela nada todo dia aqui."],
+  ["me","Nice! And who **are** those men? **Are they playing** volleyball?","Legal! E quem são aqueles homens? Estão jogando vôlei?"],
+  ["them","No, **they aren't**. **They're watching** a game. Look, here's another photo.","Não. Estão assistindo a um jogo. Olha, outra foto."],
+  ["me","Ha ha! **Are you eating** ice cream?","Haha! Você está tomando sorvete?"],
+  ["them","Yes, **I am**! **I usually** don't eat sugar, but **I'm on holiday**!","Sim! Normalmente eu não como doce, mas estou de férias!"],
+  ["me","Good for you! Send **me** more photos!","Faz bem! Me manda mais fotos!"],
+  ["them","Sure! Say hi to your brother. **Is he** at home?","Claro! Diz oi pro seu irmão. Ele está em casa?"],
+  ["me","No, **he's working** today. **I can** tell **him** later.","Não, ele está trabalhando hoje. Posso falar para ele depois."]],
+ convQs:[
+  ["What is Lucas doing?",["Sharing holiday photos with Ana.","Working at the beach.","Playing volleyball with friends."],"gist","Ele manda fotos das férias e conversa sobre elas."],
+  ["Lucas eats ice cream every day.",["The text doesn't say","True","False"],"tfng","Ele diz que normalmente não come doce; não diz que toma sorvete todo dia."],
+  ["How does Lucas probably feel?",["Relaxed and happy.","Tired and bored.","Worried about work."],"inference","Ele está na praia, de férias, tomando sorvete."]],
+ nu:{t:"Questions and short answers: Are you…-ing?",use:"In present continuous questions, am / is / are comes first. Short answers use only be.",
+  pt:"Na pergunta, am/is/are vem antes do sujeito: Are you eating? Is she swimming? Na resposta curta, use só o be: Yes, I am / No, they aren't (sem repetir o -ing).",
+  form:[["?","Are you working? · Is she swimming? · Are they playing?"],["Yes","Yes, I am. · Yes, she is. · Yes, they are."],["No","No, I'm not. · No, she isn't. · No, they aren't."]],
+  ex:["Is your brother working today? — Yes, he is.","Are they playing volleyball? — No, they aren't.","What are you doing? — I'm reading."],
+  bad:[["You are eating ice cream?","Are you eating ice cream?"],["Yes, I'm eating.","Yes, I am."],["Is she swim?","Is she swimming?"]]},
+ prod:[
+  ["What you are doing right now","O que você está fazendo agora","I'm studying English."],
+  ["What someone in your family is doing now","O que alguém da sua família está fazendo agora","My mother is working."],
+  ["Something you usually do but aren't doing today","Algo que você costuma fazer mas não hoje","I usually go to the gym, but today I'm resting."]],
+ prac:[
+  ["___ she swimming? — Yes, she is.",["Is","Does","Are"],"grammar","she → Is she…-ing?"],
+  ["Are they playing? — No, ___.",["they aren't","they don't","they not"],"grammar","Resposta curta com be: No, they aren't."],
+  ["He usually ___ at home, but today he's working.",["stays","is staying","stay"],"grammar","Rotina (usually) → present simple: stays."],
+  ["Send ___ the photos, please!",["me","I","my"],"grammar","Depois do verbo → me."],
+  ["What ___ you doing?",["are","do","is"],"grammar","What are you doing?"]],
+ cans:["I can ask and answer Are you…-ing? questions.","I can describe what people are doing in a photo.","I can compare a routine with right now."]};
+INPUT2["a1-5"].l3={who:"Friend",name:"Maya",
+ sit:{t:"Sorry, I'm busy!",en:"Your friend Maya calls you. She wants to go to the cinema, but you are busy right now.",pt:"Sua amiga Maya te liga. Ela quer ir ao cinema, mas agora você está ocupado(a)."},
+ warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lessons 1 and 2","Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["Lesson 1: “What ___ you doing?”",["are","do","is"],"recall","What are you doing?"],
+  ["Lesson 2: Lucas's sister ___ every day.",["swims","is swimming","swim"],"recall","Todo dia (rotina) → present simple: she swims."],
+  ["Lesson 2: “Are you eating ice cream?” — “Yes, ___.”",["I am","I'm","I eat"],"recall","Resposta curta: Yes, I am."]],
+ conv:[
+  ["them","Hi Ana! **Are you** free? Let's go to the cinema!","Oi, Ana! Você está livre? Vamos ao cinema!"],
+  ["me","Sorry, Maya, **I'm working** right now.","Desculpa, Maya, estou trabalhando agora."],
+  ["them","Oh! But it's Saturday!","Ué! Mas é sábado!"],
+  ["me","I know. **I usually** don't **work** on Saturdays, but **we're finishing** a big project.","Eu sei. Normalmente não trabalho aos sábados, mas estamos terminando um projeto grande."],
+  ["them","OK. What time **do you finish**?","Tá. Que horas você termina?"],
+  ["me","At six. **Can we** go at eight?","Às seis. Podemos ir às oito?"],
+  ["them","Perfect! Call **me** later.","Perfeito! Me liga mais tarde."],
+  ["me","Great. See you!","Ótimo. Até mais!"]],
+ convQs:[
+  ["Why can't Ana go now?",["She's busy with work.","She doesn't like films.","She's at the cinema."],"gist","Ela está trabalhando agora."],
+  ["Is this Saturday a normal day for Ana?",["No, her weekends are normally free.","Yes, she always works at the weekend.","Yes, she goes to the cinema every Saturday."],"inference","Ela diz que normalmente não trabalha aos sábados."]],
+ nuLabel:"Useful expressions",nuEyebrow:["Useful expressions","Expressões úteis"],nu:{t:"Useful expressions: saying no to an invitation",use:"Use these phrases to say you are busy now and suggest another time.",pt:"Frases para dizer que está ocupado(a) agora e sugerir outro horário.",form:[["Now","Sorry, I'm working right now."],["Usually","I usually go to the park on Sundays."],["Another time","Can we go at five? · Maybe later!"]],ex:["Sorry, I'm studying right now.","I usually go to the park on Sundays.","Can we go at five?"],bad:[["I working now.","I'm working now."],["I'm usually going on Sundays.","I usually go on Sundays."],["Sorry, I busy.","Sorry, I'm busy."]]},
+ prodStep:"Your turn: Answer an invitation",prodTitle:["Answer an invitation","Responda um convite"],prodIntro:["A friend writes: “Let's go to the park now!” You can't go now. Write 3 short messages.","Um amigo escreve: “Let's go to the park now!” Você não pode ir agora. Escreva 3 mensagens curtas."],prodDone:["Real task: answer an invitation","Tarefa real: responda um convite"],prodUnit:["messages","mensagens"],
+ prod:[
+  ["Say what you are doing right now","Diga o que você está fazendo agora","Sorry, I'm studying right now."],
+  ["Say what you usually do","Diga o que você costuma fazer","I usually go to the park on Sundays."],
+  ["Suggest another time","Sugira outro horário","Can we go at five?"]],
+ prac:[
+  ["Sorry, I ___ right now.",["'m working","work","working"],"grammar","Agora → I'm working."],
+  ["I usually ___ on Saturdays.",["don't work","am not working","not work"],"grammar","Rotina → present simple: I don't work."],
+  ["What time ___ you finish?",["do","are","is"],"grammar","Rotina → do you finish?"],
+  ["Please call ___ later. (a Maya)",["her","she","hers"],"grammar","Depois do verbo → her."],
+  ["“Let's go!” means…",["Vamos!","Deixa eu ir!","Vai!"],"vocab","Let's = vamos (convite)."]],
+ cans:["I can say I'm busy and what I'm doing.","I can compare my routine with today.","I can suggest another time."]};
 function lsK(m){return m&&m.l2?m.id+"#"+(m.ln||2):m.id}
 function lsD(m){return INPUT2[m.id]["l"+(m.ln||2)]}
 function lsCount(id){var I=INPUT2[id];if(!I)return 0;var n=1;while(I["l"+(n+1)])n++;return n}
