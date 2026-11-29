@@ -6897,7 +6897,7 @@ ins("b1-5",{id:"b1-6",lv:"B1",t:"Small talk",g:"Question tags · prepositional p
  match:[["☔","rain"],["🚏","bus stop"],["⏰","on time"],["🎲","by chance"],["🚶","on foot"],["🏷️","on sale"]],
  speed:[["You're tired, aren't you?",1],["He likes pizza, isn't he?",0,"He likes pizza, doesn't he?"],["Let's go, shall we?",1],["I did it in purpose.",0,"I did it on purpose."],["Nobody called, did they?",1],["They can't come, can't they?",0,"They can't come, can they?"],["I go to school on foot.",1],["At the end, we won the game.",0,"In the end, we won the game."]]});
 M.push({id:"b2-1",lv:"B2",t:"Famous lives",g:"Non-defining relative clauses · whose · , which",v:"Biographies & achievements",
- sit:{t:"A class presentation",who:"Classmate",en:"You and a classmate are preparing a presentation about a famous Brazilian inventor.",pt:"Você e um colega estão preparando uma apresentação sobre um inventor brasileiro famoso.",
+ sit:{t:"A class presentation",who:"Classmate",en:"You and a classmate are preparing a presentation about a famous Brazilian.",pt:"Você e um colega estão preparando uma apresentação sobre um brasileiro famoso.",
  turns:[
   ["So who are we presenting? Santos Dumont?",["Yes. Santos Dumont, who was born in Minas Gerais, flew one of the first planes.","Yes. Santos Dumont that was born in Minas Gerais flew one of the first planes.","Yes. Santos Dumont, that was born in Minas Gerais, flew one of the first planes."],"Extra information → commas + who. Never that."],
   ["Didn't he live in France?",["He did. Paris, where he spent most of his life, loved him.","He did. Paris where he spent most of his life loved him.","He did. Paris, which he spent most of his life, loved him."],"A place → where, between commas."],
@@ -12770,7 +12770,7 @@ var SITX={
 function sitMark(s,id){var B=(SITX[id]&&SITX[id].b)||[],out=[],i=0;while(i<s.length){var best=null,bi=-1;B.forEach(function(p){var j=s.indexOf(p,i);if(j>=0&&(bi<0||j<bi||(j===bi&&p.length>best.length))){bi=j;best=p}});if(bi<0){out.push(s.slice(i));break}if(bi>i)out.push(s.slice(i,bi));out.push(h("b",{class:"tgt"},best));i=bi+best.length}return out}
 function sitRead(m){var X=SITX[m.id]||{},P=X.pt||[],L=m.lv,lvN=["A1","A2","B1","B2","C1"].indexOf(L);
   /* LUISA-29: o aluno é sempre "You"; tradução por nível: A1/A2 ao tocar (A1 já aberta com a ajuda PT ligada), B1–B2 só pelo botão, C1 sem tradução */
-  var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id]&&(m.l2?lsD(m):INPUT2[m.id]),hasPt=(I2?I2.conv.some(function(c){return !!c[2]}):P.length>0)&&lvN!==4,tap=hasPt&&lvN<=1,show=hasPt&&L==="A1"&&S.lang==="pt",who=(m.sit&&m.sit.who)||"Robot",items=[];
+  var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id]&&(m.l2?lsD(m):INPUT2[m.id]),hasPt=(I2?I2.conv.some(function(c){return !!c[2]}):P.length>0)&&lvN!==4,tap=hasPt&&lvN<=1,show=hasPt&&L==="A1"&&S.lang==="pt",who=(m.sit&&m.sit.who)||(I2&&I2.who)||"Robot",items=[];
   var list=h("div",{class:"uxchat",role:"list"});
   function bubble(me,name,en,pt,mk){
     var ptp=hasPt&&pt?h("p",{class:"uxpt",lang:"pt",hidden:!show},pt):null;
@@ -14634,9 +14634,9 @@ function lsGr(m,s,b){var p=s.p,A1=supMode(m)!=="en",form=h("dl",{class:"lsn-form
     p.ex&&p.ex.length?h("ul",{class:"lsn-ex"},p.ex.slice(0,3).map(function(x){return h("li",null,x)})):null,bad.length?bd:null,(window.DWN&&DWN[m.id]&&GR[m.id]&&GR[m.id].pts[dwIdx(m.id)]===p)?dwBox(DWN[m.id],m):null,window.USUK?ukNotes(m.id,p).map(function(n){return dwBox(n,m)}):null))}
 function lsExp(m,s,b){var L=(EXP[m.id]||[]).map(function(x){var p=x.split("|");return {k:p[0],e:p[1],d:p[2],pt:p[3],ex:p[4]}}),lvN=["A1","A2","B1","B2","C1"].indexOf(m.lv),showPt=lvN<=1;
   var list=h("div",{class:"lsn-exps",hidden:!LS.expOpen});
-  L.forEach(function(x){var pt=x.pt?h("small",{class:"lsn-pt",lang:"pt",hidden:!showPt},"🇧🇷 "+x.pt):null;
+  L.forEach(function(x){var pt=x.pt&&lvN<4?h("small",{class:"lsn-pt",lang:"pt",hidden:!showPt},"🇧🇷 "+x.pt):null;
     list.appendChild(h("div",{class:"lsn-exp"},h("div",{class:"lsn-exph"},h("b",null,x.e),h("button",{type:"button",class:"spk","aria-label":"Listen: "+x.e,onclick:function(){try{sayIt(x.e)}catch(e){}}},"🔊")),
-      h("p",null,x.d),pt,x.ex?h("p",{class:"lsn-expex"},"“"+x.ex+"”"):null,!showPt&&x.pt?h("button",{type:"button",class:"link",onclick:function(ev){pt.hidden=!pt.hidden;ev.currentTarget.textContent=pt.hidden?"🇧🇷 PT":"🇬🇧 English only"}},"🇧🇷 PT"):null))});
+      h("p",null,x.d),pt,x.ex?h("p",{class:"lsn-expex"},"“"+x.ex+"”"):null,!showPt&&pt?h("button",{type:"button",class:"link",onclick:function(ev){pt.hidden=!pt.hidden;ev.currentTarget.textContent=pt.hidden?"🇧🇷 PT":"🇬🇧 English only"}},"🇧🇷 PT"):null))});
   var ask=h("div",{class:"lsn-end",hidden:!!LS.expOpen},h("button",{type:"button",class:"btn",onclick:function(){LS.expOpen=true;ask.hidden=true;list.hidden=false;lsMem(m.id).exp=true;save()}},tx("Yes, show me","Sim, quero ver")),
     h("button",{type:"button",class:"btn ghost",onclick:function(){lsGo(LS.i+1)}},tx("Skip ▸","Pular ▸")));
   b.appendChild(h("div",{class:"lsn-card glow"},h("span",{class:"lsn-eyebrow"},"✨ "+tx("Optional","Opcional")),h("h2",{class:"lsn-h"},"Want to learn new expressions?"),
@@ -15782,8 +15782,8 @@ var DWN={
 };
 var DWNL={dw:["😌","Don't worry too much"],hear:["👂","You might hear…"],even:["🙃","Even native speakers…"],uk:["🇬🇧🇺🇸","UK or US?"]};
 function dwBox(n,m){var L=DWNL[n.k],lv=m&&m.lv,pt=h("p",{lang:"pt",class:"dwpt",hidden:!(lv==="A1"||lv==="A2")},"🇧🇷 "+n.ptx);
-  var tg=lv==="A1"||lv==="A2"?null:h("button",{type:"button",class:"link dwtg",onclick:function(ev){pt.hidden=!pt.hidden;ev.currentTarget.textContent=pt.hidden?"🇧🇷 PT":"🇬🇧 English only"}},"🇧🇷 PT");
-  return h("div",{class:"dwnote dw-"+n.k,role:"note"},h("span",{class:"dwi","aria-hidden":"true"},L[0]),h("div",null,h("b",{class:"dwt"},L[1]),h("p",null,n.en),pt,tg))}
+  var tg=lv==="A1"||lv==="A2"||lv==="C1"?null:h("button",{type:"button",class:"link dwtg",onclick:function(ev){pt.hidden=!pt.hidden;ev.currentTarget.textContent=pt.hidden?"🇧🇷 PT":"🇬🇧 English only"}},"🇧🇷 PT");
+  return h("div",{class:"dwnote dw-"+n.k,role:"note"},h("span",{class:"dwi","aria-hidden":"true"},L[0]),h("div",null,h("b",{class:"dwt"},L[1]),h("p",null,n.en),lv==="C1"?null:pt,tg))}
 function dwIdx(id){var n=DWN[id],g=GR[id];if(!n||!g)return -1;for(var i=0;i<g.pts.length;i++)if(n.pt.test(g.pts[i].t))return i;return 0}
 /* LUISA-35 (29/11, ideia da Luisa): curiosidades "UK or US?" (practise × practice, organise × organize, colour × color, chips × fries…), até 2 por módulo, no ponto de gramática ligado (guia e modo aula), no mesmo estilo das notas da LUISA-23. O curso usa a grafia britânica. */
 var USUK={
