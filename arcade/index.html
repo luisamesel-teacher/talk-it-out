@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17280 · dwHit() 17281-17281
-dwLine() 17282-17627 · start() 17628-17638
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17326 · dwHit() 17327-17327
+dwLine() 17328-17673 · start() 17674-17684
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17278,6 +17278,52 @@ INPUT2["renting"].l2={ who:"Flat owner",
   ["I can ask about the rent and what is included.", "Eu sei perguntar sobre o aluguel e o que está incluído."],
   ["I can use on, for and from… to with dates.", "Eu sei usar on, for e from… to com datas."],
   ["I can arrange a time to visit a flat.", "Eu sei marcar um horário para visitar um apartamento."]]};
+/* LUISA-33 (29/11) · bankreg: Lesson 2 opcional — plano de celular numa loja em Toronto; just/already/yet e Could you tell me…? */
+INPUT2["bankreg"].l2={ who:"Phone company assistant",
+ name:"Megan",
+ sit:{"t": "Getting a phone contract", "en": "You've been in Toronto for two weeks. You go to a phone shop to get a monthly contract.", "pt": "Você está em Toronto há duas semanas. Vai a uma loja de telefonia para fazer um plano mensal."},
+ warm:[
+  ["In Lesson 1, why can't the student show a bill?", ["No bills have arrived at the new address so far.", "The bank doesn't accept bills.", "They lost their bills at the airport."], "recall", "“I haven't received any bills yet.”"],
+  ["“I ___ moved to Toronto.” (a short time ago)", ["'ve just", "just have", "'ve yet"], "recall", "just goes between have and the participle."],
+  ["Which question is right?", ["Could you tell me what the letter needs to say?", "Could you tell me what does the letter need to say?", "Could you tell me what needs the letter to say?"], "recall", "Indirect question: normal order, no does."],
+  ["“Do you know ___ there's a monthly fee?”", ["if", "that", "what"], "recall", "Yes/no indirect question → if."]],
+ conv:[
+  ["them", "Hi there! Are you looking for a new phone?", "Oi! Está procurando um celular novo?"],
+  ["me", "Not a phone, a contract. **I've just** arrived from Brazil and I'm using a pay-as-you-go SIM.", "Celular não, um plano. Acabei de chegar do Brasil e estou usando um chip pré-pago."],
+  ["them", "Welcome! **Have** you **opened** a bank account **yet**?", "Bem-vinda! Já abriu conta no banco?"],
+  ["me", "Yes, **I've already** got one. My card arrived yesterday.", "Sim, já tenho. Meu cartão chegou ontem."],
+  ["them", "Perfect, because we need a Canadian card for monthly payments.", "Perfeito, porque precisamos de um cartão canadense para os pagamentos mensais."],
+  ["me", "**Could you tell me how much** the cheapest plan **costs**?", "Você poderia me dizer quanto custa o plano mais barato?"],
+  ["them", "It's 35 dollars a month, with unlimited calls and 20 gigs of data.", "São 35 dólares por mês, com ligações ilimitadas e 20 giga de internet."],
+  ["me", "**Do you know if** I can call Brazil with it?", "Você sabe se dá para ligar para o Brasil com ele?"],
+  ["them", "International calls are extra, but most people use apps for that anyway.", "Ligações internacionais são cobradas à parte, mas a maioria das pessoas usa aplicativo para isso mesmo."],
+  ["me", "True. I **haven't called** my family **yet** this week! OK, I'll take it.", "Verdade. Ainda não liguei para a minha família esta semana! Tá, vou levar."],
+  ["them", "Great. Can I see your ID and your bank card, please?", "Ótimo. Posso ver seu documento e seu cartão do banco, por favor?"],
+  ["me", "Sure, here you go.", "Claro, aqui está."]],
+ convQs:[
+  ["What does the student get at the shop?", ["A monthly mobile plan.", "A new mobile phone.", "A Canadian bank card."], "gist", "“Not a phone, a contract.”"],
+  ["Why is it good news that the bank card has arrived?", ["The shop needs a local card to charge the plan every month.", "The card has free international calls.", "The shop gives a discount for new cards."], "inference", "“We need a Canadian card for monthly payments.”"],
+  ["How does the student feel about calling home?", ["A little guilty – they haven't phoned their family this week.", "Angry about the price of international calls.", "Happy to call every day for free."], "feeling", "“I haven't called my family yet this week!”"]],
+ nuT:"Polite questions: Could you tell me…? Do you know if…?",
+ nuLabel:"Same grammar, new place",
+ prod:[
+  ["Something you've just done or haven't done yet (just / yet)", "Algo que você acabou de fazer ou ainda não fez (just / yet)", "I've just finished work, but I haven't had dinner yet."],
+  ["Something you've already done this week (already)", "Algo que você já fez esta semana (already)", "I've already paid my phone bill this month."],
+  ["A polite question (Could you tell me… / Do you know if…)", "Uma pergunta educada (Could you tell me… / Do you know if…)", "Could you tell me where the post office is?"]],
+ checks:[
+  ["\\b(could you tell me|do you know|can you tell me)\\s+(what|where|when|how much|how|why|who)\\s+(is|are|does|do|did|can)\\s+(the|a|an|my|your|it|he|she|they|this|that)\\b", "Indirect question: normal order. Could you tell me where the post office is?", "Pergunta indireta: ordem normal. Could you tell me where the post office is?"],
+  ["\\b(i|we|they|you)\\s+(just|already)\\s+(have|has)\\b", "just / already go after have: I've just arrived.", "just / already vêm depois do have: I've just arrived."],
+  ["\\byet\\b[^.]*\\b(have|has|'ve)\\s+(just|already)\\b|\\b(have|has|'ve)\\s+yet\\b", "yet goes at the end: I haven't eaten yet.", "yet vai no final: I haven't eaten yet."]],
+ prac:[
+  ["I ___ my bank card. It came this morning!", ["'ve just got", "just have got", "'ve yet got"], "grammar", "have + just + participle."],
+  ["Have you called your family ___?", ["yet", "already", "just"], "grammar", "Questions and negatives → yet at the end."],
+  ["Could you tell me where ___?", ["the station is", "is the station", "does the station"], "grammar", "Indirect question → normal order."],
+  ["Do you know ___ the shop opens on Sunday?", ["if", "that", "does"], "grammar", "Yes/no → if."],
+  ["She ___ paid the rent. She did it on Monday.", ["'s already", "already has", "has yet"], "grammar", "already between has and the participle."]],
+ cans:[
+  ["I can talk about recent news with just, already and yet.", "Eu sei contar novidades com just, already e yet."],
+  ["I can ask polite questions in a shop.", "Eu sei fazer perguntas educadas numa loja."],
+  ["I can get a phone contract.", "Eu sei fazer um plano de celular."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
