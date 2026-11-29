@@ -146,6 +146,8 @@ body.light .srbox,html[data-theme=light] .srbox{background:#fff}
 /* ---- C1: Cambridge tips, register ladder, Register Lift, Key Word Squeeze, Inversion Switch ---- */
 .kitTabs{flex-wrap:wrap}.spkBox{display:grid;gap:10px;margin-top:6px}.spkPart{font-weight:800;font-size:18px;margin:0}.spkQ{font-size:18px;font-weight:600;margin:4px 0}.spkHint,.spkNote{opacity:.8;margin:0}.spkPics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.spkPics figure{margin:0}.spkPics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:rgba(127,127,127,.2)}.spkPics figcaption{font-size:13px;opacity:.8;margin-top:3px}@media(max-width:560px){.spkPics{grid-template-columns:1fr 1fr}}.spkClock{font-size:56px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}.spkClock.low{color:#ff5a6e}.spkBar{height:6px;background:rgba(127,127,127,.25);border-radius:4px;overflow:hidden}.spkBar i{display:block;height:100%;background:#ffd166;transition:width .25s linear}.spkBtns{display:flex;gap:8px;flex-wrap:wrap}.spkOpts{margin:4px 0;padding-left:20px}.spkDots{display:flex;gap:6px}.spkDots span{width:10px;height:10px;border-radius:50%;background:rgba(127,127,127,.35)}.spkDots .d{background:#4cc9f0}.spkDots .n{background:#ffd166}.spkLang{display:grid;gap:8px;margin-top:8px}.spkLangSec p{margin:2px 0 0}.spkSelf{list-style:none;padding:0;margin:0;display:grid;gap:6px}.spkSelf label{display:flex;gap:8px;align-items:flex-start}
 .kitTabs{display:flex;gap:8px;margin:12px 0 8px}.kitTabs .btn.on{background:#ffd166;color:#111;border-color:#ffd166}.kitSec{border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:8px 12px;margin:8px 0}.kitSec summary{cursor:pointer;font-weight:700}.kitPart h4{margin:10px 0 4px}.kitLang{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.kitLang li{display:flex;gap:8px;align-items:center}.kitSay{border:0;background:none;cursor:pointer;font-size:16px;padding:2px}
+.gcoin{display:inline-block;filter:sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.06)}
+.mcq{gap:12px;max-width:760px}.mcq .q{font-size:clamp(20px,3.4vw,26px)}.mcq .opts{gap:8px}.mcq .opt{padding:10px 14px;font-size:17px;min-height:0}.mcq .fbar{padding-top:8px}
 .camtips{display:grid;gap:12px;margin-top:10px}.camcard{padding:14px 16px;border-radius:14px;background:rgba(76,201,240,.08);border:2px solid #4cc9f0}.camcard h3{margin:4px 0 8px}
 .camul{margin:0;padding-left:20px;display:grid;gap:6px}.camul li{line-height:1.45}.camex{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.22)}.camex p{margin:4px 0}.camkey{font-weight:900;letter-spacing:.12em;color:#ffd166}
 .ladder{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}.ladder .lh{font:900 12px var(--label);letter-spacing:.08em;text-transform:uppercase;opacity:.8}.ladder span{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06)}
@@ -3196,7 +3198,7 @@ function writeIt(m){
 
 /* 2 and 6. multiple choice runner, used by the quiz and the checkpoint */
 function mcRun(m,k,items,silent){if(!items||!items.length){go(m.id);return}
-  var sh=shell(m,k),i=0,score=0,review=[],box=h("div",{class:"shell"});
+  var sh=shell(m,k),i=0,score=0,review=[],box=h("div",{class:"shell mcq"});
   sh.body.appendChild(box);
   function show(){
     sh.set(i/items.length);box.innerHTML="";
@@ -3212,7 +3214,7 @@ function mcRun(m,k,items,silent){if(!items||!items.length){go(m.id);return}
         [].forEach.call(opts.children,function(b){b.disabled=true;if(b.textContent===it.ans){b.classList.add("ok");b.textContent="✓ "+it.ans}});
         if(!good){ev.currentTarget.classList.add("no");ev.currentTarget.textContent="✗ "+o}
         fb.appendChild(h("div",{class:"fb "+(good?"ok":"no")},h("b",null,(good?t("right"):t("wrong"))+" "),it.why?supTx(it.why,m):""));
-        fb.appendChild(h("div",{class:"rowend",style:"margin-top:10px"},h("button",{class:"btn",onclick:function(){i++;show()}},(i+1<items.length?t("next"):t("finish"))+" →")));
+        fb.appendChild(h("div",{class:"rowend",style:"margin-top:10px"},h("button",{class:"btn",onclick:function(){i++;show()}},(i+1<items.length?t("next"):t("finish"))+" →")));setTimeout(function(){try{fb.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},30);
       }},o));
     });
   }
@@ -3625,7 +3627,7 @@ function tennis(m,KEY){KEY=KEY||"tennis";var CH=KEY==="tch"||lvOf(m,KEY)>=5;
     phase="ask";
     var qbox=h("div",{class:"shell"}),box=h("div",{class:"card shell"},h("div",{class:"top"},h("h3",null,title),h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},"✕ "+t("quit"))),qbox);
     modal.innerHTML="";modal.appendChild(h("div",{class:"qmodal"},box));
-    cq++;askPanel(qbox,qs[qi++%qs.length],CH?Math.max(4,Math.max(6,13-lvl*1.4)*chF()):Math.max(6,13-lvl*1.4),function(good){modal.innerHTML="";cb(good)});
+    cq++;askPanel(qbox,qs[qi++%qs.length],CH?Math.max(4,[0,20,15,13,10,8][lvl]*chF()):[0,20,15,13,10,8][lvl],function(good){modal.innerHTML="";cb(good)});
   }
   function land(){
     if(Math.abs(rx-ball.x1)>rw/2+12){
@@ -3769,6 +3771,11 @@ function gHold(){if(!GP.on){GP.on=true;GP.at=performance.now()}}
 function gGo(){if(GP.on){GP.acc+=performance.now()-GP.at;GP.on=false}}
 function gClose(){if(GP.ov&&GP.ov.parentNode)GP.ov.parentNode.removeChild(GP.ov);GP.ov=null;if(GP.sb&&GP.sb.parentNode)GP.sb.parentNode.removeChild(GP.sb);GP.sb=null}
 function gFocus(ui,smooth){if(!ui||!ui.stage||!ui.stage.isConnected)return;var bar=document.getElementById("bar"),bh=bar?Math.max(0,bar.getBoundingClientRect().bottom):0,first=ui.sb.style.display==="none"?ui.stage:ui.sb,top=first.getBoundingClientRect().top,bot=ui.stage.getBoundingClientRect().bottom,hh=bot-top,av=window.innerHeight-bh,dy=hh<=av-12?top-bh-(av-hh)/2:top-bh-8;if(Math.abs(dy)<3)return;try{window.scrollTo({top:Math.max(0,window.scrollY+dy),behavior:smooth?"smooth":"auto"})}catch(e){window.scrollTo(0,Math.max(0,window.scrollY+dy))}}
+
+/* 29/11 (Luisa): while a game is on, placar + campo + botões fit on the screen without scrolling. gFocus runs again after the content appears, and a canvas taller than the screen shrinks (text size stays the same). */
+function gFit(ui){if(!ui||!ui.stage||!ui.stage.isConnected)return;var c=ui.stage.querySelector("canvas");if(!c)return;c.style.maxHeight="";var bar=document.getElementById("bar"),bh=bar?Math.max(0,bar.getBoundingClientRect().bottom):0,first=ui.sb.style.display==="none"?ui.stage:ui.sb,hh=ui.stage.getBoundingClientRect().bottom-first.getBoundingClientRect().top,av=window.innerHeight-bh-12,over=hh-av;if(over>0){c.style.maxHeight=Math.max(200,Math.round(c.getBoundingClientRect().height-over))+"px";c.style.width="auto";c.style.maxWidth="100%"}}
+(function(){var _gF=gFocus;gFocus=function(ui,sm){try{gFit(ui)}catch(e){}_gF(ui,sm);[350,1200].forEach(function(ms){setTimeout(function(){if(cur&&cur.ui===ui&&!GP.um){try{gFit(ui)}catch(e){}_gF(ui,true)}},ms)})};
+ var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(cur&&cur.ui&&document.body.getAttribute("data-page")==="game")gFocus(cur.ui,false)},200)})})();
 
 /* ---------- first-play coach: step by step, shown once per game ---------- */
 var COACH={
@@ -11469,6 +11476,27 @@ function c1KitEl(){
   var card=h("div",{class:"card guide notch ty-study camcardwrap kitCard"},h("span",{class:"label"},"🧰 Exam toolkit · C1 Advanced"),h("h3",null,"Tips for every part · useful language · timed Speaking practice"),
     h("button",{class:"btn ghost small",onclick:function(ev){open=!open;body.style.display=open?"block":"none";ev.currentTarget.textContent=open?"Hide the toolkit":"Open the toolkit"}},"Open the toolkit"),body);
   grid.parentNode.insertBefore(card,grid)}})();
+
+/* 29/11 (Luisa): keep the coin emoji style but always gold. iPhones draw 🪙 in silver, so every 🪙 is wrapped in span.gcoin, which a CSS filter tints gold. */
+function goldCoins(root){
+  if(!root)return;
+  if(root.nodeType===3){if(root.nodeValue.indexOf("🪙")>=0&&root.parentNode)gcSwap(root);return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(root.nodeName))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+  while((n=w.nextNode()))if(n.nodeValue.indexOf("🪙")>=0&&!/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(n.parentNode.nodeName))list.push(n);
+  list.forEach(gcSwap);
+}
+function gcSwap(n){
+  if(n.parentNode.classList&&n.parentNode.classList.contains("gcoin"))return;
+  var parts=n.nodeValue.split("\uD83E\uDE99"),f=document.createDocumentFragment();
+  parts.forEach(function(p,i){if(p)f.appendChild(document.createTextNode(p));if(i<parts.length-1){var sp=document.createElement("span");sp.className="gcoin";sp.textContent="\uD83E\uDE99";f.appendChild(sp)}});
+  n.parentNode.replaceChild(f,n);
+}
+(function(){
+  function start(){goldCoins(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")goldCoins(m.target);else m.addedNodes.forEach(goldCoins)})}).observe(document.body,{childList:true,subtree:true,characterData:true});}
+  if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
+})();
 
 /* Quick win cards in the Learn part of their module, after the grammar guide and the robot lab */
 (function(){var mp=modulePage;modulePage=function(m,part){mp(m,part);var L=qwFor(m.id);if(!L.length||window.ONLY_GAMES)return;var p=(S.mpart||{})[m.id]||part||1;if(p!==1)return;
