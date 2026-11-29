@@ -1393,7 +1393,7 @@ body.lsn-on .partnav,body.lsn-on .nextbar,body.lsn-on .stickynext{display:none!i
 .lsn-form dt{font:800 15px/1.4 var(--label);color:var(--track)}
 .lsn-form dd{margin:0;font-size:16px;line-height:1.45}
 .lsn-ex{margin:0;padding-left:18px;display:grid;gap:4px;font-size:17px}
-.lsn-bad{display:grid;gap:6px}
+.lsn-bad{display:grid;gap:6px}.lsn-warn{margin:12px 0 0}.lsn-warn p{margin:4px 0 0;font-size:16px;line-height:1.45}
 .lsn-bad div{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:16px}
 .lsn-bad s{color:var(--bad)}.lsn-bad b{color:var(--good)}
 :root[data-theme="dark"] .lsn-bad b{color:#7cf2c4}
@@ -11509,7 +11509,7 @@ function mNo(m){return M.filter(function(z){return z.lv===m.lv}).indexOf(m)+1}
  G("eatout",{t:"Very or absolutely? Adjective collocations",use:"Normal adjectives go with very: very good, very tasty, very cold. Extreme adjectives already mean very + adjective, so they go with absolutely: absolutely delicious, absolutely awful. Too means more than you want, so it is a problem. To complain politely, make it softer with a bit.",pt:"Adjetivos normais vão com very (very tasty). Adjetivos extremos já significam “muito”, então vão com absolutely (absolutely delicious): very delicious não existe. Too = demais, é um problema: It's too salty. Para reclamar com educação, use a bit: My soup is a bit cold.",
    form:[["very + normal","very tasty · very cold · very good · very big · very bad"],["absolutely + extreme","absolutely delicious · absolutely freezing · absolutely huge · absolutely awful · absolutely wonderful"],["too = a problem","It's too salty. · It's too spicy for me. · The music is too loud."],["a bit = polite","My soup is a bit cold. Could you heat it up, please? · The steak is a bit dry."]],
    ex:["The dessert was absolutely delicious!","I'm sorry, but my soup is a bit cold. Could you heat it up, please?"],bad:["The cake was very delicious.","The cake was absolutely delicious."],
-   warn:["**Too** is not very: too salty = salgado demais (a problem). ✗ too wonderful → absolutely wonderful."]},"Very tasty, absolutely delicious. Too = a problem.","very,absolutely,too,a bit");
+   warn:["**Too** is not very: too salty = it has more salt than you want (a problem). ✗ too wonderful → absolutely wonderful."]},"Very tasty, absolutely delicious. Too = a problem.","very,absolutely,too,a bit");
  Q("eatout",[["The cake was ___ delicious!",["absolutely","very","too"],"Delicious is already extreme → absolutely delicious (or very tasty)."],["I can't eat this soup. It's ___ salty.",["too","very much","absolutely"],"Too = more than you want: a problem."]]);
  Z("eatout",["The cake was very delicious.|The cake was absolutely delicious.","My steak was too wonderful.|My steak was absolutely wonderful."]);
  E("eatout",["c|a bit + adjective|You complain politely.|um pouco (para suavizar)|My soup is a bit cold.","c|Could you heat it up, please?|You ask the server to warm your food.|Poderia esquentar, por favor?|I'm sorry, but my soup is a bit cold. Could you heat it up, please?","c|I didn't order this.|Something on your plate or check is wrong.|Eu não pedi isso.|Excuse me, I think there's a mistake. I didn't order this.","c|Is service included?|You want to know if the tip is in the check.|O serviço está incluído?|Excuse me, is service included?","c|I'm allergic to nuts.|You tell the server what you can't eat.|Sou alérgico a castanhas.|Does this have nuts? I'm allergic to nuts."]);
@@ -15581,7 +15581,7 @@ function lsGr(m,s,b){var p=s.p,A1=supMode(m)!=="en",form=h("dl",{class:"lsn-form
   bad.forEach(function(x){bd.appendChild(h("div",null,h("s",null,"✗ "+x[0]),h("b",null,"✓ "+x[1])))});
   b.appendChild(h("div",{class:"lsn-card glow"},h("span",{class:"lsn-eyebrow"},"📘 Grammar"),h("h2",{class:"lsn-h"},p.t),
     h("p",{class:"lsn-p"},lsTgt(p.use||"")),A1&&p.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+p.pt):null,(p.form||[]).length?form:null,
-    p.ex&&p.ex.length?h("ul",{class:"lsn-ex"},p.ex.slice(0,3).map(function(x){return h("li",null,x)})):null,bad.length?bd:null,(window.DWN&&DWN[m.id]&&GR[m.id]&&GR[m.id].pts[dwIdx(m.id)]===p)?dwBox(DWN[m.id],m):null,window.USUK?ukNotes(m.id,p).map(function(n){return dwBox(n,m)}):null))}
+    p.ex&&p.ex.length?h("ul",{class:"lsn-ex"},p.ex.slice(0,3).map(function(x){return h("li",null,x)})):null,bad.length?bd:null,p.warn?h("div",{class:"gwarn lsn-warn",role:"note"},h("span",{class:"gwi","aria-hidden":"true"},"⚠️"),h("div",null,h("b",{class:"gwt"},"Attention"),[].concat(p.warn).map(function(w){return h("p",null,lsTgt(w))}))):null,(window.DWN&&DWN[m.id]&&GR[m.id]&&GR[m.id].pts[dwIdx(m.id)]===p)?dwBox(DWN[m.id],m):null,window.USUK?ukNotes(m.id,p).map(function(n){return dwBox(n,m)}):null))}
 function lsExp(m,s,b){var L=(EXP[m.id]||[]).map(function(x){var p=x.split("|");return {k:p[0],e:p[1],d:p[2],pt:p[3],ex:p[4]}}),lvN=["A1","A2","B1","B2","C1"].indexOf(m.lv),showPt=lvN<=1;
   var list=h("div",{class:"lsn-exps",hidden:!LS.expOpen});
   L.forEach(function(x){var pt=x.pt&&lvN<4?h("small",{class:"lsn-pt",lang:"pt",hidden:!showPt},"🇧🇷 "+x.pt):null;
