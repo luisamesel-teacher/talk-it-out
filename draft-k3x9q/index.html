@@ -83,7 +83,7 @@ lsDecorate() 14158-14162 · lsActDone() 14163-14165 · lsSit() 14166-14169 · ls
 lsGr() 14184-14190 · lsExp() 14191-14199 · lsChecklist() 14200-14212 · lsEnd() 14213-15013 · lsK() 15014-15014 · lsD() 15015-15015 · lsCount() 15016-15016 · lsFinN() 15017-15017
 lsNextN() 15018-15018 · lsSoonN() 15019-15019 · lsSoonTx() 15020-15020 · lsL1Fin() 15021-15021 · lsL2Soon() 15022-15022 · lessonN() 15023-15023 · lesson2() 15024-15024 · lsSteps2() 15025-15032
 lsNuList() 15033-15033 · lsNu() 15034-15034 · lsProdCheck() 15035-15065 · lsProd() 15066-15073 · lsEnd2() 15074-15319 · DWN 15320-15338 · DWNL 15339-15339 · dwBox() 15340-15342
-dwIdx() 15343-15344 · USUK 15345-15373 · ukNotes() 15374-15378 · todoStrip() 15379-15384 · xLabels() 15385-16669 · dwHit() 16670-16670 · dwLine() 16671-17016 · start() 17017-17034
+dwIdx() 15343-15344 · USUK 15345-15373 · ukNotes() 15374-15378 · todoStrip() 15379-15384 · xLabels() 15385-16723 · dwHit() 16724-16724 · dwLine() 16725-17070 · start() 17071-17088
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -16667,6 +16667,60 @@ INPUT2["c1-4"].l2={ who:"Volunteer coordinator",
   ["I can write a formal email that complains politely and persuasively.", "Eu sei escrever um e-mail formal que reclama com educação e poder de persuasão."],
   ["I can make a concession before my main argument.", "Eu sei fazer uma concessão antes do meu argumento principal."],
   ["I can replace informal words and phrasal verbs with formal ones.", "Eu sei trocar palavras informais e phrasal verbs por formais."]]};
+/* LUISA-33 (29/11) · c1-5: Lesson 2 (Remember + Use it: Speaking Part 3 com o parceiro Lucas — estratégia da prova) */
+INPUT2["c1-5"].l2={ who:"Exam partner",
+ name:"Lucas",
+ sit:{"t": "Speaking Part 3 practice", "en": "You and Lucas, another candidate, practise Speaking Part 3: you discuss how a town could encourage people to use public transport, then you must agree on the best idea.", "pt": "Você e o Lucas, outro candidato, treinam a Speaking Part 3: vocês discutem como uma cidade poderia incentivar o uso de transporte público e precisam escolher juntos a melhor ideia."},
+ warmLabel:"Do you remember?",
+ warm:[
+  ["In Lesson 1, how many words go in each gap in Reading and Use of English Part 2?", ["Only one.", "Between three and six.", "As many as you need."], "recall", "Part 2 = open cloze: ONE word per gap."],
+  ["Part 4 key word transformation: how many words?", ["Three to six, including the key word.", "Exactly two.", "Up to ten."], "recall", "3–6 words, and you mustn't change the key word."],
+  ["How long have you got for the two Writing tasks?", ["An hour and a half.", "Forty-five minutes.", "Two hours."], "recall", "1h30 for two tasks: about 45 minutes each."],
+  ["What do the examiners want in Speaking Part 3?", ["Real interaction between the candidates.", "Two long separate speeches.", "Answers only to the examiner."], "recall", "“The examiners want interaction, not two separate speeches.”"]],
+ conv:[
+  ["them", "OK, shall I start? **I'd say** cheaper tickets are the obvious solution.", ""],
+  ["me", "**That's a fair point.** Price matters, **but I'm not sure it's enough on its own.**", ""],
+  ["them", "Why not? If it's cheaper than driving, people will switch.", ""],
+  ["me", "**Maybe, but** if the buses are always late, people **won't trust** them, however cheap they are.", ""],
+  ["them", "Hmm, **I hadn't thought of that.** So reliability first?", ""],
+  ["me", "**Exactly.** And what about safe cycle lanes? **How do you feel about** that option?", ""],
+  ["them", "**It depends on** the town. In a hilly place, I doubt many people would cycle.", ""],
+  ["me", "**Good point.** So, **shall we try to reach a decision**?", ""],
+  ["them", "Sure. **I'd go for** more frequent and reliable buses. **What do you reckon?**", ""],
+  ["me", "**I'm with you on that.** Cheaper tickets **would only work if** the service improved first.", ""],
+  ["them", "**So we're agreed**, then.", ""],
+  ["me", "**We are.** And we managed to **interrupt each other politely**!", ""]],
+ convQs:[
+  ["What is the main purpose of this conversation?", ["Practising how to discuss options and agree on one.", "Complaining about the buses in their town.", "Planning a cycling holiday."], "gist", "Speaking Part 3: discussion + decision."],
+  ["Why does the speaker doubt that cheaper tickets are enough?", ["People won't use a service they can't depend on.", "Tickets are already free in most towns.", "Lucas suggested it, so it must be wrong."], "inference", "“If the buses are always late, people won't trust them.”"],
+  ["What does “I hadn't thought of that” show about Lucas?", ["He is open to changing his mind.", "He is annoyed with his partner.", "He didn't understand the question."], "feeling", "He accepts a new idea – good interaction."],
+  ["Lucas thinks cycle lanes are the best solution for every town.", ["False", "True", "The text doesn't say"], "tfng", "“It depends on the town. In a hilly place, I doubt…”"]],
+ nuT:"Writing, Listening and Speaking",
+ nuLabel:"Exam strategy",
+ nuEyebrow:["Exam strategy", "Estratégia de prova"],
+ prodStep:"Your turn: Speaking Part 3 phrases",
+ prodTitle:["Write what you would say in Speaking Part 3", "Escreva o que você diria na Speaking Part 3"],
+ prodIntro:["Topic: how can a school encourage students to read more? Three moves: give and justify an opinion, react to your partner and invite them in, reach a decision.", "Tema: como uma escola pode incentivar os alunos a ler mais? Três movimentos: dar e justificar uma opinião, reagir ao parceiro e convidá-lo a falar, chegar a uma decisão."],
+ prodDone:["You practised the three moves of Part 3", "Você treinou os três movimentos da Part 3"],
+ prodUnit:["moves", "movimentos"],
+ prod:[
+  ["Give an opinion and a reason", "Dê uma opinião e um motivo", "I'd say a reading club would work best, because students enjoy talking about books with friends.", "long"],
+  ["React to your partner and invite them to respond", "Reaja ao parceiro e convide-o a responder", "That's a fair point, but I'm not sure every student would join. How do you feel about that?", "long"],
+  ["Reach a decision together", "Cheguem a uma decisão juntos", "So shall we go for the reading club? I think we're agreed on that.", "long"]],
+ checks:[
+  ["\\bi am agree\\b|\\bi'm agree\\b|\\bi am not agree\\b", "Agree is a verb: I agree / I don't agree (not I am agree).", "Agree é verbo: I agree / I don't agree (e não I am agree)."],
+  ["\\bdepends? of\\b", "depend ON: It depends on the cost.", "depend ON: It depends on the cost."],
+  ["\\bin my (opinion|view),?\\s+i (think|believe)\\b", "Choose one: In my view, … or I believe … (not both).", "Escolha um: In my view, … ou I believe … (não os dois)."]],
+ prac:[
+  ["Which is the most natural way to disagree politely?", ["I take your point, but…", "You are wrong, because…", "I am not agree with you."], "grammar", "Polite disagreement: I take your point, but… / I'm not sure that's…"],
+  ["It ___ on the size of the town.", ["depends", "depends of", "is depending of"], "grammar", "depend on."],
+  ["In Part 3, after giving your opinion you should…", ["invite your partner to respond.", "speak for two minutes without stopping.", "ask the examiner for help."], "grammar", "Interaction: What do you think? / How do you feel about…?"],
+  ["How many words for each Writing task?", ["220–260", "100–150", "400 or more"], "grammar", "Both tasks: 220–260 words."],
+  ["___, shall we try to reach a decision?", ["So", "Despite", "Whereas"], "grammar", "So… shall we… = moving to the decision."]],
+ cans:[
+  ["I can give an opinion and justify it in Speaking Part 3.", "Eu sei dar uma opinião e justificar na Speaking Part 3."],
+  ["I can react to my partner and invite them to respond.", "Eu sei reagir ao parceiro e convidá-lo a responder."],
+  ["I can lead the discussion to a decision.", "Eu sei conduzir a conversa até uma decisão."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
