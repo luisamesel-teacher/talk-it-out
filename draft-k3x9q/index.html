@@ -1,80 +1,81 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2602 and 2603 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-171 and 180-1835
-WIDE_LAYOUT 1844-1845 · TIO_LVS 1846-1846 · M 1847-2097 · X 2098-2168 · ART 2169-2175 · GR 2176-2263 · GX 2264-2332 · BK 2333-2435
-PIC 2436-2436 · HOOK 2437-2450 · TLN 2451-2459 · EXP 2460-2477 · VERBS 2478-2479 · CAN 2480-2484 · CULT 2485-2505 · GYM 2506-2517
-BD 2518-2597 · TAGN 2598-2598 · LEVELS 2599-2599 · ACTS 2600-2601 · ACH 2604-2604 · PSETS 2605-2605 · faceEl() 2606-2606 · FACES 2607-2609
-T 2610-2687 · S 2688-2688 · KEY 2689-2689 · t() 2690-2690 · save() 2691-2691 · load() 2692-2696 · day() 2697-2697 · touchStreak() 2698-2700
-h() 2701-2713 · shuffle() 2714-2714 · starsFor() 2715-2715 · starEl() 2716-2716 · mod() 2717-2717 · art() 2718-2718 · modStars() 2719-2719 · PASS 2720-2720
-passed() 2721-2721 · actsDone() 2722-2722 · certOK() 2723-2723 · go() 2724-2724 · toTop() 2725-2725 · app() 2726-2726 · pick() 2727-2729 · bar() 2730-2752
-goBack() 2753-2753 · lvTag() 2754-2754 · menu() 2755-2772 · steps() 2773-2782 · nextStep() 2783-2785 · home() 2786-2854 · modulePage() 2855-2963 · backBtn() 2964-2965
-shell() 2966-2973 · swIcon() 2974-2974 · finish() 2975-3007 · run() 3008-3010 · chat() 3011-3042 · loose() 3043-3043 · writeIt() 3044-3077 · mcRun() 3078-3100
-quizItems() 3101-3101 · speedItems() 3102-3102 · quiz() 3103-3103 · cpItems() 3104-3113 · cpWhere() 3114-3121 · checkpoint() 3122-3168 · build() 3169-3215 · match() 3216-3252
-speed() 3253-3276 · HLT 3277-3290 · KW 3291-3304 · kw() 3305-3313 · caps() 3314-3314 · diffB() 3315-3316 · sents() 3317-3317 · hl() 3318-3326
-noteKind() 3327-3331 · BKIND 3332-3332 · blk() 3333-3334 · grammar() 3335-3380 · SERVE 3381-3387 · miss() 3388-3394 · ALL_LV 3395-3395 · maxLv() 3396-3396
-lvOf() 3397-3397 · bkItem() 3398-3398 · qKey() 3399-3399 · qFresh() 3400-3400 · qMark() 3401-3401 · gameQ() 3402-3402 · gameQ0() 3403-3403 · askPanel() 3404-3421
-LVN 3422-3422 · arcade() 3423-3441 · gTimer() 3442-3444 · fmtT() 3445-3445 · arcadeEnd() 3446-3468 · tennis() 3469-3562 · duel() 3563-3593 · wDiff() 3594-3598
-zap() 3599-3642 · GAMES 3643-3645 · GP 3646-3646 · gclk() 3647-3647 · gHold() 3648-3648 · gGo() 3649-3649 · gClose() 3650-3650 · gFocus() 3651-3653
-COACH 3654-3666 · gCoach() 3667-3685 · TURNG 3686-3686 · gStartNow() 3687-3687 · gReady() 3688-3692 · gOverlay() 3693-3694 · GICONS 3695-3695 · GLIST 3696-3696
-sortNeed() 3697-3697 · poolNeed() 3698-3698 · HOW 3699-3707 · gRestart() 3708-3708 · gIntro() 3709-3728 · gCount() 3729-3741 · gPause() 3742-3756 · WCL 3757-3757
-WSB 3758-3764 · wsClasses() 3765-3765 · wsBank() 3766-3768 · wsWhy() 3769-3771 · penalty() 3772-3882 · wsort() 3883-3918 · wpool() 3919-4085 · HOOPS_BOT 4086-4086
-hoops() 4087-4256 · wonOf() 4257-4257 · starsWon() 4258-4258 · gameList() 4259-4263 · WT 4264-4275 · WTL 4276-4278 · wtubes() 4279-4331 · GN 4332-4350
-GNM 4351-4351 · GNL 4352-4354 · wgenius() 4355-4396 · TUBEMODS 4397-4397 · hasQ() 4398-4398 · hasGame() 4399-4416 · gameCards() 4417-4420 · hub() 4421-4447
-bossSVG() 4448-4467 · cert() 4468-4493 · timeline() 4494-4513 · today() 4514-4514 · exList() 4515-4515 · exFind() 4516-4516 · dueList() 4517-4517 · exCard() 4518-4518
-expr() 4519-4531 · review() 4532-4553 · verbList() 4554-4554 · memBoard() 4555-4567 · verbs() 4568-4612 · mistakes() 4613-4636 · PF 4637-4646 · PQ 4647-4647
-ENTRY 4648-4648 · TRACK 4649-4649 · HELPS 4650-4650 · TIPS 4651-4666 · L2() 4667-4667 · place() 4668-4698 · placeResult() 4699-4720 · avatars() 4721-4774
-VIS 4775-4775 · funnel() 4776-4809 · MAIL 4810-4845 · mailMock() 4846-4850 · MCOL 4851-4851 · mailInbox() 4852-4867 · mailChunks() 4868-4870 · MAILX 4871-4871
-MAILEX 4872-4872 · mailExam() 4873-4879 · mailBank() 4880-4886 · mail() 4887-4917 · mailBuild() 4918-4942 · mailQuiz() 4943-5038 · canSpeak() 5039-5039 · voiceScore() 5040-5047
-voices() 5048-5051 · sayIt() 5052-5057 · voicePage() 5058-5075 · spNorm() 5076-5076 · spellDeck() 5077-5089 · spelling() 5090-5126 · gym() 5127-5176 · culture() 5177-5192
-progressCard() 5193-5202 · NUM 5203-5239 · clockSVG() 5240-5246 · numbers() 5247-5265 · numDrill() 5266-5305 · WV 5306-5320 · ADJ 5321-5327 · ADJQ 5328-5328
-ADVF 5329-5329 · ADVD 5330-5330 · ADVM 5331-5331 · ADVP 5332-5332 · ADVQ 5333-5333 · strip() 5334-5334 · meter() 5335-5335 · wvList() 5336-5336
-ILL 5337-5337 · illEl() 5338-5338 · pics() 5339-5339 · words() 5340-5383 · wDrill() 5384-5407 · LAB 5408-5559 · LAB_FIT 5560-5560 · labFits() 5561-5561
-LABMAP 5562-5562 · LSLOT 5563-5563 · LLINES 5564-5564 · labDi() 5565-5565 · labNeed() 5566-5566 · LPART 5567-5567 · labOpts() 5568-5580 · labRobot() 5581-5602
-LABCOIN 5603-5603 · labParty() 5604-5621 · labSentence() 5622-5639 · labCheck() 5640-5662 · labOneDay() 5663-5664 · isFreqT() 5665-5665 · vowelSound() 5666-5666 · labArt() 5667-5677
-labTense() 5678-5688 · ww0() 5689-5690 · labSense() 5691-5713 · labLines() 5714-5714 · lslot() 5715-5715 · labBeOpts() 5716-5724 · beForm() 5725-5725 · beFits() 5726-5727
-beSense() 5728-5736 · labBe() 5737-5758 · labContOpts() 5759-5769 · contWhere() 5770-5770 · contNow() 5771-5771 · contSense() 5772-5788 · labCont() 5789-5806 · labFutOpts() 5807-5817
-futBe() 5818-5818 · futSense() 5819-5837 · labFut() 5838-5857 · LMODE 5858-5858 · LIKEV 5859-5859 · LSTATE 5860-5860 · lab() 5861-5984 · RSWAP 5985-5985
-rVariant() 5986-5996 · race() 5997-6110 · ZAPX 6111-6129 · ideas() 6130-6137 · ownBox() 6138-6143 · themeNow() 6144-6144 · applyTheme() 6145-6146 · nm() 6147-6147
-hi() 6148-6148 · welcome() 6149-6167 · choice() 6168-6181 · SG_SING 6182-6182 · SG_VERB 6183-6183 · sentenceTips() 6184-6218 · tipsBox() 6219-6227 · AI 6228-6228
-aiInit() 6229-6229 · aiReady() 6230-6230 · aiContext() 6231-6231 · aiCall() 6232-6236 · aiCheck() 6237-6241 · askTeacher() 6242-6258 · askFab() 6259-6263 · STORY 6264-6320
-storyFor() 6321-6321 · storyList() 6322-6329 · storyPage() 6330-6358 · aiStory() 6359-6364 · BDE 6365-6366 · REV 6367-6423 · ins() 6424-6573 · XQ 6574-6584
-REVIEWM 6585-6595 · TMOD 6596-6598 · SORTSET 6599-6605 · CDS 6606-6614 · CDL 6615-6617 · cdParse() 6618-6621 · wcommas() 6622-6664 · pvOf() 6665-6665
-pvPool() 6666-6668 · pvQs() 6669-6679 · arcadeMods() 6680-6680 · arcadePage() 6681-6720 · ARCMODES 6721-6721 · arcModeOf() 6722-6726 · arcModBtn() 6727-6748 · SPDICT 6749-6749
-spellDict() 6750-6764 · spKnown() 6765-6766 · spDist() 6767-6768 · spellIssues() 6769-6774 · lvMenu() 6775-6781 · COMMAMODS 6782-6783 · PSET 6784-6789 · PMODES 6790-6790
-poolSet() 6791-6791 · gD() 6792-6795 · TONE 6796-6798 · NINE 6799-6801 · soloCard() 6802-6804 · cityBank() 6805-6805 · SOLO 6806-6822 · MOVIES 6823-6879
-MVLV 6880-6881 · stuLv() 6882-6885 · wmovie() 6886-6971 · DCOL 6972-6972 · DIT 6973-6977 · DMAT 6978-6978 · dkC() 6979-6979 · dollSVG() 6980-7039
-dPiece() 7040-7040 · dArt() 7041-7041 · DVB 7042-7042 · wdoll() 7043-7148 · dartSents() 7149-7150 · dartGaps() 7151-7151 · wdarts() 7152-7213 · crossGaps() 7214-7214
-wcross() 7215-7270 · BRCAR 7271-7309 · brItems() 7310-7311 · brParse() 7312-7312 · wbridge() 7313-7407 · STAGS 7408-7435 · SGTAGS 7436-7436 · SPAGES 7437-7437
-sNorm() 7438-7438 · SIDX 7439-7439 · sIndex() 7440-7449 · sFind() 7450-7452 · searchBox() 7453-7472 · rKey() 7473-7473 · favG() 7474-7474 · favGM() 7475-7475
-togFav() 7476-7477 · gRate() 7478-7478 · heartEl() 7479-7481 · RQ 7482-7482 · rateCard() 7483-7499 · AFILT 7500-7520 · QW 7521-7598 · qwById() 7599-7599
-qwFor() 7600-7600 · qwList() 7601-7606 · qwPage() 7607-7638 · qwGameBtn() 7639-7641 · QWFF 7642-7643 · XQ_NOQW 7644-7650 · qwLow() 7651-7651 · qwDiff() 7652-7653
-qwIs() 7654-7654 · IRR 7655-7655 · QWRULES 7656-7731 · qwSent() 7732-7734 · QWT_IRR 7735-7735 · qwtBase() 7736-7736 · qwtStems() 7737-7738 · qwtSame() 7739-7739
-qwTopic() 7740-7881 · qwFind() 7882-7885 · qwDetect() 7886-7886 · QWQUEUE 7887-7888 · qwTgt() 7889-7892 · qwToast() 7893-7909 · qwRecs() 7910-7975 · C1USES 7976-7984
-REG 7985-8026 · regFor() 8027-8027 · regFill() 8028-8028 · regForm() 8029-8029 · regGap() 8030-8032 · CAMTIP 8033-8042 · camTipEl() 8043-8075 · KWT 8076-8100
-kwtFor() 8101-8104 · INV 8105-8119 · wlift() 8120-8159 · wkwt() 8160-8196 · winv() 8197-8472 · MOCK 8473-8503 · MOCKNAME 8504-8504 · MOCKHOW 8505-8505
-wmock() 8506-8613 · PPM 8614-8614 · PPMQ 8615-8627 · ppmSlide() 8628-8641 · GSLX 8642-8830 · addTopic() 8831-9446 · sportsHub() 9447-9459 · SPK 9460-9478
-spkLang() 9479-9479 · spkImg() 9480-9480 · c1SpkEl() 9481-9519 · C1KIT 9520-9559 · c1KitEl() 9560-9592 · gMark() 9593-9594 · USES 9595-9734 · gLines() 9735-9735
-grammar() 9736-9812 · mNo() 9813-9946 · nbFind() 9947-9948 · rmItem() 9949-9952 · rmPool() 9953-9953 · rematch() 9954-9980 · ARCLV 9981-9981 · arcLvGame() 9982-10097
-nbType() 10098-10099 · nbKey() 10100-10100 · nbCard() 10101-10311 · QQ 10312-10344 · TONE_ATT 10345-10345 · TONE_NEAR 10346-10346 · TONEQ 10347-10353 · miniMC() 10354-10363
-miniBuild() 10364-10376 · qqById() 10377-10377 · qqItems() 10378-10378 · qqList() 10379-10387 · qqPage() 10388-10404 · tonePage() 10405-10416 · LVLS 10417-10417 · worldMods() 10418-10418
-worldDone() 10419-10419 · worldPerfect() 10420-10420 · MEDALS 10421-10439 · medalToast() 10440-10441 · checkMedals() 10442-10443 · achievements() 10444-10452 · SESS_KEY 10453-10453 · sessGet() 10454-10454
-sessPut() 10455-10455 · sessNew() 10456-10456 · sessCur() 10457-10457 · sessNote() 10458-10458 · sessLearned() 10459-10461 · fmtMin() 10462-10462 · hwList() 10463-10463 · hwPending() 10464-10464
-hwMake() 10465-10476 · endLesson() 10477-10484 · lessonPage() 10485-10502 · hwStart() 10503-10504 · hwScore() 10505-10511 · hwSyncQW() 10512-10512 · hwCard() 10513-10522 · homeworkPage() 10523-10553
-PLNOTE 10554-10554 · plBank() 10555-10601 · LOCKS_ON 10602-10602 · lvUnlockedIdx() 10603-10605 · lvUnlocked() 10606-10606 · modOpen() 10607-10607 · lockPage() 10608-10664 · NINE_EXTRA 10665-10666
-MESBG 10667-10668 · MESNAME 10669-10669 · MESSEA 10670-10670 · mesSpr() 10671-10671 · MESSPR 10672-10685 · mesEl() 10686-10686 · mesNodes() 10687-10687 · meseland() 10688-10768
-REPORT_ON 10769-10769 · repCtx() 10770-10773 · repOpen() 10774-10791 · repFab() 10792-10793 · MHERO 10794-10795 · mheroCur() 10796-10796 · mheroImg() 10797-10797 · mheroEl() 10798-10813
-IC_HOME 10814-10814 · IC_SHOP 10815-10815 · IC_SEARCH 10816-10816 · icBtn() 10817-10817 · profMenu() 10818-10868 · route() 10869-10884 · SUPPT 10885-10886 · GLOSS 10887-10887
-supMode() 10888-10888 · supTx() 10889-10892 · supStr() 10893-11044 · ORD_RULES 11045-11061 · ORD_ORDER 11062-11062 · ordRank() 11063-11063 · ordText() 11064-11064 · ordNeed() 11065-11065
-ORD_MOVED 11066-11066 · ordPrereq() 11067-11073 · GTOPICS 11074-11089 · GTABLE 11090-11095 · gTopicOf() 11096-11096 · gHubPoints() 11097-11097 · gHub() 11098-11125 · AUDMISS 11126-11126
-axX() 11127-11127 · axS() 11128-11128 · axQ() 11129-11129 · axF() 11130-11130 · axAdd() 11131-11131 · axRule() 11132-11252 · SITX 11253-11358 · sitMark() 11359-11359
-sitRead() 11360-11392 · sitWho() 11393-11397 · sitMe() 11398-11398 · sitCanTalk() 11399-11399 · sitPlayAll() 11400-11407 · uxModule() 11408-11423 · wvStart() 11424-11428 · wvGrp() 11429-11429
-uxWords() 11430-11454 · sitRem() 11455-11455 · BETA_ON 11456-11456 · BETA_OK 11457-11457 · BETA_HIDE 11458-11458 · betaPage() 11459-11459 · betaApply() 11460-11590 · INPUT2 11591-12302
-LS 12303-12303 · LSPART 12304-12304 · LSKIND 12305-12305 · lsTgt() 12306-12306 · lsPlain() 12307-12307 · lsSteps() 12308-12317 · lsMem() 12318-12318 · lsSave() 12319-12319
-lesson() 12320-12322 · lsExit() 12323-12323 · lsTop() 12324-12327 · lsNeed() 12328-12328 · lsGo() 12329-12329 · lsDots() 12330-12334 · lsFoot() 12335-12339 · lsRefresh() 12340-12340
-lsRun() 12341-12345 · lsShow() 12346-12350 · lsDecorate() 12351-12355 · lsActDone() 12356-12358 · lsSit() 12359-12362 · lsConv() 12363-12363 · lsText() 12364-12366 · LSTYPE 12367-12367
-lsKey() 12368-12368 · lsQ() 12369-12376 · lsGr() 12377-12383 · lsExp() 12384-12392 · lsChecklist() 12393-12406 · lsEnd() 12407-12455 · lsK() 12456-12456 · lsL1Fin() 12457-12457
-lsL2Soon() 12458-12458 · lesson2() 12459-12459 · lsSteps2() 12460-12467 · lsNu() 12468-12468 · lsProdCheck() 12469-12477 · lsProd() 12478-12485 · lsEnd2() 12486-12788 · start() 12789-12806
+NEVER read lines 2603 and 2604 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-172 and 181-1836
+WIDE_LAYOUT 1845-1846 · TIO_LVS 1847-1847 · M 1848-2098 · X 2099-2169 · ART 2170-2176 · GR 2177-2264 · GX 2265-2333 · BK 2334-2436
+PIC 2437-2437 · HOOK 2438-2451 · TLN 2452-2460 · EXP 2461-2478 · VERBS 2479-2480 · CAN 2481-2485 · CULT 2486-2506 · GYM 2507-2518
+BD 2519-2598 · TAGN 2599-2599 · LEVELS 2600-2600 · ACTS 2601-2602 · ACH 2605-2605 · PSETS 2606-2606 · faceEl() 2607-2607 · FACES 2608-2610
+T 2611-2688 · S 2689-2689 · KEY 2690-2690 · t() 2691-2691 · save() 2692-2692 · load() 2693-2697 · day() 2698-2698 · touchStreak() 2699-2701
+h() 2702-2714 · shuffle() 2715-2715 · starsFor() 2716-2716 · starEl() 2717-2717 · mod() 2718-2718 · art() 2719-2719 · modStars() 2720-2720 · PASS 2721-2721
+passed() 2722-2722 · actsDone() 2723-2723 · certOK() 2724-2724 · go() 2725-2725 · toTop() 2726-2726 · app() 2727-2727 · pick() 2728-2730 · bar() 2731-2753
+goBack() 2754-2754 · lvTag() 2755-2755 · menu() 2756-2773 · steps() 2774-2783 · nextStep() 2784-2786 · home() 2787-2859 · modulePage() 2860-2968 · backBtn() 2969-2970
+shell() 2971-2978 · swIcon() 2979-2979 · finish() 2980-3012 · run() 3013-3015 · chat() 3016-3047 · loose() 3048-3048 · writeIt() 3049-3082 · mcRun() 3083-3105
+quizItems() 3106-3106 · speedItems() 3107-3107 · quiz() 3108-3108 · cpItems() 3109-3118 · cpWhere() 3119-3126 · checkpoint() 3127-3173 · build() 3174-3220 · match() 3221-3257
+speed() 3258-3281 · HLT 3282-3295 · KW 3296-3309 · kw() 3310-3318 · caps() 3319-3319 · diffB() 3320-3321 · sents() 3322-3322 · hl() 3323-3331
+noteKind() 3332-3336 · BKIND 3337-3337 · blk() 3338-3339 · grammar() 3340-3385 · SERVE 3386-3392 · miss() 3393-3399 · ALL_LV 3400-3400 · maxLv() 3401-3401
+lvOf() 3402-3402 · bkItem() 3403-3403 · qKey() 3404-3404 · qFresh() 3405-3405 · qMark() 3406-3406 · gameQ() 3407-3407 · gameQ0() 3408-3408 · askPanel() 3409-3426
+LVN 3427-3427 · arcade() 3428-3446 · gTimer() 3447-3449 · fmtT() 3450-3450 · arcadeEnd() 3451-3473 · tennis() 3474-3567 · duel() 3568-3598 · wDiff() 3599-3603
+zap() 3604-3647 · GAMES 3648-3650 · GP 3651-3651 · gclk() 3652-3652 · gHold() 3653-3653 · gGo() 3654-3654 · gClose() 3655-3655 · gFocus() 3656-3658
+COACH 3659-3671 · gCoach() 3672-3690 · TURNG 3691-3691 · gStartNow() 3692-3692 · gReady() 3693-3697 · gOverlay() 3698-3699 · GICONS 3700-3700 · GLIST 3701-3701
+sortNeed() 3702-3702 · poolNeed() 3703-3703 · HOW 3704-3712 · gRestart() 3713-3713 · gIntro() 3714-3733 · gCount() 3734-3746 · gPause() 3747-3761 · WCL 3762-3762
+WSB 3763-3769 · wsClasses() 3770-3770 · wsBank() 3771-3773 · wsWhy() 3774-3776 · penalty() 3777-3887 · wsort() 3888-3923 · wpool() 3924-4090 · HOOPS_BOT 4091-4091
+hoops() 4092-4261 · wonOf() 4262-4262 · starsWon() 4263-4263 · gameList() 4264-4268 · WT 4269-4280 · WTL 4281-4283 · wtubes() 4284-4336 · GN 4337-4355
+GNM 4356-4356 · GNL 4357-4359 · wgenius() 4360-4401 · TUBEMODS 4402-4402 · hasQ() 4403-4403 · hasGame() 4404-4421 · gameCards() 4422-4425 · hub() 4426-4452
+bossSVG() 4453-4472 · cert() 4473-4498 · timeline() 4499-4518 · today() 4519-4519 · exList() 4520-4520 · exFind() 4521-4521 · dueList() 4522-4522 · exCard() 4523-4523
+expr() 4524-4536 · review() 4537-4558 · verbList() 4559-4559 · memBoard() 4560-4572 · verbs() 4573-4617 · mistakes() 4618-4641 · PF 4642-4651 · PQ 4652-4652
+ENTRY 4653-4653 · TRACK 4654-4654 · HELPS 4655-4655 · TIPS 4656-4671 · L2() 4672-4672 · place() 4673-4703 · placeResult() 4704-4725 · avatars() 4726-4779
+VIS 4780-4780 · funnel() 4781-4814 · MAIL 4815-4850 · mailMock() 4851-4855 · MCOL 4856-4856 · mailInbox() 4857-4872 · mailChunks() 4873-4875 · MAILX 4876-4876
+MAILEX 4877-4877 · mailExam() 4878-4884 · mailBank() 4885-4891 · mail() 4892-4922 · mailBuild() 4923-4947 · mailQuiz() 4948-5043 · canSpeak() 5044-5044 · voiceScore() 5045-5052
+voices() 5053-5056 · sayIt() 5057-5062 · voicePage() 5063-5080 · spNorm() 5081-5081 · spellDeck() 5082-5094 · spelling() 5095-5131 · gym() 5132-5181 · culture() 5182-5197
+progressCard() 5198-5207 · NUM 5208-5244 · clockSVG() 5245-5251 · numbers() 5252-5270 · numDrill() 5271-5310 · WV 5311-5325 · ADJ 5326-5332 · ADJQ 5333-5333
+ADVF 5334-5334 · ADVD 5335-5335 · ADVM 5336-5336 · ADVP 5337-5337 · ADVQ 5338-5338 · strip() 5339-5339 · meter() 5340-5340 · wvList() 5341-5341
+ILL 5342-5342 · illEl() 5343-5343 · pics() 5344-5344 · words() 5345-5388 · wDrill() 5389-5412 · LAB 5413-5564 · LAB_FIT 5565-5565 · labFits() 5566-5566
+LABMAP 5567-5567 · LSLOT 5568-5568 · LLINES 5569-5569 · labDi() 5570-5570 · labNeed() 5571-5571 · LPART 5572-5572 · labOpts() 5573-5585 · labRobot() 5586-5607
+LABCOIN 5608-5608 · labParty() 5609-5626 · labSentence() 5627-5644 · labCheck() 5645-5667 · labOneDay() 5668-5669 · isFreqT() 5670-5670 · vowelSound() 5671-5671 · labArt() 5672-5682
+labTense() 5683-5693 · ww0() 5694-5695 · labSense() 5696-5718 · labLines() 5719-5719 · lslot() 5720-5720 · labBeOpts() 5721-5729 · beForm() 5730-5730 · beFits() 5731-5732
+beSense() 5733-5741 · labBe() 5742-5763 · labContOpts() 5764-5774 · contWhere() 5775-5775 · contNow() 5776-5776 · contSense() 5777-5793 · labCont() 5794-5811 · labFutOpts() 5812-5822
+futBe() 5823-5823 · futSense() 5824-5842 · labFut() 5843-5862 · LMODE 5863-5863 · LIKEV 5864-5864 · LSTATE 5865-5865 · lab() 5866-5989 · RSWAP 5990-5990
+rVariant() 5991-6001 · race() 6002-6115 · ZAPX 6116-6134 · ideas() 6135-6142 · ownBox() 6143-6148 · themeNow() 6149-6149 · applyTheme() 6150-6151 · nm() 6152-6152
+hi() 6153-6153 · welcome() 6154-6172 · choice() 6173-6186 · SG_SING 6187-6187 · SG_VERB 6188-6188 · sentenceTips() 6189-6223 · tipsBox() 6224-6232 · AI 6233-6233
+aiInit() 6234-6234 · aiReady() 6235-6235 · aiContext() 6236-6236 · aiCall() 6237-6241 · aiCheck() 6242-6246 · askTeacher() 6247-6263 · askFab() 6264-6268 · STORY 6269-6325
+storyFor() 6326-6326 · storyList() 6327-6334 · storyPage() 6335-6363 · aiStory() 6364-6369 · BDE 6370-6371 · REV 6372-6428 · ins() 6429-6578 · XQ 6579-6589
+REVIEWM 6590-6600 · TMOD 6601-6603 · SORTSET 6604-6610 · CDS 6611-6619 · CDL 6620-6622 · cdParse() 6623-6626 · wcommas() 6627-6669 · pvOf() 6670-6670
+pvPool() 6671-6673 · pvQs() 6674-6684 · arcadeMods() 6685-6685 · arcadePage() 6686-6725 · ARCMODES 6726-6726 · arcModeOf() 6727-6731 · arcModBtn() 6732-6753 · SPDICT 6754-6754
+spellDict() 6755-6769 · spKnown() 6770-6771 · spDist() 6772-6773 · spellIssues() 6774-6779 · lvMenu() 6780-6786 · COMMAMODS 6787-6788 · PSET 6789-6794 · PMODES 6795-6795
+poolSet() 6796-6796 · gD() 6797-6800 · TONE 6801-6803 · NINE 6804-6806 · soloCard() 6807-6809 · cityBank() 6810-6810 · SOLO 6811-6827 · MOVIES 6828-6884
+MVLV 6885-6886 · stuLv() 6887-6890 · wmovie() 6891-6976 · DCOL 6977-6977 · DIT 6978-6982 · DMAT 6983-6983 · dkC() 6984-6984 · dollSVG() 6985-7044
+dPiece() 7045-7045 · dArt() 7046-7046 · DVB 7047-7047 · wdoll() 7048-7153 · dartSents() 7154-7155 · dartGaps() 7156-7156 · wdarts() 7157-7218 · crossGaps() 7219-7219
+wcross() 7220-7275 · BRCAR 7276-7314 · brItems() 7315-7316 · brParse() 7317-7317 · wbridge() 7318-7412 · STAGS 7413-7440 · SGTAGS 7441-7441 · SPAGES 7442-7442
+sNorm() 7443-7443 · SIDX 7444-7444 · sIndex() 7445-7454 · sFind() 7455-7457 · searchBox() 7458-7477 · rKey() 7478-7478 · favG() 7479-7479 · favGM() 7480-7480
+togFav() 7481-7482 · gRate() 7483-7483 · heartEl() 7484-7486 · RQ 7487-7487 · rateCard() 7488-7504 · AFILT 7505-7525 · QW 7526-7603 · qwById() 7604-7604
+qwFor() 7605-7605 · qwList() 7606-7611 · qwPage() 7612-7643 · qwGameBtn() 7644-7646 · QWFF 7647-7648 · XQ_NOQW 7649-7655 · qwLow() 7656-7656 · qwDiff() 7657-7658
+qwIs() 7659-7659 · IRR 7660-7660 · QWRULES 7661-7736 · qwSent() 7737-7739 · QWT_IRR 7740-7740 · qwtBase() 7741-7741 · qwtStems() 7742-7743 · qwtSame() 7744-7744
+qwTopic() 7745-7886 · qwFind() 7887-7890 · qwDetect() 7891-7891 · QWQUEUE 7892-7893 · qwTgt() 7894-7897 · qwToast() 7898-7914 · qwRecs() 7915-7980 · C1USES 7981-7989
+REG 7990-8031 · regFor() 8032-8032 · regFill() 8033-8033 · regForm() 8034-8034 · regGap() 8035-8037 · CAMTIP 8038-8047 · camTipEl() 8048-8080 · KWT 8081-8105
+kwtFor() 8106-8109 · INV 8110-8124 · wlift() 8125-8164 · wkwt() 8165-8201 · winv() 8202-8477 · MOCK 8478-8508 · MOCKNAME 8509-8509 · MOCKHOW 8510-8510
+wmock() 8511-8618 · PPM 8619-8619 · PPMQ 8620-8632 · ppmSlide() 8633-8646 · GSLX 8647-8835 · addTopic() 8836-9614 · TRACKS 9615-9616 · trackOf() 9617-9617
+trackHub() 9618-9628 · sportsHub() 9629-9641 · SPK 9642-9660 · spkLang() 9661-9661 · spkImg() 9662-9662 · c1SpkEl() 9663-9701 · C1KIT 9702-9741 · c1KitEl() 9742-9774
+gMark() 9775-9776 · USES 9777-9916 · gLines() 9917-9917 · grammar() 9918-9994 · mNo() 9995-10128 · nbFind() 10129-10130 · rmItem() 10131-10134 · rmPool() 10135-10135
+rematch() 10136-10162 · ARCLV 10163-10163 · arcLvGame() 10164-10279 · nbType() 10280-10281 · nbKey() 10282-10282 · nbCard() 10283-10493 · QQ 10494-10526 · TONE_ATT 10527-10527
+TONE_NEAR 10528-10528 · TONEQ 10529-10535 · miniMC() 10536-10545 · miniBuild() 10546-10558 · qqById() 10559-10559 · qqItems() 10560-10560 · qqList() 10561-10569 · qqPage() 10570-10586
+tonePage() 10587-10598 · LVLS 10599-10599 · worldMods() 10600-10600 · worldDone() 10601-10601 · worldPerfect() 10602-10602 · MEDALS 10603-10621 · medalToast() 10622-10623 · checkMedals() 10624-10625
+achievements() 10626-10634 · SESS_KEY 10635-10635 · sessGet() 10636-10636 · sessPut() 10637-10637 · sessNew() 10638-10638 · sessCur() 10639-10639 · sessNote() 10640-10640 · sessLearned() 10641-10643
+fmtMin() 10644-10644 · hwList() 10645-10645 · hwPending() 10646-10646 · hwMake() 10647-10658 · endLesson() 10659-10666 · lessonPage() 10667-10684 · hwStart() 10685-10686 · hwScore() 10687-10693
+hwSyncQW() 10694-10694 · hwCard() 10695-10704 · homeworkPage() 10705-10735 · PLNOTE 10736-10736 · plBank() 10737-10783 · LOCKS_ON 10784-10784 · lvUnlockedIdx() 10785-10787 · lvUnlocked() 10788-10788
+modOpen() 10789-10789 · lockPage() 10790-10846 · NINE_EXTRA 10847-10848 · MESBG 10849-10850 · MESNAME 10851-10851 · MESSEA 10852-10852 · mesSpr() 10853-10853 · MESSPR 10854-10867
+mesEl() 10868-10868 · mesNodes() 10869-10869 · meseland() 10870-10950 · REPORT_ON 10951-10951 · repCtx() 10952-10955 · repOpen() 10956-10973 · repFab() 10974-10975 · MHERO 10976-10977
+mheroCur() 10978-10978 · mheroImg() 10979-10979 · mheroEl() 10980-10995 · IC_HOME 10996-10996 · IC_SHOP 10997-10997 · IC_SEARCH 10998-10998 · icBtn() 10999-10999 · profMenu() 11000-11050
+route() 11051-11067 · SUPPT 11068-11069 · GLOSS 11070-11070 · supMode() 11071-11071 · supTx() 11072-11075 · supStr() 11076-11227 · ORD_RULES 11228-11244 · ORD_ORDER 11245-11245
+ordRank() 11246-11246 · ordText() 11247-11247 · ordNeed() 11248-11248 · ORD_MOVED 11249-11249 · ordPrereq() 11250-11256 · GTOPICS 11257-11272 · GTABLE 11273-11278 · gTopicOf() 11279-11279
+gHubPoints() 11280-11280 · gHub() 11281-11308 · AUDMISS 11309-11309 · axX() 11310-11310 · axS() 11311-11311 · axQ() 11312-11312 · axF() 11313-11313 · axAdd() 11314-11314
+axRule() 11315-11435 · SITX 11436-11541 · sitMark() 11542-11542 · sitRead() 11543-11575 · sitWho() 11576-11580 · sitMe() 11581-11581 · sitCanTalk() 11582-11582 · sitPlayAll() 11583-11590
+uxModule() 11591-11606 · wvStart() 11607-11611 · wvGrp() 11612-11612 · uxWords() 11613-11637 · sitRem() 11638-11638 · BETA_ON 11639-11639 · BETA_OK 11640-11640 · BETA_HIDE 11641-11641
+betaPage() 11642-11642 · betaApply() 11643-11773 · INPUT2 11774-12612 · LS 12613-12613 · LSPART 12614-12614 · LSKIND 12615-12615 · lsTgt() 12616-12616 · lsPlain() 12617-12617
+lsSteps() 12618-12627 · lsMem() 12628-12628 · lsSave() 12629-12629 · lesson() 12630-12632 · lsExit() 12633-12633 · lsTop() 12634-12637 · lsNeed() 12638-12638 · lsGo() 12639-12639
+lsDots() 12640-12644 · lsFoot() 12645-12649 · lsRefresh() 12650-12650 · lsRun() 12651-12655 · lsShow() 12656-12660 · lsDecorate() 12661-12665 · lsActDone() 12666-12668 · lsSit() 12669-12672
+lsConv() 12673-12673 · lsText() 12674-12676 · LSTYPE 12677-12677 · lsKey() 12678-12678 · lsQ() 12679-12686 · lsGr() 12687-12693 · lsExp() 12694-12702 · lsChecklist() 12703-12716
+lsEnd() 12717-12765 · lsK() 12766-12766 · lsL1Fin() 12767-12767 · lsL2Soon() 12768-12768 · lesson2() 12769-12769 · lsSteps2() 12770-12777 · lsNu() 12778-12778 · lsProdCheck() 12779-12787
+lsProd() 12788-12795 · lsEnd2() 12796-13098 · start() 13099-13116
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -2830,7 +2831,11 @@ function home(){
   drawLv(curLv);
   a.appendChild(h("h2",{class:"lvl",style:"margin:44px 0 6px"},t("special"),h("span",null,t("specialD"))));
   var sp=h("div",{class:"grid xgrid"}),spN=0;
+  var trkSeen={};
   X.forEach(function(m){if(/^sp-/.test(m.id)){spN++;return}
+    if(typeof trackOf==="function"&&trackOf(m)){var tk=m.trk;if(trkSeen[tk])return;trkSeen[tk]=1;var T=TRACKS[tk],ms=X.filter(function(z){return z.trk===tk}),lvs=[];ms.forEach(function(z){if(lvs.indexOf(z.lv)<0)lvs.push(z.lv)});
+      sp.appendChild(h("button",{class:"card act themed",onclick:function(){go("trk-"+tk)}},art(ms[0].id),h("span",{class:"label"},lvs.map(function(l){return lvTag(l)})," "+ms.length+" lessons"),h("h3",null,T.ic+" "+T.t),
+        h("span",{class:"foot"},ms.reduce(function(n,z){return n+modStars(z)},0)+" / "+ms.length*ACTS.length*3+" ★")));return}
     sp.appendChild(h("button",{class:"card act themed",onclick:function(){go(m.id)}},art(m.id),
       h("span",{class:"label"},lvTag(m.lv)," "+m.g),h("h3",null,m.t),
       h("span",{class:"foot"},passed(m)?h("span",{class:"badge"},t("passed")):modStars(m)+" / "+ACTS.length*3+" ★")));
@@ -2870,7 +2875,7 @@ function modulePage(m,part){
   part=Math.max(1,Math.min(PARTS.length,part));S.mpart[m.id]=part;save();window.FROMM=m.id+"/"+part;
   function partDone(i){var ks=PARTS[i][3];if(!ks.length)return false;return ks.every(function(k){return k==="guide"?!!S.read[m.id]:k==="cp"?passed(m):(s[k]||0)>0})}
   var mi=M.indexOf(m),sameLv=M.filter(function(z){return z.lv===m.lv});
-  var _spm=/^sp-/.test(m.id);a.appendChild(h("nav",{class:"crumbs","aria-label":"Breadcrumb"},h("button",{class:"link",onclick:function(){go(_spm?"sports":"home")}},"← "+(_spm?"Sports":t("all"))),h("span",null,"/"),h("button",{class:"lvswitch","aria-label":"Change level or module",title:"Change level or module",onclick:function(ev){lvMenu(m,ev.currentTarget)}},lvTag(m.lv,true)," "+LEVELS[m.lv]+" ▾"),h("span",null,"/"),h("span",{class:"crmod"},mi>=0?"Module "+(sameLv.indexOf(m)+1)+" of "+sameLv.length:"Extra lesson")));
+  var _spm=/^sp-/.test(m.id),_trk=typeof trackOf==="function"&&trackOf(m);a.appendChild(h("nav",{class:"crumbs","aria-label":"Breadcrumb"},h("button",{class:"link",onclick:function(){go(_spm?"sports":_trk?"trk-"+_trk:"home")}},"← "+(_spm?"Sports":_trk?TRACKS[_trk].t:t("all"))),h("span",null,"/"),h("button",{class:"lvswitch","aria-label":"Change level or module",title:"Change level or module",onclick:function(ev){lvMenu(m,ev.currentTarget)}},lvTag(m.lv,true)," "+LEVELS[m.lv]+" ▾"),h("span",null,"/"),h("span",{class:"crmod"},mi>=0?"Module "+(sameLv.indexOf(m)+1)+" of "+sameLv.length:"Extra lesson")));
   a.appendChild(h("div",{class:"mhead mhead2"},h("div",{class:"mhl"},
     h("h1",null,m.t),
     h("div",{class:"chips"},h("span",{class:"chip"},"Grammar: "+m.g),h("span",{class:"chip"},"Vocabulary: "+m.v)),
@@ -9444,6 +9449,183 @@ Object.assign(ILL,{"steak":{"c":"<ellipse cx=\"60\" cy=\"76\" rx=\"52\" ry=\"26\
 
 if(typeof ART!=="undefined"&&!ART.sports)ART.sports='<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sports"><rect width="400" height="200" fill="#1565a8"/><circle cx="340" cy="30" r="70" fill="#fff" opacity=".07"/><text x="90" y="128" font-size="78" text-anchor="middle">⚽</text><text x="190" y="118" font-size="62" text-anchor="middle">🎾</text><text x="280" y="130" font-size="70" text-anchor="middle">🏀</text><text x="350" y="160" font-size="44" text-anchor="middle">🏄</text></svg>';
 
+/* ---------- LUISA-34 (28/11): trilha "🏠 Living abroad" — Renting a room (A2), Bank account & address (B1), Health centre (A2), Flatmates & neighbours (B1) ---------- */
+addTopic({m:{id:"renting",lv:"A2",trk:"living",t:"Renting a room",g:"Asking about a room: Is there…? Are the bills included? · How much is…? · for / from… to",v:"Homes, rooms & renting",
+ sit:{t:"Visiting a room to rent in Dublin",who:"Landlady",en:"You are moving to Dublin to study and work. You visit a room in a shared house and ask about the price, the bills and the contract.",pt:"Você vai morar em Dublin para estudar e trabalhar. Você visita um quarto numa casa compartilhada e pergunta sobre o preço, as contas e o contrato.",
+ turns:[["Hi! You must be Ana. Come in. This is the room.",["Hi! Thanks. It's really bright. Is there a desk?","Hi! Thanks. Is very bright. Have a desk?","Hi! Thanks. It's very bright. Has a desk?"],"Keep the subject: It's bright (✗ Is bright). Ask with Is there…? (✗ Have a desk?)."],
+  ["Yes, there's a desk and a wardrobe. The bathroom is next door.",["Great. How much is the rent?","Great. How much costs the rent?","Great. How many is the rent?"],"How much is the rent? (✗ How much costs…?)"],
+  ["It's 650 euros a month.",["Are the bills included?","The bills are included?","Is included the bills?"],"Question with be: Are the bills included? (be before the subject)."],
+  ["Yes, water, electricity and internet are included.",["Perfect. Do I need to pay a deposit?","Perfect. I need pay a deposit?","Perfect. Need I to pay a deposit?"],"Questions with do: Do I need to pay…?"],
+  ["Yes, one month's rent. The contract is for six months.",["OK. Can I move in on the first of March?","OK. I can move in in first of March?","OK. Can I move in at first March?"],"on + date: on the first of March. Move in = mudar para (a casa)."]]},
+ quiz:[["___ a washing machine in the house?",["Is there","Have","Has"],"Is there…? = Tem…? (existir). ✗ Have a…?"],
+  ["___ the bills included?",["Are","Is","Do"],"Bills is plural → Are the bills included?"],
+  ["How much ___ the rent?",["is","costs","does"],"How much is the rent? (✗ How much costs…?)"],
+  ["You pay this at the start and get it back at the end:",["a deposit","a rent","a bill"],"deposit = caução / depósito."],
+  ["The person who rents a room to you is the ___.",["landlord / landlady","owner of the rent","renter"],"landlord (homem) / landlady (mulher) = proprietário(a)."],
+  ["I can move in ___ the 1st of March.",["on","in","at"],"on + date."],
+  ["The contract is ___ six months.",["for","since","during the"],"for + period of time."],
+  ["Electricity, water and gas are the ___.",["bills","counts","accounts"],"bills = contas (de luz, água). ✗ counts"],
+  ["I'd like ___ the room again with my friend.",["to see","see","seeing"],"would like + to + verb."]],
+ match:[["🛏️","bedroom"],["🚿","shower"],["🔑","keys"],["📝","contract"],["💶","rent"],["💡","electricity bill"],["🧺","washing machine"],["🏠","shared house"]],
+ speed:[["Have a desk in the room?",0,"Is there a desk in the room?"],["Are the bills included?",1],["How much costs the rent?",0,"How much is the rent?"],["Can I move in on Monday?",1],["The contract is for one year.",1],["Is very quiet here.",0,"It's very quiet here."],["I need to pay the counts.",0,"I need to pay the bills."],["Do I need to pay a deposit?",1]]},
+ build:[["Are the bills included?","vsoa","Ask about the bills.","As contas estão incluídas?"],["Is there a washing machine?","vsooo","Ask if the house has one.","Tem máquina de lavar?"],["How much is the rent?","qqvoo","Ask the price.","Quanto é o aluguel?"],["Can I move in on Monday?","vsvddd","Ask when you can start.","Posso me mudar na segunda?"]],
+ bk:{g:["___ a fridge in the kitchen?|Is there|Have|Has","___ the bills included?|Are|Is|Do","How much ___ the room?|is|costs|does","The contract is ___ twelve months.|for|since|in","I can move in ___ Saturday.|on|in|at","You get the ___ back when you leave.|deposit|rent|bill","She is my ___. I pay the rent to her.|landlady|owner of house|renter","___ very quiet at night.|It's|Is|Are","Do I need ___ a deposit?|to pay|pay|paying","I share the house ___ three students.|with|of|to"],
+  x:["Which sentence is correct?|Is there a desk in the room?|Have a desk in the room?|Has a desk in the room?","Which sentence is correct?|Are the bills included?|The bills are included?|Is included the bills?","Contas (luz, água) in English:|bills|counts|accounts","Aluguel in English:|rent|rental of month|hire","Which sentence is correct?|It's a big room.|Is a big room.|It a big room.","Caução in English:|deposit|guarantee money|caution","Which sentence is correct?|I'd like to see the room.|I'd like see the room.|I'd like seeing the room.","Mudar para a casa in English:|move in|change to|mudate","Which sentence is correct?|How much is the rent?|How much costs the rent?|How many is the rent?","Which sentence is correct?|The contract is for six months.|The contract is since six months.|The contract is during six months."]},
+ gr:{pts:[{t:"Asking about a room",use:"Ask if something exists with Is there…? / Are there…?. Ask about the price with How much is…?. Ask about the bills with Are the bills included?",pt:"Tem (existe)…? = Is there…? / Are there…? (✗ Have a desk?). Quanto é…? = How much is…? (✗ How much costs?). As contas estão incluídas? = Are the bills included? (be antes do sujeito na pergunta).",
+  form:[["exists?","Is there a desk? · Are there any shelves?"],["price","How much is the rent? · How much is the deposit?"],["included?","Are the bills included? · Is the internet included?"],["need?","Do I need to pay a deposit? · Do I need a contract?"]],
+  ex:["Is there a washing machine in the house?","Are the bills included in the rent?","How much is the deposit?"],bad:["Have a washing machine in the house?","Is there a washing machine in the house?"]},
+  {t:"Dates and time: on, for, from… to",use:"Use on + a date (on the 1st of March), for + a period (for six months) and from… to… for the start and the end (from March to August).",pt:"Na data = on (on the 1st of March). Por um período = for (for six months, ✗ since six months). De… até… = from… to…",
+  form:[["on + date","I can move in on the 1st of March. · on Monday"],["for + period","The contract is for six months."],["from… to…","from March to August · from 9 to 5"],["move","move in (entrar) · move out (sair)"]],
+  ex:["I can move in on Saturday.","The contract is for twelve months.","I'm staying from March to August."],bad:["The contract is since six months.","The contract is for six months."]}],
+  qc:[["___ the bills included?",["Are","Is","Have"]],["The contract is ___ six months.",["for","since","on"]]]},
+ uses:[[["**Is there** / **Are there** = tem (existe)?",["**Is there** a desk?","✗ Have a desk?"]],["**How much is** the rent?",["**How much is** the deposit?"]],["**Are** the bills **included**?",["**Is** the internet **included**?"]]],
+  [["**on** + date",["I can move in **on** the 1st of March."]],["**for** + period",["The contract is **for** six months."]],["**move in** · **move out**",["I **move out** in August."]]]],
+ gx:[{tips:["Tem um/uma…? → Is there a…?","Quanto é…? → How much is…?","Na pergunta, be vem antes: Are the bills included?"],tl:[["Tem escrivaninha?","Is there a desk?"],["Quanto é o aluguel?","How much is the rent?"],["As contas estão incluídas?","Are the bills included?"],["Preciso pagar caução?","Do I need to pay a deposit?"]],note:"Portuguese uses ter for existence: Tem uma mesa. English uses there is / there are. Contas de casa are bills, not counts."},
+  {tips:["on + date: on the 1st of March.","for + period: for six months.","move in / move out."],tl:[["No dia primeiro de março","on the 1st of March"],["Por seis meses","for six months"],["De março a agosto","from March to August"],["Eu saio em agosto.","I move out in August."]],note:"Portuguese says desde for the start of something; for a period English uses for (for six months), not since."}],
+ hook:["Is THERE a desk? ARE the bills included?","ON a date · FOR a period · move IN / OUT."],
+ hlt:[["Tem|Is there","Quanto é|How much is","estão incluídas|included","caução|deposit"],["No dia|on","Por seis meses|for six months","De março a agosto|from March to August","saio|move out"]],
+ kw:["Is there,Are there,How much is,included,deposit,bills","on,for,from,to,move in,move out"],
+ zap:["Have a desk in the room?|Is there a desk in the room?","The bills are included?|Are the bills included?","How much costs the room?|How much is the room?","The contract is since six months.|The contract is for six months.","I need to pay the counts.|I need to pay the bills.","Is very bright!|It's very bright!","I can move in in Monday.|I can move in on Monday.","I like cook, so I need a big kitchen.|I like cooking, so I need a big kitchen."],
+ exp:["c|Is it still available?|Is nobody renting it yet?|Ainda está disponível?|Hi, I saw your ad. Is the room still available?","c|bills included|you don't pay extra for water and electricity|contas incluídas|It's 650 euros, bills included.","p|move in|to start living in a place|mudar-se (para)|I'm moving in next week.","c|a shared house|a house where people rent different rooms|casa compartilhada|I live in a shared house with three students.","c|Can I have a look?|Can I see it?|Posso dar uma olhada?|Can I have a look at the kitchen?","c|It's a deal!|I agree|Fechado!|650 with bills included? It's a deal!"],
+ can:"visit a room, ask about the rent, the bills and the contract, and agree a date to move in",pic:"🏠🔑📝",tone:"sand",rev:["a1-3","a2-2"],tags:"alugar quarto aluguel casa compartilhada contas caução contrato proprietário morar fora rent room landlord landlady deposit bills contract move in shared house living abroad"});
+WV.renting=["🏠|shared house|casa compartilhada|a house where people rent different rooms","🛏️|bedroom|quarto|the room where you sleep","🔑|keys|chaves|you use them to open the door","📝|contract|contrato|a paper you sign with the rules and dates","💶|rent|aluguel|the money you pay every month to live there","💰|deposit|caução|money you pay at the start and get back at the end","💡|bills|contas|money for water, electricity and internet","👩‍💼|landlady / landlord|proprietária / proprietário|the person who owns the house and rents it to you","🧺|washing machine|máquina de lavar|you wash your clothes in it","🚿|shower|chuveiro|you wash your body under it","🪑|furnished|mobiliado|with furniture: a bed, a desk, a wardrobe","📦|move in / move out|mudar-se para / sair|start / stop living in a place"];
+
+addTopic({m:{id:"bankreg",lv:"B1",trk:"living",t:"Bank account & address",g:"Present perfect for news: I've just moved · I haven't got… yet · Polite questions: Could you tell me…? Do you know if…?",v:"Banks, documents & registering",
+ sit:{t:"Opening an account and registering in Toronto",who:"Bank adviser",en:"You've just moved to Toronto for work. You need a bank account, but first the bank asks for proof of address.",pt:"Você acabou de se mudar para Toronto para trabalhar. Você precisa de uma conta no banco, mas antes o banco pede um comprovante de endereço.",
+ turns:[["Good morning. How can I help?",["Hi. I've just moved here and I'd like to open an account.","Hi. I just have moved here and I want open an account.","Hi. I moved here just now and I'd like open a count."],"News that matters now: I've just moved (have + just + participle)."],
+  ["Of course. Do you have your passport and proof of address?",["I have my passport, but I haven't got a bill yet.","I have my passport, but I don't have yet a bill.","I have my passport, but yet I haven't a bill."],"Not yet: I haven't got a bill yet (yet at the end)."],
+  ["No problem. A letter from your employer is fine too.",["Great. Could you tell me what the letter needs to say?","Great. Could you tell me what does the letter need to say?","Great. Can you say me what needs the letter to say?"],"Polite question: Could you tell me what the letter needs to say? (no do/does after the question word)."],
+  ["Just your name, your address and your start date.",["Perfect. Do you know if there's a monthly fee?","Perfect. Do you know if is there a monthly fee?","Perfect. You know if has a monthly fee?"],"Do you know if there's…? (normal word order after if)."],
+  ["There's no fee for the first year.",["That's great. I'll bring the letter tomorrow.","That's great. I bring the letter tomorrow.","That's great. I'm going bring the letter tomorrow."],"A quick decision now: I'll bring it."]]},
+ quiz:[["I ___ moved here, so I don't have a bill yet.",["'ve just","just have","has just"],"I've just moved = acabei de me mudar."],
+  ["I haven't received my bank card ___.",["yet","already","still"],"Negative + yet at the end."],
+  ["Could you tell me where ___?",["the bank is","is the bank","does the bank"],"After Could you tell me…, use normal order: where the bank is."],
+  ["Do you know if ___ a fee?",["there's","is there","has"],"Do you know if there's…? (normal order)"],
+  ["A paper that shows where you live is a ___.",["proof of address","address prove","residence paper"],"proof of address = comprovante de endereço."],
+  ["The bank charges a monthly ___.",["fee","tax","rate of month"],"fee = taxa (do banco). tax = imposto."],
+  ["I need to ___ for a tax number.",["apply","ask","register me"],"apply for = solicitar / pedir (um documento)."],
+  ["I've ___ opened an account, so now I can pay my rent.",["already","yet","ever"],"already = já (antes do que se esperava)."],
+  ["Could you tell me ___ I need to bring?",["what","what do","what does"],"Could you tell me what I need… (no do)."]],
+ match:[["🛂","passport"],["📬","proof of address"],["🏦","bank account"],["💳","debit card"],["🔢","PIN"],["✍️","signature"],["📄","form"],["🧾","bank statement"]],
+ speed:[["I've just moved to Toronto.",1],["Could you tell me where is the bank?",0,"Could you tell me where the bank is?"],["I haven't got my card yet.",1],["I just have arrived.",0,"I've just arrived."],["Do you know if there's a fee?",1],["The bank charges a tax every month.",0,"The bank charges a fee every month."],["I need to fill in this form.",1],["Have a bank near my house?",0,"Is there a bank near my house?"]]},
+ build:[["I've just moved to Toronto.","svvdd","Give your news.","Acabei de me mudar para Toronto."],["I haven't got a bill yet.","svvood","Say you don't have it.","Ainda não tenho uma conta."],["Could you tell me what I need?","vsvoqsv","Ask politely.","Você poderia me dizer do que eu preciso?"],["Do you know if there's a fee?","vsvqvoo","Ask about a fee.","Você sabe se tem taxa?"]],
+ bk:{g:["I've ___ arrived, so I don't have a bank account.|just|yet|ever","I haven't opened an account ___.|yet|already|still","Could you tell me where ___?|the office is|is the office|does the office","Do you know if ___ open on Saturday?|the bank is|is the bank|does the bank","I need a ___ of address.|proof|prove|test","Please fill ___ this form.|in|of|on","The bank doesn't charge a ___ for students.|fee|tax|count","I've ___ got my tax number. Great!|already|yet|ever","Could you tell me how much ___?|it costs|does it cost|costs it","I need to ___ for a residence card.|apply|ask|require"],
+  x:["Which sentence is correct?|I've just moved here.|I just have moved here.|I moved just here.","Which sentence is correct?|Could you tell me where the station is?|Could you tell me where is the station?|Could you say me where is the station?","Which sentence is correct?|I haven't got a bill yet.|I don't have yet a bill.|I haven't yet got bill.","Comprovante de endereço in English:|proof of address|address prove|residence voucher","Taxa (do banco) in English:|fee|tax|rate","Which sentence is correct?|Do you know if there's a fee?|Do you know if is there a fee?|You know if has a fee?","Preencher (formulário) in English:|fill in|complete in|fill of","Which sentence is correct?|Is there a bank near here?|Have a bank near here?|There is a bank near here?","Solicitar (documento) in English:|apply for|ask for to|request of","Which sentence is correct?|I've already opened an account.|I've opened already an account.|I already have opened an account."]},
+ gr:{pts:[{t:"News with present perfect: just, already, yet",use:"Give news that matters now with have + past participle: I've just moved (a short time ago), I've already opened an account (before you expected), I haven't got a card yet (not until now; yet goes at the end).",pt:"Notícias que importam agora: have + particípio. Acabei de = I've just… · Já = I've already… · Ainda não = I haven't… yet (yet no fim da frase).",
+  form:[["just","I've just moved here. · She's just arrived."],["already","I've already opened an account."],["not… yet","I haven't got a bill yet. · Has it arrived yet?"],["participle","moved · opened · got · sent · received"]],
+  ex:["I've just moved to Toronto.","I've already sent the form.","I haven't received my card yet."],bad:["I just have moved here.","I've just moved here."]},
+  {t:"Polite questions: Could you tell me…? Do you know if…?",use:"To sound polite, start with Could you tell me… or Do you know if…, then use normal sentence order: Could you tell me where the bank is? (not where is the bank). Do you know if there's a fee? (not if is there).",pt:"Perguntas educadas: Could you tell me… / Do you know if… e depois a ordem normal (sujeito + verbo), sem do/does: where the bank is (✗ where is the bank), what I need (✗ what do I need).",
+  form:[["Could you tell me…","where the office is? · what I need to bring? · how much it costs?"],["Do you know if…","there's a fee? · the bank is open on Saturday?"],["normal order","where IS the bank? → where the bank IS"],["no do/does","what DO I need? → what I need"]],
+  ex:["Could you tell me where the post office is?","Do you know if I need an appointment?"],bad:["Could you tell me where is the bank?","Could you tell me where the bank is?"]}],
+  qc:[["I haven't got my card ___.",["yet","already","just"]],["Could you tell me where ___?",["the bank is","is the bank","does the bank"]]]},
+ uses:[[["**I've just** + participle = acabei de.",["**I've just moved** here."]],["**already** = já.",["I've **already** opened an account."]],["**not… yet** = ainda não.",["I **haven't** got a bill **yet**."]]],
+  [["**Could you tell me** + normal order.",["Could you tell me where **the bank is**?","✗ where is the bank"]],["**Do you know if** + normal order.",["Do you know if **there's** a fee?"]],["No do/does.",["Could you tell me what **I need**?"]]]],
+ gx:[{tips:["Acabei de chegar → I've just arrived.","Ainda não → haven't… yet (no fim).","Já → already (antes do particípio)."],tl:[["Acabei de me mudar.","I've just moved."],["Já abri a conta.","I've already opened the account."],["Ainda não recebi o cartão.","I haven't received my card yet."],["Já chegou?","Has it arrived yet?"]],note:"Portuguese uses the simple past for recent news (acabei de chegar). English uses the present perfect with just, already and yet when the news matters now."},
+  {tips:["Could you tell me where the bank IS?","Do you know IF there's a fee?","Sem do/does depois de what/where."],tl:[["Você poderia me dizer onde fica o banco?","Could you tell me where the bank is?"],["Você sabe se tem taxa?","Do you know if there's a fee?"],["Pode me dizer do que eu preciso?","Could you tell me what I need?"],["Sabe se está aberto?","Do you know if it's open?"]],note:"In Portuguese the word order does not change in these questions. In English the second part keeps normal order: where the bank is, not where is the bank."}],
+ hook:["I've JUST moved · ALREADY opened · haven't got it YET.","Could you tell me where the bank IS?"],
+ hlt:[["Acabei de|I've just","Já|already","Ainda não|yet","chegou|arrived"],["poderia me dizer|Could you tell me","sabe se|Do you know if","do que eu preciso|what I need","está aberto|it's open"]],
+ kw:["just,already,yet,I've,haven't,participle","Could you tell me,Do you know if,where the,what I need"],
+ zap:["I just have moved here.|I've just moved here.","I don't have yet a bill.|I haven't got a bill yet.","Could you tell me where is the bank?|Could you tell me where the bank is?","Do you know if is there a fee?|Do you know if there's a fee?","The bank charges a tax every month.|The bank charges a fee every month.","Have a bank near here?|Is there a bank near here?","I live here since March.|I've lived here since March.","Can you say me what I need?|Can you tell me what I need?"],
+ exp:["c|proof of address|a paper that shows where you live|comprovante de endereço|A gas bill is a good proof of address.","p|fill in|to complete a form|preencher|Please fill in this form.","p|sign up|to register for something|se cadastrar|I signed up for online banking.","c|Here you go.|Take this|Aqui está.|Here you go, my passport.","c|I'm new in town.|I've just moved here|Sou novo(a) na cidade.|Sorry, I'm new in town. Where's the post office?","c|What do I need to bring?|What documents do I need?|O que eu preciso levar?|What do I need to bring to the appointment?"],
+ can:"open a bank account, give news about your move and ask polite questions about documents",pic:"🏦📬🛂",tone:"sky",rev:["a2-4","b1-1"],tags:"banco conta abrir comprovante de endereço documentos registrar morar fora bank account proof of address register documents passport form living abroad"});
+WV.bankreg=["🏦|bank account|conta bancária|you keep your money there","🛂|passport|passaporte|your travel document","📬|proof of address|comprovante de endereço|a paper that shows where you live","💳|debit card|cartão de débito|you pay with money from your account","🔢|PIN|senha (do cartão)|a secret number for your card","📄|form|formulário|a paper you fill in","✍️|signature|assinatura|your name written by you","🧾|bank statement|extrato|a list of what came in and went out","🪪|ID card|documento de identidade|a card that shows who you are","🏢|employer|empregador|the company you work for","💸|fee|taxa|money the bank charges","📱|online banking|banco on-line|you use your bank on your phone"];
+
+addTopic({m:{id:"health",lv:"A2",trk:"living",t:"Health centre",g:"Making an appointment: I'd like to… · Can I…? · When / What time…? · I need to + verb",v:"Health system & appointments",
+ sit:{t:"Registering at a health centre in Sydney",who:"Receptionist",en:"You've just moved to Sydney. You go to the local health centre to register and make your first appointment with a doctor.",pt:"Você acabou de se mudar para Sydney. Você vai ao posto de saúde do bairro para se cadastrar e marcar a primeira consulta com um médico.",
+ turns:[["Hello! How can I help you?",["Hi. I'd like to register with a doctor, please.","Hi. I want register me with a doctor.","Hi. I would like registering with a doctor."],"I'd like to + verb (✗ I want register me)."],
+  ["Sure. Can you fill in this form? We need your name, address and date of birth.",["OK. Do I need my passport too?","OK. I need my passport too?","OK. Need I my passport too?"],"Questions with do: Do I need…?"],
+  ["Yes, please. And do you want to make an appointment?",["Yes, please. I'd like to see a doctor next week.","Yes. I want to mark a consultation next week.","Yes. I would like to see doctor in next week."],"make an appointment = marcar consulta (✗ mark a consultation)."],
+  ["We have Tuesday at ten or Thursday at three.",["Thursday at three is perfect.","Thursday in three is perfect.","In Thursday at three is perfect."],"on Thursday · at three (o'clock)."],
+  ["Great. Please come ten minutes early.",["OK. What time does the centre open?","OK. What time opens the centre?","OK. What hour the centre opens?"],"What time does it open? (with does)."]]},
+ quiz:[["I'd like ___ an appointment, please.",["to make","make","making"],"I'd like + to + verb."],
+  ["Marcar consulta in English:",["make an appointment","mark a consultation","book a consult of doctor"],"make / book an appointment."],
+  ["Can you ___ this form, please?",["fill in","fill of","complete in"],"fill in a form = preencher."],
+  ["My appointment is ___ Thursday ___ three.",["on / at","in / in","at / on"],"on + day · at + time."],
+  ["What time ___ the health centre open?",["does","is","do"],"What time does it open?"],
+  ["I need ___ my date of birth on the form.",["to write","write","writing"],"need + to + verb."],
+  ["The person at the desk who helps you is the ___.",["receptionist","attendant of desk","secretary of doctor"],"receptionist = recepcionista."],
+  ["Your date of ___ is 3 May 1990.",["birth","born","birthday"],"date of birth = data de nascimento."],
+  ["I can't come on Tuesday. Can I ___ my appointment?",["change","exchange","switch of"],"change an appointment = remarcar."]],
+ match:[["🏥","health centre"],["👩‍⚕️","doctor"],["🗓️","appointment"],["📋","form"],["🕙","waiting room"],["💊","prescription"],["🤒","sick"],["📞","phone the clinic"]],
+ speed:[["I'd like to make an appointment.",1],["I want mark a consultation.",0,"I'd like to make an appointment."],["My appointment is on Friday at ten.",1],["What time opens the clinic?",0,"What time does the clinic open?"],["Can I fill in the form here?",1],["I need write my address.",0,"I need to write my address."],["Have a doctor today?",0,"Is there a doctor today?"],["Can I change my appointment?",1]]},
+ build:[["I'd like to make an appointment.","svvvoo","Ask for an appointment.","Eu gostaria de marcar uma consulta."],["Do I need my passport?","vsvoo","Ask about documents.","Eu preciso do meu passaporte?"],["My appointment is on Thursday.","ssvdd","Say the day.","Minha consulta é na quinta."],["What time does it open?","qqvsv","Ask the time.","Que horas abre?"]],
+ bk:{g:["I'd like ___ with a doctor.|to register|register|registering","Can I ___ an appointment for Monday?|make|mark|do","Please fill ___ this form.|in|of|on","My appointment is ___ Monday.|on|in|at","It's ___ half past nine.|at|on|in","What time ___ the doctor arrive?|does|is|do","I need ___ my passport.|to bring|bring|bringing","Please sit in the ___ room.|waiting|wait|waited","What's your date of ___?|birth|born|birthday","Can I ___ my appointment to Friday?|change|exchange|mark"],
+  x:["Which sentence is correct?|I'd like to make an appointment.|I'd like make an appointment.|I want mark an appointment.","Marcar consulta in English:|make an appointment|mark a consultation|do a consult","Which sentence is correct?|What time does it open?|What time opens it?|What hour it opens?","Which sentence is correct?|My appointment is on Friday at ten.|My appointment is in Friday in ten.|My appointment is at Friday on ten.","Preencher (formulário) in English:|fill in|fill of|complete in","Which sentence is correct?|Is there a doctor here today?|Have a doctor here today?|Has doctor here today?","Data de nascimento in English:|date of birth|born date|birthday date","Which sentence is correct?|I need to bring my passport.|I need bring my passport.|I need bringing my passport.","Posto de saúde in English:|health centre|post of health|health post","Which sentence is correct?|Is it far from here?|Is far from here?|It far from here?"]},
+ gr:{pts:[{t:"Making an appointment",use:"Ask politely with I'd like to + verb and Can I…?. Say you need something with I need to + verb. Make an appointment = marcar consulta; change an appointment = remarcar.",pt:"Para pedir com educação: I'd like to + verbo (Eu gostaria de…) e Can I…? (Posso…?). Preciso = I need to + verbo. Marcar consulta = make an appointment (✗ mark a consultation).",
+  form:[["I'd like to…","I'd like to register. · I'd like to make an appointment."],["Can I…?","Can I see a doctor today? · Can I change my appointment?"],["I need to…","I need to fill in a form. · I need to bring my passport."],["words","make / change / cancel an appointment"]],
+  ex:["I'd like to make an appointment for next week.","Can I see a doctor today?","I need to bring my passport."],bad:["I want mark a consultation.","I'd like to make an appointment."]},
+  {t:"Days and times: on, at, What time…?",use:"Use on + day (on Thursday), at + time (at three) and ask What time does it open/close?",pt:"Dia = on (on Thursday). Hora = at (at three, at half past nine). Que horas abre? = What time does it open? (com does).",
+  form:[["on + day","on Monday · on the 5th of May"],["at + time","at 10 o'clock · at half past three"],["What time…?","What time does it open? · What time is my appointment?"],["early / late","Please come ten minutes early."]],
+  ex:["My appointment is on Thursday at three.","What time does the health centre close?"],bad:["My appointment is in Thursday in three.","My appointment is on Thursday at three."]}],
+  qc:[["I'd like ___ an appointment.",["to make","make","making"]],["What time ___ it close?",["does","is","do"]]]},
+ uses:[[["**I'd like to** + verb.",["**I'd like to** register."]],["**Can I** + verb?",["**Can I** change my appointment?"]],["**make an appointment**.",["✗ mark a consultation"]]],
+  [["**on** + day · **at** + time.",["**on** Thursday **at** three"]],["**What time does** it open?",["✗ What time opens it?"]],["**early** · **late**.",["Come ten minutes **early**."]]]],
+ gx:[{tips:["Eu gostaria de → I'd like to + verbo.","Marcar consulta → make an appointment.","Preciso → I need to + verbo."],tl:[["Eu gostaria de me cadastrar.","I'd like to register."],["Quero marcar uma consulta.","I'd like to make an appointment."],["Posso remarcar?","Can I change my appointment?"],["Preciso levar o passaporte.","I need to bring my passport."]],note:"Portuguese says marcar uma consulta. English says make (or book) an appointment; consultation is very formal and mark is not used."},
+  {tips:["Na quinta → on Thursday.","Às três → at three.","Que horas abre? → What time does it open?"],tl:[["Na quinta às três","on Thursday at three"],["Que horas abre?","What time does it open?"],["Chegue dez minutos antes.","Come ten minutes early."],["Às nove e meia","at half past nine"]],note:"Portuguese uses na/no for days and às for times. English uses on for days and at for times."}],
+ hook:["I'd LIKE TO make an appointment.","ON Thursday AT three · What time DOES it open?"],
+ hlt:[["gostaria de|I'd like to","marcar uma consulta|make an appointment","remarcar|change my appointment","Preciso levar|I need to bring"],["Na quinta|on Thursday","às três|at three","Que horas abre|What time does it open","antes|early"]],
+ kw:["I'd like to,Can I,I need to,make an appointment,register,fill in","on,at,What time,does,early,late"],
+ zap:["I want mark a consultation.|I'd like to make an appointment.","I need write my address.|I need to write my address.","What time opens the clinic?|What time does the clinic open?","My appointment is in Monday.|My appointment is on Monday.","Have a doctor here today?|Is there a doctor here today?","Is near here?|Is it near here?","I'd like register.|I'd like to register.","I have 30 years.|I'm 30 years old."],
+ exp:["c|I'd like to register.|I want to become a patient here|Gostaria de me cadastrar.|Hi, I'd like to register with a doctor.","c|book an appointment|make an appointment|marcar uma consulta|Can I book an appointment for Monday?","c|Take a seat.|Sit down, please|Sente-se, por favor.|Take a seat, the doctor will call you.","c|walk-in clinic|a clinic where you don't need an appointment|clínica sem hora marcada|If it's urgent, go to the walk-in clinic.","p|fill in|to complete a form|preencher|Please fill in this form.","c|Is it urgent?|Do you need help today?|É urgente?|Is it urgent, or can you wait until Monday?"],
+ can:"register at a health centre, fill in a form and make or change an appointment",pic:"🏥🗓️📋",tone:"mint",rev:["a1-2","a2-2"],tags:"saúde posto de saúde médico consulta marcar consulta cadastro formulário morar fora health centre doctor appointment register form living abroad clinic"});
+QWRULES.push(["markappt","g:health",function(G,R){return !/\bwant mark\b/i.test(G)&&/\bmark\b[^.?!]*\b(appointment|consultation)/i.test(G)&&/\b(make|book|change)\b/i.test(R)}]);
+WV.health=["🏥|health centre|posto de saúde|a place where you see a family doctor","👩‍⚕️|GP / family doctor|clínico geral|the doctor you see first","🗓️|appointment|consulta (marcada)|a time to see the doctor","📋|registration form|ficha de cadastro|the form you fill in to become a patient","👩‍💼|receptionist|recepcionista|the person at the desk","🪑|waiting room|sala de espera|where you wait for the doctor","💊|prescription|receita|the paper you take to the pharmacy","🚑|emergency|emergência|a very serious problem","📞|phone line|telefone|you call to book","🎂|date of birth|data de nascimento|the day you were born","🪪|health card|cartão de saúde|a card with your patient number","⏰|walk-in clinic|clínica sem hora marcada|you go without an appointment"];
+
+addTopic({m:{id:"flatmates",lv:"B1",trk:"living",t:"Flatmates & neighbours",g:"House rules: have to / don't have to / mustn't · Polite requests and complaints: Would you mind + -ing? Could you…? · Invitations: Would you like to…?",v:"Sharing a home & living with others",
+ sit:{t:"House rules in a shared flat in London",who:"Flatmate",en:"You've moved into a shared flat in London. Your flatmate Sam wants to agree some house rules, and there's a small problem with the noise.",pt:"Você se mudou para um apartamento compartilhado em Londres. Seu colega de casa, Sam, quer combinar algumas regras, e há um pequeno problema com o barulho.",
+ turns:[["Hey! Have you got a minute? I'd like to talk about the house rules.",["Sure. What do we have to do?","Sure. What we have to do?","Sure. What do we must do?"],"Question: What do we have to do? (✗ do we must)."],
+  ["Well, we take turns to clean the kitchen. And we have to take the bins out on Monday.",["OK. Do I have to clean the bathroom too?","OK. I must to clean the bathroom too?","OK. Have I to clean the bathroom too?"],"Question with have to: Do I have to…? (✗ Have I to…?)."],
+  ["No, you don't have to. The cleaner does it every Friday.",["Great. Oh, and would you mind turning the music down after eleven?","Great. Would you mind to turn down the music after eleven?","Great. You mind turn the music down after eleven?"],"Would you mind + -ing (✗ mind to)."],
+  ["Oh, sorry! I didn't know it was so loud. No problem.",["Thanks. Would you like to have dinner with me on Friday?","Thanks. Do you want having dinner with me in Friday?","Thanks. Would you like have dinner with me on Friday?"],"Invitation: Would you like to + verb?"],
+  ["I'd love to! I'll bring dessert.",["Great. And we mustn't forget the neighbours' party on Saturday!","Great. And we don't have to forget the neighbours' party!","Great. And we must not to forget the party!"],"mustn't = it's important not to (✗ don't have to = not necessary)."]]},
+ quiz:[["We ___ take the bins out on Mondays. It's a house rule.",["have to","has to","must to"],"Obligation: have to + verb."],
+  ["You ___ clean the bathroom. The cleaner does it.",["don't have to","mustn't","haven't to"],"don't have to = not necessary."],
+  ["You ___ leave the front door open at night. It's not safe.",["mustn't","don't have to","haven't"],"mustn't = it's not allowed."],
+  ["Would you mind ___ the door quietly?",["closing","to close","close"],"Would you mind + -ing."],
+  ["Would you like ___ for dinner on Friday?",["to come","coming","come"],"Would you like + to + verb."],
+  ["___ I have to pay for the internet?",["Do","Have","Must"],"Question with have to: Do I have to…?"],
+  ["The people who live next door are your ___.",["neighbours","next-doors","vicinity"],"neighbours (UK) / neighbors (US) = vizinhos."],
+  ["We ___ turns to cook. I cook on Monday, she cooks on Tuesday.",["take","make","do"],"take turns = revezar."],
+  ["Could you ___ the music down, please?",["turn","put","make"],"turn the music down = abaixar a música."]],
+ match:[["🗑️","take the bins out"],["🧽","do the washing-up"],["🔊","loud music"],["🧹","clean the kitchen"],["🏢","neighbours"],["📅","rota"],["🍝","dinner together"],["🚪","knock on the door"]],
+ speed:[["We have to clean the kitchen on Sundays.",1],["Would you mind to turn it down?",0,"Would you mind turning it down?"],["You don't have to cook every day.",1],["I must to pay the bills.",0,"I have to pay the bills."],["Would you like to come to my party?",1],["Have I to take the bins out?",0,"Do I have to take the bins out?"],["You mustn't leave the door open.",1],["Is very noisy at night.",0,"It's very noisy at night."]]},
+ build:[["Do I have to clean the bathroom?","vsvvvoo","Ask about a rule.","Eu tenho que limpar o banheiro?"],["Would you mind turning it down?","vsvvod","Complain politely.","Você se importaria de abaixar?"],["You don't have to pay for cleaning.","svvvvoo","Say it isn't necessary.","Você não precisa pagar pela faxina."],["Would you like to come to dinner?","vsvvvdd","Invite your flatmate.","Você gostaria de vir jantar?"]],
+ bk:{g:["We ___ wash our own plates.|have to|has to|must to","You ___ pay for the internet. It's free.|don't have to|mustn't|haven't to","You ___ use my shampoo without asking.|mustn't|don't have to|haven't","Would you mind ___ quiet after eleven?|being|to be|be","Would you like ___ to the cinema?|to go|going|go","___ we have to buy our own food?|Do|Have|Must","We take ___ to cook.|turns|times|rounds","Could you turn the TV ___, please?|down|low|less","My ___ upstairs is very friendly.|neighbour|neighbourhood|vicinity","She ___ to clean the kitchen today.|has|have|must"],
+  x:["Which sentence is correct?|Do I have to clean the bathroom?|Have I to clean the bathroom?|Do I must clean the bathroom?","Which sentence is correct?|Would you mind turning the music down?|Would you mind to turn the music down?|Would you mind turn the music down?","Not necessary:|You don't have to come.|You mustn't come.|You haven't to come.","Not allowed:|You mustn't leave the door open.|You don't have to leave the door open.|You haven't leave the door open.","Revezar in English:|take turns|make turns|do rounds","Which sentence is correct?|Would you like to have dinner with us?|Would you like having dinner with us?|Would you like have dinner with us?","Vizinhos in English:|neighbours|neighbourhoods|next-doors","Which sentence is correct?|It's very noisy at night.|Is very noisy at night.|It very noisy at night.","Which sentence is correct?|I have to pay the rent on Friday.|I must to pay the rent on Friday.|I have pay the rent on Friday.","Lavar a louça in English:|do the washing-up|wash the dishes of|make the dishes"]},
+ gr:{pts:[{t:"House rules: have to, don't have to, mustn't",use:"Rules and obligations: have to + verb (We have to take the bins out). Not necessary: don't have to (You don't have to clean the bathroom). Not allowed: mustn't (You mustn't leave the front door open). Questions: Do I have to…?",pt:"Ter que = have to + verbo. Não precisa = don't have to. Não pode (proibido) = mustn't. Cuidado: don't have to NÃO é proibição. Pergunta: Do I have to…? (✗ Have I to…?).",
+  form:[["have to","We have to clean the kitchen. · She has to work late."],["don't have to","You don't have to cook every day."],["mustn't","You mustn't leave the front door open."],["question","Do I have to pay for the internet?"]],
+  ex:["We have to take the bins out on Mondays.","You don't have to clean the bathroom.","You mustn't leave the front door open."],bad:["Have I to clean the bathroom?","Do I have to clean the bathroom?"]},
+  {t:"Polite requests, complaints and invitations",use:"Complain politely with Would you mind + -ing? or Could you…?. Invite with Would you like to + verb?. Answer: I'd love to! / I'm afraid I can't.",pt:"Reclamar com educação: Would you mind + -ing? (Você se importaria de…?) ou Could you…?. Convidar: Would you like to + verbo? Responder: I'd love to! / I'm afraid I can't.",
+  form:[["Would you mind + -ing?","Would you mind turning the music down?"],["Could you…?","Could you close the window, please?"],["Would you like to…?","Would you like to have dinner with me?"],["answers","I'd love to! · Sorry, I'm afraid I can't. · No problem."]],
+  ex:["Would you mind keeping the noise down after eleven?","Would you like to come to our party on Saturday?"],bad:["Would you mind to turn the music down?","Would you mind turning the music down?"]}],
+  qc:[["You ___ clean the bathroom. The cleaner does it.",["don't have to","mustn't","haven't"]],["Would you mind ___ the window?",["closing","to close","close"]]]},
+ uses:[[["**have to** = ter que.",["We **have to** take the bins out."]],["**don't have to** = não precisa.",["You **don't have to** cook."]],["**mustn't** = não pode.",["You **mustn't** leave the door open."]]],
+  [["**Would you mind** + -ing?",["Would you mind **turning** it down?","✗ mind to turn"]],["**Could you**…?",["**Could you** close the door?"]],["**Would you like to**…?",["**Would you like to** have dinner?"]]]],
+ gx:[{tips:["Ter que → have to.","Não precisa → don't have to.","Proibido → mustn't."],tl:[["A gente tem que tirar o lixo.","We have to take the bins out."],["Você não precisa limpar o banheiro.","You don't have to clean the bathroom."],["Não pode deixar a porta aberta.","You mustn't leave the door open."],["Eu tenho que pagar a internet?","Do I have to pay for the internet?"]],note:"Não tem que in Portuguese can sound like a prohibition, but don't have to only means it isn't necessary. For a prohibition, use mustn't."},
+  {tips:["Você se importaria de…? → Would you mind + -ing?","Você gostaria de…? → Would you like to…?","Responda: I'd love to!"],tl:[["Você se importaria de abaixar a música?","Would you mind turning the music down?"],["Você poderia fechar a porta?","Could you close the door?"],["Quer jantar com a gente?","Would you like to have dinner with us?"],["Adoraria!","I'd love to!"]],note:"After mind, English uses the -ing form (mind turning), not to + verb. After would like, use to + verb (would like to come)."}],
+ hook:["HAVE TO = ter que · DON'T HAVE TO = não precisa · MUSTN'T = não pode.","Would you MIND turnING it down? Would you LIKE TO come?"],
+ hlt:[["tem que|have to","não precisa|don't have to","Não pode|mustn't","Eu tenho que|Do I have to"],["se importaria de|Would you mind","poderia|Could you","Quer|Would you like to","Adoraria|I'd love to"]],
+ kw:["have to,don't have to,mustn't,Do I have to,house rules","Would you mind,Could you,Would you like to,I'd love to"],
+ zap:["Have I to clean the kitchen?|Do I have to clean the kitchen?","Would you mind to turn it down?|Would you mind turning it down?","I must to pay the rent.|I have to pay the rent.","You don't have to leave the door open. It's forbidden.|You mustn't leave the door open. It's forbidden.","Would you like have dinner with us?|Would you like to have dinner with us?","Is very noisy here.|It's very noisy here.","I live here since January.|I've lived here since January.","I like cook for my flatmates.|I like cooking for my flatmates."],
+ exp:["c|Have you got a minute?|Can we talk now?|Você tem um minutinho?|Have you got a minute? I need to ask you something.","c|take turns|do something one after the other|revezar|We take turns to cook.","c|Keep it down, please.|Please be quieter|Faz menos barulho, por favor.|It's late. Keep it down, please!","c|I'd love to!|Yes, I'd really like that|Adoraria!|Dinner on Friday? I'd love to!","c|No worries.|It's OK, no problem|Sem problemas.|Sorry about the noise! — No worries.","p|get on with|to have a good relationship|se dar bem com|I get on really well with my flatmates."],
+ can:"agree house rules, complain politely about a problem and invite your flatmates and neighbours",pic:"🏢🧹🍝",tone:"lilac",rev:["b1-2","b1-5"],tags:"colegas de casa vizinhos regras da casa reclamar convidar apartamento compartilhado morar fora flatmates neighbours house rules complain invite shared flat living abroad"});
+WV.flatmates=["🧑‍🤝‍🧑|flatmate (UK) / roommate (US)|colega de casa|a person you share a flat with","🏢|neighbours|vizinhos|the people who live next to you","🗑️|take the bins out|levar o lixo para fora|put the rubbish outside","🧽|do the washing-up|lavar a louça|wash the plates and cups","🧹|clean the kitchen|limpar a cozinha|make the kitchen tidy","📅|rota|escala|a list of who does what and when","🔊|noise|barulho|a loud sound","🔉|turn down|abaixar (volume)|make the music quieter","🍝|dinner party|jantar em casa|a meal with friends at home","📜|house rules|regras da casa|what everyone has to do","🔑|spare key|chave reserva|an extra key","🚪|knock|bater (na porta)|hit the door gently to call someone"];
+
+/* LUISA-34 (28/11): trilhas de aulas extras (Living abroad; outras trilhas, como Travel, entram com TRACKS.<chave> e trk:"<chave>" na aula) */
+var TRACKS=window.TRACKS||{};
+TRACKS.living={ic:"🏠",t:"Living abroad",d:"Moving to another country: renting a room, opening a bank account, registering at a health centre and living with flatmates and neighbours.",pt:"Morar fora: alugar um quarto, abrir conta no banco, se cadastrar no posto de saúde e conviver com colegas de casa e vizinhos."};
+function trackOf(m){return m&&m.trk&&TRACKS[m.trk]?m.trk:null}
+function trackHub(key){var T=TRACKS[key];var a=app();cur={k:"trk-"+key};
+  a.appendChild(h("p",null,h("button",{class:"link",onclick:function(){go("home")}},"← "+t("navHome"))));
+  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"Extra lessons"),h("h1",null,T.ic+" "+T.t),h("p",{class:"hint"},T.d+" 🇧🇷 "+T.pt)));
+  ["A1","A2","B1","B2","C1"].forEach(function(lv){var ms=X.filter(function(m){return m.trk===key&&m.lv===lv});if(!ms.length)return;
+    a.appendChild(h("h2",{class:"lvl",style:"margin:22px 0 8px"},lv,h("span",null,LEVELS[lv])));
+    var g=h("div",{class:"grid xgrid"});ms.forEach(function(m){g.appendChild(h("button",{class:"card act themed",onclick:function(){go(m.id)}},art(m.id),
+      h("span",{class:"label"},lvTag(m.lv)," "+m.g),h("h3",null,m.t),
+      h("span",{class:"foot"},passed(m)?h("span",{class:"badge"},t("passed")):modStars(m)+" / "+ACTS.length*3+" ★")))});a.appendChild(g)});
+  window.scrollTo(0,0)}
+(function(){var ab=X.filter(function(m){return m.id==="abroad"})[0];if(ab&&!ab.trk)ab.trk="living"})();
+
 function sportsHub(){
   var a=app();cur={k:"sports"};document.body.setAttribute("data-tone","sky");
   a.appendChild(h("p",null,h("button",{class:"link",onclick:function(){go("home")}},"← "+t("navHome"))));
@@ -10879,6 +11061,7 @@ function route(){
   document.body.setAttribute("data-tone",m?(TONE[m.id]||{A1:"sand",A2:"mint",B1:"lilac",B2:"sky"}[m.lv]):(TONE[k]||""));
   if(k==="qw"&&!window.ONLY_GAMES){if(kp[1])qwPage(kp[1]);else qwList();return}
   if(k==="sports"&&!m){sportsHub();return}
+  if(!m&&k.indexOf("trk-")===0&&typeof TRACKS!=="undefined"&&TRACKS[k.slice(4)]){trackHub(k.slice(4));return}
   if(m)modulePage(m,part);else if(k==="arcade"&&!window.ONLY_GAMES)arcadePage(kp[1]);else if(k==="avatars")avatars();else if(k==="verbs")verbs();else if(k==="review")review(false);else if(k==="mistakes")mistakes();else if(k==="emails")mail(0);else if(k==="spelling")spelling();else if(k==="sentences")gym();else if(k==="stories")storyList();else if(k==="culture")culture();else if(k==="numbers")numbers(0);else if(k==="words")words();else if(k==="voice")voicePage();else if(k==="menu")menu();else if(k==="start")place();else home();
 }
 /* ---------- ORD-09 (accepted 27/11): support language by level. A1 → Portuguese by default (English optional), A2 → bilingual, B1+ → English with a Portuguese button; mini-glossary of grammar terms ---------- */
@@ -11454,7 +11637,7 @@ function uxWords(tab,ix){var a=document.getElementById("app");if(!a)return;a.cla
   if(p.t==="Feelings: -ed or -ing?"&&GX[id]&&(!GX[id][i]||!(GX[id][i].tips||[]).length))GX[id][i]={tips:["-ed = how a person feels: I'm bored, I'm tired, I'm interested.","-ing = what the thing is like: The film is boring.","Careful: I'm boring means you are not interesting!"],tl:[["Estou entediado.","I'm bored."],["O filme é chato.","The film is boring."],["Fiquei cansado.","I was tired."]],note:"Portuguese uses different words (entediado, chato). English changes the ending: bored is how I feel, boring is the thing."}})})();
 function sitRem(m){var X=SITX[m.id];if(!X||!X.rem)return null;SUPPT[X.rem[0]]=X.rem[1];return h("div",{class:"sitrem"},h("span",{class:"label"},"💬 "+tx("From the conversation","Da conversa")),h("p",null,supTx(X.rem[0],m)))}
 var BETA_ON=true;
-var BETA_OK=["safety","money","tech","a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2","c1-1","sp-football","sp-volley","sp-swim","c1-2","c1-3","c1-4","c1-5","c1-6","halloween","christmas","fifteen","transport","doctor","eatout","airport","market","sp-basket","sp-tennis","sp-surf","sp-f1","sp-mma","work","planet","abroad"];
+var BETA_OK=["renting","bankreg","health","flatmates","safety","money","tech","a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2","c1-1","sp-football","sp-volley","sp-swim","c1-2","c1-3","c1-4","c1-5","c1-6","halloween","christmas","fifteen","transport","doctor","eatout","airport","market","sp-basket","sp-tennis","sp-surf","sp-f1","sp-mma","work","planet","abroad"];
 var BETA_HIDE=[];
 function betaPage(k){return !BETA_ON||BETA_HIDE.indexOf(k)<0}
 function betaApply(){if(!BETA_ON)return;var ok=function(m){return BETA_OK.indexOf(m.id)>=0};
@@ -12299,6 +12482,133 @@ var INPUT2={
   ["“sort out” in the text means…",["organise and solve","throw away","divide by colour"],"vocab","Sort out a problem/place = organise it and fix it."],
   ["The flatmate apologised for using the laptop.",["False","True","The text doesn't say"],"tfng","“When I mentioned it, she just laughed.”"]]}
 };
+/* LUISA-34 (28/11): modo aula das aulas da trilha Living abroad */
+INPUT2.renting={who:"Landlady",name:"Mrs Byrne",
+ conv:[
+  ["them","Hi! You must be Ana. Come in, come in. **It's** a bit cold outside!","Oi! Você deve ser a Ana. Entra, entra. Está um pouco frio lá fora!"],
+  ["me","Hi, Mrs Byrne. Thanks! Oh, the house **is** lovely.","Oi, Sra. Byrne. Obrigada! Ah, a casa é linda."],
+  ["them","Thank you. The room **is** upstairs. Follow me.","Obrigada. O quarto fica lá em cima. Me acompanhe."],
+  ["me","Wow, **it's** really bright! **Is there** a desk? I need to study.","Nossa, é bem claro! Tem escrivaninha? Eu preciso estudar."],
+  ["them","Yes, **there's** a desk by the window and a big wardrobe.","Tem, sim: uma escrivaninha perto da janela e um guarda-roupa grande."],
+  ["me","Perfect. **How much is** the rent?","Perfeito. Quanto é o aluguel?"],
+  ["them","**It's** 650 euros a month.","São 650 euros por mês."],
+  ["me","**Are the bills included?**","As contas estão incluídas?"],
+  ["them","Yes, water, electricity and the internet **are included**.","Sim, água, luz e internet estão incluídas."],
+  ["me","Great. **Do I need to** pay a deposit?","Ótimo. Preciso pagar caução?"],
+  ["them","Yes, one month's rent. You get it back when you **move out**.","Sim, um mês de aluguel. Você recebe de volta quando sair."],
+  ["me","OK. And how long is the contract?","Certo. E qual é a duração do contrato?"],
+  ["them","**For** six months, **from** March **to** August.","Seis meses, de março a agosto."],
+  ["me","That's fine. Can I **move in on** the first of March?","Tudo bem. Posso me mudar no dia primeiro de março?"],
+  ["them","Of course. I'll give you the keys that morning.","Claro. Eu te entrego as chaves de manhã."],
+  ["me","It's a deal! Thank you so much.","Fechado! Muito obrigada."]],
+ convQs:[
+  ["What is the conversation mainly about?",["Ana is deciding if she wants to live in the house.","Ana is selling her house to Mrs Byrne.","Mrs Byrne is looking for a job for Ana."],"gist","Ana visits the room and asks about the price and the contract. (Ela está decidindo se aluga o quarto.)"],
+  ["“Are the bills included?” What does Ana want to know?",["If she pays extra for water and electricity.","If the bank is near the house.","If the house has a lot of bills on the table."],"paraphrase","Bills included = she doesn't pay more for water, electricity and internet. (Contas = luz, água, internet.)"],
+  ["Why does Ana ask about a desk?",["She needs a place to study.","She wants to sell her old desk.","She doesn't like the wardrobe."],"inference","She says she needs to study, so a desk is important for her. (Ela precisa estudar.)"],
+  ["How does Ana feel at the end?",["Happy, because she agrees to rent the room.","Worried, because the rent is too high.","Angry, because there is no deposit."],"feeling","“It's a deal!” = she accepts. She is happy. (Ela fecha negócio.)"]],
+ text:{genre:"Ad",title:"🏠 Room to rent · Dublin 8",
+  body:"Bright double room in a quiet shared house. **There's** a desk, a wardrobe and a big window. **There are** two other people in the house: a nurse and a music student. **The rent is** 650 euros a month, **bills included** (water, electricity, internet). One month's **deposit**. Contract **for** six months. **No** parties, please, but **there's** a lovely garden for a quiet coffee. Bus stop two minutes away. Available **from** 1 March.",
+  pt:"Quarto de casal claro numa casa compartilhada tranquila. Tem escrivaninha, guarda-roupa e uma janela grande. Moram mais duas pessoas na casa: uma enfermeira e um estudante de música. O aluguel é 650 euros por mês, com contas incluídas (água, luz, internet). Um mês de caução. Contrato de seis meses. Sem festas, por favor, mas tem um jardim lindo para um café tranquilo. Ponto de ônibus a dois minutos. Disponível a partir de 1º de março."},
+ textQs:[
+  ["Who is this ad for?",["Someone who wants a calm place to live.","Someone who wants to organise big parties.","Someone who wants to buy a house."],"gist","Quiet house, no parties: it's for a calm person. (Para quem quer tranquilidade.)"],
+  ["You don't pay extra for the internet.",["True","False","The text doesn't say"],"tfng","Bills included: water, electricity, internet. (Internet está incluída.)"],
+  ["The music student plays the piano at night.",["The text doesn't say","True","False"],"tfng","The ad says there is a music student, but nothing about the piano. (O texto não diz.)"],
+  ["Why does the ad mention the bus stop?",["Going to the city is easy.","The bus is very noisy.","You have to drive a bus."],"inference","Two minutes from the bus = easy to go places. (Fica fácil se locomover.)"]]};
+INPUT2.bankreg={who:"Bank adviser",name:"Daniel",
+ conv:[
+  ["them","Good morning! Take a seat. How can I help you today?","Bom dia! Sente-se. Como posso ajudar?"],
+  ["me","Hi. **I've just moved** to Toronto and I'd like to open an account.","Oi. Acabei de me mudar para Toronto e gostaria de abrir uma conta."],
+  ["them","Welcome to Canada! **Have you got** your passport with you?","Bem-vindo ao Canadá! Você está com o passaporte?"],
+  ["me","Yes, here you go. **I've already** got my work permit too.","Sim, aqui está. Já tenho a permissão de trabalho também."],
+  ["them","Great. And do you have proof of address, like a bill?","Ótimo. E você tem comprovante de endereço, tipo uma conta?"],
+  ["me","Hmm, not really. **I haven't received** any bills **yet**.","Hmm, não exatamente. Ainda não recebi nenhuma conta."],
+  ["them","That's very common. A letter from your employer works too.","Isso é muito comum. Uma carta do seu empregador também serve."],
+  ["me","Oh, good. **Could you tell me what** the letter **needs** to say?","Ah, que bom. Você poderia me dizer o que a carta precisa dizer?"],
+  ["them","Just your name, your address and your start date.","Só o seu nome, endereço e a data de início."],
+  ["me","Easy. **Do you know if there's** a monthly fee?","Fácil. Você sabe se tem taxa mensal?"],
+  ["them","For newcomers, **there's** no fee for the first year.","Para recém-chegados, não tem taxa no primeiro ano."],
+  ["me","That's great news. And when will I get my card?","Que ótima notícia. E quando vou receber meu cartão?"],
+  ["them","About a week after you bring the letter. It comes by post.","Mais ou menos uma semana depois de você trazer a carta. Chega pelo correio."],
+  ["me","Perfect. **I'll** bring the letter tomorrow morning, then.","Perfeito. Então trago a carta amanhã de manhã."],
+  ["them","Sounds good. See you tomorrow!","Combinado. Até amanhã!"]],
+ convQs:[
+  ["What is the conversation mainly about?",["What the speaker needs to open a bank account.","How to send a letter to Brazil.","How to find a new job in Toronto."],"gist","They talk about documents for a new account. (Documentos para abrir a conta.)"],
+  ["Why can't the speaker show a bill?",["They have only just arrived in the city.","They paid all their bills late.","They lost their wallet."],"inference","“I've just moved… I haven't received any bills yet.” (Chegou faz pouco tempo.)"],
+  ["“That's very common.” What does Daniel mean?",["A lot of people have the same problem.","Bills are very cheap in Canada.","The bank is always busy."],"paraphrase","Very common = it happens to many people. (Acontece com muita gente.)"],
+  ["How does the speaker probably feel about the fee?",["Pleased, because they won't pay it this year.","Angry, because the fee is very high.","Confused, because nobody explains it."],"feeling","“That's great news.” No fee in the first year. (Ficou contente.)"],
+  ["In “It comes by post”, by post means…",["in the mail","on the internet","at the bank"],"vocab","By post (UK) / by mail (US) = pelo correio."]],
+ text:{genre:"Blog post",title:"📝 My first week in Toronto: the paperwork",
+  body:"**I've been** in Toronto for exactly one week, and **I've already** learned one thing: everything needs a document! On Monday I **applied** for my social insurance number. It was quick. **I haven't opened** a bank account **yet**, because the bank wants proof of address, and **I haven't received** a single bill. My manager **has just** written a letter for me, so I'm going to the bank tomorrow. My advice? Bring copies of everything, and don't be shy: ask “**Could you tell me what I need?**” People here are really patient with newcomers.",
+  pt:"Estou em Toronto há exatamente uma semana e já aprendi uma coisa: tudo precisa de documento! Na segunda pedi meu número de seguro social. Foi rápido. Ainda não abri a conta no banco, porque o banco quer comprovante de endereço e eu não recebi nenhuma conta. Minha gerente acabou de escrever uma carta para mim, então vou ao banco amanhã. Meu conselho? Leve cópias de tudo e não tenha vergonha: pergunte “Você poderia me dizer do que eu preciso?”. As pessoas aqui são muito pacientes com recém-chegados."},
+ textQs:[
+  ["What is the main message of the post?",["Moving abroad means a lot of documents, but people help you.","Toronto is a very expensive city.","Banks in Toronto don't open accounts for newcomers."],"gist","Lots of paperwork, but people are patient. (Muita burocracia, mas o pessoal ajuda.)"],
+  ["The writer has a bank account now.",["False","True","The text doesn't say"],"tfng","“I haven't opened a bank account yet.” (Ainda não abriu.)"],
+  ["Why is the writer going to the bank tomorrow?",["Now they have a letter that works as proof of address.","They want to complain about a fee.","They need to apply for a work permit."],"inference","The manager wrote a letter, and the bank accepts it. (Agora tem o comprovante.)"],
+  ["“Don't be shy” means…",["don't be afraid to ask","don't speak too much","don't go alone"],"paraphrase","Shy = tímido. Don't be shy = pode perguntar sem medo."],
+  ["How does the writer feel about the people in Toronto?",["Positive: they are patient and helpful.","Negative: they are always in a hurry.","Nervous: they ask too many questions."],"feeling","“People here are really patient with newcomers.” (Ela gosta.)"]]};
+INPUT2.health={who:"Receptionist",name:"Chloe",
+ conv:[
+  ["them","Good morning! Welcome to Bondi Health Centre. How can I help?","Bom dia! Bem-vinda ao Bondi Health Centre. Como posso ajudar?"],
+  ["me","Hi. I've just moved here. **I'd like to** register with a doctor.","Oi. Acabei de me mudar para cá. Gostaria de me cadastrar com um médico."],
+  ["them","No problem. **Can you fill in** this form, please?","Sem problema. Pode preencher este formulário, por favor?"],
+  ["me","Sure. **Do I need** my passport?","Claro. Preciso do meu passaporte?"],
+  ["them","Yes, and your address in Sydney.","Sim, e seu endereço em Sydney."],
+  ["me","Here you go. What does 'DOB' mean on the form?","Aqui está. O que significa 'DOB' no formulário?"],
+  ["them","Date of birth. Just the day, the month and the year.","Data de nascimento. Só o dia, o mês e o ano."],
+  ["me","Ah, OK. Thanks! **I'd like to make an appointment**, too.","Ah, entendi. Obrigada! Eu gostaria de marcar uma consulta também."],
+  ["them","Is it urgent?","É urgente?"],
+  ["me","No, it's just a check-up. I feel fine.","Não, é só um check-up. Estou bem."],
+  ["them","OK. We have **Tuesday at** ten or **Thursday at** three.","Certo. Temos terça às dez ou quinta às três."],
+  ["me","Thursday **at** three is perfect. **What time does** the centre **open**?","Quinta às três está perfeito. Que horas o posto abre?"],
+  ["them","At eight. Please come ten minutes early on Thursday.","Às oito. Por favor, chegue dez minutos antes na quinta."],
+  ["me","Great. And **can I change** the appointment by phone?","Ótimo. E posso remarcar a consulta por telefone?"],
+  ["them","Yes, just call us the day before. See you on Thursday!","Pode, é só ligar um dia antes. Até quinta!"]],
+ convQs:[
+  ["What does the speaker do at the health centre?",["Registers and books a time to see a doctor.","Buys medicine for a cold.","Asks for a job as a receptionist."],"gist","She registers and makes an appointment. (Cadastro + consulta.)"],
+  ["“Is it urgent?” What does Chloe want to know?",["If the speaker needs to see a doctor today.","If the speaker is in a hurry to go home.","If the form is difficult."],"paraphrase","Urgent = needs help now. (Precisa ser atendida hoje?)"],
+  ["Why can the speaker wait until Thursday?",["She isn't sick. It's only a check-up.","Tuesday is a holiday.","The doctor is on holiday until Thursday."],"inference","“It's just a check-up. I feel fine.” (Ela não está doente.)"],
+  ["The speaker has to arrive at…",["ten to three","three o'clock","eight o'clock"],"inference","Appointment at three + ten minutes early = 2:50, ten to three. (Às 14h50.)"]],
+ text:{genre:"Information leaflet",title:"🏥 New patients: how to register",
+  body:"Welcome to Bondi Health Centre! **To register**, please bring your passport and a document with your address. **Fill in** the registration form at reception. **You need to** register before your first appointment. **To make an appointment**, call us **from** 8 am **to** 6 pm, **Monday to Friday**, or use our app. **If you can't come**, please **change or cancel** your appointment 24 hours before. If you have a serious problem at night or **at** the weekend, go to the hospital. For small problems, our walk-in clinic is open **on** Saturday mornings.",
+  pt:"Bem-vindo ao Bondi Health Centre! Para se cadastrar, traga seu passaporte e um documento com seu endereço. Preencha a ficha de cadastro na recepção. Você precisa se cadastrar antes da primeira consulta. Para marcar uma consulta, ligue das 8h às 18h, de segunda a sexta, ou use nosso aplicativo. Se não puder vir, remarque ou cancele a consulta com 24 horas de antecedência. Se tiver um problema grave à noite ou no fim de semana, vá ao hospital. Para problemas pequenos, nossa clínica sem hora marcada abre aos sábados de manhã."},
+ textQs:[
+  ["What is the leaflet mainly for?",["To explain how new patients can start using the centre.","To sell medicine to new patients.","To find new doctors for the centre."],"gist","How to register and book. (Como começar a usar o posto.)"],
+  ["You can book an appointment on Sunday by phone.",["False","True","The text doesn't say"],"tfng","Phone: Monday to Friday, 8 to 6. (Por telefone só de segunda a sexta.)"],
+  ["You have a small problem on Saturday morning. What can you do?",["Visit the clinic that doesn't need an appointment.","Wait until the hospital opens.","Call the centre at 7 am."],"inference","The walk-in clinic is open on Saturday mornings. (Vá à clínica sem hora marcada.)"],
+  ["“Cancel your appointment” means…",["say you won't go","go to the appointment early","make two appointments"],"paraphrase","Cancel = cancelar, dizer que não vai."]]};
+INPUT2.flatmates={who:"Flatmate",name:"Sam",
+ conv:[
+  ["them","Hey! **Have you got a minute?** I'd like to talk about the house rules.","Oi! Tem um minutinho? Queria conversar sobre as regras da casa."],
+  ["me","Sure. What **do we have to** do?","Claro. O que a gente tem que fazer?"],
+  ["them","Not much, really. We **take turns** to clean the kitchen. There's a rota on the fridge.","Não muita coisa. A gente reveza a limpeza da cozinha. Tem uma escala na geladeira."],
+  ["me","OK. **Do I have to** clean the bathroom too?","Tá. Eu tenho que limpar o banheiro também?"],
+  ["them","No, you **don't have to**. A cleaner comes every Friday.","Não, não precisa. Uma faxineira vem toda sexta."],
+  ["me","Nice! What about the bins?","Legal! E o lixo?"],
+  ["them","We **have to** take them out on Monday nights. The truck comes really early.","A gente tem que levar para fora segunda à noite. O caminhão passa bem cedo."],
+  ["me","Got it. Oh, can I say something? It's a bit awkward…","Entendi. Ah, posso falar uma coisa? É meio chato…"],
+  ["them","Of course! Go ahead.","Claro! Pode falar."],
+  ["me","**Would you mind turning** the music **down** after eleven? I start work at seven.","Você se importaria de abaixar a música depois das onze? Eu começo a trabalhar às sete."],
+  ["them","Oh no, I'm so sorry! I didn't know it was that loud. **No worries**, I'll use headphones.","Ah, não, desculpa! Não sabia que estava tão alto. Sem problemas, vou usar fone."],
+  ["me","Thanks, Sam. **Would you like to** have dinner with me on Friday? I'm making Brazilian food.","Obrigada, Sam. Quer jantar comigo na sexta? Vou fazer comida brasileira."],
+  ["them","**I'd love to!** Can I invite Mrs Patel from upstairs? She's really nice.","Adoraria! Posso chamar a Sra. Patel, do andar de cima? Ela é muito simpática."],
+  ["me","Great idea. We **mustn't** forget to tell her before Thursday.","Ótima ideia. A gente não pode esquecer de avisar antes de quinta."],
+  ["them","I'll knock on her door tonight. Friday dinner, then!","Bato na porta dela hoje à noite. Jantar de sexta, então!"]],
+ convQs:[
+  ["What are the two flatmates mainly doing?",["Agreeing how to live well together.","Looking for a new flat.","Planning a holiday."],"gist","Rules, a small problem and an invitation. (Combinando a convivência.)"],
+  ["Why does the speaker say “It's a bit awkward”?",["She feels a little uncomfortable about complaining.","The kitchen is very dirty.","She doesn't understand the rota."],"feeling","Awkward = desconfortável. Complaining is not easy. (Reclamar é chato.)"],
+  ["Why does the music after eleven matter to the speaker?",["She gets up early for work.","She wants to sleep in the living room.","She doesn't like Sam's music."],"inference","“I start work at seven.” She needs to sleep. (Ela acorda cedo.)"],
+  ["How does Sam react to the complaint?",["He apologises and finds a solution.","He gets angry and leaves.","He says the music is not loud."],"feeling","“I'm so sorry… I'll use headphones.” (Ele pede desculpas e resolve.)"],
+  ["“You don't have to clean the bathroom” means…",["It isn't necessary for her to clean it.","She is not allowed to clean it.","She has to clean it later."],"paraphrase","Don't have to = não precisa (not a prohibition)."]],
+ text:{genre:"Note on the fridge",title:"📌 Hi from Flat 3B!",
+  body:"Hello, neighbours! We're having a small dinner **on** Friday **at** 7 pm. **Would you like to** come? There will be Brazilian food and lots of desserts. **You don't have to** bring anything, just come and say hi! We're new in the building, and **we'd love to** meet you. One more thing: **we're sorry** about the noise last weekend. **We've talked** about it, and now we have a **quiet time** after 11 pm. If there's a problem, please knock on our door. Ana & Sam",
+  pt:"Olá, vizinhos! Vamos fazer um jantarzinho na sexta às 19h. Vocês gostariam de vir? Vai ter comida brasileira e muitas sobremesas. Não precisam trazer nada, é só vir dar um oi! Somos novos no prédio e adoraríamos conhecer vocês. Mais uma coisa: desculpem pelo barulho no último fim de semana. A gente conversou sobre isso e agora temos horário de silêncio depois das 23h. Se tiver algum problema, é só bater na nossa porta. Ana e Sam"},
+ textQs:[
+  ["What is the main purpose of the note?",["To invite the neighbours and start a good relationship.","To sell Brazilian food to the neighbours.","To complain about the neighbours' noise."],"gist","An invitation and an apology. (Convidar e fazer amizade.)"],
+  ["The neighbours have to bring food.",["False","True","The text doesn't say"],"tfng","“You don't have to bring anything.” (Não precisa levar nada.)"],
+  ["Why do Ana and Sam say sorry?",["There was too much noise from their flat.","They forgot the neighbours' party.","Their food was too spicy."],"inference","They apologise for the noise last weekend. (Fizeram barulho.)"],
+  ["“Quiet time” means…",["a time when everyone keeps the noise down","a time for dinner","a time to clean the flat"],"vocab","Quiet time = horário de silêncio."],
+  ["The neighbours already know Ana and Sam well.",["False","True","The text doesn't say"],"tfng","“We're new in the building, and we'd love to meet you.” (Ainda não se conhecem.)"]]};
+
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
 var LS=null,LSACTS=[["quiz","Grammar quiz"],["match","Memory match"],["build","Sentence builder"]];
 var LSPART={warm:["Warm-up","Aquecimento"],you:["Your turn","Sua vez"],conv:["Conversation","Conversa"],text:["Reading","Texto"],gram:["Grammar","Gramática"],prac:["Practice","Prática"]};
