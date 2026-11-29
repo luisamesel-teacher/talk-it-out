@@ -1150,7 +1150,8 @@ body[data-page="module"] .gdesc{display:none}
 .wsb.under{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd166}
 .wsb.hit{animation:wsok .5s}.wsb.bad{animation:lshake .4s}
 @keyframes wsok{50%{transform:scale(1.08);box-shadow:0 0 18px #7CFC9A}}
-@media (max-width:520px){.wsb small{display:none}.wsb b{font-size:12px}.wsw{font-size:17px;padding:6px 12px}}
+@media (max-width:420px){.penkick{gap:5px;flex-wrap:nowrap}.penkick .btn{min-width:0;padding:12px 13px}}
+@media (max-width:520px){.wsb small{display:none}.wsb b{font-size:12px;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:-.2px;line-height:1.15;text-align:center}.wsw{font-size:17px;padding:6px 12px}}
 
 .optpan .tile.off,.tiles .tile.off{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .hoopc{cursor:pointer;max-height:calc(100vh - 300px);width:auto;max-width:100%;margin:0 auto}
@@ -3178,7 +3179,7 @@ var HOW={
  race:function(l){return [["🏎️","Steer with ← → or tap the left or right side of the road."],["🧩","Three gates come with three words. Drive into the next word of the sentence."],["🎨","Emoji and colours help you: blue = subject, red = verb, green = adjective."],["❤️","A wrong gate costs a life. Finish the sentences before the robot!"]]},
  penalty:function(l){return [["🎯","Aim: move the mouse or drag your finger. You can also use ← → ↑ ↓."],["⚽","Shoot: click or tap where you want the ball to go. SPACE and the SHOOT button work too."],["❓","Goal? Now answer the question. Only a right answer makes the goal count."],["🏆",l>=5?"Final phase: 5 shots. Score all 5!":"You have 10 shots. Score "+(l>=4?8:5+l)+" to pass phase "+l+"."]]},
  sort:function(l){return [["⬇️","Words fall from the sky."],["🧺","Put each word in the right basket: tap the basket, or move with ← → and drop with ↓."],["❤️","A wrong basket costs a life. You have 3."],["🏆","Sort "+sortNeed(l)+" words to win."]]},
- pool:function(l){return [l>=5?["🎱","Impossible: drag back from the white ball like a slingshot. Direction = angle, distance = power. Let go to shoot."]:["🎱","Tap or click the table to aim, then tap again to lock the angle. Move sideways to choose the power and tap to shoot."],["🔤","Hit the word ball into the right pocket."],["❌","Wrong pocket, or the white ball in a pocket: you lose a life."],["🏆","Pocket "+poolNeed(l)+" words in the right pockets to win."]]}
+ pool:function(l){return [l>=5?["🎱","Impossible: drag back from the white ball like a slingshot. Direction = angle, distance = power. Let go to shoot."]:["🎱","Touch or click the table where you want to aim and let go: the angle locks. Power: on a phone, drag your finger away from the white ball (near = soft, far = strong) and let go; on a computer, move sideways and click."],["🔤","Hit the word ball into the right pocket."],["❌","Wrong pocket, or the white ball in a pocket: you lose a life."],["🏆","Pocket "+poolNeed(l)+" words in the right pockets to win."]]}
 };
 function gRestart(m,k,lv){if(lv){if(!S.pick)S.pick={};S.pick[m.id+":"+k]=lv;save()}GP.quick=m.id+":"+k;GAMES[k](m)}
 function gIntro(m,k,ui){
@@ -3249,7 +3250,7 @@ function penalty(m){
   var GX0=110,GX1=530,GY0=70,GY1=250,SX=320,SY=372,aim={x:320,y:150},kx=320,kdx=320,phase="aim",ball=null,txt=null,keeperGuess=0;
   var cv=h("canvas",{width:W,height:H,class:"court pen","aria-label":"Penalty: aim at the goal and shoot"}),cx=cv.getContext("2d"),modal=h("div",null);
   ui.stage.appendChild(cv);
-  ui.stage.appendChild(h("div",{class:"penctl"},
+  ui.stage.appendChild(h("div",{class:"penctl penkick"},
     h("button",{class:"btn ghost","aria-label":"Aim left",onclick:function(){mv(-30,0)}},"◀"),
     h("button",{class:"btn ghost","aria-label":"Aim up",onclick:function(){mv(0,-25)}},"▲"),
     h("button",{class:"btn shoot",onclick:shoot},"⚽ SHOOT"),
@@ -3406,7 +3407,7 @@ function wpool(m){
   /* 27/11 (Luisa): levels 1-4 = tap/click to lock the angle, then move sideways (mouse, cursor or finger) to set the power, tap/click again (or let go) to shoot. Impossible = the old slingshot: pull back from the white ball, angle and distance at the same time. */
   var shotBtn=h("button",{class:"btn shoot","aria-label":IMP?"Shoot":"Lock the aim"},IMP?"🎱 SHOOT":"🔒 LOCK AIM"),reBtn=h("button",{class:"btn ghost reaim",hidden:true,"aria-label":"Choose the angle again"},"↩ Aim again");
   function setPow(v){pow=Math.max(.12,Math.min(1,v));pmeter.style.width=Math.round(pow*100)+"%";pmeter.parentNode.className=pow>.8?"hot":""}
-  function ctl(){if(IMP){shotBtn.textContent="🎱 SHOOT";return}var p=phase==="power";shotBtn.textContent=p?"🎱 SHOOT":"🔒 LOCK AIM";shotBtn.setAttribute("aria-label",p?"Shoot":"Lock the aim");reBtn.hidden=!p;hintEl.textContent=p?(TOUCH?"💪 Angle locked. Now put your finger on the table and drag it away from the white ball: close to the ball = soft, far = strong. Let go to shoot.":"💪 Angle locked. Move sideways to choose the power (→ stronger, ← softer), then tap or click to shoot."):"🎯 Touch the table where you want to aim (drag to adjust, ⟲ ⟳ fine-tune). Then tap or click again to lock the angle."}
+  function ctl(){if(IMP){shotBtn.textContent="🎱 SHOOT";return}var p=phase==="power";shotBtn.textContent=p?"🎱 SHOOT":"🔒 LOCK AIM";shotBtn.setAttribute("aria-label",p?"Shoot":"Lock the aim");reBtn.hidden=!p;hintEl.textContent=p?(TOUCH?"💪 Angle locked. Now put your finger on the table and drag it away from the white ball: close to the ball = soft, far = strong. Let go to shoot.":"💪 Angle locked. Move sideways to choose the power (→ stronger, ← softer), then tap or click to shoot."):"🎯 Touch the table where you want to aim (drag to adjust, ⟲ ⟳ fine-tune). Let go to lock the angle."}
   function lockAim(x){if(phase!=="aim"||GP.on)return;phase="power";aimPt=aimPt||null;px0=x==null?null:x;setPow(.12);ctl()}
   function reAim(){if(phase!=="power")return;phase="aim";px0=null;pDown=false;pmeter.style.width="0%";ctl()}
   function holdTurn(d){var b=h("button",{class:"btn ghost aimbtn","aria-label":d<0?"Turn left":"Turn right"},d<0?"⟲":"⟳"),iv=null;
@@ -6477,7 +6478,7 @@ function wcross(m){
   score();raf=requestAnimationFrame(frame);ui.ready(function(){if(my===tok)round()});
 }
 GAMES.cross=wcross;GICONS.cross="🚦";GLIST.push("cross");
-HOW.cross=function(l){return [["🚶","Move with the arrows (or tap where you want to go)."],["🚗","Don't let the cars hit you!"],["🚪","At the top, walk into the door with the word that fills the gap."],["❤️","A car or a wrong door costs a heart. Get through 6 doors to win."]]};
+HOW.cross=function(l){return [["🚶","Swipe on the road in the direction you want to go (or use the arrows / tap where you want to go)."],["🚗","Don't let the cars hit you!"],["🚪","At the top, walk into the door with the word that fills the gap."],["❤️","A car or a wrong door costs a heart. Get through 6 doors to win."]]};
 COACH.cross=[[".dtask","Read the sentence. Which word fills the gap?"],[".court.crossc","Cross the road. Watch the cars!"],[".crossctl","Swipe on the road (or use these buttons / the arrow keys). Walk into the right door at the top."]];
 Object.assign(T.en,{cross:"Cross the road",crossD:"Cross the busy road and walk into the door with the right word."});
 Object.assign(T.pt,{cross:"Cross the road",crossD:"Atravesse a rua movimentada e entre na porta com a palavra certa."});
