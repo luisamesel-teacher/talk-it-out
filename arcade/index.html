@@ -74,10 +74,10 @@ lyPage() 11907-11918 · lyCard() 11919-11925 · BETA_OK 11926-11926 · BETA_HIDE
 LSPART 13010-13010 · LSKIND 13011-13011 · lsTgt() 13012-13012 · lsPlain() 13013-13013 · lsSteps() 13014-13023 · lsMem() 13024-13024 · lsSave() 13025-13025 · lesson() 13026-13028
 lsExit() 13029-13029 · lsTop() 13030-13033 · lsNeed() 13034-13034 · lsGo() 13035-13035 · lsDots() 13036-13040 · lsFoot() 13041-13045 · lsRefresh() 13046-13046 · lsRun() 13047-13051
 lsShow() 13052-13056 · lsDecorate() 13057-13061 · lsActDone() 13062-13064 · lsSit() 13065-13068 · lsConv() 13069-13069 · lsText() 13070-13072 · LSTYPE 13073-13073 · lsKey() 13074-13074
-lsQ() 13075-13082 · lsGr() 13083-13089 · lsExp() 13090-13098 · lsChecklist() 13099-13112 · lsEnd() 13113-13161 · lsK() 13162-13162 · lsD() 13163-13163 · lsCount() 13164-13164
-lsFinN() 13165-13165 · lsNextN() 13166-13166 · lsSoonN() 13167-13167 · lsSoonTx() 13168-13168 · lsL1Fin() 13169-13169 · lsL2Soon() 13170-13170 · lessonN() 13171-13171 · lesson2() 13172-13172
-lsSteps2() 13173-13180 · lsNu() 13181-13181 · lsProdCheck() 13182-13190 · lsProd() 13191-13198 · lsEnd2() 13199-13435 · DWN 13436-13454 · DWNL 13455-13455 · dwBox() 13456-13458
-dwIdx() 13459-13459 · dwHit() 13460-13460 · dwLine() 13461-13552 · start() 13553-13563
+lsQ() 13075-13082 · lsGr() 13083-13089 · lsExp() 13090-13098 · lsChecklist() 13099-13112 · lsEnd() 13113-13280 · lsK() 13281-13281 · lsD() 13282-13282 · lsCount() 13283-13283
+lsFinN() 13284-13284 · lsNextN() 13285-13285 · lsSoonN() 13286-13286 · lsSoonTx() 13287-13287 · lsL1Fin() 13288-13288 · lsL2Soon() 13289-13289 · lessonN() 13290-13290 · lesson2() 13291-13291
+lsSteps2() 13292-13299 · lsNuList() 13300-13300 · lsNu() 13301-13301 · lsProdCheck() 13302-13310 · lsProd() 13311-13318 · lsEnd2() 13319-13555 · DWN 13556-13574 · DWNL 13575-13575
+dwBox() 13576-13578 · dwIdx() 13579-13579 · dwHit() 13580-13580 · dwLine() 13581-13672 · start() 13673-13683
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -13159,6 +13159,125 @@ INPUT2["a1-1"].l2={who:"Classmate",name:"Tom",
   ["This is Tom. ___ wife is Brazilian.",["His","Her","Your"],"grammar","A esposa é do Tom (ele) → his. Your é só de “você”."],
   ["Carla is a doctor. ___ from Brazil.",["She's","Is","Her"],"grammar","A frase precisa de sujeito: She's from Brazil."],
   ["How old is Bia? — ___ six.",["She's","She has","Has"],"grammar","Idade usa be: She's six (nunca She has six)."]]};
+/* LUISA-33 (29/11) · a2-1 Past stories: Lesson 2 (Remember it), Lesson 3 (Use it), Lesson 4 (Mix it) */
+INPUT2["a2-1"].l2={who:"Friend",name:"Leo",
+ sit:{t:"A phone call: what happened last night?",en:"Your friend Leo calls you. Last night you went to a concert and something went wrong.",pt:"Seu amigo Leo liga para você. Ontem à noite você foi a um show e algo deu errado."},
+ warm:[
+  ["In Lesson 1, what did the dog do at the beach?",["It ate Ana's lunch.","It bit Ana's sister.","It swam with Ana."],"recall","The dog took Ana's sandwich. — O cachorro pegou o sanduíche da Ana."],
+  ["Complete: “We ___ lunch when a dog took my sandwich.”",["were having","had","was having"],"recall","Action in progress + we → were having. — Ação em andamento com we → were having."],
+  ["Which sentence is right?",["We didn't buy another sandwich.","We didn't bought another sandwich.","We not bought another sandwich."],"recall","After didn't, use the base verb: didn't buy. — Depois de didn't, verbo na forma base."],
+  ["Mia cleaned the flat all Saturday. On Sunday she was…",["tired","tiring","boring"],"recall","How a person feels → -ed: tired. — O que a pessoa sente → -ed."]],
+ conv:[
+  ["them","Hey! How **was** the concert last night?","Oi! Como foi o show ontem à noite?"],
+  ["me","Well… it **was** a bit **disappointing**, to be honest.","Bom… foi um pouco decepcionante, para ser sincera."],
+  ["them","Really? Why? You **were** so **excited** about it!","Sério? Por quê? Você estava tão animada!"],
+  ["me","We **were waiting** outside when it **started** to rain. Really hard!","A gente estava esperando lá fora quando começou a chover. Muito forte!"],
+  ["them","Oh no! **Did** you **have** an umbrella?","Ah, não! Você tinha guarda-chuva?"],
+  ["me","No, I **didn't**. I **was** completely wet when we **got** in.","Não. Eu estava completamente molhada quando a gente entrou."],
+  ["them","That's so **annoying**. And the band? **Were** they good?","Que chato. E a banda? Eles foram bons?"],
+  ["me","They **were** amazing, but the sound **was** terrible. We **couldn't** hear the singer.","Eles foram incríveis, mas o som estava péssimo. A gente não conseguia ouvir o cantor."],
+  ["them","What a shame! **Were** you **bored**?","Que pena! Você ficou entediada?"],
+  ["me","No, not bored, just **disappointed**. But at the end, they **played** my favourite song!","Entediada, não, só decepcionada. Mas no final eles tocaram a minha música favorita!"],
+  ["them","So it **wasn't** all bad!","Então não foi tudo ruim!"],
+  ["me","No! I **sang** every word. I **was** so happy that I forgot the rain.","Não! Eu cantei cada palavra. Fiquei tão feliz que esqueci a chuva."]],
+ convQs:[
+  ["What is the call mainly about?",["A night out that didn't go as planned.","Buying tickets for a concert.","A problem with Leo's umbrella."],"gist","She tells Leo about a concert with some problems. — Ela conta sobre um show com problemas."],
+  ["How did Ana feel before the concert?",["She was really looking forward to it.","She was worried about the weather.","She didn't want to go."],"feeling","Leo says she was so excited. — O Leo diz que ela estava muito animada."],
+  ["Why couldn't they understand the singer?",["The speakers didn't work well.","The singer was ill.","It was raining inside."],"inference","The sound was terrible. — O problema era o som."],
+  ["The concert ended with a song Ana loves.",["True","False","The text doesn't say"],"tfng","True: at the end they played her favourite song. — Verdadeiro."]],
+ nuT:"Feelings: -ed or -ing?",nuLabel:"Same past, new feelings",
+ prod:[
+  ["A time you were excited","Uma vez em que você ficou animada(o)","I was really excited when I got my first job."],
+  ["Something that was boring or annoying","Algo chato ou irritante","The film was boring, so I fell asleep."],
+  ["What you were doing when something happened","O que você estava fazendo quando algo aconteceu","I was cooking when my phone rang."]],
+ checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb: didn't go.","Depois de did / didn't, use o verbo na forma base: didn't go."],["\\b(i|we|they|he|she) (was|were) (bored|interested)? ?(boring|interesting|exciting|tiring)\\b(?! (film|day|book|trip))","Feelings of a person take -ed: I was bored.","Sentimento da pessoa leva -ed: I was bored."],["\\bi were\\b|\\b(we|they|you) was\\b","I was / we were.","I was / we were."]],
+ prac:[
+  ["The film was so long. I was really ___.",["bored","boring","bore"],"grammar","How you feel → -ed: bored. — Como você se sente → -ed."],
+  ["That was an ___ trip! I loved it.",["exciting","excited","excite"],"grammar","The trip makes people feel → -ing: exciting. — O passeio causa a emoção → -ing."],
+  ["I ___ TV when the lights went off.",["was watching","watched","were watching"],"grammar","Long action interrupted → was + -ing. — Ação longa interrompida → was + -ing."],
+  ["We ___ the bus, so we took a taxi.",["missed","were missing","miss"],"grammar","Short finished action → past simple. — Ação curta terminada → past simple."],
+  ["___ you tired after the party?",["Were","Did","Was"],"grammar","you → were: Were you tired? — Com you, use were."]],
+ cans:[["I can tell a story with was / were + -ing and the past simple.","Eu sei contar uma história com was / were + -ing e o past simple."],["I can say how I felt: bored, excited, disappointed.","Eu sei dizer como me senti: bored, excited, disappointed."],["I can use -ing adjectives for things: a boring film.","Eu sei usar adjetivos com -ing para coisas: a boring film."]]};
+
+INPUT2["a2-1"].l3={who:"Colleague",name:"Sam",
+ sit:{t:"Monday at work: your weekend trip",en:"It is Monday. Your colleague Sam asks about your trip to the mountains. Later, you write a short post about it.",pt:"É segunda-feira. Seu colega Sam pergunta sobre a sua viagem para a serra. Depois, você escreve um post curto sobre ela."},
+ warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lessons 1 and 2","Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["In Lesson 2, why was Ana wet at the concert?",["It rained while she was outside.","She fell into a pool.","Leo threw water on her."],"recall","They were waiting outside when it started to rain. — Choveu enquanto ela esperava."],
+  ["Complete: “I was ___ with the sound.” (decepcionada)",["disappointed","disappointing","disappoint"],"recall","A person's feeling → -ed. — Sentimento da pessoa → -ed."],
+  ["Which question is right?",["Did you have an umbrella?","Had you an umbrella?","Did you had an umbrella?"],"recall","Questions in the past: Did + you + base verb. — Pergunta no passado: Did + sujeito + verbo base."]],
+ conv:[
+  ["them","Morning! How **was** your trip to the mountains?","Bom dia! Como foi a sua viagem para a serra?"],
+  ["me","Fantastic! But I **was** a bit **afraid of** the cable car at first.","Fantástica! Mas no começo eu fiquei com um pouco de medo do bondinho."],
+  ["them","Ha! I'm **afraid of** heights too. **Did** you go up?","Ha! Eu também tenho medo de altura. Você subiu?"],
+  ["me","Yes, I **did**. The view **was** amazing. I'm so **glad** I **tried** it.","Subi. A vista era incrível. Estou tão feliz que tentei."],
+  ["them","Nice. **Did** you **do** anything else?","Que legal. Você fez mais alguma coisa?"],
+  ["me","We **visited** a chocolate factory. My son **is** really **interested in** how things are made.","A gente visitou uma fábrica de chocolate. Meu filho se interessa muito por como as coisas são feitas."],
+  ["them","Chocolate! You're **lucky**. **Was** it expensive?","Chocolate! Que sorte. Foi caro?"],
+  ["me","No, it **wasn't**. And they **gave** us free samples!","Não. E eles deram amostras grátis!"],
+  ["them","I'm **jealous of** you now. **Did** you take photos?","Agora estou com inveja de você. Você tirou fotos?"],
+  ["me","Lots! I'm going to post them tonight. I'm not very **good at** writing captions, though.","Muitas! Vou postar hoje à noite. Mas não sou muito boa em escrever legendas."]],
+ convQs:[
+  ["What did Ana do on the trip?",["She went sightseeing with her family.","She worked in a factory.","She stayed in the hotel."],"gist","She took a cable car and visited a chocolate factory. — Ela passeou com a família."],
+  ["How does Ana feel about the cable car now?",["Happy that she did it.","Still too scared to try it.","Angry about the price."],"feeling","“I'm so glad I tried it.” — Ela está feliz por ter tentado."],
+  ["Why did they probably visit the factory?",["Her son enjoys finding out about production.","Sam told them to go.","It was the only open place."],"inference","Her son is interested in how things are made. — O filho dela gosta de saber como as coisas são feitas."]],
+ nuT:"Adjective + preposition: afraid of, good at, interested in",nuLabel:"Grammar for the task",nuEyebrow:["Grammar for the task","Gramática para a tarefa"],
+ prodStep:"Your turn: a post about a trip",prodTitle:["Write a short post about a trip or a weekend","Escreva um post curto sobre uma viagem ou um fim de semana"],prodIntro:["Three parts: where you went, what happened, how you felt. Use the examples as a model.","Três partes: aonde você foi, o que aconteceu, como você se sentiu. Use os exemplos como modelo."],prodDone:["You wrote a post about a trip","Você escreveu um post sobre uma viagem"],prodUnit:["parts","partes"],
+ prod:[
+  ["Where did you go and with who?","Aonde você foi e com quem?","Last weekend I went to Gramado with my husband.","long"],
+  ["What happened? (one thing that was happening + one thing that happened)","O que aconteceu? (algo em andamento + algo que aconteceu)","We were walking in the park when it started to snow!","long"],
+  ["How did you feel? Use an adjective + preposition","Como você se sentiu? Use adjetivo + preposição","I was very excited about the snow. I'm not afraid of the cold!","long"]],
+ checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb: didn't go.","Depois de did / didn't, use o verbo base: didn't go."],["\\b(afraid|scared) (with|from|about)\\b","afraid of / scared of.","afraid of / scared of (medo DE)."],["\\b(good|bad) (in|on) (\\w+ing|cooking|writing|english|sports?)\\b","good at / bad at.","good at / bad at (bom EM)."],["\\binterested (on|about|for)\\b","interested in.","interested in (interessado EM)."]],
+ prac:[
+  ["My daughter is really good ___ maths.",["at","in","on"],"grammar","good at. — Bom EM = good AT."],
+  ["Are you interested ___ history?",["in","on","about"],"grammar","interested in."],
+  ["I'm afraid ___ spiders.",["of","with","from"],"grammar","afraid of. — Medo DE = afraid OF."],
+  ["She was proud ___ her son.",["of","for","with"],"grammar","proud of. — Orgulhoso DE = proud OF."],
+  ["We were tired ___ waiting, so we left.",["of","with","from"],"grammar","tired of + -ing. — Cansado DE esperar."]],
+ cans:[["I can write a short post about a trip in the past.","Eu sei escrever um post curto sobre uma viagem no passado."],["I can use afraid of, good at, interested in.","Eu sei usar afraid of, good at, interested in."],["I can say what was happening when something happened.","Eu sei dizer o que estava acontecendo quando algo aconteceu."]]};
+
+INPUT2["a2-1"].l4={who:"Neighbour",name:"Rosa",
+ sit:{t:"A strange night in the building",en:"Your neighbour Rosa tells you about a strange night in your building. Then you do a mini-test with everything from this module.",pt:"Sua vizinha Rosa conta sobre uma noite estranha no prédio. Depois você faz um mini-teste com tudo deste módulo."},
+ warmLabel:"Mix it",warmDone:["Warm-up: you mixed all the grammar of the module","Aquecimento: você misturou toda a gramática do módulo"],
+ warm:[
+  ["Which sentence is right?",["Nobody saw anything.","Nobody didn't see anything.","Nobody didn't saw nothing."],"recall","English uses one negative only. — Em inglês, só uma negativa."],
+  ["How do you say the -ed in “wanted”?",["/ɪd/ (an extra syllable)","/t/","/d/"],"recall","After t or d, -ed is /ɪd/: wan-ted. — Depois de t ou d, -ed vira uma sílaba."],
+  ["Complete: “I was ___ in the story.”",["interested","interesting","interest"],"recall","A person's feeling → -ed. — Sentimento → -ed."]],
+ conv:[
+  ["them","You won't believe what **happened** last night!","Você não vai acreditar no que aconteceu ontem à noite!"],
+  ["me","What? Tell me!","O quê? Me conta!"],
+  ["them","I **was reading** in bed when I **heard** a strange noise in the corridor.","Eu estava lendo na cama quando ouvi um barulho estranho no corredor."],
+  ["me","Were you **scared**?","Você ficou com medo?"],
+  ["them","A little! I **opened** the door, but I **didn't see** anything.","Um pouco! Eu abri a porta, mas não vi nada."],
+  ["me","Maybe it **was** the wind?","Talvez fosse o vento?"],
+  ["them","That's what I **thought**. But then the lights **started** to go on and off!","Foi o que eu pensei. Mas aí as luzes começaram a acender e apagar!"],
+  ["me","That's really **frightening**! What **did** you do?","Que assustador! O que você fez?"],
+  ["them","I **called** the porter. He **was laughing** when he **arrived**.","Liguei para o porteiro. Ele estava rindo quando chegou."],
+  ["me","Why **was** he laughing?","Por que ele estava rindo?"],
+  ["them","It **was** his cat! It **was playing** with the light switch in the corridor.","Era o gato dele! Ele estava brincando com o interruptor do corredor."],
+  ["me","Ha! So nobody **was** in danger. That's a **funny** ending.","Ha! Então ninguém estava em perigo. É um final engraçado."]],
+ convQs:[
+  ["What is Rosa's story about?",["A mystery in the building with a silly explanation.","A thief who tried to enter her flat.","A problem with her own cat."],"gist","The noise and the lights were the porter's cat. — Era o gato do porteiro."],
+  ["Why did the lights go on and off?",["An animal was touching the switch.","There was a storm.","The porter was testing them."],"inference","The cat was playing with the light switch. — O gato mexia no interruptor."],
+  ["Rosa's flat has a cat.",["The text doesn't say","True","False"],"tfng","We only know the porter has a cat. — Só sabemos que o porteiro tem um gato."]],
+ nuT:["One negative only","-ed sounds: /t/, /d/ or /ɪd/"],nuLabel:"Mix it",nuEyebrow:["Mix it: review","Mistura: revisão"],
+ prodStep:"Your turn: a short story",prodTitle:["Tell a short story in 3 sentences","Conte uma história curta em 3 frases"],prodIntro:["A strange, funny or scary moment. Mix the past simple, the past continuous and a feeling.","Um momento estranho, engraçado ou assustador. Misture past simple, past continuous e um sentimento."],prodDone:["You told a short story","Você contou uma história curta"],prodUnit:["sentences","frases"],
+ prod:[
+  ["Set the scene: what were you doing?","Comece: o que você estava fazendo?","I was walking home last Friday."],
+  ["What happened?","O que aconteceu?","Suddenly, a man asked me for directions in French!"],
+  ["How did you feel and how did it end?","Como você se sentiu e como terminou?","I was surprised, but I helped him with my phone."]],
+ checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb.","Depois de did / didn't, use o verbo base."],["\\b(didn't|wasn't|weren't|couldn't)\\b[^.]*\\b(nothing|nobody|never|no one)\\b","One negative only: I didn't see anything / I saw nothing.","Só uma negativa: I didn't see anything / I saw nothing."]],
+ pracLabel:"Mini-test",
+ prac:[
+  ["We ___ dinner when the phone rang.",["were having","had","have"],"grammar","Interrupted action → were + -ing."],
+  ["She ___ to the party last night.",["didn't go","didn't went","not went"],"grammar","didn't + base verb."],
+  ["The lesson was really ___.",["interesting","interested","interest"],"grammar","A thing that causes the feeling → -ing."],
+  ["I'm not very good ___ cooking.",["at","in","on"],"grammar","good at."],
+  ["Which word has -ed as an extra syllable?",["needed","played","worked"],"grammar","need → need-ed /ɪd/ (after d)."],
+  ["Which sentence is right?",["I didn't tell anyone.","I didn't tell nobody.","I not told anyone."],"grammar","One negative only."],
+  ["___ you at home yesterday?",["Were","Did","Was"],"grammar","you → were."],
+  ["He was afraid ___ the dark when he was a child.",["of","from","with"],"grammar","afraid of."]],
+ cans:[["I can mix the past simple and the past continuous in a story.","Eu sei misturar past simple e past continuous numa história."],["I can use only one negative in a sentence.","Eu sei usar só uma negativa na frase."],["I can say -ed in three ways: /t/, /d/, /ɪd/.","Eu sei pronunciar o -ed de três jeitos: /t/, /d/, /ɪd/."]]};
 function lsK(m){return m&&m.l2?m.id+"#"+(m.ln||2):m.id}
 function lsD(m){return INPUT2[m.id]["l"+(m.ln||2)]}
 function lsCount(id){var I=INPUT2[id];if(!I)return 0;var n=1;while(I["l"+(n+1)])n++;return n}
@@ -13174,11 +13293,12 @@ function lsSteps2(m){var D=lsD(m),st=[];
   D.warm.forEach(function(q){st.push({k:"q",n:D.warmLabel||"Do you remember?",q:q,g:"warm"})});
   st.push({k:"sit",n:"The situation",g:"conv"});st.push({k:"conv",n:"The conversation",g:"conv"});
   D.convQs.forEach(function(q){st.push({k:"q",n:"Check · conversation",q:q,g:"conv"})});
-  if(D.nu)st.push({k:"nu",n:D.nuLabel||"Same grammar, new use",g:"gram"});
+  lsNuList(m).forEach(function(p){st.push({k:"nu",n:(D.nuLabel||"Same grammar, new use")+(D.nu?"":" · "+p.t),p:p,g:"gram"})});
   st.push({k:"prod",n:D.prodStep||"Your turn: 3 sentences about you",g:"you"});
   D.prac.forEach(function(q){st.push({k:"q",n:D.pracLabel||"Practise",q:q,g:"prac"})});
   st.push({k:"end",n:"Done!",g:"prac"});return st}
-function lsNu(m,s,b){var D=lsD(m);lsGr(m,{p:D.nu},b);var e=b.querySelector(".lsn-eyebrow");if(e)e.textContent="📘 "+(D.nuEyebrow?tx(D.nuEyebrow[0],D.nuEyebrow[1]):tx("Same grammar, new use","Mesma gramática, novo uso"))}
+function lsNuList(m){var D=lsD(m);if(D.nu)return [D.nu];if(!D.nuT)return [];var g=GR[m.id]||{pts:[]};return [].concat(D.nuT).map(function(t){return g.pts.filter(function(p){return p.t===t})[0]}).filter(Boolean)}
+function lsNu(m,s,b){var D=lsD(m);lsGr(m,{p:s.p||D.nu},b);var e=b.querySelector(".lsn-eyebrow");if(e)e.textContent="📘 "+(D.nuEyebrow?tx(D.nuEyebrow[0],D.nuEyebrow[1]):tx("Same grammar, new use","Mesma gramática, novo uso"))}
 function lsProdCheck(t){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length<2)return [tx("Write a full sentence.","Escreva uma frase completa.")];
   if(/^(sou|tenho|meu|minha|eu|ele|ela|o |a )/i.test(t))A.push(tx("Write it in English 🙂","Escreva em inglês 🙂"));
   if(/\b(i|you|he|she|we|they|my \w+|\w+'s \w+)\s+(have|has)\s+\d+\s*(years?|anos)?\b/i.test(t))A.push(tx("Age uses be: I'm 34 (not I have 34 years).","Idade usa be: I'm 34 (e não I have 34 years)."));
@@ -13197,7 +13317,7 @@ function lsProd(m,s,b){var D=lsD(m),i=LS.i,A1=m.lv==="A1",A2=m.lv==="A2",saved=L
     h("p",{class:"lsn-p"},D.prodIntro?tx(D.prodIntro[0],D.prodIntro[1]):tx("Use the examples as a model. Then press Check.","Use os exemplos como modelo. Depois aperte Conferir.")),box,h("div",{class:"lsn-end"},btn)));
   if(LS.done[i])setTimeout(function(){btn.click()},0)}
 function lsEnd2(m,s,b){var D=lsD(m),N=m.ln||2,base=m.base||m,r=lsMem(lsK(m)),self=r.self||(r.self={});
-  var studied=[["🧠",D.warmDone?tx(D.warmDone[0],D.warmDone[1]):tx("Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1")],["💬",tx("Conversation: ","Conversa: ")+D.sit.t]];if(D.nu)studied.push(["📘",tx("Grammar: ","Gramática: ")+D.nu.t]);studied.push(["✍️",D.prodDone?tx(D.prodDone[0],D.prodDone[1]):tx("You wrote 3 sentences about you","Você escreveu 3 frases sobre você")],["🎯",tx("Practice: "+D.prac.length+" questions","Prática: "+D.prac.length+" perguntas")]);
+  var studied=[["🧠",D.warmDone?tx(D.warmDone[0],D.warmDone[1]):tx("Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1")],["💬",tx("Conversation: ","Conversa: ")+D.sit.t]];lsNuList(m).forEach(function(p){studied.push(["📘",tx("Grammar: ","Gramática: ")+p.t])});studied.push(["✍️",D.prodDone?tx(D.prodDone[0],D.prodDone[1]):tx("You wrote 3 sentences about you","Você escreveu 3 frases sobre você")],["🎯",tx("Practice: "+D.prac.length+" questions","Prática: "+D.prac.length+" perguntas")]);
   var cans=D.cans?D.cans.map(function(c){return typeof c==="string"?c:tx(c[0],c[1])}):["I can ask yes / no questions with be: Are you…? Is it…?","I can give short answers: Yes, I am. / No, I'm not.",tx("I can talk about my family with his and her.","Eu sei falar da minha família com his e her.")];
   var rev=h("p",{class:"rev",hidden:true},tx("Not sure yet? Go back with the dots below, or review it in the module.","Ainda em dúvida? Volte pelas bolinhas, ou revise no módulo."));
   function upd(){rev.hidden=cans.every(function(c,i){return self[i]})}
