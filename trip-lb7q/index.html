@@ -58,7 +58,7 @@ MAP END -->
 .mvtime{font-weight:800;color:#ff8a5c;text-align:right;min-height:1.2em}
 .mvopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}.mvopt.ok{background:#3ccf9f!important;color:#06261b!important}.mvopt.bad{opacity:.45;text-decoration:line-through}
 .mvkw ul{margin:6px 0 0;padding-left:20px}.mvkw li{margin:3px 0}
-.dlstage{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}@media(max-width:640px){.dlstage{grid-template-columns:1fr}.dlfig{max-width:180px;margin:0 auto}}
+.dlstage{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}@media(max-width:640px){.dlstage{grid-template-columns:minmax(0,1fr)}.dlfig{max-width:180px;margin:0 auto}.dlpiece{max-width:100%;min-width:0}.dlpiece svg{max-width:100%}}
 .dlfig{position:relative;background:linear-gradient(180deg,#ffe3ec 0%,#fff6e8 62%,#e9d3b6 62%,#dcc19e 100%);border:4px solid #ff8fab;border-radius:22px;padding:14px 10px 8px;display:flex;justify-content:center;box-shadow:inset 0 0 0 4px #fff}.dlfig::before{content:"";position:absolute;left:12%;right:12%;top:8px;height:8px;border-radius:8px;background:#ffd166;box-shadow:0 2px 0 #c9a13e}
 .dlcard{background:#1f2456;border:2px solid #3b3f8f;border-radius:14px;padding:12px 14px}.dlwant{font-size:20px;font-weight:800;line-height:1.35;margin:6px 0 0;color:#fff}
 .dlrow{display:flex;gap:8px;margin:12px 0 6px}.dlin{flex:1;min-width:0;font:700 18px system-ui;padding:10px 12px;border-radius:12px;border:2px solid #4cc9f0;background:#0b0d1f;color:#fff}
@@ -6270,7 +6270,9 @@ function wdoll(m){
     return ps.slice(0,NP)}
   function draw(){var o={};Object.keys(dressed).forEach(function(s){o[s]=dressed[s]});doll.innerHTML=dollSVG(o,210)}
   function norm(x){return x.toLowerCase().replace(/[^a-z\- ]/g,"").replace(/\s+/g," ").trim()}
-  function which(x){x=norm(x);var hit=null;Object.keys(DIT).forEach(function(k){if(norm(k)===x||DIT[k].a.indexOf(x)>=0)hit=k});return hit}
+  function which1(x){var hit=null;Object.keys(DIT).forEach(function(k){if(norm(k)===x||DIT[k].a.indexOf(x)>=0)hit=k});return hit}
+  /* 29/11 student test: "a dress", "the hat", "hats", "scarves" are fine answers, not spelling mistakes */
+  function which(x){x=norm(x).replace(/^(a pair of|pair of|a|an|the|my|her|his|some) /,"");return which1(x)||(/ves$/.test(x)&&which1(x.replace(/ves$/,"f")))||(/(ss|sh|ch|x)es$/.test(x)&&which1(x.replace(/es$/,"")))||(/s$/.test(x)&&which1(x.replace(/s$/,"")))||null}
   function drawCard(){card.innerHTML="";card.appendChild(h("span",{class:"label"},"👗 Dress the doll like this"));
     var row=h("div",{class:"dltarget"});outfit.forEach(function(p){var o={};o[p.s]=p;var done1=todo.indexOf(p)<0,b=h("div",{class:"dlpiece"+(done1?" done":"")+(picking===p?" now":"")});
       b.innerHTML=dollSVG(o,p.s==="full"?70:76,DVB[p.s],true);
@@ -6281,6 +6283,7 @@ function wdoll(m){
     inp.disabled=false;inp.value="";try{inp.focus({preventScroll:true})}catch(e){}
     ui.talk("Look at the clothes. Write the name of each piece.")}
   function submit(){if(GP.on||picking)return;var x=inp.value;if(!norm(x))return;var k=which(x);inp.value="";
+    if(!k&&/^(a pair of |the |my )?(shoes?|clothes|top|bottoms?)$/.test(norm(x))){msg.textContent="👀 Be more specific: which word is it? ("+(/shoe/.test(x)?"trainers, boots or sandals":"T-shirt, shirt, sweater, trousers…")+")";msg.className="dlmsg";return}
     if(!k){msg.textContent="🤔 “"+x+"”? Check the spelling!";msg.className="dlmsg bad";return}
     var p=todo.filter(function(q){return q.n===k})[0];
     if(!p){msg.textContent=outfit.some(function(q){return q.n===k})?"✓ The "+k+" is already on.":"“"+k+"” is a clothes word, but it isn't in this picture.";msg.className="dlmsg";return}
