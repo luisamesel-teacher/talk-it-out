@@ -1,94 +1,95 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2693 and 2694 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-225 and 234-1925
-WIDE_LAYOUT 1934-1935 · TIO_LVS 1936-1936 · M 1937-2187 · X 2188-2258 · ART 2259-2265 · GR 2266-2354 · GX 2355-2423 · BK 2424-2526
-PIC 2527-2527 · HOOK 2528-2541 · TLN 2542-2550 · EXP 2551-2568 · VERBS 2569-2570 · CAN 2571-2575 · CULT 2576-2596 · GYM 2597-2608
-BD 2609-2688 · TAGN 2689-2689 · LEVELS 2690-2690 · ACTS 2691-2692 · ACH 2695-2695 · PSETS 2696-2696 · faceEl() 2697-2697 · FACES 2698-2700
-T 2701-2778 · S 2779-2779 · KEY 2780-2780 · t() 2781-2781 · save() 2782-2782 · load() 2783-2787 · day() 2788-2788 · touchStreak() 2789-2791
-h() 2792-2804 · shuffle() 2805-2805 · starsFor() 2806-2806 · starEl() 2807-2807 · mod() 2808-2808 · art() 2809-2809 · modStars() 2810-2810 · PASS 2811-2811
-passed() 2812-2812 · actsDone() 2813-2813 · certOK() 2814-2814 · go() 2815-2815 · toTop() 2816-2816 · app() 2817-2817 · pick() 2818-2820 · bar() 2821-2843
-goBack() 2844-2844 · lvTag() 2845-2845 · menu() 2846-2863 · steps() 2864-2873 · nextStep() 2874-2876 · home() 2877-2951 · modulePage() 2952-3061 · backBtn() 3062-3063
-shell() 3064-3071 · swIcon() 3072-3072 · finish() 3073-3105 · run() 3106-3108 · chat() 3109-3140 · loose() 3141-3141 · writeIt() 3142-3180 · mcRun() 3181-3203
-quizItems() 3204-3204 · speedItems() 3205-3205 · quiz() 3206-3206 · cpItems() 3207-3216 · cpWhere() 3217-3224 · checkpoint() 3225-3271 · build() 3272-3318 · match() 3319-3355
-speed() 3356-3379 · HLT 3380-3393 · KW 3394-3407 · kw() 3408-3416 · caps() 3417-3417 · diffB() 3418-3419 · sents() 3420-3420 · hl() 3421-3429
-noteKind() 3430-3434 · BKIND 3435-3435 · blk() 3436-3437 · grammar() 3438-3483 · SERVE 3484-3490 · miss() 3491-3497 · ALL_LV 3498-3498 · maxLv() 3499-3499
-lvOf() 3500-3500 · bkItem() 3501-3501 · qKey() 3502-3502 · qFresh() 3503-3503 · qMark() 3504-3504 · gameQ() 3505-3505 · gameQ0() 3506-3506 · askPanel() 3507-3524
-LVN 3525-3525 · arcade() 3526-3544 · gTimer() 3545-3547 · fmtT() 3548-3548 · arcadeEnd() 3549-3571 · tennis() 3572-3665 · duel() 3666-3696 · wDiff() 3697-3701
-zap() 3702-3745 · GAMES 3746-3748 · GP 3749-3749 · gclk() 3750-3750 · gHold() 3751-3751 · gGo() 3752-3752 · gClose() 3753-3753 · gFocus() 3754-3756
-COACH 3757-3769 · gCoach() 3770-3789 · TURNG 3790-3790 · gStartNow() 3791-3791 · gReady() 3792-3798 · gOverlay() 3799-3800 · GICONS 3801-3801 · GLIST 3802-3802
-sortNeed() 3803-3803 · poolNeed() 3804-3804 · HOW 3805-3813 · gRestart() 3814-3814 · gIntro() 3815-3834 · gCount() 3835-3848 · gPause() 3849-3863 · WCL 3864-3864
-WSB 3865-3871 · wsClasses() 3872-3872 · wsBank() 3873-3875 · wsWhy() 3876-3878 · penalty() 3879-3989 · wsort() 3990-4025 · wpool() 4026-4197 · HOOPS_BOT 4198-4198
-hoops() 4199-4368 · wonOf() 4369-4369 · starsWon() 4370-4370 · gameList() 4371-4375 · WT 4376-4387 · WTL 4388-4390 · wtubes() 4391-4443 · GN 4444-4462
-GNM 4463-4463 · GNL 4464-4466 · wgenius() 4467-4510 · TUBEMODS 4511-4511 · hasQ() 4512-4512 · hasGame() 4513-4530 · gameCards() 4531-4534 · hub() 4535-4561
-bossSVG() 4562-4581 · cert() 4582-4607 · timeline() 4608-4627 · today() 4628-4628 · exList() 4629-4629 · exFind() 4630-4630 · dueList() 4631-4632 · exCard() 4633-4633
-expr() 4634-4646 · review() 4647-4668 · verbList() 4669-4669 · memBoard() 4670-4682 · verbs() 4683-4727 · mistakes() 4728-4751 · PF 4752-4761 · PQ 4762-4762
-ENTRY 4763-4763 · TRACK 4764-4764 · HELPS 4765-4765 · TIPS 4766-4781 · L2() 4782-4782 · place() 4783-4813 · placeResult() 4814-4835 · avatars() 4836-4889
-VIS 4890-4890 · funnel() 4891-4924 · MAIL 4925-4960 · mailMock() 4961-4965 · MCOL 4966-4966 · mailInbox() 4967-4982 · mailChunks() 4983-4985 · MAILX 4986-4986
-MAILEX 4987-4987 · mailExam() 4988-4994 · mailBank() 4995-5001 · mail() 5002-5032 · mailBuild() 5033-5057 · mailQuiz() 5058-5153 · canSpeak() 5154-5154 · voiceScore() 5155-5162
-voices() 5163-5166 · sayIt() 5167-5172 · voicePage() 5173-5190 · spNorm() 5191-5191 · spellDeck() 5192-5204 · spelling() 5205-5241 · gym() 5242-5291 · culture() 5292-5307
-progressCard() 5308-5317 · NUM 5318-5354 · clockSVG() 5355-5361 · numbers() 5362-5380 · numDrill() 5381-5420 · WV 5421-5435 · ADJ 5436-5442 · ADJQ 5443-5443
-ADVF 5444-5444 · ADVD 5445-5445 · ADVM 5446-5446 · ADVP 5447-5447 · ADVQ 5448-5448 · strip() 5449-5449 · meter() 5450-5450 · wvList() 5451-5451
-ILL 5452-5452 · illEl() 5453-5453 · pics() 5454-5454 · words() 5455-5498 · wDrill() 5499-5522 · LAB 5523-5750 · LAB_FIT 5751-5751 · labFits() 5752-5752
-LABMAP 5753-5753 · LSLOT 5754-5754 · LLINES 5755-5755 · labDi() 5756-5756 · labNeed() 5757-5757 · LPART 5758-5758 · labOpts() 5759-5771 · labRobot() 5772-5793
-LABCOIN 5794-5794 · labParty() 5795-5812 · labSentence() 5813-5831 · labCheck() 5832-5854 · labFreqT() 5855-5855 · labOneDay() 5856-5857 · isFreqT() 5858-5858 · vowelSound() 5859-5859
-labArt() 5860-5870 · labTense() 5871-5881 · ww0() 5882-5883 · labSense() 5884-5913 · labLines() 5914-5914 · lslot() 5915-5915 · labBeOpts() 5916-5924 · beForm() 5925-5925
-beFits() 5926-5927 · beSense() 5928-5936 · labBe() 5937-5958 · labContOpts() 5959-5969 · contWhere() 5970-5970 · contNow() 5971-5971 · contSense() 5972-5988 · labCont() 5989-6006
-labFutOpts() 6007-6017 · futBe() 6018-6018 · futSense() 6019-6038 · labFut() 6039-6060 · cmpOpts() 6061-6072 · cmpSense() 6073-6089 · labCmp() 6090-6125 · ppOpts() 6126-6137
-ppSense() 6138-6162 · labPP() 6163-6187 · lcOpts() 6188-6197 · lcSense() 6198-6220 · labLC() 6221-6242 · labPcOpts() 6243-6252 · pcSense() 6253-6273 · labPc() 6274-6289
-relOpts() 6290-6299 · relSense() 6300-6311 · labRel() 6312-6328 · ADJG 6329-6329 · adjOpts() 6330-6342 · adjSense() 6343-6351 · labAdj() 6352-6384 · condOpts() 6385-6395
-condNeg() 6396-6396 · condSense() 6397-6412 · labCond() 6413-6432 · pasOpts() 6433-6443 · pasV() 6444-6444 · pasTy() 6445-6446 · pasUnder() 6447-6447 · pasSense() 6448-6465
-labPas() 6466-6479 · LMODE 6480-6480 · LIKEV 6481-6481 · LSTATE 6482-6482 · lab() 6483-6614 · RSWAP 6615-6615 · rVariant() 6616-6626 · race() 6627-6740
-ZAPX 6741-6759 · ideas() 6760-6767 · ownBox() 6768-6774 · themeNow() 6775-6775 · applyTheme() 6776-6777 · nm() 6778-6778 · hi() 6779-6779 · welcome() 6780-6798
-choice() 6799-6812 · SG_SING 6813-6813 · SG_VERB 6814-6814 · sentenceTips() 6815-6849 · tipsBox() 6850-6858 · AI 6859-6859 · aiInit() 6860-6860 · aiReady() 6861-6861
-aiContext() 6862-6862 · aiCall() 6863-6867 · aiCheck() 6868-6872 · askTeacher() 6873-6889 · askFab() 6890-6894 · STORY 6895-6951 · storyFor() 6952-6952 · storyList() 6953-6960
-storyPage() 6961-6989 · aiStory() 6990-6995 · BDE 6996-6997 · REV 6998-7054 · ins() 7055-7204 · XQ 7205-7215 · REVIEWM 7216-7226 · TMOD 7227-7229
-SORTSET 7230-7236 · CDS 7237-7245 · CDL 7246-7248 · cdParse() 7249-7252 · wcommas() 7253-7295 · pvOf() 7296-7296 · pvPool() 7297-7299 · pvQs() 7300-7310
-arcadeMods() 7311-7311 · arcadePage() 7312-7351 · ARCMODES 7352-7352 · arcModeOf() 7353-7357 · arcModBtn() 7358-7379 · SPDICT 7380-7380 · spellDict() 7381-7395 · spKnown() 7396-7397
-spDist() 7398-7399 · spellIssues() 7400-7405 · lvMenu() 7406-7412 · COMMAMODS 7413-7414 · PSET 7415-7420 · PMODES 7421-7421 · poolSet() 7422-7422 · gD() 7423-7426
-TONE 7427-7429 · NINE 7430-7432 · soloCard() 7433-7435 · cityBank() 7436-7436 · SOLO 7437-7453 · MOVIES 7454-7510 · MVLV 7511-7512 · stuLv() 7513-7516
-wmovie() 7517-7602 · DCOL 7603-7603 · DIT 7604-7608 · DPT 7609-7609 · DMAT 7610-7610 · dkC() 7611-7611 · dollSVG() 7612-7671 · dPiece() 7672-7672
-dArt() 7673-7673 · DVB 7674-7674 · wdoll() 7675-7796 · dartSents() 7797-7798 · dartGaps() 7799-7799 · wdarts() 7800-7870 · crossGaps() 7871-7871 · wcross() 7872-7935
-BRCAR 7936-7974 · brItems() 7975-7976 · brParse() 7977-7977 · wbridge() 7978-8072 · STAGS 8073-8100 · SGTAGS 8101-8101 · SPAGES 8102-8102 · sNorm() 8103-8103
-SIDX 8104-8104 · sIndex() 8105-8114 · sFind() 8115-8117 · searchBox() 8118-8137 · rKey() 8138-8138 · favG() 8139-8139 · favGM() 8140-8140 · togFav() 8141-8142
-gRate() 8143-8143 · heartEl() 8144-8146 · RQ 8147-8147 · rateCard() 8148-8164 · AFILT 8165-8185 · QW 8186-8263 · qwById() 8264-8264 · qwFor() 8265-8265
-qwList() 8266-8271 · qwPage() 8272-8303 · qwGameBtn() 8304-8306 · QWFF 8307-8312 · XQ_NOQW 8313-8319 · qwLow() 8320-8320 · qwDiff() 8321-8322 · qwIs() 8323-8323
-IRR 8324-8324 · QWRULES 8325-8425 · qwSent() 8426-8428 · QWT_IRR 8429-8429 · qwtBase() 8430-8430 · qwtStems() 8431-8432 · qwtSame() 8433-8433 · qwTopic() 8434-8575
-qwFind() 8576-8579 · qwDetect() 8580-8580 · QWQUEUE 8581-8582 · qwTgt() 8583-8587 · qwFull() 8588-8588 · qwToast() 8589-8603 · qwInline() 8604-8608 · qwRecs() 8609-8674
-C1USES 8675-8683 · REG 8684-8725 · regFor() 8726-8726 · regFill() 8727-8727 · regForm() 8728-8728 · regGap() 8729-8731 · CAMTIP 8732-8743 · camTipEl() 8744-8776
-KWT 8777-8801 · kwtFor() 8802-8805 · INV 8806-8820 · wlift() 8821-8860 · wkwt() 8861-8897 · winv() 8898-9174 · MOCK 9175-9205 · MOCKNAME 9206-9206
-MOCKHOW 9207-9207 · wmock() 9208-9315 · PPM 9316-9316 · PPMQ 9317-9329 · ppmSlide() 9330-9343 · GSLX 9344-9532 · addTopic() 9533-10472 · TRACKS 10473-10475
-trackOf() 10476-10476 · trackHub() 10477-10488 · sportsHub() 10489-10501 · SPK 10502-10520 · spkLang() 10521-10521 · spkImg() 10522-10522 · c1SpkEl() 10523-10561 · C1KIT 10562-10601
-c1KitEl() 10602-10634 · gMark() 10635-10636 · USES 10637-10776 · gLines() 10777-10777 · grammar() 10778-10857 · mNo() 10858-10991 · nbFind() 10992-10993 · rmItem() 10994-10997
-rmPool() 10998-10998 · rematch() 10999-11025 · ARCLV 11026-11026 · arcLvGame() 11027-11281 · nbType() 11282-11283 · nbKey() 11284-11284 · nbCard() 11285-11495 · QQ 11496-11528
-TONE_ATT 11529-11529 · TONE_NEAR 11530-11530 · TONEQ 11531-11537 · miniMC() 11538-11547 · miniBuild() 11548-11560 · qqById() 11561-11561 · qqItems() 11562-11562 · qqList() 11563-11571
-qqPage() 11572-11588 · tonePage() 11589-11600 · LVLS 11601-11601 · worldMods() 11602-11602 · worldDone() 11603-11603 · worldPerfect() 11604-11604 · MEDALS 11605-11623 · medalToast() 11624-11625
-checkMedals() 11626-11627 · achievements() 11628-11636 · SESS_KEY 11637-11637 · sessGet() 11638-11638 · sessPut() 11639-11639 · sessNew() 11640-11640 · sessCur() 11641-11641 · sessNote() 11642-11642
-sessLearned() 11643-11645 · fmtMin() 11646-11646 · hwList() 11647-11647 · hwPending() 11648-11648 · hwMake() 11649-11660 · endLesson() 11661-11668 · lessonPage() 11669-11686 · hwStart() 11687-11688
-hwScore() 11689-11695 · hwSyncQW() 11696-11696 · hwCard() 11697-11706 · homeworkPage() 11707-11737 · PLNOTE 11738-11738 · plBank() 11739-11785 · LOCKS_ON 11786-11786 · lvUnlockedIdx() 11787-11789
-lvUnlocked() 11790-11790 · modOpen() 11791-11791 · lockPage() 11792-11849 · NINE_EXTRA 11850-11851 · MESBG 11852-11855 · MESNAME 11856-11857 · MESBIZ 11858-11858 · mesBiz() 11859-11859
-MESSEA 11860-11860 · mesSpr() 11861-11861 · MESSPR 11862-11875 · mesEl() 11876-11876 · mesNodes() 11877-11877 · meseland() 11878-11962 · REPORT_ON 11963-11963 · repCtx() 11964-11967
-repOpen() 11968-11985 · repFab() 11986-11987 · MHERO 11988-11989 · mheroCur() 11990-11990 · mheroImg() 11991-11991 · mheroEl() 11992-12007 · IC_HOME 12008-12008 · IC_SHOP 12009-12009
-IC_SEARCH 12010-12010 · icBtn() 12011-12011 · profMenu() 12012-12064 · route() 12065-12082 · SUPPT 12083-12084 · GLOSS 12085-12086 · supMode() 12087-12087 · supTx() 12088-12091
-supStr() 12092-12093 · supAdd() 12094-12259 · ORD_RULES 12260-12276 · ORD_ORDER 12277-12279 · ordRank() 12280-12280 · ordText() 12281-12281 · ordNeed() 12282-12282 · ORD_MOVED 12283-12283
-ordPrereq() 12284-12291 · GCOMPARE 12292-12310 · gCompareCard() 12311-12333 · ESSAYX 12334-12334 · ESSAY 12335-12381 · ESSAYCHECK 12382-12402 · essayCheckText() 12403-12411 · essayModel() 12412-12415
-essay() 12416-12437 · essayBuild() 12438-12449 · essayWrite() 12450-12464 · essayQuiz() 12465-12479 · SPELLHARD 12480-12481 · GTOPICS 12482-12497 · GTABLE 12498-12503 · gTopicOf() 12504-12504
-gHubPoints() 12505-12505 · gHub() 12506-12531 · PLT 12532-12532 · pLv() 12533-12534 · STRK 12535-12535 · skMon() 12536-12536 · skVal() 12537-12537 · skNext() 12538-12538
-skToast() 12539-12540 · skCredit() 12541-12572 · skRow() 12573-12578 · skPop() 12579-12595 · skMini() 12596-12611 · SPIRAL 12612-12612 · SPIRAL_SKIP 12613-12613 · spiralPick() 12614-12614
-ordSpiral() 12615-12622 · ckpItems() 12623-12625 · lvCkp() 12626-12658 · wbItems() 12659-12661 · wBoss() 12662-12683 · lvCert() 12684-12700 · VIL_B 12701-12707 · vilNext() 12708-12708
-vilActs() 12709-12716 · village() 12717-12774 · AUDMISS 12775-12775 · axX() 12776-12776 · axS() 12777-12777 · axQ() 12778-12778 · axF() 12779-12779 · axAdd() 12780-12784
-skLogin() 12785-12788 · axRule() 12789-12909 · SITX 12910-13015 · sitMark() 13016-13016 · sitRead() 13017-13049 · sitWho() 13050-13054 · sitMe() 13055-13055 · sitCanTalk() 13056-13056
-sitPlayAll() 13057-13064 · uxModule() 13065-13080 · wvStart() 13081-13085 · wvGrp() 13086-13086 · uxWords() 13087-13111 · sitRem() 13112-13112 · BETA_ON 13113-13118 · LAYERS 13119-13194
-lyOf() 13195-13195 · lyQuiz() 13196-13198 · lyPage() 13199-13210 · lyCard() 13211-13217 · BETA_OK 13218-13218 · BETA_HIDE 13219-13219 · betaPage() 13220-13220 · betaApply() 13221-13351
-INPUT2 13352-14866 · GOALS 14867-14867 · GOALTAG 14868-14869 · GOALPLACE 14870-14870 · goalsOf() 14871-14872 · goalInfo() 14873-14873 · goalOk() 14874-14874 · goalMine() 14875-14875
-goalsPage() 14876-14885 · goalRecs() 14886-14890 · goalRecBox() 14891-14894 · goalChips() 14895-14898 · goalMark() 14899-14904 · LS 14905-14905 · LSPART 14906-14906 · LSKIND 14907-14907
-lsTgt() 14908-14908 · lsPlain() 14909-14909 · lsSteps() 14910-14919 · lsMem() 14920-14920 · lsSave() 14921-14921 · lesson() 14922-14924 · lsExit() 14925-14925 · lsTop() 14926-14929
-lsNeed() 14930-14930 · lsGo() 14931-14931 · lsDots() 14932-14936 · lsFoot() 14937-14941 · lsRefresh() 14942-14942 · lsRun() 14943-14947 · lsShow() 14948-14952 · lsDecorate() 14953-14957
-lsActDone() 14958-14960 · lsSit() 14961-14964 · lsConv() 14965-14965 · lsText() 14966-14968 · LSTYPE 14969-14969 · lsKey() 14970-14970 · lsQ() 14971-14978 · lsGr() 14979-14985
-lsExp() 14986-14994 · lsChecklist() 14995-15007 · lsEnd() 15008-15808 · lsK() 15809-15809 · lsD() 15810-15810 · lsCount() 15811-15811 · lsFinN() 15812-15812 · lsNextN() 15813-15813
-lsSoonN() 15814-15814 · lsSoonTx() 15815-15815 · lsL1Fin() 15816-15816 · lsL2Soon() 15817-15817 · lessonN() 15818-15818 · lesson2() 15819-15819 · lsSteps2() 15820-15827 · lsNuList() 15828-15828
-lsNu() 15829-15829 · lsProdCheck() 15830-15860 · lsProd() 15861-15868 · lsEnd2() 15869-16114 · DWN 16115-16133 · DWNL 16134-16134 · dwBox() 16135-16137 · dwIdx() 16138-16139
-USUK 16140-16168 · ukNotes() 16169-16173 · todoStrip() 16174-16179 · xLabels() 16180-18687 · dwHit() 18688-18688 · dwLine() 18689-19308 · start() 19309-19326
+NEVER read lines 2694 and 2695 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-226 and 235-1926
+WIDE_LAYOUT 1935-1936 · TIO_LVS 1937-1937 · M 1938-2188 · X 2189-2259 · ART 2260-2266 · GR 2267-2355 · GX 2356-2424 · BK 2425-2527
+PIC 2528-2528 · HOOK 2529-2542 · TLN 2543-2551 · EXP 2552-2569 · VERBS 2570-2571 · CAN 2572-2576 · CULT 2577-2597 · GYM 2598-2609
+BD 2610-2689 · TAGN 2690-2690 · LEVELS 2691-2691 · ACTS 2692-2693 · ACH 2696-2696 · PSETS 2697-2697 · faceEl() 2698-2698 · FACES 2699-2701
+T 2702-2779 · S 2780-2780 · KEY 2781-2781 · t() 2782-2782 · save() 2783-2783 · load() 2784-2788 · day() 2789-2789 · touchStreak() 2790-2792
+h() 2793-2805 · shuffle() 2806-2806 · starsFor() 2807-2807 · starEl() 2808-2808 · mod() 2809-2809 · art() 2810-2810 · modStars() 2811-2811 · PASS 2812-2812
+passed() 2813-2813 · actsDone() 2814-2814 · certOK() 2815-2815 · go() 2816-2816 · toTop() 2817-2817 · app() 2818-2818 · pick() 2819-2821 · bar() 2822-2844
+goBack() 2845-2845 · lvTag() 2846-2846 · menu() 2847-2864 · steps() 2865-2874 · nextStep() 2875-2877 · home() 2878-2952 · modulePage() 2953-3062 · backBtn() 3063-3064
+shell() 3065-3072 · swIcon() 3073-3073 · finish() 3074-3106 · run() 3107-3109 · chat() 3110-3141 · loose() 3142-3142 · writeIt() 3143-3181 · mcRun() 3182-3204
+quizItems() 3205-3205 · speedItems() 3206-3206 · quiz() 3207-3207 · cpItems() 3208-3217 · cpWhere() 3218-3225 · checkpoint() 3226-3272 · build() 3273-3319 · match() 3320-3356
+speed() 3357-3380 · HLT 3381-3394 · KW 3395-3408 · kw() 3409-3417 · caps() 3418-3418 · diffB() 3419-3420 · sents() 3421-3421 · hl() 3422-3430
+noteKind() 3431-3435 · BKIND 3436-3436 · blk() 3437-3438 · grammar() 3439-3484 · SERVE 3485-3491 · miss() 3492-3498 · ALL_LV 3499-3499 · maxLv() 3500-3500
+lvOf() 3501-3501 · bkItem() 3502-3502 · qKey() 3503-3503 · qFresh() 3504-3504 · qMark() 3505-3505 · gameQ() 3506-3506 · gameQ0() 3507-3507 · askPanel() 3508-3525
+LVN 3526-3526 · arcade() 3527-3545 · gTimer() 3546-3548 · fmtT() 3549-3549 · arcadeEnd() 3550-3572 · tennis() 3573-3666 · duel() 3667-3697 · wDiff() 3698-3702
+zap() 3703-3746 · GAMES 3747-3749 · GP 3750-3750 · gclk() 3751-3751 · gHold() 3752-3752 · gGo() 3753-3753 · gClose() 3754-3754 · gFocus() 3755-3757
+COACH 3758-3770 · gCoach() 3771-3790 · TURNG 3791-3791 · gStartNow() 3792-3792 · gReady() 3793-3799 · gOverlay() 3800-3801 · GICONS 3802-3802 · GLIST 3803-3803
+sortNeed() 3804-3804 · poolNeed() 3805-3805 · HOW 3806-3814 · gRestart() 3815-3815 · gIntro() 3816-3835 · gCount() 3836-3849 · gPause() 3850-3864 · WCL 3865-3865
+WSB 3866-3872 · wsClasses() 3873-3873 · wsBank() 3874-3876 · wsWhy() 3877-3879 · penalty() 3880-3990 · wsort() 3991-4026 · wpool() 4027-4198 · HOOPS_BOT 4199-4199
+hoops() 4200-4369 · wonOf() 4370-4370 · starsWon() 4371-4371 · gameList() 4372-4376 · WT 4377-4388 · WTL 4389-4391 · wtubes() 4392-4444 · GN 4445-4463
+GNM 4464-4464 · GNL 4465-4467 · wgenius() 4468-4511 · TUBEMODS 4512-4512 · hasQ() 4513-4513 · hasGame() 4514-4531 · gameCards() 4532-4535 · hub() 4536-4562
+bossSVG() 4563-4582 · cert() 4583-4608 · timeline() 4609-4628 · today() 4629-4629 · exList() 4630-4630 · exFind() 4631-4631 · dueList() 4632-4633 · exCard() 4634-4634
+expr() 4635-4647 · review() 4648-4669 · verbList() 4670-4670 · memBoard() 4671-4683 · verbs() 4684-4728 · mistakes() 4729-4752 · PF 4753-4762 · PQ 4763-4763
+ENTRY 4764-4764 · TRACK 4765-4765 · HELPS 4766-4766 · TIPS 4767-4782 · L2() 4783-4783 · place() 4784-4814 · placeResult() 4815-4836 · avatars() 4837-4890
+VIS 4891-4891 · funnel() 4892-4925 · MAIL 4926-4961 · mailMock() 4962-4966 · MCOL 4967-4967 · mailInbox() 4968-4983 · mailChunks() 4984-4986 · MAILX 4987-4987
+MAILEX 4988-4988 · mailExam() 4989-4995 · mailBank() 4996-5002 · mail() 5003-5033 · mailBuild() 5034-5058 · mailQuiz() 5059-5154 · canSpeak() 5155-5155 · voiceScore() 5156-5163
+voices() 5164-5167 · sayIt() 5168-5173 · voicePage() 5174-5191 · spNorm() 5192-5192 · spellDeck() 5193-5205 · spelling() 5206-5242 · gym() 5243-5292 · culture() 5293-5308
+progressCard() 5309-5318 · NUM 5319-5355 · clockSVG() 5356-5362 · numbers() 5363-5381 · numDrill() 5382-5421 · WV 5422-5436 · ADJ 5437-5443 · ADJQ 5444-5444
+ADVF 5445-5445 · ADVD 5446-5446 · ADVM 5447-5447 · ADVP 5448-5448 · ADVQ 5449-5449 · strip() 5450-5450 · meter() 5451-5451 · wvList() 5452-5452
+ILL 5453-5453 · illEl() 5454-5454 · pics() 5455-5455 · words() 5456-5499 · wDrill() 5500-5523 · LAB 5524-5759 · LAB_FIT 5760-5760 · labFits() 5761-5761
+LABMAP 5762-5762 · LSLOT 5763-5763 · LLINES 5764-5764 · labDi() 5765-5765 · labNeed() 5766-5766 · LPART 5767-5767 · labOpts() 5768-5780 · labRobot() 5781-5802
+LABCOIN 5803-5803 · labParty() 5804-5821 · labSentence() 5822-5840 · labCheck() 5841-5863 · labFreqT() 5864-5864 · labOneDay() 5865-5866 · isFreqT() 5867-5867 · vowelSound() 5868-5868
+labArt() 5869-5879 · labTense() 5880-5890 · ww0() 5891-5892 · labSense() 5893-5922 · labLines() 5923-5923 · lslot() 5924-5924 · labBeOpts() 5925-5933 · beForm() 5934-5934
+beFits() 5935-5936 · beSense() 5937-5945 · labBe() 5946-5967 · labContOpts() 5968-5978 · contWhere() 5979-5979 · contNow() 5980-5980 · contSense() 5981-5997 · labCont() 5998-6015
+labFutOpts() 6016-6026 · futBe() 6027-6027 · futSense() 6028-6047 · labFut() 6048-6069 · cmpOpts() 6070-6081 · cmpSense() 6082-6098 · labCmp() 6099-6134 · ppOpts() 6135-6146
+ppSense() 6147-6171 · labPP() 6172-6196 · lcOpts() 6197-6206 · lcSense() 6207-6229 · labLC() 6230-6251 · labPcOpts() 6252-6261 · pcSense() 6262-6282 · labPc() 6283-6298
+relOpts() 6299-6308 · relSense() 6309-6320 · labRel() 6321-6337 · ADJG 6338-6338 · adjOpts() 6339-6351 · adjSense() 6352-6360 · labAdj() 6361-6393 · condOpts() 6394-6404
+condNeg() 6405-6405 · condSense() 6406-6421 · labCond() 6422-6441 · pasOpts() 6442-6452 · pasV() 6453-6453 · pasTy() 6454-6455 · pasUnder() 6456-6456 · pasSense() 6457-6474
+labPas() 6475-6490 · giOpts() 6491-6499 · giV() 6500-6500 · giO() 6501-6502 · giTen() 6503-6503 · giSense() 6504-6515 · labGi() 6516-6536 · LMODE 6537-6537
+LIKEV 6538-6538 · LSTATE 6539-6539 · lab() 6540-6676 · RSWAP 6677-6677 · rVariant() 6678-6688 · race() 6689-6802 · ZAPX 6803-6821 · ideas() 6822-6829
+ownBox() 6830-6836 · themeNow() 6837-6837 · applyTheme() 6838-6839 · nm() 6840-6840 · hi() 6841-6841 · welcome() 6842-6860 · choice() 6861-6874 · SG_SING 6875-6875
+SG_VERB 6876-6876 · sentenceTips() 6877-6911 · tipsBox() 6912-6920 · AI 6921-6921 · aiInit() 6922-6922 · aiReady() 6923-6923 · aiContext() 6924-6924 · aiCall() 6925-6929
+aiCheck() 6930-6934 · askTeacher() 6935-6951 · askFab() 6952-6956 · STORY 6957-7013 · storyFor() 7014-7014 · storyList() 7015-7022 · storyPage() 7023-7051 · aiStory() 7052-7057
+BDE 7058-7059 · REV 7060-7116 · ins() 7117-7266 · XQ 7267-7277 · REVIEWM 7278-7288 · TMOD 7289-7291 · SORTSET 7292-7298 · CDS 7299-7307
+CDL 7308-7310 · cdParse() 7311-7314 · wcommas() 7315-7357 · pvOf() 7358-7358 · pvPool() 7359-7361 · pvQs() 7362-7372 · arcadeMods() 7373-7373 · arcadePage() 7374-7413
+ARCMODES 7414-7414 · arcModeOf() 7415-7419 · arcModBtn() 7420-7441 · SPDICT 7442-7442 · spellDict() 7443-7457 · spKnown() 7458-7459 · spDist() 7460-7461 · spellIssues() 7462-7467
+lvMenu() 7468-7474 · COMMAMODS 7475-7476 · PSET 7477-7482 · PMODES 7483-7483 · poolSet() 7484-7484 · gD() 7485-7488 · TONE 7489-7491 · NINE 7492-7494
+soloCard() 7495-7497 · cityBank() 7498-7498 · SOLO 7499-7515 · MOVIES 7516-7572 · MVLV 7573-7574 · stuLv() 7575-7578 · wmovie() 7579-7664 · DCOL 7665-7665
+DIT 7666-7670 · DPT 7671-7671 · DMAT 7672-7672 · dkC() 7673-7673 · dollSVG() 7674-7733 · dPiece() 7734-7734 · dArt() 7735-7735 · DVB 7736-7736
+wdoll() 7737-7858 · dartSents() 7859-7860 · dartGaps() 7861-7861 · wdarts() 7862-7932 · crossGaps() 7933-7933 · wcross() 7934-7997 · BRCAR 7998-8036 · brItems() 8037-8038
+brParse() 8039-8039 · wbridge() 8040-8134 · STAGS 8135-8162 · SGTAGS 8163-8163 · SPAGES 8164-8164 · sNorm() 8165-8165 · SIDX 8166-8166 · sIndex() 8167-8176
+sFind() 8177-8179 · searchBox() 8180-8199 · rKey() 8200-8200 · favG() 8201-8201 · favGM() 8202-8202 · togFav() 8203-8204 · gRate() 8205-8205 · heartEl() 8206-8208
+RQ 8209-8209 · rateCard() 8210-8226 · AFILT 8227-8247 · QW 8248-8325 · qwById() 8326-8326 · qwFor() 8327-8327 · qwList() 8328-8333 · qwPage() 8334-8365
+qwGameBtn() 8366-8368 · QWFF 8369-8374 · XQ_NOQW 8375-8381 · qwLow() 8382-8382 · qwDiff() 8383-8384 · qwIs() 8385-8385 · IRR 8386-8386 · QWRULES 8387-8490
+qwSent() 8491-8493 · QWT_IRR 8494-8494 · qwtBase() 8495-8495 · qwtStems() 8496-8497 · qwtSame() 8498-8498 · qwTopic() 8499-8640 · qwFind() 8641-8644 · qwDetect() 8645-8645
+QWQUEUE 8646-8647 · qwTgt() 8648-8652 · qwFull() 8653-8653 · qwToast() 8654-8668 · qwInline() 8669-8673 · qwRecs() 8674-8739 · C1USES 8740-8748 · REG 8749-8790
+regFor() 8791-8791 · regFill() 8792-8792 · regForm() 8793-8793 · regGap() 8794-8796 · CAMTIP 8797-8808 · camTipEl() 8809-8841 · KWT 8842-8866 · kwtFor() 8867-8870
+INV 8871-8885 · wlift() 8886-8925 · wkwt() 8926-8962 · winv() 8963-9239 · MOCK 9240-9270 · MOCKNAME 9271-9271 · MOCKHOW 9272-9272 · wmock() 9273-9380
+PPM 9381-9381 · PPMQ 9382-9394 · ppmSlide() 9395-9408 · GSLX 9409-9597 · addTopic() 9598-10537 · TRACKS 10538-10540 · trackOf() 10541-10541 · trackHub() 10542-10553
+sportsHub() 10554-10566 · SPK 10567-10585 · spkLang() 10586-10586 · spkImg() 10587-10587 · c1SpkEl() 10588-10626 · C1KIT 10627-10666 · c1KitEl() 10667-10699 · gMark() 10700-10701
+USES 10702-10841 · gLines() 10842-10842 · grammar() 10843-10922 · mNo() 10923-11056 · nbFind() 11057-11058 · rmItem() 11059-11062 · rmPool() 11063-11063 · rematch() 11064-11090
+ARCLV 11091-11091 · arcLvGame() 11092-11346 · nbType() 11347-11348 · nbKey() 11349-11349 · nbCard() 11350-11560 · QQ 11561-11593 · TONE_ATT 11594-11594 · TONE_NEAR 11595-11595
+TONEQ 11596-11602 · miniMC() 11603-11612 · miniBuild() 11613-11625 · qqById() 11626-11626 · qqItems() 11627-11627 · qqList() 11628-11636 · qqPage() 11637-11653 · tonePage() 11654-11665
+LVLS 11666-11666 · worldMods() 11667-11667 · worldDone() 11668-11668 · worldPerfect() 11669-11669 · MEDALS 11670-11688 · medalToast() 11689-11690 · checkMedals() 11691-11692 · achievements() 11693-11701
+SESS_KEY 11702-11702 · sessGet() 11703-11703 · sessPut() 11704-11704 · sessNew() 11705-11705 · sessCur() 11706-11706 · sessNote() 11707-11707 · sessLearned() 11708-11710 · fmtMin() 11711-11711
+hwList() 11712-11712 · hwPending() 11713-11713 · hwMake() 11714-11725 · endLesson() 11726-11733 · lessonPage() 11734-11751 · hwStart() 11752-11753 · hwScore() 11754-11760 · hwSyncQW() 11761-11761
+hwCard() 11762-11771 · homeworkPage() 11772-11802 · PLNOTE 11803-11803 · plBank() 11804-11850 · LOCKS_ON 11851-11851 · lvUnlockedIdx() 11852-11854 · lvUnlocked() 11855-11855 · modOpen() 11856-11856
+lockPage() 11857-11914 · NINE_EXTRA 11915-11916 · MESBG 11917-11920 · MESNAME 11921-11922 · MESBIZ 11923-11923 · mesBiz() 11924-11924 · MESSEA 11925-11925 · mesSpr() 11926-11926
+MESSPR 11927-11940 · mesEl() 11941-11941 · mesNodes() 11942-11942 · meseland() 11943-12027 · REPORT_ON 12028-12028 · repCtx() 12029-12032 · repOpen() 12033-12050 · repFab() 12051-12052
+MHERO 12053-12054 · mheroCur() 12055-12055 · mheroImg() 12056-12056 · mheroEl() 12057-12072 · IC_HOME 12073-12073 · IC_SHOP 12074-12074 · IC_SEARCH 12075-12075 · icBtn() 12076-12076
+profMenu() 12077-12129 · route() 12130-12147 · SUPPT 12148-12149 · GLOSS 12150-12151 · supMode() 12152-12152 · supTx() 12153-12156 · supStr() 12157-12158 · supAdd() 12159-12324
+ORD_RULES 12325-12341 · ORD_ORDER 12342-12344 · ordRank() 12345-12345 · ordText() 12346-12346 · ordNeed() 12347-12347 · ORD_MOVED 12348-12348 · ordPrereq() 12349-12356 · GCOMPARE 12357-12375
+gCompareCard() 12376-12398 · ESSAYX 12399-12399 · ESSAY 12400-12446 · ESSAYCHECK 12447-12467 · essayCheckText() 12468-12476 · essayModel() 12477-12480 · essay() 12481-12502 · essayBuild() 12503-12514
+essayWrite() 12515-12529 · essayQuiz() 12530-12544 · SPELLHARD 12545-12546 · GTOPICS 12547-12562 · GTABLE 12563-12568 · gTopicOf() 12569-12569 · gHubPoints() 12570-12570 · gHub() 12571-12596
+PLT 12597-12597 · pLv() 12598-12599 · STRK 12600-12600 · skMon() 12601-12601 · skVal() 12602-12602 · skNext() 12603-12603 · skToast() 12604-12605 · skCredit() 12606-12637
+skRow() 12638-12643 · skPop() 12644-12660 · skMini() 12661-12676 · SPIRAL 12677-12677 · SPIRAL_SKIP 12678-12678 · spiralPick() 12679-12679 · ordSpiral() 12680-12687 · ckpItems() 12688-12690
+lvCkp() 12691-12723 · wbItems() 12724-12726 · wBoss() 12727-12748 · lvCert() 12749-12765 · VIL_B 12766-12772 · vilNext() 12773-12773 · vilActs() 12774-12781 · village() 12782-12839
+AUDMISS 12840-12840 · axX() 12841-12841 · axS() 12842-12842 · axQ() 12843-12843 · axF() 12844-12844 · axAdd() 12845-12849 · skLogin() 12850-12853 · axRule() 12854-12974
+SITX 12975-13080 · sitMark() 13081-13081 · sitRead() 13082-13114 · sitWho() 13115-13119 · sitMe() 13120-13120 · sitCanTalk() 13121-13121 · sitPlayAll() 13122-13129 · uxModule() 13130-13145
+wvStart() 13146-13150 · wvGrp() 13151-13151 · uxWords() 13152-13176 · sitRem() 13177-13177 · BETA_ON 13178-13183 · LAYERS 13184-13259 · lyOf() 13260-13260 · lyQuiz() 13261-13263
+lyPage() 13264-13275 · lyCard() 13276-13282 · BETA_OK 13283-13283 · BETA_HIDE 13284-13284 · betaPage() 13285-13285 · betaApply() 13286-13416 · INPUT2 13417-14931 · GOALS 14932-14932
+GOALTAG 14933-14934 · GOALPLACE 14935-14935 · goalsOf() 14936-14937 · goalInfo() 14938-14938 · goalOk() 14939-14939 · goalMine() 14940-14940 · goalsPage() 14941-14950 · goalRecs() 14951-14955
+goalRecBox() 14956-14959 · goalChips() 14960-14963 · goalMark() 14964-14969 · LS 14970-14970 · LSPART 14971-14971 · LSKIND 14972-14972 · lsTgt() 14973-14973 · lsPlain() 14974-14974
+lsSteps() 14975-14984 · lsMem() 14985-14985 · lsSave() 14986-14986 · lesson() 14987-14989 · lsExit() 14990-14990 · lsTop() 14991-14994 · lsNeed() 14995-14995 · lsGo() 14996-14996
+lsDots() 14997-15001 · lsFoot() 15002-15006 · lsRefresh() 15007-15007 · lsRun() 15008-15012 · lsShow() 15013-15017 · lsDecorate() 15018-15022 · lsActDone() 15023-15025 · lsSit() 15026-15029
+lsConv() 15030-15030 · lsText() 15031-15033 · LSTYPE 15034-15034 · lsKey() 15035-15035 · lsQ() 15036-15043 · lsGr() 15044-15050 · lsExp() 15051-15059 · lsChecklist() 15060-15072
+lsEnd() 15073-15873 · lsK() 15874-15874 · lsD() 15875-15875 · lsCount() 15876-15876 · lsFinN() 15877-15877 · lsNextN() 15878-15878 · lsSoonN() 15879-15879 · lsSoonTx() 15880-15880
+lsL1Fin() 15881-15881 · lsL2Soon() 15882-15882 · lessonN() 15883-15883 · lesson2() 15884-15884 · lsSteps2() 15885-15892 · lsNuList() 15893-15893 · lsNu() 15894-15894 · lsProdCheck() 15895-15925
+lsProd() 15926-15933 · lsEnd2() 15934-16179 · DWN 16180-16198 · DWNL 16199-16199 · dwBox() 16200-16202 · dwIdx() 16203-16204 · USUK 16205-16233 · ukNotes() 16234-16238
+todoStrip() 16239-16244 · xLabels() 16245-18752 · dwHit() 18753-18753 · dwLine() 18754-19373 · start() 19374-19391
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -5711,6 +5712,14 @@ newsroom:{name:"The news",mode:"pas",en:1,lines:["fsrv","ow","t"],names:["the ne
  o:["by the police|catch,see,check,post","by a security camera|see","by a witness|see","by thousands of people|share,visit,use","by millions of people|share,use","by a journalist|post,share","!for the police|o|“Pela polícia” = by the police. In the passive, who did it comes with by (not for). ‖ Na passiva, quem fez a ação vem com by: by the police (não for the police)."],
  w:["from the museum|steal","near the station|see,catch","in the city|see,catch","online|share,post","on a news site|post","in many countries|use,share","thousands of times|share|nb","!of the museum|d|“Roubado do museu” = stolen from the museum (not of). ‖ Roubado de um lugar = stolen from (não of).","!in the internet|d|We say online or on the internet (not in the internet). ‖ “Na internet” = online / on the internet."],
  t:["last night|x","yesterday|x","this morning|x","every day|n","tomorrow|u","next week|u","!in the last night|d|“Ontem à noite” = last night, with no in and no the. ‖ Last night, sem in e sem the (não in the last night)."]},
+opinions:{name:"Opinions",mode:"gi",en:1,grid:"o",lines:["svo","m","t"],names:["your opinion","add why","add when"],order:"svotm",
+ labels:{s:"Who?",v:"Verb (opinion / plan)",o:"-ing or to?",m:"Why?",t:"When?"},colors:{o:"o",m:"l",t:"d"},nones:{m:"— no reason",t:"— no time"},
+ hints:{s:"English always needs a subject: I love working from home (not Love working from home). ‖ “Adoro trabalhar de casa” = I love working from home: em inglês, a frase sempre tem sujeito.",v:"Your opinion or your plan. He / she → -s (she enjoys, she doesn't mind, she has decided). I am / she is / we are thinking of. ‖ Ele / ela → -s (she enjoys, she doesn't mind). I am / she is / we are thinking of.",o:"Two verbs together: the first verb decides the second. enjoy · miss · don't mind → -ing (I enjoy working). want · hope · decide → to + verb (I want to work). love · hate → both are fine. After a preposition (thinking of) → -ing. Never the verb alone (I like swim ✗). ‖ Dois verbos juntos: o primeiro decide o segundo. enjoy / miss / don't mind → -ing. want / hope / decide → to + verbo. love / hate → os dois. Depois de preposição (of) → -ing. Nunca o verbo sozinho (I like swim ✗).",m:"because + a sentence (because it's quiet) · although + a sentence (although it can be lonely) · to + verb for a purpose (to save time). ‖ “Porque é silencioso” = because it's quiet (não because of). “Para economizar tempo” = to save time (não for save). “Embora” = although.",t:"Opinions now → every day, on Fridays, these days. Plans → soon, next year. With have decided, no finished time: I decided … last year. ‖ Opinião (agora) → every day, these days. Plano → soon, next year. “No ano que vem” = next year (sem in, sem the)."},
+ s:["I|1","My sister|3","My boss|3","My colleagues|p","We|p","!— (no subject)|s|English needs a subject before the verb: I love working from home (not Love working from home). ‖ “Adoro trabalhar de casa” = I love working from home: em inglês, a frase sempre tem sujeito."],
+ v:["love,loves|b|f|+|love","enjoy,enjoys|g|f|+|enjoy","miss,misses|g|f|+|miss","hate,hates|b|f|-|hate","don't mind,doesn't mind|g|f|+|mind","want,wants|t|p|+|want","hope,hopes|t|p|+|hope","have decided,has decided,decided|t|d|+|decide","am thinking of,is thinking of,are thinking of|p|c|+|think"],
+ o:["working from home,to work from home,work from home|H|love,enjoy,miss,hate,mind,want,hope,decide,think|hnux","going to the office,to go to the office,go to the office|O|love,enjoy,miss,hate,mind,want,decide,think|hnux","seeing the team,to see the team,see the team|T|love,enjoy,miss,want,hope|hnu","asking for three days at home,to ask for three days at home,ask for three days at home|A|decide,want,think|ux","starting a new course,to start a new course,start a new course|C|decide,want,hope,think|ux","having meetings online,to have meetings online,have meetings online|M|love,enjoy,hate,mind,want,think|hnux","sitting in traffic,to sit in traffic,sit in traffic|X|hate,mind|hn"],
+ m:["because it's quiet|H+|","because it saves time|H+,M+|","because the office is far away|H+,A+,O-|","because it takes hours|O-,X-|","because it's noisy|O-,X-|","because teamwork is easier there|O+|","because it's fun|T+,M+|","although it can be lonely|H+|","because it can be lonely|H-|","to save time|H+,A+,M+|p","to learn new things|C+|p","!because of it's quiet|l|“Porque é silencioso” = because it's quiet. because of + a noun (because of the noise); with a sentence, just because. ‖ Com frase, só because: because it's quiet. Because of só com substantivo: because of the noise.","!for save time|l|“Para economizar tempo” = to save time (not for save time). For a purpose, to + verb. ‖ Finalidade (para + verbo) = to + verbo: to save time.","!despite it can be lonely|l|After despite, a noun or -ing: despite the noise, despite being lonely. With a full sentence, use although: although it can be lonely. ‖ Despite + substantivo ou -ing. Com frase completa, although."],
+ t:["every day|h","on Fridays|h","these days|n","soon|u","next year|u","last year|x","!in the next year|d|“No ano que vem” = next year, with no in and no the. ‖ Next year, sem in e sem the (não in the next year)."]},
 news:{name:"News and stories",mode:"free",
  s:["The police|0","A thief|3","The journalist|3","My neighbours|0","The robot|3"],
  v:["steal|steals|stole|pch","find|finds|found|pchv","announce|announces|announced|n","share|shares|shared|nvhs","report|reports|reported|ns"],
@@ -5748,9 +5757,9 @@ transport:{name:"Getting around",mode:"free",
  w:["at the station|catch,miss,wait for,take","at the bus stop|catch,miss,wait for","in the city centre|drive,ride,take,wait for","to work|drive,ride,take","to the airport|drive,take","!in the bus stop|d|Say at the bus stop."],
  t:["every morning|p","on weekdays|p","yesterday|x","last Monday|x"]}};
 /* Robot lab only where it trains the module's grammar (Luisa, 28/11). New modes are added by the Robot lab agent; add the module here when its mode is ready. */
-var LAB_FIT=["a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4"];
+var LAB_FIT=["a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5"];
 function labFits(m){return !!m&&(LAB_FIT.indexOf(m.id)>=0||!/^[abc][12]-\d$/.test(m.id))}
-var LABMAP={"a1-1":"hello","a1-2":"daily","a1-3":"town","a1-4":"food","a2-1":"pastcont","a2-2":"plans","a2-3":"compare","a2-4":"pparty","b1-1":"life","b1-2":"health","b1-3":"whatif","b1-4":"newsroom","b1-5":"work",halloween:"halloween",christmas:"christmas",fifteen:"party",transport:"transport",doctor:"health"};
+var LABMAP={"a1-1":"hello","a1-2":"daily","a1-3":"town","a1-4":"food","a2-1":"pastcont","a2-2":"plans","a2-3":"compare","a2-4":"pparty","b1-1":"life","b1-2":"health","b1-3":"whatif","b1-4":"newsroom","b1-5":"opinions",halloween:"halloween",christmas:"christmas",fifteen:"party",transport:"transport",doctor:"health"};
 var LSLOT={s:["Subject","s"],v:["Verb","v"],r:["Article","o"],o:["What?","o"],f:["How often?","d"],a:["What kind?","a"],m:["How?","d"],w:["Where?","d"],t:["When?","d"]};
 var LLINES=[["s","v","r","o","i"],["f","a","m"],["w","t"]];LSLOT.i=["To whom?","o"];
 function labDi(v){return !!v&&(v.pat==="to"||v.pat==="for")}
@@ -6477,7 +6486,55 @@ function labPas(B,fill,line){
   se=pasSense(fill,line);if(se.length)return {k:se[0].k,why:se[0].why,fix:se[0].fix};
   return null;
 }
-var LMODE={pas:{opts:pasOpts,check:labPas,sense:pasSense},cond:{opts:condOpts,check:labCond,sense:condSense},adj:{opts:adjOpts,check:labAdj,sense:adjSense},rel:{opts:relOpts,check:labRel,sense:relSense},lc:{opts:lcOpts,check:labLC,sense:lcSense},pp:{opts:ppOpts,check:labPP,sense:ppSense},cmp:{opts:cmpOpts,check:labCmp,sense:cmpSense},be:{opts:labBeOpts,check:labBe,sense:beSense},cont:{opts:labContOpts,check:labCont,sense:contSense},fut:{opts:labFutOpts,check:labFut,sense:futSense},pc:{opts:labPcOpts,check:labPc,sense:pcSense}};
+/* Robot lab · mode "gi" (b1-5 Opinions): gerund × infinitive after a first verb (enjoy / miss / don't mind + -ing · want / hope / decide + to · love / hate + both · thinking of + -ing, never the verb alone), -s and am / is / are with the first verb, then a reason (because + sentence, although, to + verb for a purpose) and the time (opinion now × plan). The second verb is a grid like the first one (B.grid): -ing · to + verb · base. English feedback with a PT button (B1, LAB-01).
+   s "word|1 I, 3 he / she, p we / they", v "forms by person|g -ing, t to, b both, p preposition|f opinion now, p plan now, d have decided / decided, c am thinking of|+ / -|key", o "-ing,to,base|id|first verbs it fits|times it fits (h habit, n these days, u future, x finished)", m "words|activity + polarity|p = plans only", t "word|h n u x" */
+function giOpts(B){
+  var O={},tr=function(x){var p=x.slice(1).split("|");return {w:p[0],c:p[1],bad:p[2]}},nn=function(c){return {w:"",c:c,none:true}};
+  O.s=B.s.map(function(x){if(x.charAt(0)==="!")return tr(x);var p=x.split("|");return {w:p[0],c:"s",per:p[1]}});
+  O.v=B.v.map(function(x){var p=x.split("|");return {base:p[4],forms:p[0].split(","),pat:p[1],kind:p[2],pol:p[3]}});
+  O.o=B.o.map(function(x){var p=x.split("|");return {base:p[1],id:p[1],forms:p[0].split(","),vb:p[2].split(","),tms:p[3]}});
+  O.m=B.m.map(function(x){if(x.charAt(0)==="!")return tr(x);var p=x.split("|");return {w:p[0],c:"l",fits:p[1].split(","),pk:p[2]}}).concat([nn("l")]);
+  O.t=B.t.map(function(x){if(x.charAt(0)==="!")return tr(x);var p=x.split("|");return {w:p[0],c:"d",tm:p[1]}}).concat([nn("d")]);
+  giOpts.O=O;return O;
+}
+function giV(v){var L=((giOpts.O||{}).v||[]);for(var i=0;i<L.length;i++)if(v&&L[i].base===v.base)return L[i];return null}
+function giO(o){var L=((giOpts.O||{}).o||[]);for(var i=0;i<L.length;i++)if(o&&L[i].id===o.id)return L[i];return null}
+/* the times a first verb allows: opinion now → habit / these days; plan now → habit / future; decided (past) → also last year */
+function giTen(v,vb){return vb.kind==="f"?"hn":vb.kind==="d"&&v.form===2?"hux":"hu"}
+function giSense(fill,line){
+  var s=fill.s,v=fill.v,o=fill.o,m=fill.m,t=fill.t,out=[],ok=function(x){return x&&!x.bad&&!x.none},vb=giV(v),ob=giO(o);
+  var ing=function(L){return L.map(function(x){return x.forms[0]}).join(", ")};
+  if(vb&&ob&&ob.vb.indexOf(vb.base)<0){var L=ing(((giOpts.O||{}).o||[]).filter(function(x){return x.vb.indexOf(vb.base)>=0}));out.push({k:"o",other:"v",why:"“"+v.w+" … "+ob.forms[2]+"” doesn't make sense in this debate. Here, “"+v.w+"” goes with: "+L+". ‖ Não faz sentido aqui. Combina: "+L+"."})}
+  if(line>=1&&vb&&ob&&ok(m)){
+    if(m.fits.indexOf(ob.id+vb.pol)<0)out.push({k:"m",other:"o",why:"“"+v.w+" "+ob.forms[0]+" "+m.w+"” doesn't make sense together. Choose another reason, or “— no reason”. ‖ A razão não combina com a sua opinião: escolha outra ou “— no reason”."});
+    else if(m.pk==="p"&&vb.kind==="f")out.push({k:"m",other:"v",why:"“"+m.w+"” explains a plan: I want to … / I've decided to … "+m.w+". With “"+v.w+"” (an opinion), choose because… ‖ “"+m.w+"” é para um plano (want, decide). Com uma opinião, use because…"})}
+  if(line>=2&&ob&&ok(t)){
+    if(ob.tms.indexOf(t.tm)<0)out.push({k:"t",other:"o",why:"“"+ob.forms[0]+" "+t.w+"” doesn't sound natural. Choose another time or “— no time”. ‖ “"+t.w+"” não soa natural aqui."});
+    else if(vb&&t.tm==="n"&&vb.kind!=="f")out.push({k:"t",other:"v",why:"“these days” is for opinions now (I enjoy … these days). For a plan, say soon or next year. ‖ “these days” = opinião de agora. Para plano: soon, next year."})}
+  return out;
+}
+function labGi(B,fill,line){
+  var s=fill.s,v=fill.v,o=fill.o,t=fill.t,ok=function(x){return x&&!x.bad&&!x.none},vb=giV(v),ob=giO(o),se=giSense(fill,line);
+  if(se.length)return {k:se[0].k,why:se[0].why};
+  var F=vb.forms,fi=v.form,per=s.per,S=s.w,P=S==="I"?"I":S.toLowerCase(),G=ob.forms,gi=o.form,rv;
+  if(vb.kind==="c"){var need=per==="1"?0:per==="3"?1:2;if(fi!==need)return {k:"v",why:"I → am, he / she → is, we / they → are: "+S+" "+F[need]+" "+G[0]+". ‖ I am, she is, we are: "+S+" "+F[need]+"."}}
+  else if(!(vb.kind==="d"&&fi===2)){
+    if(per==="3"&&fi===0)return {k:"v",why:S+" = he / she, so "+(vb.base==="mind"?"doesn't":vb.kind==="d"?"has":"-s")+": "+S+" "+F[1]+" "+(vb.pat==="t"?G[1]:G[0])+". ‖ Ele / ela → "+(vb.base==="mind"?"doesn't mind":vb.kind==="d"?"has decided":F[1])+"."};
+    if(per!=="3"&&fi===1)return {k:"v",why:"With "+P+", "+(vb.base==="mind"?"don't":vb.kind==="d"?"have":"no -s")+": "+S+" "+F[0]+" "+(vb.pat==="t"?G[1]:G[0])+". ‖ Com "+P+", "+(vb.base==="mind"?"don't mind":vb.kind==="d"?"have decided":"sem -s: "+F[0])+"."}}
+  rv=v.w;var b0=vb.base==="mind"?"don't mind":vb.base==="decide"?"decide":vb.base==="think"?"thinking of":vb.base;
+  if(vb.pat==="g"&&gi===1)return {k:"o",why:"After "+b0+", the second verb takes -ing: "+S+" "+rv+" "+G[0]+" (not "+rv+" "+G[1]+"). ‖ Depois de "+b0+", verbo com -ing: "+rv+" "+G[0]+"."};
+  if(vb.pat==="g"&&gi===2)return {k:"o",why:"Two verbs together: after "+b0+", the second one takes -ing: "+S+" "+rv+" "+G[0]+" (not "+rv+" "+G[2]+"), like I like swimming, not I like swim. ‖ Dois verbos juntos: depois de "+b0+", o segundo leva -ing (I like swimming, não I like swim)."};
+  if(vb.pat==="t"&&gi===0)return {k:"o",why:"After "+b0+", use to + verb: "+S+" "+rv+" "+G[1]+" (not "+rv+" "+G[0]+"). ‖ Depois de "+b0+", to + verbo: "+rv+" "+G[1]+"."};
+  if(vb.pat==="t"&&gi===2)return {k:"o",why:"After "+b0+", don't forget to: "+S+" "+rv+" "+G[1]+" (not "+rv+" "+G[2]+"). ‖ Depois de "+b0+", não esqueça o to: "+rv+" "+G[1]+"."};
+  if(vb.pat==="b"&&gi===2)return {k:"o",why:"After "+b0+", -ing or to + verb: "+S+" "+rv+" "+G[0]+" (or "+rv+" "+G[1]+"), never the verb alone, like I like swimming, not I like swim. ‖ Depois de "+b0+", -ing ou to + verbo, nunca o verbo sozinho (I like swim ✗)."};
+  if(vb.pat==="p"&&gi>0)return {k:"o",why:"After a preposition (of, about, at, in), the verb takes -ing: "+S+" "+rv+" "+G[0]+" (not "+rv+" "+G[gi]+"). “Estou pensando em começar” = I'm thinking of starting. ‖ Depois de preposição (of), verbo com -ing: thinking of "+G[0]+"."};
+  if(line>=2&&ok(t)){var ten=giTen(v,vb);
+    if(ten.indexOf(t.tm)<0){
+      if(t.tm==="x")return {k:"t",other:"v",why:vb.kind==="d"?"With have / has decided, no finished time like last year. Say: "+S+" decided "+G[1]+" last year. ‖ Com have decided, nada de last year: "+S+" decided "+G[1]+" last year.":"“"+rv+"” is about now, and “last year” is finished. "+(vb.kind==="f"?"Talk about now (every day, these days, on Fridays).":"For last year, use the past: "+S+" decided "+G[1]+" last year.")+" ‖ “"+rv+"” é agora; last year já terminou."+(vb.kind==="f"?" Use every day, these days.":" No passado: decided "+G[1]+" last year.")};
+      if(t.tm==="u")return {k:"t",other:"v",why:"“"+rv+"” is your opinion now, not a plan. For the future, use a plan verb + to: "+S+" "+(per==="3"?"wants":"want")+" "+G[1]+" "+t.w+". ‖ “"+rv+"” é opinião de agora. Para o futuro, um verbo de plano: want "+G[1]+" "+t.w+"."}}}
+  return null;
+}
+var LMODE={gi:{opts:giOpts,check:labGi,sense:giSense},pas:{opts:pasOpts,check:labPas,sense:pasSense},cond:{opts:condOpts,check:labCond,sense:condSense},adj:{opts:adjOpts,check:labAdj,sense:adjSense},rel:{opts:relOpts,check:labRel,sense:relSense},lc:{opts:lcOpts,check:labLC,sense:lcSense},pp:{opts:ppOpts,check:labPP,sense:ppSense},cmp:{opts:cmpOpts,check:labCmp,sense:cmpSense},be:{opts:labBeOpts,check:labBe,sense:beSense},cont:{opts:labContOpts,check:labCont,sense:contSense},fut:{opts:labFutOpts,check:labFut,sense:futSense},pc:{opts:labPcOpts,check:labPc,sense:pcSense}};
 var LIKEV=["love","like","hate","prefer"];
 var LSTATE=["need","want","love","like","know","have","hate","prefer"];
 function lab(m){
@@ -6518,6 +6575,9 @@ function lab(m){
     if(v&&LIKEV.indexOf(v.base)>=0)return true;if(v&&v.form===2&&op.tm==="p")return true;if(v&&v.form!==2&&op.tm==="x")return true;if(fq&&freqClash(fill.f,op))return true;return false}
   if(!BE)O.v=B.v.map(function(x){var f=x.split("|");return {base:f[0],cats:f[3]||"",pat:f[4]||"",forms:B.mode==="free"?f.slice(0,3):[B.mode+" "+f[0],B.mode+" "+f[1],B.mode+" to "+f[0]]}});
   function mkV(vb,fi){if(BE)return {w:vb.forms[fi],c:(B.colors&&B.colors.v)||"v",long:!!vb.long,bad:vb.bads&&vb.bads[fi]||undefined,base:vb.base||"be",form:fi,neg:!!vb.neg,have:!!vb.have,forms:vb.forms,cats:vb.cats||"",tk:vb.tk||"",state:!!vb.state,intr:!!vb.intr};return {w:vb.forms[fi],c:"v",base:vb.base,cats:vb.cats,pat:vb.pat,forms:vb.forms,form:fi,parts:B.mode==="free"?null:[B.mode,vb.forms[fi].slice(B.mode.length+1)]}}
+  /* B.grid: other boxes that open as a grid of forms, like the verb (b1-5: -ing · to + verb · base) */
+  function GK(k){return k==="v"||(!!B.grid&&!!k&&B.grid.indexOf(k)>=0)}
+  function mkK(k,vb,fi){return k==="v"?mkV(vb,fi):{w:vb.forms[fi],c:(B.colors&&B.colors[k])||"o",base:vb.base,id:vb.id,form:fi,forms:vb.forms}}
   a.appendChild(h("p",null,h("button",{class:"link",onclick:function(){go(window.FROMA||m.id)}},"← "+t("back"))));
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},lvTag(m.lv)," "+m.t+(B.name!==m.t?" · "+B.name:"")),h("h1",null,"🤖 "+t("lab")),h("p",{class:"hint"},t("labD"))));
   var key=h("div",{class:"train labkey"},[["subject","s"],["verb","v"],["what","o"],["adjective","a"],["how · how often · where · when","d"]].map(function(x){return h("span",{class:"t-"+x[1]},x[0])}));
@@ -6553,7 +6613,9 @@ function lab(m){
       row.appendChild(boxes);
       if(open&&li===line&&upto(li).indexOf(open)>=0){
         var pan=h("div",{class:"optpan"},h("span",{class:"label"},"Choose: "+lslot(B,open)[0]));
-        if(open==="v")O.v.forEach(function(vb){pan.appendChild(h("div",{class:"vrow2"},vb.forms.map(function(fm,fi){return h("button",{class:"tile t-"+((B.colors&&B.colors.v)||"v"),onclick:function(){choose("v",mkV(vb,fi))}},fm)})))});
+        if(GK(open)){var ok0=open;O[ok0].forEach(function(vb){pan.appendChild(h("div",{class:"vrow2"},vb.forms.map(function(fm,fi){var x=mkK(ok0,vb,fi),off=ok0!=="v"&&beOff(x);return h("button",{class:"tile t-"+((B.colors&&B.colors[ok0])||(ok0==="v"?"v":"o"))+(off?" off":""),disabled:off,title:off?"Not with the words you chose":"",onclick:function(){choose(ok0,x)}},fm)})))});
+          if(ok0!=="v"&&B.hints&&B.hints[ok0])pan.appendChild(ptEl(h("p",{class:"hint"}),B.hints[ok0]));
+          if(ok0!=="v"&&O[ok0].some(function(vb){return vb.forms.some(function(_,fi){return beOff(mkK(ok0,vb,fi))})}))pan.appendChild(h("p",{class:"hint"},"Grey words don't go with the rest of your sentence."))}
         else{pan.appendChild(h("div",{class:"tiles"},O[open].map(function(op){var off=fOff(op);off=off||tOff(op)||artOff(op)||sOff(op);return h("button",{class:"tile t-"+(op.none?"o none":op.c)+(off?" off":""),disabled:off,title:off?"Not with the words you chose":"",onclick:function(){choose(open,op)}},op.none?(B.nones&&B.nones[open])||{a:"— no adjective",f:"— no frequency word",r:"— no article",m:"— no adverb",w:"— no place",t:"— no time",o:"— nothing",i:"— nobody"}[open]:op.w)})));
           if(open==="f"&&B.mode==="free")pan.appendChild(h("p",{class:"hint"},fill.v&&LIKEV.indexOf(fill.v.base)>=0?"“"+fill.v.base+"” is a feeling, not a habit: no frequency word. Choose “— no frequency word”.":fill.v&&fill.v.form===2?"Your verb is in the past: one finished action. Frequency words (always, usually…) are for habits, so they are off.":fill.t&&!fill.t.none&&fill.t.tm==="p"?"You already say when at the end (“"+fill.t.w+"”). Choose one: a frequency word here, or the time at the end. Choose “— no frequency word”.":"Always, usually, sometimes, never: for habits in the present. They go before the main verb."));
           if(BE&&B.hints&&B.hints[open])pan.appendChild(ptEl(h("p",{class:"hint"}),B.hints[open]));
@@ -6568,7 +6630,7 @@ function lab(m){
         row.appendChild(pan);
       }
       if(li===line)row.appendChild(h("div",{class:"rowend"},
-        h("button",{class:"btn ghost",onclick:function(){var wantBad=Math.random()<.2;for(var tries=0;tries<400;tries++){LL[line].forEach(function(k){if(k!=="v")fill[k]=pick(O[k]);else{var vb=pick(O.v);fill.v=mkV(vb,Math.floor(Math.random()*vb.forms.length))}});
+        h("button",{class:"btn ghost",onclick:function(){var wantBad=Math.random()<.2;for(var tries=0;tries<400;tries++){LL[line].forEach(function(k){if(!GK(k))fill[k]=pick(O[k]);else{var vb=pick(O[k]);fill[k]=mkK(k,vb,Math.floor(Math.random()*vb.forms.length))}});
             if(fill.v&&fill.v.form===2&&fill.f&&!fill.f.bad&&O.f[O.f.length-1].none)fill.f=O.f[O.f.length-1];if(!labCheck(B,fill,line)!==wantBad)break}
           bad=null;open=null;say.textContent="🎲 A surprise sentence! Is it correct? Check it.";draw()}},"🎲 Surprise me"),
         h("button",{class:"btn",onclick:check},"✓ Check line "+(li+1))));
@@ -6583,7 +6645,7 @@ function lab(m){
   /* LAB-04: the right sentence for the notebook. Change the box the error points to (or e.fix) until the line is correct; up to 4 fixes */
   function labFix(e){var f2={},kk,n=0,sn=function(f){return labSentence(B,f,line+1).map(function(x){return x[0]}).join(" ")};for(kk in fill)f2[kk]=fill[kk];
     function sim(a,b){var A=String(a||"").toLowerCase().split(/\s+/),Bw=String(b||"").toLowerCase().split(/\s+/),s=0;A.forEach(function(x){if(x.length>2&&Bw.some(function(y){return y===x||(x.length>3&&y.slice(0,4)===x.slice(0,4))}))s++});return s}
-    function cand(k,f){if(k!=="v"){var cw=f[k]&&f[k].w,L=(O[k]||[]).filter(function(x){return !x.bad&&!(B.mode==="pp"&&k==="r"&&f.r&&!f.r.none&&x.none)}).map(function(x,i){return [x,sim(x.w,cw),i]});L.sort(function(p,q){return q[1]-p[1]||p[2]-q[2]});return L.map(function(p){return p[0]})}var cv=f.v,row=[],same=[],rest=[];O.v.forEach(function(vb){vb.forms.forEach(function(_,fi){var x=mkV(vb,fi);(cv&&x.forms===cv.forms?row:cv&&x.base===cv.base?same:rest).push(x)})});return row.concat(same,rest)}
+    function cand(k,f){if(!GK(k)){var cw=f[k]&&f[k].w,L=(O[k]||[]).filter(function(x){return !x.bad&&!(B.mode==="pp"&&k==="r"&&f.r&&!f.r.none&&x.none)}).map(function(x,i){return [x,sim(x.w,cw),i]});L.sort(function(p,q){return q[1]-p[1]||p[2]-q[2]});return L.map(function(p){return p[0]})}var cv=f[k],row=[],same=[],rest=[];O[k].forEach(function(vb){vb.forms.forEach(function(_,fi){var x=mkK(k,vb,fi);(cv&&x.forms===cv.forms?row:cv&&x.base===cv.base?same:rest).push(x)})});return row.concat(same,rest)}
     function put(f,k,x){var f3={};for(kk in f)f3[kk]=f[kk];f3[k]=x;if(k==="v"&&BE&&x.intr)f3.o={w:"",c:"o",none:true};return f3}
     if(e&&e.swap){var sw0=f2[e.swap[0]];f2[e.swap[0]]=f2[e.swap[1]];f2[e.swap[1]]=sw0;e=labCheck(B,f2,line)}
     while(e&&n++<4){var k=e.fix||e.k,cands=cand(k,f2),best=null,alt=null;
@@ -8334,6 +8396,9 @@ var QWRULES=[
   ["stolenof","g:b1-4",function(G,R,D){return D.g.trim()==="of"&&D.r.trim()==="from"&&/\b(stolen|taken|stole|took) of\b/.test(G)}],
   ["ininternet","qw:inonat",function(G,R){return /\bin the internet\b/.test(G)&&/\b(online|on the internet)\b/.test(R)}],
   ["inlast","qw:inonat",function(G,R,D){return /^(in|on|at)( the)?$/.test(D.g.trim())&&D.r.trim()===""&&/\b(in|on|at)( the)? last (night|week|month|year|weekend|summer|winter)\b/.test(G)}],
+  /* Robot lab b1-5 (29/11): because of + frase (linkers do b1-5) e frase de opinião sem sujeito (Love working… → a1-2, como o nosubj) */
+  ["becauseof","g:b1-5",function(G,R,D){return D.g.trim()==="of"&&D.r.trim()===""&&/\bbecause of (it's|there's|(it|he|she|they|we|i|you|the \w+) (is|are|was|were|can|has|have|saves|takes))\b/.test(G)}],
+  ["nosubjop","g:a1-2",function(G,R,D){var r=D.r.trim();return D.g.trim()===""&&/^(i|we|they|you|he|she)$/.test(r)&&R.indexOf(" "+r+" ")===0&&/^ (love|loves|like|likes|enjoy|enjoys|hate|hates|miss|misses|want|wants|hope|hopes|prefer|prefers|don't mind|doesn't mind) /.test(G)}],
   /* LUISA-34 (28/11) trilha Travel A1: erros de viagem vão para as aulas da trilha */
   ["trpaycard","g:tr-tickets",function(G,R){return /\bpay (with|in) (the )?card\b/.test(G)&&/\bpay by card\b/.test(R)}],
   ["trpaycash","g:tr-tickets",function(G,R){return /\bpay (by|with) cash\b/.test(G)&&/\bin cash\b/.test(R)}],
