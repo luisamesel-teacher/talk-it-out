@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17373
-dwHit() 17374-17374 · dwLine() 17375-17720 · start() 17721-17738
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17419
+dwHit() 17420-17420 · dwLine() 17421-17766 · start() 17767-17784
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17371,6 +17371,52 @@ INPUT2["health"].l2={ who:"Receptionist",
   ["I can change an appointment by phone.", "Eu sei mudar uma consulta por telefone."],
   ["I can say days and times with on and at.", "Eu sei dizer dias e horas com on e at."],
   ["I can ask what time something opens or closes.", "Eu sei perguntar que horas algo abre ou fecha."]]};
+/* LUISA-33 (29/11) · flatmates: Lesson 2 opcional — máquina de lavar vazando no apartamento de baixo; pedidos, reclamações e convites */
+INPUT2["flatmates"].l2={ who:"Neighbour",
+ name:"Mrs Patel",
+ sit:{"t": "A problem with the neighbour", "en": "Mrs Patel, your upstairs neighbour, knocks on your door. Water from her flat is coming into your kitchen.", "pt": "A Sra. Patel, sua vizinha de cima, bate à sua porta. Água do apartamento dela está entrando na sua cozinha."},
+ warm:[
+  ["In Lesson 1, who cleans the bathroom in the flat?", ["Someone who comes every Friday.", "Sam, every day.", "The student, at the weekend."], "recall", "“A cleaner comes every Friday.”"],
+  ["Sam: “You ___ clean the bathroom.” (It's not necessary.)", ["don't have to", "mustn't", "haven't to"], "recall", "Not necessary → don't have to."],
+  ["Which request is right?", ["Would you mind turning the music down?", "Would you mind to turn the music down?", "Would you mind turn the music down?"], "recall", "Would you mind + -ing."],
+  ["“Would you like to have dinner with me?” – “___”", ["I'd love to!", "Yes, I like.", "I'd love!"], "recall", "Accepting an invitation: I'd love to!"]],
+ conv:[
+  ["them", "Hello, dear. I'm so sorry to bother you. **Have you got a minute?**", "Olá, querida. Desculpe incomodar. Você tem um minutinho?"],
+  ["me", "Of course, Mrs Patel. Is everything OK?", "Claro, Sra. Patel. Está tudo bem?"],
+  ["them", "I think my washing machine has a leak. **Have** you **noticed** any water in your kitchen?", "Acho que minha máquina de lavar está vazando. Você notou água na sua cozinha?"],
+  ["me", "Actually, yes! There's a wet patch on the ceiling. I didn't know what it was.", "Na verdade, sim! Tem uma mancha molhada no teto. Eu não sabia o que era."],
+  ["them", "Oh dear. I've called a plumber. He's coming tomorrow at nine.", "Ai, meu Deus. Já liguei para um encanador. Ele vem amanhã às nove."],
+  ["me", "OK. **Would you mind not using** the machine until then?", "Tá. A senhora se importaria de não usar a máquina até lá?"],
+  ["them", "Of course not. And **do I have to** tell the landlord?", "Claro que não. E eu tenho que avisar o proprietário?"],
+  ["me", "Yes, we **have to** tell him. It's in the contract. But you **don't have to** pay for my ceiling!", "Sim, temos que avisar. Está no contrato. Mas a senhora não precisa pagar pelo meu teto!"],
+  ["them", "You're very kind. **Would you like to** come up for tea later? I've made a cake.", "Você é muito gentil. Quer subir para um chá mais tarde? Fiz um bolo."],
+  ["me", "**I'd love to!** But we **mustn't** forget to take a photo of the ceiling for the landlord.", "Adoraria! Mas não podemos esquecer de tirar uma foto do teto para o proprietário."],
+  ["them", "Good idea. Come up at five, then.", "Boa ideia. Então suba às cinco."],
+  ["me", "Perfect. **No worries** about the water, Mrs Patel. See you at five!", "Perfeito. Não se preocupe com a água, Sra. Patel. Até as cinco!"]],
+ convQs:[
+  ["What is the main problem?", ["Water from the flat upstairs is damaging the student's kitchen.", "The student's washing machine is broken.", "The landlord has raised the rent."], "gist", "Mrs Patel's machine is leaking into the kitchen below."],
+  ["Why do they need a photo of the ceiling?", ["To show the landlord the damage.", "To send it to the plumber before nine.", "Because Mrs Patel wants to paint it."], "inference", "“…a photo of the ceiling for the landlord.”"],
+  ["How does Mrs Patel seem during the conversation?", ["Embarrassed at first, then grateful.", "Angry with the student.", "Bored and in a hurry."], "feeling", "“I'm so sorry to bother you” → “You're very kind.”"]],
+ nuT:"Polite requests, complaints and invitations",
+ nuLabel:"Same grammar, new neighbour",
+ prod:[
+  ["A rule in your home (have to / don't have to)", "Uma regra na sua casa (have to / don't have to)", "At home we have to recycle, but we don't have to cook every day."],
+  ["A polite request to a neighbour (Would you mind + -ing)", "Um pedido educado a um vizinho (Would you mind + -ing)", "Would you mind closing the main door at night?"],
+  ["An invitation (Would you like to…?)", "Um convite (Would you like to…?)", "Would you like to come for lunch on Sunday?"]],
+ checks:[
+  ["\\bwould you mind (to|\\w+ to\\b)|\\bwould you mind (turn|close|open|help|move|stop|use|make|keep|wait|send|take|bring|call)\\b", "Would you mind + -ing: Would you mind closing the door?", "Would you mind + -ing: Would you mind closing the door?"],
+  ["\\bwould you like (come|go|have|join|eat|see)\\b", "Would you like to + verb: Would you like to come?", "Would you like to + verbo: Would you like to come?"],
+  ["\\b(he|she|it|my \\w+)\\s+(have|don't have)\\s+to\\b|\\b(i|you|we|they)\\s+has\\s+to\\b", "have to / has to: she has to, we have to.", "have to / has to: she has to, we have to."]],
+ prac:[
+  ["Would you mind ___ the window?", ["closing", "to close", "close"], "grammar", "Would you mind + -ing."],
+  ["You ___ smoke in the building. It's against the rules.", ["mustn't", "don't have to", "haven't to"], "grammar", "Prohibited → mustn't."],
+  ["We ___ pay for the cleaner. The landlord pays.", ["don't have to", "mustn't", "doesn't have to"], "grammar", "Not necessary → don't have to."],
+  ["___ come to my birthday party?", ["Would you like to", "Would you like", "Do you like to"], "grammar", "Invitation → Would you like to…?"],
+  ["My flatmate ___ work early on Mondays.", ["has to", "have to", "must to"], "grammar", "he / she → has to."]],
+ cans:[
+  ["I can talk to a neighbour about a problem politely.", "Eu sei falar com um vizinho sobre um problema com educação."],
+  ["I can make requests with Would you mind + -ing.", "Eu sei fazer pedidos com Would you mind + -ing."],
+  ["I can explain house rules with have to, don't have to and mustn't.", "Eu sei explicar regras da casa com have to, don't have to e mustn't."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
