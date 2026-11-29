@@ -95,12 +95,12 @@ LS 15801-15801 · LSPART 15802-15802 · LSKIND 15803-15803 · lsTgt() 15804-1580
 lesson() 15820-15822 · lsExit() 15823-15823 · lsTop() 15824-15827 · lsNeed() 15828-15828 · lsGo() 15829-15829 · lsDots() 15830-15834 · lsFoot() 15835-15839 · lsRefresh() 15840-15840
 lsRun() 15841-15845 · lsShow() 15846-15850 · lsDecorate() 15851-15855 · lsActDone() 15856-15858 · lsSit() 15859-15862 · lsConv() 15863-15863 · lsText() 15864-15866 · LSTYPE 15867-15867
 lsKey() 15868-15868 · lsXp() 15869-15869 · lsPtTog() 15870-15871 · lsLook() 15872-15875 · lsQ() 15876-15883 · lsGr() 15884-15890 · lsExp() 15891-15900 · CANPT 15901-15901
-lsCanEl() 15902-15902 · lsChecklist() 15903-15915 · lsEnd() 15916-16872 · lsK() 16873-16873 · lsD() 16874-16874 · lsCount() 16875-16875 · lsFinN() 16876-16876 · lsNextN() 16877-16877
-lsSoonN() 16878-16878 · lsSoonTx() 16879-16879 · lsL1Fin() 16880-16880 · lsL2Soon() 16881-16881 · lessonN() 16882-16882 · lesson2() 16883-16883 · lsSteps2() 16884-16891 · lsNuList() 16892-16892
-lsNu() 16893-16893 · lsNeedNorm() 16894-16894 · lsProdCheck() 16895-16929 · lsRec() 16930-16940 · lsProd() 16941-16949 · lsEnd2() 16950-17195 · DWN 17196-17214 · DWNL 17215-17215
-dwBox() 17216-17218 · dwIdx() 17219-17220 · USUK 17221-17249 · ukNotes() 17250-17254 · todoStrip() 17255-17260 · xLabels() 17261-19931 · dwHit() 19932-19932 · dwLine() 19933-20575
-FAM 20576-20576 · PREP 20577-20577 · THERE 20578-20578 · THERENEG 20579-20579 · ING 20580-20580 · FREQ 20581-20581 · PS 20582-20582 · N 20583-20682
-start() 20683-20693
+lsCanEl() 15902-15902 · lsChecklist() 15903-15915 · lsEnd() 15916-16880 · lsK() 16881-16881 · lsD() 16882-16882 · lsCount() 16883-16883 · lsFinN() 16884-16884 · lsNextN() 16885-16885
+lsSoonN() 16886-16886 · lsSoonTx() 16887-16887 · lsL1Fin() 16888-16888 · lsL2Soon() 16889-16889 · lessonN() 16890-16890 · lesson2() 16891-16891 · lsSteps2() 16892-16899 · lsNuList() 16900-16900
+lsNu() 16901-16901 · lsNeedNorm() 16902-16902 · lsProdCheck() 16903-16937 · lsRec() 16938-16948 · lsProd() 16949-16957 · lsEnd2() 16958-17203 · DWN 17204-17222 · DWNL 17223-17223
+dwBox() 17224-17226 · dwIdx() 17227-17228 · USUK 17229-17257 · ukNotes() 17258-17262 · todoStrip() 17263-17268 · xLabels() 17269-19939 · dwHit() 19940-19940 · dwLine() 19941-20583
+FAM 20584-20584 · PREP 20585-20585 · THERE 20586-20586 · THERENEG 20587-20587 · ING 20588-20588 · FREQ 20589-20589 · PS 20590-20590 · N 20591-20690
+start() 20691-20701
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -16502,6 +16502,14 @@ INPUT2["a2-5"].l4={who:"Friend",name:"Lucy",
   ["My grandfather always ___ a hat when it's sunny.",["wears","uses","dresses"],"grammar","Clothes and hats → wear. — Roupa e chapéu → wear."],
   ["“What's your brother like?” — “___”",["He's really funny and kind.","He's got brown hair.","He looks like a tall man."],"grammar","What's he like? = personality. — What's he like? pergunta sobre o jeito da pessoa."]],
  cans:[["I can describe what a person looks like.","Eu sei descrever a aparência de uma pessoa."],["I can ask What does she look like? and What's she like?","Eu sei perguntar What does she look like? e What's she like?"],["I can say which person: the man with glasses, the woman who's wearing a red coat.","Eu sei apontar uma pessoa: the man with glasses, the woman who's wearing a red coat."]]};
+/* QA-15 (29/11, equipe de apoio) · a2-5 People & places: as palavras de aparência da Lesson 4 (Who's who? At the station) no Word lab, nos jogos e no teste — mesma situação: achar a Megan na estação com a descrição da Lucy */
+(function(){var m=mod("a2-5");if(!m||WV["a2-5"])return;
+ WV["a2-5"]=["🧍|tall|alto(a)|your head is high above the floor","🧒|short|baixo(a)|not tall","↕️|medium height|altura média|not tall and not short","🧘|slim|magro(a)|thin, in a healthy way","➰|curly hair|cabelo cacheado|hair with lots of curls","〰️|wavy hair|cabelo ondulado|hair with soft waves","➖|straight hair|cabelo liso|hair with no curls or waves","👩‍🦰|red hair|cabelo ruivo|hair the colour of a fox","👱|fair hair|cabelo loiro|light yellow hair (also: blond / blonde)","👩‍🦳|grey hair|cabelo grisalho|the hair colour of many older people","🧔|a beard|barba|hair on a man's chin and face","👨|a moustache|bigode|hair above the mouth","👓|glasses|óculos|you wear them to see better","😊|a friendly smile|um sorriso simpático|a happy, kind face","🧥|raincoat|capa de chuva|a coat for rainy days"];
+ BK["a2-5"].g=BK["a2-5"].g.concat(["What does Megan ___ like? — She's tall, with red hair.|look|looks|is","Megan's got long ___ hair. It's red.|curly|curl|curls","Her hair ___ long and red.|is|are|have","Look for the girl ___ the yellow raincoat.|with|of|has","Megan only ___ glasses for reading.|wears|uses|puts","The man ___ a beard isn't with Megan.|with|of|who","Lucy's brother has got ___ dark hair.|short|a short|shorts"]);
+ BK["a2-5"].x=BK["a2-5"].x.concat(["Lucy describes Megan. Which sentence is correct?|She's got long curly hair.|She has a long curly hair.|She has hair long curly.","“What's Megan like?” — “___”|She's funny, but a bit shy.|She's got red hair.|She looks like tall."]);
+ ZAPX["a2-5"]=ZAPX["a2-5"].concat(["Megan is with glasses today.|Megan is wearing glasses today.","Megan's hairs are long and red.|Megan's hair is long and red.","She has hair red and curly.|She has red curly hair.","Look for the girl who wear a yellow coat.|Look for the girl who's wearing a yellow coat."]);
+ m.speed=m.speed.concat([["What does Megan look like?",1],["How does Megan look like?",0,"What does Megan look like?"],["She's got long curly hair.",1],["Megan uses glasses for reading.",0,"Megan wears glasses for reading."]]);
+})();
 /* ALU-a2-4-01 (29/11, equipe de apoio) · a2-4 Experiences, Lesson 2: telas for / since (primeiro contato; o b1-1 Life changes aprofunda) e been to × been in × gone to, 3 perguntas, 4ª frase e checagens */
 (function(){var D=INPUT2["a2-4"]&&INPUT2["a2-4"].l2;if(!D||D.nuX)return;
  D.nuX=[{t:"How long? for and since (a first look)",ey:["New: how long?","Novo: há quanto tempo?"],use:"In the interview you said: I've worked in a café for two years. That means you started two years ago and you still work there. Use for + a period and since + the starting point. You'll practise this more in Life changes (B1).",
