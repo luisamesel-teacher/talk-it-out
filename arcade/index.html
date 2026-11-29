@@ -1847,7 +1847,7 @@ body[data-page="module"] .grid>.card.act>p{margin:2px 0 0}
 .mes-card h3{margin:0;font:800 26px/1.1 var(--display,system-ui);color:#e0433a}
 .mes-card p{margin:0;font-size:16px;color:#2a1a0c}
 .mes-st{font-weight:800;font-size:15px!important}.mes-st.done{color:#1f8a3a!important}.mes-st.current{color:#e0433a!important}.mes-st.locked{color:#8a7a6a!important}.mes-st.bonus{color:#c8551a!important}
-.mes-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mes-btns{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}.mes-btns .mes-arr{flex:0 0 auto;width:52px;padding:8px 0;text-align:center}.mes-btns .mes-go,.mes-btns .mes-test{flex:1 1 0;min-width:0;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:400px){.mes-btns{gap:5px}.mes-btns .mes-arr{width:40px}.mes-btns .mes-b{font-size:15px}.mes-btns .mes-go,.mes-btns .mes-test{padding:8px 4px}.mes-sail{font-size:16px;white-space:nowrap;padding:8px 12px}}
 .mes-b{min-height:50px;padding:8px 18px;border-radius:999px;border:4px solid #2a1a0c;background:#fff8e1;color:#2a1a0c;font:800 17px var(--body,system-ui);cursor:pointer}
 .mes-go{background:#ffd23f;border-bottom-width:7px;flex:1 1 auto}
 .mes-arr{width:54px;padding:0;border-radius:16px;border-bottom-width:7px}.mes-next{background:#ffd23f}
@@ -2822,7 +2822,7 @@ function menu(){
     a.appendChild(h("div",{class:"menu"},items.map(function(x){return h("button",{class:"card mitem",onclick:x[2]},x[3]||null,h("b",null,x[0]),x[1]?h("span",null,x[1]):null)})));
   }
   function to(k){var f=function(){go(k)};f._k=k;return f}
-  sec(t("mStart"),[["🏠 "+t("navHome"),t("mHome"),to("home")],["🧭 "+t("pfT"),t("pfD"),to("start")],["🔊 "+t("voiceT"),"",to("voice")],["🙂 "+t("avatars"),"",to("avatars")],["✏️ Your name",S.name||"",function(){welcome(true)}],[themeNow()==="light"?"🕹️ Arcade look":"☀️ Light look","",function(){S.theme=themeNow()==="light"?"dark":"light";S.themeSet=true;save();applyTheme();menu()}],
+  sec(t("mStart"),[["🏠 "+t("navHome"),t("mHome"),to("home")],["🧭 "+t("pfT"),t("pfD"),to("start")],["🔊 "+t("voiceT"),"",to("voice")],["🙂 "+t("avatars"),"",to("avatars")],["✏️ Your name",S.name||"",function(){welcome(true)}],[themeNow()==="light"?"🌙 Dark mode":"☀️ Light mode",themeNow()==="light"?"Switch to the dark colours":"Switch to the light colours",function(){S.theme=themeNow()==="light"?"dark":"light";S.themeSet=true;save();applyTheme();menu()}],
     ["🌐 "+t("lang"),"",function(){S.lang=S.lang==="en"?"pt":"en";save();route()}]]);
   ["A1","A2","B1","B2","C1"].forEach(function(lv){sec(t("mMods")+" "+lv+" · "+LEVELS[lv],M.filter(function(m){return m.lv===lv}).map(function(m){return [mNo(m)+". "+m.t,m.sit.t,to(m.id),lvTag(m.lv)]}))});
   sec(t("special"),X.filter(function(m){return !/^sp-/.test(m.id)}).map(function(m){return [m.t,m.sit.t,to(m.id),lvTag(m.lv)]}).concat([["🏅 Sports","8 sports, A2 to B2",to("sports"),lvTag("B1")]]));
