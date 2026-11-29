@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17448 · dwHit() 17449-17449
-dwLine() 17450-17795 · start() 17796-17806
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17478 · dwHit() 17479-17479
+dwLine() 17480-17825 · start() 17826-17836
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17446,6 +17446,36 @@ INPUT2["airport"]={who:"Immigration officer",name:"Officer Ruiz",grN:2,
   ["A suitcase didn't arrive.",["False","True","The text doesn't say"],"tfng","“We have all our bags – nothing is missing.”"],
   ["How did the writer feel about the officer?",["Positive – he was nice, even with many questions.","Scared – he asked too many questions.","Bored – he only asked about the pool."],"feeling","“He was very friendly.”"],
   ["Why does the writer ask about Grandma's phone?",["They want to show her the place on a video call.","Grandma's phone is broken.","They need the hotel's phone number."],"inference","“I can call you tonight and show you the beach.”"]]};
+/* LUISA-29/30 (29/11) · aula extra market: A2 — a atendente Dana no supermercado americano, embalagens e preços; avaliação online como 2º texto; 4+4 perguntas */
+INPUT2["market"]={who:"Store clerk",name:"Dana",grN:2,
+ conv:[
+  ["them","Hi! Can I help you find something?","Oi! Posso te ajudar a encontrar alguma coisa?"],
+  ["me","Yes, please. **Where can I find** the milk?","Sim, por favor. Onde encontro o leite?"],
+  ["them","It's in aisle 7, next to the eggs. Do you need **a gallon of** milk or a small **carton**?","Fica no corredor 7, ao lado dos ovos. Você precisa de um galão de leite ou de uma caixinha?"],
+  ["me","Just **a carton**, thanks. A gallon is too big for me! And **do you sell** bread here?","Só uma caixinha, obrigado. Um galão é grande demais para mim! E vocês vendem pão aqui?"],
+  ["them","Sure. The bakery is at the back. The sourdough is really good.","Claro. A padaria fica no fundo. O pão de fermentação natural é muito bom."],
+  ["me","Great. **How much is a loaf of** sourdough?","Ótimo. Quanto custa um pão de fermentação natural?"],
+  ["them","It's $4.50 today. And we have fresh rolls, too.","Está 4,50 dólares hoje. E temos pãezinhos frescos também."],
+  ["me","Perfect. Oh, and I need **a jar of** honey and **a bar of** chocolate.","Perfeito. Ah, e preciso de um pote de mel e de uma barra de chocolate."],
+  ["them","Honey is in aisle 3. Chocolate is next to the checkout.","O mel fica no corredor 3. O chocolate fica perto do caixa."],
+  ["me","Thanks! **How much are** these apples?","Obrigado! Quanto custam estas maçãs?"],
+  ["them","They're $2 a pound. They're on sale today.","Estão 2 dólares a libra. Estão em promoção hoje."],
+  ["me","A pound? Sorry, what's that in kilos?","Uma libra? Desculpe, quanto é isso em quilos?"],
+  ["them","About half a kilo. Here, use this scale.","Mais ou menos meio quilo. Aqui, use esta balança."],
+  ["me","Thank you! You're very helpful.","Obrigado! Você ajudou muito."]],
+ convQs:[
+  ["What is the customer doing in this conversation?",["Asking a worker where to find things and how much they cost.","Working at the bakery.","Complaining that the bakery is closed."],"gist","They ask where things are and the prices."],
+  ["The clerk says the apples are “on sale”. This means…",["they are cheaper than usual today.","they are not for sale today.","they are only in the bakery."],"paraphrase","On sale = em promoção, a lower price."],
+  ["The customer buys a gallon of milk.",["False","True","The text doesn't say"],"tfng","“Just a carton, thanks. A gallon is too big for me!”"],
+  ["Why does the customer ask about kilos?",["They don't understand the American weight system.","They want two kilos of chocolate.","The scale is broken."],"inference","In Brazil we use kilos; in the US, pounds."]],
+ text:{genre:"Review",title:"⭐ Review: FreshMart, Main Street",
+  body:"★★★★☆ I went to FreshMart on Saturday. It's a big store, and at first I couldn't find anything! But the staff are great. A clerk showed me **where to find** the rice and gave me **a bag of** apples from the sale. The bakery is amazing – **a loaf of** bread **is** $4, but it's really fresh. Some things are expensive: **a box of** cereal **is** $6! Milk comes in **cartons** or big plastic jugs (**a gallon** is almost four litres). One tip: bring your own bags. Paper bags at the checkout cost 10 cents each.",
+  pt:"★★★★☆ Fui ao FreshMart no sábado. É uma loja grande, e no começo eu não achava nada! Mas os funcionários são ótimos. Um atendente me mostrou onde ficava o arroz e me deu um saco de maçãs da promoção. A padaria é incrível – um pão custa 4 dólares, mas é bem fresco. Algumas coisas são caras: uma caixa de cereal custa 6 dólares! O leite vem em caixinha ou em galões de plástico (um galão é quase quatro litros). Uma dica: leve suas sacolas. As sacolas de papel no caixa custam 10 centavos cada."},
+ textQs:[
+  ["What is the review about?",["One shopper's experience in a supermarket.","How to make fresh bread at home.","A job at the checkout."],"gist","A customer gives an opinion about the store."],
+  ["What does the writer think of the people who work there?",["They are kind and useful.","They don't know where things are.","They sell expensive bread."],"feeling","“The staff are great.”"],
+  ["Paper bags are free at FreshMart.",["False","True","The text doesn't say"],"tfng","They cost 10 cents each."],
+  ["Why does the writer give four stars and not five?",["Some products cost a lot.","The bakery was closed.","There were no apples."],"inference","“Some things are expensive: a box of cereal is $6!”"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
