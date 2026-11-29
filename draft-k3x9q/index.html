@@ -94,10 +94,10 @@ lsDots() 15628-15632 · lsFoot() 15633-15637 · lsRefresh() 15638-15638 · lsRun
 lsConv() 15661-15661 · lsText() 15662-15664 · LSTYPE 15665-15665 · lsKey() 15666-15666 · lsXp() 15667-15667 · lsPtTog() 15668-15668 · lsQ() 15669-15676 · lsGr() 15677-15683
 lsExp() 15684-15693 · CANPT 15694-15694 · lsCanEl() 15695-15695 · lsChecklist() 15696-15708 · lsEnd() 15709-16665 · lsK() 16666-16666 · lsD() 16667-16667 · lsCount() 16668-16668
 lsFinN() 16669-16669 · lsNextN() 16670-16670 · lsSoonN() 16671-16671 · lsSoonTx() 16672-16672 · lsL1Fin() 16673-16673 · lsL2Soon() 16674-16674 · lessonN() 16675-16675 · lesson2() 16676-16676
-lsSteps2() 16677-16684 · lsNuList() 16685-16685 · lsNu() 16686-16686 · lsNeedNorm() 16687-16687 · lsProdCheck() 16688-16720 · lsProd() 16721-16729 · lsEnd2() 16730-16975 · DWN 16976-16994
-DWNL 16995-16995 · dwBox() 16996-16998 · dwIdx() 16999-17000 · USUK 17001-17029 · ukNotes() 17030-17034 · todoStrip() 17035-17040 · xLabels() 17041-19710 · dwHit() 19711-19711
-dwLine() 19712-20354 · FAM 20355-20355 · PREP 20356-20356 · THERE 20357-20357 · THERENEG 20358-20358 · ING 20359-20359 · FREQ 20360-20360 · PS 20361-20361
-N 20362-20461 · start() 20462-20479
+lsSteps2() 16677-16684 · lsNuList() 16685-16685 · lsNu() 16686-16686 · lsNeedNorm() 16687-16687 · lsProdCheck() 16688-16721 · lsProd() 16722-16730 · lsEnd2() 16731-16976 · DWN 16977-16995
+DWNL 16996-16996 · dwBox() 16997-16999 · dwIdx() 17000-17001 · USUK 17002-17030 · ukNotes() 17031-17035 · todoStrip() 17036-17041 · xLabels() 17042-19711 · dwHit() 19712-19712
+dwLine() 19713-20355 · FAM 20356-20356 · PREP 20357-20357 · THERE 20358-20358 · THERENEG 20359-20359 · ING 20360-20360 · FREQ 20361-20361 · PS 20362-20362
+N 20363-20462 · start() 20463-20480
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -16684,7 +16684,7 @@ function lsSteps2(m){var D=lsD(m),st=[];
   st.push({k:"end",n:"Done!",g:"prac"});return st}
 function lsNuList(m){var D=lsD(m),X=[].concat(D.nuX||[]);if(D.nu)return [D.nu].concat(X);if(!D.nuT)return X;var g=GR[m.id]||{pts:[]};return [].concat(D.nuT).map(function(t){return g.pts.filter(function(p){return p.t===t})[0]}).filter(Boolean).concat(X)}
 function lsNu(m,s,b){var D=lsD(m);lsGr(m,{p:s.p||D.nu},b);var e=b.querySelector(".lsn-eyebrow"),P=s.p||D.nu;if(e)e.textContent="📘 "+(P&&P.ey?tx(P.ey[0],P.ey[1]):D.nuEyebrow?tx(D.nuEyebrow[0],D.nuEyebrow[1]):tx("Same grammar, new use","Mesma gramática, novo uso"))}
-function lsNeedNorm(v){return String(v||"").replace(/[’‘`´]/g,"'").replace(/\b(there|it|that|what|where|he|she|who)s\b/gi,"$1's").replace(/\b(is|are|do|does|did|was|were|have|has|had|could|should|would|must)nt\b/gi,"$1n't").replace(/\b(ca|wo)nt\b/gi,"$1n't").replace(/\bim\b/gi,"i'm").replace(/\bive\b/gi,"i've").replace(/\bid (like|love|rather)\b/gi,"i'd $1")}
+function lsNeedNorm(v){return String(v||"").replace(/[’‘`´]/g,"'").replace(/\bgonna\b/gi,"going to").replace(/\bwanna\b/gi,"want to").replace(/\b(there|it|that|what|where|he|she|who)s\b/gi,"$1's").replace(/\b(is|are|do|does|did|was|were|have|has|had|could|should|would|must)nt\b/gi,"$1n't").replace(/\b(ca|wo)nt\b/gi,"$1n't").replace(/\bim\b/gi,"i'm").replace(/\bive\b/gi,"i've").replace(/\bid (like|love|rather)\b/gi,"i'd $1")}
 function lsProdCheck(t,hi){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length<2)return [tx("Write a full sentence.","Escreva uma frase completa.")];
   if(/\byes,?\s+(i'm|you're|he's|she's|it's|we're|they're)\s*[.!]?\s*$/i.test(t))A.push(tx("Short answers have no contraction: Yes, I am. / Yes, she is.","Resposta curta afirmativa não tem contração: Yes, I am. / Yes, she is."));
   if(/\b[Mm]y name\s+(?!is\b|'s\b)[A-Z][a-z]+/.test(t))A.push(tx("Don't forget is: My name is Ana.","Não esqueça o is: My name is Ana."));
@@ -16708,6 +16708,7 @@ function lsProdCheck(t,hi){t=String(t||"").trim();var A=[];if(t.split(/\s+/).len
   if(/(^|[.!?]\s+)(i|she|he|my \w+)\s+(from|a|an|\d+\b|from)\b/i.test(t)&&!/\b(am|is|are|'m|'s|'re)\b/i.test(t))A.push(tx("Add the verb be: I'm from… / She's a…","Falta o verbo be: I'm from… / She's a…"));
   if(/(^|\s)i(\s|')/.test(t))A.push(tx("I is always a capital letter.","O I é sempre maiúsculo."));
   if(/\bim\b/i.test(t))A.push(tx("Write I'm with an apostrophe: I'm from…","Escreva I'm com apóstrofo: I'm from…"));
+  var gw=t.match(/\b(gonna|wanna)\b/i);if(gw)A.push(tx(gw[1].toLowerCase()+" is for informal speech. In writing, use "+(/^g/i.test(gw[1])?"going to":"want to")+": "+(/^g/i.test(gw[1])?"I'm going to travel.":"I want to travel."),gw[1].toLowerCase()+" é da fala informal. Na escrita, use "+(/^g/i.test(gw[1])?"going to":"want to")+": "+(/^g/i.test(gw[1])?"I'm going to travel.":"I want to travel.")));
   var apo=t.match(/\b(theres|isnt|arent|dont|doesnt|didnt|wasnt|werent|havent|hasnt|couldnt|shouldnt|wouldnt|shes|whats|thats|ive|youre|theyre)\b/i);if(apo)A.push(tx("Use an apostrophe: "+apo[1]+" → "+apo[1].replace(/(nt)$/i,"n't").replace(/^(i)(ve)$/i,"I've").replace(/^(you|they)(re)$/i,"$1're").replace(/^(there|she|what|that)(s)$/i,"$1's")+".","Use apóstrofo: "+apo[1]+" → "+apo[1].replace(/(nt)$/i,"n't").replace(/^(i)(ve)$/i,"I've").replace(/^(you|they)(re)$/i,"$1're").replace(/^(there|she|what|that)(s)$/i,"$1's")+"."));
   if(/\bmy (mother|mom|mum|father|dad|sister|brother|husband|wife|son|daughter|friend|cousin|aunt|uncle|grandmother|grandfather|boyfriend|girlfriend|partner) name\b/i.test(t))A.push(tx("Use 's: my sister's name (o nome da minha irmã).","Use 's: my sister's name (o nome da minha irmã)."));
   if(/\b(he|she|it)\s+(work|live|like|go|get|start|finish|watch|play|eat|drink|study|come|swim|need|want|love|read|cook|sleep|take)\b/i.test(t)&&!/\b(does|doesn't|can|can't|will|to|did|didn't)\s+\w*\s*(work|live|like|go|get|start|finish|watch|play|eat|drink|study|come|swim|need|want|love|read|cook|sleep|take)\b/i.test(t))A.push(tx("With he / she / it, add -s: she works, he lives.","Com he / she / it, o verbo ganha -s: she works, he lives."));
