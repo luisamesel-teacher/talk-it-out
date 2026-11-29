@@ -1,87 +1,88 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2638 and 2639 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-178 and 187-1872
-WIDE_LAYOUT 1881-1882 · M 1883-2133 · X 2134-2204 · ART 2205-2211 · GR 2212-2299 · GX 2300-2368 · BK 2369-2471 · PIC 2472-2472
-HOOK 2473-2486 · TLN 2487-2495 · EXP 2496-2513 · VERBS 2514-2515 · CAN 2516-2520 · CULT 2521-2541 · GYM 2542-2553 · BD 2554-2633
-TAGN 2634-2634 · LEVELS 2635-2635 · ACTS 2636-2637 · ACH 2640-2640 · PSETS 2641-2641 · faceEl() 2642-2642 · FACES 2643-2645 · T 2646-2723
-S 2724-2724 · KEY 2725-2725 · t() 2726-2726 · save() 2727-2727 · load() 2728-2732 · day() 2733-2733 · touchStreak() 2734-2736 · h() 2737-2749
-shuffle() 2750-2750 · starsFor() 2751-2751 · starEl() 2752-2752 · mod() 2753-2753 · art() 2754-2754 · modStars() 2755-2755 · PASS 2756-2756 · passed() 2757-2757
-actsDone() 2758-2758 · certOK() 2759-2759 · go() 2760-2760 · toTop() 2761-2761 · app() 2762-2762 · pick() 2763-2765 · bar() 2766-2788 · goBack() 2789-2789
-lvTag() 2790-2790 · menu() 2791-2808 · steps() 2809-2818 · nextStep() 2819-2821 · home() 2822-2894 · modulePage() 2895-3004 · backBtn() 3005-3006 · shell() 3007-3014
-swIcon() 3015-3015 · finish() 3016-3048 · run() 3049-3051 · chat() 3052-3083 · loose() 3084-3084 · writeIt() 3085-3118 · mcRun() 3119-3141 · quizItems() 3142-3142
-speedItems() 3143-3143 · quiz() 3144-3144 · cpItems() 3145-3154 · cpWhere() 3155-3162 · checkpoint() 3163-3209 · build() 3210-3256 · match() 3257-3293 · speed() 3294-3317
-HLT 3318-3331 · KW 3332-3345 · kw() 3346-3354 · caps() 3355-3355 · diffB() 3356-3357 · sents() 3358-3358 · hl() 3359-3367 · noteKind() 3368-3372
-BKIND 3373-3373 · blk() 3374-3375 · grammar() 3376-3421 · SERVE 3422-3428 · miss() 3429-3435 · ALL_LV 3436-3436 · maxLv() 3437-3437 · lvOf() 3438-3438
-bkItem() 3439-3439 · qKey() 3440-3440 · qFresh() 3441-3441 · qMark() 3442-3442 · gameQ() 3443-3443 · gameQ0() 3444-3444 · askPanel() 3445-3462 · LVN 3463-3463
-arcade() 3464-3482 · gTimer() 3483-3485 · fmtT() 3486-3486 · arcadeEnd() 3487-3509 · tennis() 3510-3603 · duel() 3604-3634 · wDiff() 3635-3639 · zap() 3640-3683
-GAMES 3684-3686 · GP 3687-3687 · gclk() 3688-3688 · gHold() 3689-3689 · gGo() 3690-3690 · gClose() 3691-3691 · gFocus() 3692-3694 · COACH 3695-3707
-gCoach() 3708-3727 · TURNG 3728-3728 · gStartNow() 3729-3729 · gReady() 3730-3736 · gOverlay() 3737-3738 · GICONS 3739-3739 · GLIST 3740-3740 · sortNeed() 3741-3741
-poolNeed() 3742-3742 · HOW 3743-3751 · gRestart() 3752-3752 · gIntro() 3753-3772 · gCount() 3773-3785 · gPause() 3786-3800 · WCL 3801-3801 · WSB 3802-3808
-wsClasses() 3809-3809 · wsBank() 3810-3812 · wsWhy() 3813-3815 · penalty() 3816-3926 · wsort() 3927-3962 · wpool() 3963-4129 · HOOPS_BOT 4130-4130 · hoops() 4131-4300
-wonOf() 4301-4301 · starsWon() 4302-4302 · gameList() 4303-4307 · WT 4308-4319 · WTL 4320-4322 · wtubes() 4323-4375 · GN 4376-4394 · GNM 4395-4395
-GNL 4396-4398 · wgenius() 4399-4440 · TUBEMODS 4441-4441 · hasQ() 4442-4442 · hasGame() 4443-4460 · gameCards() 4461-4464 · hub() 4465-4491 · bossSVG() 4492-4511
-cert() 4512-4537 · timeline() 4538-4557 · today() 4558-4558 · exList() 4559-4559 · exFind() 4560-4560 · dueList() 4561-4561 · exCard() 4562-4562 · expr() 4563-4575
-review() 4576-4597 · verbList() 4598-4598 · memBoard() 4599-4611 · verbs() 4612-4656 · mistakes() 4657-4680 · PF 4681-4690 · PQ 4691-4691 · ENTRY 4692-4692
-TRACK 4693-4693 · HELPS 4694-4694 · TIPS 4695-4710 · L2() 4711-4711 · place() 4712-4742 · placeResult() 4743-4764 · avatars() 4765-4818 · VIS 4819-4819
-funnel() 4820-4853 · MAIL 4854-4889 · mailMock() 4890-4894 · MCOL 4895-4895 · mailInbox() 4896-4911 · mailChunks() 4912-4914 · MAILX 4915-4915 · MAILEX 4916-4916
-mailExam() 4917-4923 · mailBank() 4924-4930 · mail() 4931-4961 · mailBuild() 4962-4986 · mailQuiz() 4987-5082 · canSpeak() 5083-5083 · voiceScore() 5084-5091 · voices() 5092-5095
-sayIt() 5096-5101 · voicePage() 5102-5119 · spNorm() 5120-5120 · spellDeck() 5121-5133 · spelling() 5134-5170 · gym() 5171-5220 · culture() 5221-5236 · progressCard() 5237-5246
-NUM 5247-5283 · clockSVG() 5284-5290 · numbers() 5291-5309 · numDrill() 5310-5349 · WV 5350-5364 · ADJ 5365-5371 · ADJQ 5372-5372 · ADVF 5373-5373
-ADVD 5374-5374 · ADVM 5375-5375 · ADVP 5376-5376 · ADVQ 5377-5377 · strip() 5378-5378 · meter() 5379-5379 · wvList() 5380-5380 · ILL 5381-5381
-illEl() 5382-5382 · pics() 5383-5383 · words() 5384-5427 · wDrill() 5428-5451 · LAB 5452-5613 · LAB_FIT 5614-5614 · labFits() 5615-5615 · LABMAP 5616-5616
-LSLOT 5617-5617 · LLINES 5618-5618 · labDi() 5619-5619 · labNeed() 5620-5620 · LPART 5621-5621 · labOpts() 5622-5634 · labRobot() 5635-5656 · LABCOIN 5657-5657
-labParty() 5658-5675 · labSentence() 5676-5693 · labCheck() 5694-5716 · labOneDay() 5717-5718 · isFreqT() 5719-5719 · vowelSound() 5720-5720 · labArt() 5721-5731 · labTense() 5732-5742
-ww0() 5743-5744 · labSense() 5745-5771 · labLines() 5772-5772 · lslot() 5773-5773 · labBeOpts() 5774-5782 · beForm() 5783-5783 · beFits() 5784-5785 · beSense() 5786-5794
-labBe() 5795-5816 · labContOpts() 5817-5827 · contWhere() 5828-5828 · contNow() 5829-5829 · contSense() 5830-5846 · labCont() 5847-5864 · labFutOpts() 5865-5875 · futBe() 5876-5876
-futSense() 5877-5895 · labFut() 5896-5916 · cmpOpts() 5917-5928 · cmpSense() 5929-5945 · labCmp() 5946-5980 · LMODE 5981-5981 · LIKEV 5982-5982 · LSTATE 5983-5983
-lab() 5984-6108 · RSWAP 6109-6109 · rVariant() 6110-6120 · race() 6121-6234 · ZAPX 6235-6253 · ideas() 6254-6261 · ownBox() 6262-6267 · themeNow() 6268-6268
-applyTheme() 6269-6270 · nm() 6271-6271 · hi() 6272-6272 · welcome() 6273-6291 · choice() 6292-6305 · SG_SING 6306-6306 · SG_VERB 6307-6307 · sentenceTips() 6308-6342
-tipsBox() 6343-6351 · AI 6352-6352 · aiInit() 6353-6353 · aiReady() 6354-6354 · aiContext() 6355-6355 · aiCall() 6356-6360 · aiCheck() 6361-6365 · askTeacher() 6366-6382
-askFab() 6383-6387 · STORY 6388-6444 · storyFor() 6445-6445 · storyList() 6446-6453 · storyPage() 6454-6482 · aiStory() 6483-6488 · BDE 6489-6490 · REV 6491-6547
-ins() 6548-6697 · XQ 6698-6708 · REVIEWM 6709-6719 · TMOD 6720-6722 · SORTSET 6723-6729 · CDS 6730-6738 · CDL 6739-6741 · cdParse() 6742-6745
-wcommas() 6746-6788 · pvOf() 6789-6789 · pvPool() 6790-6792 · pvQs() 6793-6803 · arcadeMods() 6804-6804 · arcadePage() 6805-6844 · ARCMODES 6845-6845 · arcModeOf() 6846-6850
-arcModBtn() 6851-6872 · SPDICT 6873-6873 · spellDict() 6874-6888 · spKnown() 6889-6890 · spDist() 6891-6892 · spellIssues() 6893-6898 · lvMenu() 6899-6905 · COMMAMODS 6906-6907
-PSET 6908-6913 · PMODES 6914-6914 · poolSet() 6915-6915 · gD() 6916-6919 · TONE 6920-6922 · NINE 6923-6925 · soloCard() 6926-6928 · cityBank() 6929-6929
-SOLO 6930-6946 · MOVIES 6947-7003 · MVLV 7004-7005 · stuLv() 7006-7009 · wmovie() 7010-7095 · DCOL 7096-7096 · DIT 7097-7101 · DMAT 7102-7102
-dkC() 7103-7103 · dollSVG() 7104-7163 · dPiece() 7164-7164 · dArt() 7165-7165 · DVB 7166-7166 · wdoll() 7167-7272 · dartSents() 7273-7274 · dartGaps() 7275-7275
-wdarts() 7276-7337 · crossGaps() 7338-7338 · wcross() 7339-7394 · BRCAR 7395-7433 · brItems() 7434-7435 · brParse() 7436-7436 · wbridge() 7437-7531 · STAGS 7532-7559
-SGTAGS 7560-7560 · SPAGES 7561-7561 · sNorm() 7562-7562 · SIDX 7563-7563 · sIndex() 7564-7573 · sFind() 7574-7576 · searchBox() 7577-7596 · rKey() 7597-7597
-favG() 7598-7598 · favGM() 7599-7599 · togFav() 7600-7601 · gRate() 7602-7602 · heartEl() 7603-7605 · RQ 7606-7606 · rateCard() 7607-7623 · AFILT 7624-7644
-QW 7645-7722 · qwById() 7723-7723 · qwFor() 7724-7724 · qwList() 7725-7730 · qwPage() 7731-7762 · qwGameBtn() 7763-7765 · QWFF 7766-7767 · XQ_NOQW 7768-7774
-qwLow() 7775-7775 · qwDiff() 7776-7777 · qwIs() 7778-7778 · IRR 7779-7779 · QWRULES 7780-7866 · qwSent() 7867-7869 · QWT_IRR 7870-7870 · qwtBase() 7871-7871
-qwtStems() 7872-7873 · qwtSame() 7874-7874 · qwTopic() 7875-8016 · qwFind() 8017-8020 · qwDetect() 8021-8021 · QWQUEUE 8022-8023 · qwTgt() 8024-8027 · qwToast() 8028-8044
-qwRecs() 8045-8110 · C1USES 8111-8119 · REG 8120-8161 · regFor() 8162-8162 · regFill() 8163-8163 · regForm() 8164-8164 · regGap() 8165-8167 · CAMTIP 8168-8179
-camTipEl() 8180-8212 · KWT 8213-8237 · kwtFor() 8238-8241 · INV 8242-8256 · wlift() 8257-8296 · wkwt() 8297-8333 · winv() 8334-8609 · MOCK 8610-8640
-MOCKNAME 8641-8641 · MOCKHOW 8642-8642 · wmock() 8643-8750 · PPM 8751-8751 · PPMQ 8752-8764 · ppmSlide() 8765-8778 · GSLX 8779-8967 · addTopic() 8968-9907
-TRACKS 9908-9910 · trackOf() 9911-9911 · trackHub() 9912-9922 · sportsHub() 9923-9935 · SPK 9936-9954 · spkLang() 9955-9955 · spkImg() 9956-9956 · c1SpkEl() 9957-9995
-C1KIT 9996-10035 · c1KitEl() 10036-10068 · gMark() 10069-10070 · USES 10071-10210 · gLines() 10211-10211 · grammar() 10212-10290 · mNo() 10291-10424 · nbFind() 10425-10426
-rmItem() 10427-10430 · rmPool() 10431-10431 · rematch() 10432-10458 · ARCLV 10459-10459 · arcLvGame() 10460-10575 · nbType() 10576-10577 · nbKey() 10578-10578 · nbCard() 10579-10789
-QQ 10790-10822 · TONE_ATT 10823-10823 · TONE_NEAR 10824-10824 · TONEQ 10825-10831 · miniMC() 10832-10841 · miniBuild() 10842-10854 · qqById() 10855-10855 · qqItems() 10856-10856
-qqList() 10857-10865 · qqPage() 10866-10882 · tonePage() 10883-10894 · LVLS 10895-10895 · worldMods() 10896-10896 · worldDone() 10897-10897 · worldPerfect() 10898-10898 · MEDALS 10899-10917
-medalToast() 10918-10919 · checkMedals() 10920-10921 · achievements() 10922-10930 · SESS_KEY 10931-10931 · sessGet() 10932-10932 · sessPut() 10933-10933 · sessNew() 10934-10934 · sessCur() 10935-10935
-sessNote() 10936-10936 · sessLearned() 10937-10939 · fmtMin() 10940-10940 · hwList() 10941-10941 · hwPending() 10942-10942 · hwMake() 10943-10954 · endLesson() 10955-10962 · lessonPage() 10963-10980
-hwStart() 10981-10982 · hwScore() 10983-10989 · hwSyncQW() 10990-10990 · hwCard() 10991-11000 · homeworkPage() 11001-11031 · PLNOTE 11032-11032 · plBank() 11033-11079 · LOCKS_ON 11080-11080
-lvUnlockedIdx() 11081-11083 · lvUnlocked() 11084-11084 · modOpen() 11085-11085 · lockPage() 11086-11142 · NINE_EXTRA 11143-11144 · MESBG 11145-11146 · MESNAME 11147-11147 · MESSEA 11148-11148
-mesSpr() 11149-11149 · MESSPR 11150-11163 · mesEl() 11164-11164 · mesNodes() 11165-11165 · meseland() 11166-11248 · REPORT_ON 11249-11249 · repCtx() 11250-11253 · repOpen() 11254-11271
-repFab() 11272-11273 · MHERO 11274-11275 · mheroCur() 11276-11276 · mheroImg() 11277-11277 · mheroEl() 11278-11293 · IC_HOME 11294-11294 · IC_SHOP 11295-11295 · IC_SEARCH 11296-11296
-icBtn() 11297-11297 · profMenu() 11298-11349 · route() 11350-11366 · SUPPT 11367-11368 · GLOSS 11369-11370 · supMode() 11371-11371 · supTx() 11372-11375 · supStr() 11376-11377
-supAdd() 11378-11530 · ORD_RULES 11531-11547 · ORD_ORDER 11548-11548 · ordRank() 11549-11549 · ordText() 11550-11550 · ordNeed() 11551-11551 · ORD_MOVED 11552-11552 · ordPrereq() 11553-11560
-GCOMPARE 11561-11579 · gCompareCard() 11580-11602 · ESSAYX 11603-11603 · ESSAY 11604-11650 · ESSAYCHECK 11651-11671 · essayCheckText() 11672-11680 · essayModel() 11681-11684 · essay() 11685-11706
-essayBuild() 11707-11718 · essayWrite() 11719-11733 · essayQuiz() 11734-11748 · SPELLHARD 11749-11750 · GTOPICS 11751-11766 · GTABLE 11767-11772 · gTopicOf() 11773-11773 · gHubPoints() 11774-11774
-gHub() 11775-11800 · PLT 11801-11801 · pLv() 11802-11803 · STRK 11804-11804 · skMon() 11805-11805 · skVal() 11806-11806 · skNext() 11807-11807 · skToast() 11808-11809
-skCredit() 11810-11841 · skRow() 11842-11847 · wbItems() 11848-11850 · wBoss() 11851-11872 · lvCert() 11873-11893 · AUDMISS 11894-11894 · axX() 11895-11895 · axS() 11896-11896
-axQ() 11897-11897 · axF() 11898-11898 · axAdd() 11899-11899 · axRule() 11900-12020 · SITX 12021-12126 · sitMark() 12127-12127 · sitRead() 12128-12160 · sitWho() 12161-12165
-sitMe() 12166-12166 · sitCanTalk() 12167-12167 · sitPlayAll() 12168-12175 · uxModule() 12176-12191 · wvStart() 12192-12196 · wvGrp() 12197-12197 · uxWords() 12198-12222 · sitRem() 12223-12223
-BETA_ON 12224-12229 · LAYERS 12230-12305 · lyOf() 12306-12306 · lyQuiz() 12307-12309 · lyPage() 12310-12321 · lyCard() 12322-12328 · BETA_OK 12329-12329 · BETA_HIDE 12330-12330
-betaPage() 12331-12331 · betaApply() 12332-12462 · INPUT2 12463-13510 · LS 13511-13511 · LSPART 13512-13512 · LSKIND 13513-13513 · lsTgt() 13514-13514 · lsPlain() 13515-13515
-lsSteps() 13516-13525 · lsMem() 13526-13526 · lsSave() 13527-13527 · lesson() 13528-13530 · lsExit() 13531-13531 · lsTop() 13532-13535 · lsNeed() 13536-13536 · lsGo() 13537-13537
-lsDots() 13538-13542 · lsFoot() 13543-13547 · lsRefresh() 13548-13548 · lsRun() 13549-13553 · lsShow() 13554-13558 · lsDecorate() 13559-13563 · lsActDone() 13564-13566 · lsSit() 13567-13570
-lsConv() 13571-13571 · lsText() 13572-13574 · LSTYPE 13575-13575 · lsKey() 13576-13576 · lsQ() 13577-13584 · lsGr() 13585-13591 · lsExp() 13592-13600 · lsChecklist() 13601-13613
-lsEnd() 13614-14196 · lsK() 14197-14197 · lsD() 14198-14198 · lsCount() 14199-14199 · lsFinN() 14200-14200 · lsNextN() 14201-14201 · lsSoonN() 14202-14202 · lsSoonTx() 14203-14203
-lsL1Fin() 14204-14204 · lsL2Soon() 14205-14205 · lessonN() 14206-14206 · lesson2() 14207-14207 · lsSteps2() 14208-14215 · lsNuList() 14216-14216 · lsNu() 14217-14217 · lsProdCheck() 14218-14246
-lsProd() 14247-14254 · lsEnd2() 14255-14491 · DWN 14492-14510 · DWNL 14511-14511 · dwBox() 14512-14514 · dwIdx() 14515-14515 · dwHit() 14516-14516 · dwLine() 14517-14860
-start() 14861-14871
+NEVER read lines 2658 and 2659 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-198 and 207-1892
+WIDE_LAYOUT 1901-1902 · M 1903-2153 · X 2154-2224 · ART 2225-2231 · GR 2232-2319 · GX 2320-2388 · BK 2389-2491 · PIC 2492-2492
+HOOK 2493-2506 · TLN 2507-2515 · EXP 2516-2533 · VERBS 2534-2535 · CAN 2536-2540 · CULT 2541-2561 · GYM 2562-2573 · BD 2574-2653
+TAGN 2654-2654 · LEVELS 2655-2655 · ACTS 2656-2657 · ACH 2660-2660 · PSETS 2661-2661 · faceEl() 2662-2662 · FACES 2663-2665 · T 2666-2743
+S 2744-2744 · KEY 2745-2745 · t() 2746-2746 · save() 2747-2747 · load() 2748-2752 · day() 2753-2753 · touchStreak() 2754-2756 · h() 2757-2769
+shuffle() 2770-2770 · starsFor() 2771-2771 · starEl() 2772-2772 · mod() 2773-2773 · art() 2774-2774 · modStars() 2775-2775 · PASS 2776-2776 · passed() 2777-2777
+actsDone() 2778-2778 · certOK() 2779-2779 · go() 2780-2780 · toTop() 2781-2781 · app() 2782-2782 · pick() 2783-2785 · bar() 2786-2808 · goBack() 2809-2809
+lvTag() 2810-2810 · menu() 2811-2828 · steps() 2829-2838 · nextStep() 2839-2841 · home() 2842-2916 · modulePage() 2917-3026 · backBtn() 3027-3028 · shell() 3029-3036
+swIcon() 3037-3037 · finish() 3038-3070 · run() 3071-3073 · chat() 3074-3105 · loose() 3106-3106 · writeIt() 3107-3140 · mcRun() 3141-3163 · quizItems() 3164-3164
+speedItems() 3165-3165 · quiz() 3166-3166 · cpItems() 3167-3176 · cpWhere() 3177-3184 · checkpoint() 3185-3231 · build() 3232-3278 · match() 3279-3315 · speed() 3316-3339
+HLT 3340-3353 · KW 3354-3367 · kw() 3368-3376 · caps() 3377-3377 · diffB() 3378-3379 · sents() 3380-3380 · hl() 3381-3389 · noteKind() 3390-3394
+BKIND 3395-3395 · blk() 3396-3397 · grammar() 3398-3443 · SERVE 3444-3450 · miss() 3451-3457 · ALL_LV 3458-3458 · maxLv() 3459-3459 · lvOf() 3460-3460
+bkItem() 3461-3461 · qKey() 3462-3462 · qFresh() 3463-3463 · qMark() 3464-3464 · gameQ() 3465-3465 · gameQ0() 3466-3466 · askPanel() 3467-3484 · LVN 3485-3485
+arcade() 3486-3504 · gTimer() 3505-3507 · fmtT() 3508-3508 · arcadeEnd() 3509-3531 · tennis() 3532-3625 · duel() 3626-3656 · wDiff() 3657-3661 · zap() 3662-3705
+GAMES 3706-3708 · GP 3709-3709 · gclk() 3710-3710 · gHold() 3711-3711 · gGo() 3712-3712 · gClose() 3713-3713 · gFocus() 3714-3716 · COACH 3717-3729
+gCoach() 3730-3749 · TURNG 3750-3750 · gStartNow() 3751-3751 · gReady() 3752-3758 · gOverlay() 3759-3760 · GICONS 3761-3761 · GLIST 3762-3762 · sortNeed() 3763-3763
+poolNeed() 3764-3764 · HOW 3765-3773 · gRestart() 3774-3774 · gIntro() 3775-3794 · gCount() 3795-3807 · gPause() 3808-3822 · WCL 3823-3823 · WSB 3824-3830
+wsClasses() 3831-3831 · wsBank() 3832-3834 · wsWhy() 3835-3837 · penalty() 3838-3948 · wsort() 3949-3984 · wpool() 3985-4151 · HOOPS_BOT 4152-4152 · hoops() 4153-4322
+wonOf() 4323-4323 · starsWon() 4324-4324 · gameList() 4325-4329 · WT 4330-4341 · WTL 4342-4344 · wtubes() 4345-4397 · GN 4398-4416 · GNM 4417-4417
+GNL 4418-4420 · wgenius() 4421-4462 · TUBEMODS 4463-4463 · hasQ() 4464-4464 · hasGame() 4465-4482 · gameCards() 4483-4486 · hub() 4487-4513 · bossSVG() 4514-4533
+cert() 4534-4559 · timeline() 4560-4579 · today() 4580-4580 · exList() 4581-4581 · exFind() 4582-4582 · dueList() 4583-4583 · exCard() 4584-4584 · expr() 4585-4597
+review() 4598-4619 · verbList() 4620-4620 · memBoard() 4621-4633 · verbs() 4634-4678 · mistakes() 4679-4702 · PF 4703-4712 · PQ 4713-4713 · ENTRY 4714-4714
+TRACK 4715-4715 · HELPS 4716-4716 · TIPS 4717-4732 · L2() 4733-4733 · place() 4734-4764 · placeResult() 4765-4786 · avatars() 4787-4840 · VIS 4841-4841
+funnel() 4842-4875 · MAIL 4876-4911 · mailMock() 4912-4916 · MCOL 4917-4917 · mailInbox() 4918-4933 · mailChunks() 4934-4936 · MAILX 4937-4937 · MAILEX 4938-4938
+mailExam() 4939-4945 · mailBank() 4946-4952 · mail() 4953-4983 · mailBuild() 4984-5008 · mailQuiz() 5009-5104 · canSpeak() 5105-5105 · voiceScore() 5106-5113 · voices() 5114-5117
+sayIt() 5118-5123 · voicePage() 5124-5141 · spNorm() 5142-5142 · spellDeck() 5143-5155 · spelling() 5156-5192 · gym() 5193-5242 · culture() 5243-5258 · progressCard() 5259-5268
+NUM 5269-5305 · clockSVG() 5306-5312 · numbers() 5313-5331 · numDrill() 5332-5371 · WV 5372-5386 · ADJ 5387-5393 · ADJQ 5394-5394 · ADVF 5395-5395
+ADVD 5396-5396 · ADVM 5397-5397 · ADVP 5398-5398 · ADVQ 5399-5399 · strip() 5400-5400 · meter() 5401-5401 · wvList() 5402-5402 · ILL 5403-5403
+illEl() 5404-5404 · pics() 5405-5405 · words() 5406-5449 · wDrill() 5450-5473 · LAB 5474-5635 · LAB_FIT 5636-5636 · labFits() 5637-5637 · LABMAP 5638-5638
+LSLOT 5639-5639 · LLINES 5640-5640 · labDi() 5641-5641 · labNeed() 5642-5642 · LPART 5643-5643 · labOpts() 5644-5656 · labRobot() 5657-5678 · LABCOIN 5679-5679
+labParty() 5680-5697 · labSentence() 5698-5715 · labCheck() 5716-5738 · labOneDay() 5739-5740 · isFreqT() 5741-5741 · vowelSound() 5742-5742 · labArt() 5743-5753 · labTense() 5754-5764
+ww0() 5765-5766 · labSense() 5767-5793 · labLines() 5794-5794 · lslot() 5795-5795 · labBeOpts() 5796-5804 · beForm() 5805-5805 · beFits() 5806-5807 · beSense() 5808-5816
+labBe() 5817-5838 · labContOpts() 5839-5849 · contWhere() 5850-5850 · contNow() 5851-5851 · contSense() 5852-5868 · labCont() 5869-5886 · labFutOpts() 5887-5897 · futBe() 5898-5898
+futSense() 5899-5917 · labFut() 5918-5938 · cmpOpts() 5939-5950 · cmpSense() 5951-5967 · labCmp() 5968-6002 · LMODE 6003-6003 · LIKEV 6004-6004 · LSTATE 6005-6005
+lab() 6006-6130 · RSWAP 6131-6131 · rVariant() 6132-6142 · race() 6143-6256 · ZAPX 6257-6275 · ideas() 6276-6283 · ownBox() 6284-6289 · themeNow() 6290-6290
+applyTheme() 6291-6292 · nm() 6293-6293 · hi() 6294-6294 · welcome() 6295-6313 · choice() 6314-6327 · SG_SING 6328-6328 · SG_VERB 6329-6329 · sentenceTips() 6330-6364
+tipsBox() 6365-6373 · AI 6374-6374 · aiInit() 6375-6375 · aiReady() 6376-6376 · aiContext() 6377-6377 · aiCall() 6378-6382 · aiCheck() 6383-6387 · askTeacher() 6388-6404
+askFab() 6405-6409 · STORY 6410-6466 · storyFor() 6467-6467 · storyList() 6468-6475 · storyPage() 6476-6504 · aiStory() 6505-6510 · BDE 6511-6512 · REV 6513-6569
+ins() 6570-6719 · XQ 6720-6730 · REVIEWM 6731-6741 · TMOD 6742-6744 · SORTSET 6745-6751 · CDS 6752-6760 · CDL 6761-6763 · cdParse() 6764-6767
+wcommas() 6768-6810 · pvOf() 6811-6811 · pvPool() 6812-6814 · pvQs() 6815-6825 · arcadeMods() 6826-6826 · arcadePage() 6827-6866 · ARCMODES 6867-6867 · arcModeOf() 6868-6872
+arcModBtn() 6873-6894 · SPDICT 6895-6895 · spellDict() 6896-6910 · spKnown() 6911-6912 · spDist() 6913-6914 · spellIssues() 6915-6920 · lvMenu() 6921-6927 · COMMAMODS 6928-6929
+PSET 6930-6935 · PMODES 6936-6936 · poolSet() 6937-6937 · gD() 6938-6941 · TONE 6942-6944 · NINE 6945-6947 · soloCard() 6948-6950 · cityBank() 6951-6951
+SOLO 6952-6968 · MOVIES 6969-7025 · MVLV 7026-7027 · stuLv() 7028-7031 · wmovie() 7032-7117 · DCOL 7118-7118 · DIT 7119-7123 · DMAT 7124-7124
+dkC() 7125-7125 · dollSVG() 7126-7185 · dPiece() 7186-7186 · dArt() 7187-7187 · DVB 7188-7188 · wdoll() 7189-7294 · dartSents() 7295-7296 · dartGaps() 7297-7297
+wdarts() 7298-7359 · crossGaps() 7360-7360 · wcross() 7361-7416 · BRCAR 7417-7455 · brItems() 7456-7457 · brParse() 7458-7458 · wbridge() 7459-7553 · STAGS 7554-7581
+SGTAGS 7582-7582 · SPAGES 7583-7583 · sNorm() 7584-7584 · SIDX 7585-7585 · sIndex() 7586-7595 · sFind() 7596-7598 · searchBox() 7599-7618 · rKey() 7619-7619
+favG() 7620-7620 · favGM() 7621-7621 · togFav() 7622-7623 · gRate() 7624-7624 · heartEl() 7625-7627 · RQ 7628-7628 · rateCard() 7629-7645 · AFILT 7646-7666
+QW 7667-7744 · qwById() 7745-7745 · qwFor() 7746-7746 · qwList() 7747-7752 · qwPage() 7753-7784 · qwGameBtn() 7785-7787 · QWFF 7788-7789 · XQ_NOQW 7790-7796
+qwLow() 7797-7797 · qwDiff() 7798-7799 · qwIs() 7800-7800 · IRR 7801-7801 · QWRULES 7802-7888 · qwSent() 7889-7891 · QWT_IRR 7892-7892 · qwtBase() 7893-7893
+qwtStems() 7894-7895 · qwtSame() 7896-7896 · qwTopic() 7897-8038 · qwFind() 8039-8042 · qwDetect() 8043-8043 · QWQUEUE 8044-8045 · qwTgt() 8046-8049 · qwToast() 8050-8066
+qwRecs() 8067-8132 · C1USES 8133-8141 · REG 8142-8183 · regFor() 8184-8184 · regFill() 8185-8185 · regForm() 8186-8186 · regGap() 8187-8189 · CAMTIP 8190-8201
+camTipEl() 8202-8234 · KWT 8235-8259 · kwtFor() 8260-8263 · INV 8264-8278 · wlift() 8279-8318 · wkwt() 8319-8355 · winv() 8356-8631 · MOCK 8632-8662
+MOCKNAME 8663-8663 · MOCKHOW 8664-8664 · wmock() 8665-8772 · PPM 8773-8773 · PPMQ 8774-8786 · ppmSlide() 8787-8800 · GSLX 8801-8989 · addTopic() 8990-9929
+TRACKS 9930-9932 · trackOf() 9933-9933 · trackHub() 9934-9945 · sportsHub() 9946-9958 · SPK 9959-9977 · spkLang() 9978-9978 · spkImg() 9979-9979 · c1SpkEl() 9980-10018
+C1KIT 10019-10058 · c1KitEl() 10059-10091 · gMark() 10092-10093 · USES 10094-10233 · gLines() 10234-10234 · grammar() 10235-10313 · mNo() 10314-10447 · nbFind() 10448-10449
+rmItem() 10450-10453 · rmPool() 10454-10454 · rematch() 10455-10481 · ARCLV 10482-10482 · arcLvGame() 10483-10737 · nbType() 10738-10739 · nbKey() 10740-10740 · nbCard() 10741-10951
+QQ 10952-10984 · TONE_ATT 10985-10985 · TONE_NEAR 10986-10986 · TONEQ 10987-10993 · miniMC() 10994-11003 · miniBuild() 11004-11016 · qqById() 11017-11017 · qqItems() 11018-11018
+qqList() 11019-11027 · qqPage() 11028-11044 · tonePage() 11045-11056 · LVLS 11057-11057 · worldMods() 11058-11058 · worldDone() 11059-11059 · worldPerfect() 11060-11060 · MEDALS 11061-11079
+medalToast() 11080-11081 · checkMedals() 11082-11083 · achievements() 11084-11092 · SESS_KEY 11093-11093 · sessGet() 11094-11094 · sessPut() 11095-11095 · sessNew() 11096-11096 · sessCur() 11097-11097
+sessNote() 11098-11098 · sessLearned() 11099-11101 · fmtMin() 11102-11102 · hwList() 11103-11103 · hwPending() 11104-11104 · hwMake() 11105-11116 · endLesson() 11117-11124 · lessonPage() 11125-11142
+hwStart() 11143-11144 · hwScore() 11145-11151 · hwSyncQW() 11152-11152 · hwCard() 11153-11162 · homeworkPage() 11163-11193 · PLNOTE 11194-11194 · plBank() 11195-11241 · LOCKS_ON 11242-11242
+lvUnlockedIdx() 11243-11245 · lvUnlocked() 11246-11246 · modOpen() 11247-11247 · lockPage() 11248-11304 · NINE_EXTRA 11305-11306 · MESBG 11307-11308 · MESNAME 11309-11309 · MESSEA 11310-11310
+mesSpr() 11311-11311 · MESSPR 11312-11325 · mesEl() 11326-11326 · mesNodes() 11327-11327 · meseland() 11328-11410 · REPORT_ON 11411-11411 · repCtx() 11412-11415 · repOpen() 11416-11433
+repFab() 11434-11435 · MHERO 11436-11437 · mheroCur() 11438-11438 · mheroImg() 11439-11439 · mheroEl() 11440-11455 · IC_HOME 11456-11456 · IC_SHOP 11457-11457 · IC_SEARCH 11458-11458
+icBtn() 11459-11459 · profMenu() 11460-11512 · route() 11513-11530 · SUPPT 11531-11532 · GLOSS 11533-11534 · supMode() 11535-11535 · supTx() 11536-11539 · supStr() 11540-11541
+supAdd() 11542-11694 · ORD_RULES 11695-11711 · ORD_ORDER 11712-11712 · ordRank() 11713-11713 · ordText() 11714-11714 · ordNeed() 11715-11715 · ORD_MOVED 11716-11716 · ordPrereq() 11717-11724
+GCOMPARE 11725-11743 · gCompareCard() 11744-11766 · ESSAYX 11767-11767 · ESSAY 11768-11814 · ESSAYCHECK 11815-11835 · essayCheckText() 11836-11844 · essayModel() 11845-11848 · essay() 11849-11870
+essayBuild() 11871-11882 · essayWrite() 11883-11897 · essayQuiz() 11898-11912 · SPELLHARD 11913-11914 · GTOPICS 11915-11930 · GTABLE 11931-11936 · gTopicOf() 11937-11937 · gHubPoints() 11938-11938
+gHub() 11939-11964 · PLT 11965-11965 · pLv() 11966-11967 · STRK 11968-11968 · skMon() 11969-11969 · skVal() 11970-11970 · skNext() 11971-11971 · skToast() 11972-11973
+skCredit() 11974-12005 · skRow() 12006-12011 · wbItems() 12012-12014 · wBoss() 12015-12036 · lvCert() 12037-12057 · AUDMISS 12058-12058 · axX() 12059-12059 · axS() 12060-12060
+axQ() 12061-12061 · axF() 12062-12062 · axAdd() 12063-12063 · axRule() 12064-12184 · SITX 12185-12290 · sitMark() 12291-12291 · sitRead() 12292-12324 · sitWho() 12325-12329
+sitMe() 12330-12330 · sitCanTalk() 12331-12331 · sitPlayAll() 12332-12339 · uxModule() 12340-12355 · wvStart() 12356-12360 · wvGrp() 12361-12361 · uxWords() 12362-12386 · sitRem() 12387-12387
+BETA_ON 12388-12393 · LAYERS 12394-12469 · lyOf() 12470-12470 · lyQuiz() 12471-12473 · lyPage() 12474-12485 · lyCard() 12486-12492 · BETA_OK 12493-12493 · BETA_HIDE 12494-12494
+betaPage() 12495-12495 · betaApply() 12496-12626 · INPUT2 12627-13847 · GOALS 13848-13848 · GOALTAG 13849-13850 · GOALPLACE 13851-13851 · goalsOf() 13852-13853 · goalInfo() 13854-13854
+goalOk() 13855-13855 · goalMine() 13856-13856 · goalsPage() 13857-13866 · goalRecs() 13867-13871 · goalRecBox() 13872-13875 · goalChips() 13876-13879 · goalMark() 13880-13885 · LS 13886-13886
+LSPART 13887-13887 · LSKIND 13888-13888 · lsTgt() 13889-13889 · lsPlain() 13890-13890 · lsSteps() 13891-13900 · lsMem() 13901-13901 · lsSave() 13902-13902 · lesson() 13903-13905
+lsExit() 13906-13906 · lsTop() 13907-13910 · lsNeed() 13911-13911 · lsGo() 13912-13912 · lsDots() 13913-13917 · lsFoot() 13918-13922 · lsRefresh() 13923-13923 · lsRun() 13924-13928
+lsShow() 13929-13933 · lsDecorate() 13934-13938 · lsActDone() 13939-13941 · lsSit() 13942-13945 · lsConv() 13946-13946 · lsText() 13947-13949 · LSTYPE 13950-13950 · lsKey() 13951-13951
+lsQ() 13952-13959 · lsGr() 13960-13966 · lsExp() 13967-13975 · lsChecklist() 13976-13988 · lsEnd() 13989-14571 · lsK() 14572-14572 · lsD() 14573-14573 · lsCount() 14574-14574
+lsFinN() 14575-14575 · lsNextN() 14576-14576 · lsSoonN() 14577-14577 · lsSoonTx() 14578-14578 · lsL1Fin() 14579-14579 · lsL2Soon() 14580-14580 · lessonN() 14581-14581 · lesson2() 14582-14582
+lsSteps2() 14583-14590 · lsNuList() 14591-14591 · lsNu() 14592-14592 · lsProdCheck() 14593-14621 · lsProd() 14622-14629 · lsEnd2() 14630-14866 · DWN 14867-14885 · DWNL 14886-14886
+dwBox() 14887-14889 · dwIdx() 14890-14890 · dwHit() 14891-14891 · dwLine() 14892-15235 · start() 15236-15246
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -175,6 +176,25 @@ body.light .srbox,html[data-theme=light] .srbox{background:#fff}
 .ill{display:inline-block;width:64px;height:64px}.ill svg{width:100%;height:100%}.ill .is{display:none}:root[data-theme="light"] .ill .ic{display:none}:root[data-theme="light"] .ill .is{display:block}.pic .ill{width:72px;height:72px;margin:0 auto 4px}.mc .ill.mcill{width:78%;height:78%}
 .pics .pic{float:none;letter-spacing:normal;margin:0;font-size:16px;line-height:1.3}
 :root[data-theme="light"] .ill .is{filter:drop-shadow(0 1px 2px rgba(38,33,92,.28))}
+/* LUISA-12 goals */
+.goalgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:640px){.goalgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.goalbtn{display:grid;gap:2px;text-align:left;padding:12px 14px;cursor:pointer;border:2px solid var(--line);transition:box-shadow .2s,border-color .2s}
+.goalbtn small{color:var(--muted);font-size:13px;line-height:1.35}
+.goalbtn.on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent),0 0 18px color-mix(in srgb,var(--brand) 35%,transparent)}
+.goalbtn.on b::after{content:" ✓";color:var(--brand)}
+.goalic{font-size:26px;line-height:1}
+.goalchips{margin:4px 0 14px}
+.goalrecsec{margin:30px 0 4px}
+.goalhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.goalhead h2{margin:0}
+.goalrecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.goalrecs{grid-template-columns:1fr}}
+.goalrec{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px;cursor:pointer}
+.goalrec .label{display:flex;align-items:center;gap:6px;font-size:12px}
+.goalrec h3{margin:0;font-size:17px}.goalrec small{color:var(--muted)}
+.goalmark{margin-left:auto;font-size:15px;line-height:1}
+.mcard.offgoal{opacity:.5}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -2853,8 +2873,8 @@ function home(){
   var LVS=["A1","A2","B1","B2","C1"],curLv=LVS.indexOf(S.homeLv)>=0?S.homeLv:(nextM&&LVS.indexOf(nextM.lv)>=0?nextM.lv:"A1");
   var tabs=h("div",{class:"lvtabs",role:"tablist","aria-label":"Levels"}),box=h("div",{class:"modgrid"});
   function modCard(m){var i=M.indexOf(m),n=modStars(m),L=steps(m),d=L.filter(function(x){return x.done}).length;
-    return h("button",{class:"stop mcard"+(passed(m)?" done":n?" started":"")+(nextM===m?" isnext":""),onclick:function(){go(m.id)}},
-      h("span",{class:"mtop"},h("span",{class:"mnum","data-lv":m.lv},String(i+1)),h("h3",null,m.t)),
+    return h("button",{class:"stop mcard"+(passed(m)?" done":n?" started":"")+(nextM===m?" isnext":"")+(typeof goalOk==="function"&&!goalOk(m)?" offgoal":""),onclick:function(){go(m.id)}},
+      h("span",{class:"mtop"},h("span",{class:"mnum","data-lv":m.lv},String(i+1)),h("h3",null,m.t),typeof goalMark==="function"?goalMark(m):null),
       h("span",{class:"meta"},m.sit.t),
       h("span",{class:"mgr"},m.g),
       h("span",{class:"mprow"},h("span",{class:"prog"},h("i",{style:"width:"+Math.round(d/L.length*100)+"%"})),h("small",null,n+" / "+ACTS.length*3+" ★"),passed(m)?h("span",{class:"badge"},t("passed")):null));}
@@ -2864,10 +2884,12 @@ function home(){
   LVS.forEach(function(lv){tabs.appendChild(h("button",{class:"lvtab",role:"tab","data-lv":lv,onclick:function(){drawLv(lv)}},lv+" ",h("span",null,LEVELS[lv])))});
   a.appendChild(h("section",{class:"path"},h("div",{class:"pathhead"},h("h2",{class:"lvl nodot"},"Your path"),tabs),box));
   drawLv(curLv);
+  if(typeof goalRecBox==="function"){var _gr=goalRecBox();if(_gr)a.appendChild(_gr)}
   a.appendChild(h("h2",{class:"lvl",style:"margin:44px 0 6px"},t("special"),h("span",null,t("specialD"))));
+  if(typeof goalChips==="function")a.appendChild(goalChips());
   var sp=h("div",{class:"grid xgrid"}),spN=0;
   var trkSeen={};
-  X.forEach(function(m){if(/^sp-/.test(m.id)){spN++;return}
+  X.forEach(function(m){if(typeof goalOk==="function"&&!goalOk(m))return;if(/^sp-/.test(m.id)){spN++;return}
     if(typeof trackOf==="function"&&trackOf(m)){var tk=m.trk;if(trkSeen[tk])return;trkSeen[tk]=1;var T=TRACKS[tk],ms=X.filter(function(z){return z.trk===tk}),lvs=[];ms.forEach(function(z){if(lvs.indexOf(z.lv)<0)lvs.push(z.lv)});
       sp.appendChild(h("button",{class:"card act themed",onclick:function(){go("trk-"+tk)}},art(ms[0].id),h("span",{class:"label"},lvs.map(function(l){return lvTag(l)})," "+ms.length+" lessons"),h("h3",null,T.ic+" "+T.t),
         h("span",{class:"foot"},ms.reduce(function(n,z){return n+modStars(z)},0)+" / "+ms.length*ACTS.length*3+" ★")));return}
@@ -6275,7 +6297,7 @@ function welcome(again){
   var inp=h("input",{id:"wel-name",class:"inp",type:"text",maxlength:"30",autocomplete:"given-name",placeholder:"Your first name",value:S.name||""}),fb=h("p",{class:"hint"});
   function go2(){var v=inp.value.trim();if(!v){fb.textContent="Please write your name first. 🙂";inp.focus();return}S.name=v;
     if(!again&&!S.gift&&window.ONLY_GAMES){S.gift=1;S.coins+=window.NINTH?0:20;touchStreak()}
-    if(!again&&!S.gift){S.gift=1;S.coins+=20;touchStreak();save();bar();choice();return}
+    if(!again&&!S.gift){S.gift=1;S.coins+=20;touchStreak();save();bar();if(typeof goalsPage==="function"&&!window.ONLY_GAMES&&!window.NINTH)goalsPage(true);else choice();return}
     save();bar();route()}
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go2()}});
   a.appendChild(h("section",{class:"card welcome"},
@@ -9912,11 +9934,12 @@ function trackOf(m){return m&&m.trk&&TRACKS[m.trk]?m.trk:null}
 function trackHub(key){var T=TRACKS[key];var a=app();cur={k:"trk-"+key};
   a.appendChild(h("p",null,h("button",{class:"link",onclick:function(){go("home")}},"← "+t("navHome"))));
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"Extra lessons"),h("h1",null,T.ic+" "+T.t),h("p",{class:"hint"},T.d+" 🇧🇷 "+T.pt)));
-  ["A1","A2","B1","B2","C1"].forEach(function(lv){var ms=X.filter(function(m){return m.trk===key&&m.lv===lv});if(!ms.length)return;
+  ["A1","A2","B1","B2","C1"].forEach(function(lv){var ms=X.filter(function(m){return m.trk===key&&m.lv===lv}).concat((T.also||[]).map(mod).filter(function(m){return m&&m.lv===lv&&m.trk!==key}));if(!ms.length)return;
     a.appendChild(h("h2",{class:"lvl",style:"margin:22px 0 8px"},lv,h("span",null,LEVELS[lv])));
     var g=h("div",{class:"grid xgrid"});ms.forEach(function(m){g.appendChild(h("button",{class:"card act themed",onclick:function(){go(m.id)}},art(m.id),
       h("span",{class:"label"},lvTag(m.lv)," "+m.g),h("h3",null,m.t),
       h("span",{class:"foot"},passed(m)?h("span",{class:"badge"},t("passed")):modStars(m)+" / "+ACTS.length*3+" ★")))});a.appendChild(g)});
+  if(T.labs&&T.labs.length){a.appendChild(h("h2",{class:"lvl nodot",style:"margin:22px 0 8px"},"Labs",h("span",null,"Practise more, any time")));var lb=h("div",{class:"labs"});T.labs.forEach(function(l){if(typeof betaPage!=="function"||betaPage(l[0]))lb.appendChild(h("button",{class:"card",onclick:function(){go(l[0])}},h("span",{class:"em","aria-hidden":"true"},l[1]),h("span",null,l[2],h("small",null,l[3]))))});a.appendChild(lb)}
   window.scrollTo(0,0)}
 (function(){var ab=X.filter(function(m){return m.id==="abroad"})[0];if(ab&&!ab.trk)ab.trk="living"})();
 
@@ -10571,6 +10594,145 @@ function arcLvGame(k){if(ARCLV==="all")return;var lv=ARCLV,any=false;
   ["untilby","g:a2-2",function(G,R,D){return qwIs(D,["until","till"],["by"])}],
   ["bothor","g:b1-5",function(G,R,D){var re=/\bboth of \w+ and\b|\beither \w+ or to\b/;return re.test(G)&&!re.test(R)}]);
 })();
+
+/* PROF-08 (aceita 27/11, aplicada 29/11): b2-3 "Getting things done" — causative, passive reporting, polite indirect requests; 3º módulo B2 e fase B2 da trilha Business */
+(function(){if(mod("b2-3"))return;
+ M.splice(M.findIndex(function(x){return x.id==="b2-2"})+1,0,{id:"b2-3",lv:"B2",t:"Getting things done",g:"Causative: have / get something done · It is said that… / He is believed to… · Polite indirect requests",v:"Work, services & formal emails",
+ sit:{t:"Getting the new office ready",who:"Office manager",en:"Your team is moving to a new office next week. You talk to the office manager about what still needs to be done.",pt:"Sua equipe vai mudar para um escritório novo na semana que vem. Você conversa com a gerente do escritório sobre o que ainda falta fazer.",
+ turns:[
+  ["The walls in the new office look terrible.",["Let's have them painted before Monday.","Let's paint them by a painter before Monday.","Let's have painted them before Monday."],"Causative: have + object + past participle (someone else does it for us)."],
+  ["And the printer still isn't working.",["I'll get it repaired tomorrow morning.","I'll repair it by the technician tomorrow.","I'll get repaired it tomorrow morning."],"get + object + past participle: get it repaired."],
+  ["By the way, have you heard about the new director?",["Yes. She is said to be very demanding.","Yes. Is said that she is very demanding.","Yes. She is said that she is very demanding."],"Passive reporting: She is said to be… / It is said that she is…"],
+  ["Could you email the cleaning company today?",["Sure. I'll ask them whether they could come on Friday.","Sure. I'll ask them if could they come on Friday.","Sure. I'll ask whether can they come on Friday."],"Indirect question: whether / if + subject + verb."],
+  ["Great. Anything else I can do?",["Would you mind checking the internet contract?","Would you mind to check the internet contract?","Would you mind check the internet contract?"],"Would you mind + -ing?"]]},
+ quiz:[
+  ["I can't fix the printer myself, so I'll ___ it repaired.",["get","make","do"],"get / have something done = someone else does it for you."],
+  ["We're having the office ___ next week.",["painted","paint","painting"],"have + object + past participle."],
+  ["I'm going to ___ my hair cut on Saturday.",["have","make","do"],"Brazilians say “I'm going to cut my hair” even when the hairdresser does it. In English: have my hair cut."],
+  ["___ that the new manager speaks five languages.",["It is said","Is said","They are said"],"It is said that… — the sentence always needs It."],
+  ["The CEO is expected ___ next month.",["to resign","resigning","that he resigns"],"Person + is expected / believed / said + to + verb."],
+  ["The company is believed ___ millions last year.",["to have lost","to lose","that lost"],"For the past: to have + past participle."],
+  ["Could you tell me what time ___?",["the meeting starts","does the meeting start","starts the meeting"],"Indirect question: normal order, no do/does."],
+  ["Would you mind ___ the file again?",["sending","to send","send"],"Would you mind + -ing."],
+  ["I was wondering ___ you could help me with the report.",["if","that","what"],"I was wondering if… = a very polite request."]],
+ build:["I had my car repaired yesterday.","She is said to be very strict.","Could you tell me where the office is?","Would you mind sending me the invoice?"],
+ match:[["🧑‍🔧","get it repaired"],["🎨","have it painted"],["💇","have your hair cut"],["🧾","an invoice"],["📅","reschedule a meeting"],["📧","follow up"],["🚚","a delivery"],["🧹","a cleaning service"]],
+ speed:[["I had my car repaired yesterday.",1],["I repaired my car at the mechanic yesterday.",0,"I had my car repaired at the mechanic yesterday."],["It is said that she is the best candidate.",1],["Is said that she is the best candidate.",0,"It is said that she is the best candidate."],["Could you tell me where the meeting room is?",1],["Could you tell me where is the meeting room?",0,"Could you tell me where the meeting room is?"],["Would you mind sending the file?",1],["Would you mind to send the file?",0,"Would you mind sending the file?"],["He is believed to have left the company.",1],["He is believed that he left the company.",0,"He is believed to have left the company."]]});
+ Object.assign(BD,{"I had my car repaired yesterday.":"svoovd|Say someone else fixed it.|Mandei consertar meu carro ontem.","She is said to be very strict.":"svvvvaa|Report what people say.|Dizem que ela é muito rígida.","Could you tell me where the office is?":"qsvoqdsv|Ask politely.|Você poderia me dizer onde fica o escritório?","Would you mind sending me the invoice?":"qsvvooo|Ask a favour politely.|Você se importaria de me mandar a fatura?"});
+ GR["b2-3"]={pts:[
+  {t:"Causative: have / get something done",use:"Use have or get + object + past participle when you arrange for someone else to do something for you: a service. Get is a little more informal.",pt:"Quando outra pessoa faz o serviço para você, o inglês usa have/get + objeto + particípio: I had my hair cut (cortei o cabelo — no salão). Em português dizemos “cortei o cabelo”, mas em inglês “I cut my hair” significa que você mesmo cortou.",
+   form:[["have + object + participle","I had my car repaired. · We're having the office painted."],["get + object + participle","I'll get it fixed tomorrow. · She got her phone screen replaced."],["any tense","I'm going to have my hair cut. · Have you had your eyes tested?"],["by + person (optional)","We had the walls painted by a local company."]],
+   ex:["I had my laptop repaired last week.","We need to get the contract checked by a lawyer.","She's having her kitchen redesigned."],bad:["I cut my hair at the salon yesterday.","I had my hair cut at the salon yesterday."],
+   warn:["The order matters: have **the car repaired** (object before the participle). ✗ have repaired the car = you repaired it yourself (present perfect)."]},
+  {t:"Passive reporting: It is said that… / He is believed to…",use:"In news and formal English, report what people say or think without saying who: It is said that… or Person + is said / believed / expected + to + verb. For the past, use to have + participle.",pt:"Para dizer “dizem que / acredita-se que” em inglês formal: It is said that… ou Ela é dita… → She is said to be… A frase em inglês sempre tem sujeito: ✗ Is said that…",
+   form:[["It + is said / thought / believed + that","It is said that the company will close."],["Person + is said + to + verb","The CEO is expected to resign."],["past: to have + participle","He is believed to have left the country."],["verbs","say · think · believe · expect · report · know · consider"]],
+   ex:["It is believed that the new rules will save money.","The new director is said to be very demanding.","The company is reported to have lost millions."],bad:["Is said that the CEO will resign.","It is said that the CEO will resign."]},
+  {t:"Polite indirect requests: Could you let me know whether…?",use:"In work emails and calls, make requests softer with Could you let me know…, I was wondering if…, Would you mind + -ing, and indirect questions with normal word order: whether / if + subject + verb.",pt:"Pedidos educados no trabalho: Could you let me know whether…? (Você poderia me informar se…?) · I was wondering if you could… (Eu queria saber se você poderia…) · Would you mind + -ing. Depois de if / whether / where, a ordem é normal: where the office is (✗ where is the office).",
+   form:[["Could you let me know + whether / if","Could you let me know whether the invoice has been paid?"],["I was wondering if + could","I was wondering if you could send me the report."],["Would you mind + -ing","Would you mind checking the figures?"],["normal order","Could you tell me when the delivery arrives? (✗ when does the delivery arrive)"]],
+   ex:["Could you let me know if the meeting is still on?","I was wondering whether we could move the call to Thursday.","Would you mind forwarding me the contract?"],bad:["Could you tell me when does the delivery arrive?","Could you tell me when the delivery arrives?"]}],
+  qc:[["I'm going to have my car ___ tomorrow.",["washed","wash","washing"]],["___ that prices will rise again.",["It is expected","Is expected","They are expected"]],["Would you mind ___ me later?",["calling","to call","call"]]]};
+ GX["b2-3"]=[{tips:["Someone else does it → have / get + object + participle.","Object BEFORE the participle: have the car repaired.","Cortei o cabelo (no salão) = I had my hair cut."],tl:[["Mandei consertar o carro.","I had the car repaired."],["Vou cortar o cabelo amanhã.","I'm going to have my hair cut tomorrow."],["Precisamos mandar pintar o escritório.","We need to get the office painted."]],note:"Portuguese often says “cortei o cabelo” or “consertei o carro” even when a professional did it. English uses the causative: I had my hair cut, I had the car repaired. “I cut my hair” means you did it yourself."},
+  {tips:["Dizem que… = It is said that…","Person + is said / believed + TO + verb.","Past: to HAVE + participle."],tl:[["Dizem que ela é muito exigente.","She is said to be very demanding."],["Acredita-se que a empresa perdeu milhões.","The company is believed to have lost millions."],["Espera-se que o diretor renuncie.","The director is expected to resign."]],note:"Portuguese can start with the verb (Dizem que…, Acredita-se que…). English needs a subject: It is said that… or a person + is said to…"},
+  {tips:["Soften requests: Could you let me know…? I was wondering if…","After if / whether / where: subject + verb.","Would you mind + -ing."],tl:[["Você poderia me informar se a fatura foi paga?","Could you let me know whether the invoice has been paid?"],["Eu queria saber se você poderia me ajudar.","I was wondering if you could help me."],["Você se importaria de conferir os números?","Would you mind checking the figures?"]],note:"In Portuguese the question word order often stays the same. In English indirect questions, the order goes back to normal: Could you tell me where the office is?"}];
+ HOOK["b2-3"]=["Someone else does it: HAVE the car REPAIRED.","IT is said that… · She is said TO be…","Could you tell me where the office IS? · Would you mind SENDING…?"];
+ KW["b2-3"]=["have,get,had,repaired,painted,cut,fixed,done","It is said,is believed,is expected,to have,is reported","Could you let me know,whether,if,I was wondering,Would you mind"];
+ BK["b2-3"]={g:["I need to get my phone screen ___.|replaced|replace|replacing","We had the documents ___ into English.|translated|translate|to translate","She's going to have her hair ___ tomorrow.|cut|cutted|cutting","___ that the factory will close next year.|It is said|Is said|They say it","The minister is believed ___ the country.|to have left|to leave yesterday|that left","The company is expected ___ new staff.|to hire|hiring|that hires","Could you let me know ___ the parcel has arrived?|whether|that|what","I was wondering if you ___ help me.|could|can to|would to","Would you mind ___ the window?|closing|to close|close","Could you tell me how much ___?|it costs|does it cost|costs it"],
+  x:["Which sentence is correct?|I had my car repaired yesterday.|I repaired my car at the mechanic yesterday.|I had repaired my car by the mechanic.","Which sentence is correct?|It is said that he is rich.|Is said that he is rich.|He is said that he is rich.","Which sentence is correct?|Could you tell me where the office is?|Could you tell me where is the office?|Could you say me where the office is?","Which sentence is correct?|Would you mind sending the file?|Would you mind to send the file?|Would you mind send the file?","Mandar fazer (um serviço) in English:|have something done|make something do|do something made","Which sentence is correct?|She is believed to have left.|She is believed that she left.|She is believed to left.","Which sentence is correct?|I'll attend the meeting.|I'll assist the meeting.|I'll assist to the meeting.","Which sentence is correct?|We need to discuss the budget.|We need to discuss about the budget.|We need discuss about the budget."]};
+ ZAPX["b2-3"]=["I cut my hair at the salon yesterday.|I had my hair cut at the salon yesterday.","We will paint the office by a company.|We will have the office painted by a company.","Is said that the CEO will resign.|It is said that the CEO will resign.","He is believed that he left the company.|He is believed to have left the company.","Could you tell me where is the meeting room?|Could you tell me where the meeting room is?","Would you mind to send me the invoice?|Would you mind sending me the invoice?","I will assist the meeting on Monday.|I will attend the meeting on Monday.","Actually, I work as a manager.|Currently, I work as a manager.","Have a meeting room free now?|Is there a meeting room free now?","Is important to reply quickly.|It's important to reply quickly."];
+ EXP["b2-3"]=["c|get the ball rolling|to start something|começar, dar o pontapé inicial|Let's get the ball rolling with the new project.","c|touch base|to talk briefly to check how things are|dar uma conferida, conversar rapidinho|Let's touch base on Friday.","c|on short notice|with very little warning|em cima da hora|Sorry to ask on short notice.","p|follow up on|to check what happened after something|dar retorno, acompanhar|I'm following up on my last email.","p|sort out|to solve a problem|resolver|IT will sort out the printer today.","p|get back to someone|to reply later|retornar (para alguém)|I'll get back to you by Monday.","c|run late|to be late|estar atrasado(a)|Sorry, I'm running late. Start without me."];
+ CAN["b2-3"]="arrange services, report what people say formally and make polite requests at work";PIC["b2-3"]="🛠️📧🏢";LABMAP["b2-3"]="free";
+ if(typeof REVIEWM!=="undefined")REVIEWM["b2-3"]=["b1-4","b1-5"];
+ STAGS["b2-3"]="getting things done causative have something done get something done passive reporting it is said is believed pedidos educados indirect requests trabalho serviços email business work";
+ if(typeof XQ!=="undefined")XQ["b2-3"]=["I'm having my teeth ___ on Friday.|checked|check|checking","We got the roof ___ after the storm.|fixed|fix|to fix","The new law is expected ___ next year.|to come into force|coming into force|that comes into force","It ___ that the director will step down.|is rumoured|rumours|is rumour","Could you let me know when ___ available?|you're|are you|do you","I was wondering whether we ___ move the call.|could|can to|would to"];
+ if(typeof WV!=="undefined")WV["b2-3"]=["🧑‍🔧|technician|técnico(a)|a person who repairs machines","🧾|invoice|fatura, nota fiscal|a paper that says how much you must pay","📦|delivery|entrega|when a company brings something to you","📅|deadline|prazo|the last day to finish something","📝|contract|contrato|a legal agreement","🏢|premises|instalações (da empresa)|the building a company uses","🧹|cleaning service|serviço de limpeza|a company that cleans offices","📧|follow-up email|e-mail de retorno|an email you send to check on something","💼|supplier|fornecedor|a company that sells you products or services","🔧|maintenance|manutenção|work to keep things working well","🗂️|paperwork|papelada|official documents and forms","🤝|agreement|acordo|a decision two sides accept"];
+ if(typeof C1USES!=="undefined")C1USES["b2-3"]=[[["**have / get + object + participle** = someone else does it.",["I **had** my car **repaired**.","We're **getting** the office **painted**."]],["Cortei o cabelo no salão =",["I **had my hair cut**. (✗ I cut my hair)"]]],[["**It is said that…**",["**It is said that** prices will rise."]],["**Person + is said / believed + to…**",["She **is said to be** very strict.","He **is believed to have left**."]]],[["**Could you let me know whether…?**",["Could you let me know **whether** the invoice **has been** paid?"]],["**Would you mind + -ing**",["Would you mind **checking** the figures?"]]]];
+ QWRULES.push(
+  ["reportthat","g:b2-3",function(G,R,D){return /\b(he|she|they|it|the \w+) (is|are|was|were) (said|believed|thought|expected|reported|known) that\b/.test(G)&&/\b(is|are|was|were) (said|believed|thought|expected|reported|known) to\b/.test(R)}],
+  ["reportnoto","g:b2-3",function(G,R,D){return /\b(is|are|was|were) (said|believed|thought|expected|reported) (be|have|leave|lose|resign)\b/.test(G)&&/\b(said|believed|thought|expected|reported) to\b/.test(R)}]);
+})();
+/* LUISA-13 (começo, 29/11): trilha 💼 Business — aulas extras novas Meetings (B1) e Phone and video calls (B2) */
+TRACKS.biz={ic:"💼",t:"Business",d:"English for work: your first job abroad, meetings, phone and video calls, polite emails and getting things done.",pt:"Inglês para o trabalho: primeiro emprego fora, reuniões, ligações e videochamadas, e-mails educados e resolver pendências.",also:["b2-3","abroad"],labs:[["emails","✉️","Email lab","Work emails, complaints and job applications"]]};
+(function(){var w=X.filter(function(m){return m.id==="work"})[0];if(w&&!w.trk)w.trk="biz"})();
+addTopic({m:{id:"meetings",lv:"B1",trk:"biz",t:"Meetings",g:"Opinions and agreeing: I think… / I agree / I'm not sure · Suggestions: How about…? Why don't we…? · going to for plans",v:"Meetings & teamwork",
+ sit:{t:"A team meeting about a new app",who:"Team leader",en:"You work at a small tech company. Your team leader opens a meeting about the launch of a new app.",pt:"Você trabalha numa pequena empresa de tecnologia. Sua líder abre uma reunião sobre o lançamento de um aplicativo novo.",
+ turns:[
+  ["Right, let's get started. What do you think about the launch date?",["I think it's a bit early. We need more time for testing.","I'm agree that it's early. We need more time.","I think is a bit early. We need more time."],"I think + subject + verb. Never “I'm agree” — agree is a verb: I agree."],
+  ["Hmm. So what do you suggest?",["How about moving it to the first week of June?","How about to move it to the first week of June?","What about we move it in the first week of June?"],"How about + -ing?"],
+  ["That could work. Does everyone agree?",["I agree with you, but we should tell the client first.","I'm agree with you, but we should tell the client first.","I agree you, but we should to tell the client first."],"I agree with you. should + verb (no to)."],
+  ["Good point. Who's going to call them?",["I'm going to call them this afternoon.","I go to call them in this afternoon.","I'm going call them this afternoon."],"A plan: be going to + verb."],
+  ["Great. Let's discuss the budget next.",["Sure. Could I just add one thing first?","Sure. Can I add one thing before of that?","Sure. Let me to add one thing first."],"Polite interruption: Could I just add…?"]]},
+ quiz:[["I ___ with you about the deadline.",["agree","am agree","agreeing"],"agree is a verb: I agree (✗ I'm agree)."],
+  ["How about ___ the meeting to Friday?",["moving","to move","move"],"How about + -ing?"],
+  ["Why don't we ___ a short break?",["take","to take","taking"],"Why don't we + verb (no to)."],
+  ["We need to ___ the budget.",["discuss","discuss about","talk"],"discuss + object, no about (but: talk about)."],
+  ["I'm ___ to send the report tomorrow.",["going","go","going to going"],"be going to + verb for plans."],
+  ["Sorry to ___, but I have a question.",["interrupt","disturb you of","cut"],"Sorry to interrupt = desculpe interromper."],
+  ["Let's ___ a decision today.",["make","do","take a"],"make a decision (also: take a decision, UK)."],
+  ["Who's going to ___ the minutes?",["take","make","write of"],"take the minutes = fazer a ata."],
+  ["I'm not ___ that's a good idea.",["sure","agree","certain of"],"I'm not sure (that)… = polite disagreement."]],
+ match:[["📋","agenda"],["📝","minutes"],["⏰","deadline"],["💰","budget"],["🗳️","vote"],["🤝","agree"],["🙋","raise a point"],["📊","report"]],
+ speed:[["I agree with you.",1],["I'm agree with you.",0,"I agree with you."],["How about moving the meeting?",1],["How about to move the meeting?",0,"How about moving the meeting?"],["We need to discuss the budget.",1],["We need to discuss about the budget.",0,"We need to discuss the budget."],["I'm going to call the client.",1],["Is important to finish today.",0,"It's important to finish today."]]},
+ build:[["I agree with you about the date.","svdsdod","Agree with a colleague.","Concordo com você sobre a data."],["How about moving the launch?","qlvoo","Make a suggestion.","Que tal adiar o lançamento?"],["We need to discuss the budget.","svvvoo","Say what's next.","Precisamos discutir o orçamento."],["I'm going to call the client.","svvvoo","Say your plan.","Vou ligar para o cliente."]],
+ bk:{g:["I ___ with Maria. It's a good plan.|agree|am agree|agreeing","How about ___ a video call?|having|to have|have","Why don't we ___ at ten?|start|to start|starting","We must discuss ___ the new prices.|—|about|of","I'm ___ to write the report tonight.|going|go|goes","Could I ___ add something?|just|only to|to","Let's ___ a decision now.|make|do|have done","Who will take the ___?|minutes|notes of meeting|act","I'm not ___ about that.|sure|agree|certain to","Sorry to ___, but time is up.|interrupt|disturb of|cut you"],
+  x:["Which sentence is correct?|I agree with you.|I'm agree with you.|I agree you.","Which sentence is correct?|How about moving the date?|How about to move the date?|How about move the date?","Which sentence is correct?|We need to discuss the plan.|We need to discuss about the plan.|We need discuss about the plan.","Pauta (da reunião) in English:|agenda|pauta|schedule of meet","Ata (da reunião) in English:|minutes|act|atas","Which sentence is correct?|Is there a meeting room free?|Have a meeting room free?|There is a meeting room free?"]},
+ gr:{pts:[{t:"Opinions and agreeing in meetings",use:"Give your opinion with I think / I don't think + subject + verb. Agree is a verb: I agree, I don't agree. Be polite when you disagree: I'm not sure that…, I see your point, but…",pt:"Opinião: I think (that)… · Concordar: I agree (agree é verbo — ✗ I'm agree). Discordar com educação: I'm not sure… / I see your point, but…",
+  form:[["opinion","I think we need more time. · I don't think it's a good idea."],["agree","I agree (with you). · I totally agree."],["disagree politely","I'm not sure about that. · I see your point, but…"],["✗","I'm agree · I think is late"]],
+  ex:["I think the launch is too early.","I agree with Sam about the price.","I see your point, but the client won't be happy."],bad:["I'm agree with you.","I agree with you."]},
+  {t:"Suggestions and plans: How about…? Why don't we…? going to",use:"Make suggestions with How about + -ing, Why don't we + verb or Let's + verb. Talk about plans you've already decided with be going to.",pt:"Sugestões: How about + -ing (Que tal…?) · Why don't we + verbo (Por que não…?) · Let's + verbo. Planos já decididos: be going to + verbo.",
+  form:[["How about + -ing","How about moving the meeting?"],["Why don't we + verb","Why don't we start at ten?"],["Let's + verb","Let's take a short break."],["plan","I'm going to call the client this afternoon."]],
+  ex:["How about having the meeting online?","Why don't we ask the client first?","I'm going to send the minutes tonight."],bad:["How about to move the meeting?","How about moving the meeting?"]}],
+  qc:[["How about ___ a break?",["taking","to take","take"]],["I ___ with you.",["agree","am agree","agreeing"]]]},
+ uses:[[["**I think** + subject + verb.",["I think **it's** too early."]],["**agree** is a verb.",["I **agree**. (✗ I'm agree)"]],["Polite **disagreement**.",["I'm not sure about that.","I see your point, but…"]]],
+  [["**How about + -ing?**",["How about **moving** it?"]],["**Why don't we + verb?**",["Why don't we **start** now?"]],["**be going to** for plans.",["I'm **going to call** them."]]]],
+ gx:[{tips:["Concordo = I agree (sem am).","Acho que = I think (that).","Discordar com educação: I'm not sure…"],tl:[["Eu concordo com você.","I agree with you."],["Acho que é cedo demais.","I think it's too early."],["Não tenho certeza.","I'm not sure."]],note:"In Portuguese “estar de acordo” uses estar, so Brazilians say “I'm agree”. In English agree is already the verb: I agree."},
+  {tips:["Que tal…? = How about + -ing?","Por que não…? = Why don't we…?","Vou ligar = I'm going to call."],tl:[["Que tal adiar a reunião?","How about moving the meeting?"],["Por que não começamos às dez?","Why don't we start at ten?"],["Vou mandar a ata hoje.","I'm going to send the minutes today."]],note:"After How about, English uses -ing: How about moving… Portuguese uses the infinitive (Que tal adiar…)."}],
+ hook:["I AGREE (never I'm agree). I think IT'S…","How about MOVING… · Why don't we START…"],
+ hlt:[["Eu concordo|I agree","Acho que|I think","Não tenho certeza|I'm not sure"],["Que tal|How about","Por que não|Why don't we","Vou ligar|I'm going to call"]],
+ kw:["I think,I agree,I'm not sure,I see your point","How about,Why don't we,Let's,going to"],
+ zap:["I'm agree with you.|I agree with you.","How about to move the meeting?|How about moving the meeting?","We need to discuss about the budget.|We need to discuss the budget.","I think is too early.|I think it's too early.","Why don't we to start now?|Why don't we start now?","Who is going to do the minutes?|Who is going to take the minutes?","Have a projector in this room?|Is there a projector in this room?","I'm going call the client.|I'm going to call the client."],
+ exp:["c|Let's get started.|We can begin now.|Vamos começar.|OK everyone, let's get started.","c|Good point.|That's a good idea or comment.|Bem lembrado.|Good point. Let's ask the client.","c|Sorry to interrupt.|Excuse me for speaking now.|Desculpe interromper.|Sorry to interrupt, but we're out of time.","c|Let's move on.|Let's go to the next topic.|Vamos para o próximo assunto.|Let's move on to the budget.","c|Any other business?|Is there anything else to talk about?|Mais algum assunto?|Any other business? No? Great, thanks everyone.","p|wrap up|to finish (a meeting)|encerrar|Let's wrap up in five minutes."],
+ can:"give your opinion, agree and disagree politely and make suggestions in a meeting",pic:"🗣️📋🤝",tone:"lilac",rev:["a2-2","b1-5"],tags:"reunião meeting trabalho business opinião concordar agree discordar sugestão how about why don't we pauta agenda ata minutes equipe team"});
+WV.meetings=["📋|agenda|pauta|the list of topics for a meeting","📝|minutes|ata|the written notes of a meeting","⏰|deadline|prazo|the last day to finish something","💰|budget|orçamento|the money you can spend","📊|report|relatório|a document with information and results","🗳️|vote|votar|choose by raising hands or saying yes / no","🤝|agreement|acordo|when people decide the same thing","🙋|raise a point|levantar uma questão|say something important in a meeting","👥|colleague|colega de trabalho|a person you work with","🎯|goal|meta|what you want to achieve","📆|schedule|agenda, cronograma|a plan of times and dates","💡|suggestion|sugestão|an idea you offer"];
+addTopic({m:{id:"calls",lv:"B2",trk:"biz",t:"Phone and video calls",g:"Phone language: I'm calling about… · Could you hold on? · Indirect requests: Could you tell me when…? · will for offers and promises",v:"Calls, video meetings & tech problems",
+ sit:{t:"A video call with a supplier",who:"Supplier",en:"You work for a Brazilian company. You have a video call with a supplier in the UK, but the connection is bad and a delivery is late.",pt:"Você trabalha numa empresa brasileira. Você tem uma videochamada com um fornecedor no Reino Unido, mas a conexão está ruim e uma entrega está atrasada.",
+ turns:[
+  ["Hello? Can you hear me?",["Yes, but you're breaking up a bit. Could you turn your camera off?","Yes, but you are cutting. Can you to turn off your camera?","Yes, but you're breaking. Could you turn off your cam of video?"],"You're breaking up = sua voz está cortando."],
+  ["Is that better?",["Much better, thanks. I'm calling about our last order.","Much better, thanks. I'm calling for talk about our last order.","Much better. I call about our last order."],"I'm calling about… = Estou ligando a respeito de…"],
+  ["Ah yes. Is there a problem?",["It hasn't arrived yet. Could you tell me when it was sent?","It didn't arrive yet. Could you tell me when was it sent?","It hasn't arrived already. Can you say me when it was sent?"],"Present perfect + yet; indirect question with normal order."],
+  ["Let me check. Could you hold on a moment?",["Sure, no problem. Take your time.","Sure, no problem. I hold on.","Of course. Take you time."],"Hold on = aguardar na linha."],
+  ["It's in Rotterdam. It should arrive on Monday.",["Thanks. I'll send you an email to confirm.","Thanks. I'm going to sending you an email.","Thanks. I send you an email for confirm."],"A quick promise: I'll + verb."]]},
+ quiz:[["Sorry, you're ___ up. Can you repeat that?",["breaking","cutting","falling"],"break up = a voz cortar (na ligação)."],
+  ["I'm calling ___ the invoice you sent.",["about","for","to talk of"],"I'm calling about… = estou ligando a respeito de…"],
+  ["Could you ___ on a moment? I'll check.",["hold","wait","stay"],"Hold on = aguarde (na linha)."],
+  ["Could you tell me when ___?",["it was sent","was it sent","did it send"],"Indirect question: normal order."],
+  ["Don't worry, I ___ call you back in ten minutes.",["'ll","'m going","am"],"A promise made now: I'll."],
+  ["You're on ___. We can't hear you.",["mute","silent","mute mode of"],"You're on mute = você está no mudo."],
+  ["The order ___ yet.",["hasn't arrived","didn't arrive","isn't arrived"],"Not yet: present perfect (hasn't arrived yet)."],
+  ["Could you ___ your screen?",["share","divide","show of"],"share your screen = compartilhar a tela."],
+  ["I'll ___ you an email to confirm.",["send","sent","sending"],"will + base verb."]],
+ match:[["📞","call back"],["🔇","on mute"],["🖥️","share your screen"],["📶","a bad connection"],["⏸️","hold on"],["📹","turn on your camera"],["📦","a late delivery"],["✉️","a follow-up email"]],
+ speed:[["I'm calling about our last order.",1],["I'm calling for talk about our order.",0,"I'm calling about our order."],["Could you tell me when it was sent?",1],["Could you tell me when was it sent?",0,"Could you tell me when it was sent?"],["You're on mute.",1],["You are in mute.",0,"You're on mute."],["It hasn't arrived yet.",1],["It didn't arrive yet.",0,"It hasn't arrived yet."]]},
+ build:[["I'm calling about the late delivery.","svdoao","Say why you're calling.","Estou ligando a respeito da entrega atrasada."],["Could you tell me when it was sent?","qsvoqsvv","Ask politely.","Você poderia me dizer quando foi enviado?"],["I'll call you back in ten minutes.","svoddoo","Promise to call back.","Eu te ligo de volta em dez minutos."],["Could you share your screen, please?","qsvood","Ask to see the screen.","Você poderia compartilhar a tela, por favor?"]],
+ bk:{g:["Sorry, you're breaking ___.|up|down|out","I'm calling ___ the contract.|about|for|of","Could you hold ___, please?|on|up|in","Could you tell me when ___?|the order was sent|was the order sent|did the order send","I'll ___ you back later.|call|calling|to call","You're on ___. Unmute, please.|mute|silence|muted of","The parcel ___ arrived yet.|hasn't|didn't|isn't","Could you ___ your camera on?|turn|put|open","Let me ___ that for you.|check|to check|checking","I'll send you a follow-up ___.|email|mail of|e-mailing"],
+  x:["Which sentence is correct?|I'm calling about the invoice.|I'm calling for talk about the invoice.|I call about the invoice.","Which sentence is correct?|Could you tell me when it was sent?|Could you tell me when was it sent?|Could you say me when it was sent?","Sua voz está cortando in English:|You're breaking up.|Your voice is cutting.|You're falling.","Which sentence is correct?|It hasn't arrived yet.|It didn't arrive yet.|It isn't arrived yet.","Você está no mudo in English:|You're on mute.|You're in silence.|You're muted of.","Which sentence is correct?|Is it possible to move the call?|Is possible to move the call?|Is possible move the call?"]},
+ gr:{pts:[{t:"Phone and video call language",use:"Calls have fixed phrases: say why you're calling (I'm calling about…), ask someone to wait (Could you hold on?), deal with problems (You're breaking up. You're on mute.) and promise to act with I'll.",pt:"Frases fixas de ligação: I'm calling about… (Estou ligando a respeito de…) · Could you hold on? (Pode aguardar?) · You're breaking up (Sua voz está cortando) · You're on mute (Você está no mudo) · I'll call you back (Eu te ligo de volta).",
+  form:[["why you call","I'm calling about our last order."],["wait","Could you hold on a moment? · Bear with me."],["problems","You're breaking up. · You're on mute. · Can you hear me?"],["promise","I'll call you back. · I'll send you an email."]],
+  ex:["Hi, I'm calling about the invoice you sent.","Sorry, you're on mute.","I'll call you back in five minutes."],bad:["I'm calling for talk about the order.","I'm calling about the order."]},
+  {t:"Polite questions and news on calls",use:"Ask for information politely with indirect questions in normal order: Could you tell me when it was sent? Give news with the present perfect: It hasn't arrived yet. Have you received my email?",pt:"Pergunta educada: Could you tell me when it was sent? (ordem normal, sem inverter). Notícia ainda sem resposta: present perfect + yet: It hasn't arrived yet (✗ It didn't arrive yet).",
+  form:[["indirect question","Could you tell me when / where / whether + subject + verb?"],["not yet","It hasn't arrived yet. · Have you received it yet?"],["just","I've just sent it."],["✗","when was it sent? → when it was sent"]],
+  ex:["Could you tell me whether the price includes delivery?","Have you received my email yet?","I've just sent you the file."],bad:["Could you tell me when was it sent?","Could you tell me when it was sent?"]}],
+  qc:[["Sorry, you're ___ up.",["breaking","cutting","going"]],["Could you tell me when ___?",["it arrives","does it arrive","arrives it"]]]},
+ uses:[[["**I'm calling about…**",["I'm calling **about** the delivery."]],["**hold on / call back**",["Could you **hold on**?","I'll **call you back**."]],["**Problems**",["You're **breaking up**.","You're **on mute**."]]],
+  [["**Indirect question**: normal order.",["Could you tell me when **it was** sent?"]],["**Not yet**: present perfect.",["It **hasn't arrived yet**."]],["**just** + present perfect.",["I've **just** sent it."]]]],
+ gx:[{tips:["Estou ligando sobre… = I'm calling about…","Sua voz está cortando = You're breaking up.","Te ligo de volta = I'll call you back."],tl:[["Estou ligando a respeito do pedido.","I'm calling about the order."],["Pode aguardar um momento?","Could you hold on a moment?"],["Você está no mudo.","You're on mute."]],note:"Portuguese says “sua voz está cortando”; English says “you're breaking up”. “I'm calling for talk” is a translation of “ligando para falar”: in English use I'm calling about… or I'm calling to talk about…"},
+  {tips:["Could you tell me when it WAS sent? (ordem normal)","Ainda não chegou = It hasn't arrived yet.","Acabei de mandar = I've just sent it."],tl:[["Pode me dizer quando foi enviado?","Could you tell me when it was sent?"],["Ainda não chegou.","It hasn't arrived yet."],["Acabei de mandar o arquivo.","I've just sent the file."]],note:"Portuguese uses the simple past for “ainda não chegou”. English uses the present perfect with yet: It hasn't arrived yet."}],
+ hook:["I'm calling ABOUT… · You're BREAKING UP · You're ON MUTE.","Could you tell me when it WAS sent? · It HASN'T arrived YET."],
+ hlt:[["Estou ligando a respeito|I'm calling about","cortando|breaking up","no mudo|on mute","te ligo de volta|I'll call you back"],["quando foi enviado|when it was sent","ainda não chegou|hasn't arrived yet","acabei de mandar|I've just sent"]],
+ kw:["I'm calling about,hold on,breaking up,on mute,call back,share your screen","Could you tell me,when it was,hasn't,yet,just"],
+ zap:["I'm calling for talk about the order.|I'm calling about the order.","Your voice is cutting.|You're breaking up.","You are in mute.|You're on mute.","Could you tell me when was it sent?|Could you tell me when it was sent?","It didn't arrive yet.|It hasn't arrived yet.","I call you back later.|I'll call you back later.","Is possible to move the call?|Is it possible to move the call?","Have a problem with the connection?|Is there a problem with the connection?"],
+ exp:["c|Can you hear me?|Is the sound OK?|Você está me ouvindo?|Hello? Can you hear me now?","c|Bear with me.|Please wait a little.|Só um minutinho / tenha paciência.|Bear with me, I'm opening the file.","c|You're breaking up.|Your voice is cutting.|Sua voz está cortando.|Sorry, you're breaking up. Can you repeat that?","c|I'll keep you posted.|I'll tell you the news.|Te mantenho informado(a).|I'll keep you posted about the delivery.","p|hang up|to end a call|desligar (o telefone)|Don't hang up, I'm transferring you.","c|Let me get back to you on that.|I'll answer later.|Deixa eu te dar um retorno sobre isso.|Good question. Let me get back to you on that."],
+ can:"make and manage work calls and video meetings, solve connection problems and ask about orders politely",pic:"📞💻📦",tone:"sky",rev:["b1-5","b2-3"],tags:"ligação telefone videochamada call phone video call fornecedor supplier pedido order entrega delivery mudo mute conexão connection trabalho business"});
+WV.calls=["📞|call back|ligar de volta|phone someone again later","🔇|on mute|no mudo|your microphone is off","🖥️|share your screen|compartilhar a tela|show your screen to others","📶|connection|conexão|the internet signal","⏸️|hold on|aguardar|wait a moment on the phone","📹|camera|câmera|it shows your face on a video call","📦|order|pedido|things you buy from a company","🚚|delivery|entrega|when the order arrives","🧾|invoice|fatura|the bill a company sends","📧|follow-up email|e-mail de retorno|an email after a call","🌍|time zone|fuso horário|the hour in a different country","📅|reschedule|remarcar|change the time of a meeting"];
 
 /* Mistake notebook: the exact type of a mistake (rule + the words swapped), e.g. "relative:that→which" */
 function nbType(e){var q=String(e.q||""),g=e.got,r=e.right;if(/^“.*”$/.test(q)){g=q.slice(1,-1);q=""}var f=null;try{f=qwFind(q,g,r)}catch(x){}if(!f)return null;
@@ -11310,6 +11472,7 @@ function profMenu(btn){var old=document.getElementById("profmenu");if(old){old.r
     ses?it("⏹️","End lesson","See the summary"+(P<HW_MAX?" and get homework":""),function(){if(confirm("End the lesson now?")){var L=endLesson(false,sessGet());bar();lessonPage(L)}}):null,
     sec("Settings"),
     it("✏️","Your name",S.name||"",function(){welcome(true)}),
+    course?it("🎯","My goals",(S.goals||[]).map(function(k){var g=goalInfo(k);return g?g[1]:""}).join(" ")||"Choose what you want English for",function(){go("goals")}):null,
     it(themeNow()==="light"?"🌙":"☀️",themeNow()==="light"?"Dark mode":"Light mode","",function(){S.theme=themeNow()==="light"?"dark":"light";S.themeSet=true;save();applyTheme();route()}),
     it("🇧🇷","Portuguese help",S.lang==="pt"?"On · tap to turn off":"Off · tap to turn on",function(){S.lang=S.lang==="en"?"pt":"en";save();route()}),
     it("🔠",tx("Aa Bigger text","Aa Letra maior"),S.big?tx("On · tap to turn off","Ligada · toque para desligar"):tx("Off · tap to turn on","Desligada · toque para ligar"),function(){S.big=!S.big;save();applyTheme();route()}),
@@ -11361,6 +11524,7 @@ function route(){
   if(k==="qw"&&!window.ONLY_GAMES){if(kp[1])qwPage(kp[1]);else qwList();return}
   if(k==="sports"&&!m){sportsHub();return}
   if(!m&&k.indexOf("trk-")===0&&typeof TRACKS!=="undefined"&&TRACKS[k.slice(4)]){trackHub(k.slice(4));return}
+  if(!m&&k==="goals"&&typeof goalsPage==="function"){goalsPage(false);return}
   if(m)modulePage(m,part);else if(k==="arcade"&&!window.ONLY_GAMES)arcadePage(kp[1]);else if(k==="avatars")avatars();else if(k==="verbs")verbs();else if(k==="review")review(false);else if(k==="mistakes")mistakes();else if(k==="emails")mail(0);else if(k==="essays")essay(0);else if(k==="spelling")spelling();else if(k==="sentences")gym();else if(k==="stories")storyList();else if(k==="culture")culture();else if(k==="numbers")numbers(0);else if(k==="words")words();else if(k==="voice")voicePage();else if(k==="menu")menu();else if(k==="start")place();else home();
 }
 /* ---------- ORD-09 (accepted 27/11): support language by level. A1 → Portuguese by default (English optional), A2 → bilingual, B1+ → English with a Portuguese button; mini-glossary of grammar terms ---------- */
@@ -12326,7 +12490,7 @@ function lyCard(m){var L=lyOf(m);if(!L)return null;
   return h("section",{class:"card gpt lycard"},h("span",{class:"label"},"⬆️ "+tx("Level up this lesson","Suba de nível nesta aula")),h("p",{class:"hint",style:"margin:0"},tx("Same situation, more English. Open to everyone.","A mesma situação, com mais inglês. Aberto para todos.")),row)}
 (function(){var mp0=modulePage;modulePage=function(m,part){var r=mp0.apply(this,arguments);try{if(lyOf(m)&&(!part||part===1)){var a=document.getElementById("app");if(a&&!a.querySelector(".lycard")){var c=lyCard(m),ref=a.querySelector(".uxm-cards, .modcards, .homequick");if(ref&&ref.parentNode===a)a.insertBefore(c,ref);else a.appendChild(c)}}}catch(e){}return r}})();
 
-var BETA_OK=["pharmacy","tr-hotel","tr-tickets","tr-coffee","tr-help","renting","bankreg","health","flatmates","safety","money","tech","a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2","c1-1","sp-football","sp-volley","sp-swim","c1-2","c1-3","c1-4","c1-5","c1-6","halloween","christmas","fifteen","transport","doctor","eatout","airport","market","sp-basket","sp-tennis","sp-surf","sp-f1","sp-mma","work","planet","abroad"];
+var BETA_OK=["pharmacy","tr-hotel","tr-tickets","tr-coffee","tr-help","renting","bankreg","health","flatmates","safety","money","tech","a1-1","a1-2","a1-3","a1-4","a1-5","a2-1","a2-2","a2-3","a2-4","a2-5","a2-6","b1-1","b1-2","b1-3","b1-4","b1-5","b1-6","b1-7","b2-1","b2-2","c1-1","sp-football","sp-volley","sp-swim","c1-2","c1-3","c1-4","c1-5","c1-6","halloween","christmas","fifteen","transport","doctor","eatout","airport","market","sp-basket","sp-tennis","sp-surf","sp-f1","sp-mma","work","planet","abroad","b2-3","meetings","calls"];
 var BETA_HIDE=[];
 function betaPage(k){return !BETA_ON||BETA_HIDE.indexOf(k)<0}
 function betaApply(){if(!BETA_ON)return;var ok=function(m){return BETA_OK.indexOf(m.id)>=0};
@@ -13508,6 +13672,217 @@ INPUT2["tr-help"]={who:"Local",name:"Grace",
   ["According to the post, people help you more when…",["you ask in a nice way.","you speak very fast.","you are a tourist."],"inference","People are usually nice when you ask politely = quando você pede com educação."]]};
 
 /* LUISA-30 (28/11): MODO AULA — a aula em telas, uma coisa por vez, com barra de progresso, Back / Next e bolinhas de navegação. Começa no a1-1 (módulos com INPUT2). */
+/* PROF-08 / LUISA-13 (28/11) · modo aula: b2-3 Getting things done (Lesson 1 + 2), Meetings e Phone and video calls */
+INPUT2["b2-3"]={who:"Office manager",name:"Helen",grN:3,
+ conv:[
+  ["them","Morning! Have you seen the new office yet? We move in on Monday.","Bom dia! Você já viu o escritório novo? A gente se muda na segunda."],
+  ["me","I went there yesterday. Honestly, the walls look awful. Can we **have them painted** before Monday?","Fui lá ontem. Sinceramente, as paredes estão horríveis. Dá para mandar pintar antes de segunda?"],
+  ["them","I've already called a company. **We're having the whole place painted** on Saturday.","Já liguei para uma empresa. Vamos mandar pintar o lugar todo no sábado."],
+  ["me","Great. And the old printer? It jams every time I use it.","Ótimo. E a impressora velha? Ela trava toda vez que eu uso."],
+  ["them","I'll **get it repaired**, but honestly, I'd rather buy a new one.","Vou mandar consertar, mas, sinceramente, eu preferiria comprar uma nova."],
+  ["me","Fair enough. By the way, is the new director starting on Monday, too?","Justo. Aliás, a nova diretora também começa na segunda?"],
+  ["them","Yes. **She's said to be** very demanding. **It's believed that** she wants to change the whole schedule.","Sim. Dizem que ela é muito exigente. Acredita-se que ela quer mudar todo o horário."],
+  ["me","Oh dear. **She's reported to have reorganised** her last company in a month.","Ai, ai. Dizem que ela reorganizou a última empresa em um mês."],
+  ["them","Exactly. So everything has to be perfect. **Would you mind emailing** the cleaning company today?","Exatamente. Então tudo tem que estar perfeito. Você se importaria de mandar um e-mail para a empresa de limpeza hoje?"],
+  ["me","Not at all. What should I ask them?","De jeito nenhum. O que eu devo perguntar?"],
+  ["them","**Could you ask them whether they can** come on Sunday afternoon? After the painters, obviously.","Você pode perguntar se eles podem vir no domingo à tarde? Depois dos pintores, claro."],
+  ["me","Sure. **I was wondering if** I could also order some plants for the meeting room.","Claro. Eu queria saber se eu também poderia encomendar umas plantas para a sala de reunião."],
+  ["them","Good idea, but keep it cheap. **Could you let me know how much** they cost first?","Boa ideia, mas sem gastar muito. Você pode me dizer quanto elas custam antes?"],
+  ["me","Of course. I'll send you some prices before lunch.","Claro. Mando uns preços antes do almoço."],
+  ["them","Perfect. If we pull this off, the new director might even be impressed!","Perfeito. Se a gente der conta disso, a nova diretora pode até ficar impressionada!"]],
+ convQs:[
+  ["What is the conversation mainly about?",["Preparing a workplace before a team arrives.","Choosing a new director for the company.","Complaining about a cleaning company."],"gist","They organise the move: painting, printer, cleaning, plants. (Eles preparam a mudança.)"],
+  ["Who is going to paint the walls?",["A company Helen contacted.","The speaker and Helen.","The new director's team."],"detail","“We're having the whole place painted” = another company does it. (Outra empresa vai pintar.)"],
+  ["How does Helen feel about the printer?",["She thinks fixing it may not be worth it.","She is sure it will work after the repair.","She wants the speaker to repair it."],"inference","“I'd rather buy a new one.” (Ela acha que consertar não compensa.)"],
+  ["Why does Helen want everything to be perfect?",["She is worried about making a good first impression on her new boss.","The painters are very expensive.","The speaker always makes mistakes."],"inference","The new director is demanding, so they want to impress her. (Querem causar boa impressão.)"],
+  ["Why can't the cleaners come on Saturday?",["The office will be painted that day.","The cleaning company is closed at weekends.","Helen will be on holiday."],"inference","The painters come on Saturday; the cleaners must come after them. (No sábado tem pintura.)"],
+  ["“If we pull this off” means…",["if we manage to do it successfully","if we cancel the plan","if we take everything off the walls"],"paraphrase","Pull something off = conseguir fazer algo difícil."]],
+ text:{genre:"Work email",title:"✉️ Re: Moving day — what's been done",
+  body:"Hi everyone,\n\nJust a quick update before Monday's move. **The walls are being painted** on Saturday, and **we've had the internet installed** already. **The old printer is being repaired**, but it may be replaced next month.\n\nAs you may have heard, our new director, Ms Okafor, starts on Monday. **She is known to** value punctuality, so **I was wondering if** everyone could arrive by 8:45. **It's expected that** she will hold a short welcome meeting at nine.\n\nOne last thing: **could you let me know whether** you need a locker? We only have twenty, so it's first come, first served. **Would you mind replying** by Thursday?\n\nThanks for your patience — the coffee machine is new, too!\n\nHelen",
+  pt:"Oi, pessoal,\n\nSó uma atualização rápida antes da mudança de segunda. As paredes vão ser pintadas no sábado, e já mandamos instalar a internet. A impressora velha está sendo consertada, mas talvez seja substituída mês que vem.\n\nComo vocês talvez saibam, nossa nova diretora, a Sra. Okafor, começa na segunda. Ela é conhecida por valorizar a pontualidade, então eu queria saber se todos poderiam chegar até as 8h45. Espera-se que ela faça uma pequena reunião de boas-vindas às nove.\n\nUma última coisa: vocês podem me avisar se precisam de um armário? Só temos vinte, então quem pedir primeiro leva. Vocês se importariam de responder até quinta?\n\nObrigada pela paciência — a máquina de café também é nova!\n\nHelen"},
+ textQs:[
+  ["What is Helen's main purpose in the email?",["To update staff and ask for a few things before the move.","To introduce herself as the new director.","To complain about the internet company."],"gist","An update + requests (arrive early, lockers). (Atualizar e pedir coisas.)"],
+  ["The office already has internet.",["True","False","The text doesn't say"],"tfng","“We've had the internet installed already.” (Já foi instalada.)"],
+  ["Why does Helen ask people to arrive by 8:45?",["The new boss cares a lot about people being on time.","The coffee machine opens at 8:45.","The painters finish at 8:45."],"inference","She is known to value punctuality. (Ela valoriza pontualidade.)"],
+  ["What will probably happen if you answer about the locker on Friday?",["You might not get one.","You will get the best one.","Helen will buy more lockers."],"inference","Only twenty, first come, first served. (Pode não sobrar.)"],
+  ["The printer will definitely be replaced next month.",["False","True","The text doesn't say"],"tfng","“It may be replaced” = maybe, not definitely. (Talvez.)"],
+  ["“First come, first served” means…",["people who ask earlier get priority","everybody gets a locker","the first person pays more"],"paraphrase","Quem chega (ou pede) primeiro é atendido primeiro."]]};
+INPUT2["b2-3"].l2={who:"IT support",name:"Marcus",
+ sit:{t:"A bad week before a big presentation",en:"You have an important presentation for a client tomorrow, but this week everything has gone wrong. You go to the IT support desk.",pt:"Você tem uma apresentação importante para um cliente amanhã, mas esta semana deu tudo errado. Você vai até o suporte de TI."},
+ warm:[
+  ["In Lesson 1, who painted the new office?",["A company Helen called.","Helen and the speaker.","The new director."],"recall","“We're having the whole place painted” = outra empresa pintou."],
+  ["Complete: “I'll get the printer ___.”",["repaired","repair","repairing"],"recall","get + object + past participle: get the printer repaired."],
+  ["“The new director ___ to be very demanding.”",["is said","says","is saying"],"recall","Passive reporting: She is said to be… (Dizem que ela é…)"],
+  ["Which request is correct?",["Could you ask them whether they can come?","Could you ask them whether can they come?","Could you ask them whether they come can?"],"recall","After whether / if: subject + verb (they can)."]],
+ conv:[
+  ["them","Hi there. You look stressed. What's up?","Oi. Você parece estressada. O que houve?"],
+  ["me","It's been a terrible week. On Monday **I had my phone stolen** on the train.","Foi uma semana horrível. Na segunda roubaram meu celular no trem."],
+  ["them","Oh no! Sorry to hear that. Have you blocked it?","Ah, não! Sinto muito. Você bloqueou?"],
+  ["me","Yes, I did. Then on Wednesday **I got my laptop screen cracked**. Someone dropped a bag on it.","Bloqueei. Aí na quarta racharam a tela do meu notebook. Alguém derrubou uma bolsa nele."],
+  ["them","What a week! Let me have a look. Hmm, I can't fix this today.","Que semana! Deixa eu dar uma olhada. Hum, não consigo consertar isso hoje."],
+  ["me","But my presentation is tomorrow! **I was wondering if** I could borrow a laptop.","Mas minha apresentação é amanhã! Eu queria saber se eu poderia pegar um notebook emprestado."],
+  ["them","Sure. **We'll have one set up** for you by four. Is your file in the cloud?","Claro. A gente deixa um configurado para você até as quatro. Seu arquivo está na nuvem?"],
+  ["me","I think so. **Could you check whether** it's there? I'm afraid **I've had my account locked**, too.","Acho que sim. Você pode ver se está lá? Acho que bloquearam minha conta também."],
+  ["them","That happens after a few wrong passwords. **I'll get it unlocked** right now.","Isso acontece depois de algumas senhas erradas. Vou mandar desbloquear agora."],
+  ["me","Thank you so much. You're a lifesaver.","Muito obrigada. Você salvou minha vida."],
+  ["them","No worries. And next time, **get your files backed up** every Friday!","Imagina. E da próxima vez, faça backup dos seus arquivos toda sexta!"],
+  ["me","Lesson learned. Don't worry, I will!","Lição aprendida. Pode deixar, vou fazer!"]],
+ convQs:[
+  ["Why is the speaker stressed?",["Several things have gone wrong just before an important day.","She has lost her job.","Marcus has broken her laptop."],"gist","Phone stolen, laptop broken, account locked — and the presentation is tomorrow."],
+  ["Did the speaker want her phone to be stolen?",["No — the causative here describes something bad that happened to her.","Yes, she paid someone to do it.","Yes, it was part of her plan."],"inference","“I had my phone stolen” = alguém roubou (não foi um serviço que ela pediu)."],
+  ["How will the speaker give her presentation?",["On a computer that IT will prepare for her.","On her phone.","On her cracked laptop."],"inference","“We'll have one set up for you by four.” (Vão preparar um notebook emprestado.)"],
+  ["Why was her account locked?",["She probably typed her password wrong too many times.","Marcus locked it as a joke.","The thief used it."],"inference","“That happens after a few wrong passwords.”"]],
+ nu:{t:"have / get something done for bad experiences",use:"The causative also describes something bad that someone else did to you, without saying who: I had my phone stolen. I got my car scratched. You did not ask for it!",
+  pt:"O mesmo have/get + objeto + particípio serve para coisas ruins que fizeram com você: I had my bag stolen (roubaram minha bolsa). Em português dizemos “roubaram meu celular”; em inglês não use “they stole” se você não sabe quem foi — use o causativo.",
+  form:[["have + object + participle","I had my wallet stolen. · She had her flight cancelled."],["get + object + participle (informal)","He got his arm broken playing football. · I got my laptop screen cracked."],["any tense","I've had my account hacked. · Don't get your phone stolen!"]],
+  ex:["I had my phone stolen on the train.","We had our flight cancelled because of the storm.","He got his bike damaged in the car park."],
+  bad:[["They stole my phone on the train. (you don't know who)","I had my phone stolen on the train."],["I had stolen my phone.","I had my phone stolen."],["My bag was stole.","I had my bag stolen. / My bag was stolen."]]},
+ prod:[
+  ["A service you pay someone to do for you","Um serviço que você paga alguém para fazer","I have my hair cut every two months."],
+  ["Something bad that happened to you or someone you know","Algo ruim que aconteceu com você ou alguém que você conhece","Last year I had my bike stolen outside school."],
+  ["A polite request at work or school","Um pedido educado no trabalho ou na escola","I was wondering if you could send me the slides."]],
+ prac:[
+  ["Someone took my wallet on the bus. I had my wallet ___.",["stolen","steal","stole"],"grammar","have + object + past participle: stolen."],
+  ["The storm was terrible. We ___ our flight cancelled.",["had","made","did"],"grammar","have something done for bad experiences: we had our flight cancelled."],
+  ["My hair is too long. I'm going to ___ tomorrow.",["have it cut","cut it by someone","have cut it"],"grammar","Object before the participle: have it cut."],
+  ["Which sentence means someone else fixed it?",["I had my phone repaired.","I had repaired my phone.","I repaired my phone."],"grammar","had + object + participle = someone else did it. “I had repaired” is past perfect: you did it."],
+  ["Could you tell me ___?",["when the laptop will be ready","when will the laptop be ready","when the laptop will it be ready"],"grammar","Indirect question: normal order — the laptop will be ready."]]};
+INPUT2.meetings={who:"Team leader",name:"Priya",grN:2,
+ conv:[
+  ["them","Right, let's get started. The new app launches on the first of March. **What do you think**?","Certo, vamos começar. O aplicativo novo lança no dia primeiro de março. O que você acha?"],
+  ["me","**I think it's** a bit early. We still need more time for testing.","Acho que é um pouco cedo. Ainda precisamos de mais tempo para testes."],
+  ["them","Hmm. Leo, **do you agree**?","Hum. Leo, você concorda?"],
+  ["me","Actually, Leo's on holiday this week. But he sent me a message. **He agrees** with me.","Na verdade, o Leo está de férias esta semana. Mas ele me mandou mensagem. Ele concorda comigo."],
+  ["them","OK. **How about moving** the launch to the fifteenth?","Ok. Que tal passar o lançamento para o dia quinze?"],
+  ["me","**That sounds good.** Two more weeks is perfect.","Parece bom. Mais duas semanas é perfeito."],
+  ["them","Great. Now, the budget. **I don't think** we can spend more on ads.","Ótimo. Agora, o orçamento. Acho que não podemos gastar mais com anúncios."],
+  ["me","**I see your point, but** we need more people to know about the app. **Why don't we** use social media? It's cheaper.","Entendo, mas precisamos que mais pessoas conheçam o app. Por que não usamos redes sociais? É mais barato."],
+  ["them","**I'm not sure about that.** Who has time to do it?","Não tenho certeza. Quem tem tempo para fazer isso?"],
+  ["me","I can do it. **I'm going to** make a plan this week.","Eu posso. Vou fazer um plano esta semana."],
+  ["them","Brilliant. So, to sum up: the launch moves to the fifteenth, and you're doing social media.","Ótimo. Então, resumindo: o lançamento passa para o dia quinze, e você cuida das redes sociais."],
+  ["me","Exactly. **Let's** meet again next Monday.","Exatamente. Vamos nos reunir de novo na segunda que vem."],
+  ["them","Good idea. Thanks, everyone. That was quick for once!","Boa ideia. Obrigada, pessoal. Desta vez foi rápido!"]],
+ convQs:[
+  ["What is the meeting mainly about?",["The plans for a new product.","A problem with a client.","Choosing a new team leader."],"gist","The launch date and the budget for the new app. (O lançamento do aplicativo.)"],
+  ["Why does the speaker want a later date?",["The app isn't ready to be checked properly yet.","Leo is on holiday on the first of March.","The ads are too expensive."],"inference","“We still need more time for testing.”"],
+  ["At first, how does Priya feel about social media?",["She has doubts about it.","She loves the idea.","She is angry about it."],"inference","“I'm not sure about that. Who has time?” (Ela tem dúvidas.)"],
+  ["Why does Priya agree in the end?",["Someone offers to take care of it.","Leo sends a message.","The budget gets bigger."],"inference","The speaker says “I can do it.” (Alguém se ofereceu.)"],
+  ["“That was quick for once!” suggests that…",["their meetings usually take a long time","the meeting was too short","Priya is in a hurry"],"inference","For once = desta vez (normalmente não é assim)."]],
+ text:{genre:"Meeting notes",title:"📝 App launch meeting — notes",
+  body:"Date: Monday 10 February\nPeople: Priya (team leader), the design team. Leo was away.\n\n1. Launch date: The team **thinks** the first of March is too early because testing isn't finished. **Everyone agreed** to move the launch to 15 March.\n\n2. Budget: Priya **doesn't think** we can spend more on ads. **The team suggested** using social media because it is cheaper.\n\n3. Next steps: The design team **is going to** prepare a social media plan this week. Priya **is going to** talk to the director about the new date.\n\nNext meeting: Monday 17 February, 10 am. Please bring your ideas for posts!",
+  pt:"Data: segunda, 10 de fevereiro\nPessoas: Priya (líder), a equipe de design. O Leo não estava.\n\n1. Data de lançamento: A equipe acha que primeiro de março é cedo demais porque os testes não terminaram. Todos concordaram em passar o lançamento para 15 de março.\n\n2. Orçamento: A Priya acha que não podemos gastar mais com anúncios. A equipe sugeriu usar redes sociais porque é mais barato.\n\n3. Próximos passos: A equipe de design vai preparar um plano de redes sociais esta semana. A Priya vai conversar com a diretora sobre a nova data.\n\nPróxima reunião: segunda, 17 de fevereiro, 10h. Tragam ideias de posts!"},
+ textQs:[
+  ["What are meeting notes for?",["To remember what a team decided and what to do next.","To invite people to a meeting.","To sell the app to clients."],"gist","Notes = a record of decisions and next steps. (Registro das decisões.)"],
+  ["Leo was at the meeting.",["False","True","The text doesn't say"],"tfng","“Leo was away.” (Ele não estava.)"],
+  ["Who still needs to hear about the new launch date?",["The director.","The design team.","Leo's clients."],"detail","“Priya is going to talk to the director about the new date.”"],
+  ["The director likes the new date.",["The text doesn't say","True","False"],"tfng","Priya is going to talk to her — we don't know what she thinks. (O texto não diz.)"],
+  ["What should people do before the next meeting?",["Think of ideas for posts.","Finish the ads.","Write new notes."],"detail","“Please bring your ideas for posts!”"]]};
+INPUT2.calls={who:"Supplier",name:"Oliver",grN:2,
+ conv:[
+  ["them","Hello? Can you hear me?","Alô? Você está me ouvindo?"],
+  ["me","Yes, but **you're breaking up** a bit. Could you turn your camera off?","Sim, mas sua voz está cortando um pouco. Você pode desligar a câmera?"],
+  ["them","Sure. Is that better?","Claro. Melhorou?"],
+  ["me","Much better, thanks. **I'm calling about** our order. The boxes **haven't arrived yet**.","Bem melhor, obrigada. Estou ligando por causa do nosso pedido. As caixas ainda não chegaram."],
+  ["them","Oh, I'm sorry to hear that. **Could you hold on** a second? I'll check the system.","Ah, sinto muito. Você pode aguardar um segundo? Vou olhar no sistema."],
+  ["me","Of course.","Claro."],
+  ["them","Sorry about that. Right, I can see the order. **It was sent** last Monday.","Desculpe a demora. Certo, estou vendo o pedido. Foi enviado na segunda passada."],
+  ["me","Last Monday? **Could you tell me where it is** now? We need it for a big event on Friday.","Segunda passada? Você pode me dizer onde ele está agora? Precisamos dele para um evento grande na sexta."],
+  ["them","It's stuck at customs in São Paulo, I'm afraid. **I'll call** the delivery company today.","Infelizmente está parado na alfândega em São Paulo. Vou ligar para a transportadora hoje."],
+  ["me","Thank you. And **could you let me know when** it's going to arrive?","Obrigada. E você pode me avisar quando vai chegar?"],
+  ["them","Definitely. **I'll send you an email** before five. **I promise.**","Com certeza. Te mando um e-mail antes das cinco. Prometo."],
+  ["me","Great. Oh, sorry, **I think you're on mute**.","Ótimo. Ah, desculpe, acho que você está no mudo."],
+  ["them","Sorry! I said: if it doesn't arrive by Thursday, **we'll send** a new box by air, for free.","Desculpe! Eu disse: se não chegar até quinta, mandamos uma caixa nova por avião, de graça."],
+  ["me","That's really kind of you. Thanks, Oliver. Speak soon!","Muita gentileza sua. Obrigada, Oliver. Até mais!"]],
+ convQs:[
+  ["Why is the speaker calling?",["An order hasn't been delivered.","She wants to buy more boxes.","She wants to cancel the event."],"gist","“The boxes haven't arrived yet.” (O pedido não chegou.)"],
+  ["Why does Oliver turn his camera off?",["To make the sound clearer.","Because he is not dressed for work.","Because the speaker asks him to leave."],"inference","Video uses more internet; without it the voice stops breaking up."],
+  ["Why is the delivery a serious problem for the speaker?",["She needs the boxes in a few days for an important occasion.","Her boss is going to fire her.","She paid twice for the boxes."],"inference","“We need it for a big event on Friday.”"],
+  ["How does Oliver try to keep the customer happy?",["He offers a free replacement if the delay continues.","He gives her money back immediately.","He blames the speaker."],"inference","“We'll send a new box by air, for free.”"],
+  ["“You're on mute” means…",["your microphone is off","your camera is broken","you are speaking too fast"],"paraphrase","On mute = no mudo."]],
+ text:{genre:"Follow-up email",title:"✉️ Re: Order 4471 — delivery update",
+  body:"Dear Ms Costa,\n\nThank you for your call this morning, and **I'm sorry** for the problems with the connection.\n\n**As promised**, I contacted the delivery company. Your order **has now left** customs and **is expected to** arrive in São Paulo on Wednesday afternoon, two days before your event.\n\n**If there are any further delays**, we will send a replacement box by air at no extra cost. **Could you let me know** who will receive the delivery at your office?\n\n**Please don't hesitate to** call me if you have any questions.\n\nBest regards,\nOliver Grant\nCustomer Service",
+  pt:"Prezada Sra. Costa,\n\nObrigado pela sua ligação hoje de manhã, e desculpe pelos problemas de conexão.\n\nComo prometido, entrei em contato com a transportadora. Seu pedido já saiu da alfândega e deve chegar a São Paulo na quarta à tarde, dois dias antes do seu evento.\n\nSe houver mais atrasos, enviaremos uma caixa substituta por avião, sem custo extra. Você poderia me informar quem vai receber a entrega no seu escritório?\n\nNão hesite em me ligar se tiver dúvidas.\n\nAtenciosamente,\nOliver Grant\nAtendimento ao cliente"},
+ textQs:[
+  ["Why does Oliver write this email?",["To confirm what he did after the call.","To ask for payment.","To cancel the order."],"gist","He keeps his promise from the call. (Ele cumpre o que prometeu.)"],
+  ["Oliver kept his promise from the call.",["True","False","The text doesn't say"],"tfng","“As promised, I contacted the delivery company.”"],
+  ["When should the order arrive?",["Before the event, if nothing else goes wrong.","On the day of the event.","After the event."],"inference","Wednesday, two days before Friday's event."],
+  ["What information does Oliver still need?",["The name of the person who will get the boxes.","The date of the event.","The speaker's phone number."],"detail","“Could you let me know who will receive the delivery?”"],
+  ["“Please don't hesitate to call me” means…",["feel free to call me","don't call me too often","call me before you decide"],"paraphrase","Fique à vontade para ligar."]]};
+INPUT2["b2-3"].l3={who:"Manager",name:"Helen",
+ sit:{t:"An email to a new client",en:"The move went well. Now Helen asks you to write to a new client to organise a first meeting and a delivery of samples.",pt:"A mudança deu certo. Agora a Helen pede que você escreva para um cliente novo para organizar a primeira reunião e uma entrega de amostras."},
+ warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lessons 1 and 2","Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["In Lesson 2, what happened to the speaker's phone?",["Someone stole it on the train.","IT support repaired it.","She dropped a bag on it."],"recall","“I had my phone stolen” = roubaram o celular dela."],
+  ["Which sentence means a professional did the job?",["We had the office painted.","We painted the office.","We had painted the office."],"recall","have + object + participle = someone else did it."],
+  ["Complete: “Would you mind ___ the cleaning company?”",["emailing","to email","email"],"recall","Would you mind + -ing."]],
+ conv:[
+  ["them","Great job with the move! Now I need a favour. **Could you write** to our new client, Mr Tanaka?","Ótimo trabalho com a mudança! Agora preciso de um favor. Você poderia escrever para o nosso cliente novo, o Sr. Tanaka?"],
+  ["me","Of course. What's the email about?","Claro. O e-mail é sobre o quê?"],
+  ["them","Two things. First, we'd like to meet him next week. **Could you ask him which day suits him**?","Duas coisas. Primeiro, queremos encontrá-lo semana que vem. Você pode perguntar qual dia fica bom para ele?"],
+  ["me","Sure. And the second thing?","Claro. E a segunda?"],
+  ["them","The samples. **We're having them sent** from the factory on Tuesday. **Could you find out whether** someone can sign for them?","As amostras. Vamos mandar enviar da fábrica na terça. Você pode descobrir se alguém pode assinar o recebimento?"],
+  ["me","No problem. Should I write formally? **He's said to be** quite traditional.","Sem problema. Devo escrever formalmente? Dizem que ele é bem tradicional."],
+  ["them","Yes, keep it polite and short. And don't write “I want” — **write “I was wondering if…”**.","Sim, educado e curto. E não escreva “I want” — escreva “I was wondering if…”."],
+  ["me","Got it. **Would you mind checking** it before I send it?","Entendi. Você se importaria de revisar antes de eu enviar?"],
+  ["them","Not at all. Send it to me before lunch.","De jeito nenhum. Me mande antes do almoço."]],
+ convQs:[
+  ["What does Helen want the email to do?",["Arrange two practical things with a client.","Complain about a late delivery.","Invite the client to a party."],"gist","A meeting day + someone to receive the samples."],
+  ["Who is going to send the samples?",["The factory.","The speaker.","Mr Tanaka."],"inference","“We're having them sent from the factory” = a fábrica envia."],
+  ["Why does Helen prefer “I was wondering if…” to “I want”?",["It sounds more polite to a client.","It is shorter.","Mr Tanaka doesn't understand “want”."],"inference","Clients and formal emails need softer requests."]],
+ nuT:"Polite indirect requests: Could you let me know whether…?",nuLabel:"Grammar for the task",nuEyebrow:["Grammar for the task","Gramática para a tarefa"],
+ prodStep:"Your turn: a polite work email",prodTitle:["Write a short email to a client","Escreva um e-mail curto para um cliente"],prodIntro:["Three parts: why you are writing, a polite request with an indirect question, and a friendly ending. Use the examples as a model.","Três partes: por que você está escrevendo, um pedido educado com pergunta indireta e um fechamento simpático. Use os exemplos como modelo."],prodDone:["You wrote a polite work email","Você escreveu um e-mail de trabalho educado"],prodUnit:["parts","partes"],
+ prod:[
+  ["Why you are writing (+ have / get something done)","Por que você está escrevendo (+ have / get something done)","Dear Mr Tanaka, I'm writing about the samples. We're having them sent from our factory on Tuesday.","long"],
+  ["A polite request with an indirect question","Um pedido educado com pergunta indireta","Could you let me know whether someone can sign for them? I was also wondering which day would suit you for a meeting.","long"],
+  ["A friendly, formal ending","Um fechamento simpático e formal","Please don't hesitate to contact me if you have any questions. Kind regards, Ana Costa","long"]],
+ checks:[["\\b(tell|know|ask) (me |him |her |us )?(when|where|what|how|why|which) \\w* ?(is|are|does|do|did|can|will) (it|he|she|they|you|the)\\b","Indirect question: normal order — Could you tell me when the delivery arrives?","Pergunta indireta: ordem normal — when the delivery arrives (✗ when does the delivery arrive)."],["\\bwould you mind (to|\\w+ to)\\b","Would you mind + -ing: Would you mind checking…?","Would you mind + -ing: Would you mind checking…?"],["(^|[.!?] )is (said|believed|expected) that\\b","English needs a subject: It is said that…","O inglês precisa de sujeito: It is said that…"],["\\bi'?m agree\\b","agree is a verb: I agree.","agree é verbo: I agree (✗ I'm agree)."],["\\bwhether (can|could|will|is|are|does|do) (you|he|she|they|we|someone|it)\\b","After whether / if: subject + verb — whether you can…","Depois de whether / if: sujeito + verbo — whether you can…"]],
+ prac:[
+  ["Could you let me know ___?",["whether the samples have arrived","whether have the samples arrived","if have arrived the samples"],"grammar","Indirect question: normal order."],
+  ["I was wondering ___ you could call me back.",["if","that","what"],"grammar","I was wondering if + subject + could."],
+  ["Would you mind ___ the attached file?",["checking","to check","check"],"grammar","Would you mind + -ing."],
+  ["We're having the samples ___ on Tuesday.",["delivered","deliver","delivering"],"grammar","have + object + past participle."],
+  ["Which ending is formal?",["Kind regards,","See ya!","Kisses,"],"grammar","Formal emails: Kind regards / Best regards."]],
+ cans:[["I can say that someone else does a job for me: have / get something done.","Eu sei dizer que outra pessoa faz um serviço para mim: have / get something done."],["I can report what people say: She is said to be…","Eu sei relatar o que dizem: She is said to be…"],["I can write a polite work email with indirect questions.","Eu sei escrever um e-mail de trabalho educado com perguntas indiretas."]]};
+INPUT2["b2-3"].l2.cans=[["I can talk about bad experiences with have / get something done: I had my phone stolen.","Eu sei falar de experiências ruins com have / get something done: I had my phone stolen."],["I can tell the difference between I had my phone repaired and I repaired my phone.","Eu sei a diferença entre I had my phone repaired e I repaired my phone."],["I can ask for help politely: I was wondering if…, Could you check whether…?","Eu sei pedir ajuda com educação: I was wondering if…, Could you check whether…?"]];
+/* LUISA-12 (28/11) · objetivos do aluno (vários): boas-vindas, menu do perfil, teste de nível, filtro e "Recommended for your goals" na home */
+var GOALS=[["talk","💬","Conversation","Conversação","Everyday English and small talk"],["travel","✈️","Travel","Viajar","Hotels, tickets, food, getting around"],["live","🏠","Living abroad","Morar fora","Renting, banks, health, neighbours"],["work","💼","Work & business","Trabalho e negócios","Meetings, calls, emails, jobs"],["exam","🎓","Exams","Provas","Cambridge, IELTS, TOEFL"],["fun","🎉","Fun & culture","Diversão e cultura","Holidays, sports, songs"]];
+var GOALTAG={"a1-1":"talk travel live","a1-2":"talk live","a1-3":"travel live","a1-4":"travel live","a1-5":"talk","a2-1":"talk","a2-2":"talk travel","a2-3":"talk travel","a2-4":"work talk","a2-5":"travel live","a2-6":"talk fun","b1-1":"live talk","b1-2":"live work","b1-3":"work exam","b1-4":"exam work","b1-5":"work exam talk","b1-6":"talk work travel","b1-7":"fun exam","b2-1":"exam work","b2-2":"exam talk","b2-3":"work exam","c1-1":"exam","c1-2":"exam","c1-3":"exam","c1-4":"exam work","c1-5":"exam","c1-6":"exam",
+ halloween:"fun",christmas:"fun",fifteen:"fun",transport:"travel live",doctor:"travel live",pharmacy:"travel live",eatout:"travel talk",airport:"travel",market:"travel live",safety:"travel live",money:"travel live work",tech:"talk work",work:"work",planet:"exam talk",abroad:"live exam",meetings:"work",calls:"work"};
+var GOALPLACE={gen:"talk",fun:"fun",travel:"travel",work:"work",live:"live",biz:"work",exam:"exam"};
+function goalsOf(m){if(!m)return [];var g=(GOALTAG[m.id]||"").split(" ").filter(Boolean),tk={travel:"travel",living:"live",biz:"work"}[m.trk];if(tk)g.push(tk);if(/^sp-/.test(m.id))g.push("fun");
+  return g.filter(function(x,i){return g.indexOf(x)===i})}
+function goalInfo(k){return GOALS.filter(function(g){return g[0]===k})[0]}
+function goalOk(m){return !S.gf||goalsOf(m).indexOf(S.gf)>=0}
+function goalMine(m){var G=S.goals||[];return G.length&&goalsOf(m).some(function(g){return G.indexOf(g)>=0})}
+function goalsPage(first){var a=app();cur={k:"goals"};document.body.setAttribute("data-page","goals");var sel=(S.goals||[]).slice();
+  if(!first)a.appendChild(h("p",null,h("button",{class:"link",onclick:function(){go("home")}},"← "+t("navHome"))));
+  var grid=h("div",{class:"goalgrid",role:"group","aria-label":tx("Your goals","Seus objetivos")});
+  GOALS.forEach(function(g){var b=h("button",{type:"button",class:"card goalbtn"+(sel.indexOf(g[0])>=0?" on":""),"aria-pressed":sel.indexOf(g[0])>=0?"true":"false",onclick:function(){var i=sel.indexOf(g[0]);if(i>=0)sel.splice(i,1);else sel.push(g[0]);b.classList.toggle("on",i<0);b.setAttribute("aria-pressed",i<0?"true":"false")}},
+    h("span",{class:"goalic","aria-hidden":"true"},g[1]),h("b",null,tx(g[2],g[3])),h("small",null,g[4]));grid.appendChild(b)});
+  function done(){S.goals=sel.slice();S.gf=null;save();if(first)choice();else go("home")}
+  a.appendChild(h("section",{class:"card welcome goalsec"},h("h1",null,first?hi("What are your goals, {n}?"):tx("Your goals","Seus objetivos")),
+    h("p",{class:"hint"},tx("Choose all that apply. We'll recommend lessons for them. You can change this any time in your profile menu.","Escolha quantos quiser. Vamos recomendar aulas para eles. Dá para mudar quando quiser no menu do perfil.")),grid,
+    h("div",{class:"rowend"},first?h("button",{type:"button",class:"btn ghost",onclick:function(){S.goals=S.goals||[];save();choice()}},tx("Skip","Pular")):null,h("button",{type:"button",class:"btn",onclick:done},first?tx("Continue →","Continuar →"):tx("Save","Salvar")))));
+  window.scrollTo(0,0)}
+function goalRecs(n){var G=S.goals||[];if(!G.length)return [];var lvs=["A1","A2","B1","B2","C1"],my=S.place&&S.place.lvl?lvs.indexOf(S.place.lvl):-1;
+  if(my<0){var nx=M.filter(function(m){return !passed(m)})[0];my=nx?lvs.indexOf(nx.lv):0}
+  var c=M.concat(X).filter(function(m){return goalMine(m)&&!passed(m)&&lvs.indexOf(m.lv)>=0});
+  c.sort(function(x,y){var dx=Math.abs(lvs.indexOf(x.lv)-my),dy=Math.abs(lvs.indexOf(y.lv)-my);if(dx!==dy)return dx-dy;var ex=(X.indexOf(x)<0)-(X.indexOf(y)<0);if(ex)return ex;var sx=goalsOf(x).filter(function(g){return G.indexOf(g)>=0}).length,sy=goalsOf(y).filter(function(g){return G.indexOf(g)>=0}).length;return sy-sx});
+  var out=[],seen={};c.forEach(function(m){var k=m.trk||m.id;if(out.length<n&&!seen[k]){seen[k]=1;out.push(m)}});return out}
+function goalRecBox(){var R=goalRecs(3),G=S.goals||[];if(!R.length)return null;
+  var g=h("div",{class:"goalrecs"});R.forEach(function(m){var gi=goalInfo(goalsOf(m).filter(function(x){return G.indexOf(x)>=0})[0]);
+    g.appendChild(h("button",{type:"button",class:"card goalrec",onclick:function(){go(m.id)}},h("span",{class:"label"},lvTag(m.lv)," "+(gi?gi[1]+" "+tx(gi[2],gi[3]):"")),h("h3",null,m.t),h("small",null,m.sit&&m.sit.t||m.g)))});
+  return h("section",{class:"goalrecsec"},h("div",{class:"goalhead"},h("h2",{class:"lvl nodot"},"🎯 "+tx("Recommended for your goals","Recomendado para os seus objetivos")),h("button",{type:"button",class:"pillbtn",onclick:function(){go("goals")}},tx("Edit goals","Editar objetivos"))),g)}
+function goalChips(){var row=h("div",{class:"chips goalchips",role:"toolbar","aria-label":tx("Filter by goal","Filtrar por objetivo")}),G=S.goals||[];
+  function chip(k,lab){return h("button",{type:"button",class:"pillbtn"+((S.gf||null)===k?" on":""),"aria-pressed":(S.gf||null)===k?"true":"false",onclick:function(){S.gf=k;save();var y=window.scrollY;home();window.scrollTo(0,y)}},lab)}
+  row.appendChild(chip(null,tx("All","Todos")));
+  GOALS.slice().sort(function(x,y){return (G.indexOf(x[0])<0)-(G.indexOf(y[0])<0)}).forEach(function(g){row.appendChild(chip(g[0],g[1]+" "+tx(g[2],g[3])))});return row}
+function goalMark(m){var G=S.goals||[],k=goalsOf(m).filter(function(g){return G.indexOf(g)>=0})[0],gi=k&&goalInfo(k);return gi?h("span",{class:"goalmark",title:tx("For your goal: "+gi[2],"Para o seu objetivo: "+gi[3]),"aria-label":tx("For your goal: "+gi[2],"Para o seu objetivo: "+gi[3])},gi[1]):null}
+(function(){if(typeof placeResult!=="function")return;var pr=placeResult;placeResult=function(){var P=S.place;if(P&&P.goal&&!(S.goals&&S.goals.length)&&GOALPLACE[P.goal]){S.goals=[GOALPLACE[P.goal]];save()}
+  var r=pr.apply(this,arguments),a=document.getElementById("app"),box=goalRecBox();
+  if(a&&box){var G=S.goals||[];box.insertBefore(h("p",{class:"hint"},tx("Your goals: ","Seus objetivos: ")+G.map(function(k){var gi=goalInfo(k);return gi?gi[1]+" "+tx(gi[2],gi[3]):k}).join(" · ")),box.children[1]);
+    var tips=[].filter.call(a.querySelectorAll("section.card.gpt"),function(s){return /pfTips|Tips|Dicas/.test((s.querySelector("h2")||{}).textContent||"")})[0];box.classList.add("card","gpt");if(tips)a.insertBefore(box,tips);else a.appendChild(box)}
+  return r}})();
 var LS=null,LSACTS=[["quiz","Quiz"],["match","Memory match"],["build","Sentence builder"]];
 var LSPART={warm:["Warm-up","Aquecimento"],you:["Your turn","Sua vez"],conv:["Conversation","Conversa"],text:["Reading","Texto"],gram:["Grammar","Gramática"],prac:["Practice","Prática"]};
 var LSKIND={nu:["Grammar","Gramática"],prod:["Your turn","Sua vez"],sit:["Situation","Situação"],conv:["Conversation","Conversa"],q:["Question","Pergunta"],text:["Read more","Texto"],gr:["Grammar","Gramática"],act:["Practice","Prática"],end:["Done","Fim"]};
@@ -13572,7 +13947,7 @@ function lsConv(m,s,b){var c=sitRead(m);var q=c.querySelector(".sitq");if(q)q.re
 function lsText(m,s,b){var T=INPUT2[m.id].text,pt=["A1","A2","B1","B2"].indexOf(m.lv)>=0&&T.pt?h("p",{class:"lsn-pt",lang:"pt",hidden:!(m.lv==="A1"&&S.lang==="pt")},"🇧🇷 "+T.pt):null;
   b.appendChild(h("div",{class:"lsn-card"},h("span",{class:"lsn-eyebrow"},"📖 Read more · "+T.genre),h("h2",{class:"lsn-h"},T.title),h("p",{class:"lsn-text"},lsTgt(T.body)),
     pt?h("button",{type:"button",class:"link",style:"justify-self:start",onclick:function(e){pt.hidden=!pt.hidden;e.currentTarget.textContent=pt.hidden?"🇧🇷 Ver em português":"🇬🇧 Back to English"}},pt.hidden?"🇧🇷 Ver em português":"🇬🇧 Back to English"):null,pt))}
-var LSTYPE={recall:["Do you remember?","Você lembra?"],gist:["Main idea","Ideia geral"],paraphrase:["Same meaning","Mesmo sentido"],tfng:["True · False · Not given","Verdadeiro · Falso · Não diz"],inference:["Read between the lines","Leia nas entrelinhas"],feeling:["How do they feel?","Como a pessoa se sente?"],vocab:["Word in context","Palavra no contexto"],grammar:["Grammar","Gramática"]};
+var LSTYPE={detail:["Find the detail","Encontre o detalhe"],recall:["Do you remember?","Você lembra?"],gist:["Main idea","Ideia geral"],paraphrase:["Same meaning","Mesmo sentido"],tfng:["True · False · Not given","Verdadeiro · Falso · Não diz"],inference:["Read between the lines","Leia nas entrelinhas"],feeling:["How do they feel?","Como a pessoa se sente?"],vocab:["Word in context","Palavra no contexto"],grammar:["Grammar","Gramática"]};
 function lsKey(s){var n=0;for(var i=0;i<s.length;i++)n=(n*31+s.charCodeAt(i))%9973;return n}
 function lsQ(m,s,b){var q=s.q,ans=q[1][0],i=LS.i,o=q[1].slice().sort(function(x,y){return lsKey(m.id+q[0]+x)-lsKey(m.id+q[0]+y)}),given=LS.ans[i],A1=m.lv==="A1";
   var ty=LSTYPE[q[2]]||LSTYPE.grammar,opts=h("div",{class:"lsn-opts"}),fb=h("div",{"aria-live":"polite"});
