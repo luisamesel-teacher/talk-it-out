@@ -8199,7 +8199,7 @@ var QWRULES=[
  ["reported","g:b1-4",function(G,R,D){return /\bsaid (me|him|her|us|them)\b/.test(D.g)||qwIs(D,["said","told","say","tell"],["said","told","say","tell"])}],
  ["ingto","g:b1-5",function(G,R,D){return (/^ to \w+ $/.test(D.g)&&/^ \w+ing $/.test(D.r))||(/^ \w+ing $/.test(D.g)&&/^ to \w+ $/.test(D.r))}],
  ["whose","g:b2-1",function(G,R,D,RAW){return /\bwhose\b/.test(D.r)||/,\s*(who|which|where)\b/i.test(String(RAW))&&/\b(that|what)\b/.test(D.g)}],
- ["relative","g:a2-5",function(G,R,D){return qwIs(D,["who","which","where","that","what"],["who","which","where","that"])||/\b(who|which|that) (he|she|it|they)\b/.test(D.g)||/\b(which|that) i \w+ it\b/.test(G)&&!/\b(which|that) i \w+ it\b/.test(R)}],
+ ["relative","g:a2-5",function(G,R,D){return qwIs(D,["who","which","where","that","what"],["who","which","where","that"])||/\b(who|which|that) (he|she|it|they)\b/.test(D.g)||/\b(who|which|that) (he|she|it|they)\b/.test(G)&&!/\b(who|which|that) (he|she|it|they)\b/.test(R)||/\b(which|that) i \w+ it\b/.test(G)&&!/\b(which|that) i \w+ it\b/.test(R)}],
  ["tags","g:b1-6",function(G,R,D,RAW){return /,\s*[a-z']+ [a-z]+\s*\?\s*$/i.test(RAW)&&/\b(isn't|aren't|wasn't|weren't|don't|doesn't|didn't|can't|won't|haven't|hasn't|is|are|was|were|do|does|did|can|will|have|has) (it|you|he|she|they|we|i|there) $/.test(R)&&D.g.trim().split(" ").length<=3&&D.g!==D.r}],
   /* ORD-01 (28/11): Right now (a1-5) */
   ["stative","g:a1-5",function(G,R,D){var re=/(\b(am|is|are)|\s'(m|s|re))( not)? (liking|loving|hating|wanting|needing|knowing|understanding|believing|preferring)\b/;return re.test(G)&&!re.test(R)}],
