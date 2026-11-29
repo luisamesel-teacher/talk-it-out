@@ -86,8 +86,8 @@ lsShow() 14807-14811 · lsDecorate() 14812-14816 · lsActDone() 14817-14819 · l
 lsQ() 14830-14837 · lsGr() 14838-14844 · lsExp() 14845-14853 · lsChecklist() 14854-14866 · lsEnd() 14867-15667 · lsK() 15668-15668 · lsD() 15669-15669 · lsCount() 15670-15670
 lsFinN() 15671-15671 · lsNextN() 15672-15672 · lsSoonN() 15673-15673 · lsSoonTx() 15674-15674 · lsL1Fin() 15675-15675 · lsL2Soon() 15676-15676 · lessonN() 15677-15677 · lesson2() 15678-15678
 lsSteps2() 15679-15686 · lsNuList() 15687-15687 · lsNu() 15688-15688 · lsProdCheck() 15689-15719 · lsProd() 15720-15727 · lsEnd2() 15728-15973 · DWN 15974-15992 · DWNL 15993-15993
-dwBox() 15994-15996 · dwIdx() 15997-15998 · USUK 15999-16027 · ukNotes() 16028-16032 · todoStrip() 16033-16038 · xLabels() 16039-18438 · dwHit() 18439-18439 · dwLine() 18440-18950
-start() 18951-18961
+dwBox() 15994-15996 · dwIdx() 15997-15998 · USUK 15999-16027 · ukNotes() 16028-16032 · todoStrip() 16033-16038 · xLabels() 16039-18438 · dwHit() 18439-18439 · dwLine() 18440-19003
+start() 19004-19014
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -18862,6 +18862,59 @@ INPUT2["office"]={who:"Coworker",name:"Megan",grN:3,
   ["Lunch at the office is free.",["False","True","The text doesn't say"],"tfng","“Lunch is not included.” Only the coffee is free."],
   ["What does the new worker need to take on Monday?",["A picture for the ID card.","Their own coffee.","A new calendar."],"paraphrase","“Could you bring a photo for it (the badge)?”"]],
  cans:[["I can talk about my routine at work and what I'm doing now.","Eu sei falar da minha rotina no trabalho e do que estou fazendo agora."],["I can ask coworkers for help politely: Could you…? Could I…?","Eu sei pedir ajuda aos colegas com educação: Could you…? Could I…?"],["I can say where I work: I work for a tech company.","Eu sei dizer onde trabalho: I work for a tech company."]]};
+/* LUISA-13 (equipe de apoio, 29/11) · office: Lesson 2 opcional — segunda semana, a gerente Linda pede um trabalho para a visita de um cliente; rotina × agora, Can you…? / Could you…? / Could I…?, work in + ago */
+INPUT2["office"].l2={ who:"Manager",
+ name:"Linda",
+ sit:{"t":"Your second week: a job from your manager","en":"It's your second week at Brightline Design. Your manager Linda stops at your desk with a job for you.","pt":"É a sua segunda semana na Brightline Design. Sua gerente Linda passa na sua mesa com um trabalho para você."},
+ warm:[
+  ["In Lesson 1, why did you and Megan go upstairs?",["The IT guy was fixing the printer near your desk.","The kitchen was on the second floor.","Megan's desk was upstairs."],"recall","“Today the IT guy is fixing this one, so let's go upstairs.”"],
+  ["“___ you show me the printer?” (polite request)",["Could","Do","Are"],"recall","Could you + verb = a polite request."],
+  ["Right now: “Megan ___ a website.”",["is designing","designs","design"],"recall","Happening now → present continuous."],
+  ["“I worked ___ a tech company in São Paulo.”",["for","of","to"],"recall","work for + company."]],
+ conv:[
+  ["them","Morning! How's your second week going?","Bom dia! Como está indo a sua segunda semana?"],
+  ["me","Really well, thanks. **I'm working on** the coffee shop website with Megan this week.","Muito bem, obrigado(a). Estou trabalhando no site das cafeterias com a Megan esta semana."],
+  ["them","Great. How do you get to work? Is the bus OK?","Ótimo. Como você vem para o trabalho? O ônibus está ok?"],
+  ["me","**I usually come** by bus, but this week **I'm cycling**. The weather's lovely!","Normalmente venho de ônibus, mas esta semana estou vindo de bicicleta. O tempo está ótimo!"],
+  ["them","Good for you! Listen, **could you help** me with something? A client is visiting on Thursday.","Que bom! Escuta, você poderia me ajudar com uma coisa? Um cliente vem nos visitar na quinta."],
+  ["me","Sure. What do you need?","Claro. Do que você precisa?"],
+  ["them","**Can you prepare** three ideas for their new logo? They **work in** fashion.","Você pode preparar três ideias para o logo novo deles? Eles trabalham com moda."],
+  ["me","No problem. **Could I** ask Megan for some help? Does she know them?","Sem problema. Posso pedir ajuda para a Megan? Ela conhece esse cliente?"],
+  ["them","Yes, she does. She worked with them two years **ago**.","Conhece, sim. Ela trabalhou com eles há dois anos."],
+  ["me","Perfect. Oh, and **could I** leave early on Friday? My parents **are visiting** from Brazil.","Perfeito. Ah, e eu poderia sair mais cedo na sexta? Meus pais vão me visitar, vindo do Brasil."],
+  ["them","Of course. Remember, **we finish** at four on Fridays anyway!","Claro. Lembra que às sextas a gente termina às quatro de qualquer jeito!"],
+  ["me","Oh, right! I forgot. Thanks, Linda.","Ah, é mesmo! Esqueci. Obrigado(a), Linda."],
+  ["them","No problem. And **could you send** me the logos by Wednesday evening?","Sem problema. E você poderia me mandar os logos até quarta à noite?"],
+  ["me","Yes, I can do that.","Sim, consigo, sim."],
+  ["them","Thanks. **You're doing** a great job, by the way.","Obrigada. Você está fazendo um ótimo trabalho, aliás."],
+  ["me","Thank you! That's really nice to hear.","Obrigado(a)! Que bom ouvir isso."]],
+ convQs:[
+  ["What does Linda want?",["Some work finished before a visitor arrives.","A lift to the bus stop.","Megan's ideas for the coffee shops."],"gist","Three logo ideas before the client visits on Thursday."],
+  ["Why does the speaker want to talk to Megan?",["She already knows this customer.","She is cycling to work this week.","She is the new manager."],"inference","“She worked with them two years ago.”"],
+  ["The speaker always goes to work by bike.",["False","True","The text doesn't say"],"tfng","“I usually come by bus, but this week I'm cycling.”"],
+  ["Why is leaving early on Friday not a problem?",["Everyone stops working early on that day.","The client is visiting on Friday.","The speaker's parents work at the office."],"inference","“We finish at four on Fridays anyway!”"],
+  ["How does the speaker feel at the end?",["Pleased with what Linda says.","Worried about the client.","Angry with Megan."],"feeling","“That's really nice to hear.”"]],
+ nuT:["Routines and right now at work","Polite requests at work: Can you…? Could you…? Could I…?"],
+ nuLabel:"Same grammar, new week",
+ prod:[
+  ["Your routine at work or school (usually + present simple)","Sua rotina no trabalho ou na escola (usually + present simple)","I usually start at nine and have lunch at one."],
+  ["Something you're doing this week (present continuous)","Algo que você está fazendo esta semana (present continuous)","This week I'm working on a new project."],
+  ["A polite request to a coworker (Could you…? / Could I…?)","Um pedido educado a um colega (Could you…? / Could I…?)","Could you send me the file, please?"]],
+ checks:[
+  ["\\b(can|could)\\s+(you|i|we|she|he)\\s+to\\b","After can / could, no to: Could you help me?","Depois de can / could, sem to: Could you help me?"],
+  ["\\b(can|could)\\s+(you|i|we)\\s+(?!bring\\b|sing\\b)[a-z]+ing\\b","After can / could, use the verb: Could you send…?","Depois de can / could, use o verbo: Could you send…?"],
+  ["\\bi have\\s+(\\d+|one|two|three|four|five|six|ten)\\s+(years?|months?)\\s+(here|in|at|on)\\b","Use ago: I started here two years ago.","Use ago: I started here two years ago (e não I have two years here)."],
+  ["\\bthis week,?\\s+i\\s+(work|study|do|make|help|go)\\b","This week (now, temporary): I'm working…","This week (agora, temporário): I'm working…"]],
+ prac:[
+  ["This week I ___ on a new logo.",["'m working","work","working"],"grammar","this week (temporary) → present continuous."],
+  ["We usually ___ at four on Fridays.",["finish","are finishing","finishing"],"grammar","usually → present simple."],
+  ["___ I leave early on Friday?",["Could","Do","Am"],"grammar","Could I…? = asking for permission."],
+  ["Could you ___ me the logos?",["send","to send","sending"],"grammar","could + verb (no to)."],
+  ["She started here two years ___.",["ago","for","since"],"grammar","ago = há (tempo atrás)."]],
+ cans:[
+  ["I can talk about my usual routine and what I'm doing this week.","Eu sei falar da minha rotina e do que estou fazendo esta semana."],
+  ["I can ask my manager for permission: Could I leave early?","Eu sei pedir permissão à gerente: Could I leave early?"],
+  ["I can say yes to a request at work.","Eu sei aceitar um pedido no trabalho."]]};
 if(typeof GOALTAG!=="undefined")GOALTAG.office="work";
 if(typeof BETA_OK!=="undefined")BETA_OK.push("office");
 /* LUISA-13 (equipe de apoio, 29/11): trilha 💼 Business — aula C1 "Present and persuade" (apresentar uma proposta e negociar com uma diretora cética) com modo aula */
