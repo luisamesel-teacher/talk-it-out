@@ -86,10 +86,10 @@ goalRecBox() 14962-14965 · goalChips() 14966-14969 · goalMark() 14970-14975 ·
 lsSteps() 14981-14990 · lsMem() 14991-14991 · lsSave() 14992-14992 · lesson() 14993-14995 · lsExit() 14996-14996 · lsTop() 14997-15000 · lsNeed() 15001-15001 · lsGo() 15002-15002
 lsDots() 15003-15007 · lsFoot() 15008-15012 · lsRefresh() 15013-15013 · lsRun() 15014-15018 · lsShow() 15019-15023 · lsDecorate() 15024-15028 · lsActDone() 15029-15031 · lsSit() 15032-15035
 lsConv() 15036-15036 · lsText() 15037-15039 · LSTYPE 15040-15040 · lsKey() 15041-15041 · lsQ() 15042-15049 · lsGr() 15050-15056 · lsExp() 15057-15065 · lsChecklist() 15066-15078
-lsEnd() 15079-15879 · lsK() 15880-15880 · lsD() 15881-15881 · lsCount() 15882-15882 · lsFinN() 15883-15883 · lsNextN() 15884-15884 · lsSoonN() 15885-15885 · lsSoonTx() 15886-15886
-lsL1Fin() 15887-15887 · lsL2Soon() 15888-15888 · lessonN() 15889-15889 · lesson2() 15890-15890 · lsSteps2() 15891-15898 · lsNuList() 15899-15899 · lsNu() 15900-15900 · lsProdCheck() 15901-15931
-lsProd() 15932-15939 · lsEnd2() 15940-16185 · DWN 16186-16204 · DWNL 16205-16205 · dwBox() 16206-16208 · dwIdx() 16209-16210 · USUK 16211-16239 · ukNotes() 16240-16244
-todoStrip() 16245-16250 · xLabels() 16251-18890 · dwHit() 18891-18891 · dwLine() 18892-19511 · start() 19512-19529
+lsEnd() 15079-15937 · lsK() 15938-15938 · lsD() 15939-15939 · lsCount() 15940-15940 · lsFinN() 15941-15941 · lsNextN() 15942-15942 · lsSoonN() 15943-15943 · lsSoonTx() 15944-15944
+lsL1Fin() 15945-15945 · lsL2Soon() 15946-15946 · lessonN() 15947-15947 · lesson2() 15948-15948 · lsSteps2() 15949-15956 · lsNuList() 15957-15957 · lsNu() 15958-15958 · lsProdCheck() 15959-15989
+lsProd() 15990-15997 · lsEnd2() 15998-16243 · DWN 16244-16262 · DWNL 16263-16263 · dwBox() 16264-16266 · dwIdx() 16267-16268 · USUK 16269-16297 · ukNotes() 16298-16302
+todoStrip() 16303-16308 · xLabels() 16309-18948 · dwHit() 18949-18949 · dwLine() 18950-19569 · start() 19570-19587
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -15547,6 +15547,64 @@ INPUT2["a2-6"].l2={who:"Customer service",name:"Tom",
   ["I bought a ___ jacket.",["beautiful black leather","leather black beautiful","black beautiful leather"],"grammar","Opinion → colour → material."],
   ["Which is right?",["I'm wearing a red dress.","I'm using a red dress.","I'm dressing a red dress."],"grammar","Clothes → wear (not use)."]],
  cans:[["I can explain a problem with an order on the phone.","Eu sei explicar um problema com um pedido por telefone."],["I can use wear, put on and try on.","Eu sei usar wear, put on e try on."],["I can put adjectives in the right order.","Eu sei colocar os adjetivos na ordem certa."]]};
+/* ALU-a2-6-01 (29/11) · a2-6: banco próprio do teste final (10 itens) */
+BK["a2-6"].x=["Excuse me, do you have this ___ a medium?|in|on|at","These shoes don't ___ me. They're too small.|fit|suit|wear","Can I ___ these jeans for a bigger size?|exchange|change by|return to","I'd like a ___, please. Here's my receipt.|refund|return money|devolution","That colour really ___ you!|suits|fits|wears","She's wearing a ___ coat.|lovely long red|red long lovely|long lovely red","___ your coat off. It's hot in here.|Take|Put|Wear","How much ___ these trousers?|are|is|does","I always ___ clothes on before I buy them.|try|put|wear","I need a new ___ of jeans.|pair|couple|double"];
+/* ALU-a2-6-01 (29/11) · a2-6: Lesson 3 (Use it: trocar ou devolver na loja — fit × suit, try them on, exchange × refund) */
+INPUT2["a2-6"].l3={who:"Shop assistant",name:"Ben",
+ sit:{t:"Back to the shop",en:"You bought some trainers last week, but they're too small. You go back to the shop with the receipt.",pt:"Você comprou um tênis semana passada, mas ficou pequeno. Você volta à loja com a nota."},
+ warmDone:["Warm-up: you remembered Lessons 1 and 2","Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["In Lesson 2, what was the problem with the trousers?",["They were too short.","They were too big.","They were the wrong colour."],"recall","“They're too short.” — Estavam curtas demais."],
+  ["Which order is right?",["a warm grey wool jumper","a grey warm wool jumper","a wool warm grey jumper"],"recall","Opinion → colour → material. — Opinião → cor → material."],
+  ["Which is right?",["I'm wearing a blue T-shirt.","I'm using a blue T-shirt.","I'm dressing a blue T-shirt."],"recall","Clothes → wear (not use). — Roupa → wear."]],
+ conv:[
+  ["them","Hi there. How can I help?","Oi. Como posso ajudar?"],
+  ["me","Hi. I bought these trainers last week, but they **don't fit**. They're too small.","Oi. Comprei este tênis semana passada, mas não serve. Ficou pequeno."],
+  ["them","Oh, sorry about that. **Have you got the receipt**?","Ah, sinto muito. Você está com a nota?"],
+  ["me","Yes, **here it is**. Can I **exchange** them for a bigger size?","Sim, aqui está. Posso trocar por um número maior?"],
+  ["them","Of course. What size are they?","Claro. Qual é o número?"],
+  ["me","They're a 38. **Have you got them in** a 39?","São 38. Vocês têm em 39?"],
+  ["them","Let me check… Sorry, we haven't got the white ones in a 39. We've got black ones.","Deixa eu ver… Desculpa, não temos o branco em 39. Temos o preto."],
+  ["me","Hmm. Black isn't really my colour. Can I **try them on**?","Hum. Preto não é muito a minha cor. Posso experimentar?"],
+  ["them","Sure, have a seat.","Claro, pode sentar."],
+  ["me","They're comfortable, but I prefer the white ones. Can I **get a refund** instead?","São confortáveis, mas prefiro o branco. Posso pegar o dinheiro de volta?"],
+  ["them","Yes, no problem. You've still got the box, so that's fine.","Pode, sem problema. Você ainda tem a caixa, então está tudo certo."],
+  ["me","Great. Does the money go back on my card?","Ótimo. O dinheiro volta no meu cartão?"],
+  ["them","Yes, on the same card. It **takes three to five days**.","Sim, no mesmo cartão. Leva de três a cinco dias."],
+  ["me","Perfect. Oh, and these are **lovely soft red** socks! **How much are they**?","Perfeito. Ah, e essas meias vermelhas e macias são lindas! Quanto custam?"],
+  ["them","They're four pounds a pair, or three pairs for ten.","Quatro libras o par, ou três pares por dez."],
+  ["me","**I'll take** three pairs, then! Thanks for your help.","Então vou levar três pares! Valeu pela ajuda."]],
+ convQs:[
+  ["Why did the customer come back?",["The shoes were too tight.","The trainers were the wrong colour.","The receipt was in the box."],"gist","“They don't fit. They're too small.” — Não serviram."],
+  ["Why doesn't the customer take the black pair?",["Dark shoes aren't the customer's style.","They aren't comfortable.","The shop hasn't got a 39 in black."],"inference","“Black isn't really my colour.” — Preto não combina com a pessoa."],
+  ["“It takes three to five days” means…",["You won't see the payment immediately.","The shop takes three days to find a 39.","The card works for five days."],"paraphrase","The refund isn't immediate. — O reembolso não é na hora."],
+  ["How does the customer feel at the end?",["Pleased with the result.","Angry about the black trainers.","Sorry about the socks."],"feeling","“Perfect… Thanks for your help.” — Saiu satisfeito."],
+  ["Here, “a pair” of socks means…",["two matching things","two pounds","a small box"],"vocab","a pair = two things that go together. — Um par."]],
+ nu:{t:"In the shop: size, fit, exchange and refund",use:"Ready phrases to change or return clothes. Fit is about size; suit is about how it looks on you.",
+  pt:"Na loja: fit = servir (tamanho); suit = ficar bem (combinar com você). Com it / them, o pronome vai no meio: try it on, try them on. Exchange = trocar por outro; refund = dinheiro de volta (não existe devolution com esse sentido).",
+  form:[["size","Have you got this in a medium? · Have you got them in a 39?"],["fit × suit","It doesn't fit = wrong size. · It suits you = it looks good on you."],["try on","Can I try it on? · Can I try them on? (jeans, trousers, shoes)"],["exchange × refund","exchange = change it for another one · refund = get your money back"],["the receipt","Have you got the receipt? — Yes, here it is."]],
+  ex:["These jeans don't fit. Can I exchange them?","That colour really suits you!","Can I have a refund, please?"],bad:["Can I try on them?","Can I try them on?"]},
+ nuLabel:"Same clothes, new situation",
+ prodStep:"Your turn: back to the shop",
+ prodTitle:["Return something in a shop","Devolva algo numa loja"],
+ prodIntro:["Write 3 things you say to the shop assistant.","Escreva 3 coisas que você diz para o vendedor."],
+ prodDone:["Real task: return something in a shop","Tarefa real: devolver algo numa loja"],
+ prod:[
+  ["Say what the problem is (doesn't fit / too big / too small)","Diga qual é o problema (doesn't fit / too big / too small)","I bought this jacket on Saturday, but it doesn't fit. It's too big."],
+  ["Ask for another size (Have you got… in…?)","Peça outro tamanho (Have you got… in…?)","Have you got it in a small?"],
+  ["Ask for an exchange or a refund","Peça uma troca ou o dinheiro de volta","Can I exchange it for a smaller size, please? I've got the receipt."]],
+ checks:[
+  ["\\btry on (it|them)\\b","With it / them, the pronoun goes in the middle: try it on, try them on.","Com it / them, o pronome vai no meio: try it on, try them on."],
+  ["\\b(devolution|devolve|devolved)\\b","Say a refund or give it back (devolution is a false friend).","Diga a refund ou give it back (devolution é falso cognato)."],
+  ["\\b(doesn't|don't|does not|do not) serve\\b","For size, say it doesn't fit (not serve).","Para tamanho, diga it doesn't fit (e não serve)."],
+  ["\\b(these|those|the|my) (jeans|trousers|shoes|trainers|boots|shorts) (is|doesn't|isn't)\\b","Jeans, trousers and shoes are plural: these jeans are… / they don't fit.","Jeans, trousers e shoes são plural: these jeans are… / they don't fit."]],
+ prac:[
+  ["These trainers are too small. They don't ___ me.",["fit","suit","serve"],"grammar","Size → fit. — Tamanho → fit."],
+  ["Can I try ___? I want to see if they're comfortable.",["them on","on them","them in"],"grammar","try them on: the pronoun goes in the middle. — O pronome vai no meio."],
+  ["I don't want another one. I'd like a ___, please.",["refund","devolution","exchange"],"grammar","Money back → refund. — Dinheiro de volta → refund."],
+  ["Have you got this T-shirt ___ a large?",["in","on","of"],"grammar","Size → in: in a large, in a 39."],
+  ["She's wearing a ___ dress.",["beautiful long green","green long beautiful","long green beautiful"],"grammar","Opinion → size → colour. — Opinião → tamanho → cor."]],
+ cans:[["I can return or exchange clothes in a shop.","Eu sei trocar ou devolver roupa numa loja."],["I can use fit, suit and try them on.","Eu sei usar fit, suit e try them on."],["I can ask for a refund or another size.","Eu sei pedir o dinheiro de volta ou outro tamanho."]]};
 /* LUISA-33 a1-1 (Lesson 2/3) */
 INPUT2["a1-1"].l2.cans=["I can ask yes / no questions with be: Are you…? Is it…?","I can give short answers: Yes, I am. / No, I'm not.","I can talk about my family with his and her."];
 INPUT2["a1-1"].l3={who:"Teacher",name:"Mr Lee",
