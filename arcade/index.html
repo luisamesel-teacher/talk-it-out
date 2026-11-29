@@ -90,7 +90,7 @@ lsActDone() 15171-15173 · lsSit() 15174-15177 · lsConv() 15178-15178 · lsText
 lsExp() 15199-15207 · lsChecklist() 15208-15220 · lsEnd() 15221-16176 · lsK() 16177-16177 · lsD() 16178-16178 · lsCount() 16179-16179 · lsFinN() 16180-16180 · lsNextN() 16181-16181
 lsSoonN() 16182-16182 · lsSoonTx() 16183-16183 · lsL1Fin() 16184-16184 · lsL2Soon() 16185-16185 · lessonN() 16186-16186 · lesson2() 16187-16187 · lsSteps2() 16188-16195 · lsNuList() 16196-16196
 lsNu() 16197-16197 · lsProdCheck() 16198-16228 · lsProd() 16229-16236 · lsEnd2() 16237-16482 · DWN 16483-16501 · DWNL 16502-16502 · dwBox() 16503-16505 · dwIdx() 16506-16507
-USUK 16508-16536 · ukNotes() 16537-16541 · todoStrip() 16542-16547 · xLabels() 16548-19187 · dwHit() 19188-19188 · dwLine() 19189-19808 · start() 19809-19819
+USUK 16508-16536 · ukNotes() 16537-16541 · todoStrip() 16542-16547 · xLabels() 16548-19206 · dwHit() 19207-19207 · dwLine() 19208-19827 · start() 19828-19838
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17173,16 +17173,16 @@ INPUT2["b1-6"].l3={ who:"Neighbour",
  conv:[
   ["me", "Hi, Mrs Kelly! You can still **look after** Pepper this weekend, **can't you**?", "Oi, Sra. Kelly! A senhora ainda pode cuidar da Pepper neste fim de semana, né?"],
   ["them", "Of course! I love cats. When are you leaving?", "Claro! Eu adoro gatos. Quando você vai?"],
-  ["me", "On Friday morning. I can **drop** the keys **off** tonight.", "Na sexta de manhã. Posso deixar as chaves hoje à noite."],
+  ["me", "On Friday morning. I can **drop** the keys **off** tonight. **Let's** say eight o'clock, **shall we**?", "Na sexta de manhã. Posso deixar as chaves hoje à noite. Vamos combinar às oito, pode ser?"],
   ["them", "Great. She doesn't eat much, **does she**?", "Ótimo. Ela não come muito, né?"],
   ["me", "Not much. Just one small bowl in the morning. And please **throw away** the old food.", "Não muito. Só uma tigelinha de manhã. E, por favor, jogue fora a comida velha."],
   ["them", "No problem. Does she go out?", "Sem problema. Ela sai?"],
   ["me", "No, she has to stay in. She tried to **run away** last month!", "Não, ela tem que ficar dentro de casa. Ela tentou fugir mês passado!"],
-  ["them", "Oh dear. I'll be careful. Anything else?", "Nossa. Vou tomar cuidado. Mais alguma coisa?"],
+  ["them", "Oh dear. Nobody wants that again, **do they**? I'll be careful. Anything else?", "Nossa. Ninguém quer que isso aconteça de novo, né? Vou tomar cuidado. Mais alguma coisa?"],
   ["me", "The heating **comes on** at six. If it's too warm, just **turn it down**.", "O aquecimento liga às seis. Se estiver quente demais, é só abaixar."],
   ["them", "OK. You'll put it all on paper, **won't you**? My memory isn't great!", "Tá. Você vai pôr tudo num papel, né? Minha memória não é boa!"],
-  ["me", "Of course! I'll **write it down** and leave the note on the fridge.", "Claro! Vou anotar e deixar o bilhete na geladeira."],
-  ["them", "Lovely. Have a great trip!", "Que bom. Faça uma ótima viagem!"]],
+  ["me", "Of course! I'll **write it down** and leave the note on the fridge. I'm a bit too organised, **aren't I**?", "Claro! Vou anotar e deixar o bilhete na geladeira. Sou organizada demais, né?"],
+  ["them", "Ha ha, there's no such thing, **is there**? Have a great trip!", "Haha, isso não existe, né? Faça uma ótima viagem!"]],
  convQs:[
   ["What are they organising?", ["Care for a pet while its owner is away.", "A weekend trip for two neighbours.", "A new heating system for the flat."], "gist", "Mrs Kelly is going to look after Pepper."],
   ["Why must Pepper stay inside?", ["She escaped once, and her owner is worried.", "She is too old to go out.", "Mrs Kelly is allergic to cats."], "inference", "“She tried to run away last month!”"],
@@ -17306,6 +17306,25 @@ INPUT2["b1-7"].l3={ who:"Classmate",
   ["I can write a short paragraph with predictions.", "Eu sei escrever um parágrafo curto com previsões."],
   ["I can say how sure I am: will, be likely to, might, may.", "Eu sei dizer o quanto tenho certeza: will, be likely to, might, may."],
   ["I can compare things with -er, more and the -est.", "Eu sei comparar com -er, more e the -est."]]};
+/* ALU-b1-6-01 (29/11, equipe de apoio) · b1-6 Small talk, Lesson 3: tela "Tricky tags" (I'm → aren't I, Let's → shall we, imperativo → will you, there is → isn't there, never / nobody / nothing → tag positivo, everybody / nobody / someone → they, everything / that → it, these → they), 4 perguntas, 5 checagens */
+(function(){var D=INPUT2["b1-6"]&&INPUT2["b1-6"].l3;if(!D||D.nuX)return;
+ D.nuX=[{t:"Tricky tags: I'm…, Let's…, there is, nobody",ey:["New: tricky tags","Novo: tags especiais"],use:"Most tags follow the rule (same auxiliary, opposite polarity, a pronoun). These are the special ones. Learn them as blocks.",
+   pt:"Quase todas as tags seguem a regra (mesmo auxiliar, sinal trocado, pronome). Estas são as especiais: I'm → aren't I (nunca amn't I nem am not I); Let's → shall we; ordem (Close the door) → will you; there is → isn't there (there se repete, nada de it); never, nobody, nothing já deixam a frase negativa → tag positivo; everybody, nobody, someone viram they; everything, nothing, this, that viram it; these e those viram they.",
+   form:[["I'm → aren't I","I'm late, aren't I? · I'm not late, am I?"],["Let's → shall we","Let's get a coffee, shall we?"],["order → will you","Close the door, will you? · Don't forget, will you?"],["there → there","There's a bus at six, isn't there? · There aren't any seats, are there?"],["never → + tag","He never calls, does he? · Nothing happened, did it?"],["nobody → they","Everybody loves her, don't they? · Nobody called, did they? · Someone called, didn't they?"],["that → it","Everything's ready, isn't it? · That was fun, wasn't it?"],["these → they","These are yours, aren't they?"]],
+   ex:["I'm in the right place, aren't I?","Let's take the stairs, shall we?","Nobody uses this printer, do they?"],bad:["Nobody called, didn't he?","Nobody called, did they?"]}];
+ D.checks.push(
+  ["\\bam'?n'?t\\s+i\\s*\\?|\\bam\\s+not\\s+i\\s*\\?","I'm … → aren't I? (not amn't I or am not I).","I'm … → aren't I? (e não amn't I nem am not I)."],
+  ["\\blet'?s\\b[^?]*,\\s*(don'?t|do|won'?t|will|let'?s?)\\s+(we|us)\\s*\\?","Let's … → shall we? Let's go, shall we?","Let's … → shall we? Let's go, shall we?"],
+  ["\\bthere\\s*('s|is|are|was|were)\\b[^?]*,\\s*(isn'?t|aren'?t|wasn'?t|weren'?t|is|are|was|were)\\s+(it|they)\\s*\\?","There is … → isn't there? The tag repeats there.","There is … → isn't there? A tag repete o there."],
+  ["\\b(nobody|no one|somebody|someone|everybody|everyone|anybody|anyone)\\b[^?]*,\\s*\\w+\\s+(he|she)\\s*\\?","Nobody / everybody / someone → they in the tag: Nobody called, did they?","Nobody / everybody / someone → they na tag: Nobody called, did they?"],
+  ["\\b(never|nobody|no one|nothing)\\b[^?,]*,\\s*\\w+n'?t\\s+\\w+\\s*\\?","Never, nobody and nothing make the sentence negative → positive tag: He never calls, does he?","Never, nobody e nothing já deixam a frase negativa → tag positivo: He never calls, does he?"]);
+ D.prac.push(
+  ["I'm in the right room for the meeting, ___?",["aren't I","am not I","amn't I"],"grammar","I'm → aren't I? — Com I'm, a tag é aren't I."],
+  ["Let's take a short break, ___?",["shall we","don't we","let's we"],"grammar","Let's → shall we? — Com Let's, a tag é shall we."],
+  ["There's a bus at six, ___?",["isn't there","isn't it","is there"],"grammar","There is → isn't there? (the tag repeats there)."],
+  ["Nobody called while I was out, ___?",["did they","didn't they","didn't he"],"grammar","Nobody = negative → positive tag, and nobody → they."]);
+ D.cans.push(["I can use the special tags: aren't I, shall we, isn't there, did they.","Eu sei usar as tags especiais: aren't I, shall we, isn't there, did they."]);
+})();
 /* LUISA-33 (29/11) · b2-1: Lesson 2 (a prima Julia e a bolsa em Kyoto — future continuous/perfect e relativas) + Lesson 3 (Use it: perfil do professor da banda infantil para o boletim — relativas e preposições) */
 INPUT2["b2-1"].l2={ who:"Cousin",
  name:"Julia",
