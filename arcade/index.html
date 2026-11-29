@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17142 · dwHit() 17143-17143
-dwLine() 17144-17489 · start() 17490-17500
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17188 · dwHit() 17189-17189
+dwLine() 17190-17535 · start() 17536-17546
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17140,6 +17140,52 @@ INPUT2["tr-tickets"].l2={ who:"Ticket office",
   ["I can buy a bus or train ticket.", "Eu sei comprar passagem de ônibus ou de trem."],
   ["I can ask How much is / are…?", "Eu sei perguntar How much is / are…?"],
   ["I can ask Can I pay by card?", "Eu sei perguntar Can I pay by card?"]]};
+/* LUISA-33 (29/11) · tr-coffee: Lesson 2 opcional — café da manhã na padaria; Do you have any…? That's all */
+INPUT2["tr-coffee"].l2={ who:"Shop assistant",
+ name:"Lily",
+ sit:{"t": "Breakfast at a bakery", "en": "It's your first morning in a new city. You go to a bakery for breakfast.", "pt": "É sua primeira manhã numa cidade nova. Você vai a uma padaria tomar café da manhã."},
+ warm:[
+  ["Lesson 1: Ana's coffee is…", ["a large latte.", "a small tea.", "an iced coffee."], "recall", "“Can I get a large latte, please?”"],
+  ["“Is that for here or ___ go?”", ["to", "for", "on"], "recall", "For here or to go? — Para comer aqui ou para viagem?"],
+  ["“Do you have ___ cookies?”", ["any", "a", "one"], "recall", "Do you have any…? — Vocês têm…?"],
+  ["Ana finishes her order: “___”", ["That's all.", "That's everything me.", "Finish."], "recall", "That's all = é só isso."]],
+ conv:[
+  ["them", "Good morning! What **can I get** you?", "Bom dia! O que vai querer?"],
+  ["me", "Morning! **Can I get** two croissants, please?", "Bom dia! Pode me ver dois croissants, por favor?"],
+  ["them", "Sure. Anything to drink?", "Claro. Algo para beber?"],
+  ["me", "Yes, **I'd like** a small orange juice.", "Sim, eu queria um suco de laranja pequeno."],
+  ["them", "Sorry, **we don't have** orange juice today. **We have** apple juice.", "Desculpe, hoje não temos suco de laranja. Temos suco de maçã."],
+  ["me", "OK, apple juice, then. **Do you have any** sandwiches?", "Tá, suco de maçã, então. Vocês têm sanduíches?"],
+  ["them", "Yes, cheese or chicken.", "Temos, de queijo ou de frango."],
+  ["me", "One cheese sandwich, please. **That's all**.", "Um de queijo, por favor. É só isso."],
+  ["them", "**For here or to go**?", "Para comer aqui ou para viagem?"],
+  ["me", "**For here**. I'm not in a hurry today!", "Para comer aqui. Hoje não estou com pressa!"],
+  ["them", "Lovely. That's £9.80.", "Ótimo. Dá £9,80."],
+  ["me", "**Here you go**. Thank you!", "Aqui está. Obrigado!"]],
+ convQs:[
+  ["What is the customer doing?", ["Buying the first meal of the day.", "Making juice at home.", "Selling sandwiches."], "gist", "Breakfast at a bakery — café da manhã na padaria."],
+  ["“I'm not in a hurry today” means…", ["I have time to sit and eat.", "I'm late for work.", "I want my food very fast."], "paraphrase", "Not in a hurry = sem pressa. Por isso: for here."],
+  ["The customer drinks orange juice.", ["False", "True", "The text doesn't say"], "tfng", "They don't have orange juice, so it's apple juice. — Não tem laranja; fica maçã."]],
+ nuT:"Do you have any…? · That's all",
+ nuLabel:"Same words, new place",
+ prod:[
+  ["Order a drink (Can I get… / I'd like…)", "Peça uma bebida (Can I get… / I'd like…)", "Can I get a medium hot chocolate, please?"],
+  ["Ask about food (Do you have any…?)", "Pergunte sobre comida (Do you have any…?)", "Do you have any cheese bread?"],
+  ["Finish your order (For here / To go + That's all)", "Termine o pedido (For here / To go + That's all)", "To go, please. That's all, thanks."]],
+ checks:[
+  ["^\\s*have (?!you\\b)(any |some )?\\w+[^?]*\\?", "Ask with Do you have…? (not Have…?)", "Pergunte com Do you have…? (e não Have…?)"],
+  ["\\b(latte|coffee|cappuccino|tea|juice|chocolate) (big|small|medium|large)\\b", "Size first: a large latte (not a latte large).", "Tamanho antes: a large latte (e não a latte large)."],
+  ["\\bcan i get to\\b|\\bcan i to\\b", "Can I get + thing, no to: Can I get a tea?", "Can I get + coisa, sem to: Can I get a tea?"]],
+ prac:[
+  ["Can I ___ a medium cappuccino, please?", ["get", "to get", "getting"], "grammar", "Can I get + coisa."],
+  ["Do you have ___ muffins?", ["any", "a", "one"], "grammar", "Do you have any…?"],
+  ["I'd like a ___.", ["small tea", "tea small", "small a tea"], "grammar", "Size first: a small tea. — Tamanho antes."],
+  ["A: Anything else? B: No, that's ___, thanks.", ["all", "everything", "finish"], "grammar", "That's all = é só isso."],
+  ["A: For here or to go? B: ___, please. My train is in five minutes.", ["To go", "For here", "To here"], "grammar", "Pressa → to go (para viagem)."]],
+ cans:[
+  ["I can order breakfast in a café or bakery.", "Eu sei pedir café da manhã numa cafeteria ou padaria."],
+  ["I can ask Do you have any…?", "Eu sei perguntar Do you have any…?"],
+  ["I can say for here or to go.", "Eu sei dizer para comer aqui ou para viagem."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
