@@ -83,7 +83,7 @@ lsSit() 14047-14050 · lsConv() 14051-14051 · lsText() 14052-14054 · LSTYPE 14
 lsChecklist() 14081-14093 · lsEnd() 14094-14894 · lsK() 14895-14895 · lsD() 14896-14896 · lsCount() 14897-14897 · lsFinN() 14898-14898 · lsNextN() 14899-14899 · lsSoonN() 14900-14900
 lsSoonTx() 14901-14901 · lsL1Fin() 14902-14902 · lsL2Soon() 14903-14903 · lessonN() 14904-14904 · lesson2() 14905-14905 · lsSteps2() 14906-14913 · lsNuList() 14914-14914 · lsNu() 14915-14915
 lsProdCheck() 14916-14946 · lsProd() 14947-14954 · lsEnd2() 14955-15200 · DWN 15201-15219 · DWNL 15220-15220 · dwBox() 15221-15223 · dwIdx() 15224-15225 · USUK 15226-15254
-ukNotes() 15255-15255 · dwHit() 15256-15256 · dwLine() 15257-15602 · start() 15603-15620
+ukNotes() 15255-15259 · todoStrip() 15260-15265 · xLabels() 15266-15272 · dwHit() 15273-15273 · dwLine() 15274-15619 · start() 15620-15637
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -15253,6 +15253,23 @@ var USUK={
  "c1-6":[{pt:/softening/i,en:"\"Quite good\" is a trap: in the UK it often means only \"fairly good\", but in the US it means \"very good\". British understatement goes further: \"not bad\" can be real praise, and \"with respect\" usually comes before a strong disagreement.",ptx:"\"Quite good\" é uma pegadinha: no Reino Unido costuma significar só \"razoável\"; nos EUA, \"muito bom\". O britânico ainda subestima: \"not bad\" pode ser um elogio de verdade, e \"with respect\" costuma vir antes de uma discordância forte."}]
 };
 function ukNotes(id,p){var L=USUK[id]||[],g=GR[id];if(!g||!p)return [];return L.filter(function(n){for(var i=0;i<g.pts.length;i++)if(n.pt.test(g.pts[i].t))return g.pts[i]===p;return g.pts[0]===p}).map(function(n){return {k:"uk",en:n.en,ptx:n.ptx}})}
+/* Luisa (29/11): home mais compacta — "Your last lesson", "Homework", "Rematch" e "Expression review" viram uma faixa de atalhos baixos (sem espaço vazio); cards das aulas extras com o tema de gramática em até 2 linhas; imagem para as aulas extras que não tinham. */
+(function(){var C=["#7a2e1f","#1d4e89","#2f6b3a","#5c2a6e","#8a5a12","#0f5f6b","#6b1f3f","#3a4a8c"];
+ X.forEach(function(m,i){if(typeof ART==="undefined"||ART[m.id])return;var e=String(m.pic||PIC[m.id]||"").match(/\p{Extended_Pictographic}️?/gu)||[];if(!e.length)return;
+  var c=C[i%C.length];ART[m.id]='<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+String(m.t).replace(/[<>"&]/g,"")+'"><rect width="400" height="200" fill="'+c+'"/><circle cx="330" cy="40" r="60" fill="#fff" opacity=".08"/><text x="150" y="135" font-size="96" text-anchor="middle">'+e[0]+'</text>'+(e[1]?'<text x="285" y="150" font-size="62" text-anchor="middle">'+e[1]+'</text>':'')+'</svg>'})})();
+function todoStrip(){var a=document.getElementById("app");if(!a)return;
+ var cs=[].filter.call(a.querySelectorAll(".card.act.notch"),function(c){var l=c.querySelector(".label");return l&&c.querySelector("h3")&&/^(📋|📚|⚔️|🔁)/.test(l.textContent.trim())});if(!cs.length)return;
+ var box=h("div",{class:"todostrip",role:"group","aria-label":"For today"});cs[0].parentNode.insertBefore(box,cs[0]);
+ cs.forEach(function(c){var l=c.querySelector(".label").textContent.trim(),ic=l.split(" ")[0],p=c.querySelector("p");
+  box.appendChild(h("button",{type:"button",class:"todo",title:p?p.textContent:"",onclick:function(){c.click()}},h("span",{class:"todo-ic","aria-hidden":"true"},ic),
+   h("span",{class:"todo-tx"},h("b",null,l.slice(ic.length).trim()),h("span",null,c.querySelector("h3").textContent)),h("span",{class:"todo-go","aria-hidden":"true"},"▸")));c.hidden=true})}
+function xLabels(){[].forEach.call(document.querySelectorAll("#app .xgrid .themed .label"),function(l){if(!l.title)l.title=l.textContent.trim()})}
+(function(){var hm=home;home=function(){var r=hm.apply(this,arguments);if(!window.ONLY_GAMES){try{todoStrip();xLabels()}catch(e){}}return r}})();
+(function(){try{var st=document.createElement("style");st.textContent=".todostrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 18px}"+
+ ".todo{display:flex;align-items:center;gap:10px;min-height:0;padding:10px 14px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
+ ".todo:hover,.todo:focus-visible{border-color:var(--brand)}.todo-ic{font-size:22px;line-height:1}.todo-tx{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}"+
+ ".todo-tx b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.todo-tx span{font-weight:800;font-size:15px}.todo-go{opacity:.55;font-size:14px}"+
+ ".xgrid .themed .label{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}";document.head.appendChild(st)}catch(e){}})();
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
