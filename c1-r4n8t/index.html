@@ -3304,7 +3304,8 @@ function gCount(n,ui,first){
   var my=tok,el=h("div",{class:"gcount"},String(n));
   var gbx=h("div",{class:"gbox center"},h("p",{class:"label"},first?"Get ready!":"Back to the game…"),el);gOverlay(gbx);
   /* centre the countdown on the game itself, not on the window */
-  try{var st=ui&&ui.stage,r=st&&st.getBoundingClientRect();if(r&&r.height>120&&r.bottom>0&&r.top<innerHeight){var cy=Math.max(80,Math.min(innerHeight-80,(Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2)),cxp=r.left+r.width/2;gbx.style.cssText+=";position:fixed;margin:0;left:"+cxp+"px;top:"+cy+"px;transform:translate(-50%,-50%)"}}catch(e){}
+  try{if(innerWidth<600&&ui)gFocus(ui,false)}catch(e){}
+  try{var st=ui&&ui.stage,r=st&&st.getBoundingClientRect();if(r&&r.height>120&&r.bottom>0&&r.top<innerHeight){var cy=Math.max(80,Math.min(innerHeight-80,(Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2)),cxp=r.left+r.width/2;gbx.style.cssText+=";position:fixed;margin:0;left:"+cxp+"px;top:"+cy+"px;transform:translate(-50%,-50%)";var bh=gbx.getBoundingClientRect().height,lo=bh/2+12,hi=innerHeight-bh/2-12;gbx.style.top=(hi<lo?innerHeight/2:Math.max(lo,Math.min(hi,cy)))+"px";if(innerWidth<600)gbx.style.left=(innerWidth/2)+"px"}}catch(e){}
   var iv=setInterval(function(){
     if(my!==tok||!GP.ov){clearInterval(iv);return}
     n--;
@@ -3504,7 +3505,7 @@ function wpool(m){
   /* 27/11 (Luisa): levels 1-4 = tap/click to lock the angle, then move sideways (mouse, cursor or finger) to set the power, tap/click again (or let go) to shoot. Impossible = the old slingshot: pull back from the white ball, angle and distance at the same time. */
   var shotBtn=h("button",{class:"btn shoot","aria-label":IMP?"Shoot":"Lock the aim"},IMP?"🎱 SHOOT":"🔒 LOCK AIM"),reBtn=h("button",{class:"btn ghost reaim",hidden:true,"aria-label":"Choose the angle again"},"↩ Aim again");
   function setPow(v){pow=Math.max(.12,Math.min(1,v));pmeter.style.width=Math.round(pow*100)+"%";pmeter.parentNode.className=pow>.8?"hot":""}
-  function ctl(){if(IMP){shotBtn.textContent="🎱 SHOOT";return}var p=phase==="power";shotBtn.textContent=p?"🎱 SHOOT":"🔒 LOCK AIM";shotBtn.setAttribute("aria-label",p?"Shoot":"Lock the aim");reBtn.hidden=!p;hintEl.textContent=p?"💪 Angle locked. Move sideways to choose the power (→ stronger, ← softer), then tap or click to shoot.":"🎯 Touch the table where you want to aim (drag to adjust, ⟲ ⟳ fine-tune). Then tap or click again to lock the angle."}
+  function ctl(){if(IMP){shotBtn.textContent="🎱 SHOOT";return}var p=phase==="power";shotBtn.textContent=p?"🎱 SHOOT":"🔒 LOCK AIM";shotBtn.setAttribute("aria-label",p?"Shoot":"Lock the aim");reBtn.hidden=!p;hintEl.textContent=p?(TOUCH?"💪 Angle locked. Now put your finger on the table and drag it away from the white ball: close to the ball = soft, far = strong. Let go to shoot.":"💪 Angle locked. Move sideways to choose the power (→ stronger, ← softer), then tap or click to shoot."):"🎯 Touch the table where you want to aim (drag to adjust, ⟲ ⟳ fine-tune). Then tap or click again to lock the angle."}
   function lockAim(x){if(phase!=="aim"||GP.on)return;phase="power";aimPt=aimPt||null;px0=x==null?null:x;setPow(.12);ctl()}
   function reAim(){if(phase!=="power")return;phase="aim";px0=null;pDown=false;pmeter.style.width="0%";ctl()}
   function holdTurn(d){var b=h("button",{class:"btn ghost aimbtn","aria-label":d<0?"Turn left":"Turn right"},d<0?"⟲":"⟳"),iv=null;
@@ -3526,16 +3527,19 @@ function wpool(m){
         ok2=cxp>X0+40&&cxp<X1-40&&cyp>Y0+40&&cyp<Y1-40&&pk.every(function(q2){return Math.hypot(cxp-q2[0],cyp-q2[1])>80})}while(!ok2&&tries2<60);
       if(ok2){cue.x=cxp;cue.y=cyp;cue.vx=cue.vy=0}}
     wb={x:x,y:y,vx:0,vy:0,on:true,it:it};tries=0;if(lvl>=4)deal();ang=Math.atan2(wb.y-cue.y,wb.x-cue.x);score()}
-  function shoot(){if((phase!=="aim"&&phase!=="power")||GP.on)return;pmeter.style.width="0%";px0=null;pDown=false;var v=.25+pow*1.35;cue.vx=Math.cos(ang)*v;cue.vy=Math.sin(ang)*v;phase="roll";tries++;score()}
+  function shoot(){if((phase!=="aim"&&phase!=="power")||GP.on)return;pmeter.style.width="0%";px0=null;pDown=false;fing=null;var v=.25+pow*1.35;cue.vx=Math.cos(ang)*v;cue.vy=Math.sin(ang)*v;phase="roll";tries++;score()}
   function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
   var aimPt=null;function aimTo(p){var dx=p.x-cue.x,dy=p.y-cue.y;if(Math.hypot(dx,dy)>6){ang=Math.atan2(dy,dx);aimPt=p}}
   function powFrom(cx0){if(px0==null)px0=cx0-.12*260;setPow((cx0-px0)/260)}
+  /* 29/11 (Luisa): on a phone the power is the distance between the finger and the white ball (near = soft, far = strong); let go to shoot */
+  var TOUCH=false;try{TOUCH=matchMedia("(pointer:coarse)").matches}catch(_){}
+  function powDist(p){setPow((Math.hypot(p.x-cue.x,p.y-cue.y)-R)/260);fing=p}var fing=null;
   cv.addEventListener("pointerdown",function(e){if(GP.on)return;var p=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}
     if(IMP){if(phase!=="aim")return;drag=p;return}
-    if(phase==="aim"){drag=p;aimTo(p)}else if(phase==="power"){pDown=true;if(px0==null)px0=e.clientX-pow*260}});
+    if(phase==="aim"){drag=p;aimTo(p)}else if(phase==="power"){pDown=true;if(e.pointerType!=="mouse"){TOUCH=true;ctl();powDist(p)}else if(px0==null)px0=e.clientX-pow*260}});
   cv.addEventListener("pointermove",function(e){
     if(IMP){if(!drag||phase!=="aim")return;var p=pos(e),dx=cue.x-p.x,dy=cue.y-p.y,d=Math.hypot(dx,dy);if(d>8){ang=Math.atan2(dy,dx);aimPt=null;setPow(d/170)}return}
-    if(phase==="aim"&&drag)aimTo(pos(e));else if(phase==="power")powFrom(e.clientX)});
+    if(phase==="aim"&&drag)aimTo(pos(e));else if(phase==="power"){if(e.pointerType!=="mouse"){if(pDown)powDist(pos(e))}else powFrom(e.clientX)}});
   var winMove=function(e){if(my!==tok){window.removeEventListener("pointermove",winMove);return}if(!IMP&&phase==="power"&&e.pointerType==="mouse"&&e.target!==cv)powFrom(e.clientX)};window.addEventListener("pointermove",winMove);
   cv.addEventListener("pointerup",function(e){
     if(IMP){if(!drag)return;var p=pos(e),moved=Math.hypot(p.x-drag.x,p.y-drag.y);drag=null;if(moved>14&&phase==="aim")shoot();return}
@@ -3635,7 +3639,9 @@ function wpool(m){
         var ex=wb.x+P2.nx*L2,ey=wb.y+P2.ny*L2;cx.fillStyle="#ffd166";cx.beginPath();cx.moveTo(ex+P2.nx*12,ey+P2.ny*12);cx.lineTo(ex-P2.ny*8,ey+P2.nx*8);cx.lineTo(ex+P2.ny*8,ey-P2.nx*8);cx.fill();
         cx.strokeStyle="rgba(255,255,255,.35)";cx.setLineDash([4,6]);cx.beginPath();cx.moveTo(P2.cx1,P2.cy1);cx.lineTo(P2.cx1+P2.tx*70,P2.cy1+P2.ty*70);cx.stroke();cx.setLineDash([]);
         if(lvl<=3&&P2.pocket>=0){var pp=pk[P2.pocket];cx.strokeStyle="#ffd166";cx.lineWidth=4;cx.beginPath();cx.arc(pp[0],pp[1],25,0,7);cx.stroke()}}
-      var back=24+pow*60;drawCue(cue.x,cue.y,ang,R+back*.3)}
+      var back=24+pow*60;drawCue(cue.x,cue.y,ang,R+back*(phase==="power"?.9:.3));
+      if(phase==="power"&&pDown&&fing){var fd=Math.hypot(fing.x-cue.x,fing.y-cue.y);cx.strokeStyle=pow>.8?"rgba(255,120,120,.85)":"rgba(255,209,102,.85)";cx.lineWidth=3;cx.setLineDash([6,6]);cx.beginPath();cx.arc(cue.x,cue.y,Math.max(R+4,fd),0,7);cx.stroke();cx.setLineDash([]);
+        cx.font="800 16px system-ui, sans-serif";cx.fillStyle="#fffdf4";cx.textAlign="center";cx.fillText(Math.round(pow*100)+"%",fing.x,fing.y-34);cx.textAlign="start"}}
     if(wb&&wb.on){ball(wb.x,wb.y,"#ffc43d","#c98a00",true);
       cx.font="800 17px system-ui, sans-serif";var tw=cx.measureText(wb.it.w).width+20,tx=Math.max(4,Math.min(W-tw-4,wb.x-tw/2)),ty=wb.y-R-38,below=ty<Y0-6;if(below)ty=wb.y+R+10;
       cx.save();cx.shadowColor="rgba(0,0,0,.4)";cx.shadowBlur=8;cx.shadowOffsetY=3;rr(tx,ty,tw,28,9);cx.fillStyle="#fffdf4";cx.fill();cx.restore();
@@ -6560,13 +6566,21 @@ function wcross(m){
     if(txt&&t-txt.t<1200){cx.globalAlpha=1-(t-txt.t)/1200;cx.font="900 24px system-ui";cx.lineWidth=5;cx.strokeStyle="#12152e";cx.strokeText(txt.s,W/2,H-30);cx.fillStyle=txt.c;cx.fillText(txt.s,W/2,H-30);cx.globalAlpha=1}
     raf=requestAnimationFrame(frame)}
   keyh=function(e){var K={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(K){e.preventDefault();mv(K[0],K[1])}};window.addEventListener("keydown",keyh);
-  cv.addEventListener("pointerdown",function(e){e.preventDefault();var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,wx=(px+.5)*CW,wy=rowY(py);
-    if(Math.abs(y-wy)>Math.abs(x-wx))mv(0,y<wy?-1:1);else mv(x<wx?-1:1,0)});
+  /* phone: drag/swipe the finger and the walker follows that direction (one step every ~28px); a plain tap steps towards the tap */
+  cv.style.touchAction="none";var sw=null;
+  cv.addEventListener("pointerdown",function(e){e.preventDefault();sw={id:e.pointerId,x:e.clientX,y:e.clientY,n:0};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+  cv.addEventListener("pointermove",function(e){if(!sw||sw.id!==e.pointerId)return;e.preventDefault();var dx=e.clientX-sw.x,dy=e.clientY-sw.y,st=28;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<st)return;if(Math.abs(dx)>Math.abs(dy))mv(dx<0?-1:1,0);else mv(0,dy<0?-1:1);sw.x=e.clientX;sw.y=e.clientY;sw.n++});
+  function swEnd(e){if(!sw||sw.id!==e.pointerId)return;var s=sw;sw=null;if(s.n||e.type==="pointercancel")return;var dx=e.clientX-s.x,dy=e.clientY-s.y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))>=12){if(Math.abs(dx)>Math.abs(dy))mv(dx<0?-1:1,0);else mv(0,dy<0?-1:1);return}
+    var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,wx=(px+.5)*CW,wy=rowY(py);
+    if(Math.abs(y-wy)>Math.abs(x-wx))mv(0,y<wy?-1:1);else mv(x<wx?-1:1,0)}
+  cv.addEventListener("pointerup",swEnd);cv.addEventListener("pointercancel",swEnd);
   score();raf=requestAnimationFrame(frame);ui.ready(function(){if(my===tok)round()});
 }
 GAMES.cross=wcross;GICONS.cross="🚦";GLIST.push("cross");
 HOW.cross=function(l){return [["🚶","Move with the arrows (or tap where you want to go)."],["🚗","Don't let the cars hit you!"],["🚪","At the top, walk into the door with the word that fills the gap."],["❤️","A car or a wrong door costs a heart. Get through 6 doors to win."]]};
-COACH.cross=[[".dtask","Read the sentence. Which word fills the gap?"],[".court.crossc","Cross the road. Watch the cars!"],[".crossctl","Use these buttons or the arrow keys. Walk into the right door at the top."]];
+COACH.cross=[[".dtask","Read the sentence. Which word fills the gap?"],[".court.crossc","Cross the road. Watch the cars!"],[".crossctl","Swipe on the road (or use these buttons / the arrow keys). Walk into the right door at the top."]];
 Object.assign(T.en,{cross:"Cross the road",crossD:"Cross the busy road and walk into the door with the right word."});
 Object.assign(T.pt,{cross:"Cross the road",crossD:"Atravesse a rua movimentada e entre na porta com a palavra certa."});
 (function(){var hg=hasGame;hasGame=function(m,k){if((k==="darts"||k==="cross")&&m.games)return m.games.indexOf(k)>=0;if(k==="darts")return !m.rev&&(dartSents(m).length>=3||dartGaps(m).length>=6);if(k==="cross")return !m.rev&&crossGaps(m).length>=6;return hg(m,k)}})();
