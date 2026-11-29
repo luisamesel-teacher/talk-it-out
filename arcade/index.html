@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17570 · dwHit() 17571-17571
-dwLine() 17572-17917 · start() 17918-17928
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17602 · dwHit() 17603-17603
+dwLine() 17604-17949 · start() 17950-17960
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17568,6 +17568,38 @@ INPUT2["money"]={who:"Bank clerk",name:"Mr Diaz",grN:2,
   ["Why is the menu price not the real price?",["You also have to add extra money for tax and the waiter.","The restaurants change the menu every day.","You pay in cash, not by card."],"inference","You pay tax and a tip too."],
   ["The writer has already seen a show on Broadway.",["False","True","The text doesn't say"],"tfng","“I can't afford a show on Broadway yet.”"],
   ["How did the writer feel after borrowing from the roommate?",["Uncomfortable until the money went back.","Happy to have extra money.","Angry with the roommate."],"feeling","“I felt bad until I paid her back.”"]]};
+/* LUISA-29/30 (29/11) · aula extra tech: B1 — celular que não liga, assistente Aoife em Dublin; blog de segurança do celular; 5+5 perguntas */
+INPUT2["tech"]={who:"Shop assistant",name:"Aoife",grN:2,
+ conv:[
+  ["them","Hi there. What's the problem with your phone?","Oi. Qual é o problema com o seu celular?"],
+  ["me","It **won't turn on**, and the screen **is cracked**.","Ele não liga, e a tela está trincada."],
+  ["them","Oh dear. When did it **stop working**?","Puxa. Quando ele parou de funcionar?"],
+  ["me","Yesterday. I **was running** for the bus when I **dropped** it.","Ontem. Eu estava correndo para pegar o ônibus quando deixei cair."],
+  ["them","That happens a lot! Is the battery charged?","Isso acontece muito! A bateria está carregada?"],
+  ["me","I think so. I **charged** it last night, but now it's completely **dead**.","Acho que sim. Carreguei ontem à noite, mas agora está totalmente descarregado."],
+  ["them","OK. Have you **backed up** your photos?","Certo. Você fez backup das suas fotos?"],
+  ["me","Yes, luckily. They're saved in the cloud. I **set it up** last month.","Sim, por sorte. Estão salvas na nuvem. Configurei isso mês passado."],
+  ["them","Good. **How long will it take to fix**? Probably two or three days. We need to order a new screen.","Ótimo. Quanto tempo leva para consertar? Provavelmente dois ou três dias. Precisamos encomendar uma tela nova."],
+  ["me","Three days without a phone! How will I **log in** to my bank app?","Três dias sem celular! Como vou entrar no app do banco?"],
+  ["them","You can use a computer. **It's easy to** do on the bank's website.","Você pode usar um computador. É fácil fazer pelo site do banco."],
+  ["me","True. And should I change my passwords? I'm a bit worried.","Verdade. E devo mudar minhas senhas? Estou um pouco preocupado."],
+  ["them","Only if you think someone saw them. But **it's important to** use a strong password – not your birthday!","Só se você achar que alguém viu. Mas é importante usar uma senha forte – não seu aniversário!"],
+  ["me","Ha ha, OK. I'll **write** the code **down** for you so you can test it.","Haha, tá. Vou anotar o código para você poder testar."]],
+ convQs:[
+  ["What is the conversation mainly about?",["Getting a damaged phone repaired.","Buying a new bank card.","Opening an account in the cloud."],"gist","The phone fell, and the shop will fix it."],
+  ["How did the phone get damaged?",["The customer let it fall while hurrying.","The battery was charged for too long.","Someone stole the password."],"paraphrase","“I was running for the bus when I dropped it.”"],
+  ["Why isn't the customer worried about the photos?",["Copies of them are kept online.","There were no photos on the phone.","Aoife can save them in the shop."],"inference","They're saved in the cloud (backup)."],
+  ["How does the customer feel about three days without a phone?",["Not happy – it seems a long time.","Excited to have three days off.","Angry because the shop can't fix it."],"feeling","“Three days without a phone!” shows surprise and some worry."],
+  ["The customer will get a completely new phone.",["False","True","The text doesn't say"],"tfng","Only the screen is new: “We need to order a new screen.”"]],
+ text:{genre:"Tech blog",title:"🔐 Five habits that keep your phone safe",
+  body:"Most people **set up** a new phone in ten minutes and never think about safety again. That's a mistake. Here are five easy habits. One: use a strong password. A long sentence like 'mybluebikeisfast' is much safer than your birthday. Two: **update** your apps. Updates often fix problems that hackers use. Three: **back up** your photos every week. If your phone **is stolen** or **stops working**, you won't lose your memories. Four: don't **click on** strange links, even when the message looks like it's from your bank. Five: **log out** of your accounts when you use a shared computer. **It's not difficult to** protect yourself – it just takes a few minutes a month.",
+  pt:"A maioria das pessoas configura um celular novo em dez minutos e nunca mais pensa em segurança. Isso é um erro. Aqui vão cinco hábitos fáceis. Um: use uma senha forte. Uma frase longa como 'mybluebikeisfast' é muito mais segura que seu aniversário. Dois: atualize seus aplicativos. As atualizações muitas vezes corrigem falhas que os hackers usam. Três: faça backup das fotos toda semana. Se o celular for roubado ou parar de funcionar, você não perde suas lembranças. Quatro: não clique em links estranhos, mesmo quando a mensagem parece ser do seu banco. Cinco: saia das suas contas quando usar um computador compartilhado. Não é difícil se proteger – leva só alguns minutos por mês."},
+ textQs:[
+  ["What is the writer's main purpose?",["To give simple advice about protecting your information.","To sell a new kind of phone.","To explain how hackers work."],"gist","Five easy habits for safety."],
+  ["According to the text, why are updates useful?",["They close the gaps that criminals can use.","They back up your photos every week.","They delete strange links."],"paraphrase","“Updates often fix problems that hackers use.”"],
+  ["Why does the writer mention messages that look like they're from your bank?",["Dangerous links can look very real.","Banks often send strange links on purpose.","You should log out of your bank."],"inference","Even a 'bank' message can be a trick."],
+  ["“Log out” means…",["leave your account so the next person can't use it.","turn the computer off.","write your password down."],"vocab","log out = sair da conta (o contrário de log in)."],
+  ["How does the writer feel about phone safety?",["Sure that it's easy if you build good habits.","Worried that hackers always win.","Bored by passwords and updates."],"feeling","“It's not difficult to protect yourself.”"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
