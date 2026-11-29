@@ -3491,7 +3491,7 @@ function miss(m,k,q,got,right,why){
 var ALL_LV=true;
 function maxLv(m,k){return (window.ONLY_GAMES||ALL_LV)&&k!=="zap"?5:S.lv[m.id+":"+k]||1}
 function lvOf(m,k){var mx=maxLv(m,k),p=(S.pick||{})[m.id+":"+k];return k==="zap"?mx:Math.min(p||((window.ONLY_GAMES||ALL_LV)?(S.lv[m.id+":"+k]||1):mx),mx)}
-function bkItem(str){var a=str.split("|"),gap=a[0].indexOf("___")>=0;return {q:a[0],opts:shuffle(a.slice(1)),ans:a[1],fix:gap?a[0].replace("___",a[1]):a[1],bad:gap?a[0].replace("___",a[2]):""}}
+function bkItem(str){var a=str.split("|"),gap=a[0].indexOf("___")>=0,fill=function(w){return a[0].replace("___",w).replace(/ ('(?:m|s|re|ve|d|ll)\b)/g,"$1")};return {q:a[0],opts:shuffle(a.slice(1)),ans:a[1],fix:gap?fill(a[1]):a[1],bad:gap?fill(a[2]):""}}
 function qKey(it){return it.q+"|"+it.ans}
 function qFresh(m,k,list){var seen=(S.qSeen||{})[m.id+":"+k]||[];var nw=list.filter(function(it){return seen.indexOf(qKey(it))<0}),old=list.filter(function(it){return seen.indexOf(qKey(it))>=0});old.sort(function(a,b){return seen.indexOf(qKey(a))-seen.indexOf(qKey(b))});return nw.concat(old)}
 function qMark(it){if(!cur||!cur.m||!cur.k||!it)return;S.qSeen=S.qSeen||{};var key=cur.m+":"+cur.k,l=S.qSeen[key]||[],q=qKey(it),i=l.indexOf(q);if(i>=0)l.splice(i,1);l.push(q);S.qSeen[key]=l.slice(-120);save()}
@@ -14636,7 +14636,7 @@ function lsGr(m,s,b){var p=s.p,A1=supMode(m)!=="en",form=h("dl",{class:"lsn-form
   var bad=p.bad?(Array.isArray(p.bad[0])?p.bad:[p.bad]):[],bd=h("div",{class:"lsn-bad"});
   bad.forEach(function(x){bd.appendChild(h("div",null,h("s",null,"✗ "+x[0]),h("b",null,"✓ "+x[1])))});
   b.appendChild(h("div",{class:"lsn-card glow"},h("span",{class:"lsn-eyebrow"},"📘 Grammar"),h("h2",{class:"lsn-h"},p.t),
-    h("p",{class:"lsn-p"},p.use),A1&&p.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+p.pt):null,(p.form||[]).length?form:null,
+    h("p",{class:"lsn-p"},lsTgt(p.use||"")),A1&&p.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+p.pt):null,(p.form||[]).length?form:null,
     p.ex&&p.ex.length?h("ul",{class:"lsn-ex"},p.ex.slice(0,3).map(function(x){return h("li",null,x)})):null,bad.length?bd:null,(window.DWN&&DWN[m.id]&&GR[m.id]&&GR[m.id].pts[dwIdx(m.id)]===p)?dwBox(DWN[m.id],m):null,window.USUK?ukNotes(m.id,p).map(function(n){return dwBox(n,m)}):null))}
 function lsExp(m,s,b){var L=(EXP[m.id]||[]).map(function(x){var p=x.split("|");return {k:p[0],e:p[1],d:p[2],pt:p[3],ex:p[4]}}),lvN=["A1","A2","B1","B2","C1"].indexOf(m.lv),showPt=lvN<=1;
   var list=h("div",{class:"lsn-exps",hidden:!LS.expOpen});
@@ -15187,7 +15187,7 @@ INPUT2["a1-2"].l2={who:"Flatmate",name:"Sam",
   ["me","Yes, she **does**. She **comes** for lunch every Sunday.","Vem, sim. Ela vem almoçar todo domingo."],
   ["them","**Does** she **like** your food?","Ela gosta da sua comida?"],
   ["me","She **says** it's great! And you? What **do you do on** Sundays?","Ela diz que é ótima! E você? O que você faz aos domingos?"],
-  ["them","**I play** football **in** the morning and **I sleep in** the afternoon.","Eu jogo futebol de manhã e durmo à tarde."],
+  ["them","**I play** football **in** the morning and **I sleep** **in** the afternoon.","Eu jogo futebol de manhã e durmo à tarde."],
   ["me","**You never work** on weekends?","Você nunca trabalha no fim de semana?"],
   ["them","**I sometimes work** on Saturday nights. **I'm** a DJ!","Às vezes trabalho no sábado à noite. Sou DJ!"],
   ["me","A DJ? That's so cool!","DJ? Que demais!"]],
