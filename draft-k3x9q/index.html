@@ -3576,7 +3576,7 @@ function arcadeEnd(m,k,win,line,lvl){
   S.coins+=gain;save();bar();
   a.appendChild(h("div",{class:"card res notch"},
     h("span",{class:"label"},m.t+" · "+t(k)+" · "+t("level")+" "+lvl),
-    h("div",{class:"big",style:"font-size:44px"},win?t("youWin"):({bridgecar:1,commas:1,mock:1,tubes:1,movie:1}[k]?"Not this time!":t("botWins"))),win&&nm()?h("p",{class:"hello",style:"margin:0"},"Well done, "+nm()+"! 🎉"):nm()?h("p",{class:"hello",style:"margin:0"},"Try again, "+nm()+". You can do it! 💪"):null,
+    h("div",{class:"big",style:"font-size:44px"},win?t("youWin"):({tennis:1,duel:1,race:1,penalty:1,hoops:1}[k]?t("botWins"):"Not this time!")),win&&nm()?h("p",{class:"hello",style:"margin:0"},"Well done, "+nm()+"! 🎉"):nm()?h("p",{class:"hello",style:"margin:0"},"Try again, "+nm()+". You can do it! 💪"):null,
     h("p",{style:"margin:0"},line),
     tmLine?h("p",{class:"gtimerline",style:"margin:0"},tmLine):null,
     up?h("span",{class:"badge lvup"},t("lvup")+" "+(lvl+1)):null,
@@ -7955,7 +7955,7 @@ GX["b2-1"]=[{tips:["Try to remove the clause. If the sentence still makes sense,
   note:"Cujo is formal in Portuguese, but whose is very common in English, even in conversation. O que after a comma becomes , which, not what."}];
 HOOK["a2-5"]=["WHO for people, WHICH for things, WHERE for places, THAT for people or things.","Don't repeat: the boy who lives here, not the boy who HE lives here."];
 HOOK["b1-6"]=["POSITIVE sentence → NEGATIVE tag. NEGATIVE sentence → POSITIVE tag.","Learn them as blocks: ON time, BY mistake, AT first, IN the end."];
-HOOK["b2-1"]=["Extra information → COMMAS. Never THAT.","WHOSE = possession. , WHICH = the whole idea."];
+HOOK["b2-1"]=["Extra information → COMMAS. Never THAT.","WHOSE = possession. , WHICH = the whole idea."];HOOK["a1-1"][1]="HIS = dele: John's car → his car. HER = dela: Angelica's brother → her brother.";HOOK["a1-1"][2]="People: 's (Angelica's phone). Things: OF (the name of the street).";HOOK["a1-2"][2]="ALWAYS / USUALLY / NEVER: before the verb (I always walk), after BE (I'm always late).";HOOK["a1-2"][3]="LIKE + -ING or TO: I like swimming / I like to swim. WANT + TO. Never: I like swim.";/* QA-28: Mistake notebook shows only the rule(s) about the words the student swapped */function nbHooks(hooks,e){var SW=/^(a|an|the|to|and|or|is|it|i|you|he|she|we|they|no|not|never|one|more|for|with|your|my)$/,tok=function(s){return String(s||"").toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(function(w){return w&&!SW.test(w)})};var q=String(e.q||""),g=e.got,r=e.right;if(/^“.*”$/.test(q)){g=q.slice(1,-1);q=""}var D;try{D=qwDiff(qwLow(qwSent(q,g)),qwLow(qwSent(q,r)))}catch(x){D={g:g,r:r}}var G=tok(D.g),R=tok(D.r),best=0,out=[];(hooks||[]).forEach(function(x){if(!x)return;var w=" "+tok(x).join(" ")+" ",s=0;R.forEach(function(t){if(w.indexOf(" "+t+" ")>=0)s+=3});G.forEach(function(t){if(w.indexOf(" "+t+" ")>=0)s+=2});if(s<3)return;if(s>best){best=s;out=[x]}else if(s&&s===best)out.push(x)});return out.slice(0,2)}
 HLT["a2-5"]=[["que|who","que|that","onde|where","que|who"],["que|that","que|who","que|","que|who"]];
 HLT["b1-6"]=[["né?|isn't it?","não fala?|don't you?","ligou?|did she?","né?|shall we?"],["sem querer|by accident","de propósito|on purpose","a pé|on foot","No começo|At first"]];
 HLT["b2-1"]=[["que|who","onde|where","que|who","que|which"],["cujo|whose","cujas|whose","o que|which","o que|which"]];
@@ -12167,7 +12167,7 @@ function nbType(e){var q=String(e.q||""),g=e.got,r=e.right;if(/^“.*”$/.test(
   var D=qwDiff(qwLow(qwSent(q,g)),qwLow(qwSent(q,r)));return f.rule+":"+D.g.trim()+" → "+D.r.trim()}
 function nbKey(e){var f=nbFind(e);return f?f.kind+":"+f.id:(e.m&&mod(e.m)&&GR[e.m]?"g:"+e.m:"other")}
 function nbCard(e){var m=mod(e.m),f=nbFind(e),tq=f&&f.kind==="qw"?qwById(f.id):null,tm=f&&f.kind==="g"?mod(f.id):tq&&tq.m?mod(tq.m):null;if(!tm)tm=m;
-  var hooks=tm&&HOOK[tm.id]?HOOK[tm.id]:[],r=e.rw||[];
+  var hooks=tm&&HOOK[tm.id]?nbHooks(HOOK[tm.id],e):[],r=e.rw||[];
   return h("section",{class:"card gpt"},
     h("span",{class:"label"},(m?m.t+" · ":"")+t(e.k)),
     h("p",{class:"q",style:"font-size:22px"},e.q),
@@ -13660,8 +13660,8 @@ function village(){var a=app();cur={k:"village"};document.body.setAttribute("dat
   cv.addEventListener("pointermove",function(e){if(hold&&e.pointerType!=="mouse"){var d=dirFrom(e);if(d)hold.d=d}});
   ["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,holdStop)});
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;(function loop(t){if(!cv.isConnected)return;draw(reduce?0:t||0);requestAnimationFrame(loop)})();pop.hidden=true;check();window.scrollTo(0,0);live=true}
-(function(){var r2=route;route=function(){var kp=location.hash.replace("#","").split("/");if(kp[0]==="village"&&S.name&&!window.NINTH&&!window.ONLY_GAMES){bar();village();return}return r2.apply(this,arguments)}})();
-(function(){var hm=home;home=function(){var r=hm.apply(this,arguments);try{if(window.NINTH||window.ONLY_GAMES||!S.name)return r;var q=document.querySelector("#app .homequick");if(q&&!document.querySelector("#app .vilbanner"))q.parentNode.insertBefore(h("button",{type:"button",class:"vilbanner",onclick:function(){go("village")}},h("span",{class:"vb-ic","aria-hidden":"true"},"🏘️"),h("span",{class:"vb-tx"},h("b",null,"THE VILLAGE"),h("span",null,"Walk your character to the School, Arcade, Library, Port, Shop or Castle.")),h("span",{class:"ab-go"},"WALK ▸")),q.nextSibling)}catch(e){}return r}})();
+/* LUISA-41: village hidden until Luisa approves a new version */window.VILLAGE_ON=false;(function(){var r2=route;route=function(){var kp=location.hash.replace("#","").split("/");if(kp[0]==="village"&&window.VILLAGE_ON&&S.name&&!window.NINTH&&!window.ONLY_GAMES){bar();village();return}return r2.apply(this,arguments)}})();
+(function(){var hm=home;home=function(){var r=hm.apply(this,arguments);try{if(!window.VILLAGE_ON||window.NINTH||window.ONLY_GAMES||!S.name)return r;var q=document.querySelector("#app .homequick");if(q&&!document.querySelector("#app .vilbanner"))q.parentNode.insertBefore(h("button",{type:"button",class:"vilbanner",onclick:function(){go("village")}},h("span",{class:"vb-ic","aria-hidden":"true"},"🏘️"),h("span",{class:"vb-tx"},h("b",null,"THE VILLAGE"),h("span",null,"Walk your character to the School, Arcade, Library, Port, Shop or Castle.")),h("span",{class:"ab-go"},"WALK ▸")),q.nextSibling)}catch(e){}return r}})();
 (function(){var r0=route;route=function(){var kp=location.hash.replace("#","").split("/");if(kp[0]==="grammar"&&S.name&&!window.ONLY_GAMES&&!window.NINTH){bar();gHub(kp[1]);window.scrollTo(0,0);return}return r0.apply(this,arguments)}})();
 (function(){var g1=grammar;grammar=function(m){var r=g1.apply(this,arguments);try{var g=GR[m&&m.id];if(!g||window.ONLY_GAMES)return r;var tps=[];g.pts.forEach(function(p){var t=gTopicOf(p);if(t&&tps.indexOf(t)<0)tps.push(t)});
   if(tps.length){var a=document.getElementById("app");a.appendChild(h("div",{class:"card",style:"margin-top:16px"},h("span",{class:"label"},"📚 See the whole topic, A1 to C1"),h("div",{class:"chips",style:"margin-top:8px"},tps.map(function(t){return h("button",{class:"pillbtn",onclick:function(){go("grammar/"+t[0])}},t[1]+" "+t[2])}))))}}catch(e){}return r}})();
