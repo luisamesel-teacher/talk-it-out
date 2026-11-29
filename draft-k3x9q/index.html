@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17761
-dwHit() 17762-17762 · dwLine() 17763-18108 · start() 18109-18126
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17791
+dwHit() 17792-17792 · dwLine() 17793-18138 · start() 18139-18156
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17759,6 +17759,36 @@ INPUT2["sp-volley"]={who:"New player",name:"Emma",grN:1,
   ["Why can't you arrive late?",["Nobody can get in after the class begins.","The ball is very strong.","The teacher leaves at 8."],"inference","The teacher closes the gate at 8."],
   ["You need to bring your own ball.",["False","True","The text doesn't say"],"tfng","“You don't have to bring a ball; we have lots.”"],
   ["What does the club want visitors to do with the beach?",["Keep it clean.","Book it the day before.","Leave it early."],"inference","“You mustn't leave rubbish on the beach!”"]]};
+/* LUISA-29/30 (29/11) · aula extra sp-swim: A2 — final olímpica na TV com o Kyle; perfil de atleta fictícia; 4+4 perguntas */
+INPUT2["sp-swim"]={who:"Friend",name:"Kyle",grN:1,
+ conv:[
+  ["them","Look, the final is starting! Who's **the fastest** swimmer in this race?","Olha, a final vai começar! Quem é a nadadora mais rápida desta prova?"],
+  ["me","The Australian in lane four. Her time this morning was **the best** of all.","A australiana da raia quatro. O tempo dela hoje de manhã foi o melhor de todos."],
+  ["them","Is she **faster than** the American?","Ela é mais rápida que a americana?"],
+  ["me","A little. But the American is **younger**, and she's getting **better** every year.","Um pouco. Mas a americana é mais nova e está melhorando a cada ano."],
+  ["them","And the Brazilian? Lane six?","E a brasileira? Raia seis?"],
+  ["me","She's **as fast as** the others, but her start is **slower**.","Ela é tão rápida quanto as outras, mas a largada dela é mais lenta."],
+  ["them","Go, go! Wow, this is **more exciting than** football!","Vai, vai! Nossa, isso é mais emocionante que futebol!"],
+  ["me","Look! The Australian is first… no, the Brazilian is catching her!","Olha! A australiana está em primeiro… não, a brasileira está alcançando!"],
+  ["them","Incredible! Who won?","Incrível! Quem ganhou?"],
+  ["me","The Australian, by 0.02 seconds! And it's a new world record – **the fastest** time in history!","A australiana, por 0,02 segundo! E é recorde mundial – o tempo mais rápido da história!"],
+  ["them","And the Brazilian?","E a brasileira?"],
+  ["me","She **won** silver! It's her **best** result ever.","Ela ganhou prata! É o melhor resultado da vida dela."],
+  ["them","Amazing. Which race is **the hardest**, in your opinion?","Demais. Qual prova é a mais difícil, na sua opinião?"],
+  ["me","The 1,500 metres. It's **the longest** race in the pool, and you need **more** energy than in any other.","Os 1.500 metros. É a prova mais longa da piscina, e você precisa de mais energia do que em qualquer outra."]],
+ convQs:[
+  ["What are they watching?",["A swimming final at the Olympic Games.","A football match on TV.","A school race in lane four."],"gist","They're watching the Olympics on TV."],
+  ["“She's as fast as the others, but her start is slower” means…",["She swims at the same speed, but she begins the race badly.","She's the fastest swimmer in the race.","She starts faster than everyone."],"paraphrase","as fast as = tão rápida quanto; slower = mais lenta."],
+  ["The Brazilian finished second.",["True","False","The text doesn't say"],"tfng","Silver medal = second place."],
+  ["How does Kyle feel while watching?",["Very excited – even more than at a football game.","Bored, because the race is slower than football.","Sad, because the American lost."],"feeling","“This is more exciting than football!”"]],
+ text:{genre:"Athlete profile",title:"🏊 Ana Rocha: the girl from the river",
+  body:"Ana Rocha, 19, is one of **the most exciting** young swimmers in Brazil. She **learned** to swim in a river near her town, because there **was** no pool. Today she trains in São Paulo, and she is **faster** every year: her time in the 200 metres is two seconds **better than** last year. “My start is **the worst** part of my race,” she says. “I'm **slower than** the others at the beginning, so I have to be **stronger** at the end.” Her coach believes she can win **more** medals than any Brazilian swimmer before her. Her dream? An Olympic gold.",
+  pt:"Ana Rocha, 19 anos, é uma das jovens nadadoras mais empolgantes do Brasil. Ela aprendeu a nadar num rio perto da cidade dela, porque não havia piscina. Hoje ela treina em São Paulo e fica mais rápida a cada ano: o tempo dela nos 200 metros é dois segundos melhor que no ano passado. “A largada é a pior parte da minha prova”, diz ela. “Sou mais lenta que as outras no começo, então tenho que ser mais forte no fim.” O técnico acredita que ela pode ganhar mais medalhas do que qualquer nadadora brasileira antes dela. O sonho dela? Um ouro olímpico."},
+ textQs:[
+  ["What is the profile about?",["A young swimmer and her progress.","A river near São Paulo.","The worst coach in Brazil."],"gist","It's about Ana and how she is improving."],
+  ["Ana learned to swim in a pool.",["False","True","The text doesn't say"],"tfng","She learned in a river: there was no pool."],
+  ["Why does Ana need to be stronger at the end of her races?",["To make up for a weak beginning.","Because the river is long.","Because her coach is slower."],"inference","Her start is slow, so she must finish fast."],
+  ["How does her coach see her future?",["Very positively.","He thinks her start is the worst, so she can't win.","He wants her to swim in the river again."],"feeling","He believes she can win more medals than anyone before her."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
