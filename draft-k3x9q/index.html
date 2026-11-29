@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17419
-dwHit() 17420-17420 · dwLine() 17421-17766 · start() 17767-17784
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17449
+dwHit() 17450-17450 · dwLine() 17451-17796 · start() 17797-17814
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17417,6 +17417,36 @@ INPUT2["flatmates"].l2={ who:"Neighbour",
   ["I can talk to a neighbour about a problem politely.", "Eu sei falar com um vizinho sobre um problema com educação."],
   ["I can make requests with Would you mind + -ing.", "Eu sei fazer pedidos com Would you mind + -ing."],
   ["I can explain house rules with have to, don't have to and mustn't.", "Eu sei explicar regras da casa com have to, don't have to e mustn't."]]};
+/* LUISA-29/30 (29/11) · aula extra airport: A2 — controle de passaporte em LAX com o oficial Ruiz; mensagem para a avó como 2º texto; 4+4 perguntas */
+INPUT2["airport"]={who:"Immigration officer",name:"Officer Ruiz",grN:2,
+ conv:[
+  ["them","Good afternoon. Passports, please. What's the purpose of your visit?","Boa tarde. Passaportes, por favor. Qual é o motivo da sua visita?"],
+  ["me","Tourism. We're on vacation for two weeks.","Turismo. Estamos de férias por duas semanas."],
+  ["them","Two weeks. Where are you staying?","Duas semanas. Onde vocês vão ficar?"],
+  ["me","At a hotel in Santa Monica. My wife **has** the booking on her phone.","Num hotel em Santa Monica. Minha esposa tem a reserva no celular."],
+  ["them","OK. **Is anyone** else traveling with you?","Certo. Mais alguém está viajando com vocês?"],
+  ["me","Yes, our daughter. She's ten. She **speaks** a little English!","Sim, nossa filha. Ela tem dez anos. Ela fala um pouco de inglês!"],
+  ["them","Hi there! **Does** she **have** her own passport?","Oi! Ela tem passaporte próprio?"],
+  ["me","Yes, here it is. She **doesn't like** flying, so she's a bit tired.","Sim, aqui está. Ela não gosta de voar, então está um pouco cansada."],
+  ["them","I understand. Long flight! **Do** you **have anything** to declare? Food, plants?","Entendo. Voo longo! Vocês têm algo a declarar? Comida, plantas?"],
+  ["me","No, **nothing**. Just clothes and some books.","Não, nada. Só roupas e alguns livros."],
+  ["them","**Is everything** in these bags yours?","Tudo nestas malas é de vocês?"],
+  ["me","Yes, **everything**. We packed them ourselves.","Sim, tudo. Nós mesmos fizemos as malas."],
+  ["them","Perfect. Welcome to the United States. Baggage claim is on the left.","Perfeito. Bem-vindos aos Estados Unidos. A retirada de bagagem é à esquerda."],
+  ["me","Thank you so much. Have a good day!","Muito obrigado. Tenha um bom dia!"]],
+ convQs:[
+  ["What is happening in this conversation?",["An officer is checking a family before they enter the country.","A family is booking a hotel in Santa Monica.","An officer is working at baggage claim."],"gist","It's passport control: questions before you enter the USA."],
+  ["“We have nothing to declare” means the family…",["isn't bringing any food, plants or special items.","has no bags with them.","doesn't want to answer the questions."],"paraphrase","Declare = tell the officer about food, plants or special items."],
+  ["The daughter has her own passport.",["True","False","The text doesn't say"],"tfng","“Does she have her own passport?” — “Yes, here it is.”"],
+  ["Why is the daughter tired?",["The journey was long and she doesn't enjoy planes.","She speaks only a little English.","She packed all the bags."],"inference","She doesn't like flying, and it was a long flight."]],
+ text:{genre:"Message",title:"📱 Message to Grandma",
+  body:"Hi Grandma! We **landed** in LA two hours ago. Passport control **was** easy. The officer **asked** a lot of questions, but he **was** very friendly. Bia **doesn't like** flying, so she **slept** for eight hours on the plane! Now **everything** is OK. We **have** all our bags – **nothing** is missing. Dad **says** the hotel **has** a pool, and Bia **wants** to swim right now. **Does** your phone **work** with video calls? I can call you tonight and show you the beach. Love you! 😘",
+  pt:"Oi, vó! Pousamos em Los Angeles há duas horas. A imigração foi fácil. O policial fez muitas perguntas, mas foi muito simpático. A Bia não gosta de voar, então dormiu oito horas no avião! Agora está tudo bem. Estamos com todas as malas – não falta nada. O pai diz que o hotel tem piscina, e a Bia quer nadar agora mesmo. Seu celular funciona com chamada de vídeo? Posso te ligar hoje à noite e mostrar a praia. Te amo! 😘"},
+ textQs:[
+  ["Why is the writer sending this message?",["To tell a relative that the trip started well.","To ask Grandma for help at the airport.","To complain about the passport officer."],"gist","Good news after landing: everything is OK."],
+  ["A suitcase didn't arrive.",["False","True","The text doesn't say"],"tfng","“We have all our bags – nothing is missing.”"],
+  ["How did the writer feel about the officer?",["Positive – he was nice, even with many questions.","Scared – he asked too many questions.","Bored – he only asked about the pool."],"feeling","“He was very friendly.”"],
+  ["Why does the writer ask about Grandma's phone?",["They want to show her the place on a video call.","Grandma's phone is broken.","They need the hotel's phone number."],"inference","“I can call you tonight and show you the beach.”"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
