@@ -80,7 +80,7 @@ lsRun() 13365-13369 · lsShow() 13370-13374 · lsDecorate() 13375-13379 · lsAct
 lsKey() 13392-13392 · lsQ() 13393-13400 · lsGr() 13401-13407 · lsExp() 13408-13416 · lsChecklist() 13417-13429 · lsEnd() 13430-13597 · lsK() 13598-13598 · lsD() 13599-13599
 lsCount() 13600-13600 · lsFinN() 13601-13601 · lsNextN() 13602-13602 · lsSoonN() 13603-13603 · lsSoonTx() 13604-13604 · lsL1Fin() 13605-13605 · lsL2Soon() 13606-13606 · lessonN() 13607-13607
 lesson2() 13608-13608 · lsSteps2() 13609-13616 · lsNuList() 13617-13617 · lsNu() 13618-13618 · lsProdCheck() 13619-13627 · lsProd() 13628-13635 · lsEnd2() 13636-13872 · DWN 13873-13891
-DWNL 13892-13892 · dwBox() 13893-13895 · dwIdx() 13896-13896 · dwHit() 13897-13897 · dwLine() 13898-14081 · start() 14082-14099
+DWNL 13892-13892 · dwBox() 13893-13895 · dwIdx() 13896-13896 · dwHit() 13897-13897 · dwLine() 13898-14241 · start() 14242-14259
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -14005,6 +14005,166 @@ function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||m
   [/\brefrain(s|ed)? of\b/,/\brefrain\w* from\b/,"c1-4"],
   [/\binsist(s|ed|ing)? in\b/,/\binsist\w* on\b/,"c1-4"]];
  QWRULES.push(["prep25","g:b1-6",function(G,R){if(/^ ?(i|you|he|she|we|they|it) /.test(R)&&!/^ ?(i|you|he|she|we|they|it) /.test(G))return false;if(/\b(was|were) \w+ing\b/.test(R)&&!/\b(was|were) \w+ing\b/.test(G))return false;for(var i=0;i<P.length;i++)if(P[i][0].test(G)&&P[i][1].test(R)&&!P[i][0].test(R))return "g:"+P[i][2];return false}]);
+})();
+
+/* LUISA-27 (28/11, aceita): phrasal verbs no B2 e no C1 — banco por tema (~15 por módulo, sem repetir os que já existem), equivalente formal, separável ou não; ponto novo no b2-2; quiz, BK, KWT e revisão espiral. */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+ var have={};Object.keys(EXP).forEach(function(id){(EXP[id]||[]).forEach(function(x){var a=String(x).split("|");have[(a[1]||"").toLowerCase()]=1})});
+ function pv(id,list){EXP[id]=EXP[id]||[];list.forEach(function(x){var a=x.split("|");if(have[a[1].toLowerCase()])return;have[a[1].toLowerCase()]=1;EXP[id].push(x)})}
+
+ pv("b2-1",[
+  "p|break through|finally succeed after a difficult time (formal: succeed) · inseparable|conseguir se destacar, ter a grande chance|She broke through with her third album.",
+  "p|take up|start a hobby or an activity (formal: begin) · separable: take it up|começar (um hobby)|He took up painting at 60.",
+  "p|give away|give something for free (formal: donate) · separable: give it away|doar, dar de graça|She gave away most of her fortune.",
+  "p|turn out|happen in the end, prove to be · inseparable|acabar sendo, revelar-se|The shy boy turned out to be a great actor.",
+  "p|build up|make something bigger or stronger over time (formal: develop) · separable|construir aos poucos|It took her ten years to build up the company.",
+  "p|go on to|do something next, after something else · inseparable|ir adiante e…, depois passar a|After school, she went on to study law.",
+  "p|come across|find by chance (formal: encounter) · inseparable|deparar-se com|He came across an old photo of his grandfather.",
+  "p|stand out|be easy to notice, better than others · inseparable|destacar-se|Her voice really stands out.",
+  "p|pass on|give something to someone else (formal: transmit) · separable: pass it on|passar adiante|She passed on her love of music to her children.",
+  "p|step down|leave an important job (formal: resign) · inseparable|deixar o cargo, renunciar|The coach stepped down after the final.",
+  "p|hand over|give control or something to someone (formal: transfer) · separable|entregar, passar o controle|He handed over the business to his daughter.",
+  "p|put forward|suggest an idea (formal: propose) · separable|propor|She put forward a new theory.",
+  "p|bring out|launch a product, a book or a song (formal: release) · separable|lançar|The band brought out a new album in May.",
+  "p|settle down|start a calmer life, often with a home and a family · inseparable|sossegar, estabelecer-se|After years of travelling, he settled down in Porto.",
+  "p|keep up|continue at the same level (formal: maintain) · separable|manter, continuar|Keep up the good work!"]);
+ pv("b2-2",[
+  "p|fall out with|stop being friends after an argument · inseparable, three parts|brigar e romper com|I fell out with my best friend at school.",
+  "p|make up for|do something good to correct something bad (formal: compensate for) · three parts|compensar|I'll make up for missing your party.",
+  "p|put up with|accept something annoying (formal: tolerate) · three parts|aguentar, tolerar|I can't put up with the noise any more.",
+  "p|get away with|do something wrong and not be punished · three parts|sair impune|He cheated and got away with it.",
+  "p|let down|disappoint someone · separable: let her down|decepcionar|I'm sorry I let you down.",
+  "p|own up to|admit something you did wrong (formal: admit) · three parts|confessar, assumir|She owned up to breaking the window.",
+  "p|go back on|not do what you promised (formal: break a promise) · three parts|voltar atrás (na promessa)|He went back on his word.",
+  "p|turn up|arrive, appear (often late or unexpectedly) · inseparable|aparecer|She turned up two hours late.",
+  "p|call off|cancel · separable: call it off|cancelar|They called off the wedding.",
+  "p|put off|delay (formal: postpone) · separable: put it off|adiar|Don't put off your homework.",
+  "p|get through|survive a difficult period · inseparable|passar por, superar|We got through a very hard year.",
+  "p|leave out|not include (formal: omit) · separable: leave it out|deixar de fora|You left out the most important part.",
+  "p|mess up|do something badly (informal: ruin) · separable|estragar, fazer besteira|I messed up the interview.",
+  "p|miss out on|lose the chance to have something good · three parts|perder (a chance)|I missed out on a great trip.",
+  "p|think back to|remember a time in the past (formal: recall) · three parts|relembrar|When I think back to those days, I smile."]);
+ pv("c1-1",[
+  "p|phase out|stop using something gradually (formal: discontinue) · separable|eliminar aos poucos|Plastic bags are being phased out.",
+  "p|die out|disappear completely (formal: become extinct) · inseparable|desaparecer, extinguir-se|Many old traditions have died out.",
+  "p|catch on|become popular (formal: gain popularity) · inseparable|pegar, virar moda|The trend caught on quickly.",
+  "p|do away with|get rid of a rule or system (formal: abolish) · three parts|abolir|The school did away with uniforms.",
+  "p|keep up with|move at the same speed as (formal: keep pace with) · three parts|acompanhar|It's hard to keep up with technology.",
+  "p|fall behind|fail to keep up (formal: lag behind) · inseparable|ficar para trás|Some regions fell behind.",
+  "p|roll out|introduce to the public (formal: launch) · separable|lançar, implementar|The app was rolled out in 2024.",
+  "p|wear off|become weaker and disappear (formal: diminish) · inseparable|passar, perder o efeito|The novelty soon wore off.",
+  "p|bounce back|recover quickly (formal: recover) · inseparable|se recuperar|Tourism bounced back after the crisis.",
+  "p|branch out|start doing new things (formal: diversify) · inseparable|diversificar|The bakery branched out into catering.",
+  "p|usher in|be the start of (formal: introduce, herald) · separable|inaugurar, dar início a|The internet ushered in a new era.",
+  "p|give way to|be replaced by · three parts|dar lugar a|Typewriters gave way to computers.",
+  "p|brush up on|improve a skill you had (formal: revise) · three parts|dar uma revisada em|I need to brush up on my French.",
+  "p|opt out of|choose not to take part (formal: decline) · three parts|optar por não participar|You can opt out of the newsletter.",
+  "p|level off|stop rising or falling (formal: stabilise) · inseparable|estabilizar|Prices have levelled off."]);
+ pv("c1-2",[
+  "p|back out of|decide not to do something you agreed to (formal: withdraw from) · three parts|desistir de|He backed out of the deal.",
+  "p|follow through|finish what you started (formal: complete) · inseparable|levar até o fim|She never follows through on her plans.",
+  "p|live up to|be as good as expected (formal: meet expectations) · three parts|corresponder às expectativas|The film didn't live up to the hype.",
+  "p|pull off|succeed in something difficult (formal: achieve) · separable: pull it off|conseguir (algo difícil)|Nobody thought they could pull it off.",
+  "p|fall through|fail to happen · inseparable|não dar certo, cair por terra|Our plans fell through.",
+  "p|hold back|stop yourself or someone from doing something (formal: restrain) · separable|conter-se, segurar|Fear held her back.",
+  "p|rule out|decide something is not possible (formal: exclude) · separable: rule it out|descartar|We can't rule out a delay.",
+  "p|talk into|persuade someone to do something · separable: talk her into it|convencer a|He talked me into joining the choir.",
+  "p|jump at|accept an opportunity eagerly · inseparable|agarrar (a oportunidade)|I'd jump at the chance to live abroad.",
+  "p|count on|trust someone to help (formal: rely on) · inseparable|contar com|You can count on me.",
+  "p|stick to|continue with a plan (formal: adhere to) · inseparable|manter-se fiel a|Let's stick to the plan.",
+  "p|lay off|end someone's job because there's no work (formal: make redundant) · separable|demitir (por corte)|The factory laid off 200 workers.",
+  "p|take back|say you didn't mean something (formal: retract) · separable: take it back|retirar o que disse|I take it back. I was wrong.",
+  "p|end up|be in a situation you didn't plan · inseparable|acabar (em/fazendo)|We ended up staying all night.",
+  "p|throw away|waste an opportunity · separable|jogar fora (uma chance)|Don't throw away this chance."]);
+ pv("c1-4",[
+  "p|go up|become higher (formal: increase, rise) · inseparable|subir, aumentar|Prices went up by 5%. → Prices increased by 5%.",
+  "p|go down|become lower (formal: decrease, fall) · inseparable|cair, diminuir|Crime has gone down. → Crime has decreased.",
+  "p|cut back on|use less (formal: reduce) · three parts|cortar, reduzir|We must cut back on spending. → We must reduce spending.",
+  "p|bring about|make something happen (formal: cause) · separable|provocar, causar|The law brought about real change.",
+  "p|deal with|take action on (formal: address, handle) · inseparable|lidar com, tratar de|The report deals with three issues. → The report addresses three issues.",
+  "p|look at|study carefully (formal: examine) · inseparable|analisar|This essay looks at… → This essay examines…",
+  "p|get rid of|remove (formal: eliminate) · three parts|livrar-se de|We should get rid of plastic straws. → eliminate",
+  "p|put up|make prices higher (formal: raise) · separable|aumentar (preço)|They put up the fees. → They raised the fees.",
+  "p|give out|give to many people (formal: distribute) · separable|distribuir|Volunteers gave out food. → distributed",
+  "p|hand in|give work to a teacher or boss (formal: submit) · separable|entregar|Please hand in your essay by Friday. → submit",
+  "p|take part in|join an activity (formal: participate in) · three parts|participar de|Students took part in the survey. → participated in",
+  "p|sort out|solve (formal: resolve) · separable|resolver|We need to sort out the problem. → resolve",
+  "p|speed up|make faster (formal: accelerate) · separable|acelerar|Technology speeds up the process. → accelerates",
+  "p|break down|divide into parts to study (formal: analyse) · separable|detalhar, dividir em partes|Let's break down the data. → analyse",
+  "p|come about|happen (formal: occur, arise) · inseparable|acontecer, surgir|How did this situation come about? → arise"]);
+ pv("c1-6",[
+  "p|let on|tell a secret, show you know · inseparable|deixar escapar|Don't let on that you know.",
+  "p|play down|make something seem less important (formal: minimise) · separable|minimizar|The minister played down the problem.",
+  "p|gloss over|avoid talking about a problem in detail · inseparable|passar por cima de|The report glossed over the costs.",
+  "p|read into|find a meaning that may not be there · separable: read too much into it|interpretar demais|Don't read too much into her silence.",
+  "p|see through|not be fooled by · inseparable|não cair em, perceber a intenção|I saw through his excuses.",
+  "p|come across as|seem to be (formal: appear) · three parts|passar a impressão de|He comes across as a bit rude.",
+  "p|talk down to|speak as if someone is less intelligent (formal: patronise) · three parts|falar com ar de superioridade|Don't talk down to your students.",
+  "p|get at|try to say, imply · inseparable|querer dizer, insinuar|What are you getting at?",
+  "p|pick up on|notice something small · three parts|perceber, captar|She picked up on my nervousness.",
+  "p|put across|communicate an idea clearly (formal: convey) · separable|transmitir (uma ideia)|He put his point across very well.",
+  "p|fob off|give someone a weak excuse (informal) · separable|enrolar, despachar|They fobbed me off with a voucher.",
+  "p|butter up|be very nice to get something (informal: flatter) · separable|puxar o saco|He's buttering up the boss.",
+  "p|make out|understand with difficulty · separable|entender, distinguir|I couldn't make out what she meant.",
+  "p|brush aside|refuse to consider (formal: dismiss) · separable|ignorar, descartar|She brushed aside my concerns.",
+  "p|chime in|join a conversation to give your opinion · inseparable|entrar na conversa|Everyone chimed in with ideas."]);
+
+ /* ponto novo no b2-2 */
+ addPt("b2-2",{t:"Phrasal verbs: where the object goes, three-part verbs and formal equivalents",
+  use:"Separable phrasal verbs can have the object in the middle, and a pronoun MUST go in the middle: put the meeting off / put off the meeting / put it off (never put off it). Inseparable ones keep the object after: get over it. Three-part verbs never split: put up with it. In formal writing, a one-word verb often sounds better: postpone, tolerate, cancel.",
+  pt:"Separáveis: o objeto pode ficar no meio, e o pronome tem que ficar no meio (put it off, nunca put off it). Inseparáveis: o objeto vem depois (get over it). De três partes: nunca se separam (put up with it). Em texto formal, prefira um verbo de uma palavra: postpone, tolerate, cancel.",
+  form:[["Separable","put off the meeting · put the meeting off · put it off (✗ put off it)"],["Inseparable","get over the shock · get over it · look after them"],["Three parts","put up with the noise · make up for the delay · get away with it"],["Formal","put off → postpone · put up with → tolerate · call off → cancel · leave out → omit · own up to → admit"]],
+  ex:["We had to call the trip off. → We had to cancel the trip.","I can't put up with his comments any more.","Don't let me down.","She owned up to the mistake.","They left out the most important detail."],
+  bad:["The meeting is tomorrow, but they put off it.","The meeting is tomorrow, but they put it off."]},
+  [[["**Pronoun in the middle** with separable verbs.",["**Put it off**.","**Call them off**.","✗ Put off it."]],["**Three-part verbs** stay together.",["**Put up with** it.","**Make up for** it."]]],
+   {tips:["Pronome no meio: put it off, turn it down, let me down.","Três partes não se separam: put up with, get away with, make up for.","Essay/e-mail formal: troque o phrasal por um verbo formal (postpone, tolerate, cancel)."],tl:[["Eles adiaram a reunião.","They put off the meeting. / They put it off."],["Não aguento esse barulho.","I can't put up with this noise."]],note:"Portuguese verbs don't split, so Brazilians often say put off it. In English, a pronoun goes in the middle of a separable phrasal verb: put it off. Three-part phrasal verbs never split: put up with it."},
+   "Pronoun in the middle: put it off. Three parts together: put up with it.","put it off,put up with,call off,let down,make up for",["adiaram|put off","aguento|put up with"],undefined]);
+ qc("b2-2",[["They cancelled the meeting. They called ___.",["it off","off it","off"]],["I can't ___ the noise.",["put up with","put up","put with"]]]);
+ quiz("b2-2",[["The trip was cancelled. They called ___.",["it off","off it","off them"],"Separable: the pronoun goes in the middle: call it off."],
+  ["How can I make ___ for being late?",["up","off","out"],"Make up for = compensate for."],
+  ["He broke the rules and got away ___ it.",["with","from","of"],"Get away with something = not be punished."],
+  ["Choose the most formal sentence for an essay.",["The event was postponed.","They put the event off.","The event got put off."],"In formal writing, postpone is better than put off."]]);
+ quiz("b2-1",[["She ___ painting when she retired.",["took up","took on","took off"],"Take up = start a hobby."],
+  ["The quiet student ___ to be a brilliant scientist.",["turned out","turned up","turned down"],"Turn out = prove to be, in the end."],
+  ["The coach ___ after twenty years.",["stepped down","stepped out","stepped up"],"Step down = resign, leave an important job."]]);
+ quiz("c1-1",[["Coal power is being ___ out in many countries.",["phased","faded","passed"],"Phase out = stop gradually."],
+  ["The craze ___ on very quickly among teenagers.",["caught","took","got"],"Catch on = become popular."],
+  ["Many traditional crafts have ___ out.",["died","run","passed"],"Die out = disappear completely."]]);
+ quiz("c1-2",[["We can't ___ out the possibility of a strike.",["rule","leave","count"],"Rule out = exclude."],
+  ["The deal ___ through at the last minute.",["fell","went","broke"],"Fall through = fail to happen."],
+  ["The sequel didn't live ___ to the original.",["up","on","out"],"Live up to = be as good as expected."]]);
+ quiz("c1-4",[["Choose the most formal option: \"The report ___ three key issues.\"",["addresses","deals with","sorts out"],"Formal register: address instead of deal with."],
+  ["Choose the most formal option: \"Prices ___ by 5% last year.\"",["rose","went up","shot up"],"Rise / increase instead of go up."],
+  ["Choose the most formal option: \"Applicants must ___ their forms by Friday.\"",["submit","hand in","give in"],"Submit instead of hand in."]]);
+ quiz("c1-6",[["\"What are you getting ___?\" — \"I'm just saying you look tired.\"",["at","on","to"],"Get at = imply."],
+  ["He comes ___ as rather arrogant, but he's actually shy.",["across","over","along"],"Come across as = seem."],
+  ["The company tried to play ___ the problem.",["down","off","out"],"Play down = minimise."]]);
+ bk("b2-2","g",["I'm sorry I let you ___.|down|off|up","She owned ___ to breaking the vase.|up|in|on"]);
+ bk("c1-1","g",["It's hard to keep ___ with new technology.|up|on|in"]);
+ bk("c1-2","g",["You can count ___ me.|on|in|to"]);
+ bk("c1-6","g",["Don't read too much ___ his silence.|into|in|on"]);
+ zap("b2-1",["I had a lot of homework, so I put off it.|I had a lot of homework, so I put it off."]);
+ zap("c1-1",["I can't put up the noise.|I can't put up with the noise.","They called off it.|They called it off."]);
+ zap("c1-3",["He got away it.|He got away with it."]);
+ zap("c1-4",["The essay deals the causes of stress.|The essay deals with the causes of stress."]);
+ zap("c1-6",["Don't let down me.|Don't let me down."]);
+ if(typeof KWT!=="undefined"){[
+  ["They cancelled the match because of the rain.","CALLED","The match","because of the rain.",["was called off"],["cancelled","was called","called"],"Call off = cancel; passive: was called off.","c1-5"],
+  ["I can't tolerate his rudeness any more.","PUT","I can't","his rudeness any more.",["put up with"],["tolerate","stand","put up"],"Put up with = tolerate: three parts, never split.","c1-5"],
+  ["She finally admitted that she had broken the vase.","OWNED","She finally","breaking the vase.",["owned up to"],["admitted","owned","owned up"],"Own up to + -ing = admit.","c1-5"],
+  ["The new rules were introduced last year.","BROUGHT","The new rules","last year.",["were brought in"],["introduced","brought","were brought"],"Bring in = introduce (a law, a rule).","c1-5"]].forEach(function(k){if(!KWT.some(function(x){return x[0]===k[0]}))KWT.push(k)})}
+
+ /* detector: pronoun after a separable particle, and three-part verbs missing a part */
+ QWRULES.push(["pvpron","g:b2-2",function(G,R){var re=/\b(put|turn|call|give|let|pick|bring|take|fill|look|leave|throw|play|rule|pull|lay|hand|sort|break|write|work|figure|cut|try|switch)(s|ed|ting|ing)? (off|on|up|down|back|out|in|away|over|aside) (it|them|him|her|me|us)\b/;return re.test(G)&&!re.test(R)&&/\b(it|them|him|her|me|us) (off|on|up|down|back|out|in|away|over|aside)\b/.test(R)}],
+  ["pv3part","g:b2-2",function(G,R){var P=[["put up","with"],["get away","with"],["make up","for"],["own up","to"],["fall out","with"],["look up","to"],["keep up","with"],["do away","with"],["live up","to"],["back out","of"],["cut back","on"],["brush up","on"],["come up","with"],["run out","of"]];
+   for(var i=0;i<P.length;i++){var a=P[i][0].replace(" ","\\w* "),re=new RegExp("\\b"+a+" "+P[i][1]+"\\b"),miss=new RegExp("\\b"+a+"( (the|it|this|that|a|my|your|his|her)\\b|$|\\s*$)");if(re.test(R)&&!re.test(G)&&miss.test(G))return true}return false}]);
 })();
 
 /* CUR-20 (28/11) · c1-2 cleft sentences */
