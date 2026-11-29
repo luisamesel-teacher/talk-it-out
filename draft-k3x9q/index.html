@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17235
-dwHit() 17236-17236 · dwLine() 17237-17582 · start() 17583-17600
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17281
+dwHit() 17282-17282 · dwLine() 17283-17628 · start() 17629-17646
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17233,6 +17233,52 @@ INPUT2["tr-help"].l2={ who:"Station staff",
   ["I can ask for help when I'm lost.", "Eu sei pedir ajuda quando estou perdido."],
   ["I can say I don't understand and ask someone to repeat.", "Eu sei dizer que não entendi e pedir para repetir."],
   ["I can ask Where's…?, Is there…? and When is…?", "Eu sei perguntar Where's…?, Is there…? e When is…?"]]};
+/* LUISA-33 (29/11) · renting: Lesson 2 opcional — ligação sobre um estúdio perto da universidade; on, for, from… to */
+INPUT2["renting"].l2={ who:"Flat owner",
+ name:"Mr Walsh",
+ sit:{"t": "Moving out, moving in", "en": "Your contract in Dublin ends soon. You call Mr Walsh about a studio flat near the university.", "pt": "Seu contrato em Dublin está acabando. Você liga para o Sr. Walsh sobre um estúdio perto da universidade."},
+ warm:[
+  ["In Lesson 1, how much is the room in Mrs Byrne's house?", ["650 euros a month.", "650 euros a week.", "600 euros a month."], "recall", "“It's 650 euros a month.” — 650 euros por mês."],
+  ["Which question is right?", ["Are the bills included?", "Is the bills included?", "The bills are included?"], "recall", "bills = plural → Are…? — Plural → Are."],
+  ["The contract is ___ six months.", ["for", "since", "during"], "recall", "for + a period. — for + período."],
+  ["Can I move in ___ the first of March?", ["on", "in", "at"], "recall", "on + a date. — on + data."]],
+ conv:[
+  ["them", "Hello, Walsh Lettings. How can I help?", "Alô, Walsh Aluguéis. Como posso ajudar?"],
+  ["me", "Hi! I saw your advert for the studio near the university. **Is it** still free?", "Oi! Vi seu anúncio do estúdio perto da universidade. Ainda está livre?"],
+  ["them", "Yes, it is. It's small, but it has its own kitchen and bathroom.", "Está, sim. É pequeno, mas tem cozinha e banheiro próprios."],
+  ["me", "Great. **How much is** the rent?", "Ótimo. Quanto é o aluguel?"],
+  ["them", "**It's** 720 euros a month. The internet **is included**, but electricity **isn't**.", "São 720 euros por mês. A internet está incluída, mas a luz não."],
+  ["me", "OK. **Is there** a washing machine?", "Tá. Tem máquina de lavar?"],
+  ["them", "**There's** one in the basement for all the flats.", "Tem uma no subsolo para todos os apartamentos."],
+  ["me", "And when is it free? My contract ends **on** the thirty-first of August.", "E quando fica livre? Meu contrato acaba no dia 31 de agosto."],
+  ["them", "It's free **from** the first of September. The contract is **for** a year.", "Fica livre a partir de 1º de setembro. O contrato é de um ano."],
+  ["me", "Perfect! **Can I see** it **on** Saturday morning?", "Perfeito! Posso ver no sábado de manhã?"],
+  ["them", "Sure. Is ten o'clock OK?", "Claro. Dez horas está bom?"],
+  ["me", "Yes, ten is great. See you **on** Saturday!", "Sim, dez está ótimo. Até sábado!"]],
+ convQs:[
+  ["What is the call about?", ["Arranging to visit a small flat.", "Paying a bill for the electricity.", "Buying a washing machine."], "gist", "The student wants to see the studio. — Marcar uma visita ao estúdio."],
+  ["Why is the date of the new flat good for the student?", ["It is ready the day after the old contract ends.", "The old contract ends in September.", "The new contract is for a month."], "inference", "Old contract: 31 August. New flat: from 1 September. — Um dia depois."],
+  ["The rent includes the electricity.", ["False", "True", "The text doesn't say"], "tfng", "“The internet is included, but electricity isn't.” — Luz não está incluída."]],
+ nuT:"Dates and time: on, for, from… to",
+ nuLabel:"Same grammar, new flat",
+ prod:[
+  ["Where you live and for how long (for)", "Onde você mora e há quanto tempo (for)", "I live in a flat in Recife. I've lived there for two years."],
+  ["A date in your calendar (on)", "Uma data na sua agenda (on)", "My course starts on the tenth of March."],
+  ["A period (from… to)", "Um período (from… to)", "I'm on holiday from the first to the fifteenth of July."]],
+ checks:[
+  ["\\b(in|at) the (first|second|third|\\d+(st|nd|rd|th)|\\w+th) of\\b", "Dates use on: on the first of March.", "Datas usam on: on the first of March."],
+  ["\\bsince (two|three|four|five|six|\\d+) (years|months|weeks|days)\\b", "A period uses for: for two years (since + a starting point).", "Período usa for: for two years (since + ponto de início)."],
+  ["\\bis the bills included\\b|\\bthe bills is\\b", "bills is plural: Are the bills included?", "bills é plural: Are the bills included?"]],
+ prac:[
+  ["The flat is free ___ the first of September.", ["from", "since", "in"], "grammar", "from + the start date. — A partir de: from."],
+  ["The contract is ___ a year.", ["for", "since", "on"], "grammar", "for + a period. — for + período."],
+  ["Can I see it ___ Saturday?", ["on", "in", "at"], "grammar", "on + a day. — on + dia."],
+  ["___ the internet included?", ["Is", "Are", "Does"], "grammar", "internet = singular → Is."],
+  ["___ there a washing machine?", ["Is", "Has", "Are"], "grammar", "Is there…? (not Has)."]],
+ cans:[
+  ["I can ask about the rent and what is included.", "Eu sei perguntar sobre o aluguel e o que está incluído."],
+  ["I can use on, for and from… to with dates.", "Eu sei usar on, for e from… to com datas."],
+  ["I can arrange a time to visit a flat.", "Eu sei marcar um horário para visitar um apartamento."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
