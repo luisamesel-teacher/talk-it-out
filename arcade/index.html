@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17048 · dwHit() 17049-17049
-dwLine() 17050-17395 · start() 17396-17406
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17094 · dwHit() 17095-17095
+dwLine() 17096-17441 · start() 17442-17452
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17046,6 +17046,52 @@ INPUT2["c1-6"].l4={ who:"Friend",
   ["I can mix criticism, annoyance, tact, emphasis and regret in a conversation.", "Eu sei misturar crítica, irritação, tato, ênfase e arrependimento numa conversa."],
   ["I can recognise a speaker's attitude, as in the exam.", "Eu sei reconhecer a atitude de quem fala, como na prova."],
   ["I can tell a short story about a regret.", "Eu sei contar uma história curta sobre um arrependimento."]]};
+/* LUISA-33 (29/11) · tr-hotel: Lesson 2 opcional — ligar para a recepção: sem água quente, toalha, ar-condicionado e check-out; Is there…? What time is…? Can I have…? */
+INPUT2["tr-hotel"].l2={ who:"Receptionist",
+ name:"Emma",
+ sit:{"t": "A problem in your hotel room", "en": "You are in your hotel room. There are some problems, so you call reception.", "pt": "Você está no quarto do hotel. Há alguns problemas, então você liga para a recepção."},
+ warm:[
+  ["Lesson 1: How many nights is Ana at the hotel?", ["Three nights.", "Two nights.", "One week."], "recall", "“A single room for three nights.” — Três noites."],
+  ["Lesson 1: Ana asks: “___ a lift?”", ["Is there", "Have", "There is"], "recall", "To ask if it exists: Is there…? — Para perguntar se existe: Is there…? (nunca “Have a lift?”)."],
+  ["“What time ___ breakfast?”", ["is", "are", "does"], "recall", "What time is breakfast? — A que horas é o café da manhã?"],
+  ["Ana says: “I have ___ reservation.”", ["a", "an", "any"], "recall", "I have a reservation. — Não esqueça o a."]],
+ conv:[
+  ["them", "Reception, Emma speaking. How can I help?", "Recepção, aqui é a Emma. Como posso ajudar?"],
+  ["me", "Hi, this is room 214. **There's no** hot water in the shower.", "Oi, aqui é o quarto 214. Não tem água quente no chuveiro."],
+  ["them", "Oh, I'm so sorry! Someone **can come** in ten minutes.", "Ah, sinto muito! Alguém pode ir aí em dez minutos."],
+  ["me", "Thank you. And **can I have** another towel, please?", "Obrigado. E posso pegar mais uma toalha, por favor?"],
+  ["them", "Of course. **Is there** anything else?", "Claro. Mais alguma coisa?"],
+  ["me", "Yes. The air conditioning **doesn't work**.", "Sim. O ar-condicionado não funciona."],
+  ["them", "Oh dear. **Is** the window open?", "Puxa. A janela está aberta?"],
+  ["me", "No, **it isn't**. It's very hot in here!", "Não, não está. Está muito quente aqui!"],
+  ["them", "OK, the technician **can check** it too. Sorry about that!", "Certo, o técnico pode ver isso também. Desculpe!"],
+  ["me", "No problem. **What time is** check-out tomorrow?", "Sem problema. A que horas é o check-out amanhã?"],
+  ["them", "**It's** at eleven. You **can** leave your bag here after that.", "É às onze. Você pode deixar a mala aqui depois disso."],
+  ["me", "Great. Thank you, Emma!", "Ótimo. Obrigado, Emma!"]],
+ convQs:[
+  ["Why does the guest call reception?", ["Some things in the room are not OK.", "The guest wants to book a new hotel.", "The guest is looking for a restaurant."], "gist", "Problemas no quarto: água quente, toalha e ar-condicionado."],
+  ["“There's no hot water” means…", ["The shower water is cold.", "The guest wants a bottle of water.", "The shower is very hot."], "paraphrase", "There's no hot water = a água não está quente. — Não tem água quente."],
+  ["The guest needs to leave the room at eleven.", ["True", "False", "The text doesn't say"], "tfng", "Check-out is at eleven. — O check-out é às onze."]],
+ nuT:"Is there…? · What time is…? · Can I have…?",
+ nuLabel:"Same words, new problem",
+ prod:[
+  ["Something in your home (There's… / There isn't…)", "Algo na sua casa (There's… / There isn't…)", "There's a big window in my bedroom."],
+  ["A question for a hotel (Is there…?)", "Uma pergunta para um hotel (Is there…?)", "Is there a gym in the hotel?"],
+  ["A request (Can I have…?)", "Um pedido (Can I have…?)", "Can I have an extra pillow, please?"]],
+ checks:[
+  ["^\\s*have (?!you\\b)(a|an|any|some|wi-?fi)\\b[^?]*\\?", "To ask if something exists, say Is there…? (not Have…?)", "Para perguntar se existe, use Is there…? (e não Have…?)"],
+  ["\\bwhat time (breakfast|check-?out|check-?in|dinner|lunch)\\b", "Add is: What time is breakfast?", "Falta o is: What time is breakfast?"],
+  ["\\bcan i to\\b", "Can I + verb, no to: Can I have…?", "Can I + verbo, sem to: Can I have…?"]],
+ prac:[
+  ["___ a gym in the hotel?", ["Is there", "Have", "There is"], "grammar", "Is there…? — Para perguntar se existe."],
+  ["What time ___ check-out?", ["is", "are", "has"], "grammar", "What time is…? — A que horas é…?"],
+  ["___ I have a towel, please?", ["Can", "Do", "Am"], "grammar", "Can I have…? — Posso pegar…?"],
+  ["There ___ hot water in my room.", ["'s no", "isn't no", "no is"], "grammar", "There's no… = não tem… (uma negativa só)."],
+  ["A: Is there a lift? B: Yes, ___.", ["there is", "it is", "there's"], "grammar", "Short answer: Yes, there is. (sem contração no fim)"]],
+ cans:[
+  ["I can explain a problem in a hotel room.", "Eu sei explicar um problema no quarto do hotel."],
+  ["I can ask Is there…? and What time is…?", "Eu sei perguntar Is there…? e What time is…?"],
+  ["I can ask for things politely with Can I have…?", "Eu sei pedir coisas com educação: Can I have…?"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
