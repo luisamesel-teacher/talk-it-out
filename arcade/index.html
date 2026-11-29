@@ -83,8 +83,8 @@ lsRun() 14317-14321 · lsShow() 14322-14326 · lsDecorate() 14327-14331 · lsAct
 lsKey() 14344-14344 · lsQ() 14345-14352 · lsGr() 14353-14359 · lsExp() 14360-14368 · lsChecklist() 14369-14381 · lsEnd() 14382-15182 · lsK() 15183-15183 · lsD() 15184-15184
 lsCount() 15185-15185 · lsFinN() 15186-15186 · lsNextN() 15187-15187 · lsSoonN() 15188-15188 · lsSoonTx() 15189-15189 · lsL1Fin() 15190-15190 · lsL2Soon() 15191-15191 · lessonN() 15192-15192
 lesson2() 15193-15193 · lsSteps2() 15194-15201 · lsNuList() 15202-15202 · lsNu() 15203-15203 · lsProdCheck() 15204-15234 · lsProd() 15235-15242 · lsEnd2() 15243-15488 · DWN 15489-15507
-DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17094 · dwHit() 17095-17095
-dwLine() 17096-17441 · start() 17442-17452
+DWNL 15508-15508 · dwBox() 15509-15511 · dwIdx() 15512-15513 · USUK 15514-15542 · ukNotes() 15543-15547 · todoStrip() 15548-15553 · xLabels() 15554-17142 · dwHit() 17143-17143
+dwLine() 17144-17489 · start() 17490-17500
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17092,6 +17092,54 @@ INPUT2["tr-hotel"].l2={ who:"Receptionist",
   ["I can explain a problem in a hotel room.", "Eu sei explicar um problema no quarto do hotel."],
   ["I can ask Is there…? and What time is…?", "Eu sei perguntar Is there…? e What time is…?"],
   ["I can ask for things politely with Can I have…?", "Eu sei pedir coisas com educação: Can I have…?"]]};
+/* LUISA-33 (29/11) · tr-tickets: Lesson 2 opcional — bilhete de ida e volta para o aeroporto, passe diário, só cartão; Can I…? Do you have…? */
+INPUT2["tr-tickets"].l2={ who:"Ticket office",
+ name:"Nick",
+ sit:{"t": "At the bus station", "en": "You need a bus ticket to the airport. You are at the ticket office.", "pt": "Você precisa de uma passagem de ônibus para o aeroporto. Você está na bilheteria."},
+ warm:[
+  ["Lesson 1: What does Ana buy for her phone?", ["A SIM card.", "A new phone.", "A phone case."], "recall", "She buys a SIM card with 20 gigs. — Ela compra um chip."],
+  ["Ana: “I'd like a ___ to Oxford.” (one way)", ["single", "return", "double"], "recall", "single = só ida. return = ida e volta."],
+  ["“Can I pay ___ card?”", ["by", "with", "in"], "recall", "pay by card — pagar no cartão."],
+  ["“How much ___ it?”", ["is", "costs", "does"], "recall", "How much is it? — Quanto é? (nunca “How much costs”)."]],
+ conv:[
+  ["them", "Hello! Where are you going?", "Olá! Para onde você vai?"],
+  ["me", "Hi. **I'd like a return** to the airport, please.", "Oi. Eu gostaria de uma ida e volta para o aeroporto, por favor."],
+  ["them", "For today?", "Para hoje?"],
+  ["me", "Yes. I'm back on Friday.", "Sim. Eu volto na sexta."],
+  ["them", "OK. A return **is** £22.", "Certo. A ida e volta custa £22."],
+  ["me", "Hmm, **how much is** a day pass?", "Hum, quanto custa um passe de um dia?"],
+  ["them", "**It's** £12, but it's only for the city buses.", "Custa £12, mas é só para os ônibus da cidade."],
+  ["me", "OK, just the return, then. **Can I pay in cash**?", "Tá, só a ida e volta, então. Posso pagar em dinheiro?"],
+  ["them", "Sorry, no. We only take cards here.", "Desculpe, não. Aqui só aceitamos cartão."],
+  ["me", "No problem. **Here you are**.", "Sem problema. Aqui está."],
+  ["them", "Thanks. The airport bus **leaves from** stop C, every thirty minutes.", "Obrigado. O ônibus do aeroporto sai do ponto C, a cada trinta minutos."],
+  ["me", "Sorry, **which stop**?", "Desculpe, qual ponto?"],
+  ["them", "Stop C, next to the café.", "Ponto C, ao lado do café."],
+  ["me", "Great, thank you!", "Ótimo, obrigado!"]],
+ convQs:[
+  ["What is the traveller buying?", ["A ticket for a bus trip there and back.", "A pass for all the city buses.", "A coffee at the café."], "gist", "A return = ida e volta para o aeroporto."],
+  ["“We only take cards” means…", ["You can't pay with notes and coins.", "The office sells cards.", "You can take a free card."], "paraphrase", "Só aceitam cartão: não dá para pagar em dinheiro."],
+  ["The airport bus leaves once a day.", ["False", "True", "The text doesn't say"], "tfng", "Every thirty minutes = a cada trinta minutos."]],
+ nuT:"Can I…? · Do you have…?",
+ nuLabel:"Same words, new trip",
+ prod:[
+  ["A ticket you want (I'd like…)", "Uma passagem que você quer (I'd like…)", "I'd like a return to Rio, please."],
+  ["A question about price (How much is / are…?)", "Uma pergunta de preço (How much is / are…?)", "How much are the tickets for the museum?"],
+  ["A question about paying (Can I pay…?)", "Uma pergunta sobre pagamento (Can I pay…?)", "Can I pay by card?"]],
+ checks:[
+  ["\\bhow much (cost|costs)\\b", "How much is it? / How much does it cost? (not How much costs…)", "How much is it? / How much does it cost? (e não How much costs…)"],
+  ["\\bpay with (card|credit card|debit card)\\b", "pay by card (not with card)", "pay by card (e não with card)"],
+  ["\\bi like a (single|return|ticket|travel card|day pass)\\b", "To ask politely: I'd like a… (not I like a…)", "Para pedir: I'd like a… (e não I like a…)"]],
+ prac:[
+  ["I'd like a ___ to London. I'm coming back tomorrow.", ["return", "single", "platform"], "grammar", "Ida e volta = return."],
+  ["How much ___ the tickets?", ["are", "is", "cost"], "grammar", "tickets (plural) → How much are…?"],
+  ["Can I pay ___ card?", ["by", "in", "on"], "grammar", "pay by card."],
+  ["___ you have a map of the city?", ["Do", "Are", "Have"], "grammar", "Do you have…? — Você tem…?"],
+  ["A: Do you have SIM cards? B: Yes, we ___.", ["do", "have", "are"], "grammar", "Short answer: Yes, we do."]],
+ cans:[
+  ["I can buy a bus or train ticket.", "Eu sei comprar passagem de ônibus ou de trem."],
+  ["I can ask How much is / are…?", "Eu sei perguntar How much is / are…?"],
+  ["I can ask Can I pay by card?", "Eu sei perguntar Can I pay by card?"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
