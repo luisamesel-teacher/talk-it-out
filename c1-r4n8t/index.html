@@ -1162,6 +1162,8 @@ body[data-page="module"] .gdesc{display:none}
 :root[data-theme="dark"] .wtsay.good{color:#7CFC9A}:root[data-theme="dark"] .wtsay.bad{color:#ff8a80}
 .g-tubes{--gc:#c084fc}:root[data-theme="light"] .g-tubes{--gc:#7e22ce}
 @media (max-width:560px){.wttube{width:84px}.wttube::before{left:-5px;right:-5px}.wtlayer{font-size:12.5px;height:38px}.wtlayer:first-child{height:42px}.wtrack{gap:44px 12px}}
+/* ALU-G (29/11): on phones the hard levels needed scrolling in the middle of a pour: four tubes per row */
+@media (max-width:430px){.wttube{width:72px;padding:5px 4px 9px}.wtrack{gap:40px 8px;padding:20px 4px 26px}.wtlayer{font-size:12px;height:34px;padding:0 2px}.wtlayer:first-child{height:38px}}
 .gnboard{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:8px auto;aspect-ratio:1/1}
 .gnpad{border-radius:36px 10px 36px 10px;border:4px solid #12152e;border-bottom-width:9px;font:900 clamp(20px,5.5vw,30px)/1.1 var(--label);color:#12152e;cursor:pointer;filter:saturate(.55) brightness(.75);transition:filter .12s,transform .12s;touch-action:manipulation;padding:10px}
 .gnpad:nth-child(2),.gnpad:nth-child(3){border-radius:10px 36px 10px 36px}
@@ -3021,13 +3023,13 @@ function fmtT(ms){var s=Math.floor(Math.max(0,ms)/1000);return Math.floor(s/60)+
 function arcadeEnd(m,k,win,line,lvl){
   var tmLine=null;if(cur&&cur.tm&&cur.tm.k===k){var el2=gclk(performance.now())-cur.tm.t0,key=cur.tm.key;S.best=S.best||{};
     if(win){var rec=!S.best[key]||el2<S.best[key];if(rec)S.best[key]=el2;tmLine="⏱ "+fmtT(el2)+(rec?" · 🏆 New record!":" · Best "+fmtT(S.best[key]))}else tmLine="⏱ "+fmtT(el2);cur.tm=null}
-  if(cur&&cur.pts!=null&&cur.pk===k){S.best=S.best||{};var pk=m.id+":"+k+":pts",pr=cur.pts>(S.best[pk]||0);if(pr)S.best[pk]=cur.pts;tmLine=(tmLine?tmLine+" · ":"")+"⚡ "+cur.pts+" points"+(pr?" · 🏆 New record!":" · Best "+S.best[pk]);cur.pts=null}
+  if(cur&&cur.pts!=null&&cur.pk===k){S.best=S.best||{};var pk=m.id+":"+k+":pts",pr=cur.pts>(S.best[pk]||0);if(pr)S.best[pk]=cur.pts;tmLine=(tmLine?tmLine+" · ":"")+"⚡ "+cur.pts+" points"+(pr?" · 🏆 New record!":S.best[pk]?" · Best "+S.best[pk]:"");cur.pts=null}
   var a=app(),up=false,gain=0;touchStreak();
   if(win){S.won=S.won||{};S.won[m.id+":"+k]=Math.max(S.won[m.id+":"+k]||0,lvl);gain=10+lvl*5;S.xp+=30;if(lvl<5&&(S.lv[m.id+":"+k]||1)<=lvl){S.lv[m.id+":"+k]=lvl+1;up=true}if(lvl<5){if(!S.pick)S.pick={};S.pick[m.id+":"+k]=Math.min(lvl+1,maxLv(m,k))}}else S.xp+=5;
   S.coins+=gain;save();bar();
   a.appendChild(h("div",{class:"card res notch"},
     h("span",{class:"label"},m.t+" · "+t(k)+" · "+t("level")+" "+lvl),
-    h("div",{class:"big",style:"font-size:44px"},win?t("youWin"):t("botWins")),win&&nm()?h("p",{class:"hello",style:"margin:0"},"Well done, "+nm()+"! 🎉"):nm()?h("p",{class:"hello",style:"margin:0"},"Try again, "+nm()+". You can do it! 💪"):null,
+    h("div",{class:"big",style:"font-size:44px"},win?t("youWin"):({bridgecar:1,commas:1,mock:1,tubes:1,movie:1}[k]?"Not this time!":t("botWins"))),win&&nm()?h("p",{class:"hello",style:"margin:0"},"Well done, "+nm()+"! 🎉"):nm()?h("p",{class:"hello",style:"margin:0"},"Try again, "+nm()+". You can do it! 💪"):null,
     h("p",{style:"margin:0"},line),
     tmLine?h("p",{class:"gtimerline",style:"margin:0"},tmLine):null,
     up?h("span",{class:"badge lvup"},t("lvup")+" "+(lvl+1)):null,
