@@ -83,7 +83,7 @@ lsActDone() 14162-14164 · lsSit() 14165-14168 · lsConv() 14169-14169 · lsText
 lsExp() 14190-14198 · lsChecklist() 14199-14211 · lsEnd() 14212-15012 · lsK() 15013-15013 · lsD() 15014-15014 · lsCount() 15015-15015 · lsFinN() 15016-15016 · lsNextN() 15017-15017
 lsSoonN() 15018-15018 · lsSoonTx() 15019-15019 · lsL1Fin() 15020-15020 · lsL2Soon() 15021-15021 · lessonN() 15022-15022 · lesson2() 15023-15023 · lsSteps2() 15024-15031 · lsNuList() 15032-15032
 lsNu() 15033-15033 · lsProdCheck() 15034-15064 · lsProd() 15065-15072 · lsEnd2() 15073-15318 · DWN 15319-15337 · DWNL 15338-15338 · dwBox() 15339-15341 · dwIdx() 15342-15343
-USUK 15344-15372 · ukNotes() 15373-15377 · todoStrip() 15378-15383 · xLabels() 15384-15542 · dwHit() 15543-15543 · dwLine() 15544-15889 · start() 15890-15900
+USUK 15344-15372 · ukNotes() 15373-15377 · todoStrip() 15378-15383 · xLabels() 15384-15635 · dwHit() 15636-15636 · dwLine() 15637-15982 · start() 15983-15993
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -15540,6 +15540,99 @@ INPUT2["b1-2"].l2={ who:"Physiotherapist",
   ["I can understand and explain rules: have to, must, mustn't.", "Eu sei entender e explicar regras: have to, must, mustn't."],
   ["I can say what is not necessary with don't have to.", "Eu sei dizer o que não é necessário com don't have to."],
   ["I can give health advice with should and shouldn't.", "Eu sei dar conselhos de saúde com should e shouldn't."]]};
+/* LUISA-33 (29/11) · b1-3 What if…: Lesson 2 (Remember it: acampamento com o Max, zero conditional e time words) + Lesson 3 (Use it: conselho para a colega Sara sobre comprar carro) */
+INPUT2["b1-3"].l2={ who:"Friend",
+ name:"Max",
+ sit:{"t": "Planning a camping weekend", "en": "You and your friend Max are planning a camping trip this weekend. The weather is not certain.", "pt": "Você e seu amigo Max estão planejando acampar neste fim de semana. O tempo não está garantido."},
+ warm:[
+  ["In Lesson 1, where is the job offer?", ["In Dublin.", "In London.", "In Salvador."], "recall", "“Are you going to accept the job in Dublin?”"],
+  ["“If I ___ it, I'll have to move next month.”", ["accept", "will accept", "accepted"], "recall", "First conditional: if + present, will + verb."],
+  ["Chloe: “If I ___ you, I'd take a course there.”", ["were", "am", "would be"], "recall", "Advice: If I were you, I'd…"],
+  ["“I'll call you as soon as I ___.”", ["decide", "will decide", "decided"], "recall", "No will after as soon as."]],
+ conv:[
+  ["them", "So, are we still going camping this weekend?", "E aí, ainda vamos acampar neste fim de semana?"],
+  ["me", "Yes, **if** the weather **is** OK. The forecast says there's a chance of rain on Saturday.", "Vamos, se o tempo ajudar. A previsão diz que pode chover no sábado."],
+  ["them", "Then let's take the big tent **in case** it **rains**.", "Então vamos levar a barraca grande caso chova."],
+  ["me", "Good idea. And I**'ll bring** my little stove. **When** you **cook** outside, everything **tastes** better!", "Boa ideia. E eu levo meu fogareiro. Quando você cozinha ao ar livre, tudo fica mais gostoso!"],
+  ["them", "True! What time are we leaving?", "Verdade! Que horas a gente sai?"],
+  ["me", "**As soon as** I **finish** work on Friday. Around five?", "Assim que eu sair do trabalho na sexta. Umas cinco?"],
+  ["them", "Perfect. I'll wait at home **until** you **call**.", "Perfeito. Fico esperando em casa até você ligar."],
+  ["me", "And **if** we **get** lost, I**'ll use** the map on my phone.", "E se a gente se perder, eu uso o mapa no celular."],
+  ["them", "Hmm, the campsite has no signal. **If** it **had** internet, that **would be** easy!", "Hum, o camping não tem sinal. Se tivesse internet, seria fácil!"],
+  ["me", "Really? Then I**'ll print** the map **before** we **go**.", "Sério? Então imprimo o mapa antes de a gente ir."],
+  ["them", "Smart. Honestly, **if I had** a car, **I'd go** camping every weekend.", "Esperto. Falando sério, se eu tivesse carro, acampava todo fim de semana."],
+  ["me", "Well, **if** you **help** me with the petrol, you can come every weekend!", "Bom, se você me ajudar com a gasolina, pode vir todo fim de semana!"]],
+ convQs:[
+  ["What are the two friends doing?", ["Getting ready for a short trip outdoors.", "Booking a hotel for the weekend.", "Buying a new car together."], "gist", "They plan a camping weekend."],
+  ["Why does the speaker decide to print the map?", ["Their phones won't help them find the way at the campsite.", "Max doesn't like phones.", "The forecast says it will be sunny."], "inference", "No signal there, so the phone map won't work."],
+  ["Max owns a car.", ["False", "True", "The text doesn't say"], "tfng", "“If I had a car…” = he doesn't have one."]],
+ nuT:"Zero conditional and time words: when, as soon as, until, in case",
+ nuLabel:"Same grammar, new plans",
+ prod:[
+  ["Something you'll do as soon as / when you get home today", "Algo que você vai fazer assim que / quando chegar em casa hoje", "As soon as I get home, I'll have a shower."],
+  ["Something you always take with you in case…", "Algo que você sempre leva caso…", "I always take an umbrella in case it rains."],
+  ["An imaginary situation (if + past, would)", "Uma situação imaginária (if + passado, would)", "If I had more free time, I'd learn the guitar."]],
+ checks:[
+  ["\\b(if|when|as soon as|until|before|after|in case)\\b[^,.?!]*\\b(will|won't)\\b|\\b(if|when|as soon as|until|before|after|in case)\\s+(i|you|he|she|it|we|they)'ll\\b", "No will after if, when, as soon as, until or in case: As soon as I get home, I'll…", "Sem will depois de if, when, as soon as, until ou in case: As soon as I get home, I'll…"],
+  ["\\bif\\s+(i|you|he|she|it|we|they)\\s+would\\b", "Imaginary situation → if + past: If I had…, I'd…", "Situação imaginária → if + passado: If I had…, I'd…"]],
+ prac:[
+  ["Take a jacket in case it ___ cold tonight.", ["gets", "will get", "got"], "grammar", "in case + present."],
+  ["I'll wait here until you ___ back.", ["come", "will come", "came"], "grammar", "until + present, not will."],
+  ["When you heat ice, it ___.", ["melts", "will melt", "melted"], "grammar", "Zero conditional: a fact → present + present."],
+  ["If I ___ a car, I'd drive to the beach every weekend.", ["had", "have", "would have"], "grammar", "Imaginary → if + past."],
+  ["She'll text you as soon as she ___.", ["lands", "will land", "landed"], "grammar", "as soon as + present."]],
+ cans:[
+  ["I can talk about future plans with if, when, as soon as and until.", "Eu sei falar de planos com if, when, as soon as e until."],
+  ["I can say what I take in case something happens.", "Eu sei dizer o que levo caso algo aconteça."],
+  ["I can talk about imaginary situations with if + past and would.", "Eu sei falar de situações imaginárias com if + passado e would."]]};
+INPUT2["b1-3"].l3={ who:"Coworker",
+ name:"Sara",
+ sit:{"t": "A coworker asks for advice", "en": "Your coworker Sara can't decide if she should buy a car. You talk, and then you write her a message with your advice.", "pt": "Sua colega Sara não consegue decidir se compra um carro. Vocês conversam, e depois você escreve uma mensagem com seu conselho."},
+ warmDone:["Warm-up: you remembered Lessons 1 and 2", "Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["In Lesson 2, why do they take the big tent?", ["Because it might rain.", "Because Max has a dog.", "Because the campsite is closed."], "recall", "“Let's take the big tent in case it rains.”"],
+  ["“I'll wait at home until you ___.”", ["call", "will call", "called"], "recall", "until + present."],
+  ["Max: “If I ___ a car, I'd go camping every weekend.”", ["had", "have", "would have"], "recall", "Imaginary → if + past."]],
+ conv:[
+  ["them", "Can I ask your advice? I can't decide if I should buy a car.", "Posso pedir um conselho? Não consigo decidir se compro um carro."],
+  ["me", "Hmm. How do you get to work now?", "Hum. Como você vem para o trabalho hoje?"],
+  ["them", "By bus. It takes an hour. **If I had** a car, **it would take** twenty minutes.", "De ônibus. Leva uma hora. Se eu tivesse carro, levaria vinte minutos."],
+  ["me", "True, but cars are expensive. **If you buy** one, **you'll have to** pay for parking too.", "Verdade, mas carro é caro. Se você comprar um, vai ter que pagar estacionamento também."],
+  ["them", "I know. **When** I **think** about the costs, I **get** a headache!", "Eu sei. Quando penso nos custos, me dá dor de cabeça!"],
+  ["me", "**If I were you, I'd try** a bike first. There's a cycle path near your street.", "Se eu fosse você, testaria uma bicicleta primeiro. Tem uma ciclovia perto da sua rua."],
+  ["them", "A bike? **What would** I **do if** it **rained**?", "Bicicleta? O que eu faria se chovesse?"],
+  ["me", "Take the bus on those days! Or keep a raincoat at the office **in case** it **rains**.", "Pega o ônibus nesses dias! Ou deixa uma capa de chuva no escritório caso chova."],
+  ["them", "Not bad. Can you send me the link to that bike shop?", "Nada mal. Pode me mandar o link daquela loja de bicicletas?"],
+  ["me", "Sure. I**'ll send** it **as soon as** I **get** back to my desk.", "Claro. Mando assim que voltar para a minha mesa."]],
+ convQs:[
+  ["What is Sara's problem?", ["She isn't sure about a big purchase.", "She lost her bike.", "She is always late for the bus."], "gist", "She can't decide whether to buy a car."],
+  ["Why does the speaker mention parking?", ["To show that a car has extra costs.", "Because there's no parking at the office.", "Because Sara already has a car."], "inference", "“You'll have to pay for parking too” = more money."],
+  ["How does Sara feel about the costs of a car?", ["Stressed when she thinks about them.", "Happy, because cars are cheap.", "Sure she can pay them easily."], "feeling", "“I get a headache!”"]],
+ nuT:["First conditional", "Second conditional"],
+ nuLabel:"Grammar for the task",
+ nuEyebrow:["Grammar for the task", "Gramática para a tarefa"],
+ prodStep:"Your turn: a message with advice",
+ prodTitle:["Write Sara a message with your advice", "Escreva para a Sara uma mensagem com seu conselho"],
+ prodIntro:["Three parts: show you understand, real results (if + present, will), your advice (If I were you, I'd…).", "Três partes: mostre que entendeu, resultados reais (if + present, will), seu conselho (If I were you, I'd…)."],
+ prodDone:["You wrote a message with advice", "Você escreveu uma mensagem com conselho"],
+ prodUnit:["parts", "partes"],
+ prod:[
+  ["Show you understand the problem", "Mostre que você entendeu o problema", "Hi Sara! I know the bus takes ages, and a car would make life easier.", "long"],
+  ["Real results (if + present, will)", "Resultados reais (if + present, will)", "If you buy a car, you'll spend a lot on petrol and parking.", "long"],
+  ["Your advice (If I were you, I'd…)", "Seu conselho (If I were you, I'd…)", "If I were you, I'd try a bike for a month. Let me know what you decide!", "long"]],
+ checks:[
+  ["\\b(if|when|as soon as|until|before|after|in case)\\b[^,.?!]*\\b(will|won't)\\b|\\b(if|when|as soon as|until|before|after|in case)\\s+(i|you|he|she|it|we|they)'ll\\b", "No will after if, when, as soon as, until or in case: As soon as I get home, I'll…", "Sem will depois de if, when, as soon as, until ou in case: As soon as I get home, I'll…"],
+  ["\\bif\\s+(i|you|he|she|it|we|they)\\s+would\\b", "Imaginary situation → if + past: If I had…, I'd…", "Situação imaginária → if + passado: If I had…, I'd…"]],
+ prac:[
+  ["If you ___ a car, you'll need a parking space.", ["buy", "will buy", "bought"], "grammar", "First conditional: if + present."],
+  ["If I ___ you, I'd wait a few months.", ["were", "am", "will be"], "grammar", "Advice: If I were you…"],
+  ["What would you do if the bus ___ late every day?", ["was", "is", "will be"], "grammar", "Imaginary → if + past."],
+  ["If it rains, I ___ the bus.", ["'ll take", "'d take", "took"], "grammar", "Real possibility → will."],
+  ["I'll call you when I ___ the price.", ["know", "will know", "knew"], "grammar", "when + present, not will."]],
+ cans:[
+  ["I can write a message giving advice.", "Eu sei escrever uma mensagem dando conselho."],
+  ["I can explain real results with if + present and will.", "Eu sei explicar resultados reais com if + present e will."],
+  ["I can give advice with If I were you, I'd…", "Eu sei aconselhar com If I were you, I'd…"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
