@@ -3839,6 +3839,8 @@ function wgenius(m){
   var ui=arcade(m,"genius"),lvl=lvOf(m,"genius"),my=tok,GM=GNM[m.id]||["pronouns"],set=GN[GM.indexOf(S.gnmode)>=0?S.gnmode:GM[0]],L=GNL[lvl-1],ms=L[0],help=L[1],goal=L[2];
   var pool=shuffle(set.items),pi=0,seq=[],i=0,state="show",lives=3,best=0,doneP=[],over=false;
   function draw1(){if(pi>=pool.length){pool=shuffle(set.items);pi=0}return pool[pi++]}
+  /* show the answer inside the sentence only when the pad is a real word for the gap ("I going to study" / "at — nothing tomorrow" are not English) */
+  function fillG(s,p){if(/^—/.test(p))return s.replace(/___ ?/,"")+" (no preposition)";if(set===GN.future||s.indexOf("___")<0)return s+" → "+p;return s.replace("___",p)}
   seq=[draw1(),draw1()];
   var modes=h("div",{class:"chips",style:"justify-content:center;margin:6px 0 10px"},GM.length<2?[]:GM.map(function(k){return h("button",{class:"pillbtn"+(GN[k]===set?" on":""),onclick:function(){S.gnmode=k;save();wgenius(m)}},GN[k].t)}));
   var strip=h("div",{class:"gnstrip"}),center=h("div",{class:"gncenter"}),board=h("div",{class:"gnboard"}),msg=h("p",{class:"wtsay",role:"status"});
@@ -3851,7 +3853,7 @@ function wgenius(m){
   function score(){ui.board([faceEl()," "+t("you")],best+" / "+goal,[t("level")+" "+lvl,"Round "+(seq.length-1)],t("lives"),"♥♥♥".slice(0,lives)+"♡♡♡".slice(0,3-lives))}
   function say(s,c){msg.className="wtsay "+(c||"");msg.textContent=s}
   function cset(w,s2,on){center.innerHTML="";center.className="gncenter"+(on?" on":"");center.appendChild(h("div",null,h("div",{class:"w"},w),s2?h("div",{class:"s"},s2):null))}
-  function drawStrip(n){if(!help)return;strip.innerHTML="";seq.slice(0,n).forEach(function(it,k){var dn=state==="input"&&k<i,nw=state==="input"&&k===i;strip.appendChild(h("span",{class:"chip"+(dn?" ok":"")+(nw?" now":"")},(k+1)+". "+(dn?it[0].replace("___",doneP[k]):it[0])))})}
+  function drawStrip(n){if(!help)return;strip.innerHTML="";seq.slice(0,n).forEach(function(it,k){var dn=state==="input"&&k<i,nw=state==="input"&&k===i;strip.appendChild(h("span",{class:"chip"+(dn?" ok":"")+(nw?" now":"")},(k+1)+". "+(dn?fillG(it[0],doneP[k]):it[0])))})}
   function lock(on){pads.forEach(function(b){b.disabled=on})}
   function wait(ms2,f){var t0=gclk(performance.now());(function lp(){if(my!==tok)return;if(gclk(performance.now())-t0>=ms2)f();else setTimeout(lp,50)})()}
   function show(){
@@ -3864,14 +3866,14 @@ function wgenius(m){
     if(state!=="input"||over||GP.on)return;
     var it=seq[i],p=set.pads[k],acc=set.pads.indexOf(it[1])>=0?[it[1]]:it[1].split(" "),ok=acc.indexOf(p)>=0;
     b.classList.remove("lit","no");void b.offsetWidth;
-    if(ok){b.classList.add("lit");setTimeout(function(){b.classList.remove("lit")},260);doneP[i]=p;i++;drawStrip(seq.length);cset("✓ "+p,"",true);say("✓ "+it[0].replace("___",p),"good");
+    if(ok){b.classList.add("lit");setTimeout(function(){b.classList.remove("lit")},260);doneP[i]=p;i++;drawStrip(seq.length);cset("✓ "+p,"",true);say("✓ "+fillG(it[0],p),"good");
       if(i>=seq.length){best=Math.max(best,seq.length);state="wait";lock(true);score();
         if(best>=goal){over=true;say("🏆 "+best+" in a row!","good");setTimeout(function(){if(my===tok)arcadeEnd(m,"genius",true,best+" words in a row · "+set.t,lvl)},1200);return}
         seq.push(draw1());setTimeout(function(){if(my===tok){say("⭐ Perfect! One more word…","good");setTimeout(function(){if(my===tok)show()},800)}},500)}
       else setTimeout(function(){if(my===tok&&state==="input")cset("?","word "+(i+1)+" of "+seq.length,false)},450)}
     else{b.classList.add("no");lives--;state="wait";lock(true);
       miss(m,"genius",it[0],p,acc.join(" / "),set.tip);
-      cset(acc.join(" / "),"not “"+p+"”",true);say("✗ "+it[0].replace("___",acc.join(" / ")),"bad");score();
+      cset(acc.join(" / "),"not “"+p+"”",true);say("✗ "+fillG(it[0],acc.join(" / ")),"bad");score();
       setTimeout(function(){if(my!==tok)return;if(lives<=0){over=true;arcadeEnd(m,"genius",false,"Best: "+best+" words in a row · goal "+goal,lvl)}else show()},2300)}
   }
   score();ui.ready(function(){if(my===tok)show()});
@@ -5946,15 +5948,15 @@ function arcModBtn(m,k){var lv=lvOf(m,k),won=wonOf(m,k);
 GN.future={t:"will · going to · present continuous · present simple",pads:["will","going to","present continuous","present simple"],
   tip:"will = prediction, quick decision, promise · going to = plan or clear evidence · present continuous = fixed arrangement · present simple = timetable",
   items:[["I think it ___ rain later.","will"],["The phone's ringing! I ___ get it.","will"],["I promise I ___ call you tonight.","will"],["That bag is heavy. I ___ help you.","will"],["One day robots ___ do our homework.","will"],
-   ["Look at those clouds! It ___ rain.","going to"],["I ___ study medicine. That's my plan.","going to"],["Careful! You ___ fall!","going to"],["We ___ paint the house this summer.","going to"],["She ___ start the gym in January.","going to"],
+   ["Look at those clouds! It ___ rain.","going to"],["I ___ study medicine. That's my plan.","going to"],["Careful! You ___ fall!","going to"],["We ___ paint the house this summer. We've bought the paint.","going to"],["She ___ start the gym in January. It's her plan.","going to"],
    ["I ___ (meet) Ana at 5 tomorrow.","present continuous"],["We ___ (fly) to Rome on Monday.","present continuous"],["She ___ (see) the dentist at 3.","present continuous"],["They ___ (have) a party on Saturday.","present continuous"],["My cousin ___ (arrive) at 10 tonight.","present continuous"],
    ["The train ___ (leave) at 8:15.","present simple"],["The film ___ (start) at 9 p.m.","present simple"],["The course ___ (begin) on Monday.","present simple"],["The shop ___ (close) at 6 tomorrow.","present simple"],["The plane ___ (land) at noon.","present simple"]]};
 GN.time={t:"in · on · at · no preposition",pads:["in","on","at","— nothing"],
-  tip:"in = months, years, seasons, parts of the day · on = days and dates · at = times, night, the weekend · nothing before tomorrow, next, last, every",
-  items:[["___ Monday","on"],["___ 7 o'clock","at"],["___ July","in"],["___ tomorrow","— nothing"],["___ the weekend","at"],["___ the morning","in"],["___ 2010","in"],["___ my birthday","on"],["___ summer","in"],["___ night","at"],["___ next week","— nothing"],["___ last year","— nothing"],["___ noon","at"],["___ Christmas Day","on"],["___ Friday night","on"],["___ every day","— nothing"],["___ the evening","in"],["___ 5 May","on"]]};
+  tip:"in = months, years, seasons, parts of the day · on = days and dates · at = times, night, the weekend (US: on the weekend) · nothing before tomorrow, next, last, every",
+  items:[["___ Monday","on"],["___ 7 o'clock","at"],["___ July","in"],["___ tomorrow","— nothing"],["___ the weekend","at on"],["___ the morning","in"],["___ 2010","in"],["___ my birthday","on"],["___ summer","in"],["___ night","at"],["___ next week","— nothing"],["___ last year","— nothing"],["___ noon","at"],["___ Christmas Day","on"],["___ Friday night","on"],["___ every day","— nothing"],["___ the evening","in"],["___ 5 May","on"]]};
 GN.transport={t:"by · on · in · at",pads:["by","on","in","at"],
   tip:"by + transport (by bus) · on foot / on the bus / on a bike · in a car / in a taxi · at the station / at the bus stop",
-  items:[["go ___ bus","by"],["travel ___ train","by"],["go ___ plane","by"],["go ___ bike","by"],["walk: ___ foot","on"],["get ___ the bus","on"],["get ___ the train","on"],["ride ___ a bike","on"],["get ___ a taxi","in"],["sit ___ the car","in"],["get ___ a car","in"],["wait ___ the bus stop","at"],["arrive ___ the airport","at"],["meet ___ the station","at"],["change trains ___ Paris","in"],["be ___ the plane","on"]]};
+  items:[["go ___ bus","by"],["travel ___ train","by"],["go ___ plane","by"],["go ___ bike","by"],["walk: ___ foot","on"],["get ___ the bus","on"],["get ___ the train","on"],["ride ___ a bike","on"],["get ___ a taxi","in"],["sit ___ the car","in"],["get ___ a car","in"],["wait ___ the bus stop","at"],["arrive ___ the airport","at"],["meet ___ the station","at"],["change trains ___ Paris","in at"],["be ___ the plane","on"]]};
 GNM["a1-2"]=["time"];GNM.transport=["transport"];
 /* ---------- spelling check for free writing (no internet needed) ---------- */
 var SPDICT=null;
