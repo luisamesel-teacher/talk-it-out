@@ -8170,6 +8170,8 @@ var QWRULES=[
  ["indirect","g:b1-5",function(G,R,D){return /\b(know|tell me|wonder|idea) (where|what|when|how|why|if) (is|are|does|do|did|can|was)\b/.test(G)&&!/\b(know|tell me|wonder|idea) (where|what|when|how|why|if) (is|are|does|do|did|can|was)\b/.test(R)}],
  ["ppvpast","g:b1-1",function(G,R,D){return /\b(yesterday|ago|last|in (19|20)\d\d|when i was)\b/.test(R)&&/(^|\s)(have|has|'ve|'s) \w+/.test(D.g)&&!/(^|\s)(have|has|'ve)\b/.test(D.r)}],
  ["pastvpp","g:a2-4",function(G,R,D){return /\b(ever|never|yet|already|just|so far|before|times|twice|once)\b/.test(R)&&/(^|\s)(have|has|'ve|'s) \w+/.test(D.r)&&!/(^|\s)(have|has|'ve)\b/.test(D.g)}],
+ /* ALU-B1 (29/11): "The book I bought it yesterday" (extra pronoun inside a relative clause) goes to relative clauses, not to object pronouns */
+ ["relresume","g:b1-5",function(G,R){var m=G.match(/\b((?:the|a|an|this|that) \w+ (?:which |that |who |whom )?(?:i|you|he|she|we|they) \w+) (it|him|her|them)\b/);return !!m&&R.indexOf(m[1])>=0&&R.indexOf(m[0])<0}],
  ["usedtopast","g:b1-1",function(G,R){return /\bused? to (\w+ed|went|saw|had|did|got|made|took|came|ate|drank|wrote|ran|swam|was|were|bought|thought|knew)\b/.test(G)&&/\bused to [a-z]+\b/.test(R)&&!/\bused to (\w+ed|went|saw|had|did|got|made|took|came|ate|wrote|ran|was|were)\b/.test(R)}],
  ["usedto","g:b1-1",function(G,R,D){return qwIs(D,["use to","used","am used to","was used to","usually"],["used to","use to"])||/\bdid(n't)?( \w+)? used to\b/.test(G)}],
  ["modal","g:b1-2",function(G,R,D){return qwIs(D,["mustn't","don't have to","doesn't have to","must not"],["mustn't","don't have to","doesn't have to"])||/\b(must|should|can|might|will|would|could) to\b/.test(D.g)}],
@@ -8354,11 +8356,13 @@ function qwTgt(key){var t=key.split(":"),q=t[0]==="qw"?qwById(t[1]):null,m=t[0]=
   if(q)return {title:q.ic+" "+q.t,what:"There's a 5-minute lesson that fixes this:",btn:"Try it ▸",tag:"5 min ▸",go:function(){go("qw/"+t[1])}};
   if(m&&GR[m.id])return {title:"📘 "+m.lv+" · "+m.t+": "+GR[m.id].pts.map(function(p){return p.t}).join(" · "),what:"This grammar guide explains it step by step:",btn:"Open the guide ▸",tag:"Guide ▸",go:function(){grammar(m,cur&&cur.m&&cur.m!==m.id?cur.m:null)}};
   return null}
+/* ALU-B1 (29/11): a gap answer alone ("I bought it yesterday") looked like a wrong sentence; show the whole sentence when the question has a gap */
+function qwFull(x,v){var q=String(x.q||"");return q.indexOf("___")>=0&&q.length<140?qwSent(q,v):v}
 function qwToast(key){var T=qwTgt(key),x=(S.qwhint||{})[key];if(!T||!x)return;var old=document.querySelector(".qwtoast");if(old)old.remove();
   var el=h("div",{class:"qwtoast",role:"status"},
     h("span",{class:"qwt-ic","aria-hidden":"true"},"💡"),
     h("div",{class:"qwt-tx"},h("b",null,"Classic mistake!"),
-      h("p",null,h("s",null,x.got)," → ",h("b",{class:"qwt-ok"},x.right)),
+      h("p",null,h("s",null,qwFull(x,x.got))," → ",h("b",{class:"qwt-ok"},qwFull(x,x.right))),
       h("p",{class:"hint"},T.what+" ",h("b",null,T.title))),
     h("div",{class:"qwt-b"},h("button",{class:"btn",onclick:function(){el.remove();T.go()}},T.btn),h("button",{class:"btn ghost",onclick:function(){el.remove()}},"Later")));
   document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.classList.add("out")},12000);setTimeout(function(){if(el.parentNode)el.remove()},12600)}
@@ -15466,7 +15470,7 @@ function lsSoonN(id,n){if(n<2)return false;var r=(S.lsn||{})[n===2?id:id+"#"+(n-
 function lsSoonTx(n){return n===2?tx("⏰ Recommended tomorrow: it fixes better after a night's sleep","⏰ Recomendado amanhã: fixa melhor depois de uma noite de sono"):tx("⏰ Recommended in 2 days: spacing helps you remember","⏰ Recomendado daqui a 2 dias: o intervalo ajuda a lembrar")}
 function lsL1Fin(id){return !!((S.lsn||{})[id]||{}).fin}
 function lsL2Soon(id){var r=(S.lsn||{})[id];return !!(r&&r.fin&&r.finDay&&today()-r.finDay<1)}
-function lessonN(m,n){var b=m.base||m;if(n===1)return lesson(b,lsFinN(b.id,1));var D=INPUT2[b.id]&&INPUT2[b.id]["l"+n];if(!D)return;var m2=Object.create(b);m2.l2=true;m2.ln=n;m2.base=b;m2.sit=D.sit;lesson(m2)}
+function lessonN(m,n){var b=m.base||m;if(n===1)return lesson(b,lsFinN(b.id,1));var D=INPUT2[b.id]&&INPUT2[b.id]["l"+n];if(!D)return;var m2=Object.create(b);m2.l2=true;m2.ln=n;m2.base=b;m2.sit=D.sit&&!D.sit.who?Object.assign({who:D.who||(b.sit&&b.sit.who)},D.sit):D.sit;lesson(m2)}
 function lesson2(m){lessonN(m,2)}
 function lsSteps2(m){var D=lsD(m),st=[];
   D.warm.forEach(function(q){st.push({k:"q",n:D.warmLabel||"Do you remember?",q:q,g:"warm"})});
@@ -15879,7 +15883,7 @@ INPUT2["b1-1"].l2={ who:"Grandmother",
  checks:[
   ["^(?!.*\\bdid(n't| not)?\\b).*\\buse to\\b", "Used to: I used to play (with -d). Only after did: Did you use to…? / I didn't use to…", "Used to: I used to play (com -d). Só depois de did: Did you use to…? / I didn't use to…"],
   ["\\b(i'm|i am|you're|you are|we're|we are|they're|they are|he's|he is|she's|she is)\\s+\\w+ing\\b[^.]*\\b(since|for)\\b", "With for / since (until now), use the present perfect (continuous): I've been studying since March.", "Com for / since (até agora), use o present perfect (continuous): I've been studying since March."],
-  ["\\b(have|has|'ve)\\s+(\\w+ed|been|gone|done|made|had|bought|seen|met)\\b[^.]*\\b(in (19|20)\\d\\d|last (week|month|year|summer)|yesterday|\\d+ (years|months|days) ago)\\b", "Finished time (in 2023, last year, ago) → past simple: I moved in 2023.", "Tempo terminado (in 2023, last year, ago) → past simple: I moved in 2023."]],
+  ["\\b(have|has|'ve)\\s+(\\w+ed|been|gone|done|made|had|bought|seen|met)\\b(?:(?!\\bsince\\b)[^.])*\\b(in (19|20)\\d\\d|last (week|month|year|summer)|yesterday|\\d+ (years|months|days) ago)\\b", "Finished time (in 2023, last year, ago) → past simple: I moved in 2023.", "Tempo terminado (in 2023, last year, ago) → past simple: I moved in 2023."]],
  prac:[
   ["I ___ English since March.", ["'ve been learning", "'m learning", "learn"], "grammar", "since + until now → present perfect continuous."],
   ["She ___ him since school. They're best friends.", ["has known", "has been knowing", "knows"], "grammar", "know is a state verb → present perfect simple, not continuous."],
@@ -15928,7 +15932,7 @@ INPUT2["b1-1"].l3={ who:"Old friend",
  checks:[
   ["^(?!.*\\bdid(n't| not)?\\b).*\\buse to\\b", "Used to: I used to play (with -d). Only after did: Did you use to…? / I didn't use to…", "Used to: I used to play (com -d). Só depois de did: Did you use to…? / I didn't use to…"],
   ["\\b(i'm|i am|you're|you are|we're|we are|they're|they are|he's|he is|she's|she is)\\s+\\w+ing\\b[^.]*\\b(since|for)\\b", "With for / since (until now), use the present perfect (continuous): I've been studying since March.", "Com for / since (até agora), use o present perfect (continuous): I've been studying since March."],
-  ["\\b(have|has|'ve)\\s+(\\w+ed|been|gone|done|made|had|bought|seen|met)\\b[^.]*\\b(in (19|20)\\d\\d|last (week|month|year|summer)|yesterday|\\d+ (years|months|days) ago)\\b", "Finished time (in 2023, last year, ago) → past simple: I moved in 2023.", "Tempo terminado (in 2023, last year, ago) → past simple: I moved in 2023."]],
+  ["\\b(have|has|'ve)\\s+(\\w+ed|been|gone|done|made|had|bought|seen|met)\\b(?:(?!\\bsince\\b)[^.])*\\b(in (19|20)\\d\\d|last (week|month|year|summer)|yesterday|\\d+ (years|months|days) ago)\\b", "Finished time (in 2023, last year, ago) → past simple: I moved in 2023.", "Tempo terminado (in 2023, last year, ago) → past simple: I moved in 2023."]],
  prac:[
   ["We ___ school ten years ago.", ["finished", "have finished", "have been finishing"], "grammar", "ago → past simple."],
   ["What ___ since we last met?", ["have you been doing", "are you doing", "did you do"], "grammar", "since + until now → present perfect continuous."],
@@ -15978,7 +15982,7 @@ INPUT2["b1-2"].l2={ who:"Physiotherapist",
   ["\\b(he|she|it|my \\w+)\\s+(have|don't have)\\s+to\\b", "He / she → has to / doesn't have to.", "He / she → has to / doesn't have to."],
   ["\\b(i|you|we|they)\\s+has\\s+to\\b", "I / you / we / they → have to.", "I / you / we / they → have to."]],
  prac:[
-  ["You ___ smoke in the hospital. It's against the rules.", ["mustn't", "don't have to", "shouldn't to"], "grammar", "Prohibited → mustn't."],
+  ["You ___ use your phone in the X-ray room. It's against the rules.", ["mustn't", "don't have to", "shouldn't to"], "grammar", "Prohibited → mustn't."],
   ["It's a holiday tomorrow, so we ___ go to work.", ["don't have to", "mustn't", "haven't to"], "grammar", "Not necessary → don't have to."],
   ["My brother ___ wear glasses to drive.", ["has to", "have to", "must to"], "grammar", "he → has to."],
   ["You look terrible. You ___ see a doctor.", ["should", "should to", "have"], "grammar", "Advice → should + verb."],
@@ -16418,7 +16422,7 @@ INPUT2["b1-6"].l3={ who:"Neighbour",
   ["\\b(you|they|we)\\s+(are|were|can|will|have|do)\\b[^?]*,\\s*isn'?t\\s+it\\?|\\b(he|she)\\s+(?!is\\b|was\\b|has\\b)\\w+s\\b[^?]*,\\s*isn'?t\\s+(he|she)\\?", "The tag copies the verb of the sentence: You're busy, aren't you? · She likes it, doesn't she?", "A tag repete o verbo da frase: You're busy, aren't you? · She likes it, doesn't she?"]],
  prac:[
   ["The music is too loud. Can you turn ___?", ["it down", "down it", "it"], "grammar", "Pronoun in the middle: turn it down."],
-  ["Who's going to look ___ the children?", ["after", "it after", "for"], "grammar", "look after = take care of (inseparable)."],
+  ["Who's going to look ___ the children while we're at work?", ["after", "it after", "to"], "grammar", "look after = take care of (inseparable). (Look for = procurar: other meaning.)"],
   ["You live near here, ___?", ["don't you", "aren't you", "isn't it"], "grammar", "live (present simple) → don't you?"],
   ["She can't swim, ___?", ["can she", "can't she", "does she"], "grammar", "Negative sentence → positive tag."],
   ["Those papers are old. Please throw ___.", ["them away", "away them", "it away"], "grammar", "them in the middle: throw them away."]],
@@ -17685,7 +17689,7 @@ INPUT2["flatmates"].l2={ who:"Neighbour",
   ["\\b(he|she|it|my \\w+)\\s+(have|don't have)\\s+to\\b|\\b(i|you|we|they)\\s+has\\s+to\\b", "have to / has to: she has to, we have to.", "have to / has to: she has to, we have to."]],
  prac:[
   ["Would you mind ___ the window?", ["closing", "to close", "close"], "grammar", "Would you mind + -ing."],
-  ["You ___ smoke in the building. It's against the rules.", ["mustn't", "don't have to", "haven't to"], "grammar", "Prohibited → mustn't."],
+  ["You ___ leave bikes in the hallway. It's against the rules.", ["mustn't", "don't have to", "haven't to"], "grammar", "Prohibited → mustn't."],
   ["We ___ pay for the cleaner. The landlord pays.", ["don't have to", "mustn't", "doesn't have to"], "grammar", "Not necessary → don't have to."],
   ["___ come to my birthday party?", ["Would you like to", "Would you like", "Do you like to"], "grammar", "Invitation → Would you like to…?"],
   ["My flatmate ___ work early on Mondays.", ["has to", "have to", "must to"], "grammar", "he / she → has to."]],
@@ -18558,7 +18562,7 @@ function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||m
   ex:["The campaign aims to raise awareness of plastic pollution.","Moving abroad meant facing a series of challenges.","She decided to pursue a career in medicine.","Rewriting the whole report was a daunting task.","We were stuck in heavy traffic for an hour."],
   bad:["I had a cultural shock and got stuck in strong traffic every day.","I experienced culture shock and got stuck in heavy traffic every day."]},
   [[["**Verb + noun**: words that go together.",["**face** a challenge · **raise** awareness · **pursue** a career"]],["**Adjective + noun**.",["**heavy** traffic · a **daunting** task · **highly** unlikely"]],["**Noun + noun**.",["**culture** shock (not cultural shock)"]]],
-   {tips:["Learn the whole chunk, not the single word: cumprir o prazo = meet a deadline (not fulfil a deadline).","Heavy goes with traffic, rain and smoker; strong goes with coffee, wind and accent.","In essays, a precise collocation scores more than a rare word."],tl:[["Trânsito pesado.","Heavy traffic."],["Conscientizar as pessoas.","Raise people's awareness."]],note:"Portuguese has its own collocations (trânsito pesado, cumprir prazo, tomar uma decisão). English often uses a different verb or adjective, so translate the whole chunk, not word by word."},
+   {tips:["Learn the whole chunk, not the single word: cumprir o prazo = meet a deadline (not fulfil a deadline).","Heavy goes with traffic, rain and workload; strong goes with coffee, wind and accent.","In essays, a precise collocation scores more than a rare word."],tl:[["Trânsito pesado.","Heavy traffic."],["Conscientizar as pessoas.","Raise people's awareness."]],note:"Portuguese has its own collocations (trânsito pesado, cumprir prazo, tomar uma decisão). English often uses a different verb or adjective, so translate the whole chunk, not word by word."},
    "Learn CHUNKS: face a challenge, raise awareness, heavy traffic.","collocation,raise awareness,face a challenge,pursue a career,meet a deadline,heavy traffic,culture shock",["Trânsito pesado|Heavy traffic","Conscientizar|Raise people's awareness"],undefined]);
  qc("c1-3",[["She's hoping to ___ a career in law.",["pursue","follow up","chase"]],["There was ___ traffic on the way home.",["heavy","strong","big"]]]);
  quiz("c1-3",[["The campaign aims to ___ awareness of mental health.",["raise","make","do"],"raise awareness (conscientizar)."],
