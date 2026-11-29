@@ -77,10 +77,10 @@ LAYERS 12224-12299 · lyOf() 12300-12300 · lyQuiz() 12301-12303 · lyPage() 123
 betaApply() 12326-12456 · INPUT2 12457-13405 · LS 13406-13406 · LSPART 13407-13407 · LSKIND 13408-13408 · lsTgt() 13409-13409 · lsPlain() 13410-13410 · lsSteps() 13411-13420
 lsMem() 13421-13421 · lsSave() 13422-13422 · lesson() 13423-13425 · lsExit() 13426-13426 · lsTop() 13427-13430 · lsNeed() 13431-13431 · lsGo() 13432-13432 · lsDots() 13433-13437
 lsFoot() 13438-13442 · lsRefresh() 13443-13443 · lsRun() 13444-13448 · lsShow() 13449-13453 · lsDecorate() 13454-13458 · lsActDone() 13459-13461 · lsSit() 13462-13465 · lsConv() 13466-13466
-lsText() 13467-13469 · LSTYPE 13470-13470 · lsKey() 13471-13471 · lsQ() 13472-13479 · lsGr() 13480-13486 · lsExp() 13487-13495 · lsChecklist() 13496-13508 · lsEnd() 13509-13979
-lsK() 13980-13980 · lsD() 13981-13981 · lsCount() 13982-13982 · lsFinN() 13983-13983 · lsNextN() 13984-13984 · lsSoonN() 13985-13985 · lsSoonTx() 13986-13986 · lsL1Fin() 13987-13987
-lsL2Soon() 13988-13988 · lessonN() 13989-13989 · lesson2() 13990-13990 · lsSteps2() 13991-13998 · lsNuList() 13999-13999 · lsNu() 14000-14000 · lsProdCheck() 14001-14009 · lsProd() 14010-14017
-lsEnd2() 14018-14254 · DWN 14255-14273 · DWNL 14274-14274 · dwBox() 14275-14277 · dwIdx() 14278-14278 · dwHit() 14279-14279 · dwLine() 14280-14623 · start() 14624-14634
+lsText() 13467-13469 · LSTYPE 13470-13470 · lsKey() 13471-13471 · lsQ() 13472-13479 · lsGr() 13480-13486 · lsExp() 13487-13495 · lsChecklist() 13496-13508 · lsEnd() 13509-14018
+lsK() 14019-14019 · lsD() 14020-14020 · lsCount() 14021-14021 · lsFinN() 14022-14022 · lsNextN() 14023-14023 · lsSoonN() 14024-14024 · lsSoonTx() 14025-14025 · lsL1Fin() 14026-14026
+lsL2Soon() 14027-14027 · lessonN() 14028-14028 · lesson2() 14029-14029 · lsSteps2() 14030-14037 · lsNuList() 14038-14038 · lsNu() 14039-14039 · lsProdCheck() 14040-14056 · lsProd() 14057-14064
+lsEnd2() 14065-14301 · DWN 14302-14320 · DWNL 14321-14321 · dwBox() 14322-14324 · dwIdx() 14325-14325 · dwHit() 14326-14326 · dwLine() 14327-14670 · start() 14671-14681
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -13977,6 +13977,45 @@ INPUT2["a2-6"].l2={who:"Customer service",name:"Tom",
   ["I bought a ___ jacket.",["beautiful black leather","leather black beautiful","black beautiful leather"],"grammar","Opinion → colour → material."],
   ["Which is right?",["I'm wearing a red dress.","I'm using a red dress.","I'm dressing a red dress."],"grammar","Clothes → wear (not use)."]],
  cans:[["I can explain a problem with an order on the phone.","Eu sei explicar um problema com um pedido por telefone."],["I can use wear, put on and try on.","Eu sei usar wear, put on e try on."],["I can put adjectives in the right order.","Eu sei colocar os adjetivos na ordem certa."]]};
+/* LUISA-33 a1-1 (Lesson 2/3) */
+INPUT2["a1-1"].l2.cans=["I can ask yes / no questions with be: Are you…? Is it…?","I can give short answers: Yes, I am. / No, I'm not.","I can talk about my family with his and her."];
+INPUT2["a1-1"].l3={who:"Teacher",name:"Mr Lee",
+ sit:{t:"Your student card",en:"Mr Lee, your teacher, is making student cards. He needs some details from you. Then you write in the class group chat.",pt:"O Mr Lee, seu professor, está fazendo as carteirinhas dos alunos. Ele precisa de alguns dados seus. Depois você escreve no grupo da turma."},
+ warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lessons 1 and 2","Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["Lesson 1: Kate asks “What's your name?” What does Ana answer?",["My name's Ana.","I name Ana.","Me name is Ana."],"recall","Nome: My name's Ana / I'm Ana."],
+  ["Lesson 2: Tom's wife is Carla. Choose the right sentence.",["His wife's name is Carla.","Her wife's name is Carla.","Your wife's name is Carla."],"recall","A esposa é do Tom (ele) → his."],
+  ["“Are you new here?” — “Yes, ___.”",["I am","I'm","I is"],"recall","Resposta curta afirmativa sem contração: Yes, I am."]],
+ conv:[
+  ["them","Good morning, Ana! **This is** your student card. **I** need some details.","Bom dia, Ana! Esta é a sua carteirinha. Preciso de alguns dados."],
+  ["me","Sure! No problem.","Claro! Sem problema."],
+  ["them","What's **your** surname?","Qual é o seu sobrenome?"],
+  ["me","**It's** Souza.","É Souza."],
+  ["them","Sorry, how do you spell that?","Desculpe, como se soletra?"],
+  ["me","S-O-U-Z-A.","S-O-U-Z-A."],
+  ["them","Thanks. And what's **your** email address?","Obrigado. E qual é o seu e-mail?"],
+  ["me","**It's** ana.souza@mail.com.","É ana.souza@mail.com."],
+  ["them","Sorry, can you repeat that, please?","Desculpe, pode repetir, por favor?"],
+  ["me","Ana dot Souza at mail dot com.","Ana ponto Souza arroba mail ponto com."],
+  ["them","Perfect. Oh, and please write a hello in our class group chat!","Perfeito. Ah, e por favor escreva um oi no grupo da turma!"],
+  ["me","OK, no problem!","Tá bom, sem problema!"]],
+ convQs:[
+  ["Why does Mr Lee talk to Ana?",["He needs information for a card.","He wants to give her a test.","He wants her phone."],"gist","Ele precisa dos dados dela para a carteirinha."],
+  ["Why does Mr Lee ask “Can you repeat that, please?”",["He didn't understand the email.","He doesn't like the email.","Ana's email is wrong."],"inference","Ele pede para repetir porque não entendeu bem o e-mail."],
+  ["“Ana dot Souza at mail dot com” is…",["ana.souza@mail.com","ana-souza@mail.com","anasouza.mail.com"],"vocab","dot = ponto (.) e at = arroba (@)."]],
+ nuLabel:"Useful expressions",nuEyebrow:["Useful expressions","Expressões úteis"],nu:{t:"Useful expressions: names, spelling and emails",use:"Use these ready phrases when you give your details or don't understand.",pt:"Frases prontas para dar seus dados ou pedir ajuda quando não entender.",form:[["Spelling","How do you spell that? — S-O-U-Z-A."],["Emails","@ = at · . = dot: ana dot souza at mail dot com"],["Help","Sorry, can you repeat that, please?"]],ex:["What's your surname? — It's Souza.","Hi everyone! I'm Ana. I'm from Recife.","My husband's name is Leo."],bad:[["I have 34 years.","I'm 34."],["My name Ana.","My name is Ana."],["Is from Recife.","I'm from Recife."]]},
+ prodStep:"Your turn: Say hello in the class group chat",prodTitle:["Say hello in the class group chat","Diga oi no grupo da turma"],prodIntro:["Write 3 short messages for your new classmates.","Escreva 3 mensagens curtas para os novos colegas."],prodDone:["Real task: say hello in the class group chat","Tarefa real: diga oi no grupo da turma"],prodUnit:["messages","mensagens"],
+ prod:[
+  ["Hello, your name and where you are from","Oi, seu nome e de onde você é","Hi everyone! I'm Ana. I'm from Recife."],
+  ["Your job or what you do","Sua profissão ou o que você faz","I'm a nurse."],
+  ["Someone in your family","Alguém da sua família","My husband's name is Leo. He's a cook."]],
+ prac:[
+  ["How do you ___ that? — S-O-U-Z-A.",["spell","say","write"],"grammar","Para pedir as letras: How do you spell that?"],
+  ["“@” in an email address is…",["at","dot","and"],"vocab","@ = at; . = dot."],
+  ["This is Ana. ___ email is ana.souza@mail.com.",["Her","His","Your"],"grammar","O e-mail é da Ana (ela) → her."],
+  ["Mr Lee is ___ teacher. (de Ana e Tom)",["their","they","them"],"grammar","De Ana e Tom (deles) → their."],
+  ["You didn't understand. What do you say?",["Sorry, can you repeat that, please?","Sorry, you repeat?","Repeat, please you?"],"vocab","Frase pronta para pedir que repitam: Sorry, can you repeat that, please?"]],
+ cans:["I can spell my name and say my email address.","I can ask someone to repeat or to spell a word.","I can introduce myself in a short message."]};
 function lsK(m){return m&&m.l2?m.id+"#"+(m.ln||2):m.id}
 function lsD(m){return INPUT2[m.id]["l"+(m.ln||2)]}
 function lsCount(id){var I=INPUT2[id];if(!I)return 0;var n=1;while(I["l"+(n+1)])n++;return n}
@@ -13999,6 +14038,8 @@ function lsSteps2(m){var D=lsD(m),st=[];
 function lsNuList(m){var D=lsD(m);if(D.nu)return [D.nu];if(!D.nuT)return [];var g=GR[m.id]||{pts:[]};return [].concat(D.nuT).map(function(t){return g.pts.filter(function(p){return p.t===t})[0]}).filter(Boolean)}
 function lsNu(m,s,b){var D=lsD(m);lsGr(m,{p:s.p||D.nu},b);var e=b.querySelector(".lsn-eyebrow");if(e)e.textContent="📘 "+(D.nuEyebrow?tx(D.nuEyebrow[0],D.nuEyebrow[1]):tx("Same grammar, new use","Mesma gramática, novo uso"))}
 function lsProdCheck(t){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length<2)return [tx("Write a full sentence.","Escreva uma frase completa.")];
+  if(/\byes,?\s+(i'm|you're|he's|she's|it's|we're|they're)\s*[.!]?\s*$/i.test(t))A.push(tx("Short answers have no contraction: Yes, I am. / Yes, she is.","Resposta curta afirmativa não tem contração: Yes, I am. / Yes, she is."));
+  if(/\b[Mm]y name\s+(?!is\b|'s\b)[A-Z][a-z]+/.test(t))A.push(tx("Don't forget is: My name is Ana.","Não esqueça o is: My name is Ana."));
   if(/^(sou|tenho|meu|minha|eu|ele|ela|o |a )/i.test(t))A.push(tx("Write it in English 🙂","Escreva em inglês 🙂"));
   if(/\b(i|you|he|she|we|they|my \w+|\w+'s \w+)\s+(have|has)\s+\d+\s*(years?|anos)?\b/i.test(t))A.push(tx("Age uses be: I'm 34 (not I have 34 years).","Idade usa be: I'm 34 (e não I have 34 years)."));
   if(/^(is|am|are)\b/i.test(t)&&!/\?\s*$/.test(t))A.push(tx("The sentence needs a subject: I'm… / She's… / It's…","Falta o sujeito: I'm… / She's… / It's…"));
@@ -14006,6 +14047,12 @@ function lsProdCheck(t){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length
   if(/(^|\s)i(\s|')/.test(t))A.push(tx("I is always a capital letter.","O I é sempre maiúsculo."));
   if(/\bim\b/i.test(t))A.push(tx("Write I'm with an apostrophe: I'm from…","Escreva I'm com apóstrofo: I'm from…"));
   if(/\bmy (mother|mom|mum|father|dad|sister|brother|husband|wife|son|daughter|friend|cousin|aunt|uncle|grandmother|grandfather|boyfriend|girlfriend|partner) name\b/i.test(t))A.push(tx("Use 's: my sister's name (o nome da minha irmã).","Use 's: my sister's name (o nome da minha irmã)."));
+  if(/\b(he|she|it)\s+(work|live|like|go|get|start|finish|watch|play|eat|drink|study|come|swim|need|want|love|read|cook|sleep|take)\b/i.test(t)&&!/\b(does|doesn't|can|can't|will|to|did|didn't)\s+\w*\s*(work|live|like|go|get|start|finish|watch|play|eat|drink|study|come|swim|need|want|love|read|cook|sleep|take)\b/i.test(t))A.push(tx("With he / she / it, add -s: she works, he lives.","Com he / she / it, o verbo ganha -s: she works, he lives."));
+  if(/\b(like|love|hate|enjoy)\s+(swim|run|cook|read|dance|play|walk|watch|study|travel|work|sleep|drive|sing|eat)\b/i.test(t))A.push(tx("After like / love: -ing (I like swimming) or to (I like to swim).","Depois de like / love: -ing (I like swimming) ou to (I like to swim)."));
+  if(/^(have|has)\s+(a|an|any|some)\b/i.test(t)&&/\?\s*$/.test(t))A.push(tx("To ask if something exists: Is there…? / Are there any…?","Para perguntar se existe: Is there…? / Are there any…? (não use have)."));
+  if(/\bthere (have|has)\b/i.test(t))A.push(tx("Use there is / there are (not there have).","Use there is / there are (e não there have)."));
+  if(/\b(want|need)\s+(go|eat|buy|drink|have|see|meet|study|work|visit)\b/i.test(t))A.push(tx("want / need + to: I want to go.","want / need + to: I want to go."));
+  if(/\bi'?m agree\b/i.test(t))A.push(tx("Say I agree (not I'm agree).","Diga I agree (e não I'm agree)."));
   return A}
 function lsProd(m,s,b){var D=lsD(m),i=LS.i,A1=m.lv==="A1",A2=m.lv==="A2",saved=LS.ans[i]||[],box=h("div",{style:"display:grid;gap:14px"}),fields=[];
   D.prod.forEach(function(p,k){var inp=p[3]==="long"?h("textarea",{class:"inp",rows:"3",id:"lsprod-"+k,autocomplete:"off",spellcheck:"false","aria-label":p[0]}):h("input",{class:"inp",type:"text",id:"lsprod-"+k,value:saved[k]||"",autocomplete:"off",spellcheck:"false","aria-label":p[0]}),fb=h("p",{class:"hint","aria-live":"polite"});if(p[3]==="long")inp.value=saved[k]||"";fields.push([inp,fb]);
