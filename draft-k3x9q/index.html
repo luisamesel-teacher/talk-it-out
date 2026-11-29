@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17701
-dwHit() 17702-17702 · dwLine() 17703-18048 · start() 18049-18066
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17731
+dwHit() 17732-17732 · dwLine() 17733-18078 · start() 18079-18096
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17699,6 +17699,36 @@ INPUT2["abroad"]={who:"Advisor",name:"Dr Kelly",grN:2,
   ["What does the student regret about their first weeks?",["Not mixing enough with local people.","Studying too much.","Making too many Irish friends."],"inference","“I could have made more Irish friends.”"],
   ["What is the student's general feeling about the experience?",["Very positive, despite a few small mistakes.","Disappointed that their English didn't improve.","Tired of living abroad."],"feeling","“Life-changing” and they want to go back."],
   ["The student has already finished the degree.",["False","True","The text doesn't say"],"tfng","“By the end of the year, I'll have finished my degree” – not yet."]]};
+/* LUISA-29/30 (29/11) · aula extra sp-football: A2 — contar o jogo para o amigo Theo; relato de partida; 4+4 perguntas */
+INPUT2["sp-football"]={who:"Friend",name:"Theo",grN:1,
+ conv:[
+  ["them","Hey! **Did** you **watch** the match last night? I **missed** it!","Ei! Você viu o jogo ontem à noite? Eu perdi!"],
+  ["me","Yes! It **was** amazing. We **won** 2–1!","Vi! Foi incrível. A gente ganhou de 2 a 1!"],
+  ["them","No way! We **beat** City? Who **scored**?","Não acredito! A gente ganhou do City? Quem fez os gols?"],
+  ["me","Rafa **scored** in the first half. What a goal – right in the top corner!","O Rafa marcou no primeiro tempo. Que golaço – no ângulo!"],
+  ["them","And their goal?","E o gol deles?"],
+  ["me","They **scored** after a mistake by our goalkeeper. He **dropped** the ball.","Eles marcaram depois de uma falha do nosso goleiro. Ele soltou a bola."],
+  ["them","Oh no! Poor guy. **Did** the fans **get** angry?","Ah, não! Coitado. A torcida ficou brava?"],
+  ["me","A little, but he **made** a great save ten minutes later, so everyone **forgot** about it.","Um pouco, mas ele fez uma defesaça dez minutos depois, então todo mundo esqueceu."],
+  ["them","Ha ha! And our second goal?","Haha! E o nosso segundo gol?"],
+  ["me","Leo **hit** a penalty in the 80th minute. The keeper **didn't** even **move**!","O Leo bateu um pênalti aos 80 minutos. O goleiro nem se mexeu!"],
+  ["them","Brilliant. **Was** the referee OK?","Show. O juiz foi bem?"],
+  ["me","Not really. He **gave** us three yellow cards, and he **didn't give** us a penalty at the end.","Não muito. Deu três cartões amarelos para a gente e não deu um pênalti para nós no fim."],
+  ["them","Typical! So, are we top of the league now?","Típico! E aí, agora somos líderes do campeonato?"],
+  ["me","Yes! We **drew** last week, but now we're first. Next match on Sunday – come with me!","Somos! Empatamos semana passada, mas agora estamos em primeiro. Próximo jogo no domingo – vem comigo!"]],
+ convQs:[
+  ["What is the conversation about?",["What happened in a game the friend didn't see.","A goalkeeper who wants to leave the team.","Buying tickets for Sunday's match."],"gist","Theo missed the match, so you tell him the story."],
+  ["“We beat City” means…",["Our team was better than City and won.","City won the match.","We hit a City player."],"paraphrase","beat + the other team = ganhar de. (✗ won City)"],
+  ["The goalkeeper made a mistake, but later he helped the team.",["True","False","The text doesn't say"],"tfng","He dropped the ball, then he made a great save."],
+  ["How does Theo feel about the referee?",["Annoyed – bad referees happen a lot.","Happy with the yellow cards.","Sorry for the goalkeeper."],"feeling","“Typical!” = isso sempre acontece (e irrita)."]],
+ text:{genre:"Match report",title:"⚽ United 2–1 City: Rafa's rocket",
+  body:"United **beat** City 2–1 on Saturday night in front of 40,000 fans. The visitors **started** better, and they **scored** after only twelve minutes when United's goalkeeper, Tom Price, **dropped** an easy ball. But United **didn't give** up. Rafa Lima **scored** a fantastic goal just before half-time. In the second half, Price **made** two great saves, and in the 80th minute Leo Sá **hit** a perfect penalty. City **didn't score** again. “We **lost** to City last season, so this **was** important,” the coach **said**. United are now top of the league.",
+  pt:"O United venceu o City por 2 a 1 no sábado à noite, diante de 40 mil torcedores. Os visitantes começaram melhor e marcaram com apenas doze minutos, quando o goleiro do United, Tom Price, soltou uma bola fácil. Mas o United não desistiu. Rafa Lima fez um gol fantástico pouco antes do intervalo. No segundo tempo, Price fez duas grandes defesas e, aos 80 minutos, Leo Sá bateu um pênalti perfeito. O City não marcou de novo. “Perdemos para o City na temporada passada, então isso era importante”, disse o técnico. O United agora lidera o campeonato."},
+ textQs:[
+  ["What is the report mainly about?",["How the home team came back and won.","A new stadium for 40,000 fans.","Why City's coach was happy."],"gist","United lost the first goal, then scored two."],
+  ["“The visitors started better” means…",["The away team played well at the beginning.","The fans arrived early.","City visited the stadium before the match."],"vocab","The visitors = o time de fora."],
+  ["City scored two goals.",["False","True","The text doesn't say"],"tfng","City scored once: United won 2–1."],
+  ["Why was this win important for the coach?",["His team wanted revenge for an earlier defeat.","It was the first match in front of fans.","He wanted to beat 40,000 fans."],"inference","“We lost to City last season.”"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
