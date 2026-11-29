@@ -91,9 +91,9 @@ lsSave() 15394-15394 · lesson() 15395-15397 · lsExit() 15398-15398 · lsTop() 
 lsRefresh() 15415-15415 · lsRun() 15416-15420 · lsShow() 15421-15425 · lsDecorate() 15426-15430 · lsActDone() 15431-15433 · lsSit() 15434-15437 · lsConv() 15438-15438 · lsText() 15439-15441
 LSTYPE 15442-15442 · lsKey() 15443-15443 · lsXp() 15444-15444 · lsPtTog() 15445-15445 · lsQ() 15446-15453 · lsGr() 15454-15460 · lsExp() 15461-15469 · lsChecklist() 15470-15482
 lsEnd() 15483-16439 · lsK() 16440-16440 · lsD() 16441-16441 · lsCount() 16442-16442 · lsFinN() 16443-16443 · lsNextN() 16444-16444 · lsSoonN() 16445-16445 · lsSoonTx() 16446-16446
-lsL1Fin() 16447-16447 · lsL2Soon() 16448-16448 · lessonN() 16449-16449 · lesson2() 16450-16450 · lsSteps2() 16451-16458 · lsNuList() 16459-16459 · lsNu() 16460-16460 · lsProdCheck() 16461-16491
-lsProd() 16492-16500 · lsEnd2() 16501-16746 · DWN 16747-16765 · DWNL 16766-16766 · dwBox() 16767-16769 · dwIdx() 16770-16771 · USUK 16772-16800 · ukNotes() 16801-16805
-todoStrip() 16806-16811 · xLabels() 16812-19481 · dwHit() 19482-19482 · dwLine() 19483-20118 · start() 20119-20136
+lsL1Fin() 16447-16447 · lsL2Soon() 16448-16448 · lessonN() 16449-16449 · lesson2() 16450-16450 · lsSteps2() 16451-16458 · lsNuList() 16459-16459 · lsNu() 16460-16460 · lsProdCheck() 16461-16492
+lsProd() 16493-16501 · lsEnd2() 16502-16747 · DWN 16748-16766 · DWNL 16767-16767 · dwBox() 16768-16770 · dwIdx() 16771-16772 · USUK 16773-16801 · ukNotes() 16802-16806
+todoStrip() 16807-16812 · xLabels() 16813-19482 · dwHit() 19483-19483 · dwLine() 19484-20119 · start() 20120-20137
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -16488,6 +16488,7 @@ function lsProdCheck(t,hi){t=String(t||"").trim();var A=[];if(t.split(/\s+/).len
   if(/\bthere (have|has)\b/i.test(t))A.push(tx("Use there is / there are (not there have).","Use there is / there are (e não there have)."));
   if(/\b(want|need)\s+(go|eat|buy|drink|have|see|meet|study|work|visit)\b/i.test(t))A.push(tx("want / need + to: I want to go.","want / need + to: I want to go."));
   if(/\bi'?m agree\b/i.test(t))A.push(tx("Say I agree (not I'm agree).","Diga I agree (e não I'm agree)."));
+  if(/\w,?\s+(?:(?:when|because|so|if|while|before|after|until)\s+(?:started|began|was|rained|happened|arrived|seemed|looked|became|stopped|went|got|had|felt|decided|left|came|took)|(?:because|so|if|while)\s+(?:is|rains|seems|looks))\b(?!\s+(i|you|he|she|it|we|they|my|your|his|her|our|their|the|this|that|mine|there)\b)/i.test(t))A.push(tx("English needs a subject: …when it started to rain · …because it was late · …so I went home.","Inglês precisa de sujeito: …when it started to rain · …because it was late · …so I went home."));
   return A}
 function lsProd(m,s,b){var D=lsD(m),i=LS.i,A1=m.lv==="A1",A2=m.lv==="A2",saved=LS.ans[i]||[],box=h("div",{style:"display:grid;gap:14px"}),fields=[];
   D.prod.forEach(function(p,k){var inp=p[3]==="long"?h("textarea",{class:"inp",rows:"3",id:"lsprod-"+k,autocomplete:"off",spellcheck:"false","aria-label":p[0]}):h("input",{class:"inp",type:"text",id:"lsprod-"+k,value:saved[k]||"",autocomplete:"off",spellcheck:"false","aria-label":p[0]}),fb=h("p",{class:"hint","aria-live":"polite"});if(p[3]==="long")inp.value=saved[k]||"";fields.push([inp,fb]);

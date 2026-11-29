@@ -91,9 +91,9 @@ lesson() 15394-15396 · lsExit() 15397-15397 · lsTop() 15398-15401 · lsNeed() 
 lsRun() 15415-15419 · lsShow() 15420-15424 · lsDecorate() 15425-15429 · lsActDone() 15430-15432 · lsSit() 15433-15436 · lsConv() 15437-15437 · lsText() 15438-15440 · LSTYPE 15441-15441
 lsKey() 15442-15442 · lsXp() 15443-15443 · lsPtTog() 15444-15444 · lsQ() 15445-15452 · lsGr() 15453-15459 · lsExp() 15460-15468 · lsChecklist() 15469-15481 · lsEnd() 15482-16438
 lsK() 16439-16439 · lsD() 16440-16440 · lsCount() 16441-16441 · lsFinN() 16442-16442 · lsNextN() 16443-16443 · lsSoonN() 16444-16444 · lsSoonTx() 16445-16445 · lsL1Fin() 16446-16446
-lsL2Soon() 16447-16447 · lessonN() 16448-16448 · lesson2() 16449-16449 · lsSteps2() 16450-16457 · lsNuList() 16458-16458 · lsNu() 16459-16459 · lsProdCheck() 16460-16490 · lsProd() 16491-16499
-lsEnd2() 16500-16745 · DWN 16746-16764 · DWNL 16765-16765 · dwBox() 16766-16768 · dwIdx() 16769-16770 · USUK 16771-16799 · ukNotes() 16800-16804 · todoStrip() 16805-16810
-xLabels() 16811-19480 · dwHit() 19481-19481 · dwLine() 19482-20117 · start() 20118-20128
+lsL2Soon() 16447-16447 · lessonN() 16448-16448 · lesson2() 16449-16449 · lsSteps2() 16450-16457 · lsNuList() 16458-16458 · lsNu() 16459-16459 · lsProdCheck() 16460-16491 · lsProd() 16492-16500
+lsEnd2() 16501-16746 · DWN 16747-16765 · DWNL 16766-16766 · dwBox() 16767-16769 · dwIdx() 16770-16771 · USUK 16772-16800 · ukNotes() 16801-16805 · todoStrip() 16806-16811
+xLabels() 16812-19481 · dwHit() 19482-19482 · dwLine() 19483-20118 · start() 20119-20129
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -16487,6 +16487,7 @@ function lsProdCheck(t,hi){t=String(t||"").trim();var A=[];if(t.split(/\s+/).len
   if(/\bthere (have|has)\b/i.test(t))A.push(tx("Use there is / there are (not there have).","Use there is / there are (e não there have)."));
   if(/\b(want|need)\s+(go|eat|buy|drink|have|see|meet|study|work|visit)\b/i.test(t))A.push(tx("want / need + to: I want to go.","want / need + to: I want to go."));
   if(/\bi'?m agree\b/i.test(t))A.push(tx("Say I agree (not I'm agree).","Diga I agree (e não I'm agree)."));
+  if(/\w,?\s+(?:(?:when|because|so|if|while|before|after|until)\s+(?:started|began|was|rained|happened|arrived|seemed|looked|became|stopped|went|got|had|felt|decided|left|came|took)|(?:because|so|if|while)\s+(?:is|rains|seems|looks))\b(?!\s+(i|you|he|she|it|we|they|my|your|his|her|our|their|the|this|that|mine|there)\b)/i.test(t))A.push(tx("English needs a subject: …when it started to rain · …because it was late · …so I went home.","Inglês precisa de sujeito: …when it started to rain · …because it was late · …so I went home."));
   return A}
 function lsProd(m,s,b){var D=lsD(m),i=LS.i,A1=m.lv==="A1",A2=m.lv==="A2",saved=LS.ans[i]||[],box=h("div",{style:"display:grid;gap:14px"}),fields=[];
   D.prod.forEach(function(p,k){var inp=p[3]==="long"?h("textarea",{class:"inp",rows:"3",id:"lsprod-"+k,autocomplete:"off",spellcheck:"false","aria-label":p[0]}):h("input",{class:"inp",type:"text",id:"lsprod-"+k,value:saved[k]||"",autocomplete:"off",spellcheck:"false","aria-label":p[0]}),fb=h("p",{class:"hint","aria-live":"polite"});if(p[3]==="long")inp.value=saved[k]||"";fields.push([inp,fb]);
