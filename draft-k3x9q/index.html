@@ -79,7 +79,7 @@ lsSit() 13176-13179 · lsConv() 13180-13180 · lsText() 13181-13183 · LSTYPE 13
 lsChecklist() 13210-13223 · lsEnd() 13224-13391 · lsK() 13392-13392 · lsD() 13393-13393 · lsCount() 13394-13394 · lsFinN() 13395-13395 · lsNextN() 13396-13396 · lsSoonN() 13397-13397
 lsSoonTx() 13398-13398 · lsL1Fin() 13399-13399 · lsL2Soon() 13400-13400 · lessonN() 13401-13401 · lesson2() 13402-13402 · lsSteps2() 13403-13410 · lsNuList() 13411-13411 · lsNu() 13412-13412
 lsProdCheck() 13413-13421 · lsProd() 13422-13429 · lsEnd2() 13430-13666 · DWN 13667-13685 · DWNL 13686-13686 · dwBox() 13687-13689 · dwIdx() 13690-13690 · dwHit() 13691-13691
-dwLine() 13692-13783 · start() 13784-13801
+dwLine() 13692-13875 · start() 13876-13893
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -13709,6 +13709,98 @@ function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||m
 .dwtoast p{margin:2px 0;font-size:14px}.dwtoast .dwi{font-size:22px}.dwtoast .btn{min-height:0;padding:6px 12px;font-size:13px}
 .qwtoast .dwin{margin-top:8px;padding-top:8px;border-top:1px dashed currentColor;font-size:14px}
 `;document.head.appendChild(st)}catch(e){}})();
+/* LUISA-25 (28/11, aceita): regência e preposições traduzidas em todos os níveis. Regra da Luisa: a preposição "que não existe" depende do sentido — ensinar o par no contexto (verbo × substantivo, outro sentido), nunca marcar o outro uso como erro. */
+(function(){
+ function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
+ function addPt(id,pt,par){var g=GR[id];if(!g)return;var n=g.pts.length;if(g.pts.some(function(p){return p.t===pt.t}))return;g.pts.push(pt);
+  [USES,GX,HOOK,KW,HLT,TLN].forEach(function(o,k){if(!o)return;var a=arr(o,id,n),v=par?par[k]:undefined;if(o===GX&&!v)v={tips:[],tl:[]};a.push(v)})}
+ function quiz(id,items){var m=mod(id);if(!m)return;items.forEach(function(q){if(!m.quiz.some(function(x){return x[0]===q[0]}))m.quiz.push(q)})}
+ function qc(id,items){var g=GR[id];if(!g)return;g.qc=g.qc||[];items.forEach(function(q){if(!g.qc.some(function(x){return x[0]===q[0]}))g.qc.push(q)})}
+ function bk(id,k,items){if(!BK[id])BK[id]={g:[],x:[]};BK[id][k]=BK[id][k]||[];items.forEach(function(s){if(BK[id][k].indexOf(s)<0)BK[id][k].push(s)})}
+ function zap(id,items){ZAPX[id]=ZAPX[id]||[];items.forEach(function(s){if(ZAPX[id].indexOf(s)<0)ZAPX[id].push(s)})}
+
+ /* A1 · a1-2 / a1-3 */
+ quiz("a1-2",[["I listen ___ music on the bus.",["to","at","—"],"Listen TO something: listen to music, listen to me. (Escutar música = listen TO music.)"],
+  ["Sorry, I'm waiting ___ my sister.",["for","to","—"],"Wait FOR someone: esperar alguém = wait for someone."]]);
+ zap("a1-2",["I listen music every morning.|I listen to music every morning.","I'm waiting my friend.|I'm waiting for my friend."]);
+ quiz("a1-3",[["We arrive ___ Lisbon at 6 p.m.",["in","to","on"],"Arrive IN a city or country, AT a place (at the hotel). Never arrive to."],
+  ["Look ___ the map. The museum is here.",["at","to","—"],"Look AT something: look at the map, look at me."]]);
+ zap("a1-3",["We arrived to the hotel at 9.|We arrived at the hotel at 9."]);
+ zap("a1-4",["Wait me here, please.|Wait for me here, please."]);
+
+ /* A2 · a2-2 (+ espiral) */
+ quiz("a2-2",[["I'm thinking ___ moving to Canada next year.",["about","in","on"],"Pensar EM = think ABOUT (or think of). Think in English = pensar em inglês, the language."],
+  ["Our plans for Saturday depend ___ the weather.",["on","of","in"],"Depender DE = depend ON."],
+  ["Last night I dreamed ___ my old school.",["about","with","in"],"Sonhar COM = dream ABOUT (or dream of)."],
+  ["She called ___ last night to say happy birthday.",["me","to me","for me"],"Call someone (on the phone) = ligar para alguém. No preposition."]]);
+ bk("a2-2","x",["It all depends ___ the price.|on|of|in","What are you thinking ___?|about|in|on"]);
+ zap("a2-2",["It depends of the weather.|It depends on the weather.","I dreamed with you last night.|I dreamed about you last night."]);
+ zap("a2-4",["I'm thinking in a new job.|I'm thinking about a new job.","Have you ever called to a radio show?|Have you ever called a radio show?"]);
+ zap("a2-6",["She's waiting the right size.|She's waiting for the right size."]);
+
+ /* B1 · married to, discuss, enter, attend, explain (b1-6 has the point Verb + preposition) */
+ quiz("b1-1",[["My sister got married ___ a Canadian last year.",["to","with","—"],"Casar COM = get married TO / marry someone. (Married with two children = casado e com dois filhos: other meaning.)"]]);
+ quiz("b1-5",[["Choose the correct sentence.",["We discussed the plan for an hour.","We discussed about the plan for an hour.","We discussed on the plan for an hour."],"The verb discuss takes no preposition. But the noun does: a discussion ABOUT the plan."],
+  ["Choose the correct sentence.",["Can you explain the rules to me?","Can you explain me the rules?","Can you explain to me about the rules?"],"Explain something TO someone. The to exists, but it comes before the person, not glued to explain."]]);
+ quiz("b1-6",[["Choose the correct sentence.",["She attends a dance class on Fridays.","She attends to a dance class on Fridays.","She assists a dance class on Fridays."],"Attend a class = frequentar. Attend TO a customer = atender, cuidar de (other meaning). Assist = ajudar."],
+  ["Choose the correct sentence.",["They entered the room quietly.","They entered in the room quietly.","They entered into the room quietly."],"Enter a place = no preposition. Enter INTO an agreement or a discussion = formal, other meaning."]]);
+ zap("b1-1",["She's married with a lawyer.|She's married to a lawyer."]);
+ zap("b1-7",["We discussed about the future of space travel.|We discussed the future of space travel."]);
+ zap("b2-2",["It depends of you.|It depends on you.","He explained me everything.|He explained everything to me."]);
+
+ /* B2 · b2-1 point: verb, noun and preposition */
+ addPt("b2-1",{t:"Verb, noun and preposition: discuss / a discussion about",
+  use:"Many verbs take a direct object with no preposition, but the noun from the same family needs one: discuss the plan → a discussion about the plan. Some B2 verbs have fixed prepositions: consist of, rely on, apply for, respond to, be based on. And some verbs change meaning with a preposition: enter the room × enter into an agreement.",
+  pt:"Em português usamos preposição em muitos verbos (discutir SOBRE, entrar NO). Em inglês, vários verbos vão direto ao objeto, mas o substantivo da mesma família pede preposição: discuss the plan → a discussion about the plan; lack experience → a lack of experience. Não é que a preposição 'não existe': ela muda com o sentido e com a classe da palavra.",
+  form:[["Verb + object","discuss the plan · approach the door · lack experience · emphasise a point · reach the city · answer the question"],["Noun + preposition","a discussion about · an approach to · a lack of · emphasis on · an impact on · the answer to"],["Fixed verb + preposition","consist of · rely on · apply for (a job) · respond to · be based on · object to"],["Same verb, other meaning","enter the room × enter into an agreement · attend a class × attend to a customer · answer the question × answer to your boss"]],
+  ex:["The course consists of three modules.","You can rely on her: she's never late.","She applied for a job at a museum.","The film is based on a true story.","We had a long discussion about the budget."],
+  bad:["The course consists in three modules.","The course consists of three modules."]},
+  [[["**Verb → object**, **noun → preposition**.",["We **discussed** the plan.","We had a **discussion about** the plan."]],["Some verbs need a **fixed preposition**.",["It **consists of** three parts.","It's **based on** real events."]]],
+   {tips:["Discutir sobre = discuss (verb) / a discussion about (noun).","Consistir em = consist of. Basear-se em = be based on.","Candidatar-se a uma vaga = apply for a job (apply to a company)."],tl:[["Discutimos sobre o plano.","We discussed the plan."],["O curso consiste em três partes.","The course consists of three parts."],["Ela se candidatou à vaga.","She applied for the job."]],note:"Portuguese uses a preposition after many verbs where English goes straight to the object. Discutir sobre ≠ discuss about: say discuss the plan. The noun keeps the preposition: a discussion about. Consistir em ≠ consist in: say consist of."},
+   "Verb → object (discuss the plan). Noun → preposition (a discussion about).","discuss,discussion about,consist of,rely on,apply for,based on",["Discutimos sobre|discussed","consiste em|consists of","se candidatou à|applied for"],undefined]);
+ qc("b2-1",[["The test consists ___ four parts.",["of","in","on"]],["Choose the correct sentence.",["We discussed the problem.","We discussed about the problem.","We discussed on the problem."]]]);
+ quiz("b2-1",[["Her new novel is based ___ her childhood in Recife.",["on","in","at"],"Be based on (a story, facts, an idea). Based IN = located in a place: The company is based in London."],
+  ["You can always rely ___ your friends.",["on","in","of"],"Rely on = contar com."],
+  ["She applied ___ a job at the museum.",["for","to","at"],"Apply FOR a job / a visa. Apply TO a company or a university."],
+  ["Choose the correct sentence.",["There's a lack of good teachers.","There's a lack in good teachers.","There lacks good teachers."],"Noun: a lack OF. Verb: The school lacks good teachers (no preposition)."],
+  ["The government hasn't responded ___ the protest yet.",["to","at","—"],"Respond TO something = responder a algo."]]);
+ bk("b2-1","g",["The book consists ___ ten short stories.|of|in|on","We had a long discussion ___ the project.|about|—|of"]);
+ zap("c1-1",["We need to discuss about this.|We need to discuss this.","The film is based in a true story.|The film is based on a true story."]);
+
+ /* C1 · formal verbs + preposition (c1-4) */
+ quiz("c1-4",[["Rising rents account ___ most of the complaints.",["for","to","of"],"Account FOR = explain, be the reason for (formal)."],
+  ["All visitors must comply ___ the safety rules.",["with","to","at"],"Comply WITH a rule / a law."],
+  ["Please refrain ___ using mobile phones during the exam.",["from","of","to"],"Refrain FROM + -ing (formal: do not do)."],
+  ["The manager insisted ___ checking every report herself.",["on","in","to"],"Insist ON + -ing / noun. (Insistir em ≠ insist in.)"],
+  ["The committee objected ___ the new proposal.",["to","against","—"],"Object TO something = opor-se a algo."]]);
+ bk("c1-4","g",["Tourism accounts ___ 10% of the economy.|for|to|of","Staff must comply ___ the regulations.|with|to|at"]);
+ zap("c1-6",["He insisted in paying for everyone.|He insisted on paying for everyone.","Please refrain of talking during the film.|Please refrain from talking during the film."]);
+ zap("c1-5",["The company must comply to the new law.|The company must comply with the new law."]);
+
+ /* detector: verb + wrong preposition → the lesson that teaches it (only the wrong sense, never the noun or the other meaning) */
+ var P=[
+  [/\blisten(s|ed|ing)? (music|the radio|my|your|his|her|this|it|me|him|them|us)\b/,/\blisten\w* to\b/,"b1-6"],
+  [/\bwait(s|ed|ing)? (the|my|a|your|him|her|you|me|us|them|this)\b/,/\bwait\w* for\b/,"b1-6"],
+  [/\barriv(e|es|ed|ing) to\b/,/\barriv\w* (in|at)\b/,"b1-6"],
+  [/\bdepend(s|ed|ing)? of\b/,/\bdepend\w* on\b/,"b1-6"],
+  [/\bdream(s|ed|t|ing)? with\b/,/\bdream\w* (about|of)\b/,"b1-6"],
+  [/\bthink(s|ing)? in (a|an|the|my|your|moving|buying|going|changing)\b/,/\bthink\w* (about|of)\b/,"b1-6"],
+  [/\bcall(s|ed|ing)? to (me|him|her|us|them|you|a radio)\b/,/\bcall\w* (me|him|her|us|them|you|a radio)\b/,"b1-6"],
+  [/\bmarried with (a|an|the|my|his|her|someone|somebody)\b/,/\bmarried to\b/,"b1-6"],
+  [/\bdiscuss(es|ed|ing)? (about|on)\b/,/\bdiscuss\w* (the|a|this|it|our|your|my|his|her|their)\b/,"b1-6"],
+  [/\bexplain(s|ed|ing)? (me|him|her|us|them)\b/,/\bexplain\w* .*\bto (me|him|her|us|them)\b/,"b1-6"],
+  [/\bentered (in|into) the (room|house|building|class|office)\b/,/\bentered the (room|house|building|class|office)\b/,"b1-6"],
+  [/\bconsist(s|ed)? (in|on)\b/,/\bconsist\w* of\b/,"b2-1"],
+  [/\b(rely|relies|relied) (in|of)\b/,/\b(rely|relies|relied) on\b/,"b2-1"],
+  [/\bappl(y|ies|ied) to (a|the|this) (job|position|role|visa)\b/,/\bappl(y|ies|ied) for\b/,"b2-1"],
+  [/\bbased in (a|the) (true|real|book|novel|story|facts|interviews|research)\b/,/\bbased on\b/,"b2-1"],
+  [/\b(account|accounts|accounted) (to|of)\b/,/\baccount\w* for\b/,"c1-4"],
+  [/\bcompl(y|ies|ied) to\b/,/\bcompl(y|ies|ied) with\b/,"c1-4"],
+  [/\brefrain(s|ed)? of\b/,/\brefrain\w* from\b/,"c1-4"],
+  [/\binsist(s|ed|ing)? in\b/,/\binsist\w* on\b/,"c1-4"]];
+ QWRULES.push(["prep25","g:b1-6",function(G,R){if(/^ ?(i|you|he|she|we|they|it) /.test(R)&&!/^ ?(i|you|he|she|we|they|it) /.test(G))return false;if(/\b(was|were) \w+ing\b/.test(R)&&!/\b(was|were) \w+ing\b/.test(G))return false;for(var i=0;i<P.length;i++)if(P[i][0].test(G)&&P[i][1].test(R)&&!P[i][0].test(R))return "g:"+P[i][2];return false}]);
+})();
+
 /* CUR-20 (28/11) · c1-2 cleft sentences */
 (function(){
  function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
