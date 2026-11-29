@@ -3205,7 +3205,7 @@ function quiz(m){mcRun(m,"quiz",quizItems(m),false)}
 function cpItems(m){
   /* ORD-10: the test uses only this module's items (taught here or before, see ordPrereq), at most 30% review,
      and a new attempt brings questions you didn't see last time (from the module's game bank when the test bank runs out) */
-  var last=(S.cpLast||{})[m.id]||[],N=BK[m.id].x.length;
+  var last=(S.cpLast||{})[m.id]||[],N=BK[m.id].x.length||Math.min(12,(BK[m.id].g||[]).length);/* a module with no test items (e.g. a2-6) used to give a 0-question test */
   function mk(x){var it=bkItem(x);it.src=m.id;return it}
   var xs=shuffle(BK[m.id].x.map(mk)),gs=shuffle((BK[m.id].g||[]).map(mk)).filter(function(it){return !xs.some(function(y){return qKey(y)===qKey(it)})});
   var fresh=function(it){return last.indexOf(qKey(it))<0};
@@ -11199,7 +11199,7 @@ function nbCard(e){var m=mod(e.m),f=nbFind(e),tq=f&&f.kind==="qw"?qwById(f.id):n
  function E(id,L){EXP[id]=EXP[id]||[];L.forEach(function(x){var k=x.split("|")[1];if(!EXP[id].some(function(y){return y.split("|")[1]===k}))EXP[id].push(x)})}
  Q("a2-1",[["How many albums ___ they record?",["did","were","have"],"How many + noun + did + subject + base verb."],
   ["Why did the band ___ up in 2010?",["split","splitted","splits"],"After did → base verb. Split is irregular: split – split."],
-  ["You want to know the city. What do you ask?",["Where did they record the album?","Did they record the album?","Where they recorded the album?"],"To get information, start with a wh- word + did."],
+  ["You want to know in which city they recorded the album. What do you ask?",["Where did they record the album?","Did they record the album?","Where they recorded the album?"],"To get information, start with a wh- word + did."],
   ["Who ___ you meet at the concert?",["did","were","do"],"Past question → did."]]);
  Z("a2-1",["Where you went last night?|Where did you go last night?","How many songs did they recorded?|How many songs did they record?","Why they split up?|Why did they split up?","How long took it to record the album?|How long did it take to record the album?","Was amazing!|It was amazing!"]);
  E("a2-1",["c|How long did it take?|ask how much time something needed|Quanto tempo levou?|How long did it take to get there?"]);
@@ -13349,7 +13349,7 @@ var INPUT2={
   ["Ana paid in cash.",["The text doesn't say","True","False"],"tfng","The review doesn't say how she paid. (O texto não diz.)"]]},
 "a2-4":{who:"New friend",name:"Tom",
  conv:[
-  ["them","Hi, I'm Tom. I love this music! **Have you ever been** to a concert of this band?","Oi, sou o Tom. Adoro essa música! Você já foi a um show dessa banda?"],
+  ["them","Hi, I'm Tom. I love this music! **Have you ever seen** this band live?","Oi, sou o Tom. Adoro essa música! Você já viu essa banda ao vivo?"],
   ["me","Yes, **I have**! **I've seen** them twice in São Paulo.","Já! Vi duas vezes em São Paulo."],
   ["them","Lucky you! **I've never seen** them live. **Have you tried** the food here?","Que sorte! Nunca vi ao vivo. Você já provou a comida daqui?"],
   ["me","Not yet. **I've just arrived**. Is it good?","Ainda não. Acabei de chegar. É boa?"],
@@ -14745,7 +14745,7 @@ INPUT2["a2-1"].l2={who:"Friend",name:"Leo",
   ["A time you were excited","Uma vez em que você ficou animada(o)","I was really excited when I got my first job."],
   ["Something that was boring or annoying","Algo chato ou irritante","The film was boring, so I fell asleep."],
   ["What you were doing when something happened","O que você estava fazendo quando algo aconteceu","I was cooking when my phone rang."]],
- checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb: didn't go.","Depois de did / didn't, use o verbo na forma base: didn't go."],["\\b(i|we|they|he|she) (was|were) (bored|interested)? ?(boring|interesting|exciting|tiring)\\b(?! (film|day|book|trip))","Feelings of a person take -ed: I was bored.","Sentimento da pessoa leva -ed: I was bored."],["\\bi were\\b|\\b(we|they|you) was\\b","I was / we were.","I was / we were."]],
+ checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb: didn't go.","Depois de did / didn't, use o verbo na forma base: didn't go."],["\\b(i|we|they|he|she) (was|were|am|'m|is|'s|are|'re|felt|feel) (so |very |really |too |a bit |a little )?(bored|interested)? ?(boring|interesting|exciting|tiring|surprising|annoying|disappointing)\\b(?! (film|day|book|trip))","Feelings of a person take -ed: I was very excited · I was bored.","Sentimento da pessoa leva -ed: I was very excited · I was bored."],["\\bpass(ed|es)? in (the |my |an? )?(test|exam|driving test)\\b","pass the test / pass an exam (no in).","passar NA prova = pass the test (sem in)."],["\\b(goed|runned|buyed|maked|teached|catched|falled|breaked|losed|spended|thinked|eated|drinked|singed|swimmed|comed|taked|gived|writed|knowed|feeled|sleeped|telled|sayed|bringed|leaved|meeted|finded|getted)\\b","Irregular verb: went, ran, bought, made, fell… (not -ed).","Verbo irregular: went, ran, bought, made, fell… (sem -ed)."],["\\bi were\\b|\\b(we|they|you) was\\b","I was / we were.","I was / we were."]],
  prac:[
   ["The film was so long. I was really ___.",["bored","boring","bore"],"grammar","How you feel → -ed: bored. — Como você se sente → -ed."],
   ["That was an ___ trip! I loved it.",["exciting","excited","excite"],"grammar","The trip makes people feel → -ing: exciting. — O passeio causa a emoção → -ing."],
@@ -14782,7 +14782,7 @@ INPUT2["a2-1"].l3={who:"Colleague",name:"Sam",
   ["Where did you go and with who?","Aonde você foi e com quem?","Last weekend I went to Gramado with my husband.","long"],
   ["What happened? (one thing that was happening + one thing that happened)","O que aconteceu? (algo em andamento + algo que aconteceu)","We were walking in the park when it started to snow!","long"],
   ["How did you feel? Use an adjective + preposition","Como você se sentiu? Use adjetivo + preposição","I was very excited about the snow. I'm not afraid of the cold!","long"]],
- checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb: didn't go.","Depois de did / didn't, use o verbo base: didn't go."],["\\b(afraid|scared) (with|from|about)\\b","afraid of / scared of.","afraid of / scared of (medo DE)."],["\\b(good|bad) (in|on) (\\w+ing|cooking|writing|english|sports?)\\b","good at / bad at.","good at / bad at (bom EM)."],["\\binterested (on|about|for)\\b","interested in.","interested in (interessado EM)."]],
+ checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb: didn't go.","Depois de did / didn't, use o verbo base: didn't go."],["\\b(afraid|scared) (with|from|about)\\b","afraid of / scared of.","afraid of / scared of (medo DE)."],["\\b(good|bad) (in|on) (\\w+ing|cooking|writing|english|sports?)\\b","good at / bad at.","good at / bad at (bom EM)."],["\\binterested (on|about|for)\\b","interested in.","interested in (interessado EM)."],["\\bexcited (with|for|by)\\b","excited about.","excited about (animado COM)."],["\\b(goed|runned|buyed|maked|teached|catched|falled|breaked|losed|spended|thinked|eated|drinked|singed|swimmed|comed|taked|gived|writed|knowed|feeled|sleeped|telled|sayed|bringed|leaved|meeted|finded|getted)\\b","Irregular verb: went, ran, bought, made, fell… (not -ed).","Verbo irregular: went, ran, bought, made, fell… (sem -ed)."]],
  prac:[
   ["My daughter is really good ___ maths.",["at","in","on"],"grammar","good at. — Bom EM = good AT."],
   ["Are you interested ___ history?",["in","on","about"],"grammar","interested in."],
@@ -14821,7 +14821,7 @@ INPUT2["a2-1"].l4={who:"Neighbour",name:"Rosa",
   ["Set the scene: what were you doing?","Comece: o que você estava fazendo?","I was walking home last Friday."],
   ["What happened?","O que aconteceu?","Suddenly, a man asked me for directions in French!"],
   ["How did you feel and how did it end?","Como você se sentiu e como terminou?","I was surprised, but I helped him with my phone."]],
- checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb.","Depois de did / didn't, use o verbo base."],["\\b(didn't|wasn't|weren't|couldn't)\\b[^.]*\\b(nothing|nobody|never|no one)\\b","One negative only: I didn't see anything / I saw nothing.","Só uma negativa: I didn't see anything / I saw nothing."]],
+ checks:[["\\b(did|didn't|did not)\\s+\\w+ed\\b","After did / didn't, use the base verb.","Depois de did / didn't, use o verbo base."],["\\b(didn't|wasn't|weren't|couldn't)\\b[^.]*\\b(nothing|nobody|never|no one)\\b","One negative only: I didn't see anything / I saw nothing.","Só uma negativa: I didn't see anything / I saw nothing."],["\\b(goed|runned|buyed|maked|teached|catched|falled|breaked|losed|spended|thinked|eated|drinked|singed|swimmed|comed|taked|gived|writed|knowed|feeled|sleeped|telled|sayed|bringed|leaved|meeted|finded|getted)\\b","Irregular verb: went, ran, bought, made, fell… (not -ed).","Verbo irregular: went, ran, bought, made, fell… (sem -ed)."]],
  pracLabel:"Mini-test",
  prac:[
   ["We ___ dinner when the phone rang.",["were having","had","have"],"grammar","Interrupted action → were + -ing."],
@@ -14857,7 +14857,7 @@ INPUT2["a2-2"].l2={who:"Sister",name:"Bia",
  convQs:[
   ["What are the sisters organising?",["A celebration for their mother.","A trip to Recife.","Dinner for Bia's friends."],"gist","They are planning Mum's birthday. — Elas planejam o aniversário da mãe."],
   ["Who decides to book the restaurant during the call?",["Ana, the person you play.","Bia.","Their dad."],"inference","“I'll call that Italian place now” — decided at that moment. — Decisão na hora: Ana."],
-  ["How will Dad get from the airport?",["One of his daughters will collect him by car.","He is taking a taxi.","Bia is meeting him."],"paraphrase","“I'll pick him up at the airport.” — A filha vai buscá-lo."],
+  ["How will Dad get from the airport?",["One of his daughters will collect him.","He is taking a taxi.","Bia is meeting him."],"paraphrase","“I'll pick him up at the airport.” — A filha vai buscá-lo."],
   ["Dad's flight arrives in the morning.",["False","True","The text doesn't say"],"tfng","False: it lands at eleven p.m. — Falso: chega às 23h."]],
  nuT:"Plan, decision or arrangement?",nuLabel:"Same future, new situation",
  prod:[
@@ -14901,7 +14901,7 @@ INPUT2["a2-2"].l3={who:"Friend",name:"Jake",
   ["The plan (going to)","O plano (going to)","Hi everyone! We're going to spend the weekend at a cabin in the mountains.","long"],
   ["Who does what (make / do)","Quem faz o quê (make / do)","Jake is doing the shopping on Friday and I'm making pizza on Saturday.","long"],
   ["An offer or a promise (will)","Uma oferta ou promessa (will)","I'll send you the address tonight. I promise I won't forget!","long"]],
- checks:[["\\bwill\\s+to\\b","will + base verb.","will + verbo base."],["\\bmak(e|ing|es) (the )?(homework|shopping|exercise|housework|the dishes)\\b","Use do: do the shopping, do homework.","Use do: do the shopping, do homework."],["\\bdo(ing|es)? (a |the )?(cake|pizza|dinner|lunch|list|plan|mistake|noise|friends|decision)\\b","Use make: make a cake, make a list.","Use make: make a cake, make a list."]],
+ checks:[["\\bwill\\s+to\\b","will + base verb.","will + verbo base."],["\\b(i|we|they|you|he|she)\\s+going\\s+to\\b","Add be: I'm going to / we're going to.","Falta o be: I'm going to / we're going to."],["\\bmak(e|ing|es) (the )?(homework|shopping|exercise|housework|the dishes)\\b","Use do: do the shopping, do homework.","Use do: do the shopping, do homework."],["\\bdo(ing|es)? (a |the )?(cake|pizza|dinner|lunch|list|plan|mistake|noise|friends|decision)\\b","Use make: make a cake, make a list.","Use make: make a cake, make a list."]],
  prac:[
   ["Can you ___ the dishes, please?",["do","make","take"],"grammar","do the dishes. — Lavar a louça = do the dishes."],
   ["I always ___ a mistake with this word.",["make","do","have"],"grammar","make a mistake."],
@@ -14939,7 +14939,7 @@ INPUT2["a2-3"].l2={who:"Friend",name:"Rafa",
   ["Compare two places you know (comparative)","Compare dois lugares que você conhece (comparativo)","My city is smaller than São Paulo, but it's much quieter."],
   ["Something that is too… for you","Algo que é too… (demais) para você","This sofa is too big for my living room."],
   ["The best… in your city (superlative)","O melhor… da sua cidade (superlativo)","The best pizza in my city is at Nonna's."]],
- checks:[["\\bmore\\s+\\w+er\\b","Don't use more with -er: cheaper (not more cheaper).","Não use more com -er: cheaper (e não more cheaper)."],["\\bthan\\s+(i|he|she|we|they)\\b(?!\\s+(am|is|are|do|does|did|was|were|can))","After than, use me/him/her/us or add a verb: taller than me / than I am.","Depois de than: than me / than I am."],["\\bvery\\s+(perfect|delicious|amazing|terrible|huge|tiny|fantastic)\\b","With strong adjectives use absolutely or really: absolutely perfect.","Com adjetivos fortes use absolutely ou really: absolutely perfect."],["\\b(good|bad)er\\b|\\bmore good\\b|\\bmore bad\\b","good → better, bad → worse.","good → better, bad → worse."]],
+ checks:[["\\bmore\\s+\\w+er\\b","Don't use more with -er: cheaper (not more cheaper).","Não use more com -er: cheaper (e não more cheaper)."],["\\bthan\\s+(i|he|she|we|they)\\b(?!\\s+(am|is|are|do|does|did|was|were|can))","After than, use me/him/her/us or add a verb: taller than me / than I am.","Depois de than: than me / than I am."],["\\bvery\\s+(perfect|delicious|amazing|terrible|huge|tiny|fantastic)\\b","With strong adjectives use absolutely or really: absolutely perfect.","Com adjetivos fortes use absolutely ou really: absolutely perfect."],["\\b(good|bad)er\\b|\\bmore good\\b|\\bmore bad\\b","good → better, bad → worse.","good → better, bad → worse."],["\\bmore (small|big|cheap|calm|tall|short|old|young|fast|slow|hot|cold|nice|long|high|low|near|far|easy|happy|quiet|busy|large|new|rich|poor|strong|safe|clean|warm|dark|light|close)\\b","Short adjectives take -er: smaller, calmer (not more small).","Adjetivo curto leva -er: smaller, calmer (e não more small)."],["\\btoo much (expensive|cheap|big|small|hot|cold|long|short|far|late|early|heavy|difficult|easy|tired|busy|noisy|old|young)\\b","too + adjective: too expensive (not too much expensive).","too + adjetivo: too expensive (sem much)."],["\\b(best|worst|biggest|smallest|cheapest|oldest|nicest|tallest|most \\w+|\\w+est)( \\w+)? of (my|the|this|our|your) (city|town|country|world|neighbou?rhood|street|state|school)\\b","Superlative + place → in: the best bakery in my city.","Superlativo + lugar → in: the best bakery in my city."]],
  prac:[
   ["The film was ___ amazing! I loved it.",["absolutely","very","too"],"grammar","Strong adjective → absolutely. — Adjetivo forte → absolutely."],
   ["This bag is ___ heavy. I can't carry it.",["too","very much","absolutely"],"grammar","too = more than you want. — too = demais (problema)."],
@@ -15001,7 +15001,7 @@ INPUT2["a2-5"].l2={who:"Officer",name:"Mr Brown",
   ["them","Hmm. A man **who** works on the trains brought some bags this morning.","Hmm. Um homem que trabalha nos trens trouxe algumas mochilas hoje de manhã."],
   ["me","Really? Where are they?","Sério? Onde estão?"],
   ["them","In the room **where** we keep everything. One moment… Is this the one?","Na sala onde a gente guarda tudo. Um momento… É esta?"],
-  ["me","No, that's the one **that** my brother has! Same brand, but blue.","Não, essa é igual à do meu irmão! Mesma marca, mas azul."],
+  ["me","No, that's like the one **that** my brother has! Same brand, but blue.","Não, essa é igual à do meu irmão! Mesma marca, mas azul."],
   ["them","And this one?","E esta?"],
   ["me","Yes! That's it! The sun is a bit dirty, but it's mine. Thank you so much!","Sim! É essa! O sol está meio sujo, mas é minha. Muito obrigada!"]],
  convQs:[
@@ -15051,7 +15051,7 @@ INPUT2["a2-5"].l3={who:"Friend",name:"Lucy",
   ["The place (which / that + adjectives)","O lugar (which / that + adjetivos)","Bright room in a flat which has a big balcony and a quiet garden.","long"],
   ["The area (where)","A região (where)","It's on a street where there's a new market, five minutes from the station.","long"],
   ["The person you want (who)","A pessoa que você procura (who)","We want a friendly person who likes cooking and keeps things clean.","long"]],
- checks:[["\\b(who|which|that)\\s+(he|she|it|they)\\s+(is|are|was|has|have|likes?|lives?|works?)\\b","Don't repeat the subject after who / which.","Não repita o sujeito depois de who / which."],["\\b(person|man|woman|someone|student|flatmate)\\s+which\\b","People → who.","Pessoas → who."],["\\bstreet\\s+(which|that)\\s+there\\b","Place → where: a street where there's…","Lugar → where: a street where there's…"]],
+ checks:[["\\b(who|which|that)\\s+(he|she|it|they)\\s+(is|are|was|has|have|likes?|lives?|works?)\\b","Don't repeat the subject after who / which.","Não repita o sujeito depois de who / which."],["\\b(person|man|woman|someone|student|flatmate)\\s+which\\b","People → who.","Pessoas → who."],["\\bstreet\\s+(which|that)\\s+there\\b","Place → where: a street where there's…","Lugar → where: a street where there's…"],["\\bthere(\\s+is|'s)\\s+(a lot of|lots of|many|some|two|three)\\s+\\w+s\\b","Plural → there are: there are a lot of restaurants.","Plural → there are: there are a lot of restaurants."]],
  prac:[
   ["She sings ___.",["beautifully","beautiful","beauty"],"grammar","After a verb → adverb: sings beautifully."],
   ["It's a ___ room.",["bright","brightly","brightness"],"grammar","Before a noun → adjective: a bright room."],
@@ -15114,7 +15114,7 @@ INPUT2["a2-6"].l2={who:"Customer service",name:"Tom",
   ["me","Yes. I **put** them **on** this morning. I can't **wear** them to work!","Sim. Vesti hoje de manhã. Não dá para usar no trabalho!"],
   ["them","I understand. We can send you the jumper and longer trousers tomorrow.","Entendo. Podemos mandar o suéter e calças mais compridas amanhã."],
   ["me","Great. Do I need to send the T-shirt back?","Ótimo. Preciso devolver a camiseta?"],
-  ["them","No, you can keep it. It's a present for the problem.","Não, pode ficar com ela. É um presente pelo transtorno."],
+  ["them","No, you can keep it. It's a gift to say sorry.","Não, pode ficar com ela. É um presente pelo transtorno."],
   ["me","Oh, thank you! That's really kind.","Ah, obrigada! Que gentileza."],
   ["them","You're welcome. Is there anything else?","De nada. Mais alguma coisa?"],
   ["me","No, that's all. Have a good day!","Não, é só isso. Tenha um bom dia!"]],
