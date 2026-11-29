@@ -6470,7 +6470,16 @@ function dartGaps(m){var B=BK[m.id]||{},out=[];Object.keys(B).forEach(function(k
 function wdarts(m){
   var ui=arcade(m,"darts"),lvl=lvOf(m,"darts"),my=tok,_tm=gTimer(ui,m,"darts",lvl),W=640,H=420;
   var SW=[0,26,40,58,74,90][lvl],SP=[0,.7,1,1.3,1.6,1.9][lvl],ROUNDS=6,hearts=3,done=0,ri=0;
-  var S1=shuffle(dartSents(m)),G1=shuffle(dartGaps(m)),plan=[];for(var i=0;i<ROUNDS;i++)plan.push((i%2===0&&S1.length)||!G1.length?"build":"gap");
+  var S1=shuffle(dartSents(m)),G1=shuffle(dartGaps(m)),plan=[],LVA=/^A/.test(m.lv||"");
+  /* 29/11 student test: A1/A2 build first the sentences that have a Portuguese cue; B1/B2 see an English cue + 🇧🇷 on request; C1 never sees Portuguese */
+  function hasPT(s){return !!(BD[s]&&BD[s].split("|")[2])}if(LVA)S1=S1.filter(hasPT).concat(S1.filter(function(s){return !hasPT(s)}));
+  function dCue(s,n){var bd=BD[s]?BD[s].split("|"):[],q=h("p",{class:"dq"});
+    if(LVA&&bd[2]){q.textContent="🇧🇷 "+bd[2];return q}
+    if(!bd[1]){q.textContent=n+" words: start with a capital letter";return q}
+    q.appendChild(h("span",null,"💬 "+bd[1]+" ("+n+" words)"));
+    if(bd[2]&&m.lv!=="C1"){var pt=h("span",{lang:"pt",hidden:true,style:"display:block;font-weight:600;opacity:.85"},"🇧🇷 "+bd[2]),pb=h("button",{class:"pillbtn",style:"margin-left:8px;min-height:30px;padding:2px 10px","aria-label":"Show the sentence in Portuguese"},"🇧🇷");
+      pb.onclick=function(){pt.hidden=!pt.hidden;pb.textContent=pt.hidden?"🇧🇷":"🇬🇧 English only"};q.appendChild(pb);q.appendChild(pt)}
+    return q}for(var i=0;i<ROUNDS;i++)plan.push((i%2===0&&S1.length)||!G1.length?"build":"gap");
   var cv=h("canvas",{width:W,height:H,class:"court dartc","aria-label":"Darts: press space or tap to throw at the moving target"}),cx=cv.getContext("2d");
   var task=h("div",{class:"dtask"}),got=h("div",{class:"dgot"});
   ui.stage.appendChild(task);ui.stage.appendChild(cv);ui.stage.appendChild(h("div",{class:"penctl"},h("button",{class:"btn shoot",onclick:throwD},"🎯 THROW")));ui.stage.appendChild(got);
@@ -6484,7 +6493,7 @@ function wdarts(m){
   function round(){if(my!==tok)return;if(ri>=ROUNDS){end(true);return}
     var kind=plan[ri];step=0;got.innerHTML="";
     if(kind==="build"){var s=S1[ri%S1.length];var words=s.replace(/[.!?]$/,"").split(" ");cur1={k:"build",s:s,words:words};need=words.slice();layout(shuffle(words.map(function(w,i){return w})));
-      task.innerHTML="";task.appendChild(h("span",{class:"label"},"🎯 Build the sentence: hit the words in order"));task.appendChild(h("p",{class:"dq"},BD[s]&&BD[s].split("|")[2]?"🇧🇷 "+BD[s].split("|")[2]:words.length+" words: start with a capital letter"));}
+      task.innerHTML="";task.appendChild(h("span",{class:"label"},"🎯 Build the sentence: hit the words in order"));task.appendChild(dCue(s,words.length));}
     else{var a=G1[ri%G1.length];cur1={k:"gap",a:a};need=[a[1]];layout(shuffle(a.slice(1)));
       task.innerHTML="";task.appendChild(h("span",{class:"label"},"🎯 Hit the word that fills the gap"));task.appendChild(h("p",{class:"dq"},a[0]))}
     drawGot();score();ui.talk(kind==="build"?"Hit the first word of the sentence!":"Which word fits?")}
