@@ -78,10 +78,10 @@ betaPage() 12331-12331 · betaApply() 12332-12462 · INPUT2 12463-13411 · LS 13
 lsSteps() 13417-13426 · lsMem() 13427-13427 · lsSave() 13428-13428 · lesson() 13429-13431 · lsExit() 13432-13432 · lsTop() 13433-13436 · lsNeed() 13437-13437 · lsGo() 13438-13438
 lsDots() 13439-13443 · lsFoot() 13444-13448 · lsRefresh() 13449-13449 · lsRun() 13450-13454 · lsShow() 13455-13459 · lsDecorate() 13460-13464 · lsActDone() 13465-13467 · lsSit() 13468-13471
 lsConv() 13472-13472 · lsText() 13473-13475 · LSTYPE 13476-13476 · lsKey() 13477-13477 · lsQ() 13478-13485 · lsGr() 13486-13492 · lsExp() 13493-13501 · lsChecklist() 13502-13514
-lsEnd() 13515-14024 · lsK() 14025-14025 · lsD() 14026-14026 · lsCount() 14027-14027 · lsFinN() 14028-14028 · lsNextN() 14029-14029 · lsSoonN() 14030-14030 · lsSoonTx() 14031-14031
-lsL1Fin() 14032-14032 · lsL2Soon() 14033-14033 · lessonN() 14034-14034 · lesson2() 14035-14035 · lsSteps2() 14036-14043 · lsNuList() 14044-14044 · lsNu() 14045-14045 · lsProdCheck() 14046-14062
-lsProd() 14063-14070 · lsEnd2() 14071-14307 · DWN 14308-14326 · DWNL 14327-14327 · dwBox() 14328-14330 · dwIdx() 14331-14331 · dwHit() 14332-14332 · dwLine() 14333-14676
-start() 14677-14687
+lsEnd() 13515-14097 · lsK() 14098-14098 · lsD() 14099-14099 · lsCount() 14100-14100 · lsFinN() 14101-14101 · lsNextN() 14102-14102 · lsSoonN() 14103-14103 · lsSoonTx() 14104-14104
+lsL1Fin() 14105-14105 · lsL2Soon() 14106-14106 · lessonN() 14107-14107 · lesson2() 14108-14108 · lsSteps2() 14109-14116 · lsNuList() 14117-14117 · lsNu() 14118-14118 · lsProdCheck() 14119-14147
+lsProd() 14148-14155 · lsEnd2() 14156-14392 · DWN 14393-14411 · DWNL 14412-14412 · dwBox() 14413-14415 · dwIdx() 14416-14416 · dwHit() 14417-14417 · dwLine() 14418-14761
+start() 14762-14772
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -14022,6 +14022,79 @@ INPUT2["a1-1"].l3={who:"Teacher",name:"Mr Lee",
   ["Mr Lee is ___ teacher. (de Ana e Tom)",["their","they","them"],"grammar","De Ana e Tom (deles) → their."],
   ["You didn't understand. What do you say?",["Sorry, can you repeat that, please?","Sorry, you repeat?","Repeat, please you?"],"vocab","Frase pronta para pedir que repitam: Sorry, can you repeat that, please?"]],
  cans:["I can spell my name and say my email address.","I can ask someone to repeat or to spell a word.","I can introduce myself in a short message."]};
+/* LUISA-33 a1-2 (Lesson 2/3) */
+INPUT2["a1-2"].l2={who:"Flatmate",name:"Sam",
+ sit:{t:"Weekends are different",en:"It's Friday night. Sam asks about your weekend routine.",pt:"É sexta à noite. O Sam pergunta como é a sua rotina no fim de semana."},
+ warm:[
+  ["Lesson 1: What time does Ana get up on weekdays?",["At half past six.","At ten.","At eight."],"recall","Ela acorda às seis e meia (half past six)."],
+  ["Lesson 1: How does Ana go to work?",["By bus.","By car.","On foot."],"recall","Ela vai de ônibus: I go by bus."],
+  ["Complete: “I start work ___ eight.”",["at","in","on"],"recall","Horas usam at: at eight."],
+  ["Sam: “I'm ___ late!”",["always","always am","am always late"],"recall","Com be, o advérbio vem DEPOIS: I'm always late."]],
+ conv:[
+  ["them","So, Ana, **do you get up** early **on** Saturdays too?","E aí, Ana, você também acorda cedo aos sábados?"],
+  ["me","No way! **On** Saturdays **I get up at** ten.","De jeito nenhum! Aos sábados eu acordo às dez."],
+  ["them","Ha ha! And what **do you do** in the morning?","Haha! E o que você faz de manhã?"],
+  ["me","**I usually go** to the market. **I love cooking** on weekends.","Normalmente vou à feira. Adoro cozinhar no fim de semana."],
+  ["them","Nice! **Does** your sister **come** here **on** Sundays?","Legal! A sua irmã vem aqui aos domingos?"],
+  ["me","Yes, she **does**. She **comes** for lunch every Sunday.","Vem, sim. Ela vem almoçar todo domingo."],
+  ["them","**Does** she **like** your food?","Ela gosta da sua comida?"],
+  ["me","She **says** it's great! And you? What **do you do on** Sundays?","Ela diz que é ótima! E você? O que você faz aos domingos?"],
+  ["them","**I play** football **in** the morning and **I sleep in** the afternoon.","Eu jogo futebol de manhã e durmo à tarde."],
+  ["me","**You never work** on weekends?","Você nunca trabalha no fim de semana?"],
+  ["them","**I sometimes work** on Saturday nights. **I'm** a DJ!","Às vezes trabalho no sábado à noite. Sou DJ!"],
+  ["me","A DJ? That's so cool!","DJ? Que demais!"]],
+ convQs:[
+  ["What is the conversation about?",["What they do on Saturdays and Sundays.","Their jobs during the week.","A party on Friday."],"gist","Eles falam da rotina do fim de semana."],
+  ["Ana's sister thinks Ana is a good cook.",["True","False","The text doesn't say"],"tfng","Verdadeiro: “She says it's great!”"],
+  ["What can we guess about Sam's job?",["He works at night, playing music.","He works every morning.","He cooks in a restaurant."],"inference","DJ trabalha tocando música, e ele diz que trabalha no sábado à noite."]],
+ nu:{t:"He / she: the -s and does",use:"With he, she and it, the verb takes -s. In questions and negatives, use does / doesn't and the verb without -s.",
+  pt:"Com he, she e it, o verbo ganha -s (she comes). Na pergunta e na negativa entra does / doesn't, e aí o verbo volta sem -s: Does she come? She doesn't come.",
+  form:[["+","She comes · He works · It starts"],["?","Does she come? · Does he work?"],["–","She doesn't come · He doesn't work"]],
+  ex:["My sister comes for lunch every Sunday.","Does Sam work on weekends? — Yes, he does.","The market doesn't open on Mondays."],
+  bad:[["She come on Sundays.","She comes on Sundays."],["Does she comes?","Does she come?"],["He don't work.","He doesn't work."]]},
+ prod:[
+  ["What time you get up on Saturdays","Que horas você acorda no sábado","On Saturdays I get up at nine."],
+  ["Something you usually do on weekends","Algo que você normalmente faz no fim de semana","I usually go to the park."],
+  ["Someone in your family and his or her weekend","Alguém da sua família e o fim de semana dele ou dela","My brother plays football on Sundays."]],
+ prac:[
+  ["My sister ___ for lunch on Sundays.",["comes","come","coming"],"grammar","she → comes (com -s)."],
+  ["___ Sam work on weekends?",["Does","Do","Is"],"grammar","Pergunta com he/she → Does."],
+  ["He ___ work on Sundays.",["doesn't","don't","isn't"],"grammar","Negativa com he → doesn't + verbo puro."],
+  ["I love ___ on weekends.",["cooking","cook","cooks"],"grammar","love + -ing: I love cooking (também dá: love to cook)."],
+  ["The market opens ___ Saturday mornings.",["on","in","at"],"grammar","Dias da semana usam on: on Saturday mornings."]],
+ cans:["I can talk about my weekend routine.","I can use -s with he and she: she comes, he works.","I can ask Does he…? / Does she…?"]};
+INPUT2["a1-2"].l3={who:"Classmate",name:"Julia",
+ sit:{t:"Let's meet for coffee",en:"Julia, a classmate, sends you a message. She wants to meet for coffee this week.",pt:"A Julia, uma colega de turma, manda uma mensagem. Ela quer tomar um café com você esta semana."},
+ warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lessons 1 and 2","Aquecimento: você relembrou as Lessons 1 e 2"],
+ warm:[
+  ["Lesson 1: Sam works from home. What time does he start?",["At ten.","At eight.","At six."],"recall","Ele começa às dez: I start at ten."],
+  ["Lesson 2: What does Ana's sister do on Sundays?",["She has lunch at Ana's place.","She plays football.","She works as a DJ."],"recall","Ela vem almoçar com a Ana todo domingo."],
+  ["Lesson 2: Choose the right sentence.",["Sam doesn't work on Sundays.","Sam don't work on Sundays.","Sam doesn't works on Sundays."],"recall","he → doesn't + verbo puro."]],
+ conv:[
+  ["them","Hi Ana! **Do you want to** have coffee this week?","Oi, Ana! Quer tomar um café esta semana?"],
+  ["me","Yes, great idea! When **are you** free?","Sim, ótima ideia! Quando você está livre?"],
+  ["them","**I finish** work **at** five **on** Tuesdays. And you?","Eu saio do trabalho às cinco às terças. E você?"],
+  ["me","Hmm, **on** Tuesdays **I have** an English class **at** six.","Hmm, às terças eu tenho aula de inglês às seis."],
+  ["them","Oh, OK. What about Thursday?","Ah, tá. E quinta?"],
+  ["me","Thursday is good! **I usually finish at** half past four.","Quinta é bom! Normalmente eu saio às quatro e meia."],
+  ["them","Perfect. Five o'clock **at** the café **near** the school?","Perfeito. Às cinco no café perto da escola?"],
+  ["me","Yes! See you on Thursday!","Sim! Até quinta!"]],
+ convQs:[
+  ["Why can't Ana meet on Tuesday?",["She has a class that day.","She works until late.","She doesn't like Tuesdays."],"inference","Às terças ela tem aula de inglês às seis."],
+  ["When do they meet?",["On Thursday at five.","On Tuesday at five.","On Thursday at half past four."],"detail","Eles marcam quinta, às cinco."]],
+ nuLabel:"Useful expressions",nuEyebrow:["Useful expressions","Expressões úteis"],nu:{t:"Useful expressions: making a plan",use:"Use these phrases to say when you are free and to make a plan.",pt:"Frases para dizer quando você está livre e marcar um encontro.",form:[["Ask","When are you free? · Are you free on Friday?"],["Day / time","on Friday · at five · at half past four"],["Plan","Let's meet on Thursday at five. · See you then!"]],ex:["I work from Monday to Friday.","On Wednesdays I finish at four.","Are you free on Friday at six?"],bad:[["She finish at five.","She finishes at five."],["I'm free in Friday.","I'm free on Friday."],["I don't works on Sundays.","I don't work on Sundays."]]},
+ prodStep:"Your turn: Answer Julia's message",prodTitle:["Answer Julia's message","Responda a mensagem da Julia"],prodIntro:["Julia asks: “When are you free this week?” Write 3 short messages about your week.","A Julia pergunta: “When are you free this week?” Escreva 3 mensagens curtas sobre a sua semana."],prodDone:["Real task: answer Julia's message","Tarefa real: responda a mensagem da Julia"],prodUnit:["messages","mensagens"],
+ prod:[
+  ["When you work or study","Quando você trabalha ou estuda","I work from Monday to Friday."],
+  ["What time you finish on one day","Que horas você termina em um dia","On Wednesdays I finish at four."],
+  ["A day and time for coffee","Um dia e horário para o café","Are you free on Friday at six?"]],
+ prac:[
+  ["I'm free ___ Friday.",["on","in","at"],"grammar","Dia da semana → on Friday."],
+  ["Let's meet ___ half past five.",["at","on","in"],"grammar","Hora → at."],
+  ["Do you want ___ coffee?",["to have","have","having"],"grammar","want + to + verbo: want to have."],
+  ["She ___ work at five.",["finishes","finish","finishs"],"grammar","she → finishes (verbo em -sh ganha -es)."],
+  ["“When are you free?” means…",["Quando você está livre?","Quando é grátis?","Você está livre agora?"],"vocab","free aqui = livre, desocupado."]],
+ cans:["I can say when I'm free.","I can make a plan with a day and a time.","I can answer a short message about my week."]};
 function lsK(m){return m&&m.l2?m.id+"#"+(m.ln||2):m.id}
 function lsD(m){return INPUT2[m.id]["l"+(m.ln||2)]}
 function lsCount(id){var I=INPUT2[id];if(!I)return 0;var n=1;while(I["l"+(n+1)])n++;return n}
@@ -14046,6 +14119,18 @@ function lsNu(m,s,b){var D=lsD(m);lsGr(m,{p:s.p||D.nu},b);var e=b.querySelector(
 function lsProdCheck(t){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length<2)return [tx("Write a full sentence.","Escreva uma frase completa.")];
   if(/\byes,?\s+(i'm|you're|he's|she's|it's|we're|they're)\s*[.!]?\s*$/i.test(t))A.push(tx("Short answers have no contraction: Yes, I am. / Yes, she is.","Resposta curta afirmativa não tem contração: Yes, I am. / Yes, she is."));
   if(/\b[Mm]y name\s+(?!is\b|'s\b)[A-Z][a-z]+/.test(t))A.push(tx("Don't forget is: My name is Ana.","Não esqueça o is: My name is Ana."));
+  if(/\b(do|does|don't|doesn't|did|didn't)\s+(?:(?:i|you|we|they|he|she|it|not)\s+)?(works|lives|likes|goes|comes|starts|finishes|watches|plays|has|wants|needs|swims|studies)\b/i.test(t))A.push(tx("After do / does / don't / doesn't, use the verb without -s: Does she come? · I don't work.","Depois de do / does / don't / doesn't, o verbo fica sem -s: Does she come? · I don't work."));
+  if(/\b(he|she|it)\s+don't\b/i.test(t))A.push(tx("With he / she / it: doesn't (he doesn't work).","Com he / she / it: doesn't (he doesn't work)."));
+  if(/\bin\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/i.test(t))A.push(tx("Days of the week take on: on Friday.","Dia da semana pede on: on Friday."));
+  if(/\bturn (left|right) in\b/i.test(t))A.push(tx("Turn left at the bakery (at, not in).","Turn left at the bakery (at, não in)."));
+  if(/\bnear of\b/i.test(t))A.push(tx("Say near the park (no of).","Diga near the park (sem of)."));
+  if(/^(have|has)\s+(a|an|some|many|two|three|lots of|a lot of)\b/i.test(t)&&!/\?\s*$/.test(t)&&!/^have a (nice|good|great|lovely)\b/i.test(t))A.push(tx("To say something exists: There is / There are.","Para dizer que algo existe: There is / There are."));
+  if(/\bhow much is (the|these|those)\s+\w+s\b/i.test(t))A.push(tx("Plural: How much are the cookies?","Plural: How much are the cookies?"));
+  if(/\b(isn't|aren't|don't have|doesn't have)\s+some\b/i.test(t))A.push(tx("In negatives use any: There isn't any rice.","Na negativa use any: There isn't any rice."));
+  if(/^i want (a|an|some|the)\b/i.test(t))A.push(tx("More polite: I'd like…, please.","Mais educado: I'd like…, please."));
+  if(/(^|[.!,;]\s*|\b(and|but|so|because|sorry)\s+)(i|you|we|they|he|she)\s+(?!(bring|sing|ring|thing|swing|string|sting)\b)[a-z]+ing\b/i.test(t))A.push(tx("Don't forget be: I'm working.","Não esqueça o be: I'm working."));
+  if(/\b(usually|always|never|often|sometimes|every)\b/i.test(t)&&/\b(am|is|are|'m|'s|'re)\s+(usually\s+|always\s+)?[a-z]+ing\b/i.test(t))A.push(tx("For routines use the present simple: I usually go.","Para rotina, use o present simple: I usually go."));
+  if(/(^|[.!,;]\s*|\b(and|but|so|because)\s+)(i|you|we|they|he|she)\s+(busy|free|tired|happy|late|ready|hungry|sorry)\b/i.test(t))A.push(tx("Don't forget be: I'm busy.","Não esqueça o be: I'm busy."));
   if(/^(sou|tenho|meu|minha|eu|ele|ela|o |a )/i.test(t))A.push(tx("Write it in English 🙂","Escreva em inglês 🙂"));
   if(/\b(i|you|he|she|we|they|my \w+|\w+'s \w+)\s+(have|has)\s+\d+\s*(years?|anos)?\b/i.test(t))A.push(tx("Age uses be: I'm 34 (not I have 34 years).","Idade usa be: I'm 34 (e não I have 34 years)."));
   if(/^(is|am|are)\b/i.test(t)&&!/\?\s*$/.test(t))A.push(tx("The sentence needs a subject: I'm… / She's… / It's…","Falta o sujeito: I'm… / She's… / It's…"));
