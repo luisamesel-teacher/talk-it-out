@@ -1,82 +1,83 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2615 and 2616 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-173 and 182-1848
-WIDE_LAYOUT 1857-1858 · TIO_LVS 1859-1859 · M 1860-2110 · X 2111-2181 · ART 2182-2188 · GR 2189-2276 · GX 2277-2345 · BK 2346-2448
-PIC 2449-2449 · HOOK 2450-2463 · TLN 2464-2472 · EXP 2473-2490 · VERBS 2491-2492 · CAN 2493-2497 · CULT 2498-2518 · GYM 2519-2530
-BD 2531-2610 · TAGN 2611-2611 · LEVELS 2612-2612 · ACTS 2613-2614 · ACH 2617-2617 · PSETS 2618-2618 · faceEl() 2619-2619 · FACES 2620-2622
-T 2623-2700 · S 2701-2701 · KEY 2702-2702 · t() 2703-2703 · save() 2704-2704 · load() 2705-2709 · day() 2710-2710 · touchStreak() 2711-2713
-h() 2714-2726 · shuffle() 2727-2727 · starsFor() 2728-2728 · starEl() 2729-2729 · mod() 2730-2730 · art() 2731-2731 · modStars() 2732-2732 · PASS 2733-2733
-passed() 2734-2734 · actsDone() 2735-2735 · certOK() 2736-2736 · go() 2737-2737 · toTop() 2738-2738 · app() 2739-2739 · pick() 2740-2742 · bar() 2743-2765
-goBack() 2766-2766 · lvTag() 2767-2767 · menu() 2768-2785 · steps() 2786-2795 · nextStep() 2796-2798 · home() 2799-2871 · modulePage() 2872-2980 · backBtn() 2981-2982
-shell() 2983-2990 · swIcon() 2991-2991 · finish() 2992-3024 · run() 3025-3027 · chat() 3028-3059 · loose() 3060-3060 · writeIt() 3061-3094 · mcRun() 3095-3117
-quizItems() 3118-3118 · speedItems() 3119-3119 · quiz() 3120-3120 · cpItems() 3121-3130 · cpWhere() 3131-3138 · checkpoint() 3139-3185 · build() 3186-3232 · match() 3233-3269
-speed() 3270-3293 · HLT 3294-3307 · KW 3308-3321 · kw() 3322-3330 · caps() 3331-3331 · diffB() 3332-3333 · sents() 3334-3334 · hl() 3335-3343
-noteKind() 3344-3348 · BKIND 3349-3349 · blk() 3350-3351 · grammar() 3352-3397 · SERVE 3398-3404 · miss() 3405-3411 · ALL_LV 3412-3412 · maxLv() 3413-3413
-lvOf() 3414-3414 · bkItem() 3415-3415 · qKey() 3416-3416 · qFresh() 3417-3417 · qMark() 3418-3418 · gameQ() 3419-3419 · gameQ0() 3420-3420 · askPanel() 3421-3438
-LVN 3439-3439 · arcade() 3440-3458 · gTimer() 3459-3461 · fmtT() 3462-3462 · arcadeEnd() 3463-3485 · tennis() 3486-3579 · duel() 3580-3610 · wDiff() 3611-3615
-zap() 3616-3659 · GAMES 3660-3662 · GP 3663-3663 · gclk() 3664-3664 · gHold() 3665-3665 · gGo() 3666-3666 · gClose() 3667-3667 · gFocus() 3668-3670
-COACH 3671-3683 · gCoach() 3684-3702 · TURNG 3703-3703 · gStartNow() 3704-3704 · gReady() 3705-3709 · gOverlay() 3710-3711 · GICONS 3712-3712 · GLIST 3713-3713
-sortNeed() 3714-3714 · poolNeed() 3715-3715 · HOW 3716-3724 · gRestart() 3725-3725 · gIntro() 3726-3745 · gCount() 3746-3758 · gPause() 3759-3773 · WCL 3774-3774
-WSB 3775-3781 · wsClasses() 3782-3782 · wsBank() 3783-3785 · wsWhy() 3786-3788 · penalty() 3789-3899 · wsort() 3900-3935 · wpool() 3936-4102 · HOOPS_BOT 4103-4103
-hoops() 4104-4273 · wonOf() 4274-4274 · starsWon() 4275-4275 · gameList() 4276-4280 · WT 4281-4292 · WTL 4293-4295 · wtubes() 4296-4348 · GN 4349-4367
-GNM 4368-4368 · GNL 4369-4371 · wgenius() 4372-4413 · TUBEMODS 4414-4414 · hasQ() 4415-4415 · hasGame() 4416-4433 · gameCards() 4434-4437 · hub() 4438-4464
-bossSVG() 4465-4484 · cert() 4485-4510 · timeline() 4511-4530 · today() 4531-4531 · exList() 4532-4532 · exFind() 4533-4533 · dueList() 4534-4534 · exCard() 4535-4535
-expr() 4536-4548 · review() 4549-4570 · verbList() 4571-4571 · memBoard() 4572-4584 · verbs() 4585-4629 · mistakes() 4630-4653 · PF 4654-4663 · PQ 4664-4664
-ENTRY 4665-4665 · TRACK 4666-4666 · HELPS 4667-4667 · TIPS 4668-4683 · L2() 4684-4684 · place() 4685-4715 · placeResult() 4716-4737 · avatars() 4738-4791
-VIS 4792-4792 · funnel() 4793-4826 · MAIL 4827-4862 · mailMock() 4863-4867 · MCOL 4868-4868 · mailInbox() 4869-4884 · mailChunks() 4885-4887 · MAILX 4888-4888
-MAILEX 4889-4889 · mailExam() 4890-4896 · mailBank() 4897-4903 · mail() 4904-4934 · mailBuild() 4935-4959 · mailQuiz() 4960-5055 · canSpeak() 5056-5056 · voiceScore() 5057-5064
-voices() 5065-5068 · sayIt() 5069-5074 · voicePage() 5075-5092 · spNorm() 5093-5093 · spellDeck() 5094-5106 · spelling() 5107-5143 · gym() 5144-5193 · culture() 5194-5209
-progressCard() 5210-5219 · NUM 5220-5256 · clockSVG() 5257-5263 · numbers() 5264-5282 · numDrill() 5283-5322 · WV 5323-5337 · ADJ 5338-5344 · ADJQ 5345-5345
-ADVF 5346-5346 · ADVD 5347-5347 · ADVM 5348-5348 · ADVP 5349-5349 · ADVQ 5350-5350 · strip() 5351-5351 · meter() 5352-5352 · wvList() 5353-5353
-ILL 5354-5354 · illEl() 5355-5355 · pics() 5356-5356 · words() 5357-5400 · wDrill() 5401-5424 · LAB 5425-5576 · LAB_FIT 5577-5577 · labFits() 5578-5578
-LABMAP 5579-5579 · LSLOT 5580-5580 · LLINES 5581-5581 · labDi() 5582-5582 · labNeed() 5583-5583 · LPART 5584-5584 · labOpts() 5585-5597 · labRobot() 5598-5619
-LABCOIN 5620-5620 · labParty() 5621-5638 · labSentence() 5639-5656 · labCheck() 5657-5679 · labOneDay() 5680-5681 · isFreqT() 5682-5682 · vowelSound() 5683-5683 · labArt() 5684-5694
-labTense() 5695-5705 · ww0() 5706-5707 · labSense() 5708-5730 · labLines() 5731-5731 · lslot() 5732-5732 · labBeOpts() 5733-5741 · beForm() 5742-5742 · beFits() 5743-5744
-beSense() 5745-5753 · labBe() 5754-5775 · labContOpts() 5776-5786 · contWhere() 5787-5787 · contNow() 5788-5788 · contSense() 5789-5805 · labCont() 5806-5823 · labFutOpts() 5824-5834
-futBe() 5835-5835 · futSense() 5836-5854 · labFut() 5855-5874 · LMODE 5875-5875 · LIKEV 5876-5876 · LSTATE 5877-5877 · lab() 5878-6001 · RSWAP 6002-6002
-rVariant() 6003-6013 · race() 6014-6127 · ZAPX 6128-6146 · ideas() 6147-6154 · ownBox() 6155-6160 · themeNow() 6161-6161 · applyTheme() 6162-6163 · nm() 6164-6164
-hi() 6165-6165 · welcome() 6166-6184 · choice() 6185-6198 · SG_SING 6199-6199 · SG_VERB 6200-6200 · sentenceTips() 6201-6235 · tipsBox() 6236-6244 · AI 6245-6245
-aiInit() 6246-6246 · aiReady() 6247-6247 · aiContext() 6248-6248 · aiCall() 6249-6253 · aiCheck() 6254-6258 · askTeacher() 6259-6275 · askFab() 6276-6280 · STORY 6281-6337
-storyFor() 6338-6338 · storyList() 6339-6346 · storyPage() 6347-6375 · aiStory() 6376-6381 · BDE 6382-6383 · REV 6384-6440 · ins() 6441-6590 · XQ 6591-6601
-REVIEWM 6602-6612 · TMOD 6613-6615 · SORTSET 6616-6622 · CDS 6623-6631 · CDL 6632-6634 · cdParse() 6635-6638 · wcommas() 6639-6681 · pvOf() 6682-6682
-pvPool() 6683-6685 · pvQs() 6686-6696 · arcadeMods() 6697-6697 · arcadePage() 6698-6737 · ARCMODES 6738-6738 · arcModeOf() 6739-6743 · arcModBtn() 6744-6765 · SPDICT 6766-6766
-spellDict() 6767-6781 · spKnown() 6782-6783 · spDist() 6784-6785 · spellIssues() 6786-6791 · lvMenu() 6792-6798 · COMMAMODS 6799-6800 · PSET 6801-6806 · PMODES 6807-6807
-poolSet() 6808-6808 · gD() 6809-6812 · TONE 6813-6815 · NINE 6816-6818 · soloCard() 6819-6821 · cityBank() 6822-6822 · SOLO 6823-6839 · MOVIES 6840-6896
-MVLV 6897-6898 · stuLv() 6899-6902 · wmovie() 6903-6988 · DCOL 6989-6989 · DIT 6990-6994 · DMAT 6995-6995 · dkC() 6996-6996 · dollSVG() 6997-7056
-dPiece() 7057-7057 · dArt() 7058-7058 · DVB 7059-7059 · wdoll() 7060-7165 · dartSents() 7166-7167 · dartGaps() 7168-7168 · wdarts() 7169-7230 · crossGaps() 7231-7231
-wcross() 7232-7287 · BRCAR 7288-7326 · brItems() 7327-7328 · brParse() 7329-7329 · wbridge() 7330-7424 · STAGS 7425-7452 · SGTAGS 7453-7453 · SPAGES 7454-7454
-sNorm() 7455-7455 · SIDX 7456-7456 · sIndex() 7457-7466 · sFind() 7467-7469 · searchBox() 7470-7489 · rKey() 7490-7490 · favG() 7491-7491 · favGM() 7492-7492
-togFav() 7493-7494 · gRate() 7495-7495 · heartEl() 7496-7498 · RQ 7499-7499 · rateCard() 7500-7516 · AFILT 7517-7537 · QW 7538-7615 · qwById() 7616-7616
-qwFor() 7617-7617 · qwList() 7618-7623 · qwPage() 7624-7655 · qwGameBtn() 7656-7658 · QWFF 7659-7660 · XQ_NOQW 7661-7667 · qwLow() 7668-7668 · qwDiff() 7669-7670
-qwIs() 7671-7671 · IRR 7672-7672 · QWRULES 7673-7759 · qwSent() 7760-7762 · QWT_IRR 7763-7763 · qwtBase() 7764-7764 · qwtStems() 7765-7766 · qwtSame() 7767-7767
-qwTopic() 7768-7909 · qwFind() 7910-7913 · qwDetect() 7914-7914 · QWQUEUE 7915-7916 · qwTgt() 7917-7920 · qwToast() 7921-7937 · qwRecs() 7938-8003 · C1USES 8004-8012
-REG 8013-8054 · regFor() 8055-8055 · regFill() 8056-8056 · regForm() 8057-8057 · regGap() 8058-8060 · CAMTIP 8061-8070 · camTipEl() 8071-8103 · KWT 8104-8128
-kwtFor() 8129-8132 · INV 8133-8147 · wlift() 8148-8187 · wkwt() 8188-8224 · winv() 8225-8500 · MOCK 8501-8531 · MOCKNAME 8532-8532 · MOCKHOW 8533-8533
-wmock() 8534-8641 · PPM 8642-8642 · PPMQ 8643-8655 · ppmSlide() 8656-8669 · GSLX 8670-8858 · addTopic() 8859-9798 · TRACKS 9799-9801 · trackOf() 9802-9802
-trackHub() 9803-9813 · sportsHub() 9814-9826 · SPK 9827-9845 · spkLang() 9846-9846 · spkImg() 9847-9847 · c1SpkEl() 9848-9886 · C1KIT 9887-9926 · c1KitEl() 9927-9959
-gMark() 9960-9961 · USES 9962-10101 · gLines() 10102-10102 · grammar() 10103-10179 · mNo() 10180-10313 · nbFind() 10314-10315 · rmItem() 10316-10319 · rmPool() 10320-10320
-rematch() 10321-10347 · ARCLV 10348-10348 · arcLvGame() 10349-10464 · nbType() 10465-10466 · nbKey() 10467-10467 · nbCard() 10468-10678 · QQ 10679-10711 · TONE_ATT 10712-10712
-TONE_NEAR 10713-10713 · TONEQ 10714-10720 · miniMC() 10721-10730 · miniBuild() 10731-10743 · qqById() 10744-10744 · qqItems() 10745-10745 · qqList() 10746-10754 · qqPage() 10755-10771
-tonePage() 10772-10783 · LVLS 10784-10784 · worldMods() 10785-10785 · worldDone() 10786-10786 · worldPerfect() 10787-10787 · MEDALS 10788-10806 · medalToast() 10807-10808 · checkMedals() 10809-10810
-achievements() 10811-10819 · SESS_KEY 10820-10820 · sessGet() 10821-10821 · sessPut() 10822-10822 · sessNew() 10823-10823 · sessCur() 10824-10824 · sessNote() 10825-10825 · sessLearned() 10826-10828
-fmtMin() 10829-10829 · hwList() 10830-10830 · hwPending() 10831-10831 · hwMake() 10832-10843 · endLesson() 10844-10851 · lessonPage() 10852-10869 · hwStart() 10870-10871 · hwScore() 10872-10878
-hwSyncQW() 10879-10879 · hwCard() 10880-10889 · homeworkPage() 10890-10920 · PLNOTE 10921-10921 · plBank() 10922-10968 · LOCKS_ON 10969-10969 · lvUnlockedIdx() 10970-10972 · lvUnlocked() 10973-10973
-modOpen() 10974-10974 · lockPage() 10975-11031 · NINE_EXTRA 11032-11033 · MESBG 11034-11035 · MESNAME 11036-11036 · MESSEA 11037-11037 · mesSpr() 11038-11038 · MESSPR 11039-11052
-mesEl() 11053-11053 · mesNodes() 11054-11054 · meseland() 11055-11135 · REPORT_ON 11136-11136 · repCtx() 11137-11140 · repOpen() 11141-11158 · repFab() 11159-11160 · MHERO 11161-11162
-mheroCur() 11163-11163 · mheroImg() 11164-11164 · mheroEl() 11165-11180 · IC_HOME 11181-11181 · IC_SHOP 11182-11182 · IC_SEARCH 11183-11183 · icBtn() 11184-11184 · profMenu() 11185-11235
-route() 11236-11252 · SUPPT 11253-11254 · GLOSS 11255-11255 · supMode() 11256-11256 · supTx() 11257-11260 · supStr() 11261-11412 · ORD_RULES 11413-11429 · ORD_ORDER 11430-11430
-ordRank() 11431-11431 · ordText() 11432-11432 · ordNeed() 11433-11433 · ORD_MOVED 11434-11434 · ordPrereq() 11435-11441 · GTOPICS 11442-11457 · GTABLE 11458-11463 · gTopicOf() 11464-11464
-gHubPoints() 11465-11465 · gHub() 11466-11493 · AUDMISS 11494-11494 · axX() 11495-11495 · axS() 11496-11496 · axQ() 11497-11497 · axF() 11498-11498 · axAdd() 11499-11499
-axRule() 11500-11620 · SITX 11621-11726 · sitMark() 11727-11727 · sitRead() 11728-11760 · sitWho() 11761-11765 · sitMe() 11766-11766 · sitCanTalk() 11767-11767 · sitPlayAll() 11768-11775
-uxModule() 11776-11791 · wvStart() 11792-11796 · wvGrp() 11797-11797 · uxWords() 11798-11822 · sitRem() 11823-11823 · BETA_ON 11824-11825 · LAYERS 11826-11901 · lyOf() 11902-11902
-lyQuiz() 11903-11905 · lyPage() 11906-11917 · lyCard() 11918-11924 · BETA_OK 11925-11925 · BETA_HIDE 11926-11926 · betaPage() 11927-11927 · betaApply() 11928-12058 · INPUT2 12059-13007
-LS 13008-13008 · LSPART 13009-13009 · LSKIND 13010-13010 · lsTgt() 13011-13011 · lsPlain() 13012-13012 · lsSteps() 13013-13022 · lsMem() 13023-13023 · lsSave() 13024-13024
-lesson() 13025-13027 · lsExit() 13028-13028 · lsTop() 13029-13032 · lsNeed() 13033-13033 · lsGo() 13034-13034 · lsDots() 13035-13039 · lsFoot() 13040-13044 · lsRefresh() 13045-13045
-lsRun() 13046-13050 · lsShow() 13051-13055 · lsDecorate() 13056-13060 · lsActDone() 13061-13063 · lsSit() 13064-13067 · lsConv() 13068-13068 · lsText() 13069-13071 · LSTYPE 13072-13072
-lsKey() 13073-13073 · lsQ() 13074-13081 · lsGr() 13082-13088 · lsExp() 13089-13097 · lsChecklist() 13098-13111 · lsEnd() 13112-13160 · lsK() 13161-13161 · lsD() 13162-13162
-lsCount() 13163-13163 · lsFinN() 13164-13164 · lsNextN() 13165-13165 · lsSoonN() 13166-13166 · lsSoonTx() 13167-13167 · lsL1Fin() 13168-13168 · lsL2Soon() 13169-13169 · lessonN() 13170-13170
-lesson2() 13171-13171 · lsSteps2() 13172-13179 · lsNu() 13180-13180 · lsProdCheck() 13181-13189 · lsProd() 13190-13197 · lsEnd2() 13198-13505 · start() 13506-13523
+NEVER read lines 2616 and 2617 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-174 and 183-1849
+WIDE_LAYOUT 1858-1859 · TIO_LVS 1860-1860 · M 1861-2111 · X 2112-2182 · ART 2183-2189 · GR 2190-2277 · GX 2278-2346 · BK 2347-2449
+PIC 2450-2450 · HOOK 2451-2464 · TLN 2465-2473 · EXP 2474-2491 · VERBS 2492-2493 · CAN 2494-2498 · CULT 2499-2519 · GYM 2520-2531
+BD 2532-2611 · TAGN 2612-2612 · LEVELS 2613-2613 · ACTS 2614-2615 · ACH 2618-2618 · PSETS 2619-2619 · faceEl() 2620-2620 · FACES 2621-2623
+T 2624-2701 · S 2702-2702 · KEY 2703-2703 · t() 2704-2704 · save() 2705-2705 · load() 2706-2710 · day() 2711-2711 · touchStreak() 2712-2714
+h() 2715-2727 · shuffle() 2728-2728 · starsFor() 2729-2729 · starEl() 2730-2730 · mod() 2731-2731 · art() 2732-2732 · modStars() 2733-2733 · PASS 2734-2734
+passed() 2735-2735 · actsDone() 2736-2736 · certOK() 2737-2737 · go() 2738-2738 · toTop() 2739-2739 · app() 2740-2740 · pick() 2741-2743 · bar() 2744-2766
+goBack() 2767-2767 · lvTag() 2768-2768 · menu() 2769-2786 · steps() 2787-2796 · nextStep() 2797-2799 · home() 2800-2872 · modulePage() 2873-2981 · backBtn() 2982-2983
+shell() 2984-2991 · swIcon() 2992-2992 · finish() 2993-3025 · run() 3026-3028 · chat() 3029-3060 · loose() 3061-3061 · writeIt() 3062-3095 · mcRun() 3096-3118
+quizItems() 3119-3119 · speedItems() 3120-3120 · quiz() 3121-3121 · cpItems() 3122-3131 · cpWhere() 3132-3139 · checkpoint() 3140-3186 · build() 3187-3233 · match() 3234-3270
+speed() 3271-3294 · HLT 3295-3308 · KW 3309-3322 · kw() 3323-3331 · caps() 3332-3332 · diffB() 3333-3334 · sents() 3335-3335 · hl() 3336-3344
+noteKind() 3345-3349 · BKIND 3350-3350 · blk() 3351-3352 · grammar() 3353-3398 · SERVE 3399-3405 · miss() 3406-3412 · ALL_LV 3413-3413 · maxLv() 3414-3414
+lvOf() 3415-3415 · bkItem() 3416-3416 · qKey() 3417-3417 · qFresh() 3418-3418 · qMark() 3419-3419 · gameQ() 3420-3420 · gameQ0() 3421-3421 · askPanel() 3422-3439
+LVN 3440-3440 · arcade() 3441-3459 · gTimer() 3460-3462 · fmtT() 3463-3463 · arcadeEnd() 3464-3486 · tennis() 3487-3580 · duel() 3581-3611 · wDiff() 3612-3616
+zap() 3617-3660 · GAMES 3661-3663 · GP 3664-3664 · gclk() 3665-3665 · gHold() 3666-3666 · gGo() 3667-3667 · gClose() 3668-3668 · gFocus() 3669-3671
+COACH 3672-3684 · gCoach() 3685-3703 · TURNG 3704-3704 · gStartNow() 3705-3705 · gReady() 3706-3710 · gOverlay() 3711-3712 · GICONS 3713-3713 · GLIST 3714-3714
+sortNeed() 3715-3715 · poolNeed() 3716-3716 · HOW 3717-3725 · gRestart() 3726-3726 · gIntro() 3727-3746 · gCount() 3747-3759 · gPause() 3760-3774 · WCL 3775-3775
+WSB 3776-3782 · wsClasses() 3783-3783 · wsBank() 3784-3786 · wsWhy() 3787-3789 · penalty() 3790-3900 · wsort() 3901-3936 · wpool() 3937-4103 · HOOPS_BOT 4104-4104
+hoops() 4105-4274 · wonOf() 4275-4275 · starsWon() 4276-4276 · gameList() 4277-4281 · WT 4282-4293 · WTL 4294-4296 · wtubes() 4297-4349 · GN 4350-4368
+GNM 4369-4369 · GNL 4370-4372 · wgenius() 4373-4414 · TUBEMODS 4415-4415 · hasQ() 4416-4416 · hasGame() 4417-4434 · gameCards() 4435-4438 · hub() 4439-4465
+bossSVG() 4466-4485 · cert() 4486-4511 · timeline() 4512-4531 · today() 4532-4532 · exList() 4533-4533 · exFind() 4534-4534 · dueList() 4535-4535 · exCard() 4536-4536
+expr() 4537-4549 · review() 4550-4571 · verbList() 4572-4572 · memBoard() 4573-4585 · verbs() 4586-4630 · mistakes() 4631-4654 · PF 4655-4664 · PQ 4665-4665
+ENTRY 4666-4666 · TRACK 4667-4667 · HELPS 4668-4668 · TIPS 4669-4684 · L2() 4685-4685 · place() 4686-4716 · placeResult() 4717-4738 · avatars() 4739-4792
+VIS 4793-4793 · funnel() 4794-4827 · MAIL 4828-4863 · mailMock() 4864-4868 · MCOL 4869-4869 · mailInbox() 4870-4885 · mailChunks() 4886-4888 · MAILX 4889-4889
+MAILEX 4890-4890 · mailExam() 4891-4897 · mailBank() 4898-4904 · mail() 4905-4935 · mailBuild() 4936-4960 · mailQuiz() 4961-5056 · canSpeak() 5057-5057 · voiceScore() 5058-5065
+voices() 5066-5069 · sayIt() 5070-5075 · voicePage() 5076-5093 · spNorm() 5094-5094 · spellDeck() 5095-5107 · spelling() 5108-5144 · gym() 5145-5194 · culture() 5195-5210
+progressCard() 5211-5220 · NUM 5221-5257 · clockSVG() 5258-5264 · numbers() 5265-5283 · numDrill() 5284-5323 · WV 5324-5338 · ADJ 5339-5345 · ADJQ 5346-5346
+ADVF 5347-5347 · ADVD 5348-5348 · ADVM 5349-5349 · ADVP 5350-5350 · ADVQ 5351-5351 · strip() 5352-5352 · meter() 5353-5353 · wvList() 5354-5354
+ILL 5355-5355 · illEl() 5356-5356 · pics() 5357-5357 · words() 5358-5401 · wDrill() 5402-5425 · LAB 5426-5577 · LAB_FIT 5578-5578 · labFits() 5579-5579
+LABMAP 5580-5580 · LSLOT 5581-5581 · LLINES 5582-5582 · labDi() 5583-5583 · labNeed() 5584-5584 · LPART 5585-5585 · labOpts() 5586-5598 · labRobot() 5599-5620
+LABCOIN 5621-5621 · labParty() 5622-5639 · labSentence() 5640-5657 · labCheck() 5658-5680 · labOneDay() 5681-5682 · isFreqT() 5683-5683 · vowelSound() 5684-5684 · labArt() 5685-5695
+labTense() 5696-5706 · ww0() 5707-5708 · labSense() 5709-5731 · labLines() 5732-5732 · lslot() 5733-5733 · labBeOpts() 5734-5742 · beForm() 5743-5743 · beFits() 5744-5745
+beSense() 5746-5754 · labBe() 5755-5776 · labContOpts() 5777-5787 · contWhere() 5788-5788 · contNow() 5789-5789 · contSense() 5790-5806 · labCont() 5807-5824 · labFutOpts() 5825-5835
+futBe() 5836-5836 · futSense() 5837-5855 · labFut() 5856-5875 · LMODE 5876-5876 · LIKEV 5877-5877 · LSTATE 5878-5878 · lab() 5879-6002 · RSWAP 6003-6003
+rVariant() 6004-6014 · race() 6015-6128 · ZAPX 6129-6147 · ideas() 6148-6155 · ownBox() 6156-6161 · themeNow() 6162-6162 · applyTheme() 6163-6164 · nm() 6165-6165
+hi() 6166-6166 · welcome() 6167-6185 · choice() 6186-6199 · SG_SING 6200-6200 · SG_VERB 6201-6201 · sentenceTips() 6202-6236 · tipsBox() 6237-6245 · AI 6246-6246
+aiInit() 6247-6247 · aiReady() 6248-6248 · aiContext() 6249-6249 · aiCall() 6250-6254 · aiCheck() 6255-6259 · askTeacher() 6260-6276 · askFab() 6277-6281 · STORY 6282-6338
+storyFor() 6339-6339 · storyList() 6340-6347 · storyPage() 6348-6376 · aiStory() 6377-6382 · BDE 6383-6384 · REV 6385-6441 · ins() 6442-6591 · XQ 6592-6602
+REVIEWM 6603-6613 · TMOD 6614-6616 · SORTSET 6617-6623 · CDS 6624-6632 · CDL 6633-6635 · cdParse() 6636-6639 · wcommas() 6640-6682 · pvOf() 6683-6683
+pvPool() 6684-6686 · pvQs() 6687-6697 · arcadeMods() 6698-6698 · arcadePage() 6699-6738 · ARCMODES 6739-6739 · arcModeOf() 6740-6744 · arcModBtn() 6745-6766 · SPDICT 6767-6767
+spellDict() 6768-6782 · spKnown() 6783-6784 · spDist() 6785-6786 · spellIssues() 6787-6792 · lvMenu() 6793-6799 · COMMAMODS 6800-6801 · PSET 6802-6807 · PMODES 6808-6808
+poolSet() 6809-6809 · gD() 6810-6813 · TONE 6814-6816 · NINE 6817-6819 · soloCard() 6820-6822 · cityBank() 6823-6823 · SOLO 6824-6840 · MOVIES 6841-6897
+MVLV 6898-6899 · stuLv() 6900-6903 · wmovie() 6904-6989 · DCOL 6990-6990 · DIT 6991-6995 · DMAT 6996-6996 · dkC() 6997-6997 · dollSVG() 6998-7057
+dPiece() 7058-7058 · dArt() 7059-7059 · DVB 7060-7060 · wdoll() 7061-7166 · dartSents() 7167-7168 · dartGaps() 7169-7169 · wdarts() 7170-7231 · crossGaps() 7232-7232
+wcross() 7233-7288 · BRCAR 7289-7327 · brItems() 7328-7329 · brParse() 7330-7330 · wbridge() 7331-7425 · STAGS 7426-7453 · SGTAGS 7454-7454 · SPAGES 7455-7455
+sNorm() 7456-7456 · SIDX 7457-7457 · sIndex() 7458-7467 · sFind() 7468-7470 · searchBox() 7471-7490 · rKey() 7491-7491 · favG() 7492-7492 · favGM() 7493-7493
+togFav() 7494-7495 · gRate() 7496-7496 · heartEl() 7497-7499 · RQ 7500-7500 · rateCard() 7501-7517 · AFILT 7518-7538 · QW 7539-7616 · qwById() 7617-7617
+qwFor() 7618-7618 · qwList() 7619-7624 · qwPage() 7625-7656 · qwGameBtn() 7657-7659 · QWFF 7660-7661 · XQ_NOQW 7662-7668 · qwLow() 7669-7669 · qwDiff() 7670-7671
+qwIs() 7672-7672 · IRR 7673-7673 · QWRULES 7674-7760 · qwSent() 7761-7763 · QWT_IRR 7764-7764 · qwtBase() 7765-7765 · qwtStems() 7766-7767 · qwtSame() 7768-7768
+qwTopic() 7769-7910 · qwFind() 7911-7914 · qwDetect() 7915-7915 · QWQUEUE 7916-7917 · qwTgt() 7918-7921 · qwToast() 7922-7938 · qwRecs() 7939-8004 · C1USES 8005-8013
+REG 8014-8055 · regFor() 8056-8056 · regFill() 8057-8057 · regForm() 8058-8058 · regGap() 8059-8061 · CAMTIP 8062-8071 · camTipEl() 8072-8104 · KWT 8105-8129
+kwtFor() 8130-8133 · INV 8134-8148 · wlift() 8149-8188 · wkwt() 8189-8225 · winv() 8226-8501 · MOCK 8502-8532 · MOCKNAME 8533-8533 · MOCKHOW 8534-8534
+wmock() 8535-8642 · PPM 8643-8643 · PPMQ 8644-8656 · ppmSlide() 8657-8670 · GSLX 8671-8859 · addTopic() 8860-9799 · TRACKS 9800-9802 · trackOf() 9803-9803
+trackHub() 9804-9814 · sportsHub() 9815-9827 · SPK 9828-9846 · spkLang() 9847-9847 · spkImg() 9848-9848 · c1SpkEl() 9849-9887 · C1KIT 9888-9927 · c1KitEl() 9928-9960
+gMark() 9961-9962 · USES 9963-10102 · gLines() 10103-10103 · grammar() 10104-10181 · mNo() 10182-10315 · nbFind() 10316-10317 · rmItem() 10318-10321 · rmPool() 10322-10322
+rematch() 10323-10349 · ARCLV 10350-10350 · arcLvGame() 10351-10466 · nbType() 10467-10468 · nbKey() 10469-10469 · nbCard() 10470-10680 · QQ 10681-10713 · TONE_ATT 10714-10714
+TONE_NEAR 10715-10715 · TONEQ 10716-10722 · miniMC() 10723-10732 · miniBuild() 10733-10745 · qqById() 10746-10746 · qqItems() 10747-10747 · qqList() 10748-10756 · qqPage() 10757-10773
+tonePage() 10774-10785 · LVLS 10786-10786 · worldMods() 10787-10787 · worldDone() 10788-10788 · worldPerfect() 10789-10789 · MEDALS 10790-10808 · medalToast() 10809-10810 · checkMedals() 10811-10812
+achievements() 10813-10821 · SESS_KEY 10822-10822 · sessGet() 10823-10823 · sessPut() 10824-10824 · sessNew() 10825-10825 · sessCur() 10826-10826 · sessNote() 10827-10827 · sessLearned() 10828-10830
+fmtMin() 10831-10831 · hwList() 10832-10832 · hwPending() 10833-10833 · hwMake() 10834-10845 · endLesson() 10846-10853 · lessonPage() 10854-10871 · hwStart() 10872-10873 · hwScore() 10874-10880
+hwSyncQW() 10881-10881 · hwCard() 10882-10891 · homeworkPage() 10892-10922 · PLNOTE 10923-10923 · plBank() 10924-10970 · LOCKS_ON 10971-10971 · lvUnlockedIdx() 10972-10974 · lvUnlocked() 10975-10975
+modOpen() 10976-10976 · lockPage() 10977-11033 · NINE_EXTRA 11034-11035 · MESBG 11036-11037 · MESNAME 11038-11038 · MESSEA 11039-11039 · mesSpr() 11040-11040 · MESSPR 11041-11054
+mesEl() 11055-11055 · mesNodes() 11056-11056 · meseland() 11057-11137 · REPORT_ON 11138-11138 · repCtx() 11139-11142 · repOpen() 11143-11160 · repFab() 11161-11162 · MHERO 11163-11164
+mheroCur() 11165-11165 · mheroImg() 11166-11166 · mheroEl() 11167-11182 · IC_HOME 11183-11183 · IC_SHOP 11184-11184 · IC_SEARCH 11185-11185 · icBtn() 11186-11186 · profMenu() 11187-11237
+route() 11238-11254 · SUPPT 11255-11256 · GLOSS 11257-11257 · supMode() 11258-11258 · supTx() 11259-11262 · supStr() 11263-11414 · ORD_RULES 11415-11431 · ORD_ORDER 11432-11432
+ordRank() 11433-11433 · ordText() 11434-11434 · ordNeed() 11435-11435 · ORD_MOVED 11436-11436 · ordPrereq() 11437-11443 · GTOPICS 11444-11459 · GTABLE 11460-11465 · gTopicOf() 11466-11466
+gHubPoints() 11467-11467 · gHub() 11468-11495 · AUDMISS 11496-11496 · axX() 11497-11497 · axS() 11498-11498 · axQ() 11499-11499 · axF() 11500-11500 · axAdd() 11501-11501
+axRule() 11502-11622 · SITX 11623-11728 · sitMark() 11729-11729 · sitRead() 11730-11762 · sitWho() 11763-11767 · sitMe() 11768-11768 · sitCanTalk() 11769-11769 · sitPlayAll() 11770-11777
+uxModule() 11778-11793 · wvStart() 11794-11798 · wvGrp() 11799-11799 · uxWords() 11800-11824 · sitRem() 11825-11825 · BETA_ON 11826-11827 · LAYERS 11828-11903 · lyOf() 11904-11904
+lyQuiz() 11905-11907 · lyPage() 11908-11919 · lyCard() 11920-11926 · BETA_OK 11927-11927 · BETA_HIDE 11928-11928 · betaPage() 11929-11929 · betaApply() 11930-12060 · INPUT2 12061-13009
+LS 13010-13010 · LSPART 13011-13011 · LSKIND 13012-13012 · lsTgt() 13013-13013 · lsPlain() 13014-13014 · lsSteps() 13015-13024 · lsMem() 13025-13025 · lsSave() 13026-13026
+lesson() 13027-13029 · lsExit() 13030-13030 · lsTop() 13031-13034 · lsNeed() 13035-13035 · lsGo() 13036-13036 · lsDots() 13037-13041 · lsFoot() 13042-13046 · lsRefresh() 13047-13047
+lsRun() 13048-13052 · lsShow() 13053-13057 · lsDecorate() 13058-13062 · lsActDone() 13063-13065 · lsSit() 13066-13069 · lsConv() 13070-13070 · lsText() 13071-13073 · LSTYPE 13074-13074
+lsKey() 13075-13075 · lsQ() 13076-13083 · lsGr() 13084-13090 · lsExp() 13091-13099 · lsChecklist() 13100-13113 · lsEnd() 13114-13162 · lsK() 13163-13163 · lsD() 13164-13164
+lsCount() 13165-13165 · lsFinN() 13166-13166 · lsNextN() 13167-13167 · lsSoonN() 13168-13168 · lsSoonTx() 13169-13169 · lsL1Fin() 13170-13170 · lsL2Soon() 13171-13171 · lessonN() 13172-13172
+lesson2() 13173-13173 · lsSteps2() 13174-13181 · lsNu() 13182-13182 · lsProdCheck() 13183-13191 · lsProd() 13192-13199 · lsEnd2() 13200-13436 · DWN 13437-13455 · DWNL 13456-13456
+dwBox() 13457-13459 · dwIdx() 13460-13460 · dwHit() 13461-13461 · dwLine() 13462-13553 · start() 13554-13571
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -10122,6 +10123,7 @@ function grammar(m,bk){
     else{use=h("div",{class:"lines glines"});sents(p.use).forEach(function(z){use.appendChild(h("p",null,gMark(z,kws)))})}
     var vis=null;if((VIS[m.id]||[])[ix]){vis=h("div",{class:"tline"});vis.innerHTML=VIS[m.id][ix]}
     s1.appendChild(blk(t("when"),use,tl?timeline(tl):null,vis));
+    if(window.DWN&&DWN[m.id]&&dwIdx(m.id)===ix)s1.appendChild(dwBox(DWN[m.id],m));
     if(p.warn)s1.appendChild(h("div",{class:"gwarn",role:"note"},h("span",{class:"gwi","aria-hidden":"true"},"⚠️"),h("div",null,h("b",{class:"gwt"},"Attention"),p.warn.map?p.warn.map(function(w){return h("p",null,gMark(w,kws))}):h("p",null,gMark(p.warn,kws)))));
     s1.appendChild(h("details",{class:"gpt-pt",open:S.lang==="pt"?"":null},h("summary",null,"🇧🇷 Explicação em português"),h("div",null,sents(p.pt).map(function(z){return h("p",{lang:"pt"},gMark(z,kws))}))));
     SL.push({part:part,n:"When to use it",el:s1});
@@ -13085,7 +13087,7 @@ function lsGr(m,s,b){var p=s.p,A1=supMode(m)!=="en",form=h("dl",{class:"lsn-form
   bad.forEach(function(x){bd.appendChild(h("div",null,h("s",null,"✗ "+x[0]),h("b",null,"✓ "+x[1])))});
   b.appendChild(h("div",{class:"lsn-card glow"},h("span",{class:"lsn-eyebrow"},"📘 Grammar"),h("h2",{class:"lsn-h"},p.t),
     h("p",{class:"lsn-p"},p.use),A1&&p.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+p.pt):null,(p.form||[]).length?form:null,
-    p.ex&&p.ex.length?h("ul",{class:"lsn-ex"},p.ex.slice(0,3).map(function(x){return h("li",null,x)})):null,bad.length?bd:null))}
+    p.ex&&p.ex.length?h("ul",{class:"lsn-ex"},p.ex.slice(0,3).map(function(x){return h("li",null,x)})):null,bad.length?bd:null,(window.DWN&&DWN[m.id]&&GR[m.id]&&GR[m.id].pts[dwIdx(m.id)]===p)?dwBox(DWN[m.id],m):null))}
 function lsExp(m,s,b){var L=(EXP[m.id]||[]).map(function(x){var p=x.split("|");return {k:p[0],e:p[1],d:p[2],pt:p[3],ex:p[4]}}),lvN=["A1","A2","B1","B2","C1"].indexOf(m.lv),showPt=lvN<=1;
   var list=h("div",{class:"lsn-exps",hidden:!LS.expOpen});
   L.forEach(function(x){var pt=x.pt?h("small",{class:"lsn-pt",lang:"pt",hidden:!showPt},"🇧🇷 "+x.pt):null;
@@ -13431,6 +13433,52 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
   ["futcont","g:b2-1",function(G,R){return /(\bwill|'ll) be \w+ing\b/.test(R)&&/(\bwill|'ll) have \w+/.test(G)}]
  );
 })();
+/* LUISA-23 (28/11, aceita): notas "Don't worry too much" (desvios comuns de nativos, sem estigma) e "You might hear…" (formas regionais ou informais para reconhecer, não para usar em prova). A2+, no máximo 1 por módulo, no guia (no ponto ligado) e no feedback quando o aluno escolhe a forma de nativo. */
+var DWN={
+ "a2-1":{k:"dw",pt:/past simple/i,en:"Native speakers often say \"Me and my friend went to the beach.\" It is normal in conversation. In writing and in exams, say \"My friend and I went…\".",ptx:"Nativos falam \"Me and my friend went…\" o tempo todo, como nós falamos \"Me empresta\". Na escrita e em prova, use \"My friend and I went…\".",test:function(g){return /^\s*me and /i.test(g)}},
+ "a2-2":{k:"dw",pt:/going to/i,en:"In fast speech, going to sounds like \"gonna\", and want to like \"wanna\": \"I'm gonna call her.\" Understand it and say it with friends, but write \"going to\" in emails and tests.",ptx:"Na fala rápida, going to vira \"gonna\" e want to vira \"wanna\", como o nosso \"tô\", \"cê\", \"pra\". Entenda e use com amigos; em e-mail e prova, escreva \"going to\".",test:function(g){return /\b(gonna|wanna|gotta)\b/i.test(g)}},
+ "a2-3":{k:"dw",pt:/how much|a few/i,en:"Many native speakers say \"less people\" instead of \"fewer people\". Nobody will misunderstand you, but in exams use fewer with plural nouns: fewer people, less time.",ptx:"Muitos nativos dizem \"less people\" em vez de \"fewer people\". Ninguém vai estranhar, mas em prova use fewer com plural: fewer people, less time.",test:function(g,r){return /\bless \w+s\b|\bless people\b/i.test(g)&&/\bfewer\b/i.test(r)}},
+ "a2-4":{k:"dw",pt:/present perfect/i,en:"In American English, \"I've been good\" and \"I'm doing good\" are very common answers to \"How have you been?\". In formal English and in exams, \"I've been well\" / \"I'm doing well\" is safer.",ptx:"No inglês americano, \"I've been good\" e \"I'm doing good\" são respostas muito comuns. Em inglês formal e em prova, \"well\" é mais seguro.",test:function(g,r){return /\bdoing good\b|\bbeen good\b/i.test(g)&&/\bwell\b/i.test(r)}},
+ "a2-5":{k:"dw",pt:/relative/i,en:"\"Whom\" has almost disappeared from conversation: natives say \"Who did you call?\" and \"the man who I met\". You can use who in all these cases.",ptx:"\"Whom\" quase sumiu da fala: nativos dizem \"Who did you call?\" e \"the man who I met\". Você pode usar who nesses casos.",test:function(g,r){return /\bwho\b/i.test(g)&&/\bwhom\b/i.test(r)}},
+ "a2-6":{k:"dw",pt:/wear|order/i,en:"In conversation, natives often say \"There's two shirts on the bed.\" In writing and in exams, use \"There are\" with plural nouns.",ptx:"Na conversa, nativos dizem \"There's two shirts…\", como nós dizemos \"Vende-se casas\". Na escrita e em prova, use \"There are\" com plural.",test:function(g,r){return /\bthere('s| is) (two|three|four|five|some|lots|many|a lot)\b/i.test(g)&&/\bthere are\b/i.test(r)}},
+ "b1-1":{k:"dw",pt:/present perfect or past/i,en:"\"Me too\" and \"Me neither\" are completely normal answers. \"So do I\" and \"Neither do I\" are a little more formal, and both are correct.",ptx:"\"Me too\" e \"Me neither\" são respostas totalmente normais. \"So do I\" e \"Neither do I\" são um pouco mais formais, e as duas estão certas.",test:null},
+ "b1-2":{k:"dw",pt:/should/i,en:"Ending a question with a preposition is normal English: \"Who are you talking to?\", \"What are you waiting for?\". The old rule against it is a myth.",ptx:"Terminar a pergunta com preposição é inglês normal: \"Who are you talking to?\". A regra antiga que proibia isso é um mito.",test:null},
+ "b1-3":{k:"dw",pt:/second conditional/i,en:"\"If I was you, I'd go.\" is very common in conversation, and you can hear it in pop songs too. In exams and formal writing, use \"If I were you…\".",ptx:"\"If I was you…\" é muito comum na fala e aparece até em música pop. Em prova e na escrita formal, use \"If I were you…\".",test:function(g,r){return /\bif (i|he|she|it) was\b/i.test(g)&&/\bif (i|he|she|it) were\b/i.test(r)}},
+ "b1-4":{k:"dw",pt:/reported|passive/i,en:"\"Someone left their phone here.\" Using they/their for one person you don't know is standard English today, not a mistake.",ptx:"\"Someone left their phone here.\" Usar they/their para uma pessoa que você não conhece é o padrão hoje, não é erro.",test:null},
+ "b1-5":{k:"dw",pt:/linkers/i,en:"You can start a sentence with And or But, and you can say \"to really understand\". Old school rules said no, but good writers do it all the time. In a formal essay, use them with moderation.",ptx:"Pode começar frase com And ou But, e pode dizer \"to really understand\". Regras antigas proibiam, mas bons escritores fazem isso. No essay formal, use com moderação.",test:null},
+ "b1-6":{k:"dw",pt:/question tags/i,en:"In fast speech, natives drop the beginning of a question: \"You coming?\" (Are you coming?), \"She ready?\" This works with you, he, she, we and they. It is NOT the same as \"Is far?\" or \"Have milk?\": with it and there, keep the full question: \"Is it far?\", \"Is there any milk?\".",ptx:"Na fala rápida, o nativo apaga o começo da pergunta: \"You coming?\". Isso funciona com you, he, she, we e they. Não é o mesmo que \"Is far?\" ou \"Have milk?\": com it e there, a pergunta é completa.",test:null},
+ "b1-7":{k:"dw",pt:/predictions/i,en:"\"Like I said, it'll be cold tonight.\" Like as a conjunction is everywhere in conversation. In formal writing, \"As I said…\" sounds better.",ptx:"\"Like I said…\" está em toda conversa. Na escrita formal, \"As I said…\" fica melhor.",test:function(g,r){return /\blike i said\b/i.test(g)&&/\bas i said\b/i.test(r)}},
+ "b2-1":{k:"hear",pt:/non-defining|relative/i,en:"You might hear \"ain't\" in songs, films and some regions: \"It ain't easy\", \"I ain't got time\". It means isn't, aren't, haven't or hasn't. Understand it, but don't use it at work or in exams.",ptx:"Você pode ouvir \"ain't\" em músicas, filmes e algumas regiões: vale por isn't, aren't, haven't ou hasn't. Entenda, mas não use no trabalho nem em prova.",test:function(g){return /\bain'?t\b/i.test(g)}},
+ "b2-2":{k:"hear",pt:/third conditional|should have/i,en:"You might hear \"We was late\" or \"I seen it\" in some regions and in casual speech. They are regional forms. In standard English: \"We were late\", \"I saw it / I've seen it\".",ptx:"Você pode ouvir \"We was late\" ou \"I seen it\" em algumas regiões. São formas regionais. No inglês padrão: \"We were late\", \"I saw it / I've seen it\".",test:function(g){return /\bwe was\b|\byou was\b|\bi seen\b/i.test(g)}},
+ "c1-1":{k:"hear",pt:/past habits/i,en:"You might hear \"He don't care\" or \"She don't know\" in songs and casual speech. In standard English it is \"He doesn't\". Recognise it; don't copy it in exams.",ptx:"Você pode ouvir \"He don't care\" em músicas e na fala informal. No inglês padrão é \"He doesn't\". Reconheça, mas não copie em prova.",test:function(g){return /\b(he|she|it) don'?t\b/i.test(g)}},
+ "c1-4":{k:"even",pt:/formal register/i,en:"Even native speakers make spelling mistakes by sound: \"should of\" (should have), \"your\" × \"you're\", \"its\" × \"it's\", and the over-correct \"between you and I\" (between you and me). Check these in your formal writing.",ptx:"Até nativos erram pela pronúncia: \"should of\" (should have), your × you're, its × it's, e o \"between you and I\" (o certo é \"between you and me\"). Revise isso na escrita formal.",test:function(g){return /\bshould of\b|\bbetween you and i\b/i.test(g)}}
+};
+var DWNL={dw:["😌","Don't worry too much"],hear:["👂","You might hear…"],even:["🙃","Even native speakers…"]};
+function dwBox(n,m){var L=DWNL[n.k],lv=m&&m.lv,pt=h("p",{lang:"pt",class:"dwpt",hidden:!(lv==="A1"||lv==="A2")},"🇧🇷 "+n.ptx);
+  var tg=lv==="A1"||lv==="A2"?null:h("button",{type:"button",class:"link dwtg",onclick:function(ev){pt.hidden=!pt.hidden;ev.currentTarget.textContent=pt.hidden?"🇧🇷 PT":"🇬🇧 English only"}},"🇧🇷 PT");
+  return h("div",{class:"dwnote dw-"+n.k,role:"note"},h("span",{class:"dwi","aria-hidden":"true"},L[0]),h("div",null,h("b",{class:"dwt"},L[1]),h("p",null,n.en),pt,tg))}
+function dwIdx(id){var n=DWN[id],g=GR[id];if(!n||!g)return -1;for(var i=0;i<g.pts.length;i++)if(n.pt.test(g.pts[i].t))return i;return 0}
+function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
+function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
+(function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
+(function(){var ms=miss;miss=function(m,k,q,got,right,why){ms.apply(this,arguments);try{
+  var hit=dwHit(got,right);if(!hit)return;
+  setTimeout(function(){if(document.querySelector(".qwtoast .dwin"))return;
+  var old=document.querySelector(".dwtoast");if(old)old.remove();var L=DWNL[hit[1].k],mm=mod(hit[0]);
+  var el=h("div",{class:"dwtoast",role:"status"},h("span",{"aria-hidden":"true",class:"dwi"},L[0]),h("div",null,h("b",null,L[1]),h("p",null,hit[1].en),mm&&(mm.lv==="A1"||mm.lv==="A2")?h("p",{lang:"pt",class:"dwpt"},"🇧🇷 "+hit[1].ptx):null),h("button",{type:"button",class:"btn ghost",onclick:function(){el.remove()}},"OK"));
+  document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},14000)},700)}catch(e){}}})();
+
+(function(){try{var st=document.createElement('style');st.textContent=`.dwnote{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--good,#4fcaa2);background:color-mix(in srgb,var(--good,#4fcaa2) 10%,transparent)}
+.dwnote.dw-hear{border-color:#7aa8ff;background:color-mix(in srgb,#7aa8ff 10%,transparent)}
+.dwnote.dw-even{border-color:#ffb36b;background:color-mix(in srgb,#ffb36b 10%,transparent)}
+.dwnote .dwi{font-size:24px;line-height:1}
+.dwnote .dwt{display:block;font:800 14px var(--label,inherit);letter-spacing:.03em;margin-bottom:2px}
+.dwnote p{margin:2px 0;font-size:15px;line-height:1.45}
+.dwnote .dwpt{opacity:.9}
+.dwtoast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:flex-start;width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:12px 14px;border-radius:16px;background:var(--surface,#1f2456);color:var(--ink,#eef1ff);border:2px solid var(--good,#4fcaa2);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.dwtoast p{margin:2px 0;font-size:14px}.dwtoast .dwi{font-size:22px}.dwtoast .btn{min-height:0;padding:6px 12px;font-size:13px}
+.qwtoast .dwin{margin-top:8px;padding-top:8px;border-top:1px dashed currentColor;font-size:14px}
+`;document.head.appendChild(st)}catch(e){}})();
 /* CUR-20 (28/11) · c1-2 cleft sentences */
 (function(){
  function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
