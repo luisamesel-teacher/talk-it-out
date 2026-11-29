@@ -1,81 +1,82 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 2602 and 2603 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-172 and 181-1836
-WIDE_LAYOUT 1845-1846 · M 1847-2097 · X 2098-2168 · ART 2169-2175 · GR 2176-2263 · GX 2264-2332 · BK 2333-2435 · PIC 2436-2436
-HOOK 2437-2450 · TLN 2451-2459 · EXP 2460-2477 · VERBS 2478-2479 · CAN 2480-2484 · CULT 2485-2505 · GYM 2506-2517 · BD 2518-2597
-TAGN 2598-2598 · LEVELS 2599-2599 · ACTS 2600-2601 · ACH 2604-2604 · PSETS 2605-2605 · faceEl() 2606-2606 · FACES 2607-2609 · T 2610-2687
-S 2688-2688 · KEY 2689-2689 · t() 2690-2690 · save() 2691-2691 · load() 2692-2696 · day() 2697-2697 · touchStreak() 2698-2700 · h() 2701-2713
-shuffle() 2714-2714 · starsFor() 2715-2715 · starEl() 2716-2716 · mod() 2717-2717 · art() 2718-2718 · modStars() 2719-2719 · PASS 2720-2720 · passed() 2721-2721
-actsDone() 2722-2722 · certOK() 2723-2723 · go() 2724-2724 · toTop() 2725-2725 · app() 2726-2726 · pick() 2727-2729 · bar() 2730-2752 · goBack() 2753-2753
-lvTag() 2754-2754 · menu() 2755-2772 · steps() 2773-2782 · nextStep() 2783-2785 · home() 2786-2858 · modulePage() 2859-2967 · backBtn() 2968-2969 · shell() 2970-2977
-swIcon() 2978-2978 · finish() 2979-3011 · run() 3012-3014 · chat() 3015-3046 · loose() 3047-3047 · writeIt() 3048-3081 · mcRun() 3082-3104 · quizItems() 3105-3105
-speedItems() 3106-3106 · quiz() 3107-3107 · cpItems() 3108-3117 · cpWhere() 3118-3125 · checkpoint() 3126-3172 · build() 3173-3219 · match() 3220-3256 · speed() 3257-3280
-HLT 3281-3294 · KW 3295-3308 · kw() 3309-3317 · caps() 3318-3318 · diffB() 3319-3320 · sents() 3321-3321 · hl() 3322-3330 · noteKind() 3331-3335
-BKIND 3336-3336 · blk() 3337-3338 · grammar() 3339-3384 · SERVE 3385-3391 · miss() 3392-3398 · ALL_LV 3399-3399 · maxLv() 3400-3400 · lvOf() 3401-3401
-bkItem() 3402-3402 · qKey() 3403-3403 · qFresh() 3404-3404 · qMark() 3405-3405 · gameQ() 3406-3406 · gameQ0() 3407-3407 · askPanel() 3408-3425 · LVN 3426-3426
-arcade() 3427-3445 · gTimer() 3446-3448 · fmtT() 3449-3449 · arcadeEnd() 3450-3472 · tennis() 3473-3566 · duel() 3567-3597 · wDiff() 3598-3602 · zap() 3603-3646
-GAMES 3647-3649 · GP 3650-3650 · gclk() 3651-3651 · gHold() 3652-3652 · gGo() 3653-3653 · gClose() 3654-3654 · gFocus() 3655-3657 · COACH 3658-3670
-gCoach() 3671-3689 · TURNG 3690-3690 · gStartNow() 3691-3691 · gReady() 3692-3696 · gOverlay() 3697-3698 · GICONS 3699-3699 · GLIST 3700-3700 · sortNeed() 3701-3701
-poolNeed() 3702-3702 · HOW 3703-3711 · gRestart() 3712-3712 · gIntro() 3713-3732 · gCount() 3733-3745 · gPause() 3746-3760 · WCL 3761-3761 · WSB 3762-3768
-wsClasses() 3769-3769 · wsBank() 3770-3772 · wsWhy() 3773-3775 · penalty() 3776-3886 · wsort() 3887-3922 · wpool() 3923-4089 · HOOPS_BOT 4090-4090 · hoops() 4091-4260
-wonOf() 4261-4261 · starsWon() 4262-4262 · gameList() 4263-4267 · WT 4268-4279 · WTL 4280-4282 · wtubes() 4283-4335 · GN 4336-4354 · GNM 4355-4355
-GNL 4356-4358 · wgenius() 4359-4400 · TUBEMODS 4401-4401 · hasQ() 4402-4402 · hasGame() 4403-4420 · gameCards() 4421-4424 · hub() 4425-4451 · bossSVG() 4452-4471
-cert() 4472-4497 · timeline() 4498-4517 · today() 4518-4518 · exList() 4519-4519 · exFind() 4520-4520 · dueList() 4521-4521 · exCard() 4522-4522 · expr() 4523-4535
-review() 4536-4557 · verbList() 4558-4558 · memBoard() 4559-4571 · verbs() 4572-4616 · mistakes() 4617-4640 · PF 4641-4650 · PQ 4651-4651 · ENTRY 4652-4652
-TRACK 4653-4653 · HELPS 4654-4654 · TIPS 4655-4670 · L2() 4671-4671 · place() 4672-4702 · placeResult() 4703-4724 · avatars() 4725-4778 · VIS 4779-4779
-funnel() 4780-4813 · MAIL 4814-4849 · mailMock() 4850-4854 · MCOL 4855-4855 · mailInbox() 4856-4871 · mailChunks() 4872-4874 · MAILX 4875-4875 · MAILEX 4876-4876
-mailExam() 4877-4883 · mailBank() 4884-4890 · mail() 4891-4921 · mailBuild() 4922-4946 · mailQuiz() 4947-5042 · canSpeak() 5043-5043 · voiceScore() 5044-5051 · voices() 5052-5055
-sayIt() 5056-5061 · voicePage() 5062-5079 · spNorm() 5080-5080 · spellDeck() 5081-5093 · spelling() 5094-5130 · gym() 5131-5180 · culture() 5181-5196 · progressCard() 5197-5206
-NUM 5207-5243 · clockSVG() 5244-5250 · numbers() 5251-5269 · numDrill() 5270-5309 · WV 5310-5324 · ADJ 5325-5331 · ADJQ 5332-5332 · ADVF 5333-5333
-ADVD 5334-5334 · ADVM 5335-5335 · ADVP 5336-5336 · ADVQ 5337-5337 · strip() 5338-5338 · meter() 5339-5339 · wvList() 5340-5340 · ILL 5341-5341
-illEl() 5342-5342 · pics() 5343-5343 · words() 5344-5387 · wDrill() 5388-5411 · LAB 5412-5563 · LAB_FIT 5564-5564 · labFits() 5565-5565 · LABMAP 5566-5566
-LSLOT 5567-5567 · LLINES 5568-5568 · labDi() 5569-5569 · labNeed() 5570-5570 · LPART 5571-5571 · labOpts() 5572-5584 · labRobot() 5585-5606 · LABCOIN 5607-5607
-labParty() 5608-5625 · labSentence() 5626-5643 · labCheck() 5644-5666 · labOneDay() 5667-5668 · isFreqT() 5669-5669 · vowelSound() 5670-5670 · labArt() 5671-5681 · labTense() 5682-5692
-ww0() 5693-5694 · labSense() 5695-5717 · labLines() 5718-5718 · lslot() 5719-5719 · labBeOpts() 5720-5728 · beForm() 5729-5729 · beFits() 5730-5731 · beSense() 5732-5740
-labBe() 5741-5762 · labContOpts() 5763-5773 · contWhere() 5774-5774 · contNow() 5775-5775 · contSense() 5776-5792 · labCont() 5793-5810 · labFutOpts() 5811-5821 · futBe() 5822-5822
-futSense() 5823-5841 · labFut() 5842-5861 · LMODE 5862-5862 · LIKEV 5863-5863 · LSTATE 5864-5864 · lab() 5865-5988 · RSWAP 5989-5989 · rVariant() 5990-6000
-race() 6001-6114 · ZAPX 6115-6133 · ideas() 6134-6141 · ownBox() 6142-6147 · themeNow() 6148-6148 · applyTheme() 6149-6150 · nm() 6151-6151 · hi() 6152-6152
-welcome() 6153-6171 · choice() 6172-6185 · SG_SING 6186-6186 · SG_VERB 6187-6187 · sentenceTips() 6188-6222 · tipsBox() 6223-6231 · AI 6232-6232 · aiInit() 6233-6233
-aiReady() 6234-6234 · aiContext() 6235-6235 · aiCall() 6236-6240 · aiCheck() 6241-6245 · askTeacher() 6246-6262 · askFab() 6263-6267 · STORY 6268-6324 · storyFor() 6325-6325
-storyList() 6326-6333 · storyPage() 6334-6362 · aiStory() 6363-6368 · BDE 6369-6370 · REV 6371-6427 · ins() 6428-6577 · XQ 6578-6588 · REVIEWM 6589-6599
-TMOD 6600-6602 · SORTSET 6603-6609 · CDS 6610-6618 · CDL 6619-6621 · cdParse() 6622-6625 · wcommas() 6626-6668 · pvOf() 6669-6669 · pvPool() 6670-6672
-pvQs() 6673-6683 · arcadeMods() 6684-6684 · arcadePage() 6685-6724 · ARCMODES 6725-6725 · arcModeOf() 6726-6730 · arcModBtn() 6731-6752 · SPDICT 6753-6753 · spellDict() 6754-6768
-spKnown() 6769-6770 · spDist() 6771-6772 · spellIssues() 6773-6778 · lvMenu() 6779-6785 · COMMAMODS 6786-6787 · PSET 6788-6793 · PMODES 6794-6794 · poolSet() 6795-6795
-gD() 6796-6799 · TONE 6800-6802 · NINE 6803-6805 · soloCard() 6806-6808 · cityBank() 6809-6809 · SOLO 6810-6826 · MOVIES 6827-6883 · MVLV 6884-6885
-stuLv() 6886-6889 · wmovie() 6890-6975 · DCOL 6976-6976 · DIT 6977-6981 · DMAT 6982-6982 · dkC() 6983-6983 · dollSVG() 6984-7043 · dPiece() 7044-7044
-dArt() 7045-7045 · DVB 7046-7046 · wdoll() 7047-7152 · dartSents() 7153-7154 · dartGaps() 7155-7155 · wdarts() 7156-7217 · crossGaps() 7218-7218 · wcross() 7219-7274
-BRCAR 7275-7313 · brItems() 7314-7315 · brParse() 7316-7316 · wbridge() 7317-7411 · STAGS 7412-7439 · SGTAGS 7440-7440 · SPAGES 7441-7441 · sNorm() 7442-7442
-SIDX 7443-7443 · sIndex() 7444-7453 · sFind() 7454-7456 · searchBox() 7457-7476 · rKey() 7477-7477 · favG() 7478-7478 · favGM() 7479-7479 · togFav() 7480-7481
-gRate() 7482-7482 · heartEl() 7483-7485 · RQ 7486-7486 · rateCard() 7487-7503 · AFILT 7504-7524 · QW 7525-7602 · qwById() 7603-7603 · qwFor() 7604-7604
-qwList() 7605-7610 · qwPage() 7611-7642 · qwGameBtn() 7643-7645 · QWFF 7646-7647 · XQ_NOQW 7648-7654 · qwLow() 7655-7655 · qwDiff() 7656-7657 · qwIs() 7658-7658
-IRR 7659-7659 · QWRULES 7660-7746 · qwSent() 7747-7749 · QWT_IRR 7750-7750 · qwtBase() 7751-7751 · qwtStems() 7752-7753 · qwtSame() 7754-7754 · qwTopic() 7755-7896
-qwFind() 7897-7900 · qwDetect() 7901-7901 · QWQUEUE 7902-7903 · qwTgt() 7904-7907 · qwToast() 7908-7924 · qwRecs() 7925-7990 · C1USES 7991-7999 · REG 8000-8041
-regFor() 8042-8042 · regFill() 8043-8043 · regForm() 8044-8044 · regGap() 8045-8047 · CAMTIP 8048-8057 · camTipEl() 8058-8090 · KWT 8091-8115 · kwtFor() 8116-8119
-INV 8120-8134 · wlift() 8135-8174 · wkwt() 8175-8211 · winv() 8212-8487 · MOCK 8488-8518 · MOCKNAME 8519-8519 · MOCKHOW 8520-8520 · wmock() 8521-8628
-PPM 8629-8629 · PPMQ 8630-8642 · ppmSlide() 8643-8656 · GSLX 8657-8845 · addTopic() 8846-9785 · TRACKS 9786-9788 · trackOf() 9789-9789 · trackHub() 9790-9800
-sportsHub() 9801-9813 · SPK 9814-9832 · spkLang() 9833-9833 · spkImg() 9834-9834 · c1SpkEl() 9835-9873 · C1KIT 9874-9913 · c1KitEl() 9914-9946 · gMark() 9947-9948
-USES 9949-10088 · gLines() 10089-10089 · grammar() 10090-10166 · mNo() 10167-10300 · nbFind() 10301-10302 · rmItem() 10303-10306 · rmPool() 10307-10307 · rematch() 10308-10334
-ARCLV 10335-10335 · arcLvGame() 10336-10451 · nbType() 10452-10453 · nbKey() 10454-10454 · nbCard() 10455-10665 · QQ 10666-10698 · TONE_ATT 10699-10699 · TONE_NEAR 10700-10700
-TONEQ 10701-10707 · miniMC() 10708-10717 · miniBuild() 10718-10730 · qqById() 10731-10731 · qqItems() 10732-10732 · qqList() 10733-10741 · qqPage() 10742-10758 · tonePage() 10759-10770
-LVLS 10771-10771 · worldMods() 10772-10772 · worldDone() 10773-10773 · worldPerfect() 10774-10774 · MEDALS 10775-10793 · medalToast() 10794-10795 · checkMedals() 10796-10797 · achievements() 10798-10806
-SESS_KEY 10807-10807 · sessGet() 10808-10808 · sessPut() 10809-10809 · sessNew() 10810-10810 · sessCur() 10811-10811 · sessNote() 10812-10812 · sessLearned() 10813-10815 · fmtMin() 10816-10816
-hwList() 10817-10817 · hwPending() 10818-10818 · hwMake() 10819-10830 · endLesson() 10831-10838 · lessonPage() 10839-10856 · hwStart() 10857-10858 · hwScore() 10859-10865 · hwSyncQW() 10866-10866
-hwCard() 10867-10876 · homeworkPage() 10877-10907 · PLNOTE 10908-10908 · plBank() 10909-10955 · LOCKS_ON 10956-10956 · lvUnlockedIdx() 10957-10959 · lvUnlocked() 10960-10960 · modOpen() 10961-10961
-lockPage() 10962-11018 · NINE_EXTRA 11019-11020 · MESBG 11021-11022 · MESNAME 11023-11023 · MESSEA 11024-11024 · mesSpr() 11025-11025 · MESSPR 11026-11039 · mesEl() 11040-11040
-mesNodes() 11041-11041 · meseland() 11042-11122 · REPORT_ON 11123-11123 · repCtx() 11124-11127 · repOpen() 11128-11145 · repFab() 11146-11147 · MHERO 11148-11149 · mheroCur() 11150-11150
-mheroImg() 11151-11151 · mheroEl() 11152-11167 · IC_HOME 11168-11168 · IC_SHOP 11169-11169 · IC_SEARCH 11170-11170 · icBtn() 11171-11171 · profMenu() 11172-11222 · route() 11223-11239
-SUPPT 11240-11241 · GLOSS 11242-11242 · supMode() 11243-11243 · supTx() 11244-11247 · supStr() 11248-11399 · ORD_RULES 11400-11416 · ORD_ORDER 11417-11417 · ordRank() 11418-11418
-ordText() 11419-11419 · ordNeed() 11420-11420 · ORD_MOVED 11421-11421 · ordPrereq() 11422-11428 · GTOPICS 11429-11444 · GTABLE 11445-11450 · gTopicOf() 11451-11451 · gHubPoints() 11452-11452
-gHub() 11453-11480 · AUDMISS 11481-11481 · axX() 11482-11482 · axS() 11483-11483 · axQ() 11484-11484 · axF() 11485-11485 · axAdd() 11486-11486 · axRule() 11487-11607
-SITX 11608-11713 · sitMark() 11714-11714 · sitRead() 11715-11747 · sitWho() 11748-11752 · sitMe() 11753-11753 · sitCanTalk() 11754-11754 · sitPlayAll() 11755-11762 · uxModule() 11763-11778
-wvStart() 11779-11783 · wvGrp() 11784-11784 · uxWords() 11785-11809 · sitRem() 11810-11810 · BETA_ON 11811-11811 · BETA_OK 11812-11812 · BETA_HIDE 11813-11813 · betaPage() 11814-11814
-betaApply() 11815-11945 · INPUT2 11946-12894 · LS 12895-12895 · LSPART 12896-12896 · LSKIND 12897-12897 · lsTgt() 12898-12898 · lsPlain() 12899-12899 · lsSteps() 12900-12909
-lsMem() 12910-12910 · lsSave() 12911-12911 · lesson() 12912-12914 · lsExit() 12915-12915 · lsTop() 12916-12919 · lsNeed() 12920-12920 · lsGo() 12921-12921 · lsDots() 12922-12926
-lsFoot() 12927-12931 · lsRefresh() 12932-12932 · lsRun() 12933-12937 · lsShow() 12938-12942 · lsDecorate() 12943-12947 · lsActDone() 12948-12950 · lsSit() 12951-12954 · lsConv() 12955-12955
-lsText() 12956-12958 · LSTYPE 12959-12959 · lsKey() 12960-12960 · lsQ() 12961-12968 · lsGr() 12969-12975 · lsExp() 12976-12984 · lsChecklist() 12985-12998 · lsEnd() 12999-13047
-lsK() 13048-13048 · lsL1Fin() 13049-13049 · lsL2Soon() 13050-13050 · lesson2() 13051-13051 · lsSteps2() 13052-13059 · lsNu() 13060-13060 · lsProdCheck() 13061-13069 · lsProd() 13070-13077
-lsEnd2() 13078-13380 · start() 13381-13391
+NEVER read lines 2607 and 2608 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-173 and 182-1841
+WIDE_LAYOUT 1850-1851 · M 1852-2102 · X 2103-2173 · ART 2174-2180 · GR 2181-2268 · GX 2269-2337 · BK 2338-2440 · PIC 2441-2441
+HOOK 2442-2455 · TLN 2456-2464 · EXP 2465-2482 · VERBS 2483-2484 · CAN 2485-2489 · CULT 2490-2510 · GYM 2511-2522 · BD 2523-2602
+TAGN 2603-2603 · LEVELS 2604-2604 · ACTS 2605-2606 · ACH 2609-2609 · PSETS 2610-2610 · faceEl() 2611-2611 · FACES 2612-2614 · T 2615-2692
+S 2693-2693 · KEY 2694-2694 · t() 2695-2695 · save() 2696-2696 · load() 2697-2701 · day() 2702-2702 · touchStreak() 2703-2705 · h() 2706-2718
+shuffle() 2719-2719 · starsFor() 2720-2720 · starEl() 2721-2721 · mod() 2722-2722 · art() 2723-2723 · modStars() 2724-2724 · PASS 2725-2725 · passed() 2726-2726
+actsDone() 2727-2727 · certOK() 2728-2728 · go() 2729-2729 · toTop() 2730-2730 · app() 2731-2731 · pick() 2732-2734 · bar() 2735-2757 · goBack() 2758-2758
+lvTag() 2759-2759 · menu() 2760-2777 · steps() 2778-2787 · nextStep() 2788-2790 · home() 2791-2863 · modulePage() 2864-2972 · backBtn() 2973-2974 · shell() 2975-2982
+swIcon() 2983-2983 · finish() 2984-3016 · run() 3017-3019 · chat() 3020-3051 · loose() 3052-3052 · writeIt() 3053-3086 · mcRun() 3087-3109 · quizItems() 3110-3110
+speedItems() 3111-3111 · quiz() 3112-3112 · cpItems() 3113-3122 · cpWhere() 3123-3130 · checkpoint() 3131-3177 · build() 3178-3224 · match() 3225-3261 · speed() 3262-3285
+HLT 3286-3299 · KW 3300-3313 · kw() 3314-3322 · caps() 3323-3323 · diffB() 3324-3325 · sents() 3326-3326 · hl() 3327-3335 · noteKind() 3336-3340
+BKIND 3341-3341 · blk() 3342-3343 · grammar() 3344-3389 · SERVE 3390-3396 · miss() 3397-3403 · ALL_LV 3404-3404 · maxLv() 3405-3405 · lvOf() 3406-3406
+bkItem() 3407-3407 · qKey() 3408-3408 · qFresh() 3409-3409 · qMark() 3410-3410 · gameQ() 3411-3411 · gameQ0() 3412-3412 · askPanel() 3413-3430 · LVN 3431-3431
+arcade() 3432-3450 · gTimer() 3451-3453 · fmtT() 3454-3454 · arcadeEnd() 3455-3477 · tennis() 3478-3571 · duel() 3572-3602 · wDiff() 3603-3607 · zap() 3608-3651
+GAMES 3652-3654 · GP 3655-3655 · gclk() 3656-3656 · gHold() 3657-3657 · gGo() 3658-3658 · gClose() 3659-3659 · gFocus() 3660-3662 · COACH 3663-3675
+gCoach() 3676-3694 · TURNG 3695-3695 · gStartNow() 3696-3696 · gReady() 3697-3701 · gOverlay() 3702-3703 · GICONS 3704-3704 · GLIST 3705-3705 · sortNeed() 3706-3706
+poolNeed() 3707-3707 · HOW 3708-3716 · gRestart() 3717-3717 · gIntro() 3718-3737 · gCount() 3738-3750 · gPause() 3751-3765 · WCL 3766-3766 · WSB 3767-3773
+wsClasses() 3774-3774 · wsBank() 3775-3777 · wsWhy() 3778-3780 · penalty() 3781-3891 · wsort() 3892-3927 · wpool() 3928-4094 · HOOPS_BOT 4095-4095 · hoops() 4096-4265
+wonOf() 4266-4266 · starsWon() 4267-4267 · gameList() 4268-4272 · WT 4273-4284 · WTL 4285-4287 · wtubes() 4288-4340 · GN 4341-4359 · GNM 4360-4360
+GNL 4361-4363 · wgenius() 4364-4405 · TUBEMODS 4406-4406 · hasQ() 4407-4407 · hasGame() 4408-4425 · gameCards() 4426-4429 · hub() 4430-4456 · bossSVG() 4457-4476
+cert() 4477-4502 · timeline() 4503-4522 · today() 4523-4523 · exList() 4524-4524 · exFind() 4525-4525 · dueList() 4526-4526 · exCard() 4527-4527 · expr() 4528-4540
+review() 4541-4562 · verbList() 4563-4563 · memBoard() 4564-4576 · verbs() 4577-4621 · mistakes() 4622-4645 · PF 4646-4655 · PQ 4656-4656 · ENTRY 4657-4657
+TRACK 4658-4658 · HELPS 4659-4659 · TIPS 4660-4675 · L2() 4676-4676 · place() 4677-4707 · placeResult() 4708-4729 · avatars() 4730-4783 · VIS 4784-4784
+funnel() 4785-4818 · MAIL 4819-4854 · mailMock() 4855-4859 · MCOL 4860-4860 · mailInbox() 4861-4876 · mailChunks() 4877-4879 · MAILX 4880-4880 · MAILEX 4881-4881
+mailExam() 4882-4888 · mailBank() 4889-4895 · mail() 4896-4926 · mailBuild() 4927-4951 · mailQuiz() 4952-5047 · canSpeak() 5048-5048 · voiceScore() 5049-5056 · voices() 5057-5060
+sayIt() 5061-5066 · voicePage() 5067-5084 · spNorm() 5085-5085 · spellDeck() 5086-5098 · spelling() 5099-5135 · gym() 5136-5185 · culture() 5186-5201 · progressCard() 5202-5211
+NUM 5212-5248 · clockSVG() 5249-5255 · numbers() 5256-5274 · numDrill() 5275-5314 · WV 5315-5329 · ADJ 5330-5336 · ADJQ 5337-5337 · ADVF 5338-5338
+ADVD 5339-5339 · ADVM 5340-5340 · ADVP 5341-5341 · ADVQ 5342-5342 · strip() 5343-5343 · meter() 5344-5344 · wvList() 5345-5345 · ILL 5346-5346
+illEl() 5347-5347 · pics() 5348-5348 · words() 5349-5392 · wDrill() 5393-5416 · LAB 5417-5568 · LAB_FIT 5569-5569 · labFits() 5570-5570 · LABMAP 5571-5571
+LSLOT 5572-5572 · LLINES 5573-5573 · labDi() 5574-5574 · labNeed() 5575-5575 · LPART 5576-5576 · labOpts() 5577-5589 · labRobot() 5590-5611 · LABCOIN 5612-5612
+labParty() 5613-5630 · labSentence() 5631-5648 · labCheck() 5649-5671 · labOneDay() 5672-5673 · isFreqT() 5674-5674 · vowelSound() 5675-5675 · labArt() 5676-5686 · labTense() 5687-5697
+ww0() 5698-5699 · labSense() 5700-5722 · labLines() 5723-5723 · lslot() 5724-5724 · labBeOpts() 5725-5733 · beForm() 5734-5734 · beFits() 5735-5736 · beSense() 5737-5745
+labBe() 5746-5767 · labContOpts() 5768-5778 · contWhere() 5779-5779 · contNow() 5780-5780 · contSense() 5781-5797 · labCont() 5798-5815 · labFutOpts() 5816-5826 · futBe() 5827-5827
+futSense() 5828-5846 · labFut() 5847-5866 · LMODE 5867-5867 · LIKEV 5868-5868 · LSTATE 5869-5869 · lab() 5870-5993 · RSWAP 5994-5994 · rVariant() 5995-6005
+race() 6006-6119 · ZAPX 6120-6138 · ideas() 6139-6146 · ownBox() 6147-6152 · themeNow() 6153-6153 · applyTheme() 6154-6155 · nm() 6156-6156 · hi() 6157-6157
+welcome() 6158-6176 · choice() 6177-6190 · SG_SING 6191-6191 · SG_VERB 6192-6192 · sentenceTips() 6193-6227 · tipsBox() 6228-6236 · AI 6237-6237 · aiInit() 6238-6238
+aiReady() 6239-6239 · aiContext() 6240-6240 · aiCall() 6241-6245 · aiCheck() 6246-6250 · askTeacher() 6251-6267 · askFab() 6268-6272 · STORY 6273-6329 · storyFor() 6330-6330
+storyList() 6331-6338 · storyPage() 6339-6367 · aiStory() 6368-6373 · BDE 6374-6375 · REV 6376-6432 · ins() 6433-6582 · XQ 6583-6593 · REVIEWM 6594-6604
+TMOD 6605-6607 · SORTSET 6608-6614 · CDS 6615-6623 · CDL 6624-6626 · cdParse() 6627-6630 · wcommas() 6631-6673 · pvOf() 6674-6674 · pvPool() 6675-6677
+pvQs() 6678-6688 · arcadeMods() 6689-6689 · arcadePage() 6690-6729 · ARCMODES 6730-6730 · arcModeOf() 6731-6735 · arcModBtn() 6736-6757 · SPDICT 6758-6758 · spellDict() 6759-6773
+spKnown() 6774-6775 · spDist() 6776-6777 · spellIssues() 6778-6783 · lvMenu() 6784-6790 · COMMAMODS 6791-6792 · PSET 6793-6798 · PMODES 6799-6799 · poolSet() 6800-6800
+gD() 6801-6804 · TONE 6805-6807 · NINE 6808-6810 · soloCard() 6811-6813 · cityBank() 6814-6814 · SOLO 6815-6831 · MOVIES 6832-6888 · MVLV 6889-6890
+stuLv() 6891-6894 · wmovie() 6895-6980 · DCOL 6981-6981 · DIT 6982-6986 · DMAT 6987-6987 · dkC() 6988-6988 · dollSVG() 6989-7048 · dPiece() 7049-7049
+dArt() 7050-7050 · DVB 7051-7051 · wdoll() 7052-7157 · dartSents() 7158-7159 · dartGaps() 7160-7160 · wdarts() 7161-7222 · crossGaps() 7223-7223 · wcross() 7224-7279
+BRCAR 7280-7318 · brItems() 7319-7320 · brParse() 7321-7321 · wbridge() 7322-7416 · STAGS 7417-7444 · SGTAGS 7445-7445 · SPAGES 7446-7446 · sNorm() 7447-7447
+SIDX 7448-7448 · sIndex() 7449-7458 · sFind() 7459-7461 · searchBox() 7462-7481 · rKey() 7482-7482 · favG() 7483-7483 · favGM() 7484-7484 · togFav() 7485-7486
+gRate() 7487-7487 · heartEl() 7488-7490 · RQ 7491-7491 · rateCard() 7492-7508 · AFILT 7509-7529 · QW 7530-7607 · qwById() 7608-7608 · qwFor() 7609-7609
+qwList() 7610-7615 · qwPage() 7616-7647 · qwGameBtn() 7648-7650 · QWFF 7651-7652 · XQ_NOQW 7653-7659 · qwLow() 7660-7660 · qwDiff() 7661-7662 · qwIs() 7663-7663
+IRR 7664-7664 · QWRULES 7665-7751 · qwSent() 7752-7754 · QWT_IRR 7755-7755 · qwtBase() 7756-7756 · qwtStems() 7757-7758 · qwtSame() 7759-7759 · qwTopic() 7760-7901
+qwFind() 7902-7905 · qwDetect() 7906-7906 · QWQUEUE 7907-7908 · qwTgt() 7909-7912 · qwToast() 7913-7929 · qwRecs() 7930-7995 · C1USES 7996-8004 · REG 8005-8046
+regFor() 8047-8047 · regFill() 8048-8048 · regForm() 8049-8049 · regGap() 8050-8052 · CAMTIP 8053-8062 · camTipEl() 8063-8095 · KWT 8096-8120 · kwtFor() 8121-8124
+INV 8125-8139 · wlift() 8140-8179 · wkwt() 8180-8216 · winv() 8217-8492 · MOCK 8493-8523 · MOCKNAME 8524-8524 · MOCKHOW 8525-8525 · wmock() 8526-8633
+PPM 8634-8634 · PPMQ 8635-8647 · ppmSlide() 8648-8661 · GSLX 8662-8850 · addTopic() 8851-9790 · TRACKS 9791-9793 · trackOf() 9794-9794 · trackHub() 9795-9805
+sportsHub() 9806-9818 · SPK 9819-9837 · spkLang() 9838-9838 · spkImg() 9839-9839 · c1SpkEl() 9840-9878 · C1KIT 9879-9918 · c1KitEl() 9919-9951 · gMark() 9952-9953
+USES 9954-10093 · gLines() 10094-10094 · grammar() 10095-10171 · mNo() 10172-10305 · nbFind() 10306-10307 · rmItem() 10308-10311 · rmPool() 10312-10312 · rematch() 10313-10339
+ARCLV 10340-10340 · arcLvGame() 10341-10456 · nbType() 10457-10458 · nbKey() 10459-10459 · nbCard() 10460-10670 · QQ 10671-10703 · TONE_ATT 10704-10704 · TONE_NEAR 10705-10705
+TONEQ 10706-10712 · miniMC() 10713-10722 · miniBuild() 10723-10735 · qqById() 10736-10736 · qqItems() 10737-10737 · qqList() 10738-10746 · qqPage() 10747-10763 · tonePage() 10764-10775
+LVLS 10776-10776 · worldMods() 10777-10777 · worldDone() 10778-10778 · worldPerfect() 10779-10779 · MEDALS 10780-10798 · medalToast() 10799-10800 · checkMedals() 10801-10802 · achievements() 10803-10811
+SESS_KEY 10812-10812 · sessGet() 10813-10813 · sessPut() 10814-10814 · sessNew() 10815-10815 · sessCur() 10816-10816 · sessNote() 10817-10817 · sessLearned() 10818-10820 · fmtMin() 10821-10821
+hwList() 10822-10822 · hwPending() 10823-10823 · hwMake() 10824-10835 · endLesson() 10836-10843 · lessonPage() 10844-10861 · hwStart() 10862-10863 · hwScore() 10864-10870 · hwSyncQW() 10871-10871
+hwCard() 10872-10881 · homeworkPage() 10882-10912 · PLNOTE 10913-10913 · plBank() 10914-10960 · LOCKS_ON 10961-10961 · lvUnlockedIdx() 10962-10964 · lvUnlocked() 10965-10965 · modOpen() 10966-10966
+lockPage() 10967-11023 · NINE_EXTRA 11024-11025 · MESBG 11026-11027 · MESNAME 11028-11028 · MESSEA 11029-11029 · mesSpr() 11030-11030 · MESSPR 11031-11044 · mesEl() 11045-11045
+mesNodes() 11046-11046 · meseland() 11047-11127 · REPORT_ON 11128-11128 · repCtx() 11129-11132 · repOpen() 11133-11150 · repFab() 11151-11152 · MHERO 11153-11154 · mheroCur() 11155-11155
+mheroImg() 11156-11156 · mheroEl() 11157-11172 · IC_HOME 11173-11173 · IC_SHOP 11174-11174 · IC_SEARCH 11175-11175 · icBtn() 11176-11176 · profMenu() 11177-11227 · route() 11228-11244
+SUPPT 11245-11246 · GLOSS 11247-11247 · supMode() 11248-11248 · supTx() 11249-11252 · supStr() 11253-11404 · ORD_RULES 11405-11421 · ORD_ORDER 11422-11422 · ordRank() 11423-11423
+ordText() 11424-11424 · ordNeed() 11425-11425 · ORD_MOVED 11426-11426 · ordPrereq() 11427-11433 · GTOPICS 11434-11449 · GTABLE 11450-11455 · gTopicOf() 11456-11456 · gHubPoints() 11457-11457
+gHub() 11458-11485 · AUDMISS 11486-11486 · axX() 11487-11487 · axS() 11488-11488 · axQ() 11489-11489 · axF() 11490-11490 · axAdd() 11491-11491 · axRule() 11492-11612
+SITX 11613-11718 · sitMark() 11719-11719 · sitRead() 11720-11752 · sitWho() 11753-11757 · sitMe() 11758-11758 · sitCanTalk() 11759-11759 · sitPlayAll() 11760-11767 · uxModule() 11768-11783
+wvStart() 11784-11788 · wvGrp() 11789-11789 · uxWords() 11790-11814 · sitRem() 11815-11815 · BETA_ON 11816-11816 · BETA_OK 11817-11817 · BETA_HIDE 11818-11818 · betaPage() 11819-11819
+betaApply() 11820-11950 · INPUT2 11951-12899 · LS 12900-12900 · LSPART 12901-12901 · LSKIND 12902-12902 · lsTgt() 12903-12903 · lsPlain() 12904-12904 · lsSteps() 12905-12914
+lsMem() 12915-12915 · lsSave() 12916-12916 · lesson() 12917-12919 · lsExit() 12920-12920 · lsTop() 12921-12924 · lsNeed() 12925-12925 · lsGo() 12926-12926 · lsDots() 12927-12931
+lsFoot() 12932-12936 · lsRefresh() 12937-12937 · lsRun() 12938-12942 · lsShow() 12943-12947 · lsDecorate() 12948-12952 · lsActDone() 12953-12955 · lsSit() 12956-12959 · lsConv() 12960-12960
+lsText() 12961-12963 · LSTYPE 12964-12964 · lsKey() 12965-12965 · lsQ() 12966-12973 · lsGr() 12974-12980 · lsExp() 12981-12989 · lsChecklist() 12990-13003 · lsEnd() 13004-13052
+lsK() 13053-13053 · lsD() 13054-13054 · lsCount() 13055-13055 · lsFinN() 13056-13056 · lsNextN() 13057-13057 · lsSoonN() 13058-13058 · lsSoonTx() 13059-13059 · lsL1Fin() 13060-13060
+lsL2Soon() 13061-13061 · lessonN() 13062-13062 · lesson2() 13063-13063 · lsSteps2() 13064-13071 · lsNu() 13072-13072 · lsProdCheck() 13073-13081 · lsProd() 13082-13089 · lsEnd2() 13090-13397
+start() 13398-13408
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -1370,6 +1371,10 @@ body.lsn-on #app .mem.fit .mc{height:auto;aspect-ratio:1.25}
 .lsn-eyebrow{font-size:13px}
 .lsn-start{min-height:0;padding:9px 20px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
 .lsn-startrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lsn-pills{display:flex;flex-wrap:wrap;gap:6px}
+.lsn-pill{border:1.5px solid var(--line);background:none;color:inherit;border-radius:999px;padding:5px 12px;font:600 13px var(--label,inherit);cursor:pointer}
+.lsn-pill.done{border-color:var(--good);color:var(--good)}
+.lsn-pill.cur{border-color:var(--track,#ffd166);box-shadow:0 0 10px color-mix(in srgb,var(--track,#ffd166) 45%,transparent)}
 .lsn-pend{border:1.5px dashed var(--track,#ffd166);background:none;color:inherit;border-radius:999px;padding:6px 14px;font:600 13px var(--label,inherit);cursor:pointer}
 .lsn-exps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
 .lsn-exp{display:grid;gap:4px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);text-align:left}
@@ -2790,14 +2795,14 @@ function home(){
   if(!any&&S.place&&mod(S.place.entry))nextM=mod(S.place.entry);
   var ns=nextM?nextStep(nextM):null;
   var contc=null;
-  if(nextM){var cL=steps(nextM),cd=cL.filter(function(x){return x.done}).length,ci=M.indexOf(nextM),LR=(S.lsn||{})[nextM.id],LR2=(S.lsn||{})[nextM.id+"#2"],hasL2=typeof INPUT2!=="undefined"&&!!INPUT2[nextM.id]&&!!INPUT2[nextM.id].l2&&LR&&LR.fin&&!(LR2&&LR2.fin),hasL=hasL2||(typeof INPUT2!=="undefined"&&!!INPUT2[nextM.id]&&!(LR&&LR.fin));if(hasL2)LR=LR2;
+  if(nextM){var cL=steps(nextM),cd=cL.filter(function(x){return x.done}).length,ci=M.indexOf(nextM),LR=(S.lsn||{})[nextM.id],NXL=typeof INPUT2!=="undefined"&&INPUT2[nextM.id]?lsNextN(nextM.id):0,hasL2=NXL>1,hasL=NXL>0;if(hasL2)LR=(S.lsn||{})[nextM.id+"#"+NXL];
     contc=h("button",{class:"card contcard",onclick:function(){go(nextM.id)}},
       h("span",{class:"label"},any?"Continue where you stopped":"Start here"),
       h("h3",null,(ci>=0?(ci+1)+" · ":"")+nextM.t),
-      hasL?h("p",null,hasL2?(lsL2Soon(nextM.id)?"Next: Lesson 2 · recommended tomorrow":"Next: Lesson 2 · remember and use it"):"Next: the lesson · step by step"):ns?h("p",null,"Next: "+ns.n):null,
+      hasL?h("p",null,hasL2?(lsSoonN(nextM.id,NXL)?"Next: Lesson "+NXL+" · recommended "+(NXL===2?"tomorrow":"in 2 days"):"Next: Lesson "+NXL+" · "+(["","","remember and use it","use it in real life","mix it all"][NXL]||"")):"Next: the lesson · step by step"):ns?h("p",null,"Next: "+ns.n):null,
       h("div",{class:"prog",role:"progressbar","aria-valuemin":"0","aria-valuemax":String(cL.length),"aria-valuenow":String(cd)},h("i",{style:"width:"+Math.round(cd/cL.length*100)+"%"})),
       h("small",null,cd+" of "+cL.length+" activities done"),
-      h("span",{class:"btn"},hasL?(hasL2?(LR&&(LR.max||LR.i)?"▶ Continue Lesson 2":"▶ Lesson 2"):LR&&(LR.max||LR.i)?"▶ Continue the lesson":"▶ Start the lesson"):any?"Continue →":"Start →"));}
+      h("span",{class:"btn"},hasL?(hasL2?(LR&&(LR.max||LR.i)?"▶ Continue Lesson "+NXL:"▶ Lesson "+NXL):LR&&(LR.max||LR.i)?"▶ Continue the lesson":"▶ Start the lesson"):any?"Continue →":"Start →"));}
   a.appendChild(h("div",{class:"herorow"},h("section",{class:"hero"},
     h("p",{class:"hello"},nm()?hi("Hi, {n}! 👋 Ready for today?"):null,h("span",{class:"label"},"A1 → C1 · "+M.length+" modules")),
     h("h1",null,t("h1a")," ",h("em",null,t("h1b"))),
@@ -11714,7 +11719,7 @@ var SITX={
 function sitMark(s,id){var B=(SITX[id]&&SITX[id].b)||[],out=[],i=0;while(i<s.length){var best=null,bi=-1;B.forEach(function(p){var j=s.indexOf(p,i);if(j>=0&&(bi<0||j<bi||(j===bi&&p.length>best.length))){bi=j;best=p}});if(bi<0){out.push(s.slice(i));break}if(bi>i)out.push(s.slice(i,bi));out.push(h("b",{class:"tgt"},best));i=bi+best.length}return out}
 function sitRead(m){var X=SITX[m.id]||{},P=X.pt||[],L=m.lv,lvN=["A1","A2","B1","B2","C1"].indexOf(L);
   /* LUISA-29: o aluno é sempre "You"; tradução por nível: A1/A2 ao tocar (A1 já aberta com a ajuda PT ligada), B1–B2 só pelo botão, C1 sem tradução */
-  var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id]&&(m.l2?INPUT2[m.id].l2:INPUT2[m.id]),hasPt=(I2?I2.conv.some(function(c){return !!c[2]}):P.length>0)&&lvN!==4,tap=hasPt&&lvN<=1,show=hasPt&&L==="A1"&&S.lang==="pt",who=(m.sit&&m.sit.who)||"Robot",items=[];
+  var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id]&&(m.l2?lsD(m):INPUT2[m.id]),hasPt=(I2?I2.conv.some(function(c){return !!c[2]}):P.length>0)&&lvN!==4,tap=hasPt&&lvN<=1,show=hasPt&&L==="A1"&&S.lang==="pt",who=(m.sit&&m.sit.who)||"Robot",items=[];
   var list=h("div",{class:"uxchat",role:"list"});
   function bubble(me,name,en,pt,mk){
     var ptp=hasPt&&pt?h("p",{class:"uxpt",lang:"pt",hidden:!show},pt):null;
@@ -12948,7 +12953,7 @@ new MutationObserver(function(){if(LS&&LS.actStep!=null){var a=document.getEleme
 function lsActDone(m,s,b){b.appendChild(h("div",{class:"lsn-card",style:"text-align:center"},h("span",{class:"lsn-big","aria-hidden":"true"},"✅"),h("h2",{class:"lsn-h"},s.n.replace("Practise · ","")),
   h("p",{class:"lsn-pt"},tx("Done! You can play it again or go on.","Feito! Você pode jogar de novo ou seguir.")),
   h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn ghost",onclick:function(){LS.actStep=LS.i;lsRun(m,s.act);lsDecorate()}},tx("Play again","Jogar de novo")))))}
-function lsSit(m,s,b){var D=m.l2?INPUT2[m.id].l2:INPUT2[m.id];
+function lsSit(m,s,b){var D=m.l2?lsD(m):INPUT2[m.id];
   b.appendChild(h("div",{class:"lsn-card glow"},PIC[m.id]?h("span",{class:"lsn-big","aria-hidden":"true"},PIC[m.id]):null,h("span",{class:"lsn-eyebrow"},"The situation"),
     h("h2",{class:"lsn-h"},m.sit.t),h("p",{class:"lsn-p"},m.sit.en),supMode(m)!=="en"&&m.sit.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+m.sit.pt):null,
     h("p",{class:"lsn-pt"},tx("You will talk to "+D.name+" ("+D.who.toLowerCase()+"). Read and listen first.","Você vai conversar com "+D.name+" ("+D.who.toLowerCase()+"). Primeiro leia e ouça."))))}
@@ -13045,19 +13050,26 @@ INPUT2["a1-1"].l2={who:"Classmate",name:"Tom",
   ["This is Tom. ___ wife is Brazilian.",["His","Her","Your"],"grammar","A esposa é do Tom (ele) → his. Your é só de “você”."],
   ["Carla is a doctor. ___ from Brazil.",["She's","Is","Her"],"grammar","A frase precisa de sujeito: She's from Brazil."],
   ["How old is Bia? — ___ six.",["She's","She has","Has"],"grammar","Idade usa be: She's six (nunca She has six)."]]};
-function lsK(m){return m&&m.l2?m.id+"#2":m.id}
+function lsK(m){return m&&m.l2?m.id+"#"+(m.ln||2):m.id}
+function lsD(m){return INPUT2[m.id]["l"+(m.ln||2)]}
+function lsCount(id){var I=INPUT2[id];if(!I)return 0;var n=1;while(I["l"+(n+1)])n++;return n}
+function lsFinN(id,n){return !!((S.lsn||{})[n===1?id:id+"#"+n]||{}).fin}
+function lsNextN(id){var N=lsCount(id);for(var n=1;n<=N;n++)if(!lsFinN(id,n))return n;return 0}
+function lsSoonN(id,n){if(n<2)return false;var r=(S.lsn||{})[n===2?id:id+"#"+(n-1)];return !!(r&&r.fin&&r.finDay&&today()-r.finDay<(n===2?1:2))}
+function lsSoonTx(n){return n===2?tx("⏰ Recommended tomorrow: it fixes better after a night's sleep","⏰ Recomendado amanhã: fixa melhor depois de uma noite de sono"):tx("⏰ Recommended in 2 days: spacing helps you remember","⏰ Recomendado daqui a 2 dias: o intervalo ajuda a lembrar")}
 function lsL1Fin(id){return !!((S.lsn||{})[id]||{}).fin}
 function lsL2Soon(id){var r=(S.lsn||{})[id];return !!(r&&r.fin&&r.finDay&&today()-r.finDay<1)}
-function lesson2(m){var b=m.base||m,D=INPUT2[b.id]&&INPUT2[b.id].l2;if(!D)return;var m2=Object.create(b);m2.l2=true;m2.base=b;m2.sit=D.sit;lesson(m2)}
-function lsSteps2(m){var D=INPUT2[m.id].l2,st=[];
-  D.warm.forEach(function(q){st.push({k:"q",n:"Do you remember?",q:q,g:"warm"})});
+function lessonN(m,n){var b=m.base||m;if(n===1)return lesson(b,lsFinN(b.id,1));var D=INPUT2[b.id]&&INPUT2[b.id]["l"+n];if(!D)return;var m2=Object.create(b);m2.l2=true;m2.ln=n;m2.base=b;m2.sit=D.sit;lesson(m2)}
+function lesson2(m){lessonN(m,2)}
+function lsSteps2(m){var D=lsD(m),st=[];
+  D.warm.forEach(function(q){st.push({k:"q",n:D.warmLabel||"Do you remember?",q:q,g:"warm"})});
   st.push({k:"sit",n:"The situation",g:"conv"});st.push({k:"conv",n:"The conversation",g:"conv"});
   D.convQs.forEach(function(q){st.push({k:"q",n:"Check · conversation",q:q,g:"conv"})});
-  st.push({k:"nu",n:"Same grammar, new use",g:"gram"});
-  st.push({k:"prod",n:"Your turn: 3 sentences about you",g:"you"});
-  D.prac.forEach(function(q){st.push({k:"q",n:"Practise",q:q,g:"prac"})});
+  if(D.nu)st.push({k:"nu",n:D.nuLabel||"Same grammar, new use",g:"gram"});
+  st.push({k:"prod",n:D.prodStep||"Your turn: 3 sentences about you",g:"you"});
+  D.prac.forEach(function(q){st.push({k:"q",n:D.pracLabel||"Practise",q:q,g:"prac"})});
   st.push({k:"end",n:"Done!",g:"prac"});return st}
-function lsNu(m,s,b){lsGr(m,{p:INPUT2[m.id].l2.nu},b);var e=b.querySelector(".lsn-eyebrow");if(e)e.textContent="📘 "+tx("Same grammar, new use","Mesma gramática, novo uso")}
+function lsNu(m,s,b){var D=lsD(m);lsGr(m,{p:D.nu},b);var e=b.querySelector(".lsn-eyebrow");if(e)e.textContent="📘 "+(D.nuEyebrow?tx(D.nuEyebrow[0],D.nuEyebrow[1]):tx("Same grammar, new use","Mesma gramática, novo uso"))}
 function lsProdCheck(t){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length<2)return [tx("Write a full sentence.","Escreva uma frase completa.")];
   if(/^(sou|tenho|meu|minha|eu|ele|ela|o |a )/i.test(t))A.push(tx("Write it in English 🙂","Escreva em inglês 🙂"));
   if(/\b(i|you|he|she|we|they|my \w+|\w+'s \w+)\s+(have|has)\s+\d+\s*(years?|anos)?\b/i.test(t))A.push(tx("Age uses be: I'm 34 (not I have 34 years).","Idade usa be: I'm 34 (e não I have 34 years)."));
@@ -13067,36 +13079,41 @@ function lsProdCheck(t){t=String(t||"").trim();var A=[];if(t.split(/\s+/).length
   if(/\bim\b/i.test(t))A.push(tx("Write I'm with an apostrophe: I'm from…","Escreva I'm com apóstrofo: I'm from…"));
   if(/\bmy (mother|mom|mum|father|dad|sister|brother|husband|wife|son|daughter|friend|cousin|aunt|uncle|grandmother|grandfather|boyfriend|girlfriend|partner) name\b/i.test(t))A.push(tx("Use 's: my sister's name (o nome da minha irmã).","Use 's: my sister's name (o nome da minha irmã)."));
   return A}
-function lsProd(m,s,b){var D=INPUT2[m.id].l2,i=LS.i,A1=m.lv==="A1",saved=LS.ans[i]||[],box=h("div",{style:"display:grid;gap:14px"}),fields=[];
-  D.prod.forEach(function(p,k){var inp=h("input",{class:"inp",type:"text",id:"lsprod-"+k,value:saved[k]||"",autocomplete:"off",spellcheck:"false","aria-label":p[0]}),fb=h("p",{class:"hint","aria-live":"polite"});fields.push([inp,fb]);
-    box.appendChild(h("label",{for:"lsprod-"+k,style:"display:grid;gap:6px"},h("b",null,(k+1)+". "+(A1?p[1]:p[0])),h("small",{class:"hint"},tx("Example: ","Exemplo: ")+p[2]),inp,fb))});
-  var btn=h("button",{type:"button",class:"btn",onclick:function(){var clean=0,vals=[];fields.forEach(function(f){var v=f[0].value;vals.push(v);var a=lsProdCheck(v);f[1].className="lsn-fb "+(a.length?"no":"ok");f[1].textContent=a.length?a.join(" "):(A1?"✓ Boa!":"✓ Good!");if(!a.length)clean++});
+function lsProd(m,s,b){var D=lsD(m),i=LS.i,A1=m.lv==="A1",A2=m.lv==="A2",saved=LS.ans[i]||[],box=h("div",{style:"display:grid;gap:14px"}),fields=[];
+  D.prod.forEach(function(p,k){var inp=p[3]==="long"?h("textarea",{class:"inp",rows:"3",id:"lsprod-"+k,autocomplete:"off",spellcheck:"false","aria-label":p[0]}):h("input",{class:"inp",type:"text",id:"lsprod-"+k,value:saved[k]||"",autocomplete:"off",spellcheck:"false","aria-label":p[0]}),fb=h("p",{class:"hint","aria-live":"polite"});if(p[3]==="long")inp.value=saved[k]||"";fields.push([inp,fb]);
+    box.appendChild(h("label",{for:"lsprod-"+k,style:"display:grid;gap:6px"},h("b",null,(k+1)+". "+(A1?p[1]:A2?p[0]+" · "+p[1]:p[0])),h("small",{class:"hint"},tx("Example: ","Exemplo: ")+p[2]),inp,fb))});
+  var btn=h("button",{type:"button",class:"btn",onclick:function(){var clean=0,vals=[];fields.forEach(function(f){var v=f[0].value;vals.push(v);var a=lsProdCheck(v);(D.checks||[]).forEach(function(c){if(new RegExp(c[0],"i").test(v))a.push(tx(c[1],c[2]))});f[1].className="lsn-fb "+(a.length?"no":"ok");f[1].textContent=a.length?a.join(" "):(A1?"✓ Boa!":"✓ Good!");if(!a.length)clean++});
     var first=!LS.done[i];LS.ans[i]=vals;LS.done[i]=true;if(first&&clean===fields.length){S.coins+=5;S.xp+=8}touchStreak();lsSave();bar();lsRefresh()}},tx("Check","Conferir"));
-  b.appendChild(h("div",{class:"lsn-card glow"},h("span",{class:"lsn-eyebrow"},"✍️ "+tx("Your turn","Sua vez")),h("h2",{class:"lsn-h"},tx("Write 3 sentences about you","Escreva 3 frases sobre você")),
-    h("p",{class:"lsn-p"},tx("Use the examples as a model. Then press Check.","Use os exemplos como modelo. Depois aperte Conferir.")),box,h("div",{class:"lsn-end"},btn)));
+  b.appendChild(h("div",{class:"lsn-card glow"},h("span",{class:"lsn-eyebrow"},"✍️ "+tx("Your turn","Sua vez")),h("h2",{class:"lsn-h"},D.prodTitle?tx(D.prodTitle[0],D.prodTitle[1]):tx("Write 3 sentences about you","Escreva 3 frases sobre você")),
+    h("p",{class:"lsn-p"},D.prodIntro?tx(D.prodIntro[0],D.prodIntro[1]):tx("Use the examples as a model. Then press Check.","Use os exemplos como modelo. Depois aperte Conferir.")),box,h("div",{class:"lsn-end"},btn)));
   if(LS.done[i])setTimeout(function(){btn.click()},0)}
-function lsEnd2(m,s,b){var D=INPUT2[m.id].l2,base=m.base||m,r=lsMem(lsK(m)),self=r.self||(r.self={});
-  var studied=[["🧠",tx("Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1")],["💬",tx("Conversation: ","Conversa: ")+D.sit.t],["📘",tx("Grammar: ","Gramática: ")+D.nu.t],["✍️",tx("You wrote 3 sentences about you","Você escreveu 3 frases sobre você")],["🎯",tx("Practice: 5 questions","Prática: 5 perguntas")]];
-  var cans=["I can ask yes / no questions with be: Are you…? Is it…?","I can give short answers: Yes, I am. / No, I'm not.",tx("I can talk about my family with his and her.","Eu sei falar da minha família com his e her.")];
+function lsEnd2(m,s,b){var D=lsD(m),N=m.ln||2,base=m.base||m,r=lsMem(lsK(m)),self=r.self||(r.self={});
+  var studied=[["🧠",D.warmDone?tx(D.warmDone[0],D.warmDone[1]):tx("Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1")],["💬",tx("Conversation: ","Conversa: ")+D.sit.t]];if(D.nu)studied.push(["📘",tx("Grammar: ","Gramática: ")+D.nu.t]);studied.push(["✍️",D.prodDone?tx(D.prodDone[0],D.prodDone[1]):tx("You wrote 3 sentences about you","Você escreveu 3 frases sobre você")],["🎯",tx("Practice: "+D.prac.length+" questions","Prática: "+D.prac.length+" perguntas")]);
+  var cans=D.cans?D.cans.map(function(c){return typeof c==="string"?c:tx(c[0],c[1])}):["I can ask yes / no questions with be: Are you…? Is it…?","I can give short answers: Yes, I am. / No, I'm not.",tx("I can talk about my family with his and her.","Eu sei falar da minha família com his e her.")];
   var rev=h("p",{class:"rev",hidden:true},tx("Not sure yet? Go back with the dots below, or review it in the module.","Ainda em dúvida? Volte pelas bolinhas, ou revise no módulo."));
   function upd(){rev.hidden=cans.every(function(c,i){return self[i]})}
   var ck=h("div",{class:"lsn-check"},h("h3",null,tx("What you studied today","O que você estudou hoje")),h("ul",null,studied.map(function(x){return h("li",null,h("span",{class:"ck","aria-hidden":"true"},"✓"),h("span",null,x[0]+" "+x[1]))})),
     h("h3",null,tx("Can you…? Tick what you can do now","Você consegue…? Marque o que já consegue fazer")),
     h("div",{style:"display:grid;gap:8px"},cans.map(function(c,i){var cb=h("input",{type:"checkbox",id:"lsself2-"+m.id+"-"+i});cb.checked=!!self[i];cb.onchange=function(){self[i]=cb.checked;save();upd()};return h("label",{for:"lsself2-"+m.id+"-"+i},cb,h("span",null,c))})),rev);upd();
   function out(f){lsSave();LS=null;document.body.classList.remove("lsn-on");f()}
-  b.appendChild(h("div",{class:"lsn-card glow",style:"text-align:center"},h("span",{class:"lsn-big","aria-hidden":"true"},"🌟"),h("h2",{class:"lsn-h"},tx("Lesson 2 complete!","Lesson 2 concluída!")),
-    h("div",{class:"lsn-stats"},h("span",null,h("b",null,LS.ok+" / "+LS.tot),tx("right answers","acertos")),h("span",null,h("b",null,"3"),tx("sentences","frases")),h("span",null,h("b",null,"🪙 +"+Math.max(0,S.coins-LS.coins0)),tx("coins","moedas"))),ck,
-    passed(base)?h("p",{class:"lsn-pt"},tx("✓ Final test passed. Want more practice? Go to the Arcade.","✓ Teste final aprovado. Quer praticar mais? Vá para o Arcade.")):h("p",{class:"lsn-pt"},tx("Next: the final test opens the certificate. If you do it later, it stays on your to-do list.","Próximo: o teste final libera o certificado. Se deixar para depois, ele fica nas suas pendências.")),
+  b.appendChild(h("div",{class:"lsn-card glow",style:"text-align:center"},h("span",{class:"lsn-big","aria-hidden":"true"},"🌟"),h("h2",{class:"lsn-h"},tx("Lesson "+N+" complete!","Lesson "+N+" concluída!")),
+    h("div",{class:"lsn-stats"},h("span",null,h("b",null,LS.ok+" / "+LS.tot),tx("right answers","acertos")),h("span",null,h("b",null,String(D.prod.length)),D.prodUnit?tx(D.prodUnit[0],D.prodUnit[1]):tx("sentences","frases")),h("span",null,h("b",null,"🪙 +"+Math.max(0,S.coins-LS.coins0)),tx("coins","moedas"))),ck,
+    N<lsCount(base.id)?h("p",{class:"lsn-pt"},tx("Next: Lesson "+(N+1)+" "+(N+1===3?"in 2 days":"next time")+". The final test stays on your to-do list until you do it.","Próximo: Lesson "+(N+1)+" "+(N+1===3?"daqui a 2 dias":"na próxima vez")+". O teste final fica nas suas pendências até você fazer.")):passed(base)?h("p",{class:"lsn-pt"},tx("✓ Final test passed. Want more practice? Go to the Arcade.","✓ Teste final aprovado. Quer praticar mais? Vá para o Arcade.")):h("p",{class:"lsn-pt"},tx("Next: the final test opens the certificate. If you do it later, it stays on your to-do list.","Próximo: o teste final libera o certificado. Se deixar para depois, ele fica nas suas pendências.")),
     h("div",{class:"lsn-end"},passed(base)?null:h("button",{type:"button",class:"btn",onclick:function(){out(function(){run(base,"cp")})}},"🎓 Final test"),
       h("button",{type:"button",class:"btn"+(passed(base)?"":" ghost"),onclick:function(){out(function(){modulePage(base,5)})}},tx("🕹️ Arcade · more practice","🕹️ Arcade · mais prática")),
       h("button",{type:"button",class:"btn ghost",onclick:lsExit},tx("Back to module","Voltar ao módulo")))))}
 /* entradas: botão no topo do módulo e card Start here da home (só para módulos com INPUT2) */
 (function(){var mp=modulePage;modulePage=function(m){if(LS&&LS.actStep==null){LS=null;document.body.classList.remove("lsn-on")}var r=mp.apply(this,arguments);
   if(m&&INPUT2[m.id]){var a=document.getElementById("app"),t=a&&a.querySelector("h1");if(t&&!a.querySelector(".lsn-start")){var R=(S.lsn||{})[m.id],lab=R&&R.fin?tx("↻ Do the lesson again","↻ Fazer a aula de novo"):R&&(R.max||R.i)?tx("▶ Continue the lesson","▶ Continuar a aula"):"▶ Start the lesson";
-    var R2=(S.lsn||{})[m.id+"#2"],has2=R&&R.fin&&INPUT2[m.id].l2;if(has2)lab=tx("↻ Lesson 1 again","↻ Lesson 1 de novo");
-    var row=h("div",{class:"lsn-startrow"},has2?h("button",{type:"button",class:"btn lsn-start",onclick:function(){lesson2(m)}},R2&&R2.fin?tx("↻ Lesson 2 again","↻ Lesson 2 de novo"):R2&&(R2.max||R2.i)?tx("▶ Continue Lesson 2","▶ Continuar a Lesson 2"):"▶ Lesson 2"):null,has2&&!(R2&&R2.fin)&&lsL2Soon(m.id)?h("small",{class:"hint"},tx("⏰ Recommended tomorrow: it fixes better after a night's sleep","⏰ Recomendado amanhã: fixa melhor depois de uma noite de sono")):null,h("button",{type:"button",class:"btn lsn-start"+(has2?" ghost":""),onclick:function(){lesson(m,R&&R.fin)}},lab),R&&R.fin&&!passed(m)?h("button",{type:"button",class:"lsn-pend",onclick:function(){run(m,"cp")}},tx("🎓 Final test pending","🎓 Teste final pendente")):null);t.parentNode.insertBefore(row,t.nextSibling)}}return r}})();
+    var NL=lsCount(m.id),nx=lsNextN(m.id),row;
+    if(NL<2){row=h("div",{class:"lsn-startrow"},h("button",{type:"button",class:"btn lsn-start",onclick:function(){lesson(m,R&&R.fin)}},lab),R&&R.fin&&!passed(m)?h("button",{type:"button",class:"lsn-pend",onclick:function(){run(m,"cp")}},tx("🎓 Final test pending","🎓 Teste final pendente")):null)}
+    else{var pills=h("div",{class:"lsn-pills",role:"group","aria-label":tx("Lessons of this module","Aulas deste módulo")}),RN=function(n){return (S.lsn||{})[n===1?m.id:m.id+"#"+n]||{}};
+      for(var n=1;n<=NL;n++)(function(n){var Rn=RN(n),fin=!!Rn.fin,cur=n===nx;pills.appendChild(h("button",{type:"button",class:"lsn-pill"+(fin?" done":"")+(cur?" cur":""),"aria-label":"Lesson "+n+(fin?" ✓":""),onclick:function(){lessonN(m,n)}},(fin?"✓ ":"")+"Lesson "+n))})(n);
+      var nR=nx?RN(nx):{},main=nx?h("button",{type:"button",class:"btn lsn-start",onclick:function(){lessonN(m,nx)}},nR.max||nR.i?tx("▶ Continue Lesson "+nx,"▶ Continuar a Lesson "+nx):"▶ Lesson "+nx):null;
+      row=h("div",{class:"lsn-startrow"},main,nx&&lsSoonN(m.id,nx)?h("small",{class:"hint"},lsSoonTx(nx)):null,pills,R&&R.fin&&!passed(m)?h("button",{type:"button",class:"lsn-pend",onclick:function(){run(m,"cp")}},tx("🎓 Final test pending","🎓 Teste final pendente")):null)}
+    t.parentNode.insertBefore(row,t.nextSibling)}}return r}})();
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("#app .herorow .contcard");if(!c)return;var t=(c.querySelector("h3")||{}).textContent||"";
-  var m=M.filter(function(x){return t.indexOf(x.t)>=0})[0];if(!m||!INPUT2[m.id])return;var R1=(S.lsn||{})[m.id]||{},R2=(S.lsn||{})[m.id+"#2"]||{};if(!R1.fin){e.preventDefault();e.stopPropagation();lesson(m)}else if(INPUT2[m.id].l2&&!R2.fin){e.preventDefault();e.stopPropagation();lesson2(m)}},true);
+  var m=M.filter(function(x){return t.indexOf(x.t)>=0})[0];if(!m||!INPUT2[m.id])return;var nx=lsNextN(m.id);if(nx){e.preventDefault();e.stopPropagation();lessonN(m,nx)}},true);
 /* CUR-20 (28/11) · b1-3 zero conditional e orações de tempo */
 (function(){
  function arr(o,id,n){if(!o[id])o[id]=[];while(o[id].length<n)o[id].push(undefined);return o[id]}
