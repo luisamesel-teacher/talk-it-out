@@ -9058,7 +9058,7 @@ var QW=[
  pre:[["The cake was ___ delicious.","absolutely","very","a bit"],["The soup was ___ salty.","a bit","absolutely","totally delicious"],["Which adjective is extreme?","awful","tasty","dry"]],
  prac:[["The weather was ___ awful.","absolutely","very","a bit"],["This coffee is ___ strong for me.","too","absolutely","completely"],["Their house is ___ huge!","absolutely","very","a bit"],["The steak was ___ dry.","a bit","absolutely","totally"],["Which one is normal (has a scale)?","spicy","delicious","disgusting"],["“My steak was too wonderful” → fix it:","absolutely wonderful","very wonderful","a bit wonderful"]],
  post:[["The pasta was ___ delicious!","really","very","a bit"],["The room was ___ small.","very","absolutely","completely"],["The food was ___ disgusting.","absolutely","very","a bit"]],game:"darts"},
-{id:"donthave",m:"b1-1",also:["a2-4"],ic:"🙅",t:"I don't have time (not I haven't time)",hook:"Haven't never walks alone: a verb must come right after it.",tip:"I don't have a car · We didn't have time · I haven't eaten yet (verb after haven't).",
+{id:"donthave",m:"a2-4",also:["b1-1"],ic:"🙅",t:"I don't have time (not I haven't time)",hook:"Haven't never walks alone: a verb must come right after it.",tip:"I don't have a car · We didn't have time · I haven't eaten yet (verb after haven't).",
  rule:"When HAVE is the main verb (possession), the negative is DON'T HAVE / DIDN'T HAVE. HAVEN'T is only the auxiliary of the present perfect: a past participle comes right after it (haven't eaten, haven't seen).",
  pt:"Have como verbo principal (ter) faz a negativa com don't have / didn't have. Haven't é só auxiliar do present perfect: logo depois vem um particípio (haven't eaten). Se não vem verbo depois, o certo é don't have.",
  pairs:[["Não tenho carro.","I don't have a car."],["Não tivemos tempo.","We didn't have time."],["Ainda não comi.","I haven't eaten yet."],["Não temos reserva.","We don't have a reservation."]],bad:["I haven't time today.","I don't have time today."],
@@ -12166,7 +12166,7 @@ function nbType(e){var q=String(e.q||""),g=e.got,r=e.right;if(/^“.*”$/.test(
   var D=qwDiff(qwLow(qwSent(q,g)),qwLow(qwSent(q,r)));return f.rule+":"+D.g.trim()+" → "+D.r.trim()}
 function nbKey(e){var f=nbFind(e);return f?f.kind+":"+f.id:(e.m&&mod(e.m)&&GR[e.m]?"g:"+e.m:"other")}
 function nbCard(e){var m=mod(e.m),f=nbFind(e),tq=f&&f.kind==="qw"?qwById(f.id):null,tm=f&&f.kind==="g"?mod(f.id):tq&&tq.m?mod(tq.m):null;if(!tm)tm=m;
-  var hooks=tm&&HOOK[tm.id]?nbHooks(HOOK[tm.id],e):[],r=e.rw||[];
+  var hooks=tq?[tq.hook,tq.tip].filter(Boolean):tm&&HOOK[tm.id]?nbHooks(HOOK[tm.id],e):[],r=e.rw||[];/* QA-28b: a Quick win mistake shows the rule of its own page */
   return h("section",{class:"card gpt"},
     h("span",{class:"label"},(m?m.t+" · ":"")+t(e.k)),
     h("p",{class:"q",style:"font-size:22px"},e.q),
