@@ -95,8 +95,8 @@ lsText() 15652-15654 · LSTYPE 15655-15655 · lsKey() 15656-15656 · lsXp() 1565
 CANPT 15684-15684 · lsCanEl() 15685-15685 · lsChecklist() 15686-15698 · lsEnd() 15699-16655 · lsK() 16656-16656 · lsD() 16657-16657 · lsCount() 16658-16658 · lsFinN() 16659-16659
 lsNextN() 16660-16660 · lsSoonN() 16661-16661 · lsSoonTx() 16662-16662 · lsL1Fin() 16663-16663 · lsL2Soon() 16664-16664 · lessonN() 16665-16665 · lesson2() 16666-16666 · lsSteps2() 16667-16674
 lsNuList() 16675-16675 · lsNu() 16676-16676 · lsProdCheck() 16677-16708 · lsProd() 16709-16717 · lsEnd2() 16718-16963 · DWN 16964-16982 · DWNL 16983-16983 · dwBox() 16984-16986
-dwIdx() 16987-16988 · USUK 16989-17017 · ukNotes() 17018-17022 · todoStrip() 17023-17028 · xLabels() 17029-19698 · dwHit() 19699-19699 · dwLine() 19700-20337 · FAM 20338-20338
-PREP 20339-20339 · THERE 20340-20340 · THERENEG 20341-20341 · ING 20342-20342 · FREQ 20343-20343 · PS 20344-20344 · N 20345-20444 · start() 20445-20455
+dwIdx() 16987-16988 · USUK 16989-17017 · ukNotes() 17018-17022 · todoStrip() 17023-17028 · xLabels() 17029-19698 · dwHit() 19699-19699 · dwLine() 19700-20342 · FAM 20343-20343
+PREP 20344-20344 · THERE 20345-20345 · THERENEG 20346-20346 · ING 20347-20347 · FREQ 20348-20348 · PS 20349-20349 · N 20350-20449 · start() 20450-20460
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -20333,6 +20333,11 @@ if(typeof TRACKS!=="undefined"&&TRACKS.biz){TRACKS.biz.d="English for work: your
  l4:[["\\b(should have|shouldn't have|should've|if only)\\b","should have / if only + past perfect"],["\\b(could have|could've|will keep|keeps|always|should have|should've)\\b","someone else's part: could have…, will keep + -ing"],["\\b(two minds|rather|not sure|torn|might|haven't decided|undecided|hesitat\\w*|think it over|sleep on it|wondering)\\b","hesitation or a tactful decision: I'm in two minds… / I'd rather not…"]]},
 "persuade":{l2:[["\\b(appear|seem|suggest|tend|arguably|likely|may|might|indicate|could be argued)\\w*\\b","a hedged claim: The figures would appear to suggest…"],["\\b(take your point|see your point|see what you mean|fair point|i appreciate|i understand|i'm not sure|i'm afraid|worth)\\b","I take your point, but… / It might be worth + -ing"],["\\b(provided|providing|as long as|were (we|you|i|they) to|willing|on condition)\\b","provided that / as long as / were we to / would you be willing to"]]}};
 for(var k in N)for(var L in N[k])if(INPUT2[k]&&INPUT2[k][L])INPUT2[k][L].need=N[k][L];var C=INPUT2["c1-3"]&&INPUT2["c1-3"].l2;if(C&&!C.prodTitle){C.prodTitle=["Say it in formal English","Diga em inglês formal"];C.prodIntro=["Use nouns instead of verbs, like the examples. Then press Check.","Use substantivos em vez de verbos, como nos exemplos. Depois aperte Conferir."]}})();
+/* ALU-a1-2-01: Routines keeps only routine expressions; personality goes to People & places, registration words stay in Bank account & address, small talk questions go to Small talk */
+(function(){function mv(from,keys,to){if(!EXP[from])return;EXP[from]=EXP[from].filter(function(x){var k=x.split("|")[1];if(keys.indexOf(k)<0)return true;if(to){EXP[to]=EXP[to]||[];if(!EXP[to].some(function(y){return y.split("|")[1]===k}))EXP[to].push(x)}return false})}
+ mv("a1-2",["I'm competitive because…","I'm a bit shy.","I'm hard-working."],"a2-5");
+ mv("a1-2",["come from","Where are you based?"],"b1-6");
+ mv("a1-2",["fill in","sign up"],"bankreg")})();
 /* A1/A2 "Your turn": each answer must use the structure the field asks for (ALU-a1-3-01); 3rd item = Portuguese hint */
 (function(){var T="\\bat\\s+(about\\s+)?(\\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|noon|midday|midnight)|\\d\\s*(am|pm|o'clock|h)\\b|\\bo'clock\\b";
 var FAM="\\bmy (\\w+ )?(mother|mum|mom|father|dad|sister|brother|son|daughter|husband|wife|grandma|grandmother|granny|grandpa|grandfather|aunt|uncle|cousin|boyfriend|girlfriend|partner|children|kids|baby|parents|family|niece|nephew)\\b|\\b(he|she)('s|\\s+is)\\b";
