@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17189
-dwHit() 17190-17190 · dwLine() 17191-17536 · start() 17537-17554
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17235
+dwHit() 17236-17236 · dwLine() 17237-17582 · start() 17583-17600
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17187,6 +17187,52 @@ INPUT2["tr-coffee"].l2={ who:"Shop assistant",
   ["I can order breakfast in a café or bakery.", "Eu sei pedir café da manhã numa cafeteria ou padaria."],
   ["I can ask Do you have any…?", "Eu sei perguntar Do you have any…?"],
   ["I can say for here or to go.", "Eu sei dizer para comer aqui ou para viagem."]]};
+/* LUISA-33 (29/11) · tr-help: Lesson 2 opcional — perdido na estação de trem; Where's…? Is there…? When is…? */
+INPUT2["tr-help"].l2={ who:"Station staff",
+ name:"Amir",
+ sit:{"t": "Lost in a train station", "en": "You are in a big train station. You can't find your platform, so you ask for help.", "pt": "Você está numa estação de trem grande. Não acha sua plataforma, então pede ajuda."},
+ warm:[
+  ["Lesson 1: Why does Ana talk to Grace?", ["Her bus isn't there.", "She wants to buy a phone.", "She is looking for her hotel."], "recall", "“My bus isn't here.” — O ônibus dela não chegou."],
+  ["Ana doesn't understand. She says: “Sorry, I ___ understand.”", ["don't", "no", "not"], "recall", "Sorry, I don't understand. (nunca “I no understand”)."],
+  ["“Can you speak more ___, please?”", ["slowly", "slow", "slowness"], "recall", "more slowly — mais devagar."],
+  ["“___ a toilet near here?”", ["Is there", "Have", "There is"], "recall", "Is there…? — Tem…? (para lugares)."]],
+ conv:[
+  ["them", "Hello! **Can I help you**?", "Olá! Posso ajudar?"],
+  ["me", "Yes, please. **Where's** platform 9? I can't find it.", "Sim, por favor. Onde fica a plataforma 9? Não estou achando."],
+  ["them", "It's upstairs. Take the lift **on the right**.", "Fica no andar de cima. Pegue o elevador à direita."],
+  ["me", "**Sorry, I don't understand**. Upstairs?", "Desculpe, não entendi. Upstairs?"],
+  ["them", "Yes, on the next floor. Up, up!", "Sim, no próximo andar. Para cima!"],
+  ["me", "Ah, OK! **When is** the train to Brighton?", "Ah, tá! Quando é o trem para Brighton?"],
+  ["them", "The next one is at 11:42.", "O próximo é às 11h42."],
+  ["me", "**Can you repeat that**, please?", "Você pode repetir, por favor?"],
+  ["them", "Eleven forty-two. In fifteen minutes.", "Onze e quarenta e dois. Daqui a quinze minutos."],
+  ["me", "Thanks! Oh, and **is there** a place to buy water?", "Obrigado! Ah, e tem algum lugar para comprar água?"],
+  ["them", "Yes, there's a shop **next to** the lift.", "Tem, há uma loja ao lado do elevador."],
+  ["me", "Perfect. Thank you so much!", "Perfeito. Muito obrigado!"]],
+ convQs:[
+  ["What is the traveller's problem?", ["They don't know where to go in the station.", "They lost their ticket.", "Their phone battery is dead."], "gist", "They can't find platform 9. — Não acha a plataforma."],
+  ["“It's upstairs” means…", ["It's on a higher floor.", "It's on the right of the lift.", "It's outside the station."], "paraphrase", "upstairs = no andar de cima."],
+  ["The traveller's train leaves in fifteen minutes.", ["True", "False", "The text doesn't say"], "tfng", "“In fifteen minutes.” — Daqui a quinze minutos."]],
+ nuT:"Small problems: Where's…? · Is there…? · When is…?",
+ nuLabel:"Same words, new problem",
+ prod:[
+  ["Ask for help politely (Excuse me, can you…?)", "Peça ajuda com educação (Excuse me, can you…?)", "Excuse me, can you help me, please?"],
+  ["Say you don't understand and ask to repeat", "Diga que não entendeu e peça para repetir", "Sorry, I don't understand. Can you repeat that, please?"],
+  ["Ask about a place or a time (Where's / Is there / When is…?)", "Pergunte sobre um lugar ou um horário (Where's / Is there / When is…?)", "When is the last train to the city centre?"]],
+ checks:[
+  ["\\bi (no|not) understand\\b", "Sorry, I don't understand. (not I no understand)", "Sorry, I don't understand. (e não I no understand)"],
+  ["\\bmore slow\\b", "more slowly (with -ly)", "more slowly (com -ly)"],
+  ["^\\s*have (?!you\\b)(a|an|any|some|wi-?fi)\\b[^?]*\\?", "To ask if something exists, say Is there…? (not Have…?)", "Para perguntar se existe, use Is there…? (e não Have…?)"]],
+ prac:[
+  ["Sorry, I ___ understand.", ["don't", "no", "not"], "grammar", "I don't understand."],
+  ["Can you speak more ___, please?", ["slowly", "slow", "slowness"], "grammar", "more slowly (com -ly)."],
+  ["___ the bus stop?", ["Where's", "Where", "Where are"], "grammar", "Where's (= where is) + um lugar."],
+  ["___ a pharmacy near here?", ["Is there", "Have", "Are there"], "grammar", "Is there a…? (singular)."],
+  ["___ is the next train? — At ten past six.", ["When", "Where", "Who"], "grammar", "When = quando (horário)."]],
+ cans:[
+  ["I can ask for help when I'm lost.", "Eu sei pedir ajuda quando estou perdido."],
+  ["I can say I don't understand and ask someone to repeat.", "Eu sei dizer que não entendi e pedir para repetir."],
+  ["I can ask Where's…?, Is there…? and When is…?", "Eu sei perguntar Where's…?, Is there…? e When is…?"]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
