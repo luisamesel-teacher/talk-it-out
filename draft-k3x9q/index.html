@@ -83,8 +83,8 @@ lsRefresh() 14317-14317 · lsRun() 14318-14322 · lsShow() 14323-14327 · lsDeco
 LSTYPE 14344-14344 · lsKey() 14345-14345 · lsQ() 14346-14353 · lsGr() 14354-14360 · lsExp() 14361-14369 · lsChecklist() 14370-14382 · lsEnd() 14383-15183 · lsK() 15184-15184
 lsD() 15185-15185 · lsCount() 15186-15186 · lsFinN() 15187-15187 · lsNextN() 15188-15188 · lsSoonN() 15189-15189 · lsSoonTx() 15190-15190 · lsL1Fin() 15191-15191 · lsL2Soon() 15192-15192
 lessonN() 15193-15193 · lesson2() 15194-15194 · lsSteps2() 15195-15202 · lsNuList() 15203-15203 · lsNu() 15204-15204 · lsProdCheck() 15205-15235 · lsProd() 15236-15243 · lsEnd2() 15244-15489
-DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17327
-dwHit() 17328-17328 · dwLine() 17329-17674 · start() 17675-17692
+DWN 15490-15508 · DWNL 15509-15509 · dwBox() 15510-15512 · dwIdx() 15513-15514 · USUK 15515-15543 · ukNotes() 15544-15548 · todoStrip() 15549-15554 · xLabels() 15555-17373
+dwHit() 17374-17374 · dwLine() 17375-17720 · start() 17721-17738
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -17325,6 +17325,52 @@ INPUT2["bankreg"].l2={ who:"Phone company assistant",
   ["I can talk about recent news with just, already and yet.", "Eu sei contar novidades com just, already e yet."],
   ["I can ask polite questions in a shop.", "Eu sei fazer perguntas educadas numa loja."],
   ["I can get a phone contract.", "Eu sei fazer um plano de celular."]]};
+/* LUISA-33 (29/11) · health: Lesson 2 opcional — remarcar consulta por telefone; on + dia, at + hora, What time…? */
+INPUT2["health"].l2={ who:"Receptionist",
+ name:"Ben",
+ sit:{"t": "Changing an appointment", "en": "You have an appointment at the health centre on Thursday, but you can't go. You call to change it.", "pt": "Você tem uma consulta no posto de saúde na quinta, mas não pode ir. Você liga para mudar."},
+ warm:[
+  ["In Lesson 1, why does the student go to the health centre?", ["To register and book a check-up.", "Because they feel very ill.", "To get a new passport."], "recall", "“I'd like to register… It's just a check-up.” — Cadastro e check-up."],
+  ["Which sentence is polite and right?", ["I'd like to make an appointment.", "I want make an appointment.", "I like to make an appointment."], "recall", "I'd like to + verb = quero, com educação."],
+  ["The appointment is ___ Thursday ___ three.", ["on… at", "at… on", "in… at"], "recall", "on + day, at + time. — on + dia, at + hora."],
+  ["What does DOB mean?", ["Date of birth.", "Day of booking.", "Doctor of the building."], "recall", "DOB = date of birth = data de nascimento."]],
+ conv:[
+  ["them", "Bondi Health Centre, Ben speaking. How can I help?", "Bondi Health Centre, aqui é o Ben. Como posso ajudar?"],
+  ["me", "Hi. I have an appointment **on** Thursday **at** three, but I can't come. **Can I change** it?", "Oi. Tenho consulta na quinta às três, mas não posso ir. Posso mudar?"],
+  ["them", "Of course. What's your name and date of birth?", "Claro. Qual é seu nome e sua data de nascimento?"],
+  ["me", "Ana Costa, the twelfth of May, 1995.", "Ana Costa, 12 de maio de 1995."],
+  ["them", "Thanks. **When are** you free?", "Obrigado. Quando você está livre?"],
+  ["me", "**I'd like** a morning, if possible. I work in the afternoons.", "Eu queria de manhã, se possível. Trabalho à tarde."],
+  ["them", "We have Monday **at** nine or Wednesday **at** half past eleven.", "Temos segunda às nove ou quarta às onze e meia."],
+  ["me", "Monday **at** nine, please. **What time do** you **open** on Mondays?", "Segunda às nove, por favor. Que horas vocês abrem na segunda?"],
+  ["them", "**At** eight. Please come ten minutes early.", "Às oito. Por favor, chegue dez minutos antes."],
+  ["me", "No problem. **Do I need** to bring anything?", "Sem problema. Preciso levar alguma coisa?"],
+  ["them", "Just your Medicare card. See you **on** Monday!", "Só o seu cartão do Medicare. Até segunda!"],
+  ["me", "Thank you! Bye!", "Obrigado! Tchau!"]],
+ convQs:[
+  ["What does the student want?", ["A new day for the doctor visit.", "A new Medicare card.", "To register at the centre."], "gist", "She can't come on Thursday, so she changes the day. — Mudar o dia da consulta."],
+  ["Why does the student ask for a morning?", ["Her job takes up her afternoons.", "The centre is closed in the afternoon.", "The doctor only works on Mondays."], "inference", "“I work in the afternoons.” — Ela trabalha à tarde."],
+  ["The new appointment is on Wednesday.", ["False", "True", "The text doesn't say"], "tfng", "She chooses Monday at nine. — Ela escolhe segunda às nove."]],
+ nuT:"Days and times: on, at, What time…?",
+ nuLabel:"Same grammar, new call",
+ prod:[
+  ["When you are free this week (on + day, at + time)", "Quando você está livre esta semana (on + dia, at + hora)", "I'm free on Tuesday at ten."],
+  ["A polite request (I'd like…)", "Um pedido educado (I'd like…)", "I'd like to make an appointment, please."],
+  ["A question about a time (What time…?)", "Uma pergunta sobre horário (What time…?)", "What time does the pharmacy close?"]],
+ checks:[
+  ["\\b(in|at) (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b", "Days use on: on Monday.", "Dias usam on: on Monday."],
+  ["\\b(on|in) (\\d{1,2}(:\\d\\d)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|midnight)( o'clock| am| pm| a\\.m\\.| p\\.m\\.)?\\s*([.,!?]|$)", "Times use at: at nine, at 3 pm.", "Horas usam at: at nine, at 3 pm."],
+  ["\\bi want (make|an appointment|to make)\\b", "Be polite: I'd like to make an appointment.", "Seja educado: I'd like to make an appointment."]],
+ prac:[
+  ["My appointment is ___ Monday.", ["on", "in", "at"], "grammar", "on + day."],
+  ["The centre opens ___ eight.", ["at", "on", "in"], "grammar", "at + time."],
+  ["What time ___ the doctor start?", ["does", "is", "do"], "grammar", "What time does + he/she/it…?"],
+  ["___ change my appointment, please?", ["Can I", "I can", "Do I can"], "grammar", "Question: Can I…?"],
+  ["I ___ to register with a doctor.", ["'d like", "like", "'m like"], "grammar", "I'd like to = I would like to."]],
+ cans:[
+  ["I can change an appointment by phone.", "Eu sei mudar uma consulta por telefone."],
+  ["I can say days and times with on and at.", "Eu sei dizer dias e horas com on e at."],
+  ["I can ask what time something opens or closes.", "Eu sei perguntar que horas algo abre ou fecha."]]};
 function dwHit(got,right){var hit=null;Object.keys(DWN).forEach(function(id){var n=DWN[id];if(!hit&&n.test&&n.test(String(got||""),String(right||"")))hit=[id,n]});return hit}
 function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||mm.lv==="A2");return h("p",{class:"dwin"},h("b",null,L[0]+" "+L[1]+": "),lo?hit[1].ptx:hit[1].en)}
 (function(){if(typeof qwToast!=="function")return;var q0=qwToast;qwToast=function(key){q0.apply(this,arguments);try{var x=(S.qwhint||{})[key],t=document.querySelector(".qwtoast .qwt-tx");if(!x||!t)return;var hit=dwHit(x.got,x.right);if(hit&&!t.querySelector(".dwin"))t.appendChild(dwLine(hit))}catch(e){}}})();
