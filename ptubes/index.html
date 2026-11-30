@@ -115,7 +115,7 @@ function play(){
   var tubes;do{var sh=shuffle(words);tubes=[];for(var i=0;i<ng;i++)tubes.push(sh.slice(i*cap,(i+1)*cap));}while(tubes.some(function(t){return common(t)>=0}));
   tubes.push([]);tubes.push([]);
   G={S:S,base:base,lvl:L[0],groups:groups,cap:cap,tubes:tubes,done:tubes.map(function(){return -1}),sel:-1,moves:0,mistakes:0,hints:3,shown:{},t0:performance.now()};
-  PA.how=[["\U0001F9EA","Tap a tube to pick up its top word, then tap where it goes."],["\U0001F4A1","Each tube must end up with one family of words."],["\U0001F4A1","You have 3 hints."]];
+  PA.how=[["\u{1F9EA}","Tap a tube to pick up its top word, then tap where it goes."],["\u{1F4A1}","Each tube must end up with one family of words."],["\u{1F4A1}","You have 3 hints."]];
   PA.restart=play;
   PA.pause=function(){if(PA.on||PA.counting||!G)return;PA.on=true;PA.at=performance.now();pauseBox()};
   PA.resume=function(){if(!PA.on||PA.counting)return;closeOv();countdown(3,function(){G.t0+=performance.now()-PA.at;PA.on=false})};

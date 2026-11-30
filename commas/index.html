@@ -103,7 +103,7 @@ function start(){
     h("span",{class:"label"},"Level"),lv,h("div",{class:"row"},h("button",{class:"btn",on:{click:play}},"▶ Play"))));
 }
 function play(){G={list:shuffle(S).slice(0,ROUND).map(parse),i:0,pts:0,max:0,miss:[],kp:0,qt0:performance.now()};
-  PA.how=[["\U0001F50D","Decide whether the sentence needs commas."],["\u26A1","The faster you answer, the more points you get."],["\U0001F4D6","Read the whole sentence before you choose."]];
+  PA.how=[["\u{1F50D}","Decide whether the sentence needs commas."],["\u26A1","The faster you answer, the more points you get."],["\u{1F4D6}","Read the whole sentence before you choose."]];
   PA.restart=play;
   PA.pause=function(){if(PA.on||PA.counting||!G)return;PA.on=true;PA.at=performance.now();pauseBox()};
   PA.resume=function(){if(!PA.on||PA.counting)return;closeOv();countdown(3,function(){G.qt0+=performance.now()-PA.at;PA.on=false})};

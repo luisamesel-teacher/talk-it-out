@@ -173,7 +173,7 @@ function newGame(){
   var comps=[];P.forEach(function(x){if(comps.indexOf(x[1])<0)comps.push(x[1])});
   var pile=shuffle(comps).map(function(c){return {c:c,n:pick(PREPS)}});
   G={pile:pile,hand:[],chain:[],open:pick(PREPS),pts:0,gold:0,hearts:3,used:[],bad:[],miss:[],qi:{},t0:performance.now()};
-  PA.how=[["\U0001F0AB","Play a domino that matches the open end."],["\U0001F4A1","Answer the question right to turn it gold."],["\u2764\uFE0F","A wrong domino costs one heart. You have 3."]];
+  PA.how=[["\u{1F0AB}","Play a domino that matches the open end."],["\u{1F4A1}","Answer the question right to turn it gold."],["\u2764\uFE0F","A wrong domino costs one heart. You have 3."]];
   PA.restart=newGame;
   PA.pause=function(){if(PA.on||PA.counting||!G)return;PA.on=true;PA.at=performance.now();pauseBox()};
   PA.resume=function(){if(!PA.on||PA.counting)return;closeOv();countdown(3,function(){G.t0+=performance.now()-PA.at;PA.on=false})};
