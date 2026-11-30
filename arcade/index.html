@@ -21821,7 +21821,7 @@ function gsMore(m,p){var id=m.base?m.base.id:m.id,G=GR[id],ix=G?G.pts.indexOf(p)
   if(x&&x.tips&&x.tips.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"💡 Tips"),h("ul",null,x.tips.map(function(t){return h("li",null,supStr(t,m))}))));
   try{var nt=lsNotes(m,p);if(nt&&[].concat(nt).length)box.appendChild(h("div",{class:"gsmb"},nt))}catch(e){}
   return box.children.length?h("details",{class:"gsmore"},h("summary",null,tx("Want more? Portuguese, short forms and tips (optional)","Quer mais? Português, formas curtas e dicas (opcional)")),box):null}
-function gsFor(m,p){var b=GSL[m.base?m.base.id:m.id]||GSL[m.id];return b&&p&&b[p.t]||null}
+function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
 function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" aria-label="Timeline: what really happened and the imagined past">',y=160;
   s+='<line x1="24" y1="'+y+'" x2="600" y2="'+y+'" class="gsax" stroke-width="3"/><path d="M612 '+y+'l-14-7v14z" class="gsaxf"/>';
   s+='<line x1="'+T.now+'" y1="40" x2="'+T.now+'" y2="178" class="gsnow" stroke-width="3" stroke-dasharray="7 6"/><text x="'+T.now+'" y="200" text-anchor="middle" class="gsnowt">NOW</text><text x="26" y="226" class="gsmut">PAST</text>';
@@ -21835,7 +21835,7 @@ function gsTlV(D){return '<div class="gsv" role="img" aria-label="Timeline: what
 var GSLEG='<div class="gsleg"><span><i class="gsdot"></i>What really happened</span><span><i class="gsdot im"></i>The imagined past (it did not happen)</span></div>';
 function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width:600px)").matches,j=LS.i,
   N=["Story","Rule","Mistake","Check"],
-  S1='<span class="gsttl">1 · The story</span><p class="gsbig">'+D.story+'</p>'+(narrow?gsTlV(D):gsTlH(D.tl))+GSLEG,
+  S1='<span class="gsttl">1 · The story</span><p class="gsbig">'+D.story+'</p>'+(D.tl?(narrow&&D.vrows?gsTlV(D):gsTlH(D.tl))+GSLEG:(D.vis||"")),
   S2='<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+D.ex.map(function(e){return '<p class="gsbig gsex">'+e+'</p>'}).join('')+(D.pt&&m.lv!=="C1"?'<p class="gspt" lang="pt">🇧🇷 '+D.pt+'</p>':''),
   S3='<span class="gsttl">3 · The mistake</span><div class="gscmp"><div class="no">✗ <s>'+D.bad[0]+'</s></div><div class="yes">✓ '+D.bad[1]+'</div></div><p class="gsbig">'+D.tip+'</p>',
   S4='<span class="gsttl">4 · Check</span><div class="gsq"></div>';
@@ -21865,7 +21865,7 @@ function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width
   b.appendChild(h("div",{class:"gswrap"},chips,h("div",{class:"gsstage"},deck,pv,nx),cnt,gsMore(m,s.p)));upd()}
 (function(){
   var S0=lsSteps;lsSteps=function(m){var st=S0.apply(this,arguments),has=false;
-    st.forEach(function(s){if(s.k==="gr"&&gsFor(m,s.p)){s.k="gs";s.gs=gsFor(m,s.p);has=true}});
+    st.forEach(function(s){if((s.k==="gr"||s.k==="nu")&&gsFor(m,s.p)){s.k="gs";s.gs=gsFor(m,s.p);has=true}});
     return has?st.filter(function(s){return !(s.k==="q"&&s.n==="Grammar check")}):st};
   var N0=lsNeed;lsNeed=function(j){var s=LS.steps[j];if(s&&s.k==="gs")return !LS.done[j];return N0.apply(this,arguments)};
   LSKIND.gs=["Grammar","Gramática"];
