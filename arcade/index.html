@@ -1497,12 +1497,11 @@ button.lystep{cursor:pointer}button.lystep:hover{border-color:var(--glow,#ffd166
 #app.uxm .lsn-conv .uxcbody{grid-template-columns:minmax(0,1fr)}
 /* LUISA-FB9: conversa da aula em partes (botão Next lines) */
 #app.uxm .lsn-conv .uxb[hidden]{display:none}
-#app.uxm .lsn-conv .uxb.lsn-in{animation:lsnIn .35s ease-out both}
-@keyframes lsnIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#app.uxm .lsn-conv .uxb.lsn-in{animation:none}}
-.lsn-more{justify-self:center;display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--label,inherit);padding:10px 18px;border-radius:999px;cursor:pointer;color:#12152e;background:var(--track,#ffd166);border:0;box-shadow:0 0 14px color-mix(in srgb,var(--track,#ffd166) 45%,transparent)}
-.lsn-more small{font:600 12px/1 var(--label,inherit);opacity:.75}
-.lsn-more:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#app.uxm .lsn-cont .uxchead{display:flex;justify-content:flex-end;flex-wrap:wrap}
+#app.uxm .lsn-cont .uxchead > :not(.uxtools){display:none}
+.lsn-earlier{justify-self:start;font:700 13px/1 var(--label,inherit);padding:7px 12px;margin-bottom:4px;border-radius:999px;cursor:pointer;color:var(--ink);background:transparent;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+.lsn-earlier[aria-expanded="true"]{border-style:solid}
+.lsn-earlier:focus-visible{outline:2px solid var(--track,#ffd166);outline-offset:2px}
 .lsn-sitp{display:grid;gap:8px}
 body.lsn-on #navrow{display:none}
 /* bolinhas: uma por tela, agrupadas por parte; transparentes, preenchidas quando vistas, a atual em destaque */
@@ -14269,8 +14268,9 @@ function sitPlayAll(items,btn){if(!sitCanTalk())return;
   if(speechSynthesis.speaking){speechSynthesis.cancel();items.forEach(function(x){x.el.classList.remove("talking")});btn.classList.remove("on");return}
   var vs=typeof voices==="function"?voices():[],v1=vs.filter(function(v){return v.name===S.voice})[0]||vs[0],v2=vs.filter(function(v){return v!==v1})[0]||v1;
   btn.classList.add("on");
+  items=items.filter(function(x){return x.el.isConnected&&!x.el.hidden});/* LUISA-FB9: na aula, toca só as falas da tela */
   items.forEach(function(x,i){var u=new SpeechSynthesisUtterance(x.text),v=x.me?v2:v1;if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=.9*(S.rate||1);
-    u.onstart=function(){if(x.el._lsShow)x.el._lsShow();items.forEach(function(y){y.el.classList.remove("talking")});x.el.classList.add("talking");x.el.scrollIntoView({block:"nearest",behavior:"smooth"})};
+    u.onstart=function(){items.forEach(function(y){y.el.classList.remove("talking")});x.el.classList.add("talking");x.el.scrollIntoView({block:"nearest",behavior:"smooth"})};
     u.onend=function(){x.el.classList.remove("talking");if(i===items.length-1)btn.classList.remove("on")};speechSynthesis.speak(u)})}
 /* UX-10: página do módulo compacta (topo, ajuda PT como chip, 4 cards iguais embaixo) */
 function uxModule(m){var a=document.getElementById("app");if(!a)return;a.classList.add("uxm");
@@ -16180,8 +16180,7 @@ function lsTgt(s){var out=[],re=/\*\*([^*]+)\*\*/g,last=0,mm;s=String(s);while((
 function lsPlain(s){return String(s).replace(/\*\*/g,"")}
 function lsSteps(m){if(m.l2)return lsSteps2(m);var D=INPUT2[m.id],G=GR[m.id],st=[];
   st.push({k:"sit",n:"The situation",g:"conv"});
-  st.push({k:"conv",n:"The conversation",g:"conv"});
-  (D.convQs||[]).forEach(function(q){st.push({k:"q",n:"Check · conversation",q:q,g:"conv"})});
+  lsConvSteps(D,st);
   if(D.text){st.push({k:"text",n:"Read more",g:"text"});(D.textQs||[]).forEach(function(q){st.push({k:"q",n:"Check · read more",q:q,g:"text"})})}
   if(G&&D.grQ){var gp=G.pts.slice(0,D.grN||3),qc=G.qc||[];gp.forEach(function(p,i){st.push({k:"gr",n:"Grammar · "+p.t,p:p,g:"gram"});
       var j=i;if(((i+1)%D.grQ===0||i===gp.length-1)&&qc[j])st.push({k:"q",n:"Grammar check",q:[qc[j][0],qc[j][1],"grammar",qc[j][2]||""],g:"gram"})})}
@@ -16191,8 +16190,8 @@ function lsSteps(m){if(m.l2)return lsSteps2(m);var D=INPUT2[m.id],G=GR[m.id],st=
   if((EXP[m.id]||[]).length)st.push({k:"exp",n:"New expressions (optional)",g:"prac"});
   st.push({k:"end",n:"Done!",g:"prac"});return st}
 function lsMem(id){if(!S.lsn)S.lsn={};return S.lsn[id]||(S.lsn[id]={i:0,max:0,ans:{},done:{},ok:0,tot:0})}
-function lsSave(){if(!LS)return;var r=lsMem(lsK(LS.m));r.i=LS.i;r.max=LS.max;r.ans=LS.ans;r.done=LS.done;r.ok=LS.ok;r.tot=LS.tot;if(LS.steps[LS.i].k==="end"){r.fin=true;if(!r.finDay)r.finDay=today()}save()}
-function lesson(m,again){var K=lsK(m),r=lsMem(K);if(again||r.fin){r=S.lsn[K]={i:0,max:0,ans:{},done:{},ok:0,tot:0}}
+function lsSave(){if(!LS)return;var r=lsMem(lsK(LS.m));r.sv=2;r.i=LS.i;r.max=LS.max;r.ans=LS.ans;r.done=LS.done;r.ok=LS.ok;r.tot=LS.tot;if(LS.steps[LS.i].k==="end"){r.fin=true;if(!r.finDay)r.finDay=today()}save()}
+function lesson(m,again){var K=lsK(m),r=lsMem(K);if(again||r.fin||(r.max&&r.sv!==2)){r=S.lsn[K]={i:0,max:0,ans:{},done:{},ok:0,tot:0}}
   LS={m:m,steps:lsSteps(m),i:Math.min(r.i||0,999),max:r.max||0,ok:r.ok||0,tot:r.tot||0,coins0:S.coins,done:r.done||{},ans:r.ans||{}};
   if(LS.i>=LS.steps.length)LS.i=0;document.body.classList.add("lsn-on");lsShow()}
 function lsExit(){var m=LS&&(LS.m.base||LS.m);lsSave();LS=null;document.body.classList.remove("lsn-on");try{speechSynthesis.cancel()}catch(e){}if(m)modulePage(m)}
@@ -16210,7 +16209,7 @@ function lsDots(){var box=h("nav",{class:"lsn-dots","aria-label":tx("Lesson scre
 function lsFoot(){var s=LS.steps[LS.i],need=lsNeed(LS.i),wrap=h("div",{class:"lsn-footwrap"});
   wrap.appendChild(h("div",{class:"lsn-foot"},h("button",{type:"button",class:"btn ghost",disabled:LS.i===0,onclick:function(){lsGo(LS.i-1)}},"← Back"),
     need?h("p",{class:"hint"},s.k==="act"?tx("Finish the activity to continue","Termine a atividade para continuar"):s.k==="prod"?tx("Write and check to continue","Escreva e confira para continuar"):tx("Answer to continue","Responda para continuar")):null,
-    s.k==="end"||(need&&s.k==="act")?h("span",null):s.k==="conv"&&LS.convAll&&!LS.done[LS.i]?h("button",{type:"button",class:"btn ghost",onclick:function(){LS.convAll()}},"Show all lines ↓"):h("button",{type:"button",class:"btn",disabled:need,onclick:function(){lsGo(LS.i+1)}},"Next →")));
+    s.k==="end"||(need&&s.k==="act")?h("span",null):h("button",{type:"button",class:"btn",disabled:need,onclick:function(){lsGo(LS.i+1)}},"Next →")));
   wrap.appendChild(lsDots());return wrap}
 function lsRefresh(){var a=document.getElementById("app");if(!a||!LS)return;var t=a.querySelector(":scope > .lsn-top"),f=a.querySelector(":scope > .lsn-footwrap");if(t)t.replaceWith(lsTop());if(f)f.replaceWith(lsFoot())}
 function lsRun(m,k){cur={m:m.id,k:k};var mm=Object.create(m);
@@ -16218,7 +16217,7 @@ function lsRun(m,k){cur={m:m.id,k:k};var mm=Object.create(m);
   else if(k==="build"){mm.build=shuffle(m.build).slice(0,5);build(mm)}
   else if(k==="match"){mm.match=shuffle(m.match).slice(0,6);match(mm)}
   else run(m,k);window.scrollTo(0,0)}
-function lsShow(){var m=LS.m,s=LS.steps[LS.i],a;LS.convAll=null;lsSave();
+function lsShow(){var m=LS.m,s=LS.steps[LS.i],a;lsSave();
   if(s.k==="act"&&!LS.done[LS.i]){LS.actStep=LS.i;lsRun(m,s.act);lsDecorate();return}
   LS.actStep=null;a=app();a.classList.add("uxm");a.appendChild(lsTop());var b=h("div",{class:"lsn-body"});a.appendChild(b);
   ({sit:lsSit,conv:lsConv,q:lsQ,text:lsText,gr:lsGr,exp:lsExp,nu:lsNu,prod:lsProd,end:m.l2?lsEnd2:lsEnd,act:lsActDone})[s.k](m,s,b);
@@ -16235,19 +16234,36 @@ function lsSit(m,s,b){var D=m.l2?lsD(m):INPUT2[m.id];
   b.appendChild(h("div",{class:"lsn-card glow"},PIC[m.id]?h("span",{class:"lsn-big","aria-hidden":"true"},PIC[m.id]):null,h("span",{class:"lsn-eyebrow"},"The situation"),
     h("h2",{class:"lsn-h"},m.sit.t),h("div",{class:"lsn-sitp"},String(m.sit.en).split(/(?<=[.!?])\s+(?=[A-Z])/).map(function(x){return h("p",{class:"lsn-p"},x)})),supMode(m)!=="en"&&m.sit.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+m.sit.pt):null,
     h("p",{class:"lsn-pt"},tx("You will talk to "+D.name+" ("+D.who.replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase()})+"). Read and listen first.","Você vai conversar com "+D.name+" ("+D.who.replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase()})+"). Primeiro leia e ouça."))))}
-function lsConv(m,s,b){var c=sitRead(m);var q=c.querySelector(".sitq");if(q)q.remove();c.classList.add("lsn-conv");b.appendChild(c);
-  /* LUISA-FB9: a conversa aparece em partes de 3 falas; "Next lines" revela as próximas; quem já viu tudo (ou já passou desta tela) vê tudo */
-  var j=LS.i,list=c.querySelector(".uxchat"),rows=list?[].slice.call(list.querySelectorAll(":scope > .uxb")):[],N=rows.length,STEP=3;
-  if(LS.done[j]||LS.max>j||N<=STEP+1){LS.done[j]=true;return}
-  var shown=0,more=h("button",{type:"button",class:"lsn-more"});
-  function showTo(n,scroll){n=Math.min(N,Math.max(n,shown));if(N-n<=1)n=N;var first=null;
-    for(var i=shown;i<n;i++){rows[i].hidden=false;if(shown)rows[i].classList.add("lsn-in");if(!first)first=rows[i]}shown=n;
-    if(shown>=N){more.remove();LS.convAll=null;LS.done[j]=true;lsSave();lsRefresh();if(scroll){var f=document.querySelector("#app > .lsn-footwrap");if(f)f.scrollIntoView({block:"end",behavior:"smooth"})}}
-    else{more.textContent="";more.append("▶ Next lines ",h("small",null,shown+" / "+N));more.setAttribute("aria-label","Show the next lines ("+shown+" of "+N+" shown)");if(scroll)more.scrollIntoView({block:"center",behavior:"smooth"})}
-    if(scroll&&first&&first.getBoundingClientRect().top<0)first.scrollIntoView({block:"start",behavior:"smooth"})}
-  rows.forEach(function(r,i){r.hidden=true;r._lsShow=function(){if(i>=shown)showTo(Math.ceil((i+1)/STEP)*STEP,false)}});
-  more.onclick=function(){showTo(shown+STEP,true)};list.parentNode.insertBefore(more,list.nextSibling);
-  LS.convAll=function(){showTo(N,true)};showTo(STEP,false)}
+function lsConv(m,s,b){var c=sitRead(m),x=c.querySelector(".sitq");if(x)x.remove();c.classList.add("lsn-conv");
+  /* LUISA-FB9 (30/11): cada tela mostra só um pedaço da conversa (s.a até s.b); as falas anteriores ficam em "Earlier lines" */
+  if(s.a!=null){var list=c.querySelector(".uxchat"),rows=list?[].slice.call(list.querySelectorAll(":scope > .uxb")):[];
+    rows.forEach(function(r,i){if(i>=s.b)r.remove();else if(i<s.a)r.hidden=true});
+    if(s.a>0){c.classList.add("lsn-cont");var old=rows.slice(0,s.a),tg=h("button",{type:"button",class:"lsn-earlier","aria-expanded":"false"},"▸ Earlier lines");
+      tg.onclick=function(){var op=tg.getAttribute("aria-expanded")!=="true";old.forEach(function(r){r.hidden=!op});tg.setAttribute("aria-expanded",op?"true":"false");tg.textContent=op?"▾ Hide earlier lines":"▸ Earlier lines"};
+      list.insertBefore(tg,list.firstChild)}}
+  b.appendChild(c)}
+/* LUISA-FB9 (30/11): conversa em pedaços, cada pergunta logo depois das falas que ela pergunta */
+var LSSTOP=" the and that this with what your you are was were have has had for from but not his her him she they them their there then than when where which who whom will would could should about into over just very really does did doing been being said says tell told text conversation thing things some more most much many also only well right yes okay because what's it's i'm don't doesn't isn't aren't can't won't didn't you're that's let's here mean means";
+function lsWords(s){return (String(s).toLowerCase().replace(/\*\*/g,"").match(/[a-z][a-z']+/g)||[]).map(function(w){return w.replace(/'s$/,"")}).filter(function(w){return w.length>=4&&LSSTOP.indexOf(" "+w+" ")<0})}
+function lsConvPlan(D){var C=D.conv||[],N=C.length,Qs=D.convQs||[],K=Qs.length,MAX=5,L=C.map(function(c){return " "+lsWords(c[1]).join(" ")+" "}),plan=[],cut=[];
+  function has(i,w){return L[i].indexOf(" "+w.slice(0,Math.max(4,w.length-2)))>=0}
+  Qs.forEach(function(q,qi){var at=-1,best=0;
+    if(q[2]!=="gist"){var low=lsPlain(q[0]).toLowerCase(),quo=(low.match(/[“"]([^”"]{6,})[”"]/)||[])[1];
+      if(quo){quo=quo.replace(/[^a-z' ]/g,"").trim();for(var i=0;i<N;i++)if(lsPlain(C[i][1]).toLowerCase().replace(/[^a-z' ]/g,"").indexOf(quo)>=0){at=i;best=9}}
+      if(at<0){var W={};lsWords(q[0]).forEach(function(w){W[w]=1});lsWords(q[1][0]).forEach(function(w){W[w]=2});
+        (String(q[3]||"").match(/[“"]([^”"]+)[”"]/g)||[]).forEach(function(x){lsWords(x).forEach(function(w){if(!W[w])W[w]=1})});
+        for(var i=0;i<N;i++){var sc=0;Object.keys(W).forEach(function(w){if(!has(i,w))return;var df=0;for(var k=0;k<N;k++)if(has(k,w))df++;sc+=W[w]/df});if(sc>best+1e-9){best=sc;at=i}}
+        if(best<1)at=-1}}
+    if(q[2]==="gist")at=N-1;else if(at<0)at=Math.max(0,Math.round(N*(qi+1)/K)-1);
+    if(at<N-1&&C[at][0]!=="me"&&C[at+1][0]==="me")at++;
+    cut.push({q:q,end:at+1,o:qi})});
+  cut.sort(function(x,y){return x.end-y.end||x.o-y.o});
+  var a=0;function piece(to,q){var len=to-a;if(len<=0){plan.push({a:plan.length?plan[plan.length-1].a:Math.max(0,a-MAX),b:a,q:q});return}var p=Math.ceil(len/MAX),sz=Math.ceil(len/p);
+    while(to-a>sz){plan.push({a:a,b:a+sz});a+=sz}plan.push({a:a,b:to,q:q});a=to}
+  cut.forEach(function(c){piece(Math.max(c.end,a),c.q)});
+  if(a<N){piece(N,null)}
+  return plan}
+function lsConvSteps(D,st){lsConvPlan(D).forEach(function(p){st.push(p.q?{k:"q",n:"The conversation",q:p.q,a:p.a,b:p.b,g:"conv"}:{k:"conv",n:"The conversation",a:p.a,b:p.b,g:"conv"})})}
 function lsText(m,s,b){var T=INPUT2[m.id].text,pt=["A1","A2","B1","B2"].indexOf(m.lv)>=0&&T.pt?h("p",{class:"lsn-pt",lang:"pt",hidden:!(m.lv==="A1"&&S.lang==="pt")},"🇧🇷 "+T.pt):null;
   b.appendChild(h("div",{class:"lsn-card"},h("span",{class:"lsn-eyebrow"},"📖 Read more · "+T.genre),h("h2",{class:"lsn-h"},T.title),h("p",{class:"lsn-text"},lsTgt(T.body)),
     pt?h("button",{type:"button",class:"link",style:"justify-self:start",onclick:function(e){pt.hidden=!pt.hidden;e.currentTarget.textContent=pt.hidden?"🇧🇷 Ver em português":"🇬🇧 Back to English"}},pt.hidden?"🇧🇷 Ver em português":"🇬🇧 Back to English"):null,pt))}
@@ -16262,7 +16278,8 @@ function lsLook(m,s){if(s.g!=="conv"&&s.g!=="text")return null;var D=m.l2?lsD(m)
   return d}
 function lsQ(m,s,b){var q=s.q,ans=q[1][0],i=LS.i,o=q[1].slice().sort(function(x,y){return lsKey(m.id+q[0]+x)-lsKey(m.id+q[0]+y)}),given=LS.ans[i],A1=m.lv==="A1";
   var ty=LSTYPE[q[2]]||LSTYPE.grammar,opts=h("div",{class:"lsn-opts"}),fb=h("div",{"aria-live":"polite"});
-  b.appendChild(h("div",{class:"lsn-card"},h("span",{class:"lsn-type"},A1?ty[1]:ty[0]),h("p",{class:"lsn-q"},q[0]),opts,fb,lsLook(m,s)));
+  if(s.a!=null)lsConv(m,s,b);
+  b.appendChild(h("div",{class:"lsn-card"},h("span",{class:"lsn-type"},A1?ty[1]:ty[0]),h("p",{class:"lsn-q"},q[0]),opts,fb,s.a!=null?null:lsLook(m,s)));
   function show(g){var X=lsXp(q[3]);[].forEach.call(opts.children,function(x){x.disabled=true;var v=x.getAttribute("data-v");if(v===ans){x.classList.add("ok");x.textContent="✓ "+v}else if(v===g){x.classList.add("no");x.textContent="✗ "+v}});
     var good=g===ans;fb.appendChild(h("div",{class:"lsn-fb "+(good?"ok":"no")},h("b",null,good?(A1?"Certo! ":"Right! "):(A1?"Quase. ":"Not quite. ")),X[0]||(good?"":(A1?"Resposta: ":"Answer: ")+ans),X[1]?lsPtTog(X[1]):null))}
   o.forEach(function(v){opts.appendChild(h("button",{type:"button",class:"opt","data-v":v,onclick:function(){if(LS.ans[i]!=null)return;LS.ans[i]=v;LS.tot++;var good=v===ans;
@@ -17283,8 +17300,7 @@ function lessonN(m,n){var b=m.base||m;if(n===1)return lesson(b,lsFinN(b.id,1));v
 function lesson2(m){lessonN(m,2)}
 function lsSteps2(m){var D=lsD(m),st=[];
   D.warm.forEach(function(q){st.push({k:"q",n:D.warmLabel||"Do you remember?",q:q,g:"warm"})});
-  st.push({k:"sit",n:"The situation",g:"conv"});st.push({k:"conv",n:"The conversation",g:"conv"});
-  D.convQs.forEach(function(q){st.push({k:"q",n:"Check · conversation",q:q,g:"conv"})});
+  st.push({k:"sit",n:"The situation",g:"conv"});lsConvSteps(D,st);
   lsNuList(m).forEach(function(p){st.push({k:"nu",n:p.ey?p.t:(D.nuLabel||"Same grammar, new use")+(D.nu?"":" · "+p.t),p:p,g:"gram"})});
   st.push({k:"prod",n:D.prodStep||"Your turn: 3 sentences about you",g:"you"});
   D.prac.forEach(function(q){st.push({k:"q",n:D.pracLabel||"Practise",q:q,g:"prac"})});
