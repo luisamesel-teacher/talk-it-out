@@ -2225,7 +2225,7 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .lm-funB .lm-fc.k-sport{border-color:#4cc9f0;background:linear-gradient(160deg,color-mix(in srgb,#3ccf9f 22%,var(--surface)),var(--surface) 70%)}
 .lm-funB .lm-rib{background:#12152e;border:2px solid currentColor;color:#ffd166}.lm-funB .lm-fbtn{background:#12152e;color:#ffd166;border-color:#ffd166}
 .lm-fun .lm-fbtn.off{background:transparent;color:var(--ink);border-color:var(--line);font-weight:700;font-size:14px}.lm-fun .lm-fbtn.own{background:transparent;color:var(--ink);border-color:#3ccf9f}
-.lm-fc .lm-xt{padding-right:34px}
+.lm-fc .lm-xt{padding-right:34px;min-width:0;max-width:100%;box-sizing:border-box}.lm-kind{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-s{display:none}@media (max-width:600px){.lk-l{display:none}.lk-s{display:inline}}
 .lm-fun{display:grid;gap:10px;margin:6px 0 16px}.lm-fun>.hint{margin:0}
 .card.lm-bonus{max-width:640px;margin:0 auto 18px;display:grid;gap:8px;text-align:center;justify-items:center;padding:16px 18px;border:2px solid #ffd166;box-shadow:0 0 0 4px rgba(255,209,102,.18)}
 .lm-bonus h2{margin:0;font-size:clamp(24px,5vw,30px)}.lm-bonus p{margin:0}.lm-star{font-size:34px;line-height:1}
@@ -23010,7 +23010,7 @@ function lmBuy(m,after){var p=lmPrice(m);if(lmOwned(m)){go(m.id);return}if(S.coi
 /* Luisa (30/11, round 3): fun lessons look special — festive card per kind (celebrations · sports) with a ribbon icon, and one clean button: "🪙 300 · Unlock" / "🔒 400 · need 50 more" / "Open →", same size on every card */
 var LM_FUNIC={halloween:"🎃",christmas:"🎄",fifteen:"🎂","sp-football":"⚽","sp-volley":"🏐","sp-swim":"🏊","sp-basket":"🏀","sp-tennis":"🎾","sp-surf":"🏄","sp-f1":"🏎️","sp-mma":"🥊"};
 function lmFunCard(m,after){var own=lmOwned(m),p=lmPrice(m),can=S.coins>=p,sp=/^sp-/.test(m.id);
-  return h("div",{class:"lm-fc "+(sp?"k-sport":"k-party")+(own?" own":"")},h("span",{class:"lm-rib","aria-hidden":"true"},LM_FUNIC[m.id]||"🎉"),h("span",{class:"lm-xt"},lvTag(m.lv),h("span",{class:"lm-kind"},sp?"Sports":"Celebrations")),h("b",null,m.t.replace(/^Sports · /,"")),h("small",null,m.g),
+  return h("div",{class:"lm-fc "+(sp?"k-sport":"k-party")+(own?" own":"")},h("span",{class:"lm-rib","aria-hidden":"true"},LM_FUNIC[m.id]||"🎉"),h("span",{class:"lm-xt"},lvTag(m.lv),h("span",{class:"lm-kind"},sp?"Sports":h("span",null,h("span",{class:"lk-l"},"Celebrations"),h("span",{class:"lk-s"},"Party")))),h("b",null,m.t.replace(/^Sports · /,"")),h("small",null,m.g),
     own?h("button",{type:"button",class:"lm-fbtn own",onclick:function(){go(m.id)}},"Open →"):h("button",{type:"button",class:"lm-fbtn"+(can?"":" off"),"aria-label":can?"Unlock for "+p+" coins":"Locked: "+p+" coins, you need "+(p-S.coins)+" more",onclick:function(){lmBuy(m,after)}},can?"🪙 "+p+" · Unlock":"🔒 "+p+" · need "+(p-S.coins)+" more"))}
 function lmFunSection(){var box=h("section",{class:"lm-fun lm-fun"+(window.LM_FUNSTYLE||"B")},h("p",{class:"hint"},"Extra lessons just for fun. Your course lessons are always free."));
   var g=h("div",{class:"lm-grid"});function fill(){g.innerHTML="";lmFunList().forEach(function(m){g.appendChild(lmFunCard(m,fill))})}fill();box.appendChild(g);return box}
