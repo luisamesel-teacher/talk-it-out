@@ -1567,6 +1567,14 @@ button.lystep{cursor:pointer}button.lystep:hover{border-color:var(--glow,#ffd166
 .lsn-earlier[aria-expanded="true"]{border-style:solid}
 .lsn-earlier:focus-visible{outline:2px solid var(--track,#ffd166);outline-offset:2px}
 .lsn-sitp{display:grid;gap:8px}
+/* LUISA-LAY (30/11): cartão "The situation" — título + emojis na mesma linha, inglês justificado, português secundário no fim */
+.lsn-sit .lsn-sithd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.lsn-sit .lsn-sitti{display:grid;gap:8px;min-width:0;flex:1}
+.lsn-sit .lsn-big{flex:none;white-space:nowrap;font-size:clamp(30px,4.2vw,46px);margin-top:-2px}
+.lsn-sit .lsn-sitp p{text-align:justify;hyphens:auto}
+.lsn-sit .lsn-sitgo{font-weight:700}
+.lsn-sit .lsn-sitpt{padding-top:10px;border-top:1px dashed var(--line);text-align:justify;hyphens:auto}
+@media (max-width:600px){.lsn-sit .lsn-sithd{gap:10px}.lsn-sit .lsn-big{font-size:26px;margin-top:0}.lsn-sit .lsn-sitp p,.lsn-sit .lsn-sitpt{text-align:left;hyphens:manual}}
 body.lsn-on #navrow{display:none}
 /* bolinhas: uma por tela, agrupadas por parte; transparentes, preenchidas quando vistas, a atual em destaque */
 .lsn-dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px}
@@ -16488,10 +16496,13 @@ new MutationObserver(function(){if(LS&&LS.actStep!=null){var a=document.getEleme
 function lsActDone(m,s,b){b.appendChild(h("div",{class:"lsn-card",style:"text-align:center"},h("span",{class:"lsn-big","aria-hidden":"true"},"✅"),h("h2",{class:"lsn-h"},s.n.replace("Practise · ","")),
   h("p",{class:"lsn-pt"},tx("Done! You can play it again or go on.","Feito! Você pode jogar de novo ou seguir.")),
   h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn ghost",onclick:function(){LS.actStep=LS.i;lsRun(m,s.act);lsDecorate()}},tx("Play again","Jogar de novo")))))}
-function lsSit(m,s,b){var D=m.l2?lsD(m):INPUT2[m.id];
-  b.appendChild(h("div",{class:"lsn-card glow"},PIC[m.id]?h("span",{class:"lsn-big","aria-hidden":"true"},PIC[m.id]):null,h("span",{class:"lsn-eyebrow"},"The situation"),
-    h("h2",{class:"lsn-h"},m.sit.t),h("div",{class:"lsn-sitp"},String(m.sit.en).split(/(?<=[.!?])\s+(?=[A-Z])/).map(function(x){return h("p",{class:"lsn-p"},x)})),supMode(m)!=="en"&&m.sit.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+m.sit.pt):(m.sit.pt&&m.lv!=="C1"?h("p",{class:"lsn-pt"},lsPtTog(m.sit.pt)):null),
-    h("p",{class:"lsn-pt"},tx("You will talk to "+D.name+" ("+D.who.replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase()})+"). Read and listen first.","Você vai conversar com "+D.name+" ("+D.who.replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase()})+"). Primeiro leia e ouça."))))}
+function lsSit(m,s,b){var D=m.l2?lsD(m):INPUT2[m.id],who=D.who.replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase()});
+  /* LUISA-LAY (30/11): título no alto com os emojis à direita na mesma linha, "The situation" logo abaixo do título, bloco em inglês (texto + com quem você vai falar) e o português por último, discreto */
+  var pt=m.sit.pt?m.sit.pt+(S.lang==="pt"?" Você vai conversar com "+D.name+" ("+who+"). Primeiro leia e ouça.":""):null;
+  b.appendChild(h("div",{class:"lsn-card glow lsn-sit"},
+    h("div",{class:"lsn-sithd"},h("div",{class:"lsn-sitti"},h("h2",{class:"lsn-h"},m.sit.t),h("span",{class:"lsn-eyebrow"},"The situation")),PIC[m.id]?h("span",{class:"lsn-big","aria-hidden":"true"},PIC[m.id]):null),
+    h("div",{class:"lsn-sitp"},String(m.sit.en).split(/(?<=[.!?])\s+(?=[A-Z])/).map(function(x){return h("p",{class:"lsn-p"},x)}).concat(h("p",{class:"lsn-p lsn-sitgo"},"You will talk to "+D.name+" ("+who+"). Read and listen first."))),
+    pt&&supMode(m)!=="en"?h("p",{class:"lsn-pt lsn-sitpt",lang:"pt"},"🇧🇷 "+pt):(pt&&m.lv!=="C1"?h("p",{class:"lsn-pt lsn-sitpt"},lsPtTog(pt)):null)))}
 function lsConv(m,s,b){var c=sitRead(m),x=c.querySelector(".sitq");if(x)x.remove();c.classList.add("lsn-conv");
   /* LUISA-FB9 (30/11): cada tela mostra só um pedaço da conversa (s.a até s.b); as falas anteriores ficam em "Earlier lines" */
   if(s.a!=null){var list=c.querySelector(".uxchat"),rows=list?[].slice.call(list.querySelectorAll(":scope > .uxb")):[];
