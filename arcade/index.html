@@ -193,6 +193,7 @@ body[data-page="account"] #app,body[data-page="welcome"] #app{color:#17213b}
 .card.authB .inp::placeholder{color:#7a86a8}
 .card.authB select.inp.welby{width:150px!important;justify-self:start;margin:0!important}
 .card.authB input[type=checkbox]{accent-color:#3b5bdb;width:18px;height:18px}
+.acctgk input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:0;border:2px solid #3b5bdb;border-radius:6px;background:#fff;cursor:pointer;display:inline-grid;place-content:center}.acctgk input[type=checkbox]:checked{background:#3b5bdb}.acctgk input[type=checkbox]:checked::after{content:"✓";color:#fff;font:800 15px/1 system-ui}.acctgk input[type=checkbox]:focus-visible{outline:3px solid #36d1e6;outline-offset:2px}
 .card.authB .rowend .btn{width:100%}
 .card.authB .btn:not(.ghost){background:#3b5bdb!important;color:#fff!important;border-color:#3b5bdb!important;box-shadow:none!important}
 .card.authB .btn.acctg{background:#fff!important;color:#17213b!important;border:2px solid #c3d3fb!important;box-shadow:none!important}
@@ -22670,7 +22671,7 @@ function sbPull(announce){if(!SB||!SBU)return;if(sbPulledUid===SBU.id){authDbg("
   SB.from("progress").select("data,updated_at").eq("user_id",SBU.id).maybeSingle().then(function(r){sbBusy=false;var row=r&&r.data;
     function sc(o){o=o||{};return (o.xp||0)+Object.keys(o.stars||{}).length*50+Object.keys(o.lsn||{}).length*50+Object.keys(o.cp||{}).length*100}
     if(row&&row.data&&(announce?sc(row.data)>=sc(S):(row.data._t||0)>(S._t||0))){var keep=S.theme,kOb=S.ob,kTmp=S.obTmp,kBy=S.birthYear,kPol=S.policyOk,kPv=S.policyV;for(var k in S)if(!(k in row.data))delete S[k];for(var k2 in row.data)S[k2]=row.data[k2];if(!S.theme)S.theme=keep;if(!S.ob&&kOb)S.ob=kOb;if(kTmp)S.obTmp=kTmp;if(!S.birthYear&&kBy)S.birthYear=kBy;if(!S.policyOk&&kPol){S.policyOk=kPol;S.policyV=kPv}
-      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{applyTheme()}catch(e){}bar();if(announce)obToast("☁️ Welcome back! Your progress is loaded.");var pg=document.body.getAttribute("data-page");if(pg!=="ob"&&pg!=="welcome"&&!document.body.classList.contains("lsn-on"))route()}
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{applyTheme()}catch(e){}bar();if(announce)obToast("☁️ Welcome back! Your progress is loaded.");var pg=document.body.getAttribute("data-page");if(!document.body.classList.contains("lsn-on")&&((pg!=="ob"&&pg!=="welcome")||(pg==="welcome"&&row.data.name)||(pg==="ob"&&row.data.ob)))route()}
     else{sbPush();if(announce)obToast("☁️ Signed in. Your progress is saved in your account.")}})}
 (function(){var sv=save;save=function(){S._t=Date.now();sv.apply(this,arguments);if(SB&&SBU){clearTimeout(sbT);sbT=setTimeout(sbPush,3000)}}})();
 window.addEventListener("pagehide",function(){if(SB&&SBU&&sbT){clearTimeout(sbT);sbPush()}});
