@@ -22365,11 +22365,12 @@ function sbWire(){SB.auth.onAuthStateChange(function(ev,ses){SBU=ses&&ses.user||
   SB.auth.getSession().then(function(r){SBU=r&&r.data&&r.data.session&&r.data.session.user||null;if(SBU)sbPull(false);bar()})}
 function sbClean(o){var c=JSON.parse(JSON.stringify(o||{}));delete c.obTmp;return c}
 function sbPush(){if(!SB||!SBU||sbBusy)return;S._t=S._t||Date.now();SB.from("progress").upsert({user_id:SBU.id,data:sbClean(S),updated_at:new Date().toISOString()}).then(function(r){if(r&&r.error)console.log("[sync] push",r.error.message)})}
-function sbPull(announce){if(!SB||!SBU)return;sbBusy=true;
+var sbPulledUid=null;
+function sbPull(announce){if(!SB||!SBU)return;if(sbPulledUid===SBU.id){authDbg("pull-skip");return}sbPulledUid=SBU.id;sbBusy=true;
   SB.from("progress").select("data,updated_at").eq("user_id",SBU.id).maybeSingle().then(function(r){sbBusy=false;var row=r&&r.data;
     function sc(o){o=o||{};return (o.xp||0)+Object.keys(o.stars||{}).length*50+Object.keys(o.lsn||{}).length*50+Object.keys(o.cp||{}).length*100}
-    if(row&&row.data&&(announce?sc(row.data)>=sc(S):(row.data._t||0)>(S._t||0))){var keep=S.theme;for(var k in S)if(!(k in row.data))delete S[k];for(var k2 in row.data)S[k2]=row.data[k2];if(!S.theme)S.theme=keep;
-      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{applyTheme()}catch(e){}bar();if(announce)obToast("☁️ Welcome back! Your progress is loaded.");route()}
+    if(row&&row.data&&(announce?sc(row.data)>=sc(S):(row.data._t||0)>(S._t||0))){var keep=S.theme,kOb=S.ob,kTmp=S.obTmp,kBy=S.birthYear,kPol=S.policyOk,kPv=S.policyV;for(var k in S)if(!(k in row.data))delete S[k];for(var k2 in row.data)S[k2]=row.data[k2];if(!S.theme)S.theme=keep;if(!S.ob&&kOb)S.ob=kOb;if(kTmp)S.obTmp=kTmp;if(!S.birthYear&&kBy)S.birthYear=kBy;if(!S.policyOk&&kPol){S.policyOk=kPol;S.policyV=kPv}
+      try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{applyTheme()}catch(e){}bar();if(announce)obToast("☁️ Welcome back! Your progress is loaded.");var pg=document.body.getAttribute("data-page");if(pg!=="ob"&&pg!=="welcome"&&!document.body.classList.contains("lsn-on"))route()}
     else{sbPush();if(announce)obToast("☁️ Signed in. Your progress is saved in your account.")}})}
 (function(){var sv=save;save=function(){S._t=Date.now();sv.apply(this,arguments);if(SB&&SBU){clearTimeout(sbT);sbT=setTimeout(sbPush,3000)}}})();
 window.addEventListener("pagehide",function(){if(SB&&SBU&&sbT){clearTimeout(sbT);sbPush()}});
