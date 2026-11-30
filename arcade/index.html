@@ -21603,6 +21603,15 @@ function adminOne(s){var a=app();cur={k:"admin"};document.body.setAttribute("dat
   a.appendChild(h("section",{class:"card adcard"},h("h3",null,"❌ Recent mistakes ("+s.errN+") · most in: "+(s.top.join(", ")||"—")),el));window.scrollTo(0,0)}
 (function(){var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];if(k==="admin"){cur=null;bar();adminPage();return}return rt.apply(this,arguments)}})();
 
+/* ---------- LOGIN GATE (30/11, Luisa): the course and the Arcade only open after signing in (control of who uses it). Special links (9º ano, ONLY_LV trip/C1 pages) stay open. ---------- */
+(function(){var GATE=!window.NINTH&&(typeof ONLY_LV==="undefined"||!ONLY_LV),ready=false;
+  function hasTok(){try{return !!localStorage.getItem("sb-uivbhwjklvevaglpiwui-auth-token")}catch(e){return false}}
+  var rt=route;route=function(){if(!GATE)return rt.apply(this,arguments);var k=location.hash.replace("#","").split("/")[0];
+    if(k==="account"||/access_token=|type=recovery|error_description=/.test(location.hash)||SBU)return rt.apply(this,arguments);
+    if(hasTok()&&!ready){var a=app();a.appendChild(h("p",{class:"hint",style:"text-align:center;margin:40px 0"},"Loading your account…"));
+      sbLoad(function(sb){if(!sb){ready=true;route();return}sb.auth.getSession().then(function(r){SBU=r&&r.data&&r.data.session&&r.data.session.user||null;ready=true;route()},function(){ready=true;route()})});return}
+    cur=null;bar();acctPage(S.name?"in":"up")}})();
+
 function start(d){
   load(d);
   try{ordPrereq()}catch(e){} try{ordSpiral()}catch(e){}
