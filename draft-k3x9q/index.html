@@ -2181,6 +2181,13 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .lm-row.locked{opacity:.72;cursor:default}.lm-row.locked .lm-n{background:transparent;font-size:15px}
 .lm-pill{font:800 13px var(--body,system-ui);padding:4px 10px;border-radius:999px;background:#ffd166;color:#12152e;white-space:nowrap}
 .lm-lv{border:2px solid var(--line);border-radius:12px;padding:0 10px}.lm-lv summary{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;cursor:pointer;font-size:15px}.lm-lv summary small{color:var(--muted)}.lm-lv .lm-rows{padding:0 0 10px}
+.card.lm-qr{display:grid;gap:8px;padding:10px 14px;border:2px dashed #4cc9f0;text-align:left;justify-items:stretch;margin:0}
+.lm-qri{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.lm-qri .lm-qrt{display:grid;gap:0;flex:1 1 220px}.lm-qri .lm-qrt b{font-size:17px}.lm-qri .lm-qrt small{color:var(--muted);font-size:14px}.lm-qri .btn{min-height:42px;padding:6px 16px;font-size:15px}
+.lm-qrh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.lm-qrh b{font-size:17px}.lm-qrh small{color:var(--muted)}
+.lm-qrb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.lm-qrq{margin:0;font-size:18px;font-weight:700;line-height:1.35}
+.lm-qro{display:grid;gap:6px}.lm-qro .opt{text-align:left;font-size:16px;padding:9px 14px;min-height:44px}
+.lm-qro .opt.ok{background:#3ccf9f!important;color:#06261b!important;border-color:#3ccf9f!important}.lm-qro .opt.bad{opacity:.55;text-decoration:line-through}
+.lm-qrfb{margin:0;min-height:1.2em;font-weight:700}
 .lm-lbtop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .inp.lm-q{width:100%;box-sizing:border-box;margin:0 0 8px}
 .lm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -23012,6 +23019,32 @@ function lmBonus(m){var a=document.getElementById("app");if(!a)return;var O=lmBo
   a.insertBefore(box,a.firstChild);window.scrollTo(0,0)}
 (function(){var fz=finish;finish=function(m,k,pct){var was=k==="cp"&&m&&passed(m),sk=k==="cp"&&m&&S.obSkip===m.id;var r=fz.apply(this,arguments);
   try{if(k==="cp"&&lmOn()&&!was&&!sk&&passed(m))lmBonus(m)}catch(e){console.error(e)}return r}})();
+/* ---- Quick review (once a day, optional) ---- */
+function lmQRItems(){var out=[],ex=[],er=[],gr=[];
+  var pool=[];Object.keys(EXP).forEach(function(id){exList(id).forEach(function(x){pool.push(x)})});
+  shuffle(dueList()).slice(0,2).forEach(function(e){var x=exFind(e);if(!x)return;var ds=shuffle(pool.filter(function(y){return y.m!==x.m&&y.k===x.k})).slice(0,2).map(function(y){return y.m});if(ds.length<2)return;
+    ex.push({kind:"exp",tag:"🗣️ Expression",q:"What does “"+x.e+"” mean?",ans:x.m,opts:shuffle([x.m].concat(ds)),e:x.e})});
+  (S.err||[]).filter(function(e){return e.q&&e.right&&e.got&&e.right!==e.got&&String(e.right).length<60&&String(e.got).length<60}).slice(0,2).forEach(function(e){er.push({kind:"err",tag:"📓 Your mistake",q:e.q,ans:e.right,opts:shuffle([e.right,e.got])})});
+  var L=S.lsn||{},last=null,ld=-1;Object.keys(L).forEach(function(k){if(L[k]&&L[k].fin){var d=L[k].finDay||0;if(d>=ld){ld=d;last=k.split("#")[0]}}});
+  if(last&&BK[last]&&BK[last].g)shuffle(BK[last].g.slice()).slice(0,2).forEach(function(s){var it=bkItem(s);gr.push({kind:"gr",tag:"✏️ Grammar · "+((mod(last)||{}).t||""),q:it.q,ans:it.ans,opts:it.opts})});
+  while(ex.length||er.length||gr.length){if(gr.length)out.push(gr.shift());if(ex.length)out.push(ex.shift());if(er.length)out.push(er.shift())}
+  return out.slice(0,5)}
+function lmQR(){if(!lmOn()||!lmB())return null;var R=S.qr||{};if(R.d===today())return null;var Q=lmQRItems();if(Q.length<3)return null;
+  var box=h("section",{class:"card lm-qr","aria-label":"Quick review"});
+  function intro(){box.innerHTML="";box.appendChild(h("div",{class:"lm-qri"},h("span",{class:"lm-qrt"},h("b",null,"🔁 Quick review · 2 min"),h("small",null,Q.length+" quick questions from what you studied. Optional.")),
+    h("button",{type:"button",class:"btn ghost lm-qrgo",onclick:function(){i=0;ok=0;ask()}},"Start"),h("button",{type:"button",class:"link",onclick:function(){S.qr={d:today(),s:"skip"};save();box.remove()}},"Not today")))}
+  var i=0,ok=0;
+  function ask(){var it=Q[i];box.innerHTML="";var fb=h("p",{class:"lm-qrfb","aria-live":"polite"}),opts=h("div",{class:"lm-qro"}),nx=h("button",{type:"button",class:"btn ghost",hidden:true,onclick:function(){i++;if(i<Q.length)ask();else end()}},i<Q.length-1?"Next →":"Finish");
+    box.appendChild(h("div",{class:"lm-qrh"},h("small",null,it.tag+" · "+(i+1)+" / "+Q.length),h("button",{type:"button",class:"link",onclick:function(){S.qr={d:today(),s:"skip"};save();box.remove()}},"✕ Close")));
+    box.appendChild(h("p",{class:"lm-qrq"},it.q));if(it.kind==="err")box.appendChild(h("small",{class:"hint"},"Which one is right?"));
+    it.opts.forEach(function(o){opts.appendChild(h("button",{type:"button",class:"opt",onclick:function(ev){if(!nx.hidden)return;var right=o===it.ans;if(right)ok++;ev.currentTarget.classList.add(right?"ok":"bad");
+      [].forEach.call(opts.children,function(b){if(b.textContent===it.ans)b.classList.add("ok")});
+      if(it.kind==="exp"&&S.srs&&S.srs[it.e]){var n=(S.srs[it.e].n||0)+(right?1:0);S.srs[it.e]=right?{n:n,d:n>=4?99999999:today()+[3,7,21][n-1]}:{n:0,d:today()+1};save()}
+      fb.textContent=right?"✅ Right!":"Almost! The answer is: "+it.ans;nx.hidden=false;try{nx.focus()}catch(_){}}},o))});
+    box.appendChild(opts);box.appendChild(fb);box.appendChild(h("div",{class:"lm-qrb"},nx))}
+  function end(){S.qr={d:today(),s:"done",ok:ok,n:Q.length};S.xp=(S.xp||0)+5;S.coins+=5;save();bar();box.innerHTML="";
+    box.appendChild(h("div",{class:"lm-qrh"},h("b",null,"✅ Quick review done · "+ok+" / "+Q.length),h("small",null,"+5 🪙 · See you tomorrow!")));box.appendChild(h("div",{class:"lm-qrb"},h("button",{type:"button",class:"link",onclick:function(){box.remove()}},"Close")))}
+  intro();return box}
 
 function start(d){
   load(d);
