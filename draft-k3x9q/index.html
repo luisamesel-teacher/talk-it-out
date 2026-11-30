@@ -22302,7 +22302,7 @@ function obSkipTest(m){S.obSkip=m.id;save();checkpoint(m)}
       if(k==="ob"){obStart();return}
       if(k==="explore"){cur=null;bar();document.body.setAttribute("data-tone","");home();return}
       if(k===""||k==="home"){if(S.ob){cur=null;bar();document.body.setAttribute("data-tone","");obToday();return}
-        var any=Object.keys(S.stars||{}).length||Object.keys(S.lsn||{}).length;if(!any){cur=null;bar();obStart();return}}}
+        cur=null;bar();obStart();return}}
     return rt.apply(this,arguments)};
   var hm=home;home=function(){var r=hm.apply(this,arguments),a=document.getElementById("app");
     if(a&&!S.ob&&S.name&&!window.NINTH&&!window.ONLY_GAMES)a.insertBefore(h("section",{class:"card obnew"},h("b",null,"🆕 Get a lesson planned for you every day"),h("span",{class:"hint"},"Tell us your goal and your time. 1 minute."),h("button",{type:"button",class:"btn",onclick:function(){go("ob")}},"Set my goal →")),a.firstChild);
