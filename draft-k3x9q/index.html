@@ -22448,6 +22448,8 @@ var OBMIN=2,OBNG=6;
 function obLvOf(n,cuts){for(var i=0;i<cuts.length;i++)if(n<=cuts[i])return OBLV[i];return OBLV[cuts.length]}
 /* level from answered items: highest level with ≥2 counted answers and ≥2/3 right; else one below the lowest level tried */
 function obLvFrom(items,inclG,mn){mn=mn||2;var s={},lo=9;items.forEach(function(x){if(x.g&&!inclG)return;var o=s[x.lv]||(s[x.lv]={c:0,n:0});o.n++;if(x.ok)o.c++});
+  /* Luisa (30/11): all right at the highest level tried → one level above (the test never asked higher, so it can't cap a perfect run) */
+  for(var t=4;t>=0;t--){var ot=s[OBLV[t]];if(!ot)continue;if(t<4&&ot.n>=1&&ot.c===ot.n&&(ot.n>=mn||Object.keys(s).length>1))return OBLV[t+1];break}
   for(var i=4;i>=0;i--){var o=s[OBLV[i]];if(!o)continue;lo=i;if(o.n>=mn&&o.c*3>=o.n*2)return OBLV[i]}
   return lo<9?OBLV[Math.max(0,lo-1)]:null}
 function obSkill(items,k,mn){var x=items.filter(function(i){return i.k===k});if(!x.length)return null;
