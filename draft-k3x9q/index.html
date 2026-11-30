@@ -8270,7 +8270,7 @@ GX["b2-1"]=[{tips:["Try to remove the clause. If the sentence still makes sense,
   note:"Cujo is formal in Portuguese, but whose is very common in English, even in conversation. O que after a comma becomes , which, not what."}];
 HOOK["a2-5"]=["WHO for people, WHICH for things, WHERE for places, THAT for people or things.","Don't repeat: the boy who lives here, not the boy who HE lives here."];
 HOOK["b1-6"]=["POSITIVE sentence → NEGATIVE tag. NEGATIVE sentence → POSITIVE tag.","Learn them as blocks: ON time, BY mistake, AT first, IN the end."];
-HOOK["b2-1"]=["Extra information → COMMAS. Never THAT.","WHOSE = possession. , WHICH = the whole idea."];HOOK["a1-1"][1]="HIS = dele: John's car → his car. HER = dela: Angelica's brother → her brother.";HOOK["a1-1"][2]="People: 's (Angelica's phone). Things: OF (the name of the street).";HOOK["a1-2"][2]="ALWAYS / USUALLY / NEVER: before the verb (I always walk), after BE (I'm always late).";HOOK["a1-2"][3]="LIKE + -ING or TO: I like swimming / I like to swim. WANT + TO. Never: I like swim.";/* QA-28: Mistake notebook shows only the rule(s) about the words the student swapped */function nbHooks(hooks,e){var SW=/^(a|an|the|to|and|or|is|it|i|you|he|she|we|they|no|not|never|one|more|for|with|your|my)$/,tok=function(s){return String(s||"").toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(function(w){return w&&!SW.test(w)})};var q=String(e.q||""),g=e.got,r=e.right;if(/^“.*”$/.test(q)){g=q.slice(1,-1);q=""}var D;try{D=qwDiff(qwLow(qwSent(q,g)),qwLow(qwSent(q,r)))}catch(x){D={g:g,r:r}}var G=tok(D.g),R=tok(D.r),best=0,out=[];(hooks||[]).forEach(function(x){if(!x)return;var w=" "+tok(x).join(" ")+" ",s=0;R.forEach(function(t){if(w.indexOf(" "+t+" ")>=0)s+=3});G.forEach(function(t){if(w.indexOf(" "+t+" ")>=0)s+=2});if(s<3)return;if(s>best){best=s;out=[x]}else if(s&&s===best)out.push(x)});return out.slice(0,2)}
+HOOK["b2-1"]=["Extra information → COMMAS. Never THAT.","WHOSE = possession. , WHICH = the whole idea."];HOOK["a1-1"][1]="HIS = dele: John → his car. HER = dela: Angelica → her brother.";HOOK["a1-2"][2]="ALWAYS / USUALLY / NEVER: before the verb (I always walk), after BE (I'm always late).";HOOK["a1-2"][3]="LIKE + -ING or TO: I like swimming / I like to swim. WANT + TO. Never: I like swim.";/* QA-28: Mistake notebook shows only the rule(s) about the words the student swapped */function nbHooks(hooks,e){var SW=/^(a|an|the|to|and|or|is|it|i|you|he|she|we|they|no|not|never|one|more|for|with|your|my)$/,tok=function(s){return String(s||"").toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(function(w){return w&&!SW.test(w)})};var q=String(e.q||""),g=e.got,r=e.right;if(/^“.*”$/.test(q)){g=q.slice(1,-1);q=""}var D;try{D=qwDiff(qwLow(qwSent(q,g)),qwLow(qwSent(q,r)))}catch(x){D={g:g,r:r}}var G=tok(D.g),R=tok(D.r),best=0,out=[];(hooks||[]).forEach(function(x){if(!x)return;var w=" "+tok(x).join(" ")+" ",s=0;R.forEach(function(t){if(w.indexOf(" "+t+" ")>=0)s+=3});G.forEach(function(t){if(w.indexOf(" "+t+" ")>=0)s+=2});if(s<3)return;if(s>best){best=s;out=[x]}else if(s&&s===best)out.push(x)});return out.slice(0,2)}
 HLT["a2-5"]=[["que|who","que|that","onde|where","que|who"],["que|that","que|who","que|","que|who"]];
 HLT["b1-6"]=[["né?|isn't it?","não fala?|don't you?","ligou?|did she?","né?|shall we?"],["sem querer|by accident","de propósito|on purpose","a pé|on foot","No começo|At first"]];
 HLT["b2-1"]=[["que|who","onde|where","que|who","que|which"],["cujo|whose","cujas|whose","o que|which","o que|which"]];
@@ -12908,20 +12908,19 @@ function nbCard(e){var m=mod(e.m),f=nbFind(e),tq=f&&f.kind==="qw"?qwById(f.id):n
  function Q(id,L){var m=mod(id);if(!m)return;L.forEach(function(x){if(!m.quiz.some(function(y){return y[0]===x[0]}))m.quiz.push(x)})}
  function Z(id,L){ZAPX[id]=ZAPX[id]||[];L.forEach(function(x){if(ZAPX[id].indexOf(x)<0)ZAPX[id].push(x)})}
  function BX(id,L){if(!BK[id])return;var bx=BK[id].x=BK[id].x||[];L.forEach(function(x){if(bx.indexOf(x)<0)bx.push(x)})}
- /* 1 · 's × of (A1, family) */
- GP("a1-1",{t:"Whose is it? 's or of",use:"To say who something belongs to, add 's to the person: my father's car, Ana's brother. Plural nouns with -s take only the apostrophe: my parents' house. Use of for things and parts: the end of the film.",
-  pt:"Para dizer de quem é, ponha 's depois da pessoa: o carro do meu pai = my father's car (✗ the car of my father). Plural terminado em -s leva só o apóstrofo: my parents' house (a casa dos meus pais). O of fica para coisas e partes: the end of the film (o fim do filme).",
-  form:[["person + 's","my father's car · Ana's brother · my mother's birthday"],["plural + '","my parents' house · the students' books"],["irregular plural + 's","the children's room · women's football"],["thing + of","the end of the film · the top of the page · the name of the street"]],
-  ex:["This is my sister's phone.","We have lunch at my grandparents' house on Sundays."],bad:["The car of my father is blue.","My father's car is blue."]},
-  {hook:"PERSON + 'S: my father's car. THING + OF: the end of the film.",kw:"'s,of,whose",
-   uses:[["**Person + 's** = who it belongs to.",["This is **my father's** car.","**Ana's** brother is a doctor."]],["**Parents' / students'**: plural with -s → only the apostrophe.",["We're at **my parents'** house."]],["**Of** for things and parts.",["the **end of** the film","the **name of** the street"]]],
-   gx:{tips:["Person + 's: my mother's birthday.","Plural with -s → only ': my parents' house.","Things and parts → of: the end of the film."],tl:[["o carro do meu pai","my father's car"],["a casa dos meus pais","my parents' house"],["o fim do filme","the end of the film"]],note:"Portuguese uses de for everything (o carro do meu pai, o fim do filme). English uses 's for people and of for things."},
-   hlt:["do meu pai|my father's","dos meus pais|my parents'","fim do|end of"]});
- Q("a1-1",[["Choose the correct sentence.",["This is my father's car.","This is the car of my father.","This is my father car."],"Person + 's: my father's car."],["We have lunch at my ___ house. (my mother and my father)",["parents'","parent's","parents"],"Two parents → parents' (plural + apostrophe)."]]);
- Z("a1-1",["The car of my father is blue.|My father's car is blue.","Today is the birthday of my mother.|Today is my mother's birthday."]);
- Z("a1-2",["On Sundays I have lunch at the house of my grandmother.|On Sundays I have lunch at my grandmother's house."]);
- Z("a2-1",["We stayed at the apartment of my friend.|We stayed at my friend's apartment."]);
- BX("a2-5",["I have two sisters. Which is correct?|This is my sisters' room.|This is my sister's room.|This is the room of my sisters."]);
+ /* 1 · 's × of → LUISA-POSS (30/11): left A1 and merged with possessive pronouns (mine, yours…) in a2-6 Lesson 4 (Whose is it? After the party) */
+ GP("a2-6",{t:"Whose is it? Possessive pronouns and 's",use:"Ask whose to find the owner: Whose jacket is this? Answer with a person + 's (my sister's, Paula's) or with mine, yours, his, hers, ours, theirs when the thing is clear. Plural nouns with -s take only the apostrophe: my parents' house. Use of for things and parts: the end of the film.",
+  pt:"De quem é? = Whose is it? Para dizer de quem é, ponha 's depois da pessoa: a jaqueta da minha irmã = my sister's jacket (✗ the jacket of my sister). Plural terminado em -s leva só o apóstrofo: my parents' house (a casa dos meus pais). Para não repetir a coisa, use mine, yours, his, hers, ours, theirs: É meu = It's mine (✗ It's my). Hers, yours, ours e theirs não têm apóstrofo. O of fica para coisas e partes: the end of the film (o fim do filme).",
+  form:[["Whose…?","Whose jacket is this? · Whose shoes are these?"],["person + 's","my sister's jacket · Paula's scarf · It's my brother's."],["plural + '","my parents' house · my neighbours' umbrellas"],["no noun → mine…","my → mine · your → yours · his → his · her → hers · our → ours · their → theirs"],["thing + of","the end of the film · the top of the page"]],
+  ex:["Whose jacket is this? — It's mine.","These aren't my shoes. They're my brother's."],bad:["The jacket of my sister is blue.","My sister's jacket is blue."]},
+  {hook:"PERSON + 'S: my sister's jacket. NO NOUN → mine, yours, hers, theirs.",kw:"'s,of,whose,mine,yours,hers,ours,theirs",
+   uses:[["**Whose…?** asks who the owner is.",["**Whose** jacket is this?","**Whose** shoes are these?"]],["**Person + 's** = who it belongs to.",["It's **my sister's** jacket.","The umbrellas are **my neighbours'**."]],["**Mine, yours, hers…** replace my / your / her + noun.",["The blue jacket? It's **mine**.","The red hat is **hers**, not **yours**."]],["**Of** for things and parts.",["the **end of** the film","the **name of** the street"]]],
+   gx:{tips:["Person + 's: my sister's jacket.","Plural with -s → only ': my parents' house.","No noun after it → mine, yours, hers: It's mine (not It's my).","Hers, yours, ours, theirs never take an apostrophe."],tl:[["a jaqueta da minha irmã","my sister's jacket"],["a casa dos meus pais","my parents' house"],["É meu.","It's mine."],["É dela.","It's hers."],["o fim do filme","the end of the film"]],note:"Portuguese uses de for everything (a jaqueta da minha irmã, o fim do filme). English uses 's for people and of for things. And it's mine replaces é meu: never it's my."},
+   hlt:["da minha irmã|my sister's","dos meus pais|my parents'","É meu|mine","É dela|hers","fim do|end of"]});
+ if(GR["a2-6"]&&GR["a2-6"].qc&&!GR["a2-6"].qc.some(function(q){return /^Whose scarf/.test(q[0])}))GR["a2-6"].qc.push(["Whose scarf is this? — It's ___. (Paula's)",["hers","her","her's"]],["Choose the correct sentence.",["This is my father's car.","This is the car of my father.","This is my father car."]]);
+ Q("a2-6",[["Choose the correct sentence.",["This is my father's car.","This is the car of my father.","This is my father car."],"Person + 's: my father's car."],["We have lunch at my ___ house. (my mother and my father)",["parents'","parent's","parents"],"Two parents → parents' (plural + apostrophe)."],["Whose jacket is this? — It's ___.",["mine","my","me"],"No noun after it → mine."],["Is this your sister's hat? — Yes, it's ___.",["hers","her","her's"],"She → hers (no apostrophe)."]]);
+ Z("a2-6",["The car of my father is blue.|My father's car is blue.","Today is the birthday of my mother.|Today is my mother's birthday.","On Sundays I have lunch at the house of my grandmother.|On Sundays I have lunch at my grandmother's house.","We stayed at the apartment of my friend.|We stayed at my friend's apartment.","Is this jacket your? — Yes, it's my.|Is this jacket yours? — Yes, it's mine.","This red hat is her's.|This red hat is hers."]);
+ BX("a2-6",["I have two sisters. Which is correct?|This is my sisters' room.|This is my sister's room.|This is the room of my sisters.","Whose umbrella is this? — It's ___.|mine|my|me","These aren't my shoes. They're my ___.|brother's|brother|of my brother"]);
  /* 2 · the in general and fixed phrases (A1–B1 spiral) */
  Q("a1-2",[["I usually go to ___ at eleven.",["bed","the bed","a bed"],"Fixed phrase, no article: go to bed, at home, go to work."]]);
  Z("a1-2",["I go to the bed at eleven.|I go to bed at eleven.","I'm at the home now.|I'm at home now.","See you in the next week!|See you next week!"]);
@@ -12941,9 +12940,10 @@ function nbCard(e){var m=mod(e.m),f=nbFind(e),tq=f&&f.kind==="qw"?qwById(f.id):n
  Z("a2-5",["The man lives next door is a pilot.|The man that lives next door is a pilot."]);
  Z("b1-4",["She said me that she was tired.|She told me (that) she was tired."]);
  QWRULES.unshift(
-  ["ofposs","g:a1-1",function(G,R){return /\bthe [a-z]+ of (my|your|his|her|our|their) [a-z]+/.test(G)&&/'/.test(R)&&!/'/.test(G)}],
+  ["ofposs","g:a2-6",function(G,R){return /\bthe [a-z]+ of (my|your|his|her|our|their) [a-z]+/.test(G)&&/'/.test(R)&&!/'/.test(G)}],
   ["fixedthe","g:a1-4",function(G,R){var rx=/\b(go to|goes to|went to|going to) the bed\b|\bat the home\b|\bin the next (week|month|year|weekend)\b/;return rx.test(G)&&!rx.test(R)}],
   ["thegenpl","g:a1-4",function(G,R){var m=G.match(/^ the (dogs|cats|people|children|kids|students|teachers|women|men|computers|phones|books|brazilians|technology|nature|music|money)\b/);return !!m&&new RegExp("^ "+m[1]+"\\b").test(R)}],
+  ["possprn","g:a2-6",function(G,R){return /\b(is|it's|are|they're) (my|your|her|our|their)\s*[.!?]?\s*$/.test(G)&&/\b(mine|yours|hers|ours|theirs)\b/.test(R)}],
   ["subjthat","g:a2-5",function(G,R){return /\b(man|woman|girl|boy|person|people|film|book|company|friend) that (lives|works|won|sings|helped|teaches|makes|plays|sells)\b/.test(R)&&/\b(man|woman|girl|boy|person|people|film|book|company|friend) (lives|works|won|sings|helped|teaches|makes|plays|sells)\b/.test(G)}]);
 })();
 
@@ -14899,7 +14899,7 @@ function betaApply(){if(!BETA_ON)return;var ok=function(m){return BETA_OK.indexO
  );
 })();
 var INPUT2={
-"a1-1":{who:"Receptionist",name:"Kate",
+"a1-1":{who:"Receptionist",name:"Kate",grN:1,l1QuizSkip:"^(my|your|his|her|its|our|their)$",
  conv:[
   ["them","Hi there! Welcome to Sunny English School. **Are you** here for the eight o'clock class?","Oi! Bem-vindo(a) à Sunny English School. Você está aqui para a aula das oito?"],
   ["me","Yes, **I am**. **It's** my first day!","Sim. É o meu primeiro dia!"],
@@ -15189,7 +15189,7 @@ var INPUT2={
   ["“Bills included” means…",["You don't pay electricity and water separately.","The bills are very expensive.","You pay the bills to Lucy every day."],"vocab","Bills included = contas inclusas no aluguel."],
   ["Who would probably NOT be happy in this flat?",["Someone who has loud parties at night.","A student who studies a lot.","Someone who likes parks."],"inference","They want someone tidy and quiet in the evenings. (Festa barulhenta não combina.)"],
   ["The flat is far from the university.",["False","True","The text doesn't say"],"tfng","The university bus stops at the door. (O ônibus para na porta.)"]]},
-"a2-6":{who:"Shop assistant",name:"Olivia",
+"a2-6":{who:"Shop assistant",name:"Olivia",grN:2,
  conv:[
   ["them","Hi! Can I help you?","Oi! Posso ajudar?"],
   ["me","Yes, please. I'm going to a party on Saturday and I have nothing to **wear**!","Sim, por favor. Vou a uma festa no sábado e não tenho nada pra vestir!"],
@@ -17148,6 +17148,55 @@ INPUT2["a2-6"].l3={who:"Shop assistant",name:"Ben",
   ["Have you got this T-shirt ___ a large?",["in","on","of"],"grammar","Size → in: in a large, in a 39."],
   ["She's wearing a ___ dress.",["beautiful long green","green long beautiful","long green beautiful"],"grammar","Opinion → size → colour. — Opinião → tamanho → cor."]],
  cans:[["I can return or exchange clothes in a shop.","Eu sei trocar ou devolver roupa numa loja."],["I can use fit, suit and try them on.","Eu sei usar fit, suit e try them on."],["I can ask for a refund or another size.","Eu sei pedir o dinheiro de volta ou outro tamanho."]]};
+/* LUISA-POSS (30/11) · a2-6 Clothes & style: Lesson 4 (Whose is it? After the party) — 's + possessive pronouns (mine, yours, hers, theirs), one topic in its own lesson; reviewed later through REVIEWM (b1-1, b1-3, b1-4) */
+INPUT2["a2-6"].l4={who:"Friend",name:"Jess",
+ sit:{t:"Whose is it? After the party",en:"Last night you had a party at your flat. This morning your friend Jess is helping you clean up, and there are clothes everywhere.",pt:"Ontem à noite você deu uma festa no seu apartamento. Hoje de manhã sua amiga Jess está ajudando a arrumar, e tem roupa por todo lado."},
+ warmDone:["Warm-up: you remembered Lessons 1, 2 and 3","Aquecimento: você relembrou as Lessons 1, 2 e 3"],
+ warm:[
+  ["In Lesson 3, why did you go back to the shop?",["The trainers were too small.","The trainers were the wrong colour.","You lost the receipt."],"recall","“They don't fit. They're too small.” — Não serviram."],
+  ["The jeans look nice. Can I try ___?",["them on","on them","it on"],"recall","try them on: the pronoun goes in the middle. — O pronome vai no meio."],
+  ["It's cold outside. ___ your coat!",["Put on","Try on","Wear on"],"recall","put on = the action of dressing. — Vestir (ação) = put on."]],
+ conv:[
+  ["them","Wow, what a party! Look at all these clothes. **Whose jacket is this**?","Nossa, que festa! Olha quantas roupas. De quem é esta jaqueta?"],
+  ["me","The blue one? **It's mine**! I took it off when I was dancing.","A azul? É minha! Tirei quando estava dançando."],
+  ["them","Ha ha! And this black scarf? **Is it yours** too?","Haha! E este cachecol preto? É seu também?"],
+  ["me","No, **it isn't mine**. I think **it's Paula's**. She was wearing it when she arrived.","Não, não é meu. Acho que é da Paula. Ela estava usando quando chegou."],
+  ["them","OK. And **whose shoes are these**? They're huge!","Tá. E de quem são estes sapatos? São enormes!"],
+  ["me","They're **my brother's**. He put on my slippers and went home in them!","São do meu irmão. Ele calçou meus chinelos e foi para casa com eles!"],
+  ["them","That's so funny! What about these two umbrellas?","Que engraçado! E esses dois guarda-chuvas?"],
+  ["me","They're **my neighbours'**. They always forget **theirs**!","São dos meus vizinhos. Eles sempre esquecem os deles!"],
+  ["them","And this lovely red hat… **Is it your sister's**?","E este chapéu vermelho lindo… É da sua irmã?"],
+  ["me","No, **hers** is green. Wait… **it's yours**, Jess! You tried it on in my room.","Não, o dela é verde. Espera… é seu, Jess! Você experimentou no meu quarto."],
+  ["them","Oh no, you're right! **It's mine**! I completely forgot.","Ah não, você tem razão! É meu! Esqueci totalmente."],
+  ["me","Ha ha! Let's send a photo to the group: “**Whose** are these? Come and get **yours**!”","Haha! Vamos mandar uma foto para o grupo: “De quem são essas coisas? Venham buscar as suas!”"]],
+ convQs:[
+  ["Where are you and Jess?",["At home, the morning after a party.","In a shop, looking at new clothes.","At the party, before the guests leave."],"gist","You're cleaning up after the party. — Vocês estão arrumando a casa depois da festa."],
+  ["Who does the black scarf belong to?",["Paula.","You.","Your sister."],"detail","“I think it's Paula's.” — É da Paula."],
+  ["Why are your brother's shoes still at your flat?",["He went home in your slippers.","They were too small for him.","He gave them to the neighbours."],"inference","“He put on my slippers and went home in them!” — Ele foi embora de chinelo."],
+  ["“They always forget theirs” means they always forget…",["their own things.","your things.","the party."],"paraphrase","theirs = their things. — theirs = as coisas deles."],
+  ["The red hat belongs to your sister.",["False","True","The text doesn't say"],"tfng","False: it's Jess's. Your sister's hat is green. — Falso: é da Jess."]],
+ nuT:"Whose is it? Possessive pronouns and 's",nuLabel:"Grammar for the task",nuEyebrow:["Grammar for the task","Gramática para a tarefa"],
+ prodStep:"Your turn: whose is it?",
+ prodTitle:["Find the owners: post in the group","Ache os donos: escreva no grupo"],
+ prodIntro:["Write 3 messages about the clothes left after the party.","Escreva 3 mensagens sobre as roupas esquecidas depois da festa."],
+ prodDone:["Real task: find the owners of the clothes","Tarefa real: achar os donos das roupas"],
+ prod:[
+  ["Ask whose something is (Whose… is this / are these?)","Pergunte de quem é algo (Whose… is this / are these?)","Whose black scarf is this?"],
+  ["Say who it belongs to with 's","Diga de quem é com 's","The blue jacket is my sister's."],
+  ["Say what is yours or not yours (mine / hers / theirs)","Diga o que é seu ou não (mine / hers / theirs)","The red hat isn't mine. I think it's hers."]],
+ need:[["\\bwhose\\b","Whose + thing: Whose scarf is this?","Whose + coisa: Whose scarf is this?"],["\\b(?!(it|that|what|there|he|she|who|where|here|let)'s\\b)[a-z]+'s\\b|[a-z]s'(\\s|[.,!?]|$)","Person + 's: It's my sister's.","Pessoa + 's: It's my sister's."],["\\b(mine|yours|his|hers|ours|theirs)\\b","mine / yours / hers / theirs: It isn't mine.","mine / yours / hers / theirs: It isn't mine."]],
+ checks:[
+  ["\\bthe (jacket|scarf|hat|coat|shoes|bag|dress|car|house|phone|umbrella|umbrellas|t-shirt|jumper|room|slippers) of (my|your|his|her|our|their|the) \\w+","For people, use 's: my sister's jacket (not the jacket of my sister).","Para pessoas, use 's: my sister's jacket (e não the jacket of my sister)."],
+  ["\\b(it's|it is|it isn't|it's not|they're|they are|they aren't|is|are) (my|your|her|our|their)\\s*([.!?,]|$)","Without a noun, use mine, yours, hers, ours, theirs: It's mine.","Sem substantivo, use mine, yours, hers, ours, theirs: It's mine (e não It's my)."],
+  ["\\b(mine|yours|hers|ours|theirs) (jacket|scarf|hat|coat|shoes|bag|dress|umbrella|slippers)\\b","Before a noun, use my / your / her: my jacket. Without a noun: it's mine.","Antes do substantivo: my jacket. Sem substantivo: it's mine."],
+  ["\\b(her's|your's|their's|our's)\\b","No apostrophe in hers, yours, theirs, ours.","Sem apóstrofo: hers, yours, theirs, ours."]],
+ prac:[
+  ["Whose bag is this? — It's ___.",["mine","my","me"],"grammar","No noun after it → mine. — Sem substantivo → mine."],
+  ["Choose the correct sentence.",["This is my sister's jacket.","This is the jacket of my sister.","This is my sister jacket."],"grammar","Person + 's: my sister's jacket. — Pessoa + 's."],
+  ["The umbrellas are my ___. (two neighbours)",["neighbours'","neighbour's","neighbours"],"grammar","Plural with -s → only the apostrophe: neighbours'. — Plural com -s → só o apóstrofo."],
+  ["Is this Jess's hat? — Yes, it's ___.",["hers","her","her's"],"grammar","A woman, no noun → hers. No apostrophe! — Sem apóstrofo."],
+  ["___ shoes are these?",["Whose","Who's","Who"],"grammar","Whose = de quem. Who's = who is."]],
+ cans:[["I can ask and say who things belong to: Whose jacket is this? — It's mine.","Eu sei perguntar e dizer de quem são as coisas: Whose jacket is this? — It's mine."],["I can use 's for people: my sister's hat, my parents' house.","Eu sei usar 's para pessoas: my sister's hat, my parents' house."],["I can use mine, yours, his, hers, ours and theirs.","Eu sei usar mine, yours, his, hers, ours e theirs."]]};
 /* ALU-a2-5-02 (29/11, equipe de apoio) · a2-5 People & places: Lesson 4 (Who's who?) — descrever a aparência de pessoas com who / with / wearing */
 INPUT2["a2-5"].l4={who:"Friend",name:"Lucy",
  sit:{t:"Who's who? At the station",en:"Lucy can't go to the station, so you are meeting Megan, her new flatmate. You have never seen Megan before. Lucy describes her on the phone.",pt:"A Lucy não pode ir à estação, então você vai buscar a Megan, a nova colega de apartamento dela. Você nunca viu a Megan. A Lucy descreve a Megan pelo telefone."},
@@ -17273,25 +17322,33 @@ INPUT2["a1-1"].l3={who:"Teacher",name:"Mr Lee",
   ["me","**It's** ana.souza@mail.com.","É ana.souza@mail.com."],
   ["them","Sorry, can you repeat that, please?","Desculpe, pode repetir, por favor?"],
   ["me","Ana dot Souza at mail dot com.","Ana ponto Souza arroba mail ponto com."],
-  ["them","Perfect. Oh, and please write a hello in our class group chat!","Perfeito. Ah, e por favor escreva um oi no grupo da turma!"],
+  ["them","Perfect. And this card is for Tom, **your** classmate. Do you know **his** email?","Perfeito. E esta carteirinha é do Tom, seu colega. Você sabe o e-mail dele?"],
+  ["me","Yes! **His** email is tom.reid@mail.com. **His** wife is Brazilian, like me!","Sei! O e-mail dele é tom.reid@mail.com. A esposa dele é brasileira, como eu!"],
+  ["them","Oh, nice! What's **her** name?","Que legal! Qual é o nome dela?"],
+  ["me","**Her** name is Carla. **Their** son is five.","O nome dela é Carla. O filho deles tem cinco anos."],
+  ["them","Thank you, Ana. Oh, and please write a hello in **our** class group chat!","Obrigado, Ana. Ah, e por favor escreva um oi no grupo da nossa turma!"],
   ["me","OK, no problem!","Tá bom, sem problema!"]],
  convQs:[
   ["Why does Mr Lee talk to you?", ["He needs details for your student card.", "He wants your number for the class group.", "He wants to check your homework today."], "gist", "Ele precisa dos seus dados para a carteirinha."],
   ["Why does Mr Lee ask “Can you repeat that, please?”", ["He didn't understand your email.", "He wants you to spell your surname.", "He thinks your email is wrong."], "inference", "Ele pede para repetir porque não entendeu bem o e-mail."],
-  ["“Ana dot Souza at mail dot com” is…", ["ana.souza@mail.com", "ana-souza@mail.com", "anasouza.mail.com"], "vocab", "dot = ponto (.) e at = arroba (@)."]],
- nuLabel:"Useful expressions",nuEyebrow:["Useful expressions","Expressões úteis"],nu:{t:"Useful expressions: names, spelling and emails",use:"Use these ready phrases when you give your details or don't understand.",pt:"Frases prontas para dar seus dados ou pedir ajuda quando não entender.",form:[["Spelling","How do you spell that? — S-O-U-Z-A."],["Emails","@ = at · . = dot: ana dot souza at mail dot com"],["Help","Sorry, can you repeat that, please?"]],ex:["What's your surname? — It's Souza.","Hi everyone! I'm Ana. I'm from Recife.","My husband's name is Leo."],bad:[["I have 34 years.","I'm 34."],["My name Ana.","My name is Ana."],["Is from Recife.","I'm from Recife."]]},
+  ["“Ana dot Souza at mail dot com” is…", ["ana.souza@mail.com", "ana-souza@mail.com", "anasouza.mail.com"], "vocab", "dot = ponto (.) e at = arroba (@)."],
+  ["“Their son is five.” Here, their means…", ["Tom and Carla", "Ana and Tom", "Mr Lee and Ana"], "vocab", "their = deles: o filho do Tom e da Carla."]],
+ nuT:"Possessive adjectives",nuLabel:"Grammar for the task",nuEyebrow:["Grammar for the task","Gramática para a tarefa"],
+ nuX:[{ey:["Useful expressions","Expressões úteis"],t:"Useful expressions: names, spelling and emails",use:"Use these ready phrases when you give your details or don't understand.",pt:"Frases prontas para dar seus dados ou pedir ajuda quando não entender.",form:[["Spelling","How do you spell that? — S-O-U-Z-A."],["Emails","@ = at · . = dot: ana dot souza at mail dot com"],["Help","Sorry, can you repeat that, please?"]],ex:["What's your surname? — It's Souza.","Hi everyone! I'm Ana. I'm from Recife.","Sorry, can you repeat that, please?"],bad:[["I have 34 years.","I'm 34."],["My name Ana.","My name is Ana."],["Is from Recife.","I'm from Recife."]]}],
  prodStep:"Your turn: Say hello in the class group chat",prodTitle:["Say hello in the class group chat","Diga oi no grupo da turma"],prodIntro:["Write 3 short messages for your new classmates.","Escreva 3 mensagens curtas para os novos colegas."],prodDone:["Real task: say hello in the class group chat","Tarefa real: diga oi no grupo da turma"],prodUnit:["messages","mensagens"],
  prod:[
   ["Hello, your name and where you are from","Oi, seu nome e de onde você é","Hi everyone! I'm Ana. I'm from Recife."],
   ["Your job or what you do","Sua profissão ou o que você faz","I'm a nurse."],
-  ["Someone in your family","Alguém da sua família","My husband's name is Leo. He's a cook."]],
+  ["Someone in your family: his or her name","Alguém da sua família: o nome dele ou dela","This is my husband. His name is Leo. He's a cook."]],
  prac:[
   ["How do you ___ that? — S-O-U-Z-A.",["spell","say","write"],"grammar","Para pedir as letras: How do you spell that?"],
   ["“@” in an email address is…",["at","dot","and"],"vocab","@ = at; . = dot."],
   ["This is Ana. ___ email is ana.souza@mail.com.",["Her","His","Your"],"grammar","O e-mail é da Ana (ela) → her."],
   ["Mr Lee is ___ teacher. (de Ana e Tom)",["their","they","them"],"grammar","De Ana e Tom (deles) → their."],
+  ["This is John. ___ car is red.",["His","Your","Her"],"grammar","O carro é do John (ele) → his. Your é só de “você”."],
+  ["Angelica is here with ___ brother.",["her","your","his"],"grammar","O irmão é da Angelica (ela) → her. Your é só de “você”."],
   ["You didn't understand. What do you say?",["Sorry, can you repeat that, please?","Sorry, you repeat?","Repeat, please you?"],"vocab","Frase pronta para pedir que repitam: Sorry, can you repeat that, please?"]],
- cans:["I can spell my name and say my email address.","I can ask someone to repeat or to spell a word.","I can introduce myself in a short message."]};
+ cans:["I can use my, your, his, her, its, our and their.","I can spell my name and say my email address.","I can ask someone to repeat or to spell a word.","I can introduce myself in a short message."]};
 /* LUISA-33 a1-2 (Lesson 2/3) */
 INPUT2["a1-2"].l2={who:"Flatmate",name:"Sam",
  sit:{t:"Weekends are different",en:"It's Friday night. Sam asks about your weekend routine.",pt:"É sexta à noite. O Sam pergunta como é a sua rotina no fim de semana."},
@@ -22394,6 +22451,48 @@ GSL["a1-1"]={"Verb to be":{
   qs:[["Ana ___ from Recife, in Brazil.",["is","are","am"]],
       ["“___ you here for the eight o'clock class?” — “Yes, I am.”",["Are","Is","Do"]],
       ["Who is Mr Lee?",["Ana's teacher.","The receptionist.","Kate's best friend."]]]}};
+/* LUISA-POSS (30/11): a1-1 Lesson 3 (possessive adjectives, Mr Lee's student cards) and a2-6 Lesson 4 (whose, 's, mine / yours) */
+GSL["a1-1"]["Possessive adjectives"]={
+  story:'Mr Lee <b class="gsr">needs</b> details for the student cards. “What\'s <b class="gsy">your</b> email?” — “<b class="gsy">My</b> email is ana.souza@mail.com.” Then you <b class="gsr">help</b> with the card for Tom: <b class="gsy">his</b> wife is Carla, and <b class="gsy">their</b> son is five.',
+  vis:'<div role="img" aria-label="Possessive adjectives: I my, you your, he his, she her, it its, we our, they their" class="gsvis gspos">'+
+    '<span style="color:var(--muted)">I</span><b class="gsy">my</b><span><b class="gsy">My</b> name is Ana.</span>'+
+    '<span style="color:var(--muted)">you</span><b class="gsy">your</b><span>What\'s <b class="gsy">your</b> email?</span>'+
+    '<span style="color:var(--muted)">he</span><b class="gsy">his</b><span><b class="gsy">His</b> wife is Carla.</span>'+
+    '<span style="color:var(--muted)">she</span><b class="gsy">her</b><span><b class="gsy">Her</b> name is Carla.</span>'+
+    '<span style="color:var(--muted)">it</span><b class="gsy">its</b><span><b class="gsy">Its</b> name is Sunny English.</span>'+
+    '<span style="color:var(--muted)">we</span><b class="gsy">our</b><span><b class="gsy">Our</b> teacher is Mr Lee.</span>'+
+    '<span style="color:var(--muted)">they</span><b class="gsy">their</b><span><b class="gsy">Their</b> son is five.</span></div>',
+  rule:"Use my, your, his, her, its, our, their before a noun. His or her? Look at the owner, not the thing.",
+  form:['Tom → <b class="gsy">his</b> wife','the owner is a man','Carla → <b class="gsy">her</b> husband','the owner is a woman'],
+  ex:['What\'s <b class="gsy">your</b> surname? — <b class="gsy">My</b> surname is Souza.','Tom is Canadian. <b class="gsy">His</b> wife is Brazilian. <b class="gsy">Their</b> son is five.'],
+  pt:"my = meu / minha · your = seu / sua (de você) · his = dele · her = dela · their = deles / delas",
+  bad:["This is Ana. His surname is Souza.",'This is Ana. <b class="gsy">Her</b> surname is Souza.'],
+  tip:'A man → <b class="gsy">his</b> · a woman → <b class="gsy">her</b> · <b class="gsy">your</b> = only you',
+  qs:[["Mr Lee asks you: “What's ___ email?”",["your","my","his"]],
+      ["Tom is married. ___ wife is Carla.",["His","Her","Your"]],
+      ["“Their son is five.” Here, their means…",["Tom and Carla","Ana and Tom","Mr Lee and Ana"]]]};
+GSL["a2-6"]={"Whose is it? Possessive pronouns and 's":{
+  story:'The morning after the party, Jess <b class="gsr">finds</b> clothes everywhere. <b class="gsy">Whose</b> jacket is this? It\'s <b class="gsy">mine</b>. The black scarf is <b class="gsy">Paula\'s</b>, the shoes are my <b class="gsy">brother\'s</b>… and the red hat? It\'s <b class="gsy">hers</b>: Jess <b class="gsr">forgot</b> it!',
+  vis:'<div role="img" aria-label="Whose is it? my jacket becomes mine, your becomes yours, her becomes hers, our ours, their theirs, and a person takes apostrophe s" class="gsvis gspos">'+
+    '<span style="color:var(--muted)">my</span><b class="gsy">mine</b><span>The jacket? It\'s <b class="gsy">mine</b>.</span>'+
+    '<span style="color:var(--muted)">your</span><b class="gsy">yours</b><span>The hat? It\'s <b class="gsy">yours</b>!</span>'+
+    '<span style="color:var(--muted)">his</span><b class="gsy">his</b><span>The shoes? They\'re <b class="gsy">his</b>.</span>'+
+    '<span style="color:var(--muted)">her</span><b class="gsy">hers</b><span>The red hat? It\'s <b class="gsy">hers</b>.</span>'+
+    '<span style="color:var(--muted)">our</span><b class="gsy">ours</b><span>They\'re <b class="gsy">ours</b>.</span>'+
+    '<span style="color:var(--muted)">their</span><b class="gsy">theirs</b><span>They forget <b class="gsy">theirs</b>!</span>'+
+    '<span style="color:var(--muted)">Paula</span><b class="gsy">Paula\'s</b><span>The scarf? It\'s <b class="gsy">Paula\'s</b>.</span></div>',
+  rule:"Ask whose to find the owner. Answer with a person + 's, or with mine, yours, hers… when the thing is clear.",
+  form:['<b class="gsy">my</b> jacket','before a noun','It\'s <b class="gsy">mine</b>.','no noun after it'],
+  ex:['<b class="gsy">Whose</b> shoes are these? — They\'re my <b class="gsy">brother\'s</b>.','The umbrellas are my <b class="gsy">neighbours\'</b>. They always forget <b class="gsy">theirs</b>!'],
+  pt:"Whose…? = De quem…? · It's mine = É meu / minha · my sister's jacket = a jaqueta da minha irmã",
+  bad:["The jacket of my sister is blue.",'My <b class="gsy">sister\'s</b> jacket is blue.'],
+  tip:'A person → <b class="gsy">\'s</b> (my sister\'s) · no noun → <b class="gsy">mine, yours, hers</b>',
+  qs:[["“Whose jacket is this?” — “It's ___. I wore it to the party.”",["mine","my","me"]],
+      ["The black scarf isn't mine. It's ___.",["Paula's","of Paula","Paula"]],
+      ["Who does the red hat belong to?",["Jess.","Your sister.","Paula."]]]}};
+/* LUISA-POSS: Lesson 1 of a1-1 only teaches be, so its practice quiz skips the possessive items (they moved to Lesson 3 practice) */
+(function(){var Q0=quizItems;quizItems=function(m){var L=Q0.apply(this,arguments),I=INPUT2[m.id];
+  if(I&&I.l1QuizSkip&&LS&&LS.actStep!=null&&LS.m&&!LS.m.l2){var rx=new RegExp(I.l1QuizSkip,"i"),f=L.filter(function(q){return !rx.test(q.ans)});if(f.length>=4)L=f}return L}})();
 GSL["a2-1"]={"Past simple":{
   story:'Last Saturday Ana <b class="gsr">went</b> to the beach with her sister. At lunch, a dog <b class="gsr">took</b> her sandwich! They <b class="gsy">didn\'t buy</b> another one. They <b class="gsr">walked</b> to a café and <b class="gsr">had</b> ice cream.',
   tl:{aria:"Timeline of Ana's Saturday: what happened and what did not happen",
