@@ -746,6 +746,15 @@ body.ai-on .askfab{display:block}
 /* sentence race */
 .road{cursor:pointer;max-width:100%;width:auto;max-height:calc(100vh - 175px);margin:0 auto;display:block}
 @media (max-width:600px){.road{max-height:calc(100vh - 160px)}}
+/* LUISA-FB3 (29/11): the race canvas keeps its own proportion (600×540); width:100% + max-height squeezed the words */
+body[data-page="game"] canvas.court.road{height:auto!important;max-height:none;width:min(100%,calc((100vh - 300px) * 1.111));max-width:100%;margin-left:auto;margin-right:auto}
+@media (max-width:999px){body[data-page="game"] canvas.court.road{width:min(100%,calc((100vh - 230px) * 1.111))}}
+/* LUISA-FB2: wrong answer waits for OK */
+.fbokrow{display:flex;justify-content:flex-end;margin-top:8px}.fbokrow .btn{padding:8px 22px;min-height:44px}.fb .fbwhy{display:block;margin-top:2px}
+/* LUISA-FB12: classic mistake at the end of a game = a short list + Visit this class */
+.gtip{margin:12px auto 0;padding:12px 14px;border-radius:14px;border:2px solid var(--track);background:var(--surface);color:var(--ink);text-align:left;max-width:560px;width:100%;align-self:center;margin-left:auto;margin-right:auto}
+.gtip .gtip-h{margin:0 0 4px;font-size:16px}.gtip ul{margin:0 0 8px;padding-left:20px}.gtip li{margin:2px 0;font-size:16px;line-height:1.35}
+.gtip s{color:var(--bad)}.gtip .gtip-ok{color:var(--good)}.gtip .btn{padding:8px 16px;min-height:44px;font-size:15px}.gtip .hint{margin:4px 0 0;font-size:14px}
 .gtop.compact>.hint{display:none}
 .gtop.compact{padding:10px 14px}
 .rtrack{position:relative;display:grid;gap:6px;padding:10px 46px 10px 10px;border-radius:12px;background:#0b0d1f;box-shadow:inset 0 0 0 2px #3b3f8f;margin-bottom:10px}
@@ -3589,8 +3598,12 @@ function askPanel(box,it,secs,done){secs=secs*(window.KID_TIME||1);if(it)qMark(i
     [].forEach.call(opts.children,function(b){b.disabled=true;if(b.textContent===it.ans)b.classList.add("ok")});
     if(btn&&!good)btn.classList.add("no");
     if(!good&&cur)miss(mod(cur.m),cur.k,it.q,btn?btn.textContent:t("noAns"),it.fix||it.ans,it.why);
-    fb.appendChild(h("div",{class:"fb "+(good?"ok":"no")},h("b",null,(good?t("right"):t("wrong"))+" "),good?"":(it.fix||it.why||"")));
-    setTimeout(function(){if(my===tok)done(good)},good?900:2200);
+    var fbx=h("div",{class:"fb "+(good?"ok":"no")},h("b",null,(good?t("right"):t("wrong"))+" "),good?"":(it.fix||it.ans||""),!good&&it.why&&it.why!==(it.fix||it.ans)?h("span",{class:"fbwhy"},it.why):null);fb.appendChild(fbx);
+    if(good){setTimeout(function(){if(my===tok)done(good)},900);return}
+    /* LUISA-FB2 (29/11): "a pessoa tem que ter tempo pra ler": the explanation stays and the game waits until OK */
+    var held=!GP.on;if(held)gHold();
+    var okb=h("button",{type:"button",class:"btn fbok",onclick:function(){if(okb.disabled)return;okb.disabled=true;if(held&&!GP.ov)gGo();if(my===tok)done(false)}},"OK ▸");
+    fbx.appendChild(h("div",{class:"fbokrow"},okb));setTimeout(function(){try{okb.focus({preventScroll:true});okb.scrollIntoView({block:"nearest"})}catch(e){}},30);
   }
   it.opts.forEach(function(o){opts.appendChild(h("button",{class:"opt",onclick:function(ev){end(o===it.ans,ev.currentTarget)}},o))});
   if(timer)clearInterval(timer);
@@ -3804,7 +3817,7 @@ function zap(m){
       window.NINTH?null:h("p",{class:"stat",style:"margin:0"},h("b",null,"+"+gain),t("earned")),
       zmiss.length?h("div",{class:"rev zrev"},h("p",{class:"label"},"Bugs that got through"),zmiss.map(function(it){var d=wDiff(it.s,it.fix);return h("div",null,h("span",null,d.bad)," → ",h("span",{class:"dfixs"},d.fix))})):null,
       h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},t("back")),h("button",{class:"btn",onclick:function(){zap(m)}},t("again")))));
-    if(typeof rateCard==="function"&&!window.NINTH&&!m.rev){var rc=a.querySelector(".card.res");if(rc)rc.appendChild(rateCard(m,"zap"))}
+    if(typeof rateCard==="function"&&!window.NINTH&&!m.rev){var rc=a.querySelector(".card.res");if(rc)rc.appendChild(rateCard(m,"zap"))}if(typeof gEndExtras==="function")gEndExtras();
     window.scrollTo(0,0);
   }
   function frame(now){
@@ -3932,8 +3945,11 @@ function gPause(){
     typeof repOpen==="function"&&REPORT_ON&&!window.NINTH?h("p",{style:"margin:6px 0 0"},h("button",{type:"button",class:"link",onclick:function(){gClose();repOpen()}},"🐞 Report a problem")):null,
     h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},"← Quit game"),h("button",{class:"btn ghost",onclick:function(){gRestart(m,k)}},"↻ Restart"),h("button",{class:"btn big",onclick:function(){if(TURNG.indexOf(k)>=0){gClose();gGo()}else gCount(3,ui)}},"▶ RESUME"))));
 }
+/* LUISA-FB5 (29/11): P / Esc never pause while the student is typing (input, textarea, contenteditable) */
+function gTyping(e){function ed(x){return !!(x&&x.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)||x.isContentEditable))}return ed(e&&e.target)||ed(document.activeElement)||!!GP.typing}
 window.addEventListener("keydown",function(e){
-  if(!GP.ov){if((e.key==="p"||e.key==="P"||e.key==="Escape")&&cur&&GAMES[cur.k]&&document.querySelector(".pausebtn")){e.preventDefault();e.stopImmediatePropagation();gPause()}return}
+  if(!GP.ov){if((e.key==="p"||e.key==="P"||e.key==="Escape")&&!gTyping(e)&&cur&&GAMES[cur.k]&&document.querySelector(".pausebtn")){e.preventDefault();e.stopImmediatePropagation();gPause()}return}
+  if(gTyping(e)&&e.key!=="Enter"&&e.key!=="Escape")return;
   e.stopImmediatePropagation();
   if(e.key==="Enter"||e.key===" "){var b=GP.ov.querySelector(".btn.big");if(b){e.preventDefault();b.click()}}
 },true);
@@ -9560,7 +9576,25 @@ window.addEventListener("hashchange",function(){var t=document.querySelector(".q
 function qwInline(key){var pt=typeof LS!=="undefined"&&LS&&LS.m&&LS.m.lv==="A1",T=qwTgt(key),fb=[].slice.call(document.querySelectorAll(".lsn-fb.no")).pop();if(!T||!fb||fb.querySelector(".qwline"))return;
   fb.appendChild(h("span",{class:"qwline"},"💡 ",h("b",null,pt?"Erro clássico":"Classic mistake")," · ",h("button",{type:"button",class:"link",onclick:function(){if(typeof LS!=="undefined"&&LS){lsSave();LS=null;document.body.classList.remove("lsn-on")}T.go()}},pt?(T.qw?"Fazer a lição de 5 min ▸":"Ver o guia ▸"):T.qw?"Try the 5-min lesson ▸":"See the guide ▸")))}
 /* after a game, show the lesson for the mistake made during it */
-(function(){var ae=arcadeEnd;arcadeEnd=function(){var r=ae.apply(this,arguments);var key=QWQUEUE.shift();QWQUEUE=[];if(key)setTimeout(function(){qwToast(key)},900);return r}})();
+/* LUISA-FB12 (29/11): in the games the classic mistake is a short list inside the result card (no card over the buttons, no long lesson page) + "Visit this class" = only the grammar guide of that topic */
+function gPtIdx(mid,txt){var P=(GR[mid]||{}).pts||[],ws=String(txt||"").toLowerCase().match(/[a-z']+/g)||[],best=0,bs=-1;P.forEach(function(p,i){var hay=(" "+[p.t,p.use].concat(p.ex||[],p.bad||[]).join(" ")+" ").toLowerCase(),s=0;ws.forEach(function(w){if(w.length>1&&hay.indexOf(" "+w)>=0)s++});if(s>bs){bs=s;best=i}});return best}
+function gFirst(s){s=String(s||"");var m=s.match(/^.*?[.!?](\s|$)/);return (m?m[0]:s).trim()}
+function gTipBox(key){var x=(S.qwhint||{})[key];if(!x)return null;var t0=key.split(":"),kind=t0[0],id=t0[1],L=[],title="",visit=null,lockTx="",bk=cur&&cur.m?cur.m:null;
+  function li(a){L.push(h("li",null,a))}
+  li([h("s",null,qwFull(x,x.got))," → ",h("b",{class:"gtip-ok"},qwFull(x,x.right))]);
+  function gram(m,txt){if(!m||!GR[m.id])return;var ix=gPtIdx(m.id,txt);visit=function(){window.GR_AT=ix;grammar(m,bk&&bk!==m.id?bk:null)};if(!modOpen(m))lockTx="Opens when you unlock "+m.lv+"."}
+  if(kind==="qw"){var q=qwById(id);if(!q)return null;title=q.ic+" "+q.t;li(q.tip||gFirst(q.rule));if(q.bad&&q.bad[1])li("✓ "+q.bad[1]);gram(q.m&&mod(q.m),q.rule+" "+x.right);if(!visit)visit=function(){go("qw/"+q.id)}}
+  else if(kind==="g"){var m=mod(id),P=(GR[id]||{}).pts||[];if(!m||!P.length)return null;var p=P[gPtIdx(id,x.right)];title=m.lv+" · "+p.t;li(gFirst(p.use));if(p.ex&&p.ex[0])li("✓ "+p.ex[0]);gram(m,x.right)}
+  else if(kind==="qq"){var qq=typeof qqById==="function"?qqById(id):null;if(!qq)return null;title=qq.ic+" "+qq.t;li(gFirst(qq.rule));if(qq.bad&&qq.bad[1])li("✓ "+qq.bad[1]);visit=function(){go("questions/"+qq.id)};if(LOCKS_ON&&qq.lv&&!lvUnlocked(qq.lv))lockTx="Opens when you unlock "+qq.lv+"."}
+  else return null;
+  return h("div",{class:"gtip",role:"note"},h("p",{class:"gtip-h"},"💡 ",h("b",null,"Classic mistake")," · "+title),h("ul",null,L),
+    visit?h("div",{class:"row"},h("button",{type:"button",class:"btn ghost",disabled:!!lockTx,onclick:function(){if(!lockTx)visit()}},(lockTx?"🔒 ":"📘 ")+"Visit this class")):null,
+    lockTx?h("p",{class:"hint"},lockTx):null)}
+/* LUISA-FB6 (29/11): every game result has "Back to the Arcade" too, not only the way back to the module */
+function gEndExtras(){var rc=document.querySelector("#app .card.res");var key=QWQUEUE.shift();QWQUEUE=[];if(!rc)return;var row=rc.querySelector(".rowend");
+  if(row&&!window.NINTH&&!row.querySelector(".arcback"))row.insertBefore(h("button",{type:"button",class:"btn ghost arcback",onclick:function(){go("arcade")}},"🕹️ Back to the Arcade"),row.firstChild?row.firstChild.nextSibling:null);
+  var tb=key?gTipBox(key):null;if(tb&&row)rc.insertBefore(tb,row.nextSibling)}
+(function(){var ae=arcadeEnd;arcadeEnd=function(){var r=ae.apply(this,arguments);gEndExtras();return r}})();
 /* home page: lessons and guides recommended from your own mistakes (a Quick win leaves the list when you ace it; a guide when you read it again) */
 function qwRecs(){var H=S.qwhint||{};return Object.keys(H).filter(function(key){if(!qwTgt(key))return false;var t=key.split(":");
     if(t[0]==="qw"){var d=(S.qw||{})[t[1]];return !(d&&d.post>=3&&(d.d||0)>H[key].d)}return !((S.readAt||{})[t[1]]>H[key].d)})
@@ -11993,7 +12027,8 @@ function grammar(m,bk){
     else{S.read[m.id]=true;save();nav.appendChild(h("span",{class:"gend"},labFits(m)?h("button",{class:"btn ghost",onclick:function(){lab(m)}},"🤖 "+t("lab")):null,h("button",{class:"btn",onclick:function(){go(bk||m.id)}},"← "+back.t)))}
     var top=head.getBoundingClientRect().top;if(top<0||top>innerHeight*.5)head.scrollIntoView({block:"start",behavior:"instant"})}
   keyh=function(e){if(/input|textarea/i.test(e.target.tagName||""))return;if(e.key==="ArrowRight")show(i0+1);if(e.key==="ArrowLeft")show(i0-1)};window.addEventListener("keydown",keyh);
-  show(0);window.scrollTo(0,0);
+  var st0=0;if(window.GR_AT!=null&&gr.pts[window.GR_AT]){var want=gr.pts.length>1?(window.GR_AT+1)+". "+gr.pts[window.GR_AT].t:gr.pts[window.GR_AT].t;SL.some(function(s,i){if(s.part===want){st0=i;return true}})}window.GR_AT=null;
+  show(st0);window.scrollTo(0,0);
 }
 /* ---------- Accepted suggestions 27/11: classic-mistake traps (each one in the module of its grammar point), new expressions, story writing, rematch, arcade filter ---------- */
 function mNo(m){return M.filter(function(z){return z.lv===m.lv}).indexOf(m)+1}

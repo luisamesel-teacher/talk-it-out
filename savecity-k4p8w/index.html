@@ -122,7 +122,17 @@ h1{color:var(--yel);font-size:clamp(30px,6vw,46px);text-shadow:0 0 14px rgba(255
 .bldg i.roof{position:absolute;left:-2px;right:-2px;bottom:100%;height:12px;background:var(--be,#4cc9f0);clip-path:polygon(0 100%,50% 0,100% 100%)}
 .bldg i.door{position:absolute;bottom:0;left:50%;width:12px;height:13px;margin-left:-6px;border-radius:3px 3px 0 0;background:#0b0d1f}
 @keyframes blink{50%{opacity:.2}}
-.bldg.gone{height:14px!important;background:#15182f;box-shadow:inset 0 0 0 2px #3b3f8f;border-radius:4px}
+/* LUISA-FB1 (29/11): the hit building disappears; the explosion stays on it */
+.bldg.gone{height:0!important;opacity:0;box-shadow:none;transition:height .5s ease-in,opacity .5s}
+.mboom{position:absolute;bottom:0;width:0;height:0;pointer-events:none;z-index:5}
+.mboom i{position:absolute;left:0;bottom:30px;border-radius:50%}
+.mboom .mf{width:30px;height:30px;margin:0 0 -15px -15px;background:radial-gradient(#fff6c2 0%,#ffd166 30%,#ff7b39 55%,#d62839 72%,transparent 74%);animation:mf .8s ease-out forwards}
+@keyframes mf{0%{transform:scale(.2)}35%{transform:scale(2.4);opacity:1}100%{transform:scale(3);opacity:0}}
+.mboom .mr{width:30px;height:30px;margin:0 0 -15px -15px;border:4px solid #ffd166;animation:mr .7s ease-out forwards}
+@keyframes mr{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0;border-width:1px}}
+.mboom b{position:absolute;left:0;bottom:78px;transform:translateX(-50%);font:900 18px/1 var(--disp,sans-serif);color:#fff;text-shadow:0 0 10px #ff7b39,0 2px 0 #d62839;white-space:nowrap;animation:mt 1s ease-out forwards}
+@keyframes mt{0%{opacity:0;transform:translateX(-50%) scale(.5)}25%{opacity:1;transform:translateX(-50%) scale(1.1)}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.mboom .mr,.mboom .mf{animation-duration:.01s}}
 .bldg.gone s,.bldg.gone i{display:none}
 .rubble{position:absolute;width:7px;height:7px;border-radius:2px;background:#8d93c9;pointer-events:none;z-index:3;animation:rub .8s ease-out forwards}
 @keyframes rub{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
@@ -324,6 +334,7 @@ function play(){
   }
   function desaba(el){
     var cr=city.getBoundingClientRect(),er=el.getBoundingClientRect(),cx=er.left-cr.left+er.width/2;
+    var mb=h("div",{class:"mboom","aria-hidden":"true"},h("i",{class:"mf"}),h("i",{class:"mr"}),h("b",null,"BOOM!"));mb.style.left=cx+"px";city.appendChild(mb);setTimeout(function(){mb.remove()},1100);
     var sm=h("div",{class:"smoke"});sm.style.left=cx+"px";city.appendChild(sm);setTimeout(function(){sm.remove()},1150);
     for(var q=0;q<10;q++){var rb=h("div",{class:"rubble"});rb.style.left=(cx-4+(Math.random()*20-10))+"px";rb.style.bottom="10px";
       rb.style.setProperty("--dx",(Math.random()*90-45)+"px");rb.style.setProperty("--dy",(-20-Math.random()*50)+"px");city.appendChild(rb);
@@ -377,6 +388,7 @@ function play(){
       setTimeout(function(){
         if(G.over)return;
         sky.classList.remove("quake");void sky.offsetWidth;sky.classList.add("quake");
+        bad.style.visibility="hidden";
         derruba(c.cols[iErrado]);drawHud();
       },320);
       toast(escolha===null?"⏱ Too slow":"✗ "+r[3],r[4],"no");
@@ -446,7 +458,7 @@ function end(win){
   G.over=true;var el=performance.now()-G.t0,bt=best(speed),rec=win&&(!bt||el<bt);
   if(rec)setBest(speed,Math.round(el));
   stop();
-  if(!win)explode();
+  /* LUISA-FB1: no full-screen explosion at the end: the last building already exploded on its own */
   setTimeout(function(){
     var perdidos=CITY-G.vivos, stars=!win?0:perdidos===0?3:perdidos<=2?2:1;
     app.innerHTML="";
