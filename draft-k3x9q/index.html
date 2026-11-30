@@ -2224,6 +2224,15 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .card.lm-lock{max-width:560px;margin:10px auto;display:grid;gap:8px;padding:16px 18px}.lm-lock h2{margin:0}.lm-lock p{margin:0}
 .lm-fg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .gcard.g-fav{border-color:#ff6b9a}
+.lm-mh{margin-bottom:6px}.lm-ms{max-width:760px;margin:0 0 14px}.lm-mt{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.lm-mcur{display:grid;gap:2px;text-align:left;width:100%;padding:10px 14px;border-radius:14px;border:2px solid #ffd166;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;margin:0 0 8px}.lm-mcur b{font-size:18px}.lm-mcur small{color:var(--muted)}
+.lm-ml{display:flex;flex-wrap:wrap;gap:6px}
+.lm-mi{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px var(--body,system-ui);cursor:pointer}
+.lm-mi.done .lm-mic{color:#3ccf9f}.lm-mi.now{border-color:#ffd166;background:#ffd166;color:#12152e}.lm-mi.lk{opacity:.62;cursor:default}.lm-mi.lk .lm-mic{font-size:11px}
+.lm-mcs{display:flex;flex-wrap:wrap;gap:6px}
+.lm-mc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px var(--body,system-ui);cursor:pointer;max-width:100%}
+.lm-mc:hover,.lm-mc:focus-visible,.lm-mi:focus-visible,.lm-mcur:focus-visible{border-color:#ffd166;outline:none}.lm-mc.done span:first-child{color:#3ccf9f}
+.lm-srn{margin:0 0 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -23089,6 +23098,51 @@ function lmFavGames(){var a=app();cur={k:"arcade"};document.body.setAttribute("d
 (function(){var ec=exCard;exCard=function(x){var e=ec.apply(this,arguments);try{if(lmOn()&&x&&x.e){var b=e.querySelector("b");if(b){var w=h("div",{class:"lm-exh"});b.parentNode.insertBefore(w,b);w.appendChild(b);w.appendChild(lmHeart(x.e))}}}catch(_){}return e}})();
 (function(){var le=lsExp;lsExp=function(m,s,b){var r=le.apply(this,arguments);try{if(!lmOn())return r;[].forEach.call(b.querySelectorAll(".lsn-exph"),function(row){var t0=row.querySelector("b");if(t0&&!row.querySelector(".favh"))row.appendChild(lmHeart(t0.textContent))})}catch(_){}return r}})();
 (function(){var rt=route;route=function(){var kp=location.hash.replace("#","").split("/");if(lmOn()&&kp[0]==="arcade"&&kp[1]==="fav"){cur=null;bar();document.body.setAttribute("data-tone","");lmFavGames();return}return rt.apply(this,arguments)}})();
+/* ---- LUISA-MAP (30/11, approved): the menu ☰ and the search 🔍 show only what the student has reached; a locked module can't be opened by a link ---- */
+function lmTch(){return lmTeacher()}
+/* what a student may see: done + current module, fun lessons they own, Port extras for their goal up to their level */
+function lmSeen(m){if(!m||m.rev)return false;if(!lmOn()||lmTch())return true;var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),P=obPath();
+  if(obDone(m)||m===cm)return true;if(lmFun(m))return lmOwned(m);if(P.indexOf(m)>=0)return false;
+  if(X.indexOf(m)>=0){var g=obGoal(),tag=g?g[5]:"talk";if(goalsOf(m).indexOf(tag)>=0&&LV.indexOf(m.lv)<=LV.indexOf(cl))return true}
+  return false}
+/* locked for a link: later stages of the path, extras above the student's level, fun lessons not bought */
+function lmBlocked(m){if(!m||!lmOn()||lmTch()||m.rev)return false;var cm=obNext(),cl=lmCurLv(),LV=lmLvs();
+  if(obPath().indexOf(m)>=0)return lmSt(m,cm,cl)==="locked";
+  if(X.indexOf(m)>=0&&!lmFun(m))return LV.indexOf(m.lv)>LV.indexOf(cl);
+  return false}
+function lmMenu(){var a=app();cur={k:"menu"};var cm=obNext();
+  a.appendChild(h("div",{class:"mhead lm-mh"},h("h1",null,t("navMenu"))));
+  function sec(title,body){a.appendChild(h("section",{class:"lm-ms"},h("h2",{class:"lm-mt"},title),body))}
+  function chip(ic,tx2,fn,cls){return h("button",{type:"button",class:"lm-mc"+(cls?" "+cls:""),onclick:fn},ic?h("span",{"aria-hidden":"true"},ic):null,h("span",null,tx2))}
+  if(cm){var N=typeof INPUT2!=="undefined"&&INPUT2[cm.id]?lsCount(cm.id):0,nx=N?lsNextN(cm.id):0,rows=h("div",{class:"lm-ml"});
+    for(var n=1;n<=N;n++)(function(n){var fin=lsFinN(cm.id,n),now=n===nx,lk=!fin&&!now;
+      rows.appendChild(h("button",{type:"button",class:"lm-mi"+(fin?" done":now?" now":" lk"),"aria-label":"Lesson "+n+(fin?", done":now?", next":", locked"),onclick:function(){if(lk)lmToast("🔒 Finish Lesson "+nx+" first.");else lessonN(cm,n)}},
+        h("span",{class:"lm-mic","aria-hidden":"true"},fin?"✓":now?"▶":"🔒"),h("span",null,"Lesson "+n)))})(n);
+    rows.appendChild(h("button",{type:"button",class:"lm-mi"+(N&&nx?" lk":" now"),onclick:function(){if(N&&nx)lmToast("🔒 Finish the lessons first.");else go(cm.id)}},h("span",{class:"lm-mic","aria-hidden":"true"},N&&nx?"🔒":"▶"),h("span",null,"Practise and final test")));
+    sec("Your current module",h("div",null,h("button",{type:"button",class:"lm-mcur",onclick:function(){go(cm.id)}},h("b",null,cm.t),h("small",null,cm.lv+" · "+cm.g)),rows))}
+  var done=obPath().filter(obDone);
+  if(done.length)sec("Done",h("div",{class:"lm-mcs"},done.map(function(m){return chip("✓",m.t,function(){go(m.id)},"done")})));
+  var ex=X.filter(function(m){return lmSeen(m)&&!obDone(m)&&m!==cm});
+  if(ex.length)sec("Extras",h("div",{class:"lm-mcs"},ex.map(function(m){return chip(lmFun(m)?"🎉":"⚓",m.t,function(){go(m.id)})})));
+  sec("Places",h("div",{class:"lm-mcs"},chip("🗺️","Your map",function(){go("explore")}),chip("🏘️","Village",function(){go("village/"+lmCurLv())}),chip("🕹️","Arcade",function(){go("arcade")}),chip("📚","Library",function(){go("library")}),chip("⚓","Port",function(){go("port")}),
+    chip("⚡","Quick wins",function(){go("qw")}),chip("📓","My mistakes",function(){go("mistakes")}),chip("🔁","Review",function(){go("review")}),chip("🛍️","Shop",function(){go("avatars")})));
+  sec("You",h("div",{class:"lm-mcs"},chip("🙂",t("avatars"),function(){go("avatars")}),chip("✏️","Your name",function(){welcome(true)}),
+    chip(themeNow()==="light"?"🌙":"☀️",themeNow()==="light"?"Dark mode":"Light mode",function(){S.theme=themeNow()==="light"?"dark":"light";S.themeSet=true;save();applyTheme();lmMenu()}),
+    chip("🌐",t("lang"),function(){S.lang=S.lang==="en"?"pt":"en";save();route()})));
+  window.scrollTo(0,0)}
+(function(){var mn=menu;menu=function(){if(lmOn()&&!lmTch())return lmMenu();return mn.apply(this,arguments)}})();
+/* search: the same index, built only from what the student has reached (rebuilt when progress changes) */
+(function(){var si=sIndex,key=null,cache=null;sIndex=function(){if(!lmOn()||lmTch())return si.apply(this,arguments);
+  var ms=M.concat(X).filter(lmSeen),k=ms.map(function(m){return m.id}).join(",");if(cache&&key===k)return cache;
+  var M0=M,X0=X,S0=SIDX;try{M=M0.filter(lmSeen);X=X0.filter(lmSeen);SIDX=null;cache=si.apply(this,arguments)}finally{M=M0;X=X0;SIDX=S0}
+  var R=lmReached(),games={};arcadeMods&&GLIST.forEach(function(g){games[t(g)]=arcadeMods(g).length>0});
+  cache=cache.filter(function(it){return it.k!=="Games"||games[it.t]});key=k;return cache}})();
+(function(){var sb=searchBox;searchBox=function(){var r=sb.apply(this,arguments);try{if(lmOn()&&!lmTch()){var p=document.querySelector(".srov .srres .hint");if(p&&!document.querySelector(".srov .lm-srn"))p.parentNode.insertBefore(h("p",{class:"hint lm-srn"},"🔎 Searching what you have reached so far."),p.nextSibling)}}catch(e){}return r}})();
+/* a locked module opened by a link: back to the map with "Finish … first" */
+(function(){var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0],m=mod(k);
+  if(m&&lmBlocked(m)){var cm=obNext();try{history.replaceState(null,"","#explore")}catch(_){}cur=null;bar();document.body.setAttribute("data-tone","");lmExplore();
+    setTimeout(function(){lmToast("🔒 "+(cm?"Finish “"+cm.t+"” first.":"This stage is still locked."))},50);return}
+  return rt.apply(this,arguments)}})();
 
 function start(d){
   load(d);
