@@ -22365,7 +22365,7 @@ var OBLV=["A1","A2","B1","B2","C1"];
 /* LUISA-TEST2 (30/11, Luisa): two versions. SHORT (default, 8 screens, ~5 min): 1 reading + 1 listening text (2 questions each, same staircase), 3 grammar items
    (staircase: 1 right → up, 1 wrong → down), 1 writing screen. Skill level in the short test = highest level with ≥1 counted answer and ≥2/3 right (1/1, 2/2, 2/3).
    LONGER (16 screens, ~10 min): as before (≥2 answers and ≥2/3 right). Writing (both): one prompt, 2–3 sentences (aim 20+ words); the second prompt is optional.
-   Writing under 40 words can only lower the start when it is A1 (a short text can't show B1+ for sure); with 40+ words the old rule applies. */
+   Writing (Luisa 30/11): 2 sentences are required; longer texts with linking words score more points, so they can show a higher level. Writing lowers the start by one level when it is 2+ levels below. */
 var OBBANK={
  read:{
   A1:{t:"Hi Sam! I'm in my new flat now. It's small, but I love it.|There's a big window in the kitchen and I can see a park from there. My bedroom is next to the bathroom.|On Saturday I want to buy a sofa. Can you come with me? Love, Nina",
@@ -22425,7 +22425,7 @@ function obPickPass(sk,target,used){var t=OBLV.indexOf(target),av=Object.keys(OB
 function obStepPass(lv,res){var i=OBLV.indexOf(lv),w=res.filter(function(x){return !x.g&&!x.ok}).length,c=res.filter(function(x){return !x.g&&x.ok}).length;
   if(w)return OBLV[Math.max(0,i-1)];if(c===res.length&&c>0)return OBLV[Math.min(4,i+1)];return lv}
 function obStartOf(comp,gram,w){var c=OBLV.indexOf(comp),g=OBLV.indexOf(gram);if(c<0)c=g;if(g<0)g=c;if(c<0)c=g=0;
-  var base=Math.floor((c+g)/2),wi=w&&w.n?OBLV.indexOf(w.lv):-1;if(wi>0&&w.n<40)wi=-1;var st=(wi>=0&&wi<=base-2)?base-1:base;return {base:OBLV[base],start:OBLV[st]}}
+  var base=Math.floor((c+g)/2),wi=w&&w.n?OBLV.indexOf(w.lv):-1;var st=(wi>=0&&wi<=base-2)?base-1:base;return {base:OBLV[base],start:OBLV[st]}}
 function obCalc(items,w,mn){var rd=obSkill(items,"read",mn),ls=obSkill(items,"lis",mn),gr=obSkill(items,"gram",mn),ci=items.filter(function(i){return i.k!=="gram"}),
   comp=obLvFrom(ci,0,mn)||obLvFrom(ci,1,mn)||(gr&&gr.lv)||"A1",gram=gr?gr.lv:comp,s=obStartOf(comp,gram,w);
   return {rd:rd,ls:ls,gr:gr,comp:comp,gram:gram,base:s.base,start:s.start}}
@@ -22497,6 +22497,12 @@ var OBERR=[
  ["discuss about (→ discuss)",/\bdiscuss(es|ed|ing)?\s+about\b/],
  ["married with (→ married to)",/\bmarried\s+with\b/]];
 var OBPTS={A2:.5,B1:1,B2:1.5,C1:2};
+/* Luisa (30/11): tense in context. Present perfect with an unfinished time (this week, today…) = right use (B1 point); with a finished time (yesterday, last week, ago, in 2019) = error; present simple + since / for + time = error. */
+function obPPs(s){return new RegExp("\\b(have|has)\\s+(not\\s+)?(just\\s+|already\\s+|never\\s+|ever\\s+|always\\s+|finally\\s+)?("+OBPP+"|\\w+ed)\\b").test(s)}
+function obSents(x){return x.split(/[.!?\n;]+/)}
+OBSTRUCT.push(["B1","present perfect + unfinished time (this week, today…)",function(x){return obSents(x).some(function(s){return /\b(this (week|month|year|morning|afternoon|evening|weekend|semester|term)|today|so far|lately|recently)\b/.test(s)&&obPPs(s)})}]);
+OBERR.push(["present perfect + finished time: I have seen him yesterday (→ I saw him yesterday)",function(x){return obSents(x).some(function(s){return /\b(yesterday|last (night|week|weekend|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\w+ ago|in (19|20)\d\d|when i was)\b/.test(s)&&obPPs(s)})}],
+ ["present + since / for: I live here since 2020 (→ I have lived here since 2020)",function(x){return obSents(x).some(function(s){return /\b(i|you|we|they|he|she)\s+(live|lives|work|works|study|studies|know|knows|am|is|are|play|plays)\b[^,]*\b(since (19|20)\d\d|since (i|we|he|she|they) was|since last|for (\d+|two|three|four|five|six|ten|many|a few) (years|months|weeks|days))\b/.test(s)})}]);
 function obWrite(txts){var all=(txts||[]).filter(Boolean).join(" \n").trim(),n=obWords(all),R={n:n,lv:null,pts:0,link:[],struct:[],lex:[],err:[],len:0};if(!n)return R;
   var x=obExpand(all),S=x.split(/[.!?\n]+/).map(function(s){return s.trim()}).filter(Boolean),p=0,lp=0,sp=0,hi=[],h2=[];
   p+=(n>=15)+(n>=30)+(n>=50)+(n>=80);
@@ -22586,16 +22592,16 @@ function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,L0
   function prod(){var t0=Date.now(),F=[],fb=h("p",{class:"hint obfb"}),
       warn=h("p",{class:"obwarn",hidden:true},"🇧🇷 Parece que você escreveu em português. Please answer in English: simple English is fine! Or tap \"Skip\".");
     function upd(){warn.hidden=!F.some(function(t){return obWords(t.value)>=4&&obIsPT(t.value)})}
-    function mk(j){var ta=h("textarea",{class:"inp obta",rows:j?"3":"4",placeholder:j?"Optional: a few more sentences in English.":"Write 2–3 sentences in English.","aria-label":OBPROD[j][0]}),
-        cnt=h("small",{class:"obwc"},j?"0 words · optional":"0 words · aim for 20+");
-      ta.addEventListener("input",function(){var n=obWords(ta.value);cnt.textContent=n+(n===1?" word":" words")+(j?" · optional":" · aim for 20+");cnt.classList.toggle("ok",n>=20);upd()});F.push(ta);return [ta,cnt]}
+    function mk(j){var ta=h("textarea",{class:"inp obta",rows:j?"3":"4",placeholder:j?"Optional: a few more sentences in English.":"Write at least 2 sentences in English.","aria-label":OBPROD[j][0]}),
+        cnt=h("small",{class:"obwc"},j?"0 words · optional":"0 words");
+      ta.addEventListener("input",function(){var n=obWords(ta.value);cnt.textContent=n+(n===1?" word":" words")+(j?" · optional":"");cnt.classList.toggle("ok",n>=20);upd()});F.push(ta);return [ta,cnt]}
     var f1=mk(0),f2=mk(1),more=h("details",{class:"obmore"},h("summary",null,"➕ Want a more precise diagnosis? Write more (optional)"),
       h("div",{class:"obmorein"},h("p",{class:"q"},OBPROD[1][0]),h("small",{class:"hint"},"🇧🇷 "+OBPROD[1][1]),f2[0],h("div",{class:"obwrow"},f2[1])));
     function fin(a,b){R.tm.prod+=Math.min(900,(Date.now()-t0)/1000);R.prod=[a,b];result()}
-    function next(){var v=f1[0].value.trim(),v2=f2[0].value.trim();if(!v){fb.textContent="Write at least one sentence, or tap \"Skip\".";return}
+    function next(){var v=f1[0].value.trim(),v2=f2[0].value.trim();if(!v||(v.split(/[.!?\n]+/).filter(function(z){return obWords(z)>=2}).length<2&&obWords(v)<12)){fb.textContent="Write at least 2 sentences, or tap \"Skip\".";return}
       if(obIsPT(v)||(v2&&obIsPT(v2))){warn.hidden=false;fb.textContent="";return}fin(v,v2)}
     obTFrame(nNow(),tot(),"💬 Writing",h("div",{class:"obq"},h("p",{class:"q"},OBPROD[0][0]),
-      h("p",{class:"hint obwhint"},h("b",null,"Answer in English. "),"2–3 sentences are enough."),
+      h("p",{class:"hint obwhint"},h("b",null,"Answer in English. "),"2 sentences are enough. 💡 Writing more and using linking words (and, but, because, however…) can give you a higher level."),
       h("small",{class:"hint"},"🇧🇷 "+OBPROD[0][1]),f1[0],h("div",{class:"obwrow"},f1[1]),more,warn,fb,
       h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost",onclick:function(){fin("","")}},"Skip"),h("button",{type:"button",class:"btn obnext",onclick:next},"See my result →"))));setTimeout(function(){f1[0].focus()},50)}
   function result(){var w=obWrite(R.prod),o=obCalc(R.items,w,MN);
