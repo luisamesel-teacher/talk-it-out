@@ -256,7 +256,7 @@ body[data-page="account"] #app,body[data-page="welcome"] #app{color:#17213b}
 @media(hover:hover){.gsside:hover{gap:8px}.gsside:hover .lb{max-width:240px}}
 .gsside:focus-visible{gap:8px;outline:3px solid var(--gsi);outline-offset:3px}.gsside:focus-visible .lb{max-width:240px}
 .gsside[hidden]{display:none}
-.gsmore{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}.gsmore summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}.gsmore-in{display:grid;gap:12px;margin-top:8px}.gsmb>b{display:block;margin-bottom:4px}.gsmb p{margin:0 0 4px;text-align:justify}.gsmb ul{margin:0;padding-left:20px}
+.gsmore{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}.gsmore summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gsmore{border-color:#ffd166!important;border-width:2px!important;background:color-mix(in srgb,#ffd166 10%,var(--surface))!important}.gsmore-pill{display:inline-block;background:#ffd166;color:#1d1a4a;border-radius:999px;padding:5px 12px;font-weight:800;white-space:nowrap}.gxwhy{border-left:4px solid #ff9f43;background:color-mix(in srgb,#ff9f43 14%,transparent);border-radius:10px;padding:10px 14px;margin:6px 0 10px;text-align:left}.gxwhy b{display:block;margin-bottom:4px}.gxwhy p{margin:0;line-height:1.5;text-align:left!important}.gsmore-in{display:grid;gap:12px;margin-top:8px}.gsmb>b{display:block;margin-bottom:4px}.gsmb p{margin:0 0 4px;text-align:justify}.gsmb ul{margin:0;padding-left:20px}
 .gsv{display:grid;gap:0;margin:4px 0}
 .gsvr{display:grid;grid-template-columns:52px 22px minmax(0,1fr);align-items:start;gap:8px;min-height:54px}
 .gsvt{font:600 15px var(--label,inherit);text-align:right;padding-top:2px;color:var(--gsr)}
@@ -12426,7 +12426,7 @@ function grammar(m,bk){
       x.tl.forEach(function(r,j){var mk=(marks[j]||"|").split("|");var c1=hl(r[0],mk[0]),c2=hl(r[1],mk[1]);c1.setAttribute("lang","pt");pairs.appendChild(c1);pairs.appendChild(c2)});
       var notes=h("ul",{class:"tlnote"});sents(x.note?supStr(x.note,m):"").filter(function(z){return z&&z.trim()}).forEach(function(z){var k=noteKind(z);notes.appendChild(h("li",{class:k},h("b",{"aria-hidden":"true"},k==="diff"?"≠":k==="same"?"=":"•"),h("span",null,z)))});
       var nadd=x.note?supAdd(x.note,m):null;if(nadd)notes.appendChild(h("li",{class:"suppt-li"},nadd));
-      SL.push({part:part,n:"Português × English",el:h("div",{class:"tl gpaper"},h("h3",null,t("tl")),h("p",{class:"hint"},t("tlKey")),pairs,notes)})}
+      SL.push({part:part,n:"Português × English",el:h("div",{class:"tl gpaper"},h("h3",null,t("tl")),gxWhyEl(gxWhy(m.id,ix,x)),h("p",{class:"hint"},t("tlKey")),pairs,notes)})}
     if(window.GSLX&&GSLX[m.id]&&GSLX[m.id][ix])SL.splice(GSLX[m.id][ix].at==="first"?SL.length-(x&&x.tl&&x.tl.length?3:2):SL.length,0,{part:part,n:GSLX[m.id][ix].n,el:GSLX[m.id][ix].el(m)});
   });
   /* QA-14: grammar screens that only exist in Lessons 2+ (nu / nuX) also come into the module guide, after the main screens, tagged with their lesson */
@@ -22946,15 +22946,19 @@ GSL["c1-1"]={"Past habits and changes":{
   qs:[["At first Sophie hated the noise, but she's ___ it now.",["got used to","used to","use to"]],
       ["Every summer we ___ go to my grandparents' house.",["would","were used to","got used to"]],
       ["What did Ana use to do in every break at school?",["Practise dance routines.","Study architecture.","Answer emails."]]]}};
+/* Luisa (30/11): translanguaging, "why Brazilians make this mistake" — a short text that links the PT × EN difference to the typical error. GXWHY[module][grammar point index]. */
+var GXWHY={"b1-1":["This difference is exactly why Brazilians say “I live here for five years” or “I'm here since 2019”: Portuguese uses the present (moro, estou) with há and desde. In English, something that started in the past and is still true now needs the present perfect: I have lived here for five years. · I've been here since 2019.","This is why Brazilians often say “I use to wake up early”: Portuguese has costumo for the present, but used to only exists in the past. For a present habit, say: I usually wake up early."]};
+function gxWhy(id,ix,x){return (x&&x.why)||(GXWHY[id]||[])[ix]||""}
+function gxWhyEl(t){return t?h("div",{class:"gxwhy"},h("b",null,"⚠️ Why Brazilians make this mistake"),h("p",null,t)):null}
 function gsMore(m,p){var id=m.base?m.base.id:m.id,G=GR[id],ix=G?G.pts.indexOf(p):-1,x=ix>=0?(GX[id]||[])[ix]:null,box=h("div",{class:"gsmore-in"});
   if(p.pt&&m.lv!=="C1")box.appendChild(h("div",{class:"gsmb"},h("b",null,"🇧🇷 Em português"),h("p",{lang:"pt"},p.pt)));
   var sf=(p.form||[]).filter(function(r){return /short/i.test(r[0])});
   if(sf.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"Short forms"),sf.map(function(r){return h("p",null,r[1])})));
   if(x&&x.tl&&x.tl.length&&m.lv!=="C1"){var pr=h("div",{class:"pairs"},h("b",null,"Português"),h("b",null,"English"));x.tl.forEach(function(r){pr.appendChild(h("span",{lang:"pt"},r[0]));pr.appendChild(h("span",null,r[1]))});
-    box.appendChild(h("div",{class:"gsmb"},h("b",null,"Português × English"),pr,x.note?h("p",{class:"gspt",lang:"pt"},supStr(x.note,m)):null))}
+    box.appendChild(h("div",{class:"gsmb"},h("b",null,"Português × English"),gxWhyEl(gxWhy(id,ix,x)),pr,x.note?h("p",{class:"gspt",lang:"pt"},supStr(x.note,m)):null))}
   if(x&&x.tips&&x.tips.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"💡 Tips"),h("ul",null,x.tips.map(function(t){return h("li",null,supStr(t,m))}))));
   try{var nt=lsNotes(m,p);if(nt&&[].concat(nt).length)box.appendChild(h("div",{class:"gsmb"},nt))}catch(e){}
-  return box.children.length?h("details",{class:"gsmore"},h("summary",null,tx("Want more? Portuguese, short forms and tips (optional)","Quer mais? Português, formas curtas e dicas (opcional)")),box):null}
+  return box.children.length?h("details",{class:"gsmore"},h("summary",null,h("span",{class:"gsmore-pill"},"🇧🇷 PT × EN"),gxWhy(id,ix,x)?tx(" Why Brazilians make this mistake + tips"," Por que o brasileiro erra isso + dicas"):tx(" Portuguese, short forms and tips"," Português, formas curtas e dicas")),box):null}
 function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
 function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" aria-label="'+(T.aria||'Timeline: what really happened and the imagined past')+'">',y=160;
   s+='<line x1="24" y1="'+y+'" x2="600" y2="'+y+'" class="gsax" stroke-width="3"/><path d="M612 '+y+'l-14-7v14z" class="gsaxf"/>';
