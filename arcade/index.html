@@ -6070,7 +6070,7 @@ function labCheck(B,fill,line){
   var keys=[].concat.apply([],labLines(B).slice(0,line+1));
   for(var i=0;i<keys.length;i++)if(!fill[keys[i]]&&labNeed(keys[i],fill))return {k:keys[i],miss:1,why:LMODE[B.mode]&&!B.en?"Escolha uma palavra para a caixa “"+lslot(B,keys[i])[0]+"”.":B.labels&&B.labels[keys[i]]?"Choose a word for the “"+B.labels[keys[i]]+"” box. ‖ Escolha uma palavra para a caixa “"+B.labels[keys[i]]+"”.":"Choose a word for the "+LSLOT[keys[i]][0].replace("?","").toLowerCase()+" box."};
   for(i=0;i<keys.length;i++)if(fill[keys[i]]&&labNeed(keys[i],fill)&&fill[keys[i]].bad)return {k:keys[i],why:fill[keys[i]].bad};
-  if(LMODE[B.mode])return LMODE[B.mode].check(B,fill,line);
+  if(LMODE[B.mode])return LMODE[B.mode].check(B,fill,line)||labIntens(B,fill,line);
   var tv=fill.v,to=fill.o,ti=labDi(tv)?fill.i:null;
   if(tv&&tv.pat==="i"&&to&&!to.none)return {k:"o",why:"“"+tv.base+"” doesn't take a thing after it. Choose “— nothing”. Then say where: "+tv.base+" at the hotel."};
   if(tv&&tv.pat==="i"&&fill.r&&!fill.r.none)return {k:"r",why:"“"+tv.base+"” has no thing after it, so no article. Choose “— no article”."};
@@ -6079,7 +6079,7 @@ function labCheck(B,fill,line){
   var s=fill.s,v=fill.v,t=fill.t&&!fill.t.none&&line>=2?fill.t:null,he=s.per===3,who=he?s.w+" = he, she or it":/^(I|You|We|They)$/.test(s.w)?"With "+s.w:s.w+" = they";
   if(B.mode!=="free"){
     if(v.form!==0)return {k:"v",why:"After "+B.mode+", use the verb with no to and no -s: "+B.mode+" "+v.base+"."};
-    return labArt(fill)||labSense(B,fill,line)||labOneDay(fill,line)||labFreqT(fill,line)}
+    return labArt(fill)||labSense(B,fill,line)||labOneDay(fill,line)||labFreqT(fill,line)||labIntens(B,fill,line)}
   var ar=labArt(fill);if(ar)return ar;
   var se=labSense(B,fill,line);if(se)return se;
   var te=labTense(B,fill);if(te)return te;
@@ -6087,7 +6087,7 @@ function labCheck(B,fill,line){
   if(t&&t.tm==="p"&&v.form===2)return {k:"t",why:"“"+t.w+"” is a habit, so the verb stays in the present: "+v.forms[he?1:0]+". Or choose a past time."};
   if(v.form===1&&!he)return {k:"v",why:who+", no -s: "+v.forms[0]+"."};
   if(v.form===0&&he)return {k:"v",why:who+", so add -s: "+v.forms[1]+"."};
-  return null;
+  return labIntens(B,fill,line);
 }
 function labFreqT(fill,line){var f=fill.f,t=fill.t;if(line>=2&&ww0(f)&&isFreqT(t))return {k:"t",why:"“"+f.w+"” and “"+t.w+"” both say how often. Use only one: choose “— no time” or “— no frequency word”."};return null}
 function labOneDay(fill,line){var f=fill.f,t=fill.t;if(line>=2&&f&&!f.none&&!f.bad&&t&&!t.none&&!t.bad&&/^(today|tomorrow|tonight)$/.test(t.w))return {k:"t",why:"“"+f.w+"” is a habit (many times), but “"+t.w+"” is one day. Use only one: choose “— no time” or a habit time."};return null}
@@ -6116,7 +6116,7 @@ function labTense(B,fill){
   if(v&&t&&t.tm==="p"&&v.form===2)return {k:"t",why:"“"+t.w+"” is a habit, but “"+v.w+"” is past. Choose a past time like yesterday."};
   return null;
 }
-function ww0(x){return !!x&&!x.none&&!x.bad}
+function ww0(x){return !!x&&!x.none&&!x.bad} /* LUISA-FB11b: very / really / so must have an adjective or adverb after it; never right before the verb, a person or the end of the line */ function labIntens(B,fill,line){var tk=labSentence(B,fill,line+1),IN=/^(very|really|so|too|quite|extremely)$/i;for(var q=0;q<tk.length;q++){var w0=String(tk[q][0]).replace(/[.,!?…]+$/,"");if(!IN.test(w0))continue;var nx=tk[q+1],kk=null;for(var k in fill)if(fill[k]&&fill[k].w===w0&&!fill[k].none)kk=k;if(!kk)continue;if(!nx||/[.!?…]$/.test(tk[q][0]))return {k:kk,why:"“"+w0+"” needs a word after it: an adjective or an adverb (very tired, very quickly). Choose one, or take out “"+w0+"”."};if(nx[1]==="v"||nx[1]==="s")return {k:kk,why:"“"+w0+"” doesn't go before a verb or a person. It goes before an adjective or an adverb: very tired, very quickly. With a verb, say really (I really like it) or very much at the end (I like it very much)."}}return null}
 /* does it make sense? the verb must go with the object, and the adjective with the noun */
 function labSense(B,fill,line){
   var v=fill.v,o=fill.o,ad=fill.a,objs=B.o.map(function(x){var p=x.split("|");return {n:(p[0]?p[0]+" ":"")+p[1],cat:p[2]}}),vbs=B.v.map(function(x){var p=x.split("|");return {b:p[0],cats:p[3]||""}});
@@ -6323,7 +6323,7 @@ function cmpSense(fill,line){
     else if(ok(s)&&!it&&w.sc.indexOf(s.cat)<0)out.push({k:"w",other:"s",why:"“"+s.w+" … "+w.w+"” não combina. Escolha outro para quê. · Choose another “for”."});
     else if(v&&w.ad.indexOf(v.base)<0)out.push({k:"w",other:"v",why:"“"+v.base+" "+w.w+"” não soa natural. “"+w.w.charAt(0).toUpperCase()+w.w.slice(1)+"” combina com: "+w.ad.join(", ")+". · “"+w.w+"” goes with: "+w.ad.join(", ")+"."});
     else if(ok(o)&&o.ty==="s")out.push({k:"w",other:"o",why:"Já tem “"+o.w+"”: escolha só um, “"+o.w+"” ou “"+w.w+"”. · Use only one of them."})}
-  return out;
+  var mm=fill.m,ff=fill.f;if(line>=2&&ok(mm)&&v&&ff&&!ff.bad){var dd=ff.none?"":ff.ty,kd=dd==="a"?"a":(dd==="m"||(!dd&&v.form===1))?"c":(dd==="t"||dd==="tm"||v.form===2)?"s":"b";if(mm.ty==="b"&&kd!=="b")out.push({k:"m",why:"Very goes only with the normal adjective: very "+v.forms[0]+". · Very + normal adjective only."});else if(mm.ty==="c"&&kd!=="c")out.push({k:"m",why:"“"+mm.w+"” goes only before a comparative: "+mm.w+" "+(v.long?"more "+v.forms[0]:v.forms[1])+". · "+mm.w+" + comparative only."})} return out;
 }
 function labCmp(B,fill,line){
   var s=fill.s,r=fill.r,f=fill.f,v=fill.v,o=fill.o,m=fill.m,ok=function(x){return x&&!x.bad&&!x.none},se=cmpSense(fill,0);
