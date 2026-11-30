@@ -9604,7 +9604,7 @@ var QWRULES=[
  ["tags","g:b1-6",function(G,R,D,RAW){return /,\s*[a-z']+ [a-z]+\s*\?\s*$/i.test(RAW)&&/\b(isn't|aren't|wasn't|weren't|don't|doesn't|didn't|can't|won't|haven't|hasn't|is|are|was|were|do|does|did|can|will|shall|have|has) (it|you|he|she|they|we|i|there) $/.test(R)&&D.g.trim().split(" ").length<=3&&D.g!==D.r}],
   /* ORD-01 (28/11): Right now (a1-5) */
   ["stative","g:a1-5",function(G,R,D){var re=/(\b(am|is|are)|\s'(m|s|re))( not)? (liking|loving|hating|wanting|needing|knowing|understanding|believing|preferring)\b/;return re.test(G)&&!re.test(R)}],
-  ["routinecont","g:a1-5",function(G,R,D){var re=/(\b(am|is|are)|\s'(m|s|re))( not)? \w+ing\b/;return re.test(G)&&!re.test(R)&&!/\b(is|are|was|were) \w+(ed|en)\b/.test(R)&&/\b(every|usually|always|often|never|sometimes|home town|job|nurse|our home)\b/.test(R)}],
+  ["routinecont","g:a1-5",function(G,R,D){var re=/(\b(am|is|are)|\s'(m|s|re)|\b(i|you|we|they|he|she|it)'(m|s|re))( not)?( (usually|always|often|never|sometimes|normally|generally))? \w+ing\b/;return re.test(G)&&!re.test(R)&&!/\b(is|are|was|were) \w+(ed|en)\b/.test(R)&&/\b(every|usually|always|often|never|sometimes|normally|home town|job|nurse|our home)\b/.test(R)}],
   ["contform","g:a1-5",function(G,R,D){var re=/(\b(am|is|are)|\s'(m|s|re))( not)? (?!going\b)\w+ing\b/;if(!re.test(R)||re.test(G)||/\b(was|were|going to)\b/.test(R))return false;
     var m=G.match(/\b(i|you|he|she|it|we|they) (?!going\b)(\w+ing)\b/);if(m&&R.indexOf(m[2])>=0)return true;
     if(/(\b(am|is|are)|\s'(m|s|re))( not)? (work|study|watch|cook|play|read|sleep|eat|drink|wait|wear|go|do|talk|listen|run|rain|snow|dance|look|write|use)\b/.test(G))return true;
@@ -10451,7 +10451,7 @@ QWRULES.push(
  ["wishwould","g:c1-6",function(G,R,D){var re=/\bwish (you|he|she|they|we|it|people) (would|wouldn't)\b/;return re.test(R)&&!re.test(G)}],
  ["emphdid","g:c1-6",function(G,R,D){return /^ (i|you|he|she|we|they) did (tell|lock|send|say|call|pay|close|finish|try|ask|warn|see|understand|mention|check|turn|switch|post|leave|book)\b/.test(R)&&/^ (i|you|he|she|we|they) (do|was|does|am|have) /.test(G)}],
  ["c1attitude","g:c1-6",function(G,R,D){return /\b(in two minds|regret not \w+ing)\b/.test(R)&&!/\b(in two minds|regret not \w+ing)\b/.test(G)}]);
-QWRULES.unshift(["uncount","g:a1-4",function(G,R,D){var g=D.g.trim(),r=D.r.trim();return g===r+"s"&&/^(information|advice|news|furniture|luggage|baggage|homework|equipment|money|bread|rice|research|knowledge|evidence|feedback|traffic|weather|work)$/.test(r)}]);
+QWRULES.unshift(["uncount","g:a1-4",function(G,R,D){var g=D.g.trim(),r=D.r.trim();if(r==="work"&&/\b(i|you|we|they)( usually| always| often| never| sometimes| also| still)? works\b/.test(G))return false;return g===r+"s"&&/^(information|advice|news|furniture|luggage|baggage|homework|equipment|money|bread|rice|research|knowledge|evidence|feedback|traffic|weather|work)$/.test(r)}]);
 /* AUD2-a1-1 (30/11): my address are/am e "a engineer" são erros do a1-1 (verb to be; a/an antes de profissão) */
 QWRULES.unshift(["addrbe","g:a1-1",function(G,R){return /\bmy address (are|am)\b/.test(G)&&/\bmy address is\b/.test(R)}]);
 QWRULES.unshift(["anjob","g:a1-1",function(G,R){var m=/\ba (engineer|architect|artist|accountant|electrician|actor|optician|office worker)\b/.exec(G);return !!m&&R.indexOf(" an "+m[1])>=0}]);
