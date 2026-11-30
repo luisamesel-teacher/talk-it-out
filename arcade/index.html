@@ -190,6 +190,7 @@ body.light .srbox,html[data-theme=light] .srbox{background:#fff}
 .gsform>div{background:var(--gsbox);border-radius:12px;padding:.6em;text-align:center;font:700 clamp(15px,4.6cqh,28px) var(--display,inherit)}
 .gsform small{display:block;font:500 clamp(11px,2.6cqh,16px) var(--label,inherit);color:var(--muted);margin-top:4px}.gsform .gsarr{background:none;color:var(--muted)}
 .gsvis{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:1.8cqh 3cqh;align-items:baseline;font:700 clamp(15px,4.6cqh,28px)/1.3 var(--body,inherit);background:var(--gsbox);border:2px solid var(--line);border-radius:14px;padding:2.6cqh 3.4cqh}
+.gsstrip{display:flex;flex-wrap:wrap;align-items:center;gap:1.4cqh 1.6cqh}.gsxtra{border:2px dashed var(--gsy);border-radius:12px;padding:.3em .55em}.gsxtra small{display:block;font:500 clamp(11px,2.6cqh,16px) var(--label,inherit);color:var(--muted);margin-top:2px}
 .gsex{font-weight:600}.gspt{margin:0;font-size:clamp(13px,3cqh,18px);color:var(--muted)}
 .gscmp{display:grid;gap:10px}.gscmp>div{border-radius:12px;padding:.6em .9em;font:700 clamp(15px,4.8cqh,30px) var(--body,inherit)}
 .gscmp .no{background:rgba(255,135,125,.14);border:2px solid #ff877d}.gscmp .yes{background:rgba(126,224,168,.12);border:2px solid #2fb36b}
@@ -22000,6 +22001,19 @@ var GSL={"b2-2":{"Third conditional":{
   qs:[["If Ben ___ an alarm, he would have woken up in time.",["had set","would have set","set"]],
       ["If he had found his passport earlier, the taxi ___ for twenty minutes.",["wouldn't have waited","hadn't waited","won't wait"]],
       ["“If you had caught that flight, you wouldn't have met her.” What really happened?",["Ben missed the flight and met her.","Ben caught the flight and met her.","Ben didn't meet anyone new."]]]}}};
+/* LUISA-GS3 (30/11): b2-1 Lesson 1 */
+GSL["b2-1"]={"Non-defining relative clauses":{
+  story:'Ana and Leo <b class="gsr">chose</b> Oscar Niemeyer for their presentation. Niemeyer<b class="gsy">, who</b> was born in Rio<b class="gsy">,</b> <b class="gsr">designed</b> the main buildings in Brasília. Brasília<b class="gsy">, which</b> became the capital in 1960<b class="gsy">,</b> <b class="gsr">was built</b> in less than four years.',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="Brasília, which became the capital in 1960, was built in less than four years. The part between commas is extra information."><span>Brasília</span><span class="gsxtra"><b class="gsy">, which</b> became the capital in 1960<b class="gsy">,</b><small>extra information · take it out and the sentence still works</small></span><span>was built in less than four years.</span></div>',
+  rule:"Put extra information between commas with who, which, whose or where, never that.",
+  form:['Niemeyer<b class="gsy">, who</b> was born in Rio<b class="gsy">,</b> …','extra information: commas','the architect <b class="gsy">who</b> designed Brasília','necessary information: no commas'],
+  ex:['Let\'s mention Rio de Janeiro<b class="gsy">, where</b> he was born.','The museum in Niterói<b class="gsy">, whose</b> shape looks like a flying saucer<b class="gsy">,</b> is amazing.'],
+  pt:"who = que (pessoa) · which = que (coisa) · where = onde · whose = cujo",
+  bad:["Niemeyer, that designed Brasília, loved curves.",'Niemeyer, <b class="gsy">who</b> designed Brasília, loved curves.'],
+  tip:'Commas + extra information → <b class="gsy">who / which / whose / where</b>, never that',
+  qs:[["Brasília, ___ became the capital in 1960, was built in less than four years.",["which","that","who"]],
+      ["Let's also mention Rio de Janeiro, ___ he was born.",["where","which","that"]],
+      ["What do we learn about Brasília?",["It was built in less than four years.","Niemeyer was born there.","It became the capital in 1950."]]]}};
 /* LUISA-GS2 (30/11): first Lesson of the first module of A1, A2, B1 and C1 */
 GSL["a1-1"]={"Verb to be":{
   story:'It<b class="gsy">\'s</b> Ana\'s first day at Sunny English School. She <b class="gsr">arrives</b> for the eight o\'clock class and <b class="gsr">meets</b> Kate, the receptionist. Ana <b class="gsy">is</b> from Recife, in Brazil. Her teacher <b class="gsy">is</b> Mr Lee.',
