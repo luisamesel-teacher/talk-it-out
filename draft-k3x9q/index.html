@@ -21357,7 +21357,7 @@ function obSkipTest(m){S.obSkip=m.id;save();checkpoint(m)}
     if(!A.some(function(x){return x.k===K&&x.d===today()})){A.push({k:K,d:today(),a:LS.tot?LS.ok/LS.tot:1});if(A.length>6)A.shift();obDayN().fin=1;save()}}};
 })();
 /* ---------- ACCOUNT (30/11, Luisa): log in with e-mail + password (and Google when it's switched on in Supabase). Progress (S) is saved in the student's own row of public.progress; the device copy stays as before. ---------- */
-var SB_URL="https://uivbhwjklvevaglpiwui.supabase.co",SB_KEY="sb_publishable_iJLGDTrnZu2hwZ2oLgOdZQ_nMrAuXRY",SB_GOOGLE=false,SB=null,SBU=null,sbT=null,sbBusy=false;
+var SB_URL="https://uivbhwjklvevaglpiwui.supabase.co",SB_KEY="sb_publishable_iJLGDTrnZu2hwZ2oLgOdZQ_nMrAuXRY",SB_GOOGLE=true,SB=null,SBU=null,sbT=null,sbBusy=false;
 function sbLoad(cb){if(SB){cb&&cb(SB);return}if(window.supabase&&window.supabase.createClient){try{SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){SB=null}sbWire();cb&&cb(SB);return}
   if(window.SB_LOADING){(window.SB_Q=window.SB_Q||[]).push(cb);return}window.SB_LOADING=1;window.SB_Q=[cb];
   var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";s.async=true;
