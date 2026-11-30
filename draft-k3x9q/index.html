@@ -23014,7 +23014,7 @@ var LM_FUNIC={halloween:"🎃",christmas:"🎄",fifteen:"🎂","sp-football":"�
 function lmFunCard(m,after){var own=lmOwned(m),p=lmPrice(m),can=S.coins>=p,sp=/^sp-/.test(m.id);
   return h("div",{class:"lm-fc "+(sp?"k-sport":"k-party")+(own?" own":"")},h("span",{class:"lm-rib","aria-hidden":"true"},LM_FUNIC[m.id]||"🎉"),h("span",{class:"lm-xt"},lvTag(m.lv),h("span",{class:"lm-kind"},sp?"Sports":"Celebrations")),h("b",null,m.t.replace(/^Sports · /,"")),h("small",null,m.g),
     own?h("button",{type:"button",class:"lm-fbtn own",onclick:function(){go(m.id)}},"Open →"):h("button",{type:"button",class:"lm-fbtn"+(can?"":" off"),"aria-label":can?"Unlock for "+p+" coins":"Locked: "+p+" coins, you need "+(p-S.coins)+" more",onclick:function(){lmBuy(m,after)}},can?"🪙 "+p+" · Unlock":"🔒 "+p+" · need "+(p-S.coins)+" more"))}
-function lmFunSection(){var box=h("section",{class:"lm-fun lm-fun"+(window.LM_FUNSTYLE||"A")},h("p",{class:"hint"},"Extra lessons just for fun. Your course lessons are always free."));
+function lmFunSection(){var box=h("section",{class:"lm-fun lm-fun"+(window.LM_FUNSTYLE||"B")},h("p",{class:"hint"},"Extra lessons just for fun. Your course lessons are always free."));
   var g=h("div",{class:"lm-grid"});function fill(){g.innerHTML="";lmFunList().forEach(function(m){g.appendChild(lmFunCard(m,fill))})}fill();box.appendChild(g);return box}
 function lmFunLock(m){var a=app();cur={k:"funlock"};var p=lmPrice(m);
   a.appendChild(h("section",{class:"card lm-lock"},h("span",{class:"label"},"🎉 Fun lesson · "+m.lv),h("h2",null,m.t),h("p",null,m.g),
