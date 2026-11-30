@@ -3267,7 +3267,7 @@ function gReady(ui){if(cur&&TURNG.indexOf(cur.k)>=0){gStartNow(ui);return}if(cur
   var host=ui.stage,onst=host&&host.offsetHeight>160;
   GP.sb=h("div",{class:"gstartbar"+(onst?" onstage":""),role:"region","aria-label":"Start the game"},h("span",null,onst?"👀 Ready?":"👀 See the whole game? Then:"),b);
   if(onst){host.classList.add("gshost");host.appendChild(GP.sb)}else document.body.appendChild(GP.sb);setTimeout(function(){try{b.focus({preventScroll:true})}catch(e){}},400)}
-function gOverlay(node){gClose();GP.ov=h("div",{class:"gov",role:"dialog","aria-modal":"true"},node);document.body.appendChild(GP.ov);var b=GP.ov.querySelector(".btn.big");if(b)setTimeout(function(){try{b.focus()}catch(e){}},30)}
+function gOverlay(node){gClose();GP.ov=h("div",{class:"gov",role:"dialog","aria-modal":"true"},node);document.body.appendChild(GP.ov);var b=GP.ov.querySelector(".btn.big");if(b)setTimeout(function(){try{b.focus({preventScroll:true})}catch(e){}},30)}
 var _appBase=app;app=function(){gClose();GP.on=false;GP.acc=0;return _appBase()};
 var GICONS={tennis:"🎾",duel:"👾",zap:"⚡",race:"🏎️",penalty:"⚽",sort:"🧺",pool:"🎱"};
 var GLIST=["tennis","duel","race","zap","penalty","sort","pool"];
@@ -3301,7 +3301,7 @@ function gIntro(m,k,ui){
     h("ol",{class:"ghow"},HOW[k](lvl).map(function(s){return h("li",null,h("span",{class:"e","aria-hidden":"true"},s[0]),h("span",null,s[1]))})),
     h("p",{class:"hint"},"⏸ Press P or the Pause button to stop the game at any time."),
     h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},"← Back"),playW)));
-  if(!chosen)setTimeout(function(){var b=pills.querySelector(".lvpill:not([disabled])");try{b&&b.focus()}catch(e){}},40);
+  if(!chosen)setTimeout(function(){var b=pills.querySelector(".lvpill:not([disabled])");try{b&&b.focus({preventScroll:true})}catch(e){}},40);
 }
 function gCount(n,ui,first){
   var my=tok,el=h("div",{class:"gcount"},String(n));
@@ -6392,7 +6392,7 @@ function wdoll(m){
   function which(x){x=norm(x).replace(/^(a pair of|pair of|a|an|the|my|her|his|some) /,"");return which1(x)||(/ves$/.test(x)&&which1(x.replace(/ves$/,"f")))||(/(ss|sh|ch|x)es$/.test(x)&&which1(x.replace(/es$/,"")))||(/s$/.test(x)&&which1(x.replace(/s$/,"")))||null}
   /* 29/11 (Luisa): "só aparecia check the spelling" -> real help: letters appear on the card after each miss (or tap a piece), near misses show the right spelling, Portuguese words get the English word */
   var miss1=0,PTH=/^A[12]$/.test(m.lv||"");
-  function mask(p){var r=(lvl<=2?1:0)+miss1+(p.hx||0);if(r<=0)return "?";var k=0;return p.n.split("").map(function(ch){if(ch==="-"||ch===" ")return ch;k++;return k<=r?ch:"_"}).join(" ")}
+  function mask(p){var r=(lvl<=3?1:0)+miss1+(p.hx||0);if(r<=0)return "?";var k=0;return p.n.split("").map(function(ch){if(ch==="-"||ch===" ")return ch;k++;return k<=r?ch:"_"}).join(" ")}
   function nearest(x){var best=null,bd=9;todo.forEach(function(p){[p.n.toLowerCase()].concat(DIT[p.n].a).forEach(function(w){var d=lev(x,w);if(d<bd){bd=d;best=p}})});return bd<=(x.length>6?2:1)?best:null}
   function deac(x){try{x=x.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}catch(e){}return norm(x)}
   function ptWord(x){x=deac(x).replace(/^(a|o|as|os|um|uma) /,"");var hit=null;Object.keys(DPT).forEach(function(k){DPT[k].split("/").forEach(function(w){if(deac(w)===x)hit=k})});return hit}
@@ -6417,27 +6417,32 @@ function wdoll(m){
       miss1++;drawCard();msg.textContent="🤔 “"+x+"” isn't a word for these clothes. Look at the letters on the cards"+(miss1>=2?" (one more letter each time)":"")+"."+(PTH?" Dica: veja as letras nos cartões ou toque numa peça.":"");msg.className="dlmsg bad";return}
     var p=todo.filter(function(q){return q.n===k})[0];
     if(!p){msg.textContent=outfit.some(function(q){return q.n===k})?"✓ The "+k+" is already on.":"“"+k+"” is a clothes word, but it isn't in this picture.";msg.className="dlmsg";return}
-    msg.textContent="✓ "+k+"! "+(lvl<=2?"What colour is it?":"Which one is it?");msg.className="dlmsg ok";choose(p)}
+    msg.textContent="✓ "+k+"! "+(lvl<=2?"What colour is it?":lvl===5?"Now type it: a + size + colour + piece.":"Which one is it?");msg.className="dlmsg ok";choose(p)}
   function choose(p){picking=p;inp.disabled=true;drawCard();optBox.innerHTML="";
     var right=lvl<=2?p.c:(lvl===3?dPiece(p):dArt(dPiece(p))+dPiece(p)),opts=[right],cs=shuffle(CL.filter(function(c){return c!==p.c}));
     function phr(q,swap){var w=(q.z?(swap?q.c+" "+q.z:q.z+" "+q.c):q.c)+" "+q.n;return lvl>=4?dArt(w)+w:w}
     if(lvl>=4&&p.z)opts.push(phr(p,true));
     if(lvl>=3&&p.z)opts.push(lvl>=4?phr({z:p.z==="long"?"short":"long",c:p.c,n:p.n}):(p.z==="long"?"short":"long")+" "+p.c+" "+p.n);
     while(opts.length<NOPT){var c=cs.shift();var o=lvl<=2?c:(lvl===3?(p.z?p.z+" ":"")+c+" "+p.n:phr({z:p.z,c:c,n:p.n}));if(opts.indexOf(o)<0)opts.push(o)}
+    /* ALU-G-doll-01: no nível 5 o aluno digita a peça inteira, na ordem (a long red dress) */
+    if(lvl===5){var ti=h("input",{class:"dlin",type:"text",autocomplete:"off",autocapitalize:"off",spellcheck:"false",placeholder:"a + size + colour + piece…","aria-label":"Type the words for this piece, in order"}),tb=h("button",{class:"btn"},"OK");
+      var chk=function(){if(GP.on||picking!==p)return;var v=norm(ti.value);if(!v)return;if(v===norm(right)||v===norm(dPiece(p)))ok(tb);else{ti.value="";bad(null,v,right)}};
+      tb.onclick=chk;ti.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chk()}});optBox.appendChild(h("div",{class:"dlrow"},ti,tb));setTimeout(function(){try{ti.focus({preventScroll:true})}catch(e){}},50);return}
     shuffle(opts).forEach(function(o){var b=h("button",{class:"opt dlopt"},o);b.onclick=function(){if(GP.on||picking!==p)return;if(o===right)ok(b);else bad(b,o,right)};optBox.appendChild(b)})}
   function ok(b){var p=picking;picking=null;b.classList.add("ok");if(p.s==="full"){delete dressed.top;delete dressed.bottom}if(p.s==="top"||p.s==="bottom")delete dressed.full;
     dressed[p.s]=p;todo=todo.filter(function(q){return q!==p});draw();drawCard();ui.talk(pick(["Perfect!","Looking good!","Nice choice!"])+" "+dArt(dPiece(p))+dPiece(p)+".");
     setTimeout(function(){if(my!==tok)return;optBox.innerHTML="";inp.disabled=false;try{inp.focus({preventScroll:true})}catch(e){}
       if(!todo.length){done++;score();msg.textContent="🎉 Outfit complete!";msg.className="dlmsg ok";ri++;setTimeout(function(){if(my===tok)round()},1100)}},500)}
-  function bad(b,o,right){b.classList.add("bad");b.disabled=true;hearts--;score();
-    msg.textContent=lvl>=4&&o.indexOf(picking.c)>=0&&picking.z&&o.indexOf(picking.z)>=0?"✗ Check the order: size → colour → noun.":"✗ Not "+o+". Look at the picture again.";msg.className="dlmsg bad";
-    miss(m,"doll","Dress the doll: "+dPiece(picking),o,right,lvl>=4?"Size → colour → noun.":"");if(hearts<=0)end(false)}
+  function bad(b,o,right){if(b){b.classList.add("bad");b.disabled=true}hearts--;score();var ord=lvl>=4&&o.indexOf(picking.c)>=0&&!!picking.z&&o.indexOf(picking.z)>=0;
+    msg.textContent=ord?"✗ Check the order: size → colour → noun.":"✗ Not "+o+". Look at the picture again.";msg.className="dlmsg bad";
+    /* QA-40 (Luisa: "tá dando a resposta assim que a pessoa erra"): só o erro de ordem vai como erro de gramática; cor ou tamanho errado não abre aviso com a resposta */
+    miss(m,"doll","Dress the doll: "+dPiece(picking),o,right,ord?"Size → colour → noun.":"");if(hearts<=0)end(false)}
   function end(win){if(my!==tok)return;inp.disabled=true;setTimeout(function(){if(my===tok)arcadeEnd(m,"doll",win,done+" outfits · "+(3-hearts)+" mistakes",lvl)},700)}
   go1.onclick=submit;inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();submit()}});
   score();draw();ui.ready(function(){if(my===tok)round()});
 }
 GAMES.doll=wdoll;GICONS.doll="👗";GLIST.push("doll");TURNG.push("doll");
-HOW.doll=function(l){return [["👀","Look at the clothes in the picture."],["⌨️","Write the name of each piece (dress, boots…) and press Enter."],["🎨",l<=2?"Then choose its colour.":l===3?"Then choose the right one: size and colour.":"Then choose the right words, in the right order: a long red dress."],["❤️","A wrong choice costs a heart. Dress 4 outfits to win."]]};
+HOW.doll=function(l){return [["👀","Look at the clothes in the picture."],["⌨️","Write the name of each piece (dress, boots…) and press Enter."],["🎨",l<=2?"Then choose its colour.":l===3?"Then choose the right one: size and colour.":l===4?"Then choose the right words, in the right order: a long red dress.":"Then type the words, in the right order: a long red dress."],["❤️","A wrong choice costs a heart. Dress 4 outfits to win."]]};
 COACH.doll=[[".dlcard","These are the clothes for your doll."],[".dlrow","Write the name of a piece and press Enter. Then choose its colour."],[".dlfig","Your doll gets dressed piece by piece."]];
 Object.assign(T.en,{doll:"Dress the doll",dollD:"See the clothes, write their names, then choose the right colour."});
 Object.assign(T.pt,{doll:"Dress the doll",dollD:"Veja as roupas, escreva o nome e escolha a cor certa."});
@@ -7074,6 +7079,7 @@ function qwToast(key){var T=qwTgt(key),x=(S.qwhint||{})[key];if(!T||!x)return;va
   document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.classList.add("out")},12000);setTimeout(function(){if(el.parentNode)el.remove()},12600)}
 window.addEventListener("hashchange",function(){var t=document.querySelector(".qwtoast");if(t)t.remove()});
 (function(){var ms=miss;miss=function(m,k,q,got,right,why){ms.apply(this,arguments);if(window.ONLY_GAMES)return;
+  if(k==="doll"&&!why)return; /* QA-40: no Dress the doll, cor ou peça errada não é erro de gramática (sem aviso com a resposta) */
   var f=qwFind(q,got,right);if(!f)return;var key=f.kind+":"+f.id;if(!S.qwhint)S.qwhint={};var x=S.qwhint[key]||{n:0};
   x.n++;x.d=Date.now();x.got=String(got);x.right=String(right);x.q=String(q||"");x.rule=f.rule;x.from=m?m.id:"";S.qwhint[key]=x;save();
   if(f.kind==="qw"){var done=(S.qw||{})[f.id];if(done&&done.post>=3&&x.d-(done.d||0)<864e5)return}
