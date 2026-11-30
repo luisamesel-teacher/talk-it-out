@@ -15451,7 +15451,7 @@ var INPUT2={
   ["What is the blog post mainly about?",["Life before and after a move abroad.", "How to run a bike-tour business in Lisbon.", "Why the writer misses home and family so much."],"gist","The writer compares life before and after the move. ⟦Antes e depois da mudança.⟧"],
   ["“The Lisbon accent was a real shock” means the writer…",["was surprised by how people spoke there.", "was surprised that people there spoke another language.", "had a bad experience on their first day in the city."],"vocab","A shock = a big, unpleasant surprise. ⟦Um susto, uma surpresa grande.⟧"],
   ["Why does the writer say “I spoke Portuguese, right?”",["They thought the language would be easy there.", "Their friends in Lisbon didn't understand Portuguese.", "They wanted to learn the local accent before moving."],"inference","The question shows they thought it would be easy… and then the accent was a shock."],
-  ["The writer's family has visited Lisbon.",["The text doesn't say","True","False"],"tfng","The text says the writer hasn't been back to Brazil since 2023. It says nothing about the family visiting."],
+  ["The writer's friends in Lisbon are Brazilian.",["The text doesn't say","True","False"],"tfng","The writer has made wonderful friends in Lisbon, but the text doesn't say where they are from. ⟦O texto não diz de onde são os amigos.⟧"],
   ["How does the writer feel about the decision to move?",["Happy with it, although the start was difficult.","Sorry about it, because the first year was hard.","Unsure, because people often ask about it."],"feeling","“I don't have any (regrets)” + “never too late to start again” = a positive feeling."]]},
 "b1-2":{who:"Pharmacist",name:"Nadia",grN:2,
  conv:[
@@ -16713,7 +16713,7 @@ function lsAnchors(D,key){var C=D.conv||[],N=C.length,Qs=D.convQs||[],K=Qs.lengt
     return best>=1?at:Math.max(0,Math.round(N*(qi+1)/K)-1)})}
 /* QA-45 (30/11): pergunta da conversa nunca aparece antes da fala que a responde. 1) 'at the end / by the end' → depois da última fala; 2) se a explicação cita uma fala entre aspas, a pergunta vai para o bloco dessa fala ou depois; 3) LSCUTS continua mandando (ajuste manual vence). */
 var lsAnchors0=lsAnchors;
-LSCUTS["sp-surf#2"]=[null,null,8,null,null,null]; /* 'The student is wearing a leash today.' → depois de 'Remember to wear the leash' (fala 9) */
+LSCUTS["sp-surf#2"]=[null,null,8,null,null,null]; LSCUTS["b1-1"]=[null,null,null,8,null]; /* Daniel owns a restaurant → resposta "Not yet" na fala 8 */ /* 'The student is wearing a leash today.' → depois de 'Remember to wear the leash' (fala 9) */
 lsAnchors=function(D,key){var C=D.conv||[],N=C.length,fix=LSCUTS[key]||[],nm=function(s){return lsPlain(String(s)).toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim()};
  return lsAnchors0(D,key).map(function(at,qi){var q=(D.convQs||[])[qi];if(!q||fix[qi]!=null)return at;
   if(/\b(at|by) the end\b/i.test(q[0]))return N-1;
