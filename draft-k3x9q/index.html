@@ -1127,7 +1127,7 @@ body[data-page="module"] .gdesc{display:none}
 .gpaper .b-mist .fb.no s{color:#c23f37!important}
 .gpaper .tipbox,.gpaper .tl{background:rgba(255,255,255,.75)!important;color:#2b2416!important;border-color:#e2cf98!important}.gpaper .tipbox *,.gpaper .tl *{color:#2b2416}.gpaper .tipbox .label,.gpaper .tl .hint{color:#6b5d3f!important}.gpaper .pairs>*{background:#fff!important;color:#2b2416!important;border-color:#e5d6aa!important}.gpaper .kw,.gpaper .tipbox .kw{color:#5b3fb0!important}.gpaper mark,.gpaper .hl{color:#2b2416!important}
 @media (max-width:640px){.gpaper{padding-left:30px!important;background-image:linear-gradient(90deg,transparent 18px,rgba(214,92,92,.35) 18px,rgba(214,92,92,.35) 20px,transparent 20px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,rgba(120,150,190,.18) 31px,rgba(120,150,190,.18) 32px)!important}}
-.poolctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.poolpull{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:44px;padding:6px 0;border-radius:14px;background:rgba(10,14,40,.78);box-shadow:0 0 0 2px rgba(255,255,255,.25);touch-action:none;user-select:none;cursor:grab}.poolpull span{font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff}.poolpull small{color:#ffd166;font-size:16px}.poolpull b{position:relative;width:12px;height:90px;border-radius:8px;background:linear-gradient(#c8955a,#8a5a2b);overflow:hidden}.poolpull b i{position:absolute;left:0;right:0;top:0;height:0;background:linear-gradient(#7CFC9A,#ffd166 60%,#ff6b6b)}.poolpull[hidden]{display:none}.poolctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .poolctl .aimbtn{min-width:56px;min-height:52px;font-size:24px;touch-action:none;user-select:none}
 .pmeter{display:flex;flex-direction:column;gap:4px;min-width:170px;flex:1;max-width:280px}.pmeter span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .pmeter b{display:block;height:16px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);overflow:hidden}
@@ -3880,7 +3880,7 @@ var HOW={
  race:function(l){return [["🏎️","Steer with ← → or tap the left or right side of the road."],["🧩","Three gates come with three words. Drive into the next word of the sentence."],["🎨","Emoji and colours help you: blue = subject, red = verb, green = adjective."],["❤️","A wrong gate costs a life. Finish the sentences before the robot!"]]},
  penalty:function(l){return [["🎯","Aim: move the mouse or drag your finger. You can also use ← → ↑ ↓."],["⚽","Shoot: click or tap where you want the ball to go. SPACE and the SHOOT button work too."],["❓","Goal? Now answer the question. Only a right answer makes the goal count."],["🏆",l>=5?"Final phase: 5 shots. Score all 5!":"You have 10 shots. Score "+(l>=4?8:5+l)+" to pass phase "+l+"."]]},
  sort:function(l){return [["⬇️","Words fall from the sky."],["🧺","Put each word in the right basket: tap the basket, or move with ← → and drop with ↓."],["❤️","A wrong basket costs a life. You have 3."],["🏆","Sort "+sortNeed(l)+" words to win."]]},
- pool:function(l){return [l>=5?["🎱","Impossible: drag back from the white ball like a slingshot. Direction = angle, distance = power. Let go to shoot."]:["🎱","Touch or click the table where you want to aim and let go: the angle locks. Power: on a phone, drag your finger away from the white ball (near = soft, far = strong) and let go; on a computer, move sideways and click."],["🔤","Hit the word ball into the right pocket."],["❌","Wrong pocket, or the white ball in a pocket: you lose a life."],["🏆","Pocket "+poolNeed(l)+" words in the right pockets to win."]]}
+ pool:function(l){return [l>=5?["🎱","Impossible: drag back from the white ball like a slingshot. Direction = angle, distance = power. Let go to shoot."]:["🎱","Touch or click the table to aim. Phone: pull the cue at the side down and let go (further = stronger). Computer: press SHOOT or Space, the power bar goes up and down slowly, press again to stop it and shoot."],["🔤","Hit the word ball into the right pocket."],["❌","Wrong pocket, or the white ball in a pocket: you lose a life."],["🏆","Pocket "+poolNeed(l)+" words in the right pockets to win."]]}
 };
 function gRestart(m,k,lv){if(lv){if(!S.pick)S.pick={};S.pick[m.id+":"+k]=lv;save()}GP.quick=m.id+":"+k;GAMES[k](m)}
 function gIntro(m,k,ui){
@@ -4115,21 +4115,31 @@ function wpool(m){
   var pw=h("input",{type:"range",min:"15",max:"100",value:"60","aria-label":"Power",oninput:function(){pow=pw.value/100}});
   ui.stage.appendChild(cv);
   var pmeter=h("i",{style:"width:0%"}),charging=false,chT=0,IMP=lvl>=5,px0=null,pDown=false;
-  /* 27/11 (Luisa): levels 1-4 = tap/click to lock the angle, then move sideways (mouse, cursor or finger) to set the power, tap/click again (or let go) to shoot. Impossible = the old slingshot: pull back from the white ball, angle and distance at the same time. */
-  var shotBtn=h("button",{class:"btn shoot","aria-label":IMP?"Shoot":"Lock the aim"},IMP?"🎱 SHOOT":"🔒 LOCK AIM"),reBtn=h("button",{class:"btn ghost reaim",hidden:true,"aria-label":"Choose the angle again"},"↩ Aim again");
-  function setPow(v){pow=Math.max(.12,Math.min(1,v));pmeter.style.width=Math.round(pow*100)+"%";pmeter.parentNode.className=pow>.8?"hot":""}
-  function ctl(){if(IMP){shotBtn.textContent="🎱 SHOOT";return}var p=phase==="power";shotBtn.textContent=p?"🎱 SHOOT":"🔒 LOCK AIM";shotBtn.setAttribute("aria-label",p?"Shoot":"Lock the aim");reBtn.hidden=!p;hintEl.textContent=p?(TOUCH?"💪 Angle locked. Now put your finger on the table and drag it away from the white ball: close to the ball = soft, far = strong. Let go to shoot.":"💪 Angle locked. Move sideways to choose the power (→ stronger, ← softer), then tap or click to shoot."):"🎯 Touch the table where you want to aim (drag to adjust, ⟲ ⟳ fine-tune). Let go to lock the angle."}
-  function lockAim(x){if(phase!=="aim"||GP.on)return;phase="power";aimPt=aimPt||null;px0=x==null?null:x;setPow(.12);ctl()}
-  function reAim(){if(phase!=="power")return;phase="aim";px0=null;pDown=false;pmeter.style.width="0%";ctl()}
+  /* 29/11 (Luisa): levels 1-4 — aim by touching/dragging on the table (or ⟲ ⟳ / ← →). PHONE: pull the cue down at the side and let go to shoot. COMPUTER: SHOOT or Space starts a slow power bar that goes up and down; press again to stop it and shoot. Impossible = the old slingshot. */
+  var TOUCH=false;try{TOUCH=matchMedia("(pointer:coarse)").matches}catch(_){}
+  var shotBtn=h("button",{class:"btn shoot","aria-label":"Shoot"},"🎱 SHOOT"),reBtn=h("button",{class:"btn ghost reaim",hidden:true,"aria-label":"Stop and aim again"},"↩ Aim again");
+  var pullK=h("i"),pull=h("div",{class:"poolpull",role:"slider","aria-label":"Pull the cue down to choose the power","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":"0"},h("span",null,"PULL"),h("b",null,pullK),h("small",null,"↓"));
+  var osc=null,oscT=0,pullY=null;
+  function setPow(v){pow=Math.max(.12,Math.min(1,v));pmeter.style.width=Math.round(pow*100)+"%";pmeter.parentNode.className=pow>.8?"hot":"";pullK.style.height=Math.round(pow*100)+"%";pull.setAttribute("aria-valuenow",String(Math.round(pow*100)))}
+  function ctl(){if(IMP){shotBtn.textContent="🎱 SHOOT";return}reBtn.hidden=phase!=="power"||TOUCH;shotBtn.hidden=TOUCH&&!IMP;pull.hidden=!TOUCH;pmWrap.hidden=TOUCH;
+    shotBtn.textContent=osc?"🎱 STOP & SHOOT":"🎱 SHOOT";
+    hintEl.textContent=TOUCH?"🎯 Drag on the table to aim (⟲ ⟳ fine-tune). Then pull the cue ↓ and let go to shoot: further = stronger.":osc?"💪 Watch the bar. Press SHOOT or Space again to stop it and shoot.":"🎯 Click or drag on the table to aim (⟲ ⟳ or ← → fine-tune). Then press SHOOT or Space: a power bar goes up and down slowly."}
+  function oscStart(){if(phase!=="aim"||GP.on||osc)return;phase="power";oscT=performance.now();var my2=tok;osc=setInterval(function(){if(my2!==tok||phase!=="power"){clearInterval(osc);osc=null;return}var t2=((performance.now()-oscT)/1400)%2;setPow(.12+.88*(t2<1?t2:2-t2))},30);ctl()}
+  function oscStop(){if(osc){clearInterval(osc);osc=null}}
+  function lockAim(){oscStart()}
+  function reAim(){if(phase!=="power")return;oscStop();phase="aim";pullY=null;pmeter.style.width="0%";pullK.style.height="0%";ctl()}
   function holdTurn(d){var b=h("button",{class:"btn ghost aimbtn","aria-label":d<0?"Turn left":"Turn right"},d<0?"⟲":"⟳"),iv=null;
     function go1(e){if(e)e.preventDefault();turn(d);var n=0;clearInterval(iv);iv=setInterval(function(){n++;turn(n>8?d*3:d)},70)}function stop1(){clearInterval(iv)}
     b.addEventListener("pointerdown",go1);["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,stop1)});return b}
-  function chargeStart(e){if(e)e.preventDefault()}
-  function chargeEnd(e){if(e)e.preventDefault()}
-  shotBtn.addEventListener("click",function(){if(IMP){shoot();return}if(phase==="aim")lockAim(null);else if(phase==="power")shoot()});
+  shotBtn.addEventListener("click",function(){if(IMP){shoot();return}if(phase==="aim")oscStart();else if(phase==="power"){oscStop();shoot()}});
   reBtn.addEventListener("click",reAim);
+  pull.addEventListener("pointerdown",function(e){if(IMP||GP.on||phase!=="aim")return;e.preventDefault();try{pull.setPointerCapture(e.pointerId)}catch(_){}phase="power";pullY=e.clientY;setPow(.12);ctl()});
+  pull.addEventListener("pointermove",function(e){if(pullY==null||phase!=="power")return;setPow(.12+(e.clientY-pullY)/150)});
+  function pullEnd(){if(pullY==null)return;pullY=null;if(phase!=="power")return;if(pow>.16)shoot();else{phase="aim";pullK.style.height="0%";pmeter.style.width="0%";ctl()}}
+  pull.addEventListener("pointerup",pullEnd);pull.addEventListener("pointercancel",pullEnd);
   var hintEl=h("p",{class:"hint",style:"text-align:center;margin:6px 0 0"},IMP?"🎯 Impossible: drag BACK from the white ball like a slingshot. The direction is the angle, the distance is the power. Let go to shoot.":"");
-  ui.stage.appendChild(h("div",{class:"penctl poolctl"},holdTurn(-1),h("div",{class:"pmeter","aria-label":"Power"},h("span",null,"Power"),h("b",null,pmeter)),holdTurn(1),shotBtn,reBtn));
+  var pmWrap=h("div",{class:"pmeter","aria-label":"Power"},h("span",null,"Power"),h("b",null,pmeter)),ctlRow=h("div",{class:"penctl poolctl"},holdTurn(-1),pmWrap,holdTurn(1),shotBtn,reBtn);ui.stage.appendChild(ctlRow);
+  var fing=null;if(!IMP)ctlRow.insertBefore(pull,pmWrap);
   ui.stage.appendChild(hintEl);ctl();
   function turn(d){if(phase==="aim"){ang+=d*Math.PI/180;aimPt=null}}
   function score(){ui.board(t("score"),pts+" / "+need,[t("level")+" "+lvl,wb?"Shot "+Math.min(tries+1,6)+" of 6 for this word":""],t("lives"),"♥♥♥".slice(0,lives)+"♡♡♡".slice(0,3-lives))}
@@ -4140,28 +4150,23 @@ function wpool(m){
         ok2=cxp>X0+40&&cxp<X1-40&&cyp>Y0+40&&cyp<Y1-40&&pk.every(function(q2){return Math.hypot(cxp-q2[0],cyp-q2[1])>80})}while(!ok2&&tries2<60);
       if(ok2){cue.x=cxp;cue.y=cyp;cue.vx=cue.vy=0}}
     wb={x:x,y:y,vx:0,vy:0,on:true,it:it};tries=0;if(lvl>=4)deal();ang=Math.atan2(wb.y-cue.y,wb.x-cue.x);score()}
-  function shoot(){if((phase!=="aim"&&phase!=="power")||GP.on)return;pmeter.style.width="0%";px0=null;pDown=false;fing=null;var v=.25+pow*1.35;cue.vx=Math.cos(ang)*v;cue.vy=Math.sin(ang)*v;phase="roll";tries++;score()}
+  function shoot(){if((phase!=="aim"&&phase!=="power")||GP.on)return;oscStop();pmeter.style.width="0%";pullK.style.height="0%";pullY=null;var v=.25+pow*1.35;cue.vx=Math.cos(ang)*v;cue.vy=Math.sin(ang)*v;phase="roll";tries++;score();ctl()}
   function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
   var aimPt=null;function aimTo(p){var dx=p.x-cue.x,dy=p.y-cue.y;if(Math.hypot(dx,dy)>6){ang=Math.atan2(dy,dx);aimPt=p}}
-  function powFrom(cx0){if(px0==null)px0=cx0-.12*260;setPow((cx0-px0)/260)}
-  /* 29/11 (Luisa): on a phone the power is the distance between the finger and the white ball (near = soft, far = strong); let go to shoot */
-  var TOUCH=false;try{TOUCH=matchMedia("(pointer:coarse)").matches}catch(_){}
-  function powDist(p){setPow((Math.hypot(p.x-cue.x,p.y-cue.y)-R)/260);fing=p}var fing=null;
   cv.addEventListener("pointerdown",function(e){if(GP.on)return;var p=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    if(e.pointerType!=="mouse"&&!TOUCH){TOUCH=true;ctl()}
     if(IMP){if(phase!=="aim")return;drag=p;return}
-    if(phase==="aim"){drag=p;aimTo(p)}else if(phase==="power"){pDown=true;if(e.pointerType!=="mouse"){TOUCH=true;ctl();powDist(p)}else if(px0==null)px0=e.clientX-pow*260}});
+    if(phase==="aim"){drag=p;aimTo(p)}});
   cv.addEventListener("pointermove",function(e){
     if(IMP){if(!drag||phase!=="aim")return;var p=pos(e),dx=cue.x-p.x,dy=cue.y-p.y,d=Math.hypot(dx,dy);if(d>8){ang=Math.atan2(dy,dx);aimPt=null;setPow(d/170)}return}
-    if(phase==="aim"&&drag)aimTo(pos(e));else if(phase==="power"){if(e.pointerType!=="mouse"){if(pDown)powDist(pos(e))}else powFrom(e.clientX)}});
-  var winMove=function(e){if(my!==tok){window.removeEventListener("pointermove",winMove);return}if(!IMP&&phase==="power"&&e.pointerType==="mouse"&&e.target!==cv)powFrom(e.clientX)};window.addEventListener("pointermove",winMove);
+    if(phase==="aim"&&drag)aimTo(pos(e))});
   cv.addEventListener("pointerup",function(e){
     if(IMP){if(!drag)return;var p=pos(e),moved=Math.hypot(p.x-drag.x,p.y-drag.y);drag=null;if(moved>14&&phase==="aim")shoot();return}
-    if(phase==="aim"&&drag){drag=null;lockAim(e.pointerType==="mouse"?e.clientX:null);return}
-    if(phase==="power"&&pDown){pDown=false;shoot()}});
-  keyh=function(e){if(e.key==="ArrowLeft"){if(phase==="power")setPow(pow-.05);else turn(-3);e.preventDefault()}else if(e.key==="ArrowRight"){if(phase==="power")setPow(pow+.05);else turn(3);e.preventDefault()}
+    drag=null});
+  keyh=function(e){var tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;
+    if(e.key==="ArrowLeft"){turn(-3);e.preventDefault()}else if(e.key==="ArrowRight"){turn(3);e.preventDefault()}
     else if(IMP&&e.key==="ArrowUp"){setPow(pow+.05);e.preventDefault()}else if(IMP&&e.key==="ArrowDown"){setPow(pow-.05);e.preventDefault()}
-    else if(e.key==="Escape"){reAim()}else if(e.key===" "||e.key==="Enter"){if(!e.repeat){if(IMP||phase==="power")shoot();else if(phase==="aim")lockAim(null)}e.preventDefault()}};
-  var keyu=function(e){if(my!==tok){window.removeEventListener("keyup",keyu);return}};window.addEventListener("keyup",keyu);
+    else if(e.key==="Escape"){reAim()}else if(e.key===" "||e.key==="Enter"){if(!e.repeat){if(IMP)shoot();else if(phase==="aim")oscStart();else if(phase==="power"){oscStop();shoot()}}e.preventDefault()}};
   window.addEventListener("keydown",keyh);
   function pocketOf(b){for(var i=0;i<6;i++){if(Math.hypot(b.x-pk[i][0],b.y-pk[i][1])<(i===1||i===4?25:25))return i}return -1}
   function wall(b){if(b.x<X0+R){b.x=X0+R;b.vx=-b.vx*.85}if(b.x>X1-R){b.x=X1-R;b.vx=-b.vx*.85}if(b.y<Y0+R){b.y=Y0+R;b.vy=-b.vy*.85}if(b.y>Y1-R){b.y=Y1-R;b.vy=-b.vy*.85}}
