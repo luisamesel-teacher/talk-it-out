@@ -16180,7 +16180,7 @@ function lsTgt(s){var out=[],re=/\*\*([^*]+)\*\*/g,last=0,mm;s=String(s);while((
 function lsPlain(s){return String(s).replace(/\*\*/g,"")}
 function lsSteps(m){if(m.l2)return lsSteps2(m);var D=INPUT2[m.id],G=GR[m.id],st=[];
   st.push({k:"sit",n:"The situation",g:"conv"});
-  lsConvSteps(D,st);
+  lsConvSteps(m,D,st);
   if(D.text){st.push({k:"text",n:"Read more",g:"text"});(D.textQs||[]).forEach(function(q){st.push({k:"q",n:"Check · read more",q:q,g:"text"})})}
   if(G&&D.grQ){var gp=G.pts.slice(0,D.grN||3),qc=G.qc||[];gp.forEach(function(p,i){st.push({k:"gr",n:"Grammar · "+p.t,p:p,g:"gram"});
       var j=i;if(((i+1)%D.grQ===0||i===gp.length-1)&&qc[j])st.push({k:"q",n:"Grammar check",q:[qc[j][0],qc[j][1],"grammar",qc[j][2]||""],g:"gram"})})}
@@ -16190,8 +16190,8 @@ function lsSteps(m){if(m.l2)return lsSteps2(m);var D=INPUT2[m.id],G=GR[m.id],st=
   if((EXP[m.id]||[]).length)st.push({k:"exp",n:"New expressions (optional)",g:"prac"});
   st.push({k:"end",n:"Done!",g:"prac"});return st}
 function lsMem(id){if(!S.lsn)S.lsn={};return S.lsn[id]||(S.lsn[id]={i:0,max:0,ans:{},done:{},ok:0,tot:0})}
-function lsSave(){if(!LS)return;var r=lsMem(lsK(LS.m));r.sv=2;r.i=LS.i;r.max=LS.max;r.ans=LS.ans;r.done=LS.done;r.ok=LS.ok;r.tot=LS.tot;if(LS.steps[LS.i].k==="end"){r.fin=true;if(!r.finDay)r.finDay=today()}save()}
-function lesson(m,again){var K=lsK(m),r=lsMem(K);if(again||r.fin||(r.max&&r.sv!==2)){r=S.lsn[K]={i:0,max:0,ans:{},done:{},ok:0,tot:0}}
+function lsSave(){if(!LS)return;var r=lsMem(lsK(LS.m));r.sv=3;r.i=LS.i;r.max=LS.max;r.ans=LS.ans;r.done=LS.done;r.ok=LS.ok;r.tot=LS.tot;if(LS.steps[LS.i].k==="end"){r.fin=true;if(!r.finDay)r.finDay=today()}save()}
+function lesson(m,again){var K=lsK(m),r=lsMem(K);if(again||r.fin||(r.max&&r.sv!==3)){r=S.lsn[K]={i:0,max:0,ans:{},done:{},ok:0,tot:0}}
   LS={m:m,steps:lsSteps(m),i:Math.min(r.i||0,999),max:r.max||0,ok:r.ok||0,tot:r.tot||0,coins0:S.coins,done:r.done||{},ans:r.ans||{}};
   if(LS.i>=LS.steps.length)LS.i=0;document.body.classList.add("lsn-on");lsShow()}
 function lsExit(){var m=LS&&(LS.m.base||LS.m);lsSave();LS=null;document.body.classList.remove("lsn-on");try{speechSynthesis.cancel()}catch(e){}if(m)modulePage(m)}
@@ -16199,7 +16199,7 @@ function lsTop(){var s=LS.steps[LS.i],N=LS.steps.length,pct=Math.round((LS.i+1)/
   return h("div",{class:"lsn-top"},h("button",{type:"button",class:"lsn-x","aria-label":tx("Close the lesson and go back to the module","Fechar a aula e voltar ao módulo"),onclick:lsExit},"✕"),
     h("div",{class:"lsn-meta"},h("small",null,h("b",null,(LS.i+1)+" / "+N)," · "+s.n),h("div",{class:"lsn-bar",role:"progressbar","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(pct)},h("i",{style:"width:"+pct+"%"}))),
     h("span",{class:"lsn-coins"},"🪙 +"+Math.max(0,S.coins-LS.coins0)))}
-function lsNeed(j){var s=LS.steps[j];return (s.k==="q"&&LS.ans[j]==null)||((s.k==="act"||s.k==="prod")&&!LS.done[j])}
+function lsNeed(j){var s=LS.steps[j];return (s.k==="q"&&(s.qs||[s.q]).some(function(x,n){return LS.ans[n?j+"."+n:j]==null}))||((s.k==="act"||s.k==="prod")&&!LS.done[j])}
 function lsGo(j){if(j<0||j>=LS.steps.length)return;LS.i=j;if(j>LS.max)LS.max=j;lsShow()}
 function lsDots(){var box=h("nav",{class:"lsn-dots","aria-label":tx("Lesson screens","Telas da aula")}),grp=null,last=null,N=LS.steps.length;
   LS.steps.forEach(function(s,j){if(s.g!==last){last=s.g;var P=LSPART[s.g];grp=h("div",{class:"lsn-grp",role:"group",title:tx(P[0],P[1]),"aria-label":tx(P[0],P[1])});box.appendChild(grp)}
@@ -16242,28 +16242,33 @@ function lsConv(m,s,b){var c=sitRead(m),x=c.querySelector(".sitq");if(x)x.remove
       tg.onclick=function(){var op=tg.getAttribute("aria-expanded")!=="true";old.forEach(function(r){r.hidden=!op});tg.setAttribute("aria-expanded",op?"true":"false");tg.textContent=op?"▾ Hide earlier lines":"▸ Earlier lines"};
       list.insertBefore(tg,list.firstChild)}}
   b.appendChild(c)}
-/* LUISA-FB9 (30/11): conversa em pedaços, cada pergunta logo depois das falas que ela pergunta */
+/* LUISA-FB9 (30/11): conversa em pedaços de 2–5 falas, cortados em fronteira natural (nunca entre pergunta e resposta), cada pergunta junto do pedaço que tem a fala que a responde */
 var LSSTOP=" the and that this with what your you are was were have has had for from but not his her him she they them their there then than when where which who whom will would could should about into over just very really does did doing been being said says tell told text conversation thing things some more most much many also only well right yes okay because what's it's i'm don't doesn't isn't aren't can't won't didn't you're that's let's here mean means";
+/* LSCUTS: fala-resposta de cada pergunta (índice da fala, na ordem de convQs), conferida à mão onde a busca automática erra; -1 = a conversa toda (fim) */
+var LSCUTS={"a1-1#2":[null,8,null],"a1-1#3":[0,null,null],"a1-2#2":[null,7,null],"a1-2#3":[null,6],"a1-3#3":[0,null],"a1-4":[null,4,7],"a1-4#2":[1,9,null],"a1-4#3":[1,null],"a1-5":[3,null,null],"a1-5#2":[0,6,null],"a1-5#3":[null,3],"a2-1#2":[null,2,null,9],"a2-2":[1,null,null,null],"a2-2#2":[0,null,null,8],"a2-2#3":[3,null,null],"a2-3#2":[null,1,null,4],"a2-3#3":[1,null,null],"a2-4":[null,null,null,9],"a2-4#2":[null,5,null,9],"a2-5":[null,null,null,8],"a2-5#2":[null,null,9,null],"a2-5#4":[null,6,null,null,null],"a2-6":[3,9,13,12],"a2-6#2":[1,3,null,8],"a2-6#3":[1,null,null,null,null]};
 function lsWords(s){return (String(s).toLowerCase().replace(/\*\*/g,"").match(/[a-z][a-z']+/g)||[]).map(function(w){return w.replace(/'s$/,"")}).filter(function(w){return w.length>=4&&LSSTOP.indexOf(" "+w+" ")<0})}
-function lsConvPlan(D){var C=D.conv||[],N=C.length,Qs=D.convQs||[],K=Qs.length,MAX=5,L=C.map(function(c){return " "+lsWords(c[1]).join(" ")+" "}),plan=[],cut=[];
+function lsAnchors(D,key){var C=D.conv||[],N=C.length,Qs=D.convQs||[],K=Qs.length,L=C.map(function(c){return " "+lsWords(c[1]).join(" ")+" "}),fix=LSCUTS[key];
   function has(i,w){return L[i].indexOf(" "+w.slice(0,Math.max(4,w.length-2)))>=0}
-  Qs.forEach(function(q,qi){var at=-1,best=0;
-    if(q[2]!=="gist"){var low=lsPlain(q[0]).toLowerCase(),quo=(low.match(/[“"]([^”"]{6,})[”"]/)||[])[1];
-      if(quo){quo=quo.replace(/[^a-z' ]/g,"").trim();for(var i=0;i<N;i++)if(lsPlain(C[i][1]).toLowerCase().replace(/[^a-z' ]/g,"").indexOf(quo)>=0){at=i;best=9}}
-      if(at<0){var W={};lsWords(q[0]).forEach(function(w){W[w]=1});lsWords(q[1][0]).forEach(function(w){W[w]=2});
-        (String(q[3]||"").match(/[“"]([^”"]+)[”"]/g)||[]).forEach(function(x){lsWords(x).forEach(function(w){if(!W[w])W[w]=1})});
-        for(var i=0;i<N;i++){var sc=0;Object.keys(W).forEach(function(w){if(!has(i,w))return;var df=0;for(var k=0;k<N;k++)if(has(k,w))df++;sc+=W[w]/df});if(sc>best+1e-9){best=sc;at=i}}
-        if(best<1)at=-1}}
-    if(q[2]==="gist")at=N-1;else if(at<0)at=Math.max(0,Math.round(N*(qi+1)/K)-1);
-    if(at<N-1&&C[at][0]!=="me"&&C[at+1][0]==="me")at++;
-    cut.push({q:q,end:at+1,o:qi})});
-  cut.sort(function(x,y){return x.end-y.end||x.o-y.o});
-  var a=0;function piece(to,q){var len=to-a;if(len<=0){plan.push({a:plan.length?plan[plan.length-1].a:Math.max(0,a-MAX),b:a,q:q});return}var p=Math.ceil(len/MAX),sz=Math.ceil(len/p);
-    while(to-a>sz){plan.push({a:a,b:a+sz});a+=sz}plan.push({a:a,b:to,q:q});a=to}
-  cut.forEach(function(c){piece(Math.max(c.end,a),c.q)});
-  if(a<N){piece(N,null)}
-  return plan}
-function lsConvSteps(D,st){lsConvPlan(D).forEach(function(p){st.push(p.q?{k:"q",n:"The conversation",q:p.q,a:p.a,b:p.b,g:"conv"}:{k:"conv",n:"The conversation",a:p.a,b:p.b,g:"conv"})})}
+  return Qs.map(function(q,qi){var at=-1,best=0;
+    if(fix&&fix[qi]!=null)return fix[qi]<0?N-1:fix[qi];
+    if(q[2]==="gist")return N-1;
+    var low=lsPlain(q[0]).toLowerCase(),quo=(low.match(/[“"]([^”"]{6,})[”"]/)||[])[1];
+    if(quo){quo=quo.replace(/[^a-z' ]/g,"").trim();for(var i=0;i<N;i++)if(lsPlain(C[i][1]).toLowerCase().replace(/[^a-z' ]/g,"").indexOf(quo)>=0)return i}
+    var W={};lsWords(q[0]).forEach(function(w){W[w]=1});lsWords(q[1][0]).forEach(function(w){W[w]=2});
+    (String(q[3]||"").match(/[“"]([^”"]+)[”"]/g)||[]).forEach(function(x){lsWords(x).forEach(function(w){if(!W[w])W[w]=1})});
+    for(var i=0;i<N;i++){var sc=0;Object.keys(W).forEach(function(w){if(!has(i,w))return;var df=0;for(var k=0;k<N;k++)if(has(k,w))df++;sc+=W[w]/df});if(sc>best+1e-9){best=sc;at=i}}
+    return best>=1?at:Math.max(0,Math.round(N*(qi+1)/K)-1)})}
+function lsConvPlan(D,key){var C=D.conv||[],N=C.length,Qs=D.convQs||[],A=lsAnchors(D,key),T=N/Math.max(1,Math.round(N/4)),INF=1e9,cost=[0],from=[0];
+  function isQ(i){return /\?["”')]*\s*$/.test(lsPlain(C[i][1]))}
+  function cut(p){if(p>=N)return 0;return (isQ(p-1)?60:0)+(C[p-1][0]!=="me"?4:0)}
+  function nq(a,b){return A.filter(function(x){return x>=a&&x<b}).length}
+  for(var p=1;p<=N;p++){cost[p]=INF;for(var s=2;s<=5;s++){var a=p-s;if(a<0||cost[a]>=INF)continue;
+      var c=cost[a]+(s-T)*(s-T)+cut(p)+Math.max(0,nq(a,p)-1)*3;if(c<cost[p]){cost[p]=c;from[p]=a}}}
+  var bs=[],p=N;if(cost[N]>=INF)bs=[[0,N]];else while(p>0){bs.unshift([from[p],p]);p=from[p]}
+  return bs.map(function(x){var qs=[];A.forEach(function(at,qi){if(at>=x[0]&&at<x[1])qs.push([at,qi])});qs.sort(function(u,v){return u[0]-v[0]||u[1]-v[1]});
+    return {a:x[0],b:x[1],qs:qs.map(function(u){return Qs[u[1]]})}})}
+/* várias perguntas sobre o mesmo pedaço ficam juntas na mesma tela, embaixo das falas */
+function lsConvSteps(m,D,st){lsConvPlan(D,lsK(m)).forEach(function(p){st.push(p.qs.length?{k:"q",n:"The conversation",q:p.qs[0],qs:p.qs,a:p.a,b:p.b,g:"conv"}:{k:"conv",n:"The conversation",a:p.a,b:p.b,g:"conv"})})}
 function lsText(m,s,b){var T=INPUT2[m.id].text,pt=["A1","A2","B1","B2"].indexOf(m.lv)>=0&&T.pt?h("p",{class:"lsn-pt",lang:"pt",hidden:!(m.lv==="A1"&&S.lang==="pt")},"🇧🇷 "+T.pt):null;
   b.appendChild(h("div",{class:"lsn-card"},h("span",{class:"lsn-eyebrow"},"📖 Read more · "+T.genre),h("h2",{class:"lsn-h"},T.title),h("p",{class:"lsn-text"},lsTgt(T.body)),
     pt?h("button",{type:"button",class:"link",style:"justify-self:start",onclick:function(e){pt.hidden=!pt.hidden;e.currentTarget.textContent=pt.hidden?"🇧🇷 Ver em português":"🇬🇧 Back to English"}},pt.hidden?"🇧🇷 Ver em português":"🇬🇧 Back to English"):null,pt))}
@@ -16276,9 +16281,9 @@ function lsLook(m,s){if(s.g!=="conv"&&s.g!=="text")return null;var D=m.l2?lsD(m)
   var d=h("details",{class:"lsn-look"},h("summary",null,s.g==="conv"?(A1?"📖 Ver a conversa de novo":"📖 Look back at the conversation"):(A1?"📖 Ver o texto de novo":"📖 Look back at the text")));
   d.addEventListener("toggle",function(){if(!d.open||d.children.length>1)return;if(s.g==="conv"){var c=sitRead(m),x=c.querySelector(".sitq");if(x)x.remove();c.classList.add("lsn-conv");d.appendChild(c)}else d.appendChild(h("div",{class:"lsn-card"},h("h2",{class:"lsn-h"},T.title),h("p",{class:"lsn-text"},lsTgt(T.body))))});
   return d}
-function lsQ(m,s,b){var q=s.q,ans=q[1][0],i=LS.i,o=q[1].slice().sort(function(x,y){return lsKey(m.id+q[0]+x)-lsKey(m.id+q[0]+y)}),given=LS.ans[i],A1=m.lv==="A1";
+function lsQ(m,s,b){if(s.a!=null)lsConv(m,s,b);(s.qs||[s.q]).forEach(function(q,n){lsQ1(m,s,b,q,n?LS.i+"."+n:LS.i)})}
+function lsQ1(m,s,b,q,i){var ans=q[1][0],o=q[1].slice().sort(function(x,y){return lsKey(m.id+q[0]+x)-lsKey(m.id+q[0]+y)}),given=LS.ans[i],A1=m.lv==="A1";
   var ty=LSTYPE[q[2]]||LSTYPE.grammar,opts=h("div",{class:"lsn-opts"}),fb=h("div",{"aria-live":"polite"});
-  if(s.a!=null)lsConv(m,s,b);
   b.appendChild(h("div",{class:"lsn-card"},h("span",{class:"lsn-type"},A1?ty[1]:ty[0]),h("p",{class:"lsn-q"},q[0]),opts,fb,s.a!=null?null:lsLook(m,s)));
   function show(g){var X=lsXp(q[3]);[].forEach.call(opts.children,function(x){x.disabled=true;var v=x.getAttribute("data-v");if(v===ans){x.classList.add("ok");x.textContent="✓ "+v}else if(v===g){x.classList.add("no");x.textContent="✗ "+v}});
     var good=g===ans;fb.appendChild(h("div",{class:"lsn-fb "+(good?"ok":"no")},h("b",null,good?(A1?"Certo! ":"Right! "):(A1?"Quase. ":"Not quite. ")),X[0]||(good?"":(A1?"Resposta: ":"Answer: ")+ans),X[1]?lsPtTog(X[1]):null))}
@@ -17300,7 +17305,7 @@ function lessonN(m,n){var b=m.base||m;if(n===1)return lesson(b,lsFinN(b.id,1));v
 function lesson2(m){lessonN(m,2)}
 function lsSteps2(m){var D=lsD(m),st=[];
   D.warm.forEach(function(q){st.push({k:"q",n:D.warmLabel||"Do you remember?",q:q,g:"warm"})});
-  st.push({k:"sit",n:"The situation",g:"conv"});lsConvSteps(D,st);
+  st.push({k:"sit",n:"The situation",g:"conv"});lsConvSteps(m,D,st);
   lsNuList(m).forEach(function(p){st.push({k:"nu",n:p.ey?p.t:(D.nuLabel||"Same grammar, new use")+(D.nu?"":" · "+p.t),p:p,g:"gram"})});
   st.push({k:"prod",n:D.prodStep||"Your turn: 3 sentences about you",g:"you"});
   D.prac.forEach(function(q){st.push({k:"q",n:D.pracLabel||"Practise",q:q,g:"prac"})});
