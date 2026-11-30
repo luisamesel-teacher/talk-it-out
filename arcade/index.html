@@ -16807,6 +16807,11 @@ function lsGr(m,s,b){var p=s.p,A1=supMode(m)!=="en",form=h("dl",{class:"lsn-form
 function lsNotes(m,p){var L=[].concat(window.DWN?dwFor(m.id,p):[],window.USUK?ukNotes(m.id,p):[]).map(function(n){return dwBox(n,m)});if(L.length<2)return L;
   var rest=h("div",{class:"lsn-more",hidden:true},L.slice(1)),n=L.length-1,lbl="+"+n+" note"+(n>1?"s":""),bt=h("button",{type:"button",class:"link","aria-expanded":"false",style:"margin:10px 0 0;min-height:44px"},lbl);
   bt.onclick=function(){rest.hidden=!rest.hidden;bt.setAttribute("aria-expanded",String(!rest.hidden));bt.textContent=rest.hidden?lbl:"− "+tx("Hide","Esconder")};return [L[0],bt,rest]}
+/* Luisa (30/11): before the conversation, only the expressions that appear in it (max 4); the rest stay in the module list */
+function lsExpPick(m,ALL){var D=INPUT2[m.id]||(m.base&&INPUT2[m.base.id])||{},T=" "+(D.conv||[]).map(function(c){return lsPlain(c[1])}).join(" ").toLowerCase().replace(/[^a-z' ]+/g," ")+" ";
+  var hit=ALL.filter(function(x){var ws=(x.split("|")[1]||"").toLowerCase().replace(/[^a-z' ]+/g," ").trim().split(/\s+/).filter(Boolean);if(!ws.length)return false;
+    var re=new RegExp("\\s"+ws.map(function(w){return w.length>4?w.slice(0,w.length-2)+"[a-z']*":w}).join("\\s+")+"(?=\\s)");return re.test(T)});
+  return (hit.length?hit:ALL).slice(0,4)}
 function lsExp(m,s,b){var L=(EXP[m.id]||[]).map(function(x){var p=x.split("|");return {k:p[0],e:p[1],d:p[2],pt:p[3],ex:p[4]}}),lvN=["A1","A2","B1","B2","C1"].indexOf(m.lv),showPt=lvN<=1;
   var list=h("div",{class:"lsn-exps",hidden:!LS.expOpen});
   L.forEach(function(x){var pt=x.pt&&lvN<4?h("small",{class:"lsn-pt",lang:"pt",hidden:!showPt},"🇧🇷 "+x.pt):null;
@@ -23583,9 +23588,9 @@ function lsPick(just){var m=LS.m,base=m.base||m,n=m.ln||1,SH=lsShInfo(base,n);if
     [].forEach.call(el.querySelectorAll(".lsn-dot"),function(d,j){if(lsBlkOf(LS.steps[j])!==a)d.hidden=true});
     [].forEach.call(el.querySelectorAll(".lsn-grp"),function(g){if(![].some.call(g.children,function(d){return !d.hidden}))g.hidden=true});return el};
   /* expressions come before the conversation: open straight away, compact */
-  var le=lsExp;lsExp=function(m,s,b){LS.expOpen=true;var r=le.apply(this,arguments);try{lsMem(m.id).exp=true;save();var c=b.lastElementChild;
+  var le=lsExp;lsExp=function(m,s,b){LS.expOpen=true;var ALL=EXP[m.id]||[],pick=lsExpPick(m,ALL);EXP[m.id]=pick;var r;try{r=le.apply(this,arguments)}finally{EXP[m.id]=ALL}try{lsMem(m.id).exp=true;save();var c=b.lastElementChild;
     if(c){c.classList.add("lsn-expc");var e=c.querySelector(".lsn-eyebrow"),t=c.querySelector(".lsn-h"),p=c.querySelector(".lsn-p");if(e)e.textContent="✨ Before the conversation";if(t)t.textContent="New expressions";
-      if(p)p.textContent=(EXP[m.id]||[]).length+" expressions for this situation. Tap 🔊 to listen.";var ask=c.querySelector(".lsn-end");if(ask)ask.remove()}}catch(_){}return r};
+      if(p)p.textContent=pick.length+" expressions you will hear in the conversation. Tap 🔊 to listen.";if(ALL.length>pick.length){var lst=c.querySelector(".lsn-exps");if(lst)lst.appendChild(h("p",{class:"hint",style:"margin:6px 0 0"},"+"+(ALL.length-pick.length)+" more expressions for this topic in the module (Use it → Expressions)."))}var ask=c.querySelector(".lsn-end");if(ask)ask.remove()}}catch(_){}return r};
   /* games of the module → the Games part of the current short lesson */
   var ts=touchStreak;touchStreak=function(x){var r=ts.apply(this,arguments);try{if(x==="game"&&cur&&cur.m)lsGamePlayed(cur.m)}catch(e){console.error(e)}return r};
 })();
