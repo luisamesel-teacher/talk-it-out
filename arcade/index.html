@@ -2138,6 +2138,68 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
   #app .cert .label{font-size:var(--fs-label,13px);letter-spacing:.06em}
   #app .cert h1{font-size:24px}
 }
+/* LUISA-MAP (30/11): personal map home, list view, village houses, Library, Port, fun lessons, bonus stage, quick review, favourites */
+.obtoday.obwide{max-width:1120px}.obtoday>*{min-width:0}.mes.lm,.lm .mes-view,.lm .mes-card{min-width:0;max-width:100%}.obtoday .obhead{gap:10px;flex-wrap:wrap}.obhead .lm-sw{margin-left:auto}
+.lm{margin:0}@media (min-width:900px){.mes.lm{grid-template-columns:minmax(0,1fr) 300px}.mes.lm>.mes-view{grid-column:1;grid-row:2}.mes.lm>.mes-card{grid-column:2;grid-row:2}}
+.lm .mes-top{gap:8px}.lm .mes-logo{font-size:22px}.lm .mes-tab{min-height:40px;padding:4px 12px;font-size:14px}
+.mes-tab.lm-tdark{background:#4a4f6e;color:#e6e8f5;border-color:#1a1030}.mes-tab.lm-tdark.on{background:#2c3050;color:#ffd23f}
+.mes-tab.lm-tfar{background:#3a3e5a;color:#c9cce0;border-color:#1a1030;cursor:default;font-weight:700}
+.lm .mes-world{aspect-ratio:16/8.5;background-size:100% auto;background-position:center bottom}@media (max-width:699px){.lm .mes-world{width:760px;aspect-ratio:16/10;background-size:100% 100%}}
+.lm .mes-world.lm-dark{filter:brightness(.42) saturate(.35)}
+.lm .mes-lab.lm-lab{white-space:normal;width:max-content;max-width:124px;text-align:center;font-size:13px;line-height:1.15;padding:2px 8px;top:34px}
+.lm .mes-lab.lm-lab.now{background:#ffd23f}
+.lm .mes-stop.locked .mes-lab{background:#e4e0d4;color:#4a4036}
+.lm .mes-sq{width:48px;height:48px;left:-24px;top:-26px;font-size:20px}.lm .mes-pad{transform:scale(.85);transform-origin:52px 0}
+.lm .mes-sq.current{animation:lmGlow 1.6s ease-in-out infinite}
+@keyframes lmGlow{0%,100%{box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.45),0 0 0 0 rgba(255,210,63,.9)}50%{box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.45),0 0 0 10px rgba(255,210,63,0)}}
+.lm .mes-sq.lm-no{animation:lmNo .35s steps(4)}@keyframes lmNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lm .mes-hero{margin-top:-104px}
+.lm-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;z-index:2}
+.lm-pinic{width:44px;height:44px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}.lm-pinic svg{width:100%;height:100%;display:block}
+.lm-pinlab{font:800 12px/1.2 var(--body,system-ui);padding:1px 8px;border-radius:999px;border:3px solid #2a1a0c;background:#fff8e1;color:#2a1a0c;white-space:nowrap}
+.lm-pin.shut .lm-pinic{filter:grayscale(1) brightness(.8) drop-shadow(0 3px 0 rgba(0,0,0,.35))}.lm-pin:focus-visible{outline:3px dashed #ffd23f;outline-offset:3px}
+.lm .mes-card{padding:12px 14px;gap:8px}.lm .mes-card h3{font-size:22px;color:#2a1a0c}.lm .mes-card p{font-size:15px}
+.lm-today{align-self:flex-start;font:800 13px/1.2 var(--body,system-ui);padding:3px 10px;border-radius:999px;background:#ffd23f;color:#2a1a0c;border:2px solid #2a1a0c}
+.lm .mes-b{min-height:46px;font-size:16px;padding:6px 14px}.lm .mes-btns .mes-arr{width:48px}
+.lm-foot{display:grid;gap:8px}.lm-foot .mes-extra{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.lm-foot .lm-vb{min-height:42px;font-size:14px;padding:4px 8px}
+@media (min-width:900px){.mes.lm>.mes-card .mes-btns .mes-go{grid-column:2;grid-row:1}}
+@media (max-width:899px){.lm .mes-card{order:0}.lm .mes-view{order:1}}
+.lm-short{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lm-sc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);font:700 15px var(--body,system-ui);cursor:pointer}
+.lm-sc span{font-size:20px;line-height:1}.lm-sc:hover,.lm-sc:focus-visible{border-color:#ffd166;outline:none}
+@media (max-width:600px){.lm .mes-logo{display:none}.lm-short{display:grid;grid-template-columns:1fr 1fr}.lm-sc{justify-content:center}}
+.lm-list{display:grid;gap:6px}.lm-lh{margin:6px 0 2px;font-size:20px}
+.lm-lvh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 4px 2px;font-size:15px}.lm-lvh small{color:var(--muted)}.lm-lvh.lm-off{opacity:.75;border-top:1px dashed var(--line);padding-top:10px}
+.lm-rows{display:grid;gap:6px}
+.lm-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;min-height:48px}
+.lm-row b{font-size:16px}.lm-rt{display:grid;gap:1px;min-width:0}.lm-rt small{color:var(--muted);font-size:13px}
+.lm-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.lm-row.done .lm-n{background:#3ccf9f;color:#06261b}.lm-row.current{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.3)}.lm-row.current .lm-n{background:#ffd166;color:#12152e}
+.lm-row.locked{opacity:.72;cursor:default}.lm-row.locked .lm-n{background:transparent;font-size:15px}
+.lm-pill{font:800 13px var(--body,system-ui);padding:4px 10px;border-radius:999px;background:#ffd166;color:#12152e;white-space:nowrap}
+.lm-lv{border:2px solid var(--line);border-radius:12px;padding:0 10px}.lm-lv summary{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;cursor:pointer;font-size:15px}.lm-lv summary small{color:var(--muted)}.lm-lv .lm-rows{padding:0 0 10px}
+.lm-lbtop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.inp.lm-q{width:100%;box-sizing:border-box;margin:0 0 8px}
+.lm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.lm-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--body,system-ui);cursor:pointer}
+.lm-chip.on{background:#ffd166;color:#12152e;border-color:#ffd166}.lm-chip.off{cursor:default;opacity:.8;display:inline-flex;align-items:center;font-weight:600}
+.lm-drw{display:grid;gap:8px}
+.lm-d{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px}
+.lm-d summary{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-size:16px;min-height:28px}.lm-d summary small{color:var(--muted)}
+.lm-cnt{margin-left:auto;font:800 13px var(--body,system-ui);padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--line) 80%,transparent)}
+.lm-dfav{border-color:#ff6b9a}.lm-empty{margin:0 0 10px}
+.lm-exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;padding:0 0 12px}
+.lm-ex{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--brand) 8%,transparent)}
+.lm-exh{display:flex;align-items:center;gap:6px}.lm-exh b{flex:1;min-width:0;font-size:16px}.lm-ex small{color:var(--muted);font-size:14px;line-height:1.35}.lm-ex .lm-pt{font-size:13px}
+.lm-exh .spk{min-height:32px;min-width:32px;border:0;background:none;cursor:pointer;font-size:16px}
+.lm-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.lm-xc,.lm-fc{display:grid;gap:4px;align-content:start;text-align:left;padding:10px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.lm-xc:hover,.lm-xc:focus-visible{border-color:#ffd166;outline:none}.lm-xc b,.lm-fc b{font-size:16px}.lm-xc small,.lm-fc small{color:var(--muted);font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:600px){.lm-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.lm-xc,.lm-fc{padding:8px 10px}}
+.lm-xt{display:flex;align-items:center;gap:6px}.lm-ok{color:#3ccf9f;font-weight:800}.lm-later{margin:18px 0 8px}
+.lm-fc{cursor:default}.lm-fc .btn{justify-self:start;margin-top:4px;min-height:40px;padding:6px 14px;font-size:15px}.lm-fc.own{border-color:#3ccf9f}
+.lm-fun{display:grid;gap:10px;margin:6px 0 16px}.lm-fun>.hint{margin:0}
+.card.lm-lock{max-width:560px;margin:10px auto;display:grid;gap:8px;padding:16px 18px}.lm-lock h2{margin:0}.lm-lock p{margin:0}
 </style>
 </head>
 <body>
@@ -22697,6 +22759,235 @@ function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width
   var N0=lsNeed;lsNeed=function(j){var s=LS.steps[j];if(s&&s.k==="gs")return !LS.done[j];return N0.apply(this,arguments)};
   LSKIND.gs=["Grammar","Gramática"];
 })();
+
+/* ---------- LUISA-MAP (30/11, Luisa): the student's own map. Home B opens on the Meseland island of the student's level (Mario-style lock: the hero walks only to stages already reached),
+   a list view ("Your path"), one village per island with houses filtered by what is open, bonus stages after a module, a daily quick review, favourite expressions (♥) and a game mode with them.
+   Explore no longer opens the whole catalogue (the old page stays at #catalogue for the teacher). Fun lessons are bought with coins in the Shop; essentials never cost coins. ---------- */
+var LM_FUNIDS=["halloween","christmas","fifteen"];
+function lmOn(){return !!(typeof S!=="undefined"&&S&&S.ob&&S.name&&!window.NINTH&&!window.ONLY_GAMES)}
+/* Home B: after the first finished lesson (or a module already passed or skipped) */
+function lmB(){return obFirstDone()||obPath().some(obDone)}
+function lmTeacher(){return !!window.TIO_TEACHER}
+function lmFun(m){return !!m&&(LM_FUNIDS.indexOf(m.id)>=0||/^sp-/.test(m.id))}
+function lmPrice(m){return m&&m.id==="fifteen"?400:300}
+function lmOwned(m){return !!((S.bought||{})[m.id])||lmTeacher()}
+function lmLvs(){return OBLV.filter(function(l){return LVLS.indexOf(l)>=0})}
+function lmCurLv(){var m=obNext();if(m)return m.lv;var P=obPath();return P.length?P[P.length-1].lv:"A1"}
+function lmMods(lv){return obPath().filter(function(m){return m.lv===lv})}
+/* done · current · open (a level below the student's level) · locked */
+function lmSt(m,cm,cl){if(obDone(m))return "done";if(cm&&m===cm)return "current";var L=lmLvs();if(!cm||L.indexOf(m.lv)<L.indexOf(cl))return "open";return "locked"}
+function lmReached(){var cm=obNext(),cl=lmCurLv();return obPath().filter(function(m){return lmSt(m,cm,cl)!=="locked"})}
+function lmStart(m){var n=typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0;if(n)lessonN(m,n);else go(m.id)}
+function lmInfo(m){var O=S.ob||{},n=typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0,L=n?(S.lsn||{})[n===1?m.id:m.id+"#"+n]:null,dn=obDayN();
+  return {title:n?(n===1?"Lesson":"Lesson "+n):"Practise and final test",started:!!(L&&(L.max||L.i)),done:!!dn.fin,mins:O.mins||15}}
+function lmToast(txt){if(typeof obToast==="function")obToast(txt)}
+function lmLockMsg(m){var cm=obNext();return cm?"Finish “"+cm.t+"” first.":"Finish the stages before this one first."}
+function lmSwitch(v,fn){var bM=h("button",{type:"button",class:"vsw-b"+(v==="map"?" on":""),"aria-pressed":v==="map"?"true":"false",onclick:function(){if(v!=="map")fn("map")}},"🗺️ Map"),
+  bL=h("button",{type:"button",class:"vsw-b"+(v==="list"?" on":""),"aria-pressed":v==="list"?"true":"false",onclick:function(){if(v!=="list")fn("list")}},"📋 List");
+  return h("div",{class:"vswitch lm-sw",role:"group","aria-label":"Map or list"},bM,bL)}
+var LM_CASTLE='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="3" height="10" fill="#8a8fb0"/><rect x="12" y="5" width="3" height="10" fill="#8a8fb0"/><rect x="4" y="8" width="8" height="7" fill="#a3a8c8"/><rect x="1" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="3" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="12" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="14" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="7" y="11" width="2" height="4" fill="#3b2a1a"/><rect x="7" y="1" width="1" height="7" fill="#5a3a1a"/><rect x="8" y="1" width="4" height="3" fill="#e0457b"/></svg>';
+var LM_HOUSE='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="6" width="14" height="2" fill="#c0392b"/><rect x="3" y="4" width="10" height="2" fill="#c0392b"/><rect x="5" y="2" width="6" height="2" fill="#c0392b"/><rect x="2" y="8" width="12" height="7" fill="#f3e1b5"/><rect x="7" y="10" width="2" height="5" fill="#6b3b1a"/><rect x="3" y="9" width="3" height="3" fill="#9fd3ff"/><rect x="10" y="9" width="3" height="3" fill="#9fd3ff"/></svg>';
+/* ---- the map ---- */
+function lmMap(){
+  var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),lv=cl,sel=-1,phone=null,downX=null;
+  var wrap=h("section",{class:"mes lm","aria-label":"Your map"});
+  var tabs=h("div",{class:"mes-tabs",role:"tablist","aria-label":"Islands"});
+  var view=h("div",{class:"mes-view lm-view",tabindex:"0","aria-label":"Your map. Use the arrow keys or swipe to walk."});
+  var world=h("div",{class:"mes-world"}),layer=h("div",{class:"mes-layer"}),hero=mesEl(mheroEl()+'<span class="mes-1p">YOU</span>',"","mes-hero");
+  var card=h("div",{class:"mes-card lm-card","aria-live":"polite"});
+  world.appendChild(layer);world.appendChild(hero);view.appendChild(world);
+  wrap.appendChild(h("div",{class:"mes-top"},h("span",{class:"mes-logo"},"MESELAND"),tabs));wrap.appendChild(card);wrap.appendChild(view);
+  function li(){return LV.indexOf(lv)}
+  function dark(){return li()>ci}
+  function nodes(){var ms=lmMods(lv),n=ms.length,rows=n<=5?1:Math.ceil(n/5),per=Math.ceil(n/rows),ys=rows===2?[50,77]:[41,62,83];
+    /* on wide screens the map shows the island without most of the sky (top 15% cropped): y is converted to the cropped height */
+    var CR=phone?0:15,cy=function(y){return (y-CR)/(1-CR/100)};
+    return ms.map(function(m,i){if(rows===1){var t=n===1?.5:i/(n-1);return {m:m,x:12+t*60,y:cy(64+Math.sin(t*Math.PI*2)*12)}}
+      var r=Math.floor(i/per),j=i%per,t2=per===1?0:j/(per-1);if(r%2)t2=1-t2;return {m:m,x:12+t2*60,y:cy(ys[r])}})}
+  function st(m){return dark()?"locked":lmSt(m,cm,cl)}
+  function islandDone(){var ms=lmMods(lv);return ms.length>0&&ms.every(obDone)}
+  function startSel(){var A=nodes(),k=-1;A.forEach(function(p,i){if(k<0&&st(p.m)==="current")k=i});if(k<0)A.forEach(function(p,i){if(st(p.m)!=="locked")k=i});return Math.max(0,k)}
+  function center(){var A=nodes(),p=A[sel]||A[0],vw=view.clientWidth,ww=world.offsetWidth;if(!p)return;var tx=ww>vw?Math.max(vw-ww,Math.min(0,vw/2-p.x/100*ww)):0;world.style.transform="translateX("+tx+"px)"}
+  function goLv(L,where){lv=L;sel=-1;draw();if(where==="end"){var A=nodes();pick(A.length-1)}}
+  function pick(k){var A=nodes(),i=li();
+    if(k>=A.length){if(LV[i+1]&&i+1<=ci){goLv(LV[i+1]);return}if(LV[i+1]&&!dark()){var nx=LV[i+1];info({lock:true,kick:nx+" · 🔒",t:"The next island is locked",p:"Finish every stage of "+lv+" to sail to "+nx+"."});return}return}
+    if(k<0){if(i>0)goLv(LV[i-1],"end");return}
+    var p=A[k];if(!dark()&&st(p.m)==="locked"){lockInfo(p,k);flash(k);return}
+    if(dark()){info({lock:true,kick:lv+" · 🔒 locked island",t:"Stage "+(k+1)+" of "+A.length,p:"Finish every stage of "+cl+" to open this island."});return}
+    sel=k;drawSel();center()}
+  function flash(k){var b=layer.querySelector('.mes-sq[data-k="'+k+'"]');if(b){b.classList.remove("lm-no");void b.offsetWidth;b.classList.add("lm-no")}}
+  function btns(main){return h("div",{class:"mes-btns"},h("button",{class:"mes-b mes-arr",type:"button","aria-label":"Walk back",onclick:function(){pick(sel-1)}},"◀"),main,
+    h("button",{class:"mes-b mes-arr mes-next",type:"button","aria-label":"Walk forward",onclick:function(){pick(sel+1)}},"▶"))}
+  function foot(){var ms=lmMods(lv),d=ms.filter(obDone).length,box=h("div",{class:"lm-foot"});
+    if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" stages"+(islandDone()?" · island complete! 🏅":""))));
+    if(!dark())box.appendChild(h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){go("village/"+lv)}},"🏘️ "+lv+" village"),
+      h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){castle()}},(islandDone()?"🏰 ":"🔒 ")+"Castle")));
+    return box}
+  function castle(){if(islandDone()){go("wboss/"+lv);return}var ms=lmMods(lv);info({lock:true,kick:lv+" · "+MESNAME[lv],t:"🏰 The Castle is closed",p:"It opens when you finish this island ("+ms.filter(obDone).length+" of "+ms.length+" stages)."})}
+  function info(o){card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},o.kick),h("h3",null,o.t),h("p",{class:"mes-st locked"},o.p)));
+    card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){if(dark())goLv(cl);else{sel=startSel();drawSel();center()}}},cm?"Back to you":"Back")));card.appendChild(foot())}
+  function lockInfo(p,k){var A=nodes();card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},"Stage "+(k+1)+" of "+A.length+" · "+lv),h("h3",null,p.m.t+" 🔒"),h("p",{class:"mes-st locked"},lmLockMsg(p.m))));
+    card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){sel=startSel();drawSel();center()}},"Back to you")));card.appendChild(foot())}
+  function drawSel(){var A=nodes(),p=A[sel];[].forEach.call(layer.querySelectorAll(".mes-sq"),function(b){b.classList.toggle("sel",+b.getAttribute("data-k")===sel)});
+    card.innerHTML="";
+    if(dark()){hero.hidden=true;var nn=A.length;card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},lv+" · 🔒 locked island"),h("h3",null,"Coming up: "+lv),h("p",{class:"mes-st locked"},nn+" stages. Finish every stage of "+cl+" to sail here.")));
+      card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){goLv(cl)}},"◀ Back to "+cl)));return}
+    hero.hidden=false;if(!p){card.appendChild(h("div",{class:"mes-info"},h("h3",null,"🚧 Coming soon")));return}
+    var ox=parseFloat(hero.style.left);if(!isNaN(ox)&&ox!==p.x){hero.classList.toggle("face-l",p.x<ox);hero.classList.add("walk");clearTimeout(hero._w);hero._w=setTimeout(function(){hero.classList.remove("walk")},430)}hero.style.left=p.x+"%";hero.style.top=p.y+"%";
+    var m=p.m,s=st(m),kick="Stage "+(sel+1)+" of "+A.length+" · "+lv+" · "+MESNAME[lv],main;
+    if(s==="current"){var I=lmInfo(m);
+      card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("span",{class:"lm-today"},I.done?"✅ Done for today":"▶ Today's lesson · "+I.mins+" min"),h("h3",null,m.t),h("p",null,(m.sit&&m.sit.t?m.sit.t+" · ":"")+I.title)));
+      main=h("button",{class:"mes-b mes-go lm-start",type:"button",onclick:function(){lmStart(m)}},I.done?"Keep going →":I.started?"▶ Continue":"▶ Start")}
+    else{card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("h3",null,m.t),h("p",{class:"mes-st "+(s==="done"?"done":"open")},s==="done"?"★ Final test passed":modStars(m)?"Started · "+modStars(m)+" ★":"Open · from an earlier level")));
+      main=h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go(m.id)}},s==="done"?"Enter again":"Enter")}
+    card.appendChild(btns(main));card.appendChild(foot())}
+  function drawTabs(){tabs.innerHTML="";var far=LV.slice(ci+2),farN=0;far.forEach(function(L){farN+=lmMods(L).length});
+    LV.slice(0,ci+2).forEach(function(L,i){var on=L===lv,lk=i>ci,ms0=lmMods(L),dn=i<ci&&ms0.length>0&&ms0.every(obDone);
+      tabs.appendChild(h("button",{type:"button",class:"mes-tab"+(on?" on":"")+(lk?" lm-tdark":""),role:"tab","aria-selected":on?"true":"false","aria-label":L+(lk?" locked":dn?" done":""),onclick:function(){if(L!==lv)goLv(L)}},
+        h("b",null,(lk?"🔒 ":dn?"✓ ":"")+L),on&&!lk?h("span",null,MESNAME[L]):null))});
+    if(far.length)tabs.appendChild(h("span",{class:"mes-tab lm-tfar","aria-label":far.length+" more islands, locked"},"🔒 +"+far.length+" island"+(far.length>1?"s":"")+" · "+farN+" stages"))}
+  function draw(){phone=window.innerWidth<700;drawTabs();var i=LVLS.indexOf(lv);world.style.backgroundImage="url("+(MESBG[i]||MESBG[0])+")";world.classList.toggle("lm-dark",dark());layer.innerHTML="";
+    var A=nodes(),ww=1000,wh=phone?625:531;
+    for(var i2=0;i2<A.length-1;i2++){var a=A[i2],b=A[i2+1],dx=(b.x-a.x)*ww/100,dy=(b.y-a.y)*wh/100,len=Math.sqrt(dx*dx+dy*dy),k=Math.max(2,Math.floor(len/34)),lit=!dark()&&obDone(a.m);
+      for(var j=1;j<k;j++){layer.appendChild(mesEl("","left:"+(a.x+(b.x-a.x)*j/k)+"%;top:"+(a.y+(b.y-a.y)*j/k)+"%;background:"+(lit?"#ffd23f":"#fff8e1"),"mes-dot"))}}
+    A.forEach(function(p,k){var m=p.m,s=st(m),g=h("div",{class:"mes-stop "+s,style:"left:"+p.x+"%;top:"+p.y+"%"});
+      g.appendChild(mesEl(MESSPR.pad(s==="locked"?"#9aa0b8":"#59d36a",s==="locked"?"#7a8098":"#2a9a45"),"","mes-pad"));
+      if(s==="current")g.appendChild(mesEl(MESSPR.torch+MESSPR.torch,"","mes-torch"));
+      var b=h("button",{class:"mes-node mes-sq "+s,"data-k":String(k),type:"button","aria-label":dark()?"Stage "+(k+1)+", locked":(k+1)+". "+m.t+(s==="done"?", Final test passed":s==="locked"?", locked":s==="current"?", today's lesson":""),onclick:function(){if(sel===k&&!dark()&&s!=="locked"){if(s==="current")lmStart(m);else go(m.id)}else pick(k)}});
+      if(s==="done")b.innerHTML=MESSPR.check;else if(s==="locked")b.innerHTML=MESSPR.lock;else b.appendChild(h("span",null,String(k+1)));
+      g.appendChild(b);if(!dark())g.appendChild(h("span",{class:"mes-lab lm-lab"+(s==="current"?" now":"")},m.t+(s==="locked"?" 🔒":"")));layer.appendChild(g)});
+    if(!dark()){var vb=h("button",{class:"lm-pin lm-vil",type:"button",style:"left:84%;top:"+(phone?42:31)+"%","aria-label":lv+" village"},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},"Village"),null);vb.firstChild.innerHTML=LM_HOUSE;vb.onclick=function(){go("village/"+lv)};layer.appendChild(vb);
+      var cb=h("button",{class:"lm-pin lm-cas"+(islandDone()?"":" shut"),type:"button",style:"left:86%;top:"+(phone?70:65)+"%","aria-label":"Castle: World boss of "+lv+(islandDone()?"":", locked")},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},islandDone()?"Castle":"🔒 Castle"));cb.firstChild.innerHTML=LM_CASTLE;cb.onclick=castle;layer.appendChild(cb)}
+    if(sel<0||sel>=A.length)sel=startSel();drawSel();setTimeout(center,0)}
+  view.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();pick(sel+1)}else if(e.key==="ArrowLeft"){e.preventDefault();pick(sel-1)}});
+  view.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("button"))return;downX=e.clientX});
+  function up(e){if(downX==null)return;var dx=e.clientX-downX;downX=null;if(Math.abs(dx)>40)pick(sel+(dx<0?1:-1))}
+  view.addEventListener("pointerup",up);view.addEventListener("pointercancel",function(){downX=null});
+  var rz=function(){if(!document.contains(wrap)){window.removeEventListener("resize",rz);return}if((window.innerWidth<700)!==phone)draw();else center()};window.addEventListener("resize",rz);
+  draw();return wrap}
+/* ---- the list: "Your path" ---- */
+function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=h("section",{class:"lm-list","aria-label":"Your path"});
+  box.appendChild(h("h2",{class:"lm-lh"},"Your path"));
+  function row(m,i){var s=lmSt(m,cm,cl),I=s==="current"?lmInfo(m):null;
+    return h("button",{type:"button",class:"lm-row "+s,"aria-label":m.t+(s==="locked"?", locked":""),onclick:function(){if(s==="locked")lmToast("🔒 "+lmLockMsg(m));else if(s==="current")lmStart(m);else go(m.id)}},
+      h("span",{class:"lm-n","aria-hidden":"true"},s==="done"?"✓":s==="locked"?"🔒":String(i+1)),
+      h("span",{class:"lm-rt"},h("b",null,m.t),s==="current"?h("small",null,(I.done?"✅ Done for today · ":"Today · ")+I.title):s==="done"?h("small",null,"Final test passed"):s==="open"?h("small",null,"Open"):null),
+      s==="current"?h("span",{class:"lm-pill"},I.done?"Keep going":I.started?"▶ Continue":"▶ Start"):null)}
+  LV.forEach(function(L,i){var ms=lmMods(L);if(!ms.length||i>ci+1)return;var d=ms.filter(obDone).length;
+    if(i<ci){var det=h("details",{class:"lm-lv"},h("summary",null,h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));var l2=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l2.appendChild(row(m,j))});det.appendChild(l2);box.appendChild(det);return}
+    if(i===ci){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" stages")));var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});box.appendChild(l);return}
+    box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+L),h("small",null,ms.length+" stages · opens when you finish "+cl)))});
+  var far=LV.slice(ci+2),n=0;far.forEach(function(L){n+=lmMods(L).length});
+  if(far.length&&n)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+far[0]+(far.length>1?" – "+far[far.length-1]:"")),h("small",null,n+" more stages")));
+  return box}
+/* ---- shortcuts under the map ---- */
+function lmShort(v,setV){var g=obGoal(),tk=g&&{travel:"trk-travel",live:"trk-living"}[g[0]];
+  function b(ic,tx2,fn){return h("button",{type:"button",class:"lm-sc",onclick:fn},h("span",{"aria-hidden":"true"},ic),h("b",null,tx2))}
+  return h("div",{class:"lm-short"},b("🕹️","Arcade",function(){go("arcade")}),g?b(g[1],g[0]==="cam"?"Cambridge":g[2],function(){if(tk)go(tk);else go("port")}):null,
+    b("🏘️","Village",function(){go("village/"+lmCurLv())}),v==="map"?b("📋","Your path",function(){setV("list")}):b("🗺️","Your map",function(){setV("map")}))}
+/* ---- Home B and the "Your map" page ---- */
+function lmView(){return S.lmView==="list"?"list":"map"}
+function lmHomeB(w){var v=lmView(),obl=w.querySelector(".obl"),pr=w.querySelector(".obprogrow"),sh=w.querySelector(".obshort"),ex=w.querySelector(".obexp"),head=w.querySelector(".obhead");
+  function setV(x){S.lmView=x;save();obToday()}
+  if(head)head.appendChild(lmSwitch(v,setV));
+  if(ex)ex.hidden=true;
+  var ns=lmShort(v,setV);if(sh)sh.replaceWith(ns);else w.appendChild(ns);
+  if(v==="map"){w.classList.add("obwide");var mp=lmMap();if(obl){obl.hidden=true;obl.parentNode.insertBefore(mp,obl)}else w.insertBefore(mp,ns);if(pr)pr.hidden=true}
+  else{var L=lmList();ns.parentNode.insertBefore(L,ns)}}
+function lmExplore(){var a=app();cur={k:"explore"};document.body.setAttribute("data-page","today");var v=lmView();
+  function setV(x){S.lmView=x;save();lmExplore()}
+  var w=h("div",{class:"obtoday lmB"+(v==="map"?" obwide":"")},h("div",{class:"obhead"},h("span",null,"🗺️ Your map"),lmSwitch(v,setV)));
+  if(!lmB())w.appendChild(h("p",{class:"hint obmeta"},"Your first stage is open. Finish a lesson to open your village and shortcuts."));
+  w.appendChild(v==="map"?lmMap():lmList());if(lmB())w.appendChild(lmShort(v,setV));
+  a.appendChild(w);window.scrollTo(0,0)}
+/* ---- favourite expressions (S.fav.x) ---- */
+function lmFavOn(e){return !!(((S.fav||{}).x||{})[e])}
+function lmHeart(e){return heartEl(lmFavOn(e),lmFavOn(e)?"Remove from my expressions":"Save to my expressions",function(){togFav("x",e)})}
+function lmFavs(){return Object.keys((S.fav||{}).x||{}).map(exFind).filter(Boolean)}
+/* ---- Library ---- */
+function lmLibrary(){var a=app();cur={k:"library"};document.body.setAttribute("data-page","library");
+  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"📚 Library"),h("h1",null,"Your expressions"),h("p",{class:"hint"},"Expressions from the stages you have reached. Tap ♡ to save one.")));
+  a.appendChild(h("div",{class:"lm-lbtop"},h("button",{type:"button",class:"lm-sc",onclick:function(){go("words")}},h("span",{"aria-hidden":"true"},"🖼️"),h("b",null,"Word lab")),
+    h("button",{type:"button",class:"lm-sc",onclick:function(){go("arcade/fav")}},h("span",{"aria-hidden":"true"},"🎮"),h("b",null,"Play with my expressions"))));
+  var q=h("input",{class:"inp lm-q",type:"search",placeholder:"Search an expression","aria-label":"Search an expression"}),f="all",chips=h("div",{class:"lm-chips",role:"group","aria-label":"Filter"}),box=h("div",{class:"lm-drw"});
+  [["all","All"],["c","Everyday phrases"],["i","Idioms"],["p","Phrasal verbs"]].forEach(function(x){chips.appendChild(h("button",{type:"button",class:"lm-chip"+(x[0]===f?" on":""),"aria-pressed":x[0]===f?"true":"false",onclick:function(ev){f=x[0];[].forEach.call(chips.children,function(c){c.classList.remove("on");c.setAttribute("aria-pressed","false")});ev.currentTarget.classList.add("on");ev.currentTarget.setAttribute("aria-pressed","true");draw()}},x[1]))});
+  a.appendChild(q);a.appendChild(chips);a.appendChild(box);
+  var cl=lmCurLv(),mods=lmReached().filter(function(m){return (EXP[m.id]||[]).length});
+  function item(x,lv){var pt=x.pt&&["A1","A2"].indexOf(lv)>=0?h("small",{class:"lm-pt",lang:"pt"},"🇧🇷 "+x.pt):null;
+    return h("div",{class:"lm-ex"},h("div",{class:"lm-exh"},h("b",null,x.e),h("button",{type:"button",class:"spk","aria-label":"Listen: "+x.e,onclick:function(){try{sayIt(x.e)}catch(e){}}},"🔊"),lmHeart(x.e)),h("small",null,x.m),pt)}
+  function ok(x){var s=q.value.trim().toLowerCase();return (f==="all"||x.k===f)&&(!s||(x.e+" "+x.m).toLowerCase().indexOf(s)>=0)}
+  function draw(){box.innerHTML="";var s=q.value.trim(),any=false;
+    var fv=lmFavs().filter(ok),d0=h("details",{class:"lm-d lm-dfav",open:true},h("summary",null,h("b",null,"❤️ My expressions"),h("span",{class:"lm-cnt"},String(fv.length))));
+    if(fv.length){var l0=h("div",{class:"lm-exs"});fv.forEach(function(x){l0.appendChild(item(x,cl))});d0.appendChild(l0)}else d0.appendChild(h("p",{class:"hint lm-empty"},s||f!=="all"?"No saved expression matches.":"Tap ♡ on an expression to save it here."));
+    box.appendChild(d0);
+    mods.forEach(function(m){var L=exList(m.id).filter(ok);if(!L.length)return;any=true;var d=h("details",{class:"lm-d",open:!!s},h("summary",null,h("b",null,m.t),h("small",null,m.lv),h("span",{class:"lm-cnt"},String(L.length))));
+      var l=h("div",{class:"lm-exs"});d.addEventListener("toggle",function(){if(d.open&&!l.childNodes.length)L.forEach(function(x){l.appendChild(item(x,m.lv))})},{once:false});if(s)L.forEach(function(x){l.appendChild(item(x,m.lv))});d.appendChild(l);box.appendChild(d)});
+    if(!any)box.appendChild(h("p",{class:"hint"},mods.length?"Nothing matches your search.":"Finish your first lesson to fill the Library."))}
+  q.addEventListener("input",draw);draw();window.scrollTo(0,0)}
+/* ---- Port: extra lessons for the student's goal ---- */
+function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-page","library");var g=obGoal(),tag=g?g[5]:"talk",LV=lmLvs(),ci=LV.indexOf(lmCurLv());
+  var xs=X.filter(function(m){return !lmFun(m)&&goalsOf(m).indexOf(tag)>=0}).sort(function(p,q){return LV.indexOf(p.lv)-LV.indexOf(q.lv)});
+  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"⚓ Port"),h("h1",null,"Extra lessons for your goal"),h("p",{class:"hint"},(g?g[1]+" "+(g[0]==="cam"?"Cambridge":g[2])+" · ":"")+"Free. They don't count to open the next island.")));
+  var open=xs.filter(function(m){return LV.indexOf(m.lv)<=ci}),shut=xs.filter(function(m){return LV.indexOf(m.lv)>ci});
+  if(!xs.length)a.appendChild(h("p",{class:"hint"},"No extra lessons for this goal yet."));
+  if(open.length)a.appendChild(h("div",{class:"lm-grid"},open.map(function(m){return h("button",{type:"button",class:"lm-xc",onclick:function(){go(m.id)}},h("span",{class:"lm-xt"},lvTag(m.lv),passed(m)?h("span",{class:"lm-ok"},"✓"):null),h("b",null,m.t),h("small",null,m.g))})));
+  if(shut.length){a.appendChild(h("p",{class:"label lm-later"},"Later on your path"));a.appendChild(h("div",{class:"lm-chips"},shut.map(function(m){return h("span",{class:"lm-chip off"},"🔒 "+m.t+" · at "+m.lv)})))}
+  window.scrollTo(0,0)}
+/* ---- Village per island: houses filtered by what is open ---- */
+(function(){if(typeof VIL_B==="undefined")return;VIL_B[0]={k:"gym",n:"Gym",d:"Quick wins and a review of your own mistakes.",roof:"#16a085",wall:"#e3f4e4",x:3,y:2};
+  var D={arcade:"The games of the stages you have reached.",castle:"The World boss of this island. It opens when you finish the island.",library:"Word lab and the expressions you have seen. Save your favourites with ♡.",shop:"Avatars, characters and fun extra lessons. Pay with coins.",port:"Free extra lessons for your goal."};
+  VIL_B.forEach(function(b){if(D[b.k])b.d=D[b.k]})})();
+(function(){var va=vilActs;vilActs=function(b){if(!lmOn())return va.apply(this,arguments);var lv=window.LM_VLV||lmCurLv(),ms=lmMods(lv),done=ms.length>0&&ms.every(obDone);
+  if(b.k==="gym")return [["⚡ Quick wins",function(){go("qw")}],["📓 My mistakes",function(){go("mistakes")}]];
+  if(b.k==="arcade")return [["🕹️ Play",function(){go("arcade")}],["❤️ My expressions",function(){go("arcade/fav")}]];
+  if(b.k==="library")return [["📚 Expressions",function(){go("library")}],["🖼️ Word lab",function(){go("words")}]];
+  if(b.k==="port")return [["⚓ Extra lessons",function(){go("port")}]];
+  if(b.k==="shop")return [["🎉 Fun lessons",function(){go("avatars/fun")}],["🛍️ Avatars",function(){go("avatars")}]];
+  if(b.k==="castle")return done?[["🏰 World boss · "+lv,function(){go("wboss/"+lv)}]]:[["🔒 Finish "+lv+" first ("+ms.filter(obDone).length+"/"+ms.length+")",function(){lmToast("🏰 The Castle opens when you finish every stage of "+lv+".")}]];
+  return va.apply(this,arguments)}})();
+function lmVillage(lv){var LV=lmLvs(),ci=LV.indexOf(lmCurLv());if(LV.indexOf(lv)<0||LV.indexOf(lv)>ci)lv=lmCurLv();window.LM_VLV=lv;village();
+  var a=document.getElementById("app"),hd=a&&a.querySelector(".mhead");if(hd){hd.innerHTML="";hd.appendChild(h("span",{class:"label"},"🏘️ "+lv+" · "+MESNAME[lv]));hd.appendChild(h("h1",null,"The "+lv+" village"));hd.appendChild(h("p",{class:"hint"},"Walk to a house, or tap a name below."))}
+  var vq=a&&a.querySelector(".vil-quick");if(vq)vq.appendChild(h("button",{type:"button",class:"vil-qb",onclick:function(){go("explore")}},"🗺️ Your map"))}
+/* ---- Shop: fun extra lessons ---- */
+function lmFunList(){return X.filter(lmFun).filter(function(m){return BETA_OK.indexOf(m.id)>=0||!BETA_ON})}
+function lmBuy(m,after){var p=lmPrice(m);if(lmOwned(m)){go(m.id);return}if(S.coins<p){lmToast("🪙 You need "+(p-S.coins)+" more coins. Study and play to earn them.");return}
+  S.coins-=p;S.bought=S.bought||{};S.bought[m.id]=Date.now();save();bar();lmToast("🎉 "+m.t+" is yours!");if(after)after()}
+function lmFunCard(m,after){var own=lmOwned(m),p=lmPrice(m),can=S.coins>=p;
+  return h("div",{class:"lm-fc"+(own?" own":"")},h("span",{class:"lm-xt"},lvTag(m.lv)),h("b",null,m.t),h("small",null,m.g),
+    own?h("button",{type:"button",class:"btn ghost",onclick:function(){go(m.id)}},"Open →"):h("button",{type:"button",class:"btn"+(can?"":" ghost"),onclick:function(){lmBuy(m,after)}},(can?"Buy · ":"🔒 ")+p+" 🪙"))}
+function lmFunSection(){var box=h("section",{class:"lm-fun"},h("p",{class:"hint"},"Extra lessons just for fun. Your course lessons are always free."));
+  var g=h("div",{class:"lm-grid"});function fill(){g.innerHTML="";lmFunList().forEach(function(m){g.appendChild(lmFunCard(m,fill))})}fill();box.appendChild(g);return box}
+function lmFunLock(m){var a=app();cur={k:"funlock"};var p=lmPrice(m);
+  a.appendChild(h("section",{class:"card lm-lock"},h("span",{class:"label"},"🎉 Fun lesson · "+m.lv),h("h2",null,m.t),h("p",null,m.g),
+    h("p",{class:"hint"},"Fun lessons are extras you buy with coins. You have "+S.coins+" 🪙."),
+    h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost",onclick:function(){go("home")}},"← Today"),
+      h("button",{type:"button",class:"btn",disabled:S.coins<p?true:null,onclick:function(){lmBuy(m,function(){go(m.id)})}},"Buy · "+p+" 🪙"))));window.scrollTo(0,0)}
+(function(){var av=avatars;avatars=function(){var wantF=/avatars\/fun/.test(location.hash),r=av.apply(this,arguments);if(!lmOn())return r;try{
+  var a=document.getElementById("app"),tabs=a.querySelector(".shoptabs");if(!tabs)return r;
+  var sec=lmFunSection(),after=[].slice.call(a.children).slice([].indexOf.call(a.children,tabs)+1);sec.hidden=true;tabs.parentNode.insertBefore(sec,tabs.nextSibling);
+  var t3=h("button",{type:"button",role:"tab",class:"shoptab"},h("b",null,"🎉 Fun lessons"),h("small",null,"Extra lessons"));
+  function on(){[].forEach.call(tabs.children,function(x){x.classList.toggle("on",x===t3);x.setAttribute("aria-selected",x===t3?"true":"false")});after.forEach(function(e){e.hidden=true});sec.hidden=false;S.shopTab="f";try{history.replaceState(null,"","#avatars/fun")}catch(_){}}
+  [].forEach.call(tabs.children,function(x){x.addEventListener("click",function(){sec.hidden=true})});
+  t3.onclick=on;tabs.appendChild(t3);if(wantF)on()}catch(e){console.error(e)}return r}})();
+/* ---- Arcade for students: only the games of the stages they have reached (+ fun lessons they bought); the robot lab stays inside each module ---- */
+(function(){var am=arcadeMods;arcadeMods=function(k){var L=am.apply(this,arguments);if(!lmOn()||lmTeacher())return L;var R=lmReached();return L.filter(function(m){return R.indexOf(m)>=0||(lmFun(m)&&lmOwned(m))})}})();
+(function(){var ap=arcadePage;arcadePage=function(k){var r=ap.apply(this,arguments);try{if(!lmOn()||lmTeacher()||k)return r;var lb=document.querySelector("#app .arcgrid .g-lab");if(lb)lb.remove()}catch(e){console.error(e)}return r}})();
+/* ---- Home: quick review, "Your map" instead of "Explore everything", Home B on the map ---- */
+(function(){var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{if(!lmOn())return r;var w=document.querySelector(".obtoday");if(!w)return r;
+  var ex=w.querySelector(".obexp");if(ex){var nx=h("button",{type:"button",class:"link obexp",onclick:function(){go("explore")}},"🗺️ Your map");ex.replaceWith(nx)}
+  var qr=typeof lmQR==="function"?lmQR():null,obl=w.querySelector(".obl");if(qr){if(obl)w.insertBefore(qr,obl);else w.appendChild(qr)}
+  if(lmB())lmHomeB(w)}catch(e){console.error(e)}return r}})();
+/* ---- routes ---- */
+function lmAdm(){if(window.LM_ADM||typeof SB==="undefined"||!SB||!SBU)return;window.LM_ADM=1;try{SB.rpc("is_admin").then(function(r){if(r&&r.data===true)window.TIO_TEACHER=true})}catch(e){}}
+(function(){var rt=route;route=function(){var kp=location.hash.replace("#","").split("/"),k=kp[0];
+  if(lmOn()){lmAdm();
+    if(k==="explore"){cur=null;bar();document.body.setAttribute("data-tone","");lmExplore();return}
+    if(k==="catalogue"){cur=null;bar();document.body.setAttribute("data-tone","");home();return}
+    if(k==="village"){cur=null;bar();document.body.setAttribute("data-tone","");lmVillage(kp[1]);return}
+    if(k==="library"){cur=null;bar();document.body.setAttribute("data-tone","");lmLibrary();return}
+    if(k==="port"){cur=null;bar();document.body.setAttribute("data-tone","");lmPort();return}
+    var m=mod(k);if(m&&lmFun(m)&&!lmOwned(m)){cur=null;bar();document.body.setAttribute("data-tone","");lmFunLock(m);return}}
+  return rt.apply(this,arguments)}})();
 
 function start(d){
   load(d);
