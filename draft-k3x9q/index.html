@@ -1,128 +1,131 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.arrows{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}.arrows .ab{font:900 22px system-ui;min-width:74px;min-height:50px;border-radius:14px;border:2px solid var(--line,#3b3f8f);border-bottom-width:5px;background:#1f2456;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none}.arrows .ab:active{transform:translateY(2px);border-bottom-width:3px;background:#ffd166;color:#12152e}
 <!-- MAP START (for Claude helpers; regenerated on every publish). Read this map, then read only the line ranges you need with read_artifact offset/limit.
-NEVER read lines 3030 and 3031 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
-CSS: lines 1-356 and 365-2261
-WIDE_LAYOUT 2271-2272 · TIO_LVS 2273-2273 · M 2274-2524 · X 2525-2595 · ART 2596-2602 · GR 2603-2691 · GX 2692-2760 · BK 2761-2863
-PIC 2864-2864 · HOOK 2865-2878 · TLN 2879-2887 · EXP 2888-2905 · VERBS 2906-2907 · CAN 2908-2912 · CULT 2913-2933 · GYM 2934-2945
-BD 2946-3025 · TAGN 3026-3026 · LEVELS 3027-3027 · ACTS 3028-3029 · ACH 3032-3032 · PSETS 3033-3033 · faceEl() 3034-3034 · FACES 3035-3037
-T 3038-3115 · S 3116-3116 · KEY 3117-3117 · t() 3118-3118 · save() 3119-3119 · load() 3120-3124 · day() 3125-3125 · touchStreak() 3126-3128
-h() 3129-3141 · shuffle() 3142-3142 · starsFor() 3143-3143 · starEl() 3144-3144 · mod() 3145-3145 · art() 3146-3146 · modStars() 3147-3147 · PASS 3148-3148
-passed() 3149-3149 · actsDone() 3150-3150 · certOK() 3151-3151 · go() 3152-3152 · toTop() 3153-3153 · app() 3154-3154 · pick() 3155-3157 · bar() 3158-3180
-goBack() 3181-3181 · lvTag() 3182-3182 · menu() 3183-3200 · steps() 3201-3210 · nextStep() 3211-3213 · home() 3214-3288 · modulePage() 3289-3398 · backBtn() 3399-3400
-shell() 3401-3409 · swIcon() 3410-3410 · finish() 3411-3443 · run() 3444-3446 · chat() 3447-3478 · loose() 3479-3479 · looseSame() 3480-3480 · C1WRITED 3481-3482
-C1SAY 3483-3491 · C1PARA 3492-3492 · writeIt() 3493-3537 · QPT 3538-3538 · qPtEl() 3539-3539 · mcRun() 3540-3562 · quizItems() 3563-3563 · speedItems() 3564-3564
-quiz() 3565-3565 · cpItems() 3566-3579 · REVX 3580-3589 · cpWhere() 3590-3598 · checkpoint() 3599-3647 · build() 3648-3694 · match() 3695-3731 · speed() 3732-3755
-HLT 3756-3769 · KW 3770-3785 · kw() 3786-3794 · caps() 3795-3795 · diffB() 3796-3797 · sents() 3798-3798 · hl() 3799-3807 · noteKind() 3808-3812
-BKIND 3813-3813 · blk() 3814-3815 · grammar() 3816-3861 · SERVE 3862-3868 · miss() 3869-3875 · ALL_LV 3876-3876 · maxLv() 3877-3877 · lvOf() 3878-3878
-bkItem() 3879-3879 · qKey() 3880-3880 · qFresh() 3881-3881 · qMark() 3882-3882 · gameQ() 3883-3883 · gameQ0() 3884-3884 · askPanel() 3885-3906 · LVN 3907-3907
-arcade() 3908-3926 · gTimer() 3927-3929 · fmtT() 3930-3930 · arcadeEnd() 3931-3953 · tennis() 3954-4047 · duel() 4048-4078 · wDiff() 4079-4083 · zap() 4084-4127
-GAMES 4128-4130 · GP 4131-4131 · gclk() 4132-4132 · gHold() 4133-4133 · gGo() 4134-4134 · gClose() 4135-4135 · gFocus() 4136-4138 · gFit() 4139-4143
-COACH 4144-4156 · gCoach() 4157-4176 · TURNG 4177-4177 · gStartNow() 4178-4178 · gReady() 4179-4185 · gOverlay() 4186-4187 · GICONS 4188-4188 · GLIST 4189-4189
-sortNeed() 4190-4190 · poolNeed() 4191-4191 · HOW 4192-4200 · gRestart() 4201-4201 · gIntro() 4202-4221 · gCount() 4222-4235 · gPause() 4236-4243 · gTyping() 4244-4253
-WCL 4254-4254 · WSB 4255-4267 · wsClasses() 4268-4268 · wsBank() 4269-4273 · WSPREP 4274-4274 · wsWhy() 4275-4277 · penalty() 4278-4388 · wsort() 4389-4424
-wpool() 4425-4601 · HOOPS_BOT 4602-4602 · hoops() 4603-4772 · wonOf() 4773-4773 · starsWon() 4774-4774 · gameList() 4775-4779 · WT 4780-4791 · WTL 4792-4794
-wtubes() 4795-4847 · GN 4848-4866 · GNM 4867-4867 · GNL 4868-4870 · wgenius() 4871-4914 · TUBEMODS 4915-4915 · hasQ() 4916-4916 · hasGame() 4917-4934
-gameCards() 4935-4938 · hub() 4939-4965 · bossSVG() 4966-4985 · cert() 4986-5011 · timeline() 5012-5031 · today() 5032-5032 · exList() 5033-5033 · exFind() 5034-5034
-dueList() 5035-5036 · exCard() 5037-5037 · expr() 5038-5050 · review() 5051-5072 · verbList() 5073-5073 · memBoard() 5074-5086 · verbs() 5087-5131 · mistakes() 5132-5155
-PF 5156-5165 · PQ 5166-5166 · ENTRY 5167-5167 · TRACK 5168-5168 · HELPS 5169-5169 · TIPS 5170-5185 · L2() 5186-5186 · place() 5187-5217
-placeResult() 5218-5239 · avatars() 5240-5293 · VIS 5294-5294 · funnel() 5295-5328 · MAIL 5329-5364 · mailMock() 5365-5369 · MCOL 5370-5370 · mailInbox() 5371-5386
-mailChunks() 5387-5389 · MAILX 5390-5390 · MAILEX 5391-5391 · mailExam() 5392-5398 · mailBank() 5399-5405 · mail() 5406-5436 · mailBuild() 5437-5461 · mailQuiz() 5462-5557
-canSpeak() 5558-5558 · voiceScore() 5559-5566 · voices() 5567-5570 · sayIt() 5571-5576 · voicePage() 5577-5594 · spNorm() 5595-5595 · spellDeck() 5596-5608 · spelling() 5609-5645
-gym() 5646-5695 · culture() 5696-5711 · progressCard() 5712-5721 · NUM 5722-5758 · clockSVG() 5759-5765 · numbers() 5766-5784 · numDrill() 5785-5824 · WV 5825-5839
-ADJ 5840-5846 · ADJQ 5847-5847 · ADVF 5848-5848 · ADVD 5849-5849 · ADVM 5850-5850 · ADVP 5851-5851 · ADVQ 5852-5852 · strip() 5853-5853
-meter() 5854-5854 · wvList() 5855-5855 · ILL 5856-5856 · illEl() 5857-5857 · pics() 5858-5858 · words() 5859-5902 · wDrill() 5903-5926 · LAB 5927-6305
-LAB_FIT 6306-6306 · labFits() 6307-6307 · LABMAP 6308-6308 · LSLOT 6309-6309 · LLINES 6310-6310 · labDi() 6311-6311 · labNeed() 6312-6312 · LPART 6313-6313
-labOpts() 6314-6326 · labRobot() 6327-6348 · LABCOIN 6349-6349 · labParty() 6350-6367 · labSentence() 6368-6387 · labCheck() 6388-6410 · labFreqT() 6411-6411 · labOneDay() 6412-6413
-isFreqT() 6414-6414 · vowelSound() 6415-6415 · labArt() 6416-6426 · labTense() 6427-6437 · ww0() 6438-6439 · labSense() 6440-6470 · labLines() 6471-6472 · labTip() 6473-6473
-lslot() 6474-6474 · labBeOpts() 6475-6483 · beForm() 6484-6484 · beFits() 6485-6486 · beSense() 6487-6499 · labBe() 6500-6521 · labContOpts() 6522-6532 · contWhere() 6533-6533
-contNow() 6534-6534 · contSense() 6535-6551 · labCont() 6552-6569 · labFutOpts() 6570-6580 · futBe() 6581-6581 · futSense() 6582-6601 · labFut() 6602-6623 · cmpOpts() 6624-6635
-cmpSense() 6636-6652 · labCmp() 6653-6688 · ppOpts() 6689-6700 · ppSense() 6701-6725 · labPP() 6726-6752 · lcOpts() 6753-6762 · lcSense() 6763-6785 · labLC() 6786-6807
-labPcOpts() 6808-6817 · pcSense() 6818-6838 · labPc() 6839-6854 · relOpts() 6855-6864 · relSense() 6865-6876 · labRel() 6877-6893 · ADJG 6894-6894 · adjOpts() 6895-6907
-adjSense() 6908-6916 · labAdj() 6917-6949 · condOpts() 6950-6960 · condNeg() 6961-6961 · condSense() 6962-6978 · labCond() 6979-7012 · pasOpts() 7013-7023 · pasV() 7024-7024
-pasTy() 7025-7026 · pasUnder() 7027-7027 · pasSense() 7028-7045 · labPas() 7046-7060 · giOpts() 7061-7069 · giV() 7070-7070 · giO() 7071-7072 · giTen() 7073-7073
-giSense() 7074-7085 · labGi() 7086-7108 · qtOpts() 7109-7118 · qtM() 7119-7119 · qtFam() 7120-7120 · qtNeg() 7121-7122 · qtTag() 7123-7125 · qtSense() 7126-7136
-labQt() 7137-7167 · predOpts() 7168-7177 · predM() 7178-7178 · predSense() 7179-7195 · labPred() 7196-7222 · ndOpts() 7223-7232 · ndCm() 7233-7233 · ndSense() 7234-7243
-labND() 7244-7263 · tcOpts() 7264-7276 · tcSense() 7277-7287 · labTC() 7288-7298 · mpOpts() 7299-7308 · MPTY 7309-7309 · mpSense() 7310-7323 · labMP() 7324-7336
-czOpts() 7337-7350 · czPP() 7351-7351 · czR() 7352-7352 · czWfit() 7353-7353 · czHab() 7354-7354 · czSense() 7355-7367 · labCZ() 7368-7381 · uhOpts() 7382-7391
-uhR() 7392-7392 · uhV() 7393-7394 · uhK() 7395-7395 · uhSense() 7396-7407 · labUH() 7408-7435 · prOpts() 7436-7447 · prRow() 7448-7449 · prTimes() 7450-7450
-prSense() 7451-7460 · labPR() 7461-7476 · OIOK 7477-7477 · OIRES 7478-7478 · OITIME 7479-7479 · oiOpts() 7480-7490 · oiPol() 7491-7491 · oiSense() 7492-7499
-labOI() 7500-7520 · wbOpts() 7521-7530 · wbRow() 7531-7531 · wbSense() 7532-7540 · labWB() 7541-7555 · rgOpts() 7556-7564 · rgRow() 7565-7565 · rgSense() 7566-7574
-labRG() 7575-7584 · wfOpts() 7585-7595 · wfRow() 7596-7596 · wfSense() 7597-7605 · wfForm() 7606-7608 · labWF() 7609-7616 · wiOpts() 7617-7628 · wiKd() 7629-7630
-wiFits() 7631-7631 · wiSense() 7632-7641 · labWI() 7642-7667 · mxOpts() 7668-7681 · mxNeg() 7682-7682 · mxSense() 7683-7697 · labMX() 7698-7712 · LMODE 7713-7713
-LIKEV 7714-7715 · LAB_SURPRISE 7716-7716 · LSTATE 7717-7717 · lab() 7718-7882 · RSWAP 7883-7883 · rVariant() 7884-7894 · race() 7895-8008 · ZAPX 8009-8027
-ideas() 8028-8035 · ownBox() 8036-8042 · themeNow() 8043-8043 · applyTheme() 8044-8045 · nm() 8046-8046 · hi() 8047-8047 · welcome() 8048-8066 · choice() 8067-8080
-SG_SING 8081-8081 · SG_VERB 8082-8082 · sentenceTips() 8083-8117 · tipsBox() 8118-8126 · AI 8127-8127 · aiInit() 8128-8128 · aiReady() 8129-8129 · aiContext() 8130-8130
-aiCall() 8131-8135 · aiCheck() 8136-8140 · askTeacher() 8141-8157 · askFab() 8158-8162 · STORY 8163-8219 · storyFor() 8220-8220 · storyList() 8221-8228 · storyPage() 8229-8257
-aiStory() 8258-8263 · BDE 8264-8265 · REV 8266-8322 · ins() 8323-8473 · XQ 8474-8484 · REVIEWM 8485-8495 · TMOD 8496-8498 · SORTSET 8499-8505
-CDS 8506-8514 · CDL 8515-8517 · cdParse() 8518-8521 · wcommas() 8522-8564 · pvOf() 8565-8565 · pvPool() 8566-8568 · pvQs() 8569-8579 · arcadeMods() 8580-8580
-arcadePage() 8581-8620 · ARCMODES 8621-8621 · arcModeOf() 8622-8626 · arcModBtn() 8627-8648 · SPDICT 8649-8649 · spellDict() 8650-8664 · spKnown() 8665-8666 · spDist() 8667-8668
-spellIssues() 8669-8674 · lvMenu() 8675-8681 · COMMAMODS 8682-8683 · PSET 8684-8689 · PMODES 8690-8690 · poolSet() 8691-8691 · gD() 8692-8695 · TONE 8696-8698
-NINE 8699-8702 · soloC1() 8703-8703 · soloC1Lock() 8704-8705 · soloCard() 8706-8708 · cityBank() 8709-8709 · SOLO 8710-8726 · MOVIES 8727-8783 · MVLV 8784-8785
-stuLv() 8786-8792 · wmovie() 8793-8878 · DCOL 8879-8879 · DIT 8880-8884 · DPT 8885-8885 · DMAT 8886-8886 · dkC() 8887-8887 · dollSVG() 8888-8947
-dPiece() 8948-8948 · dArt() 8949-8949 · DVB 8950-8950 · wdoll() 8951-9077 · dartSents() 9078-9079 · dartGaps() 9080-9080 · wdarts() 9081-9152 · crossGaps() 9153-9153
-wcross() 9154-9217 · BRCAR 9218-9257 · BRMOD 9258-9268 · brItems() 9269-9271 · brParse() 9272-9272 · wbridge() 9273-9367 · STAGS 9368-9395 · SGTAGS 9396-9396
-SPAGES 9397-9397 · sNorm() 9398-9398 · SIDX 9399-9399 · sIndex() 9400-9410 · sStem() 9411-9411 · sFind() 9412-9415 · searchBox() 9416-9435 · rKey() 9436-9436
-favG() 9437-9437 · favGM() 9438-9438 · togFav() 9439-9440 · gRate() 9441-9441 · heartEl() 9442-9444 · RQ 9445-9445 · rateCard() 9446-9462 · AFILT 9463-9483
-QW 9484-9561 · qwById() 9562-9562 · qwFor() 9563-9563 · qwList() 9564-9569 · qwPage() 9570-9601 · qwGameBtn() 9602-9604 · QWFF 9605-9610 · XQ_NOQW 9611-9617
-qwLow() 9618-9618 · qwDiff() 9619-9620 · qwIs() 9621-9621 · IRR 9622-9622 · QWRULES 9623-9758 · qwSent() 9759-9761 · QWT_IRR 9762-9762 · qwtBase() 9763-9763
-qwtStems() 9764-9765 · qwtSame() 9766-9766 · qwTopic() 9767-9908 · qwFind() 9909-9913 · QW_NOTOPIC 9914-9928 · QWCHAT 9929-9961 · qwDetect() 9962-9962 · QWQUEUE 9963-9964
-qwTgt() 9965-9969 · qwFull() 9970-9971 · TOASTQ 9972-9972 · qwToast() 9973-9990 · qwInline() 9991-9994 · gPtIdx() 9995-9995 · gFirst() 9996-9996 · gTipBox() 9997-10008
-gEndExtras() 10009-10013 · qwRecs() 10014-10094 · C1USES 10095-10103 · REG 10104-10145 · regFor() 10146-10146 · regFill() 10147-10147 · regForm() 10148-10148 · regGap() 10149-10151
-CAMTIP 10152-10163 · camTipEl() 10164-10196 · KWT 10197-10228 · kwtFor() 10229-10232 · INV 10233-10247 · wlift() 10248-10287 · wkwt() 10288-10324 · winv() 10325-10604
-MOCK 10605-10635 · MOCKNAME 10636-10636 · MOCKHOW 10637-10637 · wmock() 10638-10745 · PPM 10746-10746 · PPMQ 10747-10759 · ppmSlide() 10760-10773 · GSLX 10774-10962
-addTopic() 10963-11908 · TRACKS 11909-11911 · trackOf() 11912-11912 · trackHub() 11913-11924 · sportsHub() 11925-11937 · SPK 11938-11956 · spkLang() 11957-11957 · spkImg() 11958-11958
-c1SpkEl() 11959-11997 · C1KIT 11998-12037 · c1KitEl() 12038-12058 · C1RUE 12059-12059 · C1WR 12060-12060 · C1WRCHECK 12061-12061 · C1LS 12062-12062 · C1PAPER 12063-12065
-C1PRAC 12066-12066 · c1Hush() 12067-12067 · c1Rich() 12068-12068 · c1Norm() 12069-12069 · c1WordsN() 12070-12070 · c1Count() 12071-12071 · c1Extra() 12072-12075 · c1Opts() 12076-12078
-c1MCItem() 12079-12079 · c1MCList() 12080-12081 · c1Checker() 12082-12088 · c1Paras() 12089-12089 · c1Input() 12090-12090 · c1GapItem() 12091-12092 · c1Cast() 12093-12096 · c1Player() 12097-12112
-C1B 12113-12181 · c1PracEl() 12182-12197 · goldCoins() 12198-12205 · gcSwap() 12206-12225 · gMark() 12226-12227 · USES 12228-12367 · gLines() 12368-12368 · grammar() 12369-12458
-mNo() 12459-12592 · nbFind() 12593-12594 · rmItem() 12595-12598 · rmPool() 12599-12599 · rematch() 12600-12626 · ARCLV 12627-12627 · arcLvGame() 12628-12886 · nbType() 12887-12888
-nbKey() 12889-12889 · nbCard() 12890-13116 · QQ 13117-13149 · TONE_ATT 13150-13150 · TONE_NEAR 13151-13151 · TONEQ 13152-13158 · miniMC() 13159-13168 · miniBuild() 13169-13181
-qqById() 13182-13182 · qqItems() 13183-13183 · qqList() 13184-13192 · qqPage() 13193-13209 · tonePage() 13210-13221 · LVLS 13222-13222 · worldMods() 13223-13223 · worldDone() 13224-13224
-worldPerfect() 13225-13225 · MEDALS 13226-13244 · medalToast() 13245-13246 · checkMedals() 13247-13248 · achievements() 13249-13257 · SESS_KEY 13258-13258 · sessGet() 13259-13259 · sessPut() 13260-13260
-sessNew() 13261-13261 · sessCur() 13262-13262 · sessNote() 13263-13263 · sessLearned() 13264-13266 · fmtMin() 13267-13267 · hwList() 13268-13268 · hwPending() 13269-13269 · hwMake() 13270-13281
-endLesson() 13282-13289 · lessonPage() 13290-13307 · hwStart() 13308-13309 · hwScore() 13310-13316 · hwSyncQW() 13317-13317 · hwCard() 13318-13327 · homeworkPage() 13328-13358 · PLNOTE 13359-13359
-plBank() 13360-13407 · LOCKS_ON 13408-13408 · lvUnlockedIdx() 13409-13411 · lvUnlocked() 13412-13412 · modOpen() 13413-13413 · lockPage() 13414-13471 · NINE_EXTRA 13472-13473 · MESBG 13474-13477
-MESNAME 13478-13479 · MESBIZ 13480-13480 · mesBiz() 13481-13481 · MESSEA 13482-13482 · mesSpr() 13483-13483 · MESSPR 13484-13497 · mesEl() 13498-13498 · mesNodes() 13499-13499
-meseland() 13500-13600 · REPORT_ON 13601-13601 · repCtx() 13602-13605 · repOpen() 13606-13623 · repFab() 13624-13625 · MHERO 13626-13627 · mheroCur() 13628-13628 · mheroImg() 13629-13629
-mheroEl() 13630-13645 · IC_HOME 13646-13646 · IC_SHOP 13647-13647 · IC_SEARCH 13648-13648 · icBtn() 13649-13649 · profMenu() 13650-13702 · route() 13703-13720 · SUPPT 13721-13722
-GLOSS 13723-13725 · supMode() 13726-13726 · supTx() 13727-13730 · supStr() 13731-13732 · supAdd() 13733-13909 · ORD_RULES 13910-13926 · ORD_ORDER 13927-13929 · ordRank() 13930-13930
-ordText() 13931-13931 · ordNeed() 13932-13932 · ORD_MOVED 13933-13933 · ordPrereq() 13934-13941 · GCOMPARE 13942-13960 · gCompareCard() 13961-13983 · ESSAYX 13984-13984 · ESSAY 13985-14031
-ESSAYCHECK 14032-14052 · essayCheckText() 14053-14061 · essayModel() 14062-14065 · essay() 14066-14087 · essayBuild() 14088-14099 · essayWrite() 14100-14114 · essayQuiz() 14115-14129 · SPELLHARD 14130-14131
-GTOPICS 14132-14147 · GTABLE 14148-14153 · gTopicOf() 14154-14154 · gHubPoints() 14155-14155 · gHub() 14156-14181 · PLT 14182-14182 · pLv() 14183-14184 · STRK 14185-14185
-skMon() 14186-14186 · skVal() 14187-14187 · skNext() 14188-14188 · skToast() 14189-14190 · skCredit() 14191-14223 · skRow() 14224-14229 · skPop() 14230-14246 · skMini() 14247-14262
-SPIRAL 14263-14263 · SPIRAL_SKIP 14264-14264 · spiralPick() 14265-14265 · ordSpiral() 14266-14273 · ckpItems() 14274-14276 · lvCkp() 14277-14309 · wbItems() 14310-14312 · wBoss() 14313-14334
-lvCert() 14335-14351 · VIL_B 14352-14358 · vilNext() 14359-14359 · vilActs() 14360-14367 · village() 14368-14423 · AUDMISS 14424-14424 · axX() 14425-14425 · axS() 14426-14426
-axQ() 14427-14427 · axF() 14428-14428 · axAdd() 14429-14434 · skLogin() 14435-14438 · axRule() 14439-14559 · SITX 14560-14665 · sitMark() 14666-14666 · sitRead() 14667-14703
-sitWho() 14704-14708 · sitMe() 14709-14709 · sitCanTalk() 14710-14710 · sitPlayAll() 14711-14719 · uxModule() 14720-14735 · wvStart() 14736-14742 · wvGrp() 14743-14743 · uxWords() 14744-14781
-sitRem() 14782-14782 · BETA_ON 14783-14788 · LAYERS 14789-14907 · lyOf() 14908-14908 · lyQuiz() 14909-14911 · lyPage() 14912-14923 · lyCard() 14924-14930 · BETA_OK 14931-14931
-BETA_HIDE 14932-14932 · betaPage() 14933-14933 · betaApply() 14934-15064 · INPUT2 15065-16581 · GOALS 16582-16582 · GOALTAG 16583-16584 · GOALPLACE 16585-16585 · goalsOf() 16586-16587
-goalInfo() 16588-16588 · goalOk() 16589-16589 · goalMine() 16590-16590 · goalsPage() 16591-16600 · goalRecs() 16601-16605 · goalRecBox() 16606-16609 · goalChips() 16610-16613 · goalMark() 16614-16619
-LS 16620-16620 · LSPART 16621-16621 · LSKIND 16622-16622 · lsTgt() 16623-16623 · lsPlain() 16624-16624 · lsSteps() 16625-16635 · lsMem() 16636-16636 · lsSave() 16637-16637
-lesson() 16638-16640 · lsExit() 16641-16641 · lsTop() 16642-16645 · lsNeed() 16646-16646 · lsGo() 16647-16647 · lsDots() 16648-16652 · lsFoot() 16653-16657 · lsRefresh() 16658-16658
-lsRun() 16659-16663 · lsShow() 16664-16668 · lsDecorate() 16669-16673 · lsActDone() 16674-16676 · lsSit() 16677-16683 · lsConv() 16684-16692 · LSSTOP 16693-16694 · LSCUTS 16695-16695
-lsWords() 16696-16696 · lsAnchors() 16697-16708 · lsAnchors0 16709-16715 · lsConvPlan() 16716-16725 · lsConvSteps() 16726-16726 · lsText() 16727-16729 · LSTYPE 16730-16730 · lsKey() 16731-16731
-lsXp() 16732-16732 · lsPtTog() 16733-16734 · lsLook() 16735-16738 · lsQ() 16739-16740 · lsLang() 16741-16741 · lsQ1() 16742-16749 · lsGr() 16750-16757 · lsNotes() 16758-16760
-lsExp() 16761-16770 · CANPT 16771-16771 · lsCanEl() 16772-16772 · lsChecklist() 16773-16785 · lsEnd() 16786-17808 · lsK() 17809-17809 · lsD() 17810-17810 · lsCount() 17811-17811
-lsFinN() 17812-17812 · lsNextN() 17813-17813 · lsSoonN() 17814-17814 · lsSoonTx() 17815-17815 · lsL1Fin() 17816-17816 · lsL2Soon() 17817-17817 · lessonN() 17818-17818 · lesson2() 17819-17819
-lsSteps2() 17820-17827 · lsNuList() 17828-17828 · lsNuList0() 17829-17829 · lsNu() 17830-17830 · lsNeedNorm() 17831-17831 · lsProdCheck() 17832-17866 · lsRec() 17867-17878 · lsModel() 17879-17882
-lsProd() 17883-17892 · lsEnd2() 17893-18138 · DWN 18139-18162 · DWNL 18163-18163 · dwBox() 18164-18166 · dwIdx() 18167-18168 · dwFor() 18169-18170 · USUK 18171-18199
-ukNotes() 18200-18204 · todoStrip() 18205-18210 · xLabels() 18211-21513 · dwHit() 21514-21514 · dwLine() 21515-22158 · FAM 22159-22159 · PREP 22160-22160 · THERE 22161-22161
-THERENEG 22162-22162 · ING 22163-22163 · FREQ 22164-22164 · PS 22165-22165 · N 22166-22302 · OBG 22303-22309 · OBEX 22310-22310 · OBT 22311-22311
-OBLV 22312-22312 · OBREAD 22313-22316 · OBLIS 22317-22320 · OBGAP 22321-22322 · OBPROD 22323-22323 · obGoal() 22324-22324 · obFirstDone() 22325-22325 · obDone() 22326-22326
-obPath() 22327-22331 · obNext() 22332-22333 · obFrame() 22334-22339 · obOpts() 22340-22341 · obStart() 22342-22342 · obAskGoal() 22343-22345 · obAskExam() 22346-22347 · obAskTime() 22348-22350
-obAskLevel() 22351-22353 · obLvOf() 22354-22354 · obProdScore() 22355-22364 · obIntro() 22365-22370 · obCompOf() 22371-22372 · obTest() 22373-22397 · obLisLater() 22398-22406 · obFinish() 22407-22410
-obResult() 22411-22423 · obDayN() 22424-22424 · obToday() 22425-22447 · obToast() 22448-22448 · obSkipTest() 22449-22474 · SB_URL 22475-22475 · sbLoad() 22476-22480 · authDbg() 22481-22481
-sbWire() 22482-22484 · sbClean() 22485-22485 · sbPush() 22486-22486 · sbPulledUid 22487-22487 · sbPull() 22488-22495 · ACCTBOT 22496-22496 · acctPage() 22497-22535 · TLAST 22536-22540
-adMin() 22541-22541 · adDays() 22542-22542 · adWhen() 22543-22543 · adSum() 22544-22546 · adminPage() 22547-22552 · adminList() 22553-22559 · adminOne() 22560-22573 · POLICY_URL 22574-22592
-GICON 22593-22593 · authLab() 22594-22594 · authBot() 22595-22614 · GSL 22615-22759 · gsMore() 22760-22768 · gsFor() 22769-22769 · gsTlH() 22770-22779 · gsTlV() 22780-22780
-GSLEG 22781-22781 · lsGs() 22782-22822 · LM_FUNIDS 22823-22823 · lmOn() 22824-22825 · lmB() 22826-22826 · lmTeacher() 22827-22827 · lmFun() 22828-22828 · lmPrice() 22829-22829
-lmOwned() 22830-22830 · lmLvs() 22831-22831 · lmCurLv() 22832-22832 · lmMods() 22833-22834 · lmSt() 22835-22835 · lmReached() 22836-22836 · lmStart() 22837-22837 · lmInfo() 22838-22839
-lmToast() 22840-22840 · lmLockMsg() 22841-22841 · lmSwitch() 22842-22844 · LM_CASTLE 22845-22845 · LM_HOUSE 22846-22847 · lmMap() 22848-22932 · lmList() 22933-22947 · lmShort() 22948-22952
-lmView() 22953-22953 · lmHomeB() 22954-22960 · lmExplore() 22961-22967 · lmFavOn() 22968-22968 · lmHeart() 22969-22969 · lmFavs() 22970-22971 · lmLibrary() 22972-22991 · lmPort() 22992-23013
-lmVillage() 23014-23017 · lmFunList() 23018-23018 · lmBuy() 23019-23021 · LM_FUNIC 23022-23022 · lmFunCard() 23023-23025 · lmFunSection() 23026-23027 · lmFunLock() 23028-23048 · lmAdm() 23049-23059
-lmNumMod() 23060-23060 · lmBonusGo() 23061-23061 · lmBonusOpts() 23062-23067 · lmBonus() 23068-23075 · lmQRItems() 23076-23084 · lmQR() 23085-23101 · LM_FAVG 23102-23102 · LM_FAVM 23103-23103
-lmFavQs() 23104-23111 · lmFavGames() 23112-23126 · lmTch() 23127-23128 · lmSeen() 23129-23133 · lmBlocked() 23134-23137 · lmMenu() 23138-23174 · lmRnd() 23175-23175 · lmVilBg() 23176-23180
-lmVilPaint() 23181-23209 · lmShade() 23210-23210 · lmVilHouse() 23211-23239 · start() 23240-23257
+NEVER read lines 3033 and 3034 (PIMG and its Object.assign: avatar pictures, ~560 KB on two lines).
+CSS: lines 1-359 and 368-2264
+WIDE_LAYOUT 2274-2275 · TIO_LVS 2276-2276 · M 2277-2527 · X 2528-2598 · ART 2599-2605 · GR 2606-2694 · GX 2695-2763 · BK 2764-2866
+PIC 2867-2867 · HOOK 2868-2881 · TLN 2882-2890 · EXP 2891-2908 · VERBS 2909-2910 · CAN 2911-2915 · CULT 2916-2936 · GYM 2937-2948
+BD 2949-3028 · TAGN 3029-3029 · LEVELS 3030-3030 · ACTS 3031-3032 · ACH 3035-3035 · PSETS 3036-3036 · faceEl() 3037-3037 · FACES 3038-3040
+T 3041-3118 · S 3119-3119 · KEY 3120-3120 · t() 3121-3121 · save() 3122-3122 · load() 3123-3127 · day() 3128-3128 · touchStreak() 3129-3131
+h() 3132-3144 · shuffle() 3145-3145 · starsFor() 3146-3146 · starEl() 3147-3147 · mod() 3148-3148 · art() 3149-3149 · modStars() 3150-3150 · PASS 3151-3151
+passed() 3152-3152 · actsDone() 3153-3153 · certOK() 3154-3154 · go() 3155-3155 · toTop() 3156-3156 · app() 3157-3157 · pick() 3158-3160 · bar() 3161-3183
+goBack() 3184-3184 · lvTag() 3185-3185 · menu() 3186-3203 · steps() 3204-3213 · nextStep() 3214-3216 · home() 3217-3291 · modulePage() 3292-3401 · backBtn() 3402-3403
+shell() 3404-3412 · swIcon() 3413-3413 · finish() 3414-3446 · run() 3447-3449 · chat() 3450-3481 · loose() 3482-3482 · looseSame() 3483-3483 · C1WRITED 3484-3485
+C1SAY 3486-3494 · C1PARA 3495-3495 · writeIt() 3496-3540 · QPT 3541-3541 · qPtEl() 3542-3542 · mcRun() 3543-3565 · quizItems() 3566-3566 · speedItems() 3567-3567
+quiz() 3568-3568 · cpItems() 3569-3582 · REVX 3583-3592 · cpWhere() 3593-3601 · checkpoint() 3602-3650 · build() 3651-3697 · match() 3698-3734 · speed() 3735-3758
+HLT 3759-3772 · KW 3773-3788 · kw() 3789-3797 · caps() 3798-3798 · diffB() 3799-3800 · sents() 3801-3801 · hl() 3802-3810 · noteKind() 3811-3815
+BKIND 3816-3816 · blk() 3817-3818 · grammar() 3819-3864 · SERVE 3865-3871 · miss() 3872-3878 · ALL_LV 3879-3879 · maxLv() 3880-3880 · lvOf() 3881-3881
+bkItem() 3882-3882 · qKey() 3883-3883 · qFresh() 3884-3884 · qMark() 3885-3885 · gameQ() 3886-3886 · gameQ0() 3887-3887 · askPanel() 3888-3909 · LVN 3910-3910
+arcade() 3911-3929 · gTimer() 3930-3932 · fmtT() 3933-3933 · arcadeEnd() 3934-3956 · tennis() 3957-4050 · duel() 4051-4081 · wDiff() 4082-4086 · zap() 4087-4130
+GAMES 4131-4133 · GP 4134-4134 · gclk() 4135-4135 · gHold() 4136-4136 · gGo() 4137-4137 · gClose() 4138-4138 · gFocus() 4139-4141 · gFit() 4142-4146
+COACH 4147-4159 · gCoach() 4160-4179 · TURNG 4180-4180 · gStartNow() 4181-4181 · gReady() 4182-4188 · gOverlay() 4189-4190 · GICONS 4191-4191 · GLIST 4192-4192
+sortNeed() 4193-4193 · poolNeed() 4194-4194 · HOW 4195-4203 · gRestart() 4204-4204 · gIntro() 4205-4224 · gCount() 4225-4238 · gPause() 4239-4246 · gTyping() 4247-4256
+WCL 4257-4257 · WSB 4258-4270 · wsClasses() 4271-4271 · wsBank() 4272-4276 · WSPREP 4277-4277 · wsWhy() 4278-4280 · penalty() 4281-4391 · wsort() 4392-4427
+wpool() 4428-4604 · HOOPS_BOT 4605-4605 · hoops() 4606-4775 · wonOf() 4776-4776 · starsWon() 4777-4777 · gameList() 4778-4782 · WT 4783-4794 · WTL 4795-4797
+wtubes() 4798-4850 · GN 4851-4869 · GNM 4870-4870 · GNL 4871-4873 · wgenius() 4874-4917 · TUBEMODS 4918-4918 · hasQ() 4919-4919 · hasGame() 4920-4937
+gameCards() 4938-4941 · hub() 4942-4968 · bossSVG() 4969-4988 · cert() 4989-5014 · timeline() 5015-5034 · today() 5035-5035 · exList() 5036-5036 · exFind() 5037-5037
+dueList() 5038-5039 · exCard() 5040-5040 · expr() 5041-5053 · review() 5054-5075 · verbList() 5076-5076 · memBoard() 5077-5089 · verbs() 5090-5134 · mistakes() 5135-5158
+PF 5159-5168 · PQ 5169-5169 · ENTRY 5170-5170 · TRACK 5171-5171 · HELPS 5172-5172 · TIPS 5173-5188 · L2() 5189-5189 · place() 5190-5220
+placeResult() 5221-5242 · avatars() 5243-5296 · VIS 5297-5297 · funnel() 5298-5331 · MAIL 5332-5367 · mailMock() 5368-5372 · MCOL 5373-5373 · mailInbox() 5374-5389
+mailChunks() 5390-5392 · MAILX 5393-5393 · MAILEX 5394-5394 · mailExam() 5395-5401 · mailBank() 5402-5408 · mail() 5409-5439 · mailBuild() 5440-5464 · mailQuiz() 5465-5560
+canSpeak() 5561-5561 · voiceScore() 5562-5569 · voices() 5570-5573 · sayIt() 5574-5579 · voicePage() 5580-5597 · spNorm() 5598-5598 · spellDeck() 5599-5611 · spelling() 5612-5648
+gym() 5649-5698 · culture() 5699-5714 · progressCard() 5715-5724 · NUM 5725-5761 · clockSVG() 5762-5768 · numbers() 5769-5787 · numDrill() 5788-5827 · WV 5828-5842
+ADJ 5843-5849 · ADJQ 5850-5850 · ADVF 5851-5851 · ADVD 5852-5852 · ADVM 5853-5853 · ADVP 5854-5854 · ADVQ 5855-5855 · strip() 5856-5856
+meter() 5857-5857 · wvList() 5858-5858 · ILL 5859-5859 · illEl() 5860-5860 · pics() 5861-5861 · words() 5862-5905 · wDrill() 5906-5929 · LAB 5930-6308
+LAB_FIT 6309-6309 · labFits() 6310-6310 · LABMAP 6311-6311 · LSLOT 6312-6312 · LLINES 6313-6313 · labDi() 6314-6314 · labNeed() 6315-6315 · LPART 6316-6316
+labOpts() 6317-6329 · labRobot() 6330-6351 · LABCOIN 6352-6352 · labParty() 6353-6370 · labSentence() 6371-6390 · labCheck() 6391-6413 · labFreqT() 6414-6414 · labOneDay() 6415-6416
+isFreqT() 6417-6417 · vowelSound() 6418-6418 · labArt() 6419-6429 · labTense() 6430-6440 · ww0() 6441-6442 · labSense() 6443-6473 · labLines() 6474-6475 · labTip() 6476-6476
+lslot() 6477-6477 · labBeOpts() 6478-6486 · beForm() 6487-6487 · beFits() 6488-6489 · beSense() 6490-6502 · labBe() 6503-6524 · labContOpts() 6525-6535 · contWhere() 6536-6536
+contNow() 6537-6537 · contSense() 6538-6554 · labCont() 6555-6572 · labFutOpts() 6573-6583 · futBe() 6584-6584 · futSense() 6585-6604 · labFut() 6605-6626 · cmpOpts() 6627-6638
+cmpSense() 6639-6655 · labCmp() 6656-6691 · ppOpts() 6692-6703 · ppSense() 6704-6728 · labPP() 6729-6755 · lcOpts() 6756-6765 · lcSense() 6766-6788 · labLC() 6789-6810
+labPcOpts() 6811-6820 · pcSense() 6821-6841 · labPc() 6842-6857 · relOpts() 6858-6867 · relSense() 6868-6879 · labRel() 6880-6896 · ADJG 6897-6897 · adjOpts() 6898-6910
+adjSense() 6911-6919 · labAdj() 6920-6952 · condOpts() 6953-6963 · condNeg() 6964-6964 · condSense() 6965-6981 · labCond() 6982-7015 · pasOpts() 7016-7026 · pasV() 7027-7027
+pasTy() 7028-7029 · pasUnder() 7030-7030 · pasSense() 7031-7048 · labPas() 7049-7063 · giOpts() 7064-7072 · giV() 7073-7073 · giO() 7074-7075 · giTen() 7076-7076
+giSense() 7077-7088 · labGi() 7089-7111 · qtOpts() 7112-7121 · qtM() 7122-7122 · qtFam() 7123-7123 · qtNeg() 7124-7125 · qtTag() 7126-7128 · qtSense() 7129-7139
+labQt() 7140-7170 · predOpts() 7171-7180 · predM() 7181-7181 · predSense() 7182-7198 · labPred() 7199-7225 · ndOpts() 7226-7235 · ndCm() 7236-7236 · ndSense() 7237-7246
+labND() 7247-7266 · tcOpts() 7267-7279 · tcSense() 7280-7290 · labTC() 7291-7301 · mpOpts() 7302-7311 · MPTY 7312-7312 · mpSense() 7313-7326 · labMP() 7327-7339
+czOpts() 7340-7353 · czPP() 7354-7354 · czR() 7355-7355 · czWfit() 7356-7356 · czHab() 7357-7357 · czSense() 7358-7370 · labCZ() 7371-7384 · uhOpts() 7385-7394
+uhR() 7395-7395 · uhV() 7396-7397 · uhK() 7398-7398 · uhSense() 7399-7410 · labUH() 7411-7438 · prOpts() 7439-7450 · prRow() 7451-7452 · prTimes() 7453-7453
+prSense() 7454-7463 · labPR() 7464-7479 · OIOK 7480-7480 · OIRES 7481-7481 · OITIME 7482-7482 · oiOpts() 7483-7493 · oiPol() 7494-7494 · oiSense() 7495-7502
+labOI() 7503-7523 · wbOpts() 7524-7533 · wbRow() 7534-7534 · wbSense() 7535-7543 · labWB() 7544-7558 · rgOpts() 7559-7567 · rgRow() 7568-7568 · rgSense() 7569-7577
+labRG() 7578-7587 · wfOpts() 7588-7598 · wfRow() 7599-7599 · wfSense() 7600-7608 · wfForm() 7609-7611 · labWF() 7612-7619 · wiOpts() 7620-7631 · wiKd() 7632-7633
+wiFits() 7634-7634 · wiSense() 7635-7644 · labWI() 7645-7670 · mxOpts() 7671-7684 · mxNeg() 7685-7685 · mxSense() 7686-7700 · labMX() 7701-7715 · LMODE 7716-7716
+LIKEV 7717-7718 · LAB_SURPRISE 7719-7719 · LSTATE 7720-7720 · lab() 7721-7885 · RSWAP 7886-7886 · rVariant() 7887-7897 · race() 7898-8011 · ZAPX 8012-8030
+ideas() 8031-8038 · ownBox() 8039-8045 · themeNow() 8046-8046 · applyTheme() 8047-8048 · nm() 8049-8049 · hi() 8050-8050 · welcome() 8051-8069 · choice() 8070-8083
+SG_SING 8084-8084 · SG_VERB 8085-8085 · sentenceTips() 8086-8120 · tipsBox() 8121-8129 · AI 8130-8130 · aiInit() 8131-8131 · aiReady() 8132-8132 · aiContext() 8133-8133
+aiCall() 8134-8138 · aiCheck() 8139-8143 · askTeacher() 8144-8160 · askFab() 8161-8165 · STORY 8166-8222 · storyFor() 8223-8223 · storyList() 8224-8231 · storyPage() 8232-8260
+aiStory() 8261-8266 · BDE 8267-8268 · REV 8269-8325 · ins() 8326-8476 · XQ 8477-8487 · REVIEWM 8488-8498 · TMOD 8499-8501 · SORTSET 8502-8508
+CDS 8509-8517 · CDL 8518-8520 · cdParse() 8521-8524 · wcommas() 8525-8567 · pvOf() 8568-8568 · pvPool() 8569-8571 · pvQs() 8572-8582 · arcadeMods() 8583-8583
+arcadePage() 8584-8623 · ARCMODES 8624-8624 · arcModeOf() 8625-8629 · arcModBtn() 8630-8651 · SPDICT 8652-8652 · spellDict() 8653-8667 · spKnown() 8668-8669 · spDist() 8670-8671
+spellIssues() 8672-8677 · lvMenu() 8678-8684 · COMMAMODS 8685-8686 · PSET 8687-8692 · PMODES 8693-8693 · poolSet() 8694-8694 · gD() 8695-8698 · TONE 8699-8701
+NINE 8702-8705 · soloC1() 8706-8706 · soloC1Lock() 8707-8708 · soloCard() 8709-8711 · cityBank() 8712-8712 · SOLO 8713-8729 · MOVIES 8730-8786 · MVLV 8787-8788
+stuLv() 8789-8795 · wmovie() 8796-8881 · DCOL 8882-8882 · DIT 8883-8887 · DPT 8888-8888 · DMAT 8889-8889 · dkC() 8890-8890 · dollSVG() 8891-8950
+dPiece() 8951-8951 · dArt() 8952-8952 · DVB 8953-8953 · wdoll() 8954-9080 · dartSents() 9081-9082 · dartGaps() 9083-9083 · wdarts() 9084-9155 · crossGaps() 9156-9156
+wcross() 9157-9220 · BRCAR 9221-9260 · BRMOD 9261-9271 · brItems() 9272-9274 · brParse() 9275-9275 · wbridge() 9276-9370 · STAGS 9371-9398 · SGTAGS 9399-9399
+SPAGES 9400-9400 · sNorm() 9401-9401 · SIDX 9402-9402 · sIndex() 9403-9413 · sStem() 9414-9414 · sFind() 9415-9418 · searchBox() 9419-9438 · rKey() 9439-9439
+favG() 9440-9440 · favGM() 9441-9441 · togFav() 9442-9443 · gRate() 9444-9444 · heartEl() 9445-9447 · RQ 9448-9448 · rateCard() 9449-9465 · AFILT 9466-9486
+QW 9487-9564 · qwById() 9565-9565 · qwFor() 9566-9566 · qwList() 9567-9572 · qwPage() 9573-9604 · qwGameBtn() 9605-9607 · QWFF 9608-9613 · XQ_NOQW 9614-9620
+qwLow() 9621-9621 · qwDiff() 9622-9623 · qwIs() 9624-9624 · IRR 9625-9625 · QWRULES 9626-9761 · qwSent() 9762-9764 · QWT_IRR 9765-9765 · qwtBase() 9766-9766
+qwtStems() 9767-9768 · qwtSame() 9769-9769 · qwTopic() 9770-9915 · qwFind() 9916-9920 · QW_NOTOPIC 9921-9935 · QWCHAT 9936-9968 · qwDetect() 9969-9969 · QWQUEUE 9970-9971
+qwTgt() 9972-9976 · qwFull() 9977-9978 · TOASTQ 9979-9979 · qwToast() 9980-9997 · qwInline() 9998-10001 · gPtIdx() 10002-10002 · gFirst() 10003-10003 · gTipBox() 10004-10015
+gEndExtras() 10016-10020 · qwRecs() 10021-10101 · C1USES 10102-10110 · REG 10111-10152 · regFor() 10153-10153 · regFill() 10154-10154 · regForm() 10155-10155 · regGap() 10156-10158
+CAMTIP 10159-10170 · camTipEl() 10171-10203 · KWT 10204-10235 · kwtFor() 10236-10239 · INV 10240-10254 · wlift() 10255-10294 · wkwt() 10295-10331 · winv() 10332-10611
+MOCK 10612-10642 · MOCKNAME 10643-10643 · MOCKHOW 10644-10644 · wmock() 10645-10752 · PPM 10753-10753 · PPMQ 10754-10766 · ppmSlide() 10767-10780 · GSLX 10781-10969
+addTopic() 10970-11915 · TRACKS 11916-11918 · trackOf() 11919-11919 · trackHub() 11920-11931 · sportsHub() 11932-11944 · SPK 11945-11963 · spkLang() 11964-11964 · spkImg() 11965-11965
+c1SpkEl() 11966-12004 · C1KIT 12005-12044 · c1KitEl() 12045-12065 · C1RUE 12066-12066 · C1WR 12067-12067 · C1WRCHECK 12068-12068 · C1LS 12069-12069 · C1PAPER 12070-12072
+C1PRAC 12073-12073 · c1Hush() 12074-12074 · c1Rich() 12075-12075 · c1Norm() 12076-12076 · c1WordsN() 12077-12077 · c1Count() 12078-12078 · c1Extra() 12079-12082 · c1Opts() 12083-12085
+c1MCItem() 12086-12086 · c1MCList() 12087-12088 · c1Checker() 12089-12095 · c1Paras() 12096-12096 · c1Input() 12097-12097 · c1GapItem() 12098-12099 · c1Cast() 12100-12103 · c1Player() 12104-12119
+C1B 12120-12188 · c1PracEl() 12189-12204 · goldCoins() 12205-12212 · gcSwap() 12213-12232 · gMark() 12233-12234 · USES 12235-12374 · gLines() 12375-12375 · grammar() 12376-12465
+mNo() 12466-12599 · nbFind() 12600-12601 · rmItem() 12602-12605 · rmPool() 12606-12606 · rematch() 12607-12633 · ARCLV 12634-12634 · arcLvGame() 12635-12893 · nbType() 12894-12895
+nbKey() 12896-12896 · nbCard() 12897-13123 · QQ 13124-13156 · TONE_ATT 13157-13157 · TONE_NEAR 13158-13158 · TONEQ 13159-13165 · miniMC() 13166-13175 · miniBuild() 13176-13188
+qqById() 13189-13189 · qqItems() 13190-13190 · qqList() 13191-13199 · qqPage() 13200-13216 · tonePage() 13217-13228 · LVLS 13229-13229 · worldMods() 13230-13230 · worldDone() 13231-13231
+worldPerfect() 13232-13232 · MEDALS 13233-13251 · medalToast() 13252-13253 · checkMedals() 13254-13255 · achievements() 13256-13264 · SESS_KEY 13265-13265 · sessGet() 13266-13266 · sessPut() 13267-13267
+sessNew() 13268-13268 · sessCur() 13269-13269 · sessNote() 13270-13270 · sessLearned() 13271-13273 · fmtMin() 13274-13274 · hwList() 13275-13275 · hwPending() 13276-13276 · hwMake() 13277-13288
+endLesson() 13289-13296 · lessonPage() 13297-13314 · hwStart() 13315-13316 · hwScore() 13317-13323 · hwSyncQW() 13324-13324 · hwCard() 13325-13334 · homeworkPage() 13335-13365 · PLNOTE 13366-13366
+plBank() 13367-13414 · LOCKS_ON 13415-13415 · lvUnlockedIdx() 13416-13418 · lvUnlocked() 13419-13419 · modOpen() 13420-13420 · lockPage() 13421-13478 · NINE_EXTRA 13479-13480 · MESBG 13481-13484
+MESNAME 13485-13486 · MESBIZ 13487-13487 · mesBiz() 13488-13488 · MESSEA 13489-13489 · mesSpr() 13490-13490 · MESSPR 13491-13504 · mesEl() 13505-13505 · mesNodes() 13506-13506
+meseland() 13507-13607 · REPORT_ON 13608-13608 · repCtx() 13609-13612 · repOpen() 13613-13630 · repFab() 13631-13632 · MHERO 13633-13634 · mheroCur() 13635-13635 · mheroImg() 13636-13636
+mheroEl() 13637-13652 · IC_HOME 13653-13653 · IC_SHOP 13654-13654 · IC_SEARCH 13655-13655 · icBtn() 13656-13656 · profMenu() 13657-13709 · route() 13710-13727 · SUPPT 13728-13729
+GLOSS 13730-13732 · supMode() 13733-13733 · supTx() 13734-13737 · supStr() 13738-13739 · supAdd() 13740-13916 · ORD_RULES 13917-13933 · ORD_ORDER 13934-13936 · ordRank() 13937-13937
+ordText() 13938-13938 · ordNeed() 13939-13939 · ORD_MOVED 13940-13940 · ordPrereq() 13941-13948 · GCOMPARE 13949-13967 · gCompareCard() 13968-13990 · ESSAYX 13991-13991 · ESSAY 13992-14038
+ESSAYCHECK 14039-14059 · essayCheckText() 14060-14068 · essayModel() 14069-14072 · essay() 14073-14094 · essayBuild() 14095-14106 · essayWrite() 14107-14121 · essayQuiz() 14122-14136 · SPELLHARD 14137-14138
+GTOPICS 14139-14154 · GTABLE 14155-14160 · gTopicOf() 14161-14161 · gHubPoints() 14162-14162 · gHub() 14163-14188 · PLT 14189-14189 · pLv() 14190-14191 · STRK 14192-14192
+skMon() 14193-14193 · skVal() 14194-14194 · skNext() 14195-14195 · skToast() 14196-14197 · skCredit() 14198-14230 · skRow() 14231-14236 · skPop() 14237-14253 · skMini() 14254-14269
+SPIRAL 14270-14270 · SPIRAL_SKIP 14271-14271 · spiralPick() 14272-14272 · ordSpiral() 14273-14280 · ckpItems() 14281-14283 · lvCkp() 14284-14316 · wbItems() 14317-14319 · wBoss() 14320-14341
+lvCert() 14342-14358 · VIL_B 14359-14365 · vilNext() 14366-14366 · vilActs() 14367-14374 · village() 14375-14430 · AUDMISS 14431-14431 · axX() 14432-14432 · axS() 14433-14433
+axQ() 14434-14434 · axF() 14435-14435 · axAdd() 14436-14441 · skLogin() 14442-14445 · axRule() 14446-14566 · SITX 14567-14672 · sitMark() 14673-14673 · sitRead() 14674-14710
+sitWho() 14711-14715 · sitMe() 14716-14716 · sitCanTalk() 14717-14717 · sitPlayAll() 14718-14726 · uxModule() 14727-14742 · wvStart() 14743-14749 · wvGrp() 14750-14750 · uxWords() 14751-14788
+sitRem() 14789-14789 · BETA_ON 14790-14795 · LAYERS 14796-14914 · lyOf() 14915-14915 · lyQuiz() 14916-14918 · lyPage() 14919-14930 · lyCard() 14931-14937 · BETA_OK 14938-14938
+BETA_HIDE 14939-14939 · betaPage() 14940-14940 · betaApply() 14941-15071 · INPUT2 15072-16588 · GOALS 16589-16589 · GOALTAG 16590-16591 · GOALPLACE 16592-16592 · goalsOf() 16593-16594
+goalInfo() 16595-16595 · goalOk() 16596-16596 · goalMine() 16597-16597 · goalsPage() 16598-16607 · goalRecs() 16608-16612 · goalRecBox() 16613-16616 · goalChips() 16617-16620 · goalMark() 16621-16626
+LS 16627-16627 · LSPART 16628-16628 · LSKIND 16629-16629 · lsTgt() 16630-16630 · lsPlain() 16631-16631 · lsSteps() 16632-16642 · lsMem() 16643-16643 · lsSave() 16644-16644
+lesson() 16645-16647 · lsExit() 16648-16648 · lsTop() 16649-16652 · lsNeed() 16653-16653 · lsGo() 16654-16654 · lsDots() 16655-16659 · lsFoot() 16660-16664 · lsRefresh() 16665-16665
+lsRun() 16666-16670 · lsShow() 16671-16675 · lsDecorate() 16676-16680 · lsActDone() 16681-16683 · lsSit() 16684-16690 · lsConv() 16691-16699 · LSSTOP 16700-16701 · LSCUTS 16702-16702
+lsWords() 16703-16703 · lsAnchors() 16704-16715 · lsAnchors0 16716-16722 · lsConvPlan() 16723-16732 · lsConvSteps() 16733-16733 · lsText() 16734-16736 · LSTYPE 16737-16737 · lsKey() 16738-16738
+lsXp() 16739-16739 · lsPtTog() 16740-16741 · lsLook() 16742-16745 · lsQ() 16746-16747 · lsLang() 16748-16748 · lsQ1() 16749-16756 · lsGr() 16757-16764 · lsNotes() 16765-16767
+lsExp() 16768-16777 · CANPT 16778-16778 · lsCanEl() 16779-16779 · lsChecklist() 16780-16792 · lsEnd() 16793-17815 · lsK() 17816-17816 · lsD() 17817-17817 · lsCount() 17818-17818
+lsFinN() 17819-17819 · lsNextN() 17820-17820 · lsSoonN() 17821-17821 · lsSoonTx() 17822-17822 · lsL1Fin() 17823-17823 · lsL2Soon() 17824-17824 · lessonN() 17825-17825 · lesson2() 17826-17826
+lsSteps2() 17827-17834 · lsNuList() 17835-17835 · lsNuList0() 17836-17836 · lsNu() 17837-17837 · lsNeedNorm() 17838-17838 · lsProdCheck() 17839-17873 · lsRec() 17874-17885 · lsModel() 17886-17889
+lsProd() 17890-17899 · lsEnd2() 17900-18145 · DWN 18146-18169 · DWNL 18170-18170 · dwBox() 18171-18173 · dwIdx() 18174-18175 · dwFor() 18176-18177 · USUK 18178-18206
+ukNotes() 18207-18211 · todoStrip() 18212-18217 · xLabels() 18218-21531 · dwHit() 21532-21532 · dwLine() 21533-22176 · FAM 22177-22177 · PREP 22178-22178 · THERE 22179-22179
+THERENEG 22180-22180 · ING 22181-22181 · FREQ 22182-22182 · PS 22183-22183 · N 22184-22320 · OBG 22321-22327 · OBEX 22328-22328 · OBT 22329-22329
+OBLV 22330-22334 · OBBANK 22335-22379 · OBPROD 22380-22380 · OBMIN 22381-22381 · obLvOf() 22382-22383 · obLvFrom() 22384-22386 · obSkill() 22387-22388 · obPickPass() 22389-22390
+obStepPass() 22391-22392 · obStartOf() 22393-22394 · obCalc() 22395-22397 · obQ() 22398-22399 · OBPP 22400-22400 · OBPAST 22401-22401 · OBADJED 22402-22402 · OBLINK 22403-22406
+OBLEX 22407-22407 · OBPTW 22408-22408 · obWords() 22409-22409 · obIsPT() 22410-22410 · obLex() 22411-22411 · obExpand() 22412-22418 · OBSTRUCT 22419-22446 · OBERR 22447-22464
+OBPTS 22465-22465 · obWrite() 22466-22476 · obGoal() 22477-22477 · obFirstDone() 22478-22478 · obDone() 22479-22479 · obPath() 22480-22484 · obNext() 22485-22486 · obFrame() 22487-22492
+obOpts() 22493-22494 · obStart() 22495-22495 · obAskGoal() 22496-22498 · obAskExam() 22499-22500 · obAskTime() 22501-22503 · obAskLevel() 22504-22506 · obIntro() 22507-22512 · obEnter 22513-22514
+obTFrame() 22515-22518 · obAsk() 22519-22527 · obExtra() 22528-22530 · obLog() 22531-22532 · obPassage() 22533-22537 · obTest() 22538-22564 · obLisLater() 22565-22572 · obAdminDetail() 22573-22582
+obFinish() 22583-22586 · obResult() 22587-22605 · obDayN() 22606-22606 · obToday() 22607-22629 · obToast() 22630-22630 · obSkipTest() 22631-22656 · SB_URL 22657-22657 · sbLoad() 22658-22662
+authDbg() 22663-22663 · sbWire() 22664-22666 · sbClean() 22667-22667 · sbPush() 22668-22668 · sbPulledUid 22669-22669 · sbPull() 22670-22677 · ACCTBOT 22678-22678 · acctPage() 22679-22717
+TLAST 22718-22722 · adMin() 22723-22723 · adDays() 22724-22724 · adWhen() 22725-22725 · adSum() 22726-22728 · adminPage() 22729-22734 · adminList() 22735-22741 · adminOne() 22742-22755
+POLICY_URL 22756-22774 · GICON 22775-22775 · authLab() 22776-22776 · authBot() 22777-22796 · GSL 22797-22941 · gsMore() 22942-22950 · gsFor() 22951-22951 · gsTlH() 22952-22961
+gsTlV() 22962-22962 · GSLEG 22963-22963 · lsGs() 22964-23004 · LM_FUNIDS 23005-23005 · lmOn() 23006-23007 · lmB() 23008-23008 · lmTeacher() 23009-23009 · lmFun() 23010-23010
+lmPrice() 23011-23011 · lmOwned() 23012-23012 · lmLvs() 23013-23013 · lmCurLv() 23014-23014 · lmMods() 23015-23016 · lmSt() 23017-23017 · lmReached() 23018-23018 · lmStart() 23019-23019
+lmInfo() 23020-23021 · lmToast() 23022-23022 · lmLockMsg() 23023-23023 · lmSwitch() 23024-23026 · LM_CASTLE 23027-23027 · LM_HOUSE 23028-23029 · lmMap() 23030-23114 · lmList() 23115-23129
+lmShort() 23130-23134 · lmView() 23135-23135 · lmHomeB() 23136-23142 · lmExplore() 23143-23149 · lmFavOn() 23150-23150 · lmHeart() 23151-23151 · lmFavs() 23152-23153 · lmLibrary() 23154-23173
+lmPort() 23174-23195 · lmVillage() 23196-23199 · lmFunList() 23200-23200 · lmBuy() 23201-23203 · LM_FUNIC 23204-23204 · lmFunCard() 23205-23207 · lmFunSection() 23208-23209 · lmFunLock() 23210-23230
+lmAdm() 23231-23241 · lmNumMod() 23242-23242 · lmBonusGo() 23243-23243 · lmBonusOpts() 23244-23249 · lmBonus() 23250-23257 · lmQRItems() 23258-23266 · lmQR() 23267-23283 · LM_FAVG 23284-23284
+LM_FAVM 23285-23285 · lmFavQs() 23286-23293 · lmFavGames() 23294-23308 · lmTch() 23309-23310 · lmSeen() 23311-23315 · lmBlocked() 23316-23319 · lmMenu() 23320-23356 · lmRnd() 23357-23357
+lmVilBg() 23358-23362 · lmVilPaint() 23363-23391 · lmShade() 23392-23392 · lmVilHouse() 23393-23421 · start() 23422-23439
 MAP END -->
 .mvstage{max-width:760px;margin:0 auto}.mvscreen{background:linear-gradient(180deg,#0b0d1f,#1a1f4d);border:3px solid #4cc9f0;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 6px #12152e inset}
 .mvclue .mvc{margin:8px 0;font-size:18px;line-height:1.45;color:#dfe3ff;opacity:.75}.mvclue .mvc.new{opacity:1;color:#fff;animation:mvIn .35s ease}.mvclue .mvc b{color:#ffd166;margin-right:4px}
@@ -9863,6 +9866,10 @@ function qwTopic(G,R,deep){
   var NOART=function(l){return l.filter(function(w){return ["a","an","the","some"].indexOf(w)<0}).join(" ")};if(has(["a","an","the"])&&dg.length<=2&&dr.length<=2&&NOART(dg)===NOART(dr))return "a1-4";
   if(one&&(g1===r1+"s"||g1===r1+"es"||r1===g1+"s")&&inR(/\b(information|advice|news|furniture|homework|bread|money|luggage|baggage|water|rice|cotton|hair|food|music|work|traffic|weather|equipment|research|knowledge|evidence)\b/))return "a1-4";
   if(one&&["children","people","men","women","feet","teeth","mice","child","person","man","woman","foot","tooth","mouse","knives","wives","lives"].indexOf(r1)>=0)return "a1-4";
+  /* QA-53: verbo no passado logo depois de will / can / should / going to → aula do modal, não Past simple */
+  var MODP={"will":"a2-2","'ll":"a2-2","won't":"a2-2","can":"a1-3","can't":"a1-3","cannot":"a1-3","could":"a1-3","couldn't":"a1-3","should":"b1-2","shouldn't":"b1-2","must":"b1-2","mustn't":"b1-2","might":"b1-7","may":"b1-7"};
+  var mdp=MODP[prev]||(/'ll$/.test(prev)?"a2-2":"")||(prev==="to"&&prev2==="going"?"a2-2":"")||(/^(i|you|he|she|it|we|they)$/.test(prev)&&MODP[prev2]||"");
+  if(mdp&&one&&g1!==r1&&qwtSame(g1,r1)&&(QWT_IRR[g1]||/ed$/.test(g1)))return mdp;
   if(dg.length===dr.length&&dg.some(function(w,k){var r=dr[k];return w!==r&&qwtSame(w,r)&&(QWT_IRR[r]||/ed$/.test(r))&&!QWT_IRR[w]&&!/ed$/.test(w)})&&!inR(/\b(have|has|'ve|had)\b/))return "a2-1";
   if(inR(/\bif\b/)&&dg.length===dr.length&&dg.some(function(w,k){return w!==dr[k]&&qwtSame(w,dr[k])}))return "b1-3";
   /* future */
@@ -20610,6 +20617,17 @@ if(INPUT2["b2-2"]&&INPUT2["b2-2"].l3)INPUT2["b2-2"].l3.nuEx={"Past perfect conti
 if(INPUT2["b2-2"]&&INPUT2["b2-2"].l4)INPUT2["b2-2"].l4.nuEx={"Must have, can't have, might have: guesses about the past": ["They can't have minded – you got the job!", "They might have noticed and just decided it didn't matter."]};
 if(INPUT2["b2-3"]&&INPUT2["b2-3"].l2)INPUT2["b2-3"].l2.nuEx={"have / get something done for bad experiences": ["On Monday I had my phone stolen on the train.", "Then on Wednesday I got my laptop screen cracked.", "I'm afraid I've had my account locked, too."]};
 if(INPUT2["b2-3"]&&INPUT2["b2-3"].l3)INPUT2["b2-3"].l3.nuEx={"Polite indirect requests: Could you let me know whether…?": ["Could you ask him which day suits him?", "Could you find out whether someone can sign for them?", "Would you mind checking it before I send it?"]};
+if(INPUT2["c1-1"]&&INPUT2["c1-1"].l2)INPUT2["c1-1"].l2.nuEx={"Regrets and preferences: I wish, if only, I'd rather": ["I wish I had a record player that actually worked.", "If only I'd kept practising.", "I'd rather you didn't throw anything away without asking me first!"]};
+if(INPUT2["c1-1"]&&INPUT2["c1-1"].l3)INPUT2["c1-1"].l3.nuEx={"Past habits and changes": ["My grandfather would stop at every shop on Saturdays.", "The high street used to be full of small shops.", "I've got used to cycling everywhere."], "More past patterns: It's years since… · That's the third time…": ["It's years since I last wrote anything creative.", "That's the third café that's opened this year!"]};
+if(INPUT2["c1-2"]&&INPUT2["c1-2"].l2)INPUT2["c1-2"].l2.nuEx={"Inversion: Had I known… · Never have I…": ["Had we carried on, we'd have been caught in the storm.", "Never have I felt so torn.", "Not only did we come back safely, but we helped another team down too.", "Were the conditions right, I'd go tomorrow."]};
+if(INPUT2["c1-2"]&&INPUT2["c1-2"].l3)INPUT2["c1-2"].l3.nuEx={"Cleft sentences: It was… who · What I need is…": ["What I'd like to discuss first is the start date.", "It's our relocation team that handles housing.", "What worries me slightly is the language at work."], "Mixed conditionals and conditional linkers": ["If I had known about the relocation team earlier, I wouldn't be so anxious now!", "That should be fine, provided that I can find a flat in time.", "Meetings are in English unless the client prefers Portuguese."]};
+if(INPUT2["c1-3"]&&INPUT2["c1-3"].l2)INPUT2["c1-3"].l2.nuEx={"Nouns in formal English": ["The increase in recycling was due to a better understanding of the rules.", "The introduction of new bins led to easier separation of waste.", "The main obstacle was the lack of space in older buildings."]};
+if(INPUT2["c1-3"]&&INPUT2["c1-3"].l3)INPUT2["c1-3"].l3.nuEx={"Collocations: face a challenge, raise awareness, heavy traffic": ["We faced a real challenge with the wind!", "The session at the school helped raise awareness of plastic waste.", "There is room for improvement in the planning."], "Word formation: class first, word second": ["The kids were so enthusiastic.", "The organisation on day one was a bit chaotic.", "End with a recommendation: should we do it again?"]};
+if(INPUT2["c1-4"]&&INPUT2["c1-4"].l2)INPUT2["c1-4"].l2.nuEx={"Essay language: opinion, linking and concession": ["While I appreciate that the council needs to reduce costs, closing at five would disproportionately affect students and working families.", "A significant number of residents rely on the library in the evening.", "I would be grateful if you could reconsider this decision."]};
+if(INPUT2["c1-5"]&&INPUT2["c1-5"].l2)INPUT2["c1-5"].l2.nuEx={"Writing, Listening and Speaking": ["That's a fair point, but I'm not sure it's enough on its own.", "So, shall we try to reach a decision?", "I'd go for more frequent and reliable buses. What do you reckon?"]};
+if(INPUT2["c1-6"]&&INPUT2["c1-6"].l2)INPUT2["c1-6"].l2.nuEx={"Annoyance: will keep, always, would": ["You will keep leaving your dishes in the sink.", "You're always saying that.", "My brother would say I'm the messiest person alive."]};
+if(INPUT2["c1-6"]&&INPUT2["c1-6"].l3)INPUT2["c1-6"].l3.nuEx={"Asking and softening with tact": ["I was wondering if you could also share the figures with the team.", "It might be worth trying it for a month first.", "I'd have thought ten-hour days could affect concentration."], "Emphasis and polite disagreement": ["I do like the idea of a long weekend.", "I take your point, but clients call us on Fridays too.", "With respect, I think a pilot will make everyone more confident."]};
+if(INPUT2["c1-6"]&&INPUT2["c1-6"].l4)INPUT2["c1-6"].l4.nuEx={"Criticism with modals": ["You could have asked me – I knew it was at eight!", "I should have read the ticket properly."], "Regret and hesitation (attitude questions in the exam)": ["In hindsight, I needn't have stopped for food.", "I'm in two minds. Tickets are expensive.", "I'd rather not decide yet."]};
 INPUT2["abroad"]={who:"Advisor",name:"Dr Kelly",grN:2,
  conv:[
   ["them","So, you're interested in a semester in Ireland. When would you like to go?","Então, você tem interesse num semestre na Irlanda. Quando gostaria de ir?"],
