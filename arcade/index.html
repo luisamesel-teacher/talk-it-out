@@ -378,6 +378,7 @@ body[data-page="account"] #app,body[data-page="welcome"] #app{color:#17213b}
 .vilbanner .vb-ic{font-size:30px}.vilbanner .vb-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .vilbanner .vb-tx b{font:900 17px var(--label,inherit);letter-spacing:.08em;color:#7a4a22}.vilbanner .vb-tx span{font-size:14px}
 .vilbanner .ab-go{font-weight:900;background:#ffd166;color:#12152e;border-radius:999px;padding:6px 14px;border:2px solid #12152e;border-bottom-width:3px;white-space:nowrap;font-size:13px}
+@media(min-width:601px){.gsslide .gs-uses{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1.4cqh 1.4cqw}.gsslide .gs-uses .cu-use{padding:1.2cqh 1.2cqw;gap:.6cqh}.gsslide .gs-uses .cu-un{font-size:clamp(13px,3.4cqh,18px)}.gsslide .gs-uses .cu-uu{font-size:clamp(12px,3cqh,16px)}.gsslide .gs-uses .cu-uex{font-size:clamp(13px,3.3cqh,18px)}.gsslide .gs-uses .cu-tl{max-height:16cqh}}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -23255,6 +23256,279 @@ function gsMore(m,p){var id=m.base?m.base.id:m.id,G=GR[id],ix=G?G.pts.indexOf(p)
   if(x&&x.tips&&x.tips.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"💡 Tips"),h("ul",null,x.tips.map(function(t){return h("li",null,sents(supStr(t,m)).filter(function(z){return z.trim()}).map(function(z){return h("span",{class:"tipl"},z)}))}))));
   try{var nt=lsNotes(m,p);if(nt&&[].concat(nt).length)box.appendChild(h("div",{class:"gsmb"},nt))}catch(e){}
   return box.children.length?h("details",{class:"gsmore"},h("summary",null,h("span",{class:"gsmore-pill"},"🇧🇷 PT × EN"),gxWhy(id,ix,x)?tx(" Why Brazilians make this mistake + tips"," Por que o brasileiro erra isso + dicas"):tx(" Portuguese, short forms and tips"," Português, formas curtas e dicas")),box):null}
+/* GSL-A1 */
+/* LUISA-GSA1 (01/12): 4-slide decks for every A1 core grammar point (a1-2 … a1-5) + uses cards for a1-1 Verb to be */
+GSL["a1-1"]=GSL["a1-1"]||{};
+if(GSL["a1-1"]["Verb to be"])GSL["a1-1"]["Verb to be"].uses=[
+  {n:"Who and what you are",v:{s:[["I","n"],["am","v"],["a name · a job · 30","k"]]},u:"Say your name, job, nationality or age.",e:"My brother[’s] a doctor. He[’s] 30."},
+  {n:"Where and how",v:{s:[["We","n"],["are","v"],["at school · nervous","k"]]},u:"Say where people are and how they feel.",e:"We[’re] at school. I[’m] a bit nervous."},
+  {n:"Questions and negatives",v:{s:[["Is","v"],["he","n"],["British?","n"]],note:"⇄ be goes first · add not"},u:"In questions, be comes first. In negatives, add not.",e:"[Is] Mr Lee British? — No, he [isn’t]."}];
+
+GSL["a1-2"]=GSL["a1-2"]||{};
+GSL["a1-2"]["Present simple"]={
+  story:'Ana <b class="gsr">tells</b> Sam about her day. She <b class="gsy">gets up</b> at half past six and <b class="gsy">goes</b> to work by bus. Sam <b class="gsy">works</b> from home, so he <b class="gsy">doesn\'t take</b> the bus.',
+  vis:'<div role="img" aria-label="Present simple: I you we they start, he she it starts, questions and negatives with do and does" class="gsvis">'+
+    '<span style="color:var(--muted)">I · you · we · they</span><b class="gsy">start</b><span>I start work at eight.</span>'+
+    '<span style="color:var(--muted)">he · she · it</span><b class="gsy">starts</b><span>Sam starts at ten.</span>'+
+    '<span style="color:var(--muted)">? and −</span><b class="gsy">does · doesn\'t</b><span>Does the bus take long?</span></div>',
+  rule:"Use the present simple for routines and facts. With he, she and it, add -s.",
+  uses:[{n:"Routines",v:{t:{r:[[24,276,8]],tx:[[150,24,"again and again","cu-ty"]]}},u:"Things you do again and again.",e:"I [listen] to music on the bus."},
+    {n:"he · she · it → -s",v:{two:[["I · you · we · they","work · go",0],["he · she · it","work**s** · go**es** · stud**ies**",1]]},u:"Add -s only for one other person or thing.",e:"My sister [visits] me on Sundays."},
+    {n:"Questions and negatives",v:{s:[["Do / Does","v"],["you","n"],["work?","n"]],note:"do / does + verb with no -s"},u:"Use do / does and don’t / doesn’t. The verb has no -s.",e:"[Do] you [have] breakfast at home?"}],
+  form:['She <b class="gsy">works</b> from home.','+ he / she / it: -s','<b class="gsy">Does</b> she <b class="gsy">work</b>?','? and −: does + base verb'],
+  ex:['I <b class="gsy">get up</b> at half past six.','<b class="gsy">Does</b> the bus <b class="gsy">take</b> a long time?'],
+  pt:"I work = eu trabalho · she works = ela trabalha · Does she work? = Ela trabalha?",
+  bad:["She don't work on Sundays.",'She <b class="gsy">doesn\'t work</b> on Sundays.'],
+  tip:'he / she / it → <b class="gsy">-s</b> · ? and − → <b class="gsy">does / doesn\'t</b> + verb with no -s',
+  qs:[["Sam ___ from home.",["works","work","working"]],
+      ["“___ you have breakfast at home?” — “Yes, I do.”",["Do","Are","Does"]],
+      ["What time does Ana start work?",["At eight.","At ten.","At half past six."]]]};
+GSL["a1-2"]["In, on, at: time"]={
+  story:'Ana <b class="gsr">gets up</b> <b class="gsy">at</b> half past six. Sam\'s sister <b class="gsr">visits</b> him <b class="gsy">on</b> Sundays. And Sam? He <b class="gsr">sleeps</b> <b class="gsy">in</b> the afternoon!',
+  vis:'<div role="img" aria-label="From big to small: in for long periods, on for days and dates, at for exact times" class="gsvis">'+
+    '<span style="color:var(--muted)">big</span><b class="gsy">in</b><span>July · 2026 · the afternoon</span>'+
+    '<span style="color:var(--muted)">a day</span><b class="gsy">on</b><span>Sunday · 5 May · my birthday</span>'+
+    '<span style="color:var(--muted)">a time</span><b class="gsy">at</b><span>half past six · night</span></div>',
+  rule:"Go from big to small: in for long periods, on for days, at for exact times.",
+  uses:[{n:"in → long periods",v:{sc:[["in",3,1],["on",2,0],["at",1,0]]},u:"Months, years, seasons and parts of the day.",e:"My birthday [is] **in** July."},
+    {n:"on → days and dates",v:{sc:[["in",3,0],["on",2,1],["at",1,0]]},u:"Days of the week, dates and special days.",e:"I [call] my mum **on** Sunday evenings."},
+    {n:"at → exact times",v:{sc:[["in",3,0],["on",2,0],["at",1,1]]},u:"Clock times, and also at night.",e:"I [start] work **at** eight."}],
+  form:['<b class="gsy">in</b> July · <b class="gsy">in</b> the morning','long periods','<b class="gsy">on</b> Monday · <b class="gsy">at</b> seven','days · exact times'],
+  ex:['I start work <b class="gsy">at</b> eight.','My sister visits me <b class="gsy">on</b> Sundays.'],
+  pt:"in July = em julho · on Monday = na segunda · at 8 = às 8 · at night = à noite",
+  bad:["I work in Monday.",'I work <b class="gsy">on</b> Monday.'],
+  tip:'big → <b class="gsy">in</b> · a day → <b class="gsy">on</b> · a time → <b class="gsy">at</b>',
+  qs:[["Ana gets up ___ half past six.",["at","in","on"]],
+      ["My sister visits me ___ Sundays.",["on","in","at"]],
+      ["See you tomorrow ___ the morning!",["in","on","at"]]]};
+GSL["a1-2"]["Adverbs of frequency and word order"]={
+  story:'Ana <b class="gsy">usually</b> <b class="gsr">has</b> coffee and toast for breakfast. Sam <b class="gsy">never</b> <b class="gsr">has</b> breakfast. Why? He<b class="gsr">\'s</b> <b class="gsy">always</b> late!',
+  vis:'<div role="img" aria-label="How often: Ana usually has breakfast, Sam never has breakfast, Sam is always late" class="gsvis">'+
+    '<span style="color:var(--muted)">Ana</span><b class="gsy">usually</b><span>☕ breakfast at home</span>'+
+    '<span style="color:var(--muted)">Sam</span><b class="gsy">never</b><span>🚫 breakfast</span>'+
+    '<span style="color:var(--muted)">Sam</span><b class="gsy">always</b><span>⏰ late</span></div>',
+  rule:"Always, usually, often, sometimes and never go before the main verb, but after be.",
+  uses:[{n:"How often?",v:{sc:[["never",0,0],["sometimes",1,0],["often",2,0],["usually",3,0],["always",4,1]]},u:"From always (100%) to never (0%).",e:"I **sometimes** [go] to the beach."},
+    {n:"Before the main verb",v:{s:[["I","n"],["always","k"],["call","v"],["my mum","n"]]},u:"The adverb goes before the main verb.",e:"Marcos **never** [goes] to bed late."},
+    {n:"After be",v:{s:[["I","n"],["am","v"],["always","k"],["late","n"]]},u:"With am, is or are, it goes after be.",e:"He[’s] **always** in bed at nine."}],
+  form:['I <b class="gsy">always</b> get up early.','before the main verb','She\'s <b class="gsy">always</b> late.','after be'],
+  ex:['He <b class="gsy">usually</b> walks to school.','They\'re <b class="gsy">often</b> tired on Mondays.'],
+  pt:"always = sempre · usually = normalmente · often = muitas vezes · sometimes = às vezes · never = nunca",
+  bad:["I go always to the gym.",'I <b class="gsy">always go</b> to the gym.'],
+  tip:'adverb + <b class="gsy">verb</b> · <b class="gsy">be</b> + adverb',
+  qs:[["Which sentence is right?",["I usually have toast.","I have usually toast.","I have toast usually always."]],
+      ["Sam ___ late.",["is always","always is","always are"]],
+      ["Sam ___ breakfast. He's always late!",["never has","has never","never have"]]]};
+GSL["a1-2"]["Like + -ing · want + to"]={
+  story:'Sam <b class="gsy">likes working</b> in his pyjamas, and Ana <b class="gsy">loves cooking</b>. Then Julia <b class="gsr">sends</b> a message: “Do you <b class="gsy">want to have</b> coffee this week?”',
+  vis:'<div role="img" aria-label="like, love, enjoy and hate take -ing; want, need and would like take to" class="gsvis">'+
+    '<span style="color:var(--muted)">like · love · enjoy · hate</span><b class="gsy">+ -ing</b><span>❤️ cooking</span>'+
+    '<span style="color:var(--muted)">want · need · would like</span><b class="gsy">+ to</b><span>☕ to have coffee</span></div>',
+  rule:"After like, love, enjoy and hate, use -ing. After want, need and would like, use to + verb.",
+  uses:[{n:"like · love · enjoy · hate + -ing",v:{s:[["I","n"],["love","v"],["reading","k"]]},u:"Say what you like doing.",e:"Marcos’s son [loves] **playing** football."},
+    {n:"want · need · would like + to",v:{s:[["I","n"],["want","v"],["to learn","k"]]},u:"Say what you want or need to do.",e:"I [want] **to get** better at English."},
+    {alt:1,n:"enjoy → only -ing",v:{two:[["like · love · hate","**-ing** or **to**",1],["enjoy","only **-ing**",0]]},u:"Like, love and hate can also take to. Enjoy can’t.",e:"I [like] **to read**. = I [like] **reading**."}],
+  form:['I <b class="gsy">love cooking</b>.','like / love / enjoy + -ing','I <b class="gsy">want to learn</b>.','want / need + to'],
+  ex:['She <b class="gsy">enjoys cooking</b>.','We <b class="gsy">need to go</b>.'],
+  pt:"Adoro cozinhar = I love cooking · Quero aprender = I want to learn",
+  bad:["I want play better.",'I want <b class="gsy">to play</b> better.'],
+  tip:'like / love / enjoy → <b class="gsy">-ing</b> · want / need → <b class="gsy">to</b> + verb',
+  qs:[["Sam likes ___ in his pyjamas.",["working","work","to working"]],
+      ["Do you want ___ coffee this week?",["to have","have","to having"]],
+      ["I enjoy ___ on weekends.",["cooking","to cook","cook"]]]};
+
+GSL["a1-3"]=GSL["a1-3"]||{};
+GSL["a1-3"]["There is / there are"]={
+  story:'Ana <b class="gsr">asks</b> Mia: “<b class="gsy">Is there</b> a pharmacy near here?” Mia <b class="gsr">helps</b> her: “<b class="gsy">There\'s</b> one on Park Street. And <b class="gsy">there are</b> two cafés.”',
+  vis:'<div role="img" aria-label="There is for one thing, there are for two or more, Is there for questions" class="gsvis">'+
+    '<span style="color:var(--muted)">one</span><b class="gsy">There\'s</b><span>💊 a pharmacy</span>'+
+    '<span style="color:var(--muted)">two or more</span><b class="gsy">There are</b><span>☕ ☕ two cafés</span>'+
+    '<span style="color:var(--muted)">?</span><b class="gsy">Is there…?</b><span>Are there any…?</span></div>',
+  rule:"Use there is (one) and there are (two or more) to say that something exists in a place.",
+  uses:[{n:"One thing",v:{ic:"🌳",cap:"There **is** + one"},u:"Say that one thing exists in a place.",e:"There[’s] a big park next to the hotel."},
+    {n:"Two or more",v:{ic:"🍽️ 🍽️ 🍽️",cap:"There **are** + plural"},u:"Say that two or more things exist.",e:"There [are] three restaurants on Main Street."},
+    {n:"Questions and negatives",v:{s:[["Is","v"],["there","k"],["a bus stop?","n"]],note:"⇄ is / are goes first"},u:"Is there…? Are there any…? Negatives: isn’t / aren’t.",e:"There [isn’t] a pharmacy on our street."}],
+  form:['<b class="gsy">There\'s</b> a bank.','one thing','<b class="gsy">There are</b> two cafés.','two or more'],
+  ex:['<b class="gsy">Is there</b> a pharmacy near here?','<b class="gsy">There aren\'t</b> any shops.'],
+  pt:"Tem uma farmácia aqui perto? = Is there a pharmacy near here? · Tem dois cafés = There are two cafés",
+  bad:["Have a pharmacy near here?",'<b class="gsy">Is there</b> a pharmacy near here?'],
+  tip:'It exists → <b class="gsy">there is / there are</b>, not have',
+  qs:[["___ two cafés on Park Street.",["There are","There is","There have"]],
+      ["“___ a pharmacy near here?” — “Yes, there is.”",["Is there","Has","There is"]],
+      ["Where is the pharmacy?",["On Park Street.","At the station.","Opposite the hotel."]]]};
+GSL["a1-3"]["Can"]={
+  story:'Mia <b class="gsr">sees</b> Ana with a map. “<b class="gsy">Can I</b> help you?” Mia <b class="gsr">explains</b> the way: “You <b class="gsy">can walk</b> there in five minutes.” Ana <b class="gsr">smiles</b>: “I <b class="gsy">can\'t read</b> this map very well!”',
+  vis:'<div role="img" aria-label="can and can\'t plus a verb with no to: ability, requests and permission" class="gsvis">'+
+    '<span style="color:var(--muted)">🙋 offer</span><b class="gsy">Can I</b><span>help you?</span>'+
+    '<span style="color:var(--muted)">✅ possible</span><b class="gsy">can</b><span>walk there</span>'+
+    '<span style="color:var(--muted)">❌ not able</span><b class="gsy">can\'t</b><span>read the map</span></div>',
+  rule:"Use can + verb for ability, requests and permission. Can is the same for everyone.",
+  uses:[{n:"Ability",v:{ic:"🏊",cap:"I **can** swim. · I **can’t** drive."},u:"Say what you are able to do.",e:"I [can speak] a little English."},
+    {n:"Asking for help",v:{ic:"🙏",cap:"**Can you**…?"},u:"Ask someone to do something.",e:"[Can] you [repeat] that, please?"},
+    {n:"Permission",v:{ic:"💳",cap:"**Can I**…? = Is it OK?"},u:"Ask if something is OK.",e:"[Can] I [pay] by card?"}],
+  form:['I <b class="gsy">can</b> swim.','+ can + verb (no to)','<b class="gsy">Can</b> I walk there?','? can goes first'],
+  ex:['She <b class="gsy">can</b> cook.','I <b class="gsy">can\'t</b> drive.'],
+  pt:"Eu sei nadar = I can swim · Posso pagar com cartão? = Can I pay by card?",
+  bad:["I can to cook.",'I <b class="gsy">can cook</b>.'],
+  tip:'<b class="gsy">can</b> + verb: no to, no -s',
+  qs:[["You can ___ there in five minutes.",["walk","to walk","walking"]],
+      ["“___ pay by card?” — “I think so.”",["Can I","Do I can","I can"]],
+      ["What can't Ana do very well?",["Read the map.","Walk to the pharmacy.","Speak English."]]]};
+GSL["a1-3"]["In, on, at: places"]={
+  story:'Bruno <b class="gsr">calls</b> Ana: “I<b class="gsr">\'m</b> <b class="gsy">at</b> the bus stop <b class="gsy">on</b> Green Street.” Ana <b class="gsr">gives</b> him directions: “Turn right <b class="gsy">at</b> the supermarket.”',
+  vis:'<div role="img" aria-label="at for a point, on for a street or surface, in for a space with limits" class="gsvis">'+
+    '<span style="color:var(--muted)">📍 a point</span><b class="gsy">at</b><span>the bus stop · the supermarket</span>'+
+    '<span style="color:var(--muted)">🛣️ a street</span><b class="gsy">on</b><span>Green Street</span>'+
+    '<span style="color:var(--muted)">📦 a space</span><b class="gsy">in</b><span>Rio · the kitchen</span></div>',
+  rule:"in = inside a space · on = a street or a surface · at = an exact point.",
+  uses:[{n:"in → inside",v:{ic:"📦",cap:"a country · a city · a room"},u:"A space with limits.",e:"My sister [lives] **in** Brazil."},
+    {n:"on → a line or a surface",v:{ic:"🛣️",cap:"a street · a floor · a table"},u:"A street, or something on top of a surface.",e:"The keys [are] **on** the table."},
+    {n:"at → a point",v:{ic:"📍",cap:"a stop · an address · home · work"},u:"An exact point on the map.",e:"I[’m] **at** home."}],
+  form:['<b class="gsy">in</b> Rio · <b class="gsy">on</b> Park Street','space · street','<b class="gsy">at</b> the bus stop','exact point'],
+  ex:['There\'s one <b class="gsy">on</b> Park Street.','Turn left <b class="gsy">at</b> the traffic lights.'],
+  pt:"no Rio = in Rio · na rua = on the street · no ponto = at the bus stop",
+  bad:["I live in Green Street.",'I live <b class="gsy">on</b> Green Street.'],
+  tip:'city → <b class="gsy">in</b> · street → <b class="gsy">on</b> · point → <b class="gsy">at</b>',
+  qs:[["I'm ___ the bus stop.",["at","on","in"]],
+      ["The pharmacy is ___ Park Street.",["on","in","at"]],
+      ["Turn left ___ the traffic lights.",["at","on","in"]]]};
+
+GSL["a1-4"]=GSL["a1-4"]||{};
+GSL["a1-4"]["Countable and uncountable nouns"]={
+  story:'Ana <b class="gsr">orders</b> <b class="gsy">a</b> sandwich and <b class="gsy">a piece of</b> chocolate cake. Later, Mum <b class="gsr">sends</b> a message: “We <b class="gsr">need</b> <b class="gsy">some</b> bread and six egg<b class="gsy">s</b>.”',
+  vis:'<div role="img" aria-label="Countable: an egg, six eggs. Uncountable: bread, milk, money. Count the container: a piece of cake" class="gsvis">'+
+    '<span style="color:var(--muted)">🥚 count</span><b class="gsy">egg → eggs</b><span>How many?</span>'+
+    '<span style="color:var(--muted)">🍞 can\'t count</span><b class="gsy">bread · milk</b><span>How much?</span>'+
+    '<span style="color:var(--muted)">🍰 container</span><b class="gsy">a piece of</b><span>cake</span></div>',
+  rule:"Countable nouns have a plural. Uncountable nouns don't: count the container.",
+  uses:[{n:"Things you can count",v:{ic:"🍅 🍅 🍅",cap:"a tomato → six tomato**es**"},u:"They have a plural. Ask How many?",e:"How **many** tomatoes [do] we [need]?"},
+    {n:"Things you can’t count",v:{ic:"🍚 🧀 💰",cap:"rice · cheese · money (no plural)"},u:"No plural, no a / an. Ask How much?",e:"How **much** rice [is] there?"},
+    {n:"Counting them",v:{ic:"🥛 🍞 🧃",cap:"a glass **of** · a loaf **of** · a bottle **of**"},u:"Count the container, not the food.",e:"I[’d like] **a glass of** juice."}],
+  form:['<b class="gsy">an</b> egg → six egg<b class="gsy">s</b>','countable','<b class="gsy">some</b> bread','uncountable'],
+  ex:['I\'d like <b class="gsy">some</b> orange juice, please.','How <b class="gsy">much</b> is it?'],
+  pt:"um pão = a loaf of bread / a bread roll · dinheiro = money (sem plural)",
+  bad:["I'd like two breads.",'I\'d like two <b class="gsy">loaves of</b> bread.'],
+  tip:'Can\'t count it? → no -s, no a: <b class="gsy">some</b> bread · <b class="gsy">a loaf of</b> bread',
+  qs:[["How ___ eggs do we need?",["many","much","lots"]],
+      ["We need two ___ of bread.",["loaves","breads","bread"]],
+      ["Why does Mum want cheese?",["For the pizza.","For a sandwich at school.","For Kate's dinner party."]]]};
+GSL["a1-4"]["Articles: a / an, the or nothing"]={
+  story:'Ana <b class="gsr">orders</b> <b class="gsy">a</b> sandwich and <b class="gsy">a</b> piece of cake. When it <b class="gsr">arrives</b>, she <b class="gsr">says</b>: “<b class="gsy">The</b> cake <b class="gsr">looks</b> amazing!”',
+  vis:'<div role="img" aria-label="a or an the first time, the for a specific thing, no article for things in general" class="gsvis">'+
+    '<span style="color:var(--muted)">first time</span><b class="gsy">a / an</b><span>a cake · an apple</span>'+
+    '<span style="color:var(--muted)">we both know it</span><b class="gsy">the</b><span>the cake on the table</span>'+
+    '<span style="color:var(--muted)">in general</span><b class="gsy">—</b><span>I love cake!</span></div>',
+  rule:"a / an = one thing, the first time · the = the one we both know · nothing = things in general.",
+  uses:[{n:"a / an → the first time",v:{s:[["a","k"],["sandwich","n"],["an","k"],["apple","n"]],note:"an + a vowel sound"},u:"One thing you mention for the first time.",e:"I [bought] **a** new phone."},
+    {n:"the → we both know it",v:{s:[["the","k"],["money on the table","n"]]},u:"A specific thing: you and I know which one.",e:"**The** money [is] on **the** table."},
+    {n:"Nothing → in general",v:{s:[["—","k"],["dogs","n"],["are friendly","n"]],note:"no article"},u:"Things in general take no article.",e:"[Do] you [like] coffee?"}],
+  form:['<b class="gsy">a</b> sandwich → <b class="gsy">the</b> sandwich','first time → we know it','I love music.','in general: no article'],
+  ex:['I bought <b class="gsy">a</b> sandwich. <b class="gsy">The</b> sandwich was delicious.','I love music, but I don\'t like <b class="gsy">the</b> music in this café.'],
+  pt:"A vida é bela = Life is beautiful · Eu amo música = I love music",
+  bad:["The life is beautiful.",'<b class="gsy">Life</b> is beautiful.'],
+  tip:'In general → <b class="gsy">no article</b> · a specific one → <b class="gsy">the</b>',
+  qs:[["I'd like ___ apple, please.",["an","a","the"]],
+      ["Which sentence is right?",["Life is beautiful.","The life is beautiful.","A life is beautiful."]],
+      ["Mum: “___ money is on the table.”",["The","A","Some"]]]};
+GSL["a1-4"]["Irregular plurals"]={
+  story:'At the supermarket, Ana <b class="gsr">wants</b> two loaves of bread. Kate <b class="gsr">laughs</b>: “Two <b class="gsy">loaves</b>? We<b class="gsr">\'re</b> only four <b class="gsy">people</b>!”',
+  vis:'<div role="img" aria-label="Irregular plurals: one person, four people; one child, two children; one loaf, two loaves" class="gsvis">'+
+    '<span style="color:var(--muted)">one person</span><b class="gsy">→</b><span>four <b class="gsy">people</b></span>'+
+    '<span style="color:var(--muted)">one child</span><b class="gsy">→</b><span>two <b class="gsy">children</b></span>'+
+    '<span style="color:var(--muted)">one loaf</span><b class="gsy">→</b><span>two <b class="gsy">loaves</b></span></div>',
+  rule:"Most nouns add -s. Some common nouns change: person → people, child → children, woman → women.",
+  uses:[{n:"Most nouns: + -s",v:{two:[["one","apple · bag · tomato",0],["two","apple**s** · bag**s** · tomato**es**",1]]},u:"Add -s (or -es) for more than one.",e:"I [need] six eggs."},
+    {n:"The word changes",v:{two:[["one","man · woman · child",0],["two","m**e**n · wom**e**n · child**ren**",1]]},u:"Learn these words: they don’t take -s.",e:"Two **women** [are] waiting at the till."},
+    {n:"people = plural",v:{s:[["people","k"],["are","v"],["have","v"]],note:"✗ people is · ✗ peoples"},u:"People is already plural: use are and have.",e:"There [are] three **people** in the queue."}],
+  form:['one apple → two apple<b class="gsy">s</b>','most nouns: -s','one child → two <b class="gsy">children</b>','some nouns change'],
+  ex:['Two <b class="gsy">women</b> are waiting at the till.','There are three <b class="gsy">people</b> in the queue.'],
+  pt:"pessoas = people (sem -s) · crianças = children · mulheres = women",
+  bad:["Three childs are playing in the park.",'Three <b class="gsy">children</b> are playing in the park.'],
+  tip:'person → <b class="gsy">people</b> · child → <b class="gsy">children</b> · <b class="gsy">people are</b>',
+  qs:[["We're only four ___!",["people","peoples","persons"]],
+      ["Two ___ are waiting at the till.",["women","womans","woman"]],
+      ["How many people ___ in the queue?",["are there","is there","there are"]]]};
+GSL["a1-4"]["Ordering: I'd like… · Can I have…? · Would you like…?"]={
+  story:'Ana <b class="gsr">sits</b> down in a café. “<b class="gsy">Can I have</b> the menu, please?” Tom, the waiter, <b class="gsr">asks</b>: “<b class="gsy">Would you like</b> something to drink?” — “<b class="gsy">I\'d like</b> a glass of orange juice, please.”',
+  vis:'<div role="img" aria-label="You order with I\'d like or Can I have and please; the waiter offers with Would you like" class="gsvis">'+
+    '<span style="color:var(--muted)">🙋 you</span><b class="gsy">I\'d like…</b><span>a polite I want</span>'+
+    '<span style="color:var(--muted)">🙋 you</span><b class="gsy">Can I have…?</b><span>+ please</span>'+
+    '<span style="color:var(--muted)">🧑‍🍳 waiter</span><b class="gsy">Would you like…?</b><span>an offer</span></div>',
+  rule:"Order with I'd like… or Can I have…? and please. Would you like…? is an offer.",
+  uses:[{n:"I’d like… = polite",v:{two:[["😬 I want","the bill.",0],["🙂 I’d like","the bill, please.",1]]},u:"I’d like is a polite I want.",e:"I[’d like] **to pay** by card."},
+    {n:"Can I have…? · Could you…?",v:{s:[["Can I have","k"],["the bill,","n"],["please?","n"]]},u:"Ask for a thing, or ask someone to do something.",e:"[Could] you [bring] some water, please?"},
+    {n:"Would you like…? = an offer",v:{two:[["+ a thing","a cup of tea?",0],["+ to + verb","to try it?",1]]},u:"The waiter offers a thing, or to + verb.",e:"[Would] you [like] **to try** the cake?"}],
+  form:['<b class="gsy">I\'d like</b> a coffee, please.','you order','<b class="gsy">Would you like</b> a coffee?','the waiter offers'],
+  ex:['<b class="gsy">Can I have</b> a glass of water, please?','<b class="gsy">Could you</b> speak more slowly, please?'],
+  pt:"Eu queria… = I'd like… · Me vê…? = Can I have…? · Você gostaria de…? = Would you like…?",
+  bad:["I want the menu.",'<b class="gsy">I\'d like</b> the menu, please.'],badLab:'🤔 Not natural:',goodLab:'✓ Natural:',
+  tip:'Order politely: <b class="gsy">I\'d like… / Can I have…?</b> + please',
+  qs:[["Tom: “___ something to drink?”",["Would you like","Do you like","Are you wanting"]],
+      ["“___ the menu, please?”",["Can I have","Can I to have","Do I have"]],
+      ["“I'd like ___ by card.”",["to pay","pay","paying"]]]};
+
+GSL["a1-5"]=GSL["a1-5"]||{};
+GSL["a1-5"]["Right now: am / is / are + -ing"]={
+  story:'Lucas <b class="gsr">calls</b> Ana: “What <b class="gsy">are</b> you <b class="gsy">doing</b>?” — “I<b class="gsy">\'m cooking</b> dinner!” Her brother <b class="gsy">is watching</b> football. Oh no… the pasta <b class="gsy">is burning</b>!',
+  vis:'<div role="img" aria-label="Right now: I am cooking, he is watching, the pasta is burning" class="gsvis">'+
+    '<span style="color:var(--muted)">I</span><b class="gsy">\'m cooking</b><span>🍝 dinner</span>'+
+    '<span style="color:var(--muted)">he</span><b class="gsy">\'s watching</b><span>⚽ football</span>'+
+    '<span style="color:var(--muted)">the pasta</span><b class="gsy">is burning</b><span>🔥 oh no!</span></div>',
+  rule:"Use am / is / are + -ing for something happening now, or around now.",
+  uses:[{n:"Right now",v:{t:{sp:[[206,254,"now!","o"]]}},u:"It’s happening at this moment.",e:"Shh! The baby[’s sleeping]."},
+    {n:"Around now",v:{t:{sp:[[170,278,"","y"]],b:[[170,278,"this week"]]}},u:"True for a short time: today, this week.",e:"My sister[’s studying] for a test this week."},
+    {n:"Don’t forget be",v:{s:[["I","n"],["am","v"],["working","k"]],note:"✗ I working · ✗ I’m work"},u:"be + verb-ing. Negative: be + not.",e:"He [isn’t sleeping]. [Are] you [working]?"}],
+  form:['She<b class="gsy">\'s cooking</b>.','+ am / is / are + -ing','<b class="gsy">Are</b> you <b class="gsy">working</b>?','? be goes first'],
+  ex:['Look! It<b class="gsy">\'s raining</b>.','Shh! The baby <b class="gsy">is sleeping</b>.'],
+  pt:"Estou cozinhando = I'm cooking · Ela está trabalhando = She's working",
+  bad:["She working now.",'She <b class="gsy">is working</b> now.'],
+  tip:'<b class="gsy">am / is / are</b> + verb<b class="gsy">-ing</b> · never forget be',
+  qs:[["What ___ you doing right now?",["are","is","do"]],
+      ["Her brother ___ a football match.",["is watching","watching","are watching"]],
+      ["Why does Ana end the call?",["The pasta is burning.","Lucas's sister is arriving.","Her brother wants to talk."]]]};
+GSL["a1-5"]["Every day or right now?"]={
+  story:'Ana <b class="gsy">usually orders</b> pizza on Fridays, but today she<b class="gsy">\'s trying</b> a new recipe. Her brother <b class="gsy">always watches</b> football on Fridays. Right now he<b class="gsy">\'s watching</b> a match.',
+  tl:{aria:"Timeline: Ana orders pizza every Friday; today, now, she is trying a new recipe",
+      real:[{x:110,t:"Fri",lab:"pizza",rest:"",sub:""},{x:250,t:"Fri",lab:"pizza",rest:"",sub:"every Friday"},{x:390,t:"Fri",lab:"pizza",rest:"",sub:""}],
+      ghost:[],
+      boxes:[{x1:400,x2:636,to:575,l:['Today she<tspan class="gsy">\'s trying</tspan>','a new recipe.']}],
+      arrow:null,now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>Every Friday → present simple</span><span><i class="gsdot" style="background:var(--gsy)"></i>Now → am / is / are + -ing</span></div>',
+  vrows:[{t:"Fridays",k:"real",tx:'Ana <b class="gsr">orders</b> pizza.'},{t:"Fridays",k:"real",tx:'Her brother <b class="gsr">watches</b> football.'}],
+  vnow:'Today she<b class="gsy">\'s trying</b> a new recipe.',
+  rule:"Routines and facts → present simple. Now, or only for a while → am / is / are + -ing.",
+  uses:[{n:"Every day → present simple",v:{t:{r:[[24,276,8]],tx:[[120,24,"every day","cu-ty"]]}},u:"Routines and facts: always, usually, every day.",e:"He [works] in São Paulo…"},
+    {n:"Now or for a while → -ing",v:{t:{sp:[[170,278,"","y"]],b:[[170,278,"this week"]]}},u:"Now, today, this week: not the usual.",e:"…but this week he[’s working] in Rio."},
+    {alt:1,n:"Feelings → no -ing",v:{s:[["like","v"],["love","v"],["want","v"],["need","v"],["know","v"]],note:"✗ -ing"},u:"Verbs of feelings and thoughts don’t usually take -ing.",e:"I [know] the answer. (✗ I’m knowing)"}],
+  form:['I <b class="gsy">work</b> in a bank.','routine: every day','I<b class="gsy">\'m working</b> from home today.','now: today, this week'],
+  ex:['I usually <b class="gsy">drink</b> tea, but today I<b class="gsy">\'m drinking</b> coffee.','He <b class="gsy">works</b> in São Paulo, but this week he<b class="gsy">\'s working</b> in Rio.'],
+  pt:"Todo dia vou de ônibus = Every day I go by bus · Hoje estou indo a pé = Today I'm walking",
+  bad:["Every day I am going to school by bus.",'Every day I <b class="gsy">go</b> to school by bus.'],
+  tip:'every day, usually → <b class="gsy">I go</b> · now, today → <b class="gsy">I\'m going</b>',
+  qs:[["Ana usually ___ pizza on Fridays.",["orders","is ordering","order"]],
+      ["Lucas: “What ___ right now?”",["are you doing","do you do","you are doing"]],
+      ["Which sentence is right?",["I know the answer.","I'm knowing the answer.","I am know the answer."]]]};
+GSL["a1-5"]["Object pronouns: me, him, her, them"]={
+  story:'Lucas <b class="gsr">asks</b> about Ana\'s brother: “Tell <b class="gsy">him</b> I say hi!” Then the pasta <b class="gsr">starts</b> to burn. “Go! Call <b class="gsy">me</b> later!”',
+  vis:'<div role="img" aria-label="Object pronouns: I me, he him, she her, we us, they them" class="gsvis gspos">'+
+    '<span style="color:var(--muted)">I</span><b class="gsy">me</b><span>Call <b class="gsy">me</b> later!</span>'+
+    '<span style="color:var(--muted)">he</span><b class="gsy">him</b><span>Tell <b class="gsy">him</b> I say hi.</span>'+
+    '<span style="color:var(--muted)">she</span><b class="gsy">her</b><span>This is for <b class="gsy">her</b>.</span>'+
+    '<span style="color:var(--muted)">we</span><b class="gsy">us</b><span>Come with <b class="gsy">us</b>!</span>'+
+    '<span style="color:var(--muted)">they</span><b class="gsy">them</b><span>I love <b class="gsy">them</b>.</span></div>',
+  rule:"After a verb, or after with, for and to, use me, you, him, her, it, us, them.",
+  uses:[{n:"After a verb",v:{s:[["I","n"],["see","v"],["them","k"]]},u:"The object pronoun goes after the verb.",e:"[Send] **me** more photos!"},
+    {n:"After with · for · to",v:{s:[["with · for · to","n"],["me · us · them","k"]],ar:1},u:"After these words, use the object form too.",e:"This present [is] for **her**."},
+    {alt:1,n:"Before or after the verb?",v:{two:[["before","**I** · **he** · **they**",0],["after","**me** · **him** · **them**",1]]},u:"Before the verb: I, he, they. After it: me, him, them.",e:"**She** [calls] **him** every day."}],
+  form:['<b class="gsy">I</b> → <b class="gsy">me</b> · <b class="gsy">they</b> → <b class="gsy">them</b>','subject → object','Come with <b class="gsy">us</b>!','after with, for, to'],
+  ex:['Can you help <b class="gsy">me</b>, please?','My friends are here. I\'m talking to <b class="gsy">them</b> now.'],
+  pt:"Me liga = Call me · com eles = with them · com a gente = with us",
+  bad:["I live with they.",'I live with <b class="gsy">them</b>.'],
+  tip:'Before the verb: <b class="gsy">I, he, she, they</b> · after it: <b class="gsy">me, him, her, them</b>',
+  qs:[["Go, go! Call ___ later!",["me","I","my"]],
+      ["Ana's brother is at home. Tell ___ I say hi.",["him","he","his"]],
+      ["My friends are here. I'm talking to ___.",["them","they","their"]]]};
+
 function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
 function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" aria-label="'+(T.aria||'Timeline: what really happened and the imagined past')+'">',y=160;
   s+='<line x1="24" y1="'+y+'" x2="600" y2="'+y+'" class="gsax" stroke-width="3"/><path d="M612 '+y+'l-14-7v14z" class="gsaxf"/>';
