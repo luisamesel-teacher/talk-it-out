@@ -24536,7 +24536,7 @@ function qwFutNote(f){return "🔜 You'll study this properly in "+f.t+" ("+f.lv
       Offered in the Shop and when a student taps a locked item. Teacher bypass unchanged; the ghost view shows the student's own S.pass. ---------- */
 var RD_PACE={A1:{gap:7},A2:{gap:7},B1:{gap:4,later:3,after:4}};
 var PASS_OPTS=[{min:30,price:150},{min:120,price:400}];
-function rdOn(){return !!(typeof S!=="undefined"&&S&&S.ob&&S.name&&!window.NINTH&&!window.ONLY_GAMES&&!lmTeacher())}
+function rdOn(){return !!(typeof S!=="undefined"&&S&&S.ob&&S.name&&!window.NINTH&&!window.ONLY_GAMES)}
 function rdLv(m){var L=null;try{if(lmOn())L=lmCurLv()}catch(e){}return L||(m&&m.lv)||"A1"}
 function rdGap(m){var P=RD_PACE[rdLv(m)];if(!P)return 0;return P.later&&(S.readN||0)>=P.after?P.later:P.gap}
 function rdDue(m){var g=rdGap(m);return !g||S.readLast==null||today()-S.readLast>=g}
