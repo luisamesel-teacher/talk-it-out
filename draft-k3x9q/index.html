@@ -259,7 +259,7 @@ body[data-page="account"] #app,body[data-page="welcome"] #app{color:#17213b}
 @media(hover:hover){.gsside:hover{gap:8px}.gsside:hover .lb{max-width:240px}}
 .gsside:focus-visible{gap:8px;outline:3px solid var(--gsi);outline-offset:3px}.gsside:focus-visible .lb{max-width:240px}
 .gsside[hidden]{display:none}
-.gsmore{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}.gsmore summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gsmore{border-color:#ffd166!important;border-width:2px!important;background:color-mix(in srgb,#ffd166 10%,var(--surface))!important}.gsmore-pill{display:inline-block;background:#ffd166;color:#1d1a4a;border-radius:999px;padding:5px 12px;font-weight:800;white-space:nowrap}.gxwhy{border-left:4px solid #ff9f43;background:color-mix(in srgb,#ff9f43 14%,transparent);border-radius:10px;padding:10px 14px;margin:6px 0 10px;text-align:left}.gxwhy b{display:block;margin-bottom:4px}.gxwhy p{margin:0;line-height:1.5;text-align:left!important}.gsmore-in{display:grid;gap:12px;margin-top:8px}.gsmb>b{display:block;margin-bottom:4px}.gsmb p{margin:0 0 4px;text-align:justify}.gsmb ul{margin:0;padding-left:20px}
+.gsmore{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}.gsmore summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gsmore{border-color:#ffd166!important;border-width:2px!important;background:color-mix(in srgb,#ffd166 10%,var(--surface))!important}.gsmore-pill{display:inline-block;background:#ffd166;color:#1d1a4a;border-radius:999px;padding:5px 12px;font-weight:800;white-space:nowrap}.gxwhy{border-left:4px solid #ff9f43;background:color-mix(in srgb,#ff9f43 14%,transparent);border-radius:10px;padding:10px 14px;margin:6px 0 10px;text-align:left}.gxwhy b{display:block;margin-bottom:4px}.gxwhy p{margin:0;line-height:1.5;text-align:left!important}.tipl{display:block}.tipl+.tipl{margin-top:3px}.gsmore-in{display:grid;gap:12px;margin-top:8px}.gsmb>b{display:block;margin-bottom:4px}.gsmb p{margin:0 0 4px;text-align:justify}.gsmb ul{margin:0;padding-left:20px}
 .gsv{display:grid;gap:0;margin:4px 0}
 .gsvr{display:grid;grid-template-columns:52px 22px minmax(0,1fr);align-items:start;gap:8px;min-height:54px}
 .gsvt{font:600 15px var(--label,inherit);text-align:right;padding-top:2px;color:var(--gsr)}
@@ -9500,9 +9500,8 @@ function rateCard(m,k){var key=rKey(m,k);S.grate=S.grate||{};var r=S.grate[key]|
   if(window.NINTH)return L;return L.map(function(b,i){return {b:b,i:i}}).sort(function(a,b){return (favG(b.b._k)?1:0)-(favG(a.b._k)?1:0)||a.i-b.i}).map(function(x){return x.b})}})();
 /* hearts on the module choices inside one game, favourite modules first */
 (function(){var am=arcModBtn;arcModBtn=function(m,k){var b=am(m,k);b.appendChild(heartEl(favGM(k,m),"Favourite module for this game",function(){togFav("gm",rKey(m,k))}));if(favGM(k,m))b.classList.add("isfav");return b}})();
-var AFILT=[["all","All"],["fav","♥ My favourites"],["fun","😍 Most fun"],["learn","🧠 Most useful"],["easy","🟢 Easiest first"],["hard","🔴 Hardest first"]];
-(function(){var ap=arcadePage;arcadePage=function(k){ap(k);if(window.NINTH)return;
-  if(!k||(!GAMES[k]&&k!=="lab")){var grid=document.querySelector("#app .arcadebox .arcgrid");if(!grid)return;
+/* the game filter (All, favourites, most fun…) — also on the Arcade part of each module (Luisa 30/11) */
+function afiltBuild(grid){if(!grid||grid.parentNode.querySelector(".afilt"))return;
     var cards=[].slice.call(grid.children);cards.forEach(function(c,i){c._i=i;var m1=/(?:^| )g-([a-z]+)/.exec(c.className),gk=m1&&m1[1];c._k=gk;var f=c.querySelector(".gfoot");if(gk&&f)f.insertBefore(heartEl(favG(gk),"Favourite game",function(){togFav("g",gk)}),f.firstChild)});
     var cur2=S.afilt||"all",bar2=h("div",{class:"afilt",role:"toolbar","aria-label":"Sort the games"});
     function apply(){[].forEach.call(bar2.children,function(b){b.classList.toggle("on",b._f===cur2)});
@@ -9518,6 +9517,10 @@ var AFILT=[["all","All"],["fav","♥ My favourites"],["fun","😍 Most fun"],["l
     AFILT.forEach(function(f){var b=h("button",{class:"pillbtn"},f[1]);b._f=f[0];b.onclick=function(){cur2=f[0];S.afilt=cur2;save();apply()};bar2.appendChild(b)});
     bar2.appendChild(h("button",{class:"pillbtn",disabled:true,title:"Coming soon: the games everybody likes most"},"🔥 Class favourites · soon"));
     var note=h("p",{class:"hint afnote"},"");grid.parentNode.insertBefore(bar2,grid);grid.parentNode.insertBefore(note,grid);apply()}
+(function(){var mp=modulePage;modulePage=function(m,part){var r=mp.apply(this,arguments);try{var g=document.querySelector("#app .arcadebox .arcgrid");if(g)afiltBuild(g)}catch(e){}return r}})();
+var AFILT=[["all","All"],["fav","♥ My favourites"],["fun","😍 Most fun"],["learn","🧠 Most useful"],["easy","🟢 Easiest first"],["hard","🔴 Hardest first"]];
+(function(){var ap=arcadePage;arcadePage=function(k){ap(k);if(window.NINTH)return;
+  if(!k||(!GAMES[k]&&k!=="lab")){var grid=document.querySelector("#app .arcadebox .arcgrid");if(!grid)return;afiltBuild(grid)}
   else{var box=document.querySelectorAll("#app .arcmods");[].forEach.call(box,function(g){var L=[].slice.call(g.children);L.map(function(c,i){return {c:c,i:i}}).sort(function(a,b){return (b.c.classList.contains("isfav")?1:0)-(a.c.classList.contains("isfav")?1:0)||a.i-b.i}).forEach(function(x){g.appendChild(x.c)})})}}})();
 /* level 5 of Robot tennis is the challenge: faster and faster, less time, questions from every game */
 /* ---------- Quick wins: short lessons that fix a classic Brazilian mistake. Challenge → rule → practice → challenge again ---------- */
@@ -12451,7 +12454,7 @@ function grammar(m,bk){
     /* 3 · avoid mistakes */
     var s3=h("div",null);
     s3.appendChild(blk(t("mist"),h("div",{class:"cmp"},h("div",{class:"fb no"},h("b",null,"✗ "),h("s",null,p.bad[0])),h("div",{class:"fb ok"},h("b",null,"✓ "),diffB(p.bad[0],p.bad[1])))));
-    if(x&&x.tips&&x.tips.length){var ul=h("ul",{class:"tips gtips"});x.tips.forEach(function(tp){ul.appendChild(h("li",null,gMark(supStr(tp,m),kws),supAdd(tp,m)))});s3.appendChild(h("div",{class:"tipbox"},h("span",{class:"label"},"💡 "+t("tips")),ul))}
+    if(x&&x.tips&&x.tips.length){var ul=h("ul",{class:"tips gtips"});x.tips.forEach(function(tp){ul.appendChild(h("li",null,sents(supStr(tp,m)).filter(function(z){return z.trim()}).map(function(z){return h("span",{class:"tipl"},gMark(z,kws))}),supAdd(tp,m)))});s3.appendChild(h("div",{class:"tipbox"},h("span",{class:"label"},"💡 "+t("tips")),ul))}
     SL.push({part:part,n:"Avoid mistakes",el:s3});
     /* 4 · Portuguese × English */
     if(x&&x.tl&&x.tl.length&&m.lv==="C1"){var CS=(C1SAY[m.id]||[])[ix]||{},sp=h("div",{class:"pairs"},h("b",null,"Plain English"),h("b",null,"C1 English"));
@@ -23047,8 +23050,8 @@ function gsMore(m,p){var id=m.base?m.base.id:m.id,G=GR[id],ix=G?G.pts.indexOf(p)
   var sf=(p.form||[]).filter(function(r){return /short/i.test(r[0])});
   if(sf.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"Short forms"),sf.map(function(r){return h("p",null,r[1])})));
   if(x&&x.tl&&x.tl.length&&m.lv!=="C1"){var pr=h("div",{class:"pairs"},h("b",null,"Português"),h("b",null,"English"));var mk0=(HLT[id]||[])[ix]||[];x.tl.forEach(function(r,j){var mk=(mk0[j]||"|").split("|"),c1=hl(r[0],mk[0]),c2=hl(r[1],mk[1]);c1.setAttribute("lang","pt");pr.appendChild(c1);pr.appendChild(c2)});
-    box.appendChild(h("div",{class:"gsmb"},h("b",null,"Português × English"),gxWhyEl(gxWhy(id,ix,x)),pr,x.note?h("p",{class:"gspt",lang:"pt"},supStr(x.note,m)):null))}
-  if(x&&x.tips&&x.tips.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"💡 Tips"),h("ul",null,x.tips.map(function(t){return h("li",null,supStr(t,m))}))));
+    box.appendChild(h("div",{class:"gsmb"},h("b",null,"Português × English"),gxWhyEl(gxWhy(id,ix,x)),pr,x.note?h("p",{class:"gspt",lang:"pt"},sents(supStr(x.note,m)).filter(function(z){return z.trim()}).map(function(z){return h("span",{class:"tipl"},z)})):null))}
+  if(x&&x.tips&&x.tips.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"💡 Tips"),h("ul",null,x.tips.map(function(t){return h("li",null,sents(supStr(t,m)).filter(function(z){return z.trim()}).map(function(z){return h("span",{class:"tipl"},z)}))}))));
   try{var nt=lsNotes(m,p);if(nt&&[].concat(nt).length)box.appendChild(h("div",{class:"gsmb"},nt))}catch(e){}
   return box.children.length?h("details",{class:"gsmore"},h("summary",null,h("span",{class:"gsmore-pill"},"🇧🇷 PT × EN"),gxWhy(id,ix,x)?tx(" Why Brazilians make this mistake + tips"," Por que o brasileiro erra isso + dicas"):tx(" Portuguese, short forms and tips"," Português, formas curtas e dicas")),box):null}
 function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
