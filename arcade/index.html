@@ -24921,6 +24921,7 @@ function lmMap(){
     if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" stages"+(islandDone()?" · island complete! 🏅":""))));
     if(!dark())box.appendChild(h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){go("village/"+lv)}},"🏘️ "+lv+" village"),
       h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){castle()}},(islandDone()?"🏰 ":"🔒 ")+"Castle")));
+    if(!dark()&&typeof lmBoostOn==="function"&&lmBoostOn())box.appendChild(lmBoostBtn());
     return box}
   function castle(){if(islandDone()){go("wboss/"+lv);return}var ms=lmMods(lv);info({lock:true,kick:lv+" · "+MESNAME[lv],t:"🏰 The Castle is closed",p:"It opens when you finish this island ("+ms.filter(obDone).length+" of "+ms.length+" stages)."})}
   function info(o){card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},o.kick),h("h3",null,o.t),h("p",{class:"mes-st locked"},o.p),o.lock&&!/Castle/.test(o.t)?passHint():null));
@@ -25096,6 +25097,7 @@ function lmAdm(){if(window.LM_ADM||typeof SB==="undefined"||!SB||!SBU)return;win
     if(k==="village"){cur=null;bar();document.body.setAttribute("data-tone","");lmVillage(kp[1]);return}
     if(k==="library"){cur=null;bar();document.body.setAttribute("data-tone","");lmLibrary();return}
     if(k==="port"){cur=null;bar();document.body.setAttribute("data-tone","");lmPort();return}
+    if(k==="boost"){cur=null;bar();document.body.setAttribute("data-tone","");lmBoost();return}
     var m=mod(k);if(m&&lmFun(m)&&!lmOwned(m)){cur=null;bar();document.body.setAttribute("data-tone","");lmFunLock(m);return}}
   return rt.apply(this,arguments)}})();
 /* ---- Bonus stage after a module ---- */
@@ -25124,22 +25126,76 @@ function lmQRItems(){var out=[],ex=[],er=[],gr=[];
   if(last&&BK[last]&&BK[last].g)shuffle(BK[last].g.slice()).slice(0,2).forEach(function(s){var it=bkItem(s);gr.push({kind:"gr",tag:"✏️ Grammar · "+((mod(last)||{}).t||""),q:it.q,ans:it.ans,opts:it.opts})});
   while(ex.length||er.length||gr.length){if(gr.length)out.push(gr.shift());if(ex.length)out.push(ex.shift());if(er.length)out.push(er.shift())}
   return out.slice(0,5)}
-function lmQR(){if(!lmOn()||!lmB())return null;var R=S.qr||{};if(R.d===today())return null;var Q=lmQRItems();if(Q.length<3)return null;
-  var box=h("section",{class:"card lm-qr","aria-label":"Quick review"});
-  function intro(){box.innerHTML="";box.appendChild(h("div",{class:"lm-qri"},h("span",{class:"lm-qrt"},h("b",null,"🔁 Quick review · 2 min"),h("small",null,Q.length+" quick questions from what you studied. Optional.")),
-    h("button",{type:"button",class:"btn ghost lm-qrgo",onclick:function(){i=0;ok=0;ask()}},"Start"),h("button",{type:"button",class:"link",onclick:function(){S.qr={d:today(),s:"skip"};save();box.remove()}},"Not today")))}
-  var i=0,ok=0;
-  function ask(){var it=Q[i];box.innerHTML="";var fb=h("p",{class:"lm-qrfb","aria-live":"polite"}),opts=h("div",{class:"lm-qro"}),nx=h("button",{type:"button",class:"btn ghost",hidden:true,onclick:function(){i++;if(i<Q.length)ask();else end()}},i<Q.length-1?"Next →":"Finish");
-    box.appendChild(h("div",{class:"lm-qrh"},h("small",null,it.tag+" · "+(i+1)+" / "+Q.length),h("button",{type:"button",class:"link",onclick:function(){S.qr={d:today(),s:"skip"};save();box.remove()}},"✕ Close")));
+function lmQuiz(box,Q,close,done,head){var i=0,ok=0;
+  function ask(){var it=Q[i];box.innerHTML="";var fb=h("p",{class:"lm-qrfb","aria-live":"polite"}),opts=h("div",{class:"lm-qro"}),nx=h("button",{type:"button",class:"btn ghost",hidden:true,onclick:function(){i++;if(i<Q.length)ask();else done(ok)}},i<Q.length-1?"Next →":"Finish");
+    box.appendChild(h("div",{class:"lm-qrh"},h("small",null,(head?head+" · ":"")+it.tag+" · "+(i+1)+" / "+Q.length),h("button",{type:"button",class:"link",onclick:close},"✕ Close")));
     box.appendChild(h("p",{class:"lm-qrq"},it.q));if(it.kind==="err")box.appendChild(h("small",{class:"hint"},"Which one is right?"));
     it.opts.forEach(function(o){opts.appendChild(h("button",{type:"button",class:"opt",onclick:function(ev){if(!nx.hidden)return;var right=o===it.ans;if(right)ok++;ev.currentTarget.classList.add(right?"ok":"bad");
       [].forEach.call(opts.children,function(b){if(b.textContent===it.ans)b.classList.add("ok")});
       if(it.kind==="exp"&&S.srs&&S.srs[it.e]){var n=(S.srs[it.e].n||0)+(right?1:0);S.srs[it.e]=right?{n:n,d:n>=4?99999999:today()+[3,7,21][n-1]}:{n:0,d:today()+1};save()}
       fb.textContent=right?"✅ Right!":"Almost! The answer is: "+it.ans;nx.hidden=false;try{nx.focus()}catch(_){}}},o))});
     box.appendChild(opts);box.appendChild(fb);box.appendChild(h("div",{class:"lm-qrb"},nx))}
-  function end(){S.qr={d:today(),s:"done",ok:ok,n:Q.length};S.xp=(S.xp||0)+5;S.coins+=5;save();bar();box.innerHTML="";
+  ask()}
+function lmQR(){if(!lmOn()||!lmB())return null;var R=S.qr||{};if(R.d===today())return null;var Q=lmQRItems();if(Q.length<3)return null;
+  var box=h("section",{class:"card lm-qr","aria-label":"Quick review"});
+  function intro(){box.innerHTML="";box.appendChild(h("div",{class:"lm-qri"},h("span",{class:"lm-qrt"},h("b",null,"🔁 Quick review · 2 min"),h("small",null,Q.length+" quick questions from what you studied. Optional.")),
+    h("button",{type:"button",class:"btn ghost lm-qrgo",onclick:function(){lmQuiz(box,Q,function(){S.qr={d:today(),s:"skip"};save();box.remove()},end)}},"Start"),h("button",{type:"button",class:"link",onclick:function(){S.qr={d:today(),s:"skip"};save();box.remove()}},"Not today")))}
+  function end(ok){S.qr={d:today(),s:"done",ok:ok,n:Q.length};S.xp=(S.xp||0)+5;S.coins+=5;save();bar();box.innerHTML="";
     box.appendChild(h("div",{class:"lm-qrh"},h("b",null,"✅ Quick review done · "+ok+" / "+Q.length),h("small",null,"+5 🪙 · See you tomorrow!")));box.appendChild(h("div",{class:"lm-qrb"},h("button",{type:"button",class:"link",onclick:function(){box.remove()}},"Close")))}
   intro();return box}
+/* ---- ⚡ 3-minute boost (Luisa 01/12, the Duolingo idea "learning fits in 3–5 minute gaps"): an OPTIONAL micro-session on top of the daily lesson, any time, after Day 1.
+   5 quick items = recent mistakes (S.err) + expressions seen/saved (S.seenx, S.fav.x, due SRS) + arcade bank questions (LSN1/2/3 q, BK g) of the path modules that are done or current
+   (open ones only with the ⏳ pass; in the current module only the lessons reached). Uses the Quick review runner (lmQuiz). Counts for the streak (touchStreak) but NEVER marks the day's lesson done.
+   Coins: +5 for the first 3 boosts of the day (S.boost = {d, n, c, last}). Route #boost. ---- */
+var LM_BOOST_MAX=3,LM_BOOST_COIN=5;
+function lmBoostOn(){return lmOn()&&(d1Did()||obFirstDone())}
+function lmBoostDay(){var B=S.boost;if(!B||B.d!==today())B=S.boost={d:today(),n:0,c:0,last:(B&&B.last)||[]};return B}
+function lmBoostMods(){var cm=obNext(),cl=lmCurLv(),PO=passOn(),D=obPath().filter(function(m){var s=lmSt(m,cm,cl);return s==="done"||s==="current"||(PO&&s==="open")}).reverse();
+  if(cm&&D.indexOf(cm)>0){D.splice(D.indexOf(cm),1);D.unshift(cm)}return D}
+function lmBoostBank(m){var n=m===obNext()&&typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0,o=[];
+  [LSN1,LSN2,LSN3].slice(0,n||3).forEach(function(L){if(L&&L[m.id]&&L[m.id].q)o=o.concat(L[m.id].q)});
+  if(!o.length&&typeof BK!=="undefined"&&BK[m.id]&&BK[m.id].g)o=BK[m.id].g.slice();return o}
+function lmBoostItems(){var B=lmBoostDay(),last=B.last||[];
+  function build(useLast){var er=[],ex=[],bk=[],seen={},out=[];function fresh(q){return !seen[q]&&!(useLast&&last.indexOf(q)>=0)}
+    shuffle((S.err||[]).filter(function(e){return e.q&&e.right&&e.got&&e.right!==e.got&&String(e.right).length<60&&String(e.got).length<60}).slice(0,10)).forEach(function(e){
+      if(er.length<2&&fresh(e.q)){seen[e.q]=1;er.push({kind:"err",tag:"📓 Your mistake",q:e.q,ans:e.right,opts:shuffle([e.right,e.got])})}});
+    var pool=[];Object.keys(EXP).forEach(function(id){exList(id).forEach(function(x){pool.push(x)})});
+    var SX=S.seenx||{},ks=Object.keys(SX).sort(function(p,q){return ((SX[q]||{}).d||0)-((SX[p]||{}).d||0)}).slice(0,12).concat(Object.keys((S.fav||{}).x||{}),dueList()),u={};
+    shuffle(ks.filter(function(e){if(u[e])return false;u[e]=1;return true})).forEach(function(e){if(ex.length>=2)return;var x=exFind(e);if(!x)return;
+      var ds=shuffle(pool.filter(function(y){return y.k===x.k&&y.m!==x.m&&y.e!==x.e})).slice(0,2);if(ds.length<2)return;var rev=Math.random()<.5;
+      var q=rev?"Which expression means “"+x.m+"”?":"What does “"+x.e+"” mean?";if(!fresh(q))return;seen[q]=1;
+      ex.push({kind:"exp",tag:(SX[e]?"🗣️ Expression you saw":"♥ Your expression"),q:q,ans:rev?x.e:x.m,opts:shuffle([rev?x.e:x.m].concat(ds.map(function(y){return rev?y.e:y.m}))),e:x.e})});
+    lmBoostMods().slice(0,4).forEach(function(m,k){shuffle(lmBoostBank(m)).slice(0,k?3:6).forEach(function(s){var it=bkItem(s);if(!it.ans||it.opts.length<2||!fresh(it.q))return;seen[it.q]=1;
+      bk.push({kind:"bank",tag:"🎯 "+m.t,q:it.q,ans:it.ans,opts:it.opts})})});
+    bk=shuffle(bk).slice(0,Math.max(0,5-er.length-ex.length));
+    while(bk.length||er.length||ex.length){if(bk.length)out.push(bk.shift());if(er.length)out.push(er.shift());if(ex.length)out.push(ex.shift())}
+    return out.slice(0,5)}
+  var Q=build(true);if(Q.length<5)Q=build(false);B.last=Q.map(function(x){return x.q});return Q}
+function lmBoostGame(){var m=lmBoostMods()[0];return m&&typeof lsHasGames==="function"&&!lsHasGames(m)?null:m}
+function lmBoostBtn(cls){return h("button",{type:"button",class:"lm-bob"+(cls?" "+cls:""),onclick:function(){go("boost")}},h("span",{"aria-hidden":"true"},"⚡"),h("span",null,"Got 3 minutes?"))}
+function lmBoost(){var a=app();cur={k:"boost"};document.body.setAttribute("data-page","boost");if(!lmBoostOn()){go("home");return}
+  var B=lmBoostDay(),left=Math.max(0,LM_BOOST_MAX-B.c),Q=lmBoostItems(),box=h("section",{class:"card lm-qr lm-boost","aria-label":"3-minute boost"});
+  a.appendChild(h("div",{class:"lm-bwrap"},h("div",{class:"lm-bhead"},h("b",null,"⚡ 3-minute boost"),h("small",{class:"lm-bsub"},"5 quick questions · "+(left?"+"+LM_BOOST_COIN+" 🪙 · "+left+" of "+LM_BOOST_MAX+" coin boosts left today":"just for practice now (coins: "+LM_BOOST_MAX+" boosts a day)")),
+    h("small",{class:"lm-bpt",lang:"pt-BR"},"🇧🇷 Revisão relâmpago, quando quiser. Não substitui a lição do dia.")),box));
+  if(Q.length<3){box.appendChild(h("p",null,"Not enough to review yet. Do a lesson first, then come back!"));box.appendChild(h("div",{class:"lm-qrb"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"← Today")));return}
+  lmQuiz(box,Q,function(){go("home")},function(ok){var B2=lmBoostDay(),paid=B2.c<LM_BOOST_MAX;B2.n++;if(paid){B2.c++;S.coins+=LM_BOOST_COIN;S.xp=(S.xp||0)+3}
+    var dn=obDayN();dn.bo=(dn.bo||0)+1;touchStreak();save();bar();box.innerHTML="";
+    var sub=document.querySelector(".lm-bhead .lm-bsub"),lf=Math.max(0,LM_BOOST_MAX-B2.c);if(sub)sub.textContent=lf?lf+" of "+LM_BOOST_MAX+" coin boosts left today":"No more coins today (coins: "+LM_BOOST_MAX+" boosts a day). Practice is still welcome!";var gm=lmBoostGame();
+    box.appendChild(h("div",{class:"lm-bres"},h("b",{class:"lm-bsc"},"⚡ "+ok+"/"+Q.length+" · "+(paid?"+"+LM_BOOST_COIN+" 🪙":"no coins")),
+      h("small",null,(ok===Q.length?"Perfect! ":ok>=Q.length-1?"Great job! ":"Nice practice! ")+(paid?"Coin boost "+B2.c+" of "+LM_BOOST_MAX+" today.":"You already got coins for "+LM_BOOST_MAX+" boosts today. Extra boosts are still great practice."))));
+    var again=h("button",{type:"button",class:"btn",onclick:function(){go("boost")}},"⚡ Another 3 minutes");
+    box.appendChild(h("div",{class:"lm-qrb lm-bbtns"},again,gm?h("button",{type:"button",class:"btn ghost",onclick:function(){go(gm.id+"/5")}},"🕹️ Play one game"):null,
+      h("button",{type:"button",class:"link",onclick:function(){go("home")}},"← Today")));
+    try{again.focus({preventScroll:true})}catch(_){}},"⚡ Boost");
+  window.scrollTo(0,0)}
+(function(){var st=document.createElement("style");st.textContent=".lm-bob{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:800 15px/1.2 var(--body,system-ui);padding:6px 14px;min-height:40px;border-radius:999px;border:2px solid #ffd23f;background:rgba(255,210,63,.14);color:inherit;cursor:pointer;width:max-content;max-width:100%;justify-self:start}.lm-bob:hover{background:rgba(255,210,63,.3)}.lm-bob:focus-visible{outline:3px dashed #ffd23f;outline-offset:2px}"+
+  ".lm-foot .lm-bob{width:100%;min-height:38px;border-color:#2a1a0c;background:#3b2410;color:#ffd23f;font-size:14px}.lm-foot .lm-bob:hover{background:#5a3818}.obl .lm-bob{align-self:center;justify-self:center;margin:2px auto 0}.mhead .lm-bob{margin-top:8px}"+
+  ".lm-bwrap{max-width:620px;margin:6px auto 0;display:grid;gap:10px}.lm-bhead{display:grid;gap:2px}.lm-bhead b{font:800 22px/1.2 var(--head,var(--body,system-ui));color:#ffd23f}.lm-bhead small{color:var(--muted);font-size:14px}.lm-bhead .lm-bpt{font-size:12.5px;opacity:.85}"+
+  ".card.lm-boost{border-color:#ffd23f}.lm-bres{display:grid;gap:4px;text-align:center;padding:6px 0}.lm-bsc{font:800 30px/1.15 var(--head,var(--body,system-ui))}.lm-bres small{color:var(--muted);font-size:14.5px}.lm-bbtns{justify-content:center}.lm-bbtns .btn{min-height:42px;padding:6px 16px;font-size:15px}@media (max-width:520px){.lm-bbtns .btn{flex:1 1 100%}.lm-bbtns .link{order:3;margin:0 auto}}";document.head.appendChild(st)})();
+/* where to start it: the map card (foot), the today card (list view / classic home), the village quick names and the Arcade header */
+(function(){var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{if(lmBoostOn()){var c=document.querySelector(".obtoday .obl");if(c&&!c.querySelector(".lm-bob"))c.appendChild(lmBoostBtn())}}catch(e){console.error(e)}return r}})();
+(function(){var vl=lmVillage;lmVillage=function(){var r=vl.apply(this,arguments);try{var vq=lmBoostOn()&&document.querySelector("#app .vil-quick");if(vq)vq.appendChild(h("button",{type:"button",class:"vil-qb",onclick:function(){go("boost")}},"⚡ 3-minute boost"))}catch(e){console.error(e)}return r}})();
+(function(){var ap=arcadePage;arcadePage=function(k){var r=ap.apply(this,arguments);try{if(!k&&lmBoostOn()){var mh=document.querySelector("#app .mhead");if(mh&&!mh.querySelector(".lm-bob"))mh.appendChild(lmBoostBtn())}}catch(e){console.error(e)}return r}})();
 /* ---- game mode with the student's favourite expressions ---- */
 var LM_FAVG=["tennis","duel","hoops"];
 var LM_FAVM={id:"fav-x",lv:"A2",t:"My expressions",g:"Your ♥ expressions",v:"",sit:{t:"My expressions"},games:LM_FAVG.slice(),fav:true};
