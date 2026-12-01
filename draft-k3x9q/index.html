@@ -3172,7 +3172,7 @@ var T={en:{
 }};
 
 /* ---------- state ---------- */
-var S={coins:0,face:"🙂",owned:["🙂"],stars:{},cp:{},read:{},srs:{},plain:false,pick:{},gymDone:{},hideTxt:false,voice:"",rate:1,err:[],place:null,lv:{},xp:0,name:"",cpDate:{},streak:0,last:"",lang:"en",gift:0,theme:"dark"};
+var S={coins:0,face:"🙂",owned:["🙂"],stars:{},cp:{},read:{},srs:{},plain:false,pick:{},gymDone:{},hideTxt:false,voice:"",rate:1,err:[],place:null,lv:{},xp:0,name:"",cpDate:{},streak:0,last:"",lang:"en",gift:0,theme:"dark"};var S_DEF=JSON.parse(JSON.stringify(S));
 var KEY="tio-general-v1", timer=null, cur=null, raf=null, keyh=null, tok=0;
 function t(k){return (T[S.lang]||T.en)[k]||T.en[k]||k}function tx(en,pt){return S.lang==="pt"?pt:en}function lev(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i]}for(j=1;j<=b.length;j++)d[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}function wdiff(you,ans){var ok={},y=h("span",null);loose(ans).split(" ").forEach(function(w){ok[w]=1});String(you).split(/(\s+)/).forEach(function(w){var k=loose(w);y.appendChild(k&&!ok[k]?h("s",null,w):document.createTextNode(w))});return h("div",{class:"wdiff"},h("div",null,h("span",{class:"label"},tx("You","Você")),y),h("div",null,h("span",{class:"label"},tx("Model","Modelo")),diffB(you,ans)))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -22927,7 +22927,7 @@ function adminList(box,rows){var R=rows.map(function(r){var s=adSum(r.data);s.em
   box.appendChild(h("div",{class:"adstats"},h("span",null,h("b",null,String(R.length)),h("small",null,"students")),h("span",null,h("b",null,String(act7)),h("small",null,"active this week")),h("span",null,h("b",null,(R.length?Math.round(tot7/Math.max(1,act7)):0)+" min"),h("small",null,"per active student, 7 days")),h("span",{class:"wide"},h("b",null,"Most mistakes"),h("small",null,topAll.join(" · ")||"—"))));
   var q=h("input",{class:"inp",type:"search",placeholder:"Search name or e-mail","aria-label":"Search students"}),tb=h("div",{class:"adlist"});
   function draw(){var f=q.value.trim().toLowerCase();tb.innerHTML="";R.filter(function(s){return !f||(s.name+" "+s.email).toLowerCase().indexOf(f)>=0}).forEach(function(s){var stale=s.at&&(Date.now()-new Date(s.at).getTime())>4*864e5;
-    tb.appendChild(h("button",{type:"button",class:"adrow"+(stale?" stale":""),onclick:function(){adminOne(s)}},h("span",{class:"adn"},h("b",null,s.name),h("small",null,s.email)),h("span",null,h("small",null,"Last seen"),h("b",null,adWhen(s.at))),h("span",null,h("small",null,"7 days"),h("b",null,s.mins7+" min")),h("span",null,h("small",null,"Lessons"),h("b",null,String(s.lessons))),h("span",null,h("small",null,"Final tests"),h("b",null,String(s.passed))),h("span",null,h("small",null,"Homework"),h("b",null,String(s.hwDone))),h("span",null,h("small",null,"Mistakes"),h("b",null,String(s.errN)))))})}
+    tb.appendChild(h("div",{class:"adrw"},h("button",{type:"button",class:"adrow"+(stale?" stale":""),onclick:function(){adminOne(s)}},h("span",{class:"adn"},h("b",null,s.name),h("small",null,s.email)),h("span",null,h("small",null,"Last seen"),h("b",null,adWhen(s.at))),h("span",null,h("small",null,"7 days"),h("b",null,s.mins7+" min")),h("span",null,h("small",null,"Lessons"),h("b",null,String(s.lessons))),h("span",null,h("small",null,"Final tests"),h("b",null,String(s.passed))),h("span",null,h("small",null,"Homework"),h("b",null,String(s.hwDone))),h("span",null,h("small",null,"Mistakes"),h("b",null,String(s.errN)))),ghostBtn(s)))})}
   q.addEventListener("input",draw);box.appendChild(q);box.appendChild(tb);draw()}
 function adminOne(s){var a=app();cur={k:"admin"};document.body.setAttribute("data-page","account");
   a.appendChild(h("p",null,h("button",{type:"button",class:"link",onclick:adminPage},"← All students")));
@@ -23226,9 +23226,9 @@ var LM_HOUSE='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden=
 /* ---- the map ---- */
 function lmMap(){
   var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),lv=cl,sel=-1,phone=null,downX=null;
-  var wrap=h("section",{class:"mes lm","aria-label":"Your map"});
+  var wrap=h("section",{class:"mes lm","aria-label":"Meseland"});
   var tabs=h("div",{class:"mes-tabs",role:"tablist","aria-label":"Islands"});
-  var view=h("div",{class:"mes-view lm-view",tabindex:"0","aria-label":"Your map. Use the arrow keys or swipe to walk."});
+  var view=h("div",{class:"mes-view lm-view",tabindex:"0","aria-label":"Meseland. Use the arrow keys or swipe to walk."});
   var world=h("div",{class:"mes-world"}),layer=h("div",{class:"mes-layer"}),hero=mesEl(mheroEl()+'<span class="mes-1p">YOU</span>',"","mes-hero");
   var card=h("div",{class:"mes-card lm-card","aria-live":"polite"});
   world.appendChild(layer);world.appendChild(hero);view.appendChild(world);
@@ -23299,7 +23299,7 @@ function lmMap(){
       if(s==="done")b.innerHTML=MESSPR.check;else if(s==="locked")b.innerHTML=MESSPR.lock;else b.appendChild(h("span",null,String(k+1)));
       if(s==="done"||s==="locked")g.appendChild(h("span",{class:"lm-num","aria-hidden":"true"},String(k+1)));
       g.appendChild(b);if(!dark())g.appendChild(h("span",{class:"mes-lab lm-lab"+(s==="current"?" now":""),title:m.t},m.t));layer.appendChild(g)});
-    if(!dark()){var vb=h("button",{class:"lm-pin lm-vil",type:"button",style:"left:84%;top:"+(phone?42:31)+"%","aria-label":lv+" village"},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},"Village"),null);vb.firstChild.innerHTML=LM_HOUSE;vb.onclick=function(){go("village/"+lv)};layer.appendChild(vb);
+    if(!dark()){lmTrail(layer,A,phone,lv);var vb=h("button",{class:"lm-pin lm-vil",type:"button",style:"left:84%;top:"+lmGateY(A,phone)+"%","aria-label":lv+" village"},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},"🏘️ Village"),h("small",{class:"lm-pinsub"},"Arcade · Library · Shop"));vb.firstChild.innerHTML=LM_GATE;vb.onclick=function(){go("village/"+lv)};layer.appendChild(vb);
       var cb=h("button",{class:"lm-pin lm-cas"+(islandDone()?"":" shut"),type:"button",style:"left:86%;top:"+(phone?70:65)+"%","aria-label":"Castle: World boss of "+lv+(islandDone()?"":", locked")},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},islandDone()?"Castle":"🔒 Castle"));cb.firstChild.innerHTML=LM_CASTLE;cb.onclick=castle;layer.appendChild(cb)}
     if(sel<0||sel>=A.length)sel=startSel();drawSel();setTimeout(center,0)}
   view.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();pick(sel+1)}else if(e.key==="ArrowLeft"){e.preventDefault();pick(sel-1)}});
@@ -23327,7 +23327,7 @@ function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=
 function lmShort(v,setV){var g=obGoal(),tk=g&&{travel:"trk-travel",live:"trk-living"}[g[0]];
   function b(ic,tx2,fn){return h("button",{type:"button",class:"lm-sc",onclick:fn},h("span",{"aria-hidden":"true"},ic),h("b",null,tx2))}
   return h("div",{class:"lm-short"},b("🕹️","Arcade",function(){go("arcade")}),g?b(g[1],g[0]==="cam"?"Cambridge":g[2],function(){if(tk)go(tk);else go("port")}):null,
-    b("🏘️","Village",function(){go("village/"+lmCurLv())}),v==="map"?b("📋","Your path",function(){setV("list")}):b("🗺️","Your map",function(){setV("map")}))}
+    b("🏘️","Village",function(){go("village/"+lmCurLv())}),v==="map"?b("📋","Your path",function(){setV("list")}):b("🗺️","Meseland",function(){setV("map")}))}
 /* ---- Home B and the "Your map" page ---- */
 function lmView(){return S.lmView==="list"?"list":"map"}
 function lmHomeB(w){var v=lmView(),obl=w.querySelector(".obl"),pr=w.querySelector(".obprogrow"),sh=w.querySelector(".obshort"),ex=w.querySelector(".obexp"),head=w.querySelector(".obhead");
@@ -23339,9 +23339,9 @@ function lmHomeB(w){var v=lmView(),obl=w.querySelector(".obl"),pr=w.querySelecto
   else{var L=lmList();ns.parentNode.insertBefore(L,ns)}}
 function lmExplore(){var a=app();cur={k:"explore"};document.body.setAttribute("data-page","today");var v=lmView();
   function setV(x){S.lmView=x;save();lmExplore()}
-  var w=h("div",{class:"obtoday lmB"+(v==="map"?" obwide":"")},h("div",{class:"obhead"},h("span",null,"🗺️ Your map"),lmSwitch(v,setV)));
-  if(!lmB())w.appendChild(h("p",{class:"hint obmeta"},"Your first stage is open. Finish a lesson to open your village and shortcuts."));
-  w.appendChild(v==="map"?lmMap():lmList());if(lmB())w.appendChild(lmShort(v,setV));
+  var w=h("div",{class:"obtoday lmB"+(v==="map"?" obwide":"")},h("div",{class:"obhead"},h("span",null,"🗺️ Meseland"),lmSwitch(v,setV)));
+  if(!lmB())w.appendChild(h("p",{class:"hint obmeta"},v==="map"?"Your first stage is open. Your village is open too: follow the trail to the 🏘️ Village sign.":"Your first stage is open. Your village is open too: tap 🏘️ Village below."));
+  w.appendChild(v==="map"?lmMap():lmList());w.appendChild(lmShort(v,setV));
   a.appendChild(w);window.scrollTo(0,0)}
 /* ---- favourite expressions (S.fav.x) ---- */
 function lmFavOn(e){return !!(((S.fav||{}).x||{})[e])}
@@ -23392,7 +23392,7 @@ function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-pa
   return va.apply(this,arguments)}})();
 function lmVillage(lv){var LV=lmLvs(),ci=LV.indexOf(lmCurLv());if(LV.indexOf(lv)<0||LV.indexOf(lv)>ci)lv=lmCurLv();window.LM_VLV=lv;village();
   var a=document.getElementById("app"),hd=a&&a.querySelector(".mhead");if(hd){hd.innerHTML="";hd.appendChild(h("span",{class:"label"},"🏘️ "+lv+" · "+MESNAME[lv]));hd.appendChild(h("h1",null,"The "+lv+" village"));hd.appendChild(h("p",{class:"hint"},"Walk to a house, or tap a name below."))}
-  var vq=a&&a.querySelector(".vil-quick");if(vq)vq.appendChild(h("button",{type:"button",class:"vil-qb",onclick:function(){go("explore")}},"🗺️ Your map"))}
+  var vq=a&&a.querySelector(".vil-quick");if(vq)vq.appendChild(h("button",{type:"button",class:"vil-qb",onclick:function(){go("explore")}},"🗺️ Meseland"))}
 /* ---- Shop: fun extra lessons ---- */
 function lmFunList(){var L=["A1","A2","B1","B2","C1"],F=X.filter(lmFun).filter(function(m){return BETA_OK.indexOf(m.id)>=0||!BETA_ON});return F.map(function(m,i){return [m,i]}).sort(function(p,q){return (L.indexOf(p[0].lv)-L.indexOf(q[0].lv))||(p[1]-q[1])}).map(function(p){return p[0]})}
 function lmBuy(m,after){var p=lmPrice(m);if(lmOwned(m)){go(m.id);return}if(S.coins<p){lmToast("🪙 You need "+(p-S.coins)+" more coins. Study and play to earn them.");return}
@@ -23421,7 +23421,7 @@ function lmFunLock(m){var a=app();cur={k:"funlock"};var p=lmPrice(m);
 (function(){var ap=arcadePage;arcadePage=function(k){var r=ap.apply(this,arguments);try{if(!lmOn()||lmTeacher()||k)return r;var lb=document.querySelector("#app .arcgrid .g-lab");if(lb)lb.remove()}catch(e){console.error(e)}return r}})();
 /* ---- Home: quick review, "Your map" instead of "Explore everything", Home B on the map ---- */
 (function(){var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{if(!lmOn())return r;var w=document.querySelector(".obtoday");if(!w)return r;
-  var ex=w.querySelector(".obexp");if(ex){var nx=h("button",{type:"button",class:"link obexp",onclick:function(){go("explore")}},"🗺️ Your map");ex.replaceWith(nx)}
+  var ex=w.querySelector(".obexp");if(ex){var nx=h("div",{class:"obexp lm-hl"},h("button",{type:"button",class:"link",onclick:function(){go("explore")}},"🗺️ Meseland"),h("button",{type:"button",class:"link",onclick:function(){go("village/"+lmCurLv())}},"🏘️ Village"));ex.replaceWith(nx)}
   var qr=typeof lmQR==="function"?lmQR():null,obl=w.querySelector(".obl");if(qr){if(obl)w.insertBefore(qr,obl);else w.appendChild(qr)}
   if(lmB())lmHomeB(w)}catch(e){console.error(e)}return r}})();
 /* ---- routes ---- */
@@ -23529,7 +23529,7 @@ function lmMenu(){var a=app();cur={k:"menu"};var cm=obNext();
   var done=obPath().filter(obDone),ex=X.filter(function(m){return lmSeen(m)&&!obDone(m)&&m!==cm});
   if(done.length)L.appendChild(sec("Done",h("div",{class:"lm-tiles two"},done.map(function(m){return tile("✓",m.t,function(){go(m.id)},"done")}))));
   if(ex.length)L.appendChild(sec("Extras",h("div",{class:"lm-tiles two"},ex.map(function(m){return tile(lmFun(m)?"🎉":"⚓",m.t,function(){go(m.id)})}))));
-  Rr.appendChild(sec("Places",h("div",{class:"lm-tiles"},tile("🗺️","Your map",function(){go("explore")}),tile("🏘️","Village",function(){go("village/"+lmCurLv())}),tile("🕹️","Arcade",function(){go("arcade")}),tile("📚","Library",function(){go("library")}),tile("⚓","Port",function(){go("port")}),
+  Rr.appendChild(sec("Places",h("div",{class:"lm-tiles"},tile("🗺️","Meseland",function(){go("explore")}),tile("🏘️","Village",function(){go("village/"+lmCurLv())}),tile("🕹️","Arcade",function(){go("arcade")}),tile("📚","Library",function(){go("library")}),tile("⚓","Port",function(){go("port")}),
     tile("⚡","Quick wins",function(){go("qw")}),tile("📓","My mistakes",function(){go("mistakes")}),tile("🔁","Review",function(){go("review")}),tile("🛍️","Shop",function(){go("avatars")}))));
   Rr.appendChild(sec("You",h("div",{class:"lm-tiles"},tile("🙂",t("avatars"),function(){go("avatars")}),tile("✏️","Your name",function(){welcome(true)}),
     tile(themeNow()==="light"?"🌙":"☀️",themeNow()==="light"?"Dark mode":"Light mode",function(){S.theme=themeNow()==="light"?"dark":"light";S.themeSet=true;save();applyTheme();lmMenu()}),
@@ -23721,6 +23721,37 @@ function start(d){
   applyTheme();aiInit();setTimeout(askFab,0);
   route();
 }
+/* GHOST VIEW (01/12, Luisa): the teacher opens the site exactly as one student sees it. Read-only: nothing is saved on this device or in the cloud while ghosting; it lives only in memory (a reload ends it). */
+var GHOST=null;
+(function(){var P=Storage.prototype,ss=P.setItem,rs=P.removeItem;P.setItem=function(k){if(GHOST&&k===KEY)return;return ss.apply(this,arguments)};P.removeItem=function(k){if(GHOST&&k===KEY)return;return rs.apply(this,arguments)};
+  var sv=save;save=function(){if(GHOST)return;return sv.apply(this,arguments)};var sp=sbPush;sbPush=function(){if(GHOST)return;return sp.apply(this,arguments)};var sl=sbPull;sbPull=function(){if(GHOST)return;return sl.apply(this,arguments)};
+  var lt=lmTeacher;lmTeacher=function(){return GHOST?false:lt.apply(this,arguments)};
+  if(window.fetch){var f0=window.fetch;window.fetch=function(u,o){try{var url=typeof u==="string"?u:(u&&u.url)||"",m=String((o&&o.method)||(u&&u.method)||"GET").toUpperCase();if(GHOST&&m!=="GET"&&m!=="HEAD"&&/\/rest\/v1\/progress/.test(url))return Promise.resolve(new Response("[]",{status:201,headers:{"Content-Type":"application/json"}}))}catch(e){}return f0.apply(this,arguments)}}
+  var ap=adminPage;adminPage=function(){if(GHOST)ghostEnd(true);return ap.apply(this,arguments)};
+  var ao=adminOne;adminOne=function(s){var r=ao.apply(this,arguments);var hd=document.querySelector("#app .mhead");if(hd)hd.appendChild(h("p",null,ghostBtn(s)));return r};
+  var st=document.createElement("style");st.textContent="#ghostbar{position:fixed;top:0;left:0;right:0;z-index:9999;height:36px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;background:#5b3fd1;color:#fff;font:600 14px/1.2 var(--body,system-ui);box-shadow:0 2px 10px rgba(0,0,0,.3)}#ghostbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#ghostbar button{flex:none;border:2px solid #fff;background:#fff;color:#3a2499;border-radius:999px;padding:3px 14px;font:800 13px/1.2 var(--body,system-ui);cursor:pointer}body.ghost-on{padding-top:36px}.adrw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}.adgh{border:1px solid transparent;background:#5b3fd1;color:#fff;border-radius:12px;padding:6px 12px;font:700 13px/1.2 inherit;cursor:pointer;white-space:nowrap}.adgh:hover{background:#4a2fc0}@media(max-width:640px){.adrw{grid-template-columns:minmax(0,1fr)}.adgh{justify-self:end;padding:5px 12px}}";document.head.appendChild(st)})();
+function ghostBtn(s){return h("button",{type:"button",class:"adgh",title:"Open the site as "+(s.name||s.email)+" sees it. Read-only: nothing is saved.",onclick:function(){ghostStart(s)}},"👻 View as student")}
+function ghostQuiet(){window.skPending=null;window.skPopNow=0;[].forEach.call(document.querySelectorAll(".skpop,.obtoast,.sktoast,.toast"),function(e){e.remove()})}
+function ghostStart(s){if(GHOST)ghostEnd(true);ghostQuiet();var D=(s&&s.raw&&s.raw.data)||{},C=JSON.parse(JSON.stringify(D)),N=JSON.parse(JSON.stringify(S_DEF));
+  GHOST={snap:JSON.stringify(S),who:(s.name&&s.name!=="—"?s.name:"")||s.email||"student",tch:window.TIO_TEACHER,adm:window.LM_ADM};
+  for(var k in C)if(C[k]!=null)N[k]=C[k];S=N;window.TIO_TEACHER=false;window.LM_ADM=1;
+  document.body.classList.add("ghost-on");var o=document.getElementById("ghostbar");if(o)o.remove();
+  document.body.appendChild(h("div",{id:"ghostbar",role:"status"},h("span",null,"👻 Viewing as ",h("b",null,GHOST.who)," · read-only"),h("button",{type:"button",onclick:function(){ghostEnd()}},"Exit")));
+  try{applyTheme()}catch(e){}go("home")}
+function ghostEnd(stay){if(!GHOST)return;var g=GHOST;ghostQuiet();S=JSON.parse(g.snap);window.TIO_TEACHER=g.tch;window.LM_ADM=g.adm;GHOST=null;document.body.classList.remove("ghost-on");var o=document.getElementById("ghostbar");if(o)o.remove();try{applyTheme()}catch(e){}try{bar()}catch(e){}if(!stay)go("admin")}
+/* Luisa (01/12): the village is open from day 1 and the map shows where to leave the lessons path: a dirt trail from stage 1 to the village, with a wooden sign */
+var LM_GATE='<svg viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="16" width="22" height="2" fill="#c9a36a"/><rect x="1" y="5" width="4" height="12" fill="#7a4a1f"/><rect x="17" y="5" width="4" height="12" fill="#7a4a1f"/><rect x="2" y="6" width="1" height="10" fill="#a8692e"/><rect x="18" y="6" width="1" height="10" fill="#a8692e"/><rect x="0" y="3" width="22" height="3" fill="#c0392b"/><rect x="2" y="1" width="18" height="2" fill="#e05a47"/><rect x="5" y="6" width="12" height="4" fill="#3b2410"/><rect x="6" y="7" width="10" height="2" fill="#ffd23f"/><rect x="5" y="10" width="1" height="7" fill="#5a3a1a"/><rect x="16" y="10" width="1" height="7" fill="#5a3a1a"/><rect x="7" y="12" width="1" height="5" fill="#8b5a2b"/><rect x="14" y="12" width="1" height="5" fill="#8b5a2b"/><rect x="6" y="11" width="10" height="1" fill="#8b5a2b"/></svg>';
+function lmMinY(A){return Math.min.apply(null,A.map(function(q){return q.y}))}
+function lmGateY(A,phone){return Math.min(phone?42:31,lmMinY(A)-4)}
+function lmTrail(layer,A,phone,lv){if(!A.length)return;var NS="http://www.w3.org/2000/svg",p=A[0],gx=84,gy=lmGateY(A,phone),top=Math.max(12,Math.min(phone?30:25,lmMinY(A)-11)),sv=document.createElementNS(NS,"svg");
+  sv.setAttribute("class","lm-road lm-trail");sv.setAttribute("viewBox","0 0 100 100");sv.setAttribute("preserveAspectRatio","none");sv.setAttribute("aria-hidden","true");
+  var P=[[p.x,p.y],[p.x+6,top],[gx-16,top-2],[gx,gy]],d="M"+P[0].join(" ")+" C"+P[1].join(" ")+" "+P[2].join(" ")+" "+P[3].join(" ");
+  ["lm-tr0","lm-tr1"].forEach(function(c){var e=document.createElementNS(NS,"path");e.setAttribute("d",d);e.setAttribute("class",c);e.setAttribute("vector-effect","non-scaling-stroke");sv.appendChild(e)});
+  layer.insertBefore(sv,layer.firstChild);
+  function bz(t,i){var u=1-t;return u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i]}var tt=phone?.3:.36;
+  var sg=h("button",{class:"lm-vsign",type:"button",style:"left:"+bz(tt,0)+"%;top:"+bz(tt,1)+"%","aria-label":"Village: Arcade, Library, Shop, Gym and Port. Open the village."},h("b",null,"🏘️ Village →"),h("small",null,"Arcade · Library · Shop"));
+  sg.onclick=function(){go("village/"+lv)};layer.appendChild(sg)}
+(function(){var st=document.createElement("style");st.textContent=".lm-tr0{fill:none;stroke:#3b2410;stroke-width:10;stroke-linecap:round}.lm-tr1{fill:none;stroke:#e9c27a;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 7}.lm-vsign{position:absolute;transform:translate(-50%,-104%);z-index:3;display:grid;gap:1px;justify-items:center;padding:4px 10px 5px;border-radius:8px;border:3px solid #3b2410;background:#9a6633;color:#fff6df;box-shadow:0 3px 0 #3b2410;cursor:pointer;font:inherit;line-height:1.15;white-space:nowrap}.lm-vsign b{font:800 13px/1.15 var(--body,system-ui)}.lm-vsign small{font:700 10.5px/1.15 var(--body,system-ui);opacity:.95}.lm-vsign:hover{background:#b07539}.lm-vsign:focus-visible{outline:3px dashed #ffd23f;outline-offset:3px}.lm-vil{z-index:4}.lm-vil .lm-pinic{width:84px;height:69px;animation:lmGate 1.6s ease-in-out infinite}.lm-vil .lm-pinlab{font-size:15px;padding:3px 12px;background:#ffd23f}.lm-pinsub{font:800 10.5px/1.2 var(--body,system-ui);padding:1px 7px;border-radius:6px;background:#3b2410;color:#fff6df;white-space:nowrap}@keyframes lmGate{0%,100%{filter:drop-shadow(0 3px 0 rgba(0,0,0,.35)) drop-shadow(0 0 0 #ffd23f)}50%{filter:drop-shadow(0 3px 0 rgba(0,0,0,.35)) drop-shadow(0 0 8px #ffd23f)}}@media(prefers-reduced-motion:reduce){.lm-vil .lm-pinic{animation:none}}.lm-hl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}";document.head.appendChild(st)})();
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);
 else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 /* UX-14 (01/12): criar conta — aviso perto do botão, ver senha, regra das 8 letras visível e tela "Check your e-mail" depois do cadastro. Colar no fim do <script>, depois do bloco do acctPage/LOGIN GATE. */
