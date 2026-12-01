@@ -2271,6 +2271,7 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .obl .lsb-opts{margin-top:2px}
 .lsn-expc .lsn-exps{align-items:start;gap:8px;margin-top:6px}.lsn-expc .lsn-exp{padding:8px 12px;gap:2px;align-content:start}.lsn-expc .lsn-exph b{font-size:16px;margin-right:auto}.lsn-expc .lsn-exp p{font-size:13.5px}.lsn-expc .lsn-exp .link{justify-self:start;min-height:0;padding:0;margin:0;font-size:13px}.lsn-expc .lsn-exp .lsn-pt{font-size:13px}
 .card.obopt.obrec{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.2)}
+.obself{display:grid;gap:8px}.card.obopt[aria-expanded=true]{border-color:#ffd166;border-bottom-width:4px}.obsubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:-2px 0 4px 22px}.obsubs[hidden]{display:none}.obsub{display:grid;gap:2px;align-content:start;text-align:left;padding:8px 12px;min-height:44px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.obsub:hover,.obsub:focus-visible{border-color:#ffd166}.obsub b{font-size:15px;line-height:1.3}.obsub small{color:var(--muted);font-size:13px;line-height:1.3}.obselfh{margin:2px 0 0;color:var(--muted);font-size:14px}@media(max-width:560px){.obsubs{grid-template-columns:1fr;margin-left:14px}}.obchat{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand) 8%,transparent)}.obmsg{margin:0;max-width:86%;justify-self:start;padding:6px 12px;border-radius:14px 14px 14px 4px;background:var(--surface);border:1px solid var(--line);font-size:17px;line-height:1.45}.obmsg.r{justify-self:end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--brand) 18%,var(--surface))}.obmsg b{display:block;font-size:13px;color:var(--muted)}
 .obcard textarea.obta{text-align:left;font-size:16px}
 .obmore summary{text-align:left}
 .obchoose{margin:6px 0 4px}
@@ -15217,7 +15218,8 @@ var INPUT2={
  convQs:[
   ["What is the conversation about?", ["A new student gives her details at the school.", "A teacher gives a new student her class details.", "A new student phones the school about a class."], "gist", "É o seu primeiro dia: a recepcionista pede nome, cidade, telefone e e-mail."],
   ["You say: “my English isn't very good”. What do you mean?", ["I'm a bit nervous about my English.", "I don't speak any English at all.", "I want a very good English teacher."], "paraphrase", "“isn't very good” = não é muito bom: você está inseguro(a) com o seu inglês."],
-  ["Kate is your teacher.", ["False", "True", "The text doesn't say"], "tfng", "Falso: a Kate é a recepcionista. O professor é o Mr Lee (his room = a sala dele)."]],
+  ["Kate is your teacher.", ["False", "True", "The text doesn't say"], "tfng", "Falso: a Kate é a recepcionista. O professor é o Mr Lee (his room = a sala dele)."],
+  ["What time is your class?", ["At eight o'clock", "At ten o'clock", "At twelve o'clock"], "detail", "“Are you here for the eight o'clock class?” = a aula das oito."]],
  text:{genre:"Student profile",title:"👋 New student · Sunny English School",
   body:"Hi! **I'm** Ana. **I'm** 34 and **I'm** from Recife, in Brazil. **I'm** a nurse. **My** husband's name **is** Leo. **He's** a cook. **Our** daughter **is** 6 and **her** name **is** Bia. **My** English **isn't** great, but **I'm** here to learn! **My** favourite word in English **is** “hello”. 😊",
   pt:"Oi! Eu sou a Ana. Tenho 34 anos e sou de Recife, no Brasil. Sou enfermeira. O nome do meu marido é Leo. Ele é cozinheiro. Nossa filha tem 6 anos e o nome dela é Bia. Meu inglês não é ótimo, mas estou aqui para aprender! Minha palavra favorita em inglês é “hello”."},
@@ -16825,7 +16827,7 @@ function lsConv(m,s,b){var c=sitRead(m),x=c.querySelector(".sitq");if(x)x.remove
 /* LUISA-FB9 (30/11): conversa em pedaços de 2–5 falas, cortados em fronteira natural (nunca entre pergunta e resposta), cada pergunta junto do pedaço que tem a fala que a responde */
 var LSSTOP=" the and that this with what your you are was were have has had for from but not his her him she they them their there then than when where which who whom will would could should about into over just very really does did doing been being said says tell told text conversation thing things some more most much many also only well right yes okay because what's it's i'm don't doesn't isn't aren't can't won't didn't you're that's let's here mean means";
 /* LSCUTS: fala-resposta de cada pergunta (índice da fala, na ordem de convQs), conferida à mão onde a busca automática erra; -1 = a conversa toda (fim) */
-var LSCUTS={"a1-1#2":[null,8,null],"a1-1#3":[0,null,null],"a1-2#2":[null,7,null],"a1-2#3":[null,6],"a1-3#3":[0,null],"a1-4":[null,4,7],"a1-4#2":[1,9,null],"a1-4#3":[1,null],"a1-5":[3,null,null],"a1-5#2":[0,6,null],"a1-5#3":[null,3],"a2-1#2":[null,2,null,9],"a2-2":[1,null,null,null],"a2-2#2":[0,null,null,8],"a2-2#3":[3,null,null],"a2-3#2":[null,1,null,4],"a2-3#3":[1,null,null],"a2-4":[null,null,null,9],"a2-4#2":[null,5,null,9],"a2-5":[null,null,null,8],"a2-5#2":[null,null,9,null],"a2-5#4":[null,6,null,null,null],"a2-6":[3,9,13,12],"a2-6#2":[1,3,null,8],"a2-6#3":[1,null,null,null,null]};
+var LSCUTS={"a1-1":[null,null,null,0],/* LUISA-D1Q (01/12): the Day-1 mini needs a question in the first piece (lines 0–3) */"a1-1#2":[null,8,null],"a1-1#3":[0,null,null],"a1-2#2":[null,7,null],"a1-2#3":[null,6],"a1-3#3":[0,null],"a1-4":[null,4,7],"a1-4#2":[1,9,null],"a1-4#3":[1,null],"a1-5":[3,null,null],"a1-5#2":[0,6,null],"a1-5#3":[null,3],"a2-1#2":[null,2,null,9],"a2-2":[1,null,null,null],"a2-2#2":[0,null,null,8],"a2-2#3":[3,null,null],"a2-3#2":[null,1,null,4],"a2-3#3":[1,null,null],"a2-4":[null,null,null,9],"a2-4#2":[null,5,null,9],"a2-5":[null,null,null,8],"a2-5#2":[null,null,9,null],"a2-5#4":[null,6,null,null,null],"a2-6":[3,9,13,12],"a2-6#2":[1,3,null,8],"a2-6#3":[1,null,null,null,null]};
 function lsWords(s){return (String(s).toLowerCase().replace(/\*\*/g,"").match(/[a-z][a-z']+/g)||[]).map(function(w){return w.replace(/'s$/,"")}).filter(function(w){return w.length>=4&&LSSTOP.indexOf(" "+w+" ")<0})}
 function lsAnchors(D,key){var C=D.conv||[],N=C.length,Qs=D.convQs||[],K=Qs.length,L=C.map(function(c){return " "+lsWords(c[1]).join(" ")+" "}),fix=LSCUTS[key];
   function has(i,w){return L[i].indexOf(" "+w.slice(0,Math.max(4,w.length-2)))>=0}
@@ -22548,6 +22550,42 @@ var OBBANK={
   C1:[["Hardly ___ the house when it started to pour with rain.",["had I left","I had left","did I leave"]],["___ really annoys me is when people talk during films.",["What","That","It"]],
       ["If she hadn't missed that flight, she ___ married to him now.",["wouldn't be","wouldn't have been","won't be"]],["Rising sea levels ___ a serious threat to coastal towns.",["pose","make","put"]],
       ["The success of the project is largely dependent ___ the funding we receive.",["on","of","from"]],["Formal letter: \"I am writing to ___ my dissatisfaction with the service I received.\"",["express","get across","talk about"]]]}};
+/* LUISA-SHORTBANK (01/12, Luisa: "diálogos curtos e áudios curtos"): the SHORT test uses these items — reading = a short chat dialogue (4–6 lines),
+   listening = a short message (2–4 sentences); 2 questions each; British English; the first option is right and is never the longest. The LONGER test keeps OBBANK.
+   Item ids in the log: sread-A1-1, slis-B2-2… (obQ finds them here). */
+var OBSHORT={
+ read:{
+  A1:{d:[["Maya","Hi Leo! Are you at home?"],["Leo","No, I'm at the supermarket."],["Maya","Can you buy some milk, please?"],["Leo","Sure. Anything else?"],["Maya","Yes, bread. Thanks! See you at six."]],
+   q:[["Where is Leo?",["At the shop","At his house","At the office"]],
+      ["What does Maya want?",["Milk and bread","Milk and some eggs","Bread and cheese"]]]},
+  A2:{d:[["Sara","Hi Tom, are we still meeting at the café tomorrow?"],["Tom","Yes, but can we make it 11 instead of 10? I've got a dentist appointment."],["Sara","No problem. The café near the station?"],["Tom","No, the new one in Park Street. It's quieter."],["Sara","OK, see you there!"]],
+   q:[["Why does Tom want to meet later?",["He has to see the dentist","He wants to sleep a bit more","The café opens at eleven"]],
+      ["Where will they meet?",["At a café in Park Street","At the café near the station","At the station"]]]},
+  B1:{d:[["Ana","Did you manage to get tickets for the concert?"],["Rob","Sort of. It was sold out online, but my cousin has two he can't use."],["Ana","Brilliant! How much does he want for them?"],["Rob","Just what he paid. The only thing is, they're right at the back."],["Ana","Who cares? I'm just happy we're going."]],
+   q:[["How did Rob get the tickets?",["From his cousin","Online, just before they sold out","At the venue's box office"]],
+      ["How does Ana feel about the seats?",["She doesn't mind","She is disappointed with them","She wants to swap them for better ones"]]]},
+  B2:{d:[["Jo","Any news on the flat?"],["Kim","The landlord's finally agreed to fix the heating, but not until next month."],["Jo","Next month? You'll freeze!"],["Kim","That's what I told him. He's offered to knock fifty pounds off the rent in the meantime."],["Jo","Well, that's something, I suppose. I'd still get it in writing, though."]],
+   q:[["What has the landlord offered?",["A lower rent until the repair","To fix the heating this week","A new flat in the same building"]],
+      ["What does Jo advise Kim to do?",["Ask for the agreement on paper","Move out before the winter","Buy a heater and send him the bill"]]]},
+  C1:{d:[["Priya","So, how did the pitch go?"],["Mark","Hard to say. They were polite enough, but they kept steering the conversation back to the budget."],["Priya","That's not necessarily a bad sign. It might mean they're seriously considering it."],["Mark","Maybe. Or that they're looking for a tactful way to turn us down."],["Priya","Well, there's no point second-guessing it. We'll know by Friday."]],
+   q:[["Why is Mark unsure how the meeting went?",["The clients seemed focused on cost","The clients were openly rude to him","He forgot to mention the budget"]],
+      ["What does Priya mean by \"there's no point second-guessing it\"?",["It's useless to keep wondering","They should prepare a second pitch","He should have guessed their answer"]]]}},
+ lis:{
+  A1:{t:"Hello, this is Anna. I'm at the bus stop now. The bus is late. See you at the cinema at eight!",
+   q:[["Where is Anna now?",["At the bus stop","At the cinema now","At the train station"]],
+      ["What time will they meet?",["At eight","At eleven","At twelve"]]]},
+  A2:{t:"Hi Mum, it's Jack. I missed my train, so I'm getting the next one at half past four. Can you pick me up from the station at six? Thanks!",
+   q:[["Why is Jack late?",["He missed his train","His train was cancelled","He woke up very late"]],
+      ["What does Jack ask his mum to do?",["Collect him at six","Buy him a ticket for the next train","Call him at half past four"]]]},
+  B1:{t:"Good morning, everyone. Just a quick reminder that the lift is out of order today, so please use the stairs. If you need to move anything heavy, ask at reception and someone will help you. It should be working again by tomorrow afternoon.",
+   q:[["What is the problem today?",["The lift isn't working","The stairs are closed today","Reception is closed until tomorrow"]],
+      ["What should you do if you need to move something heavy?",["Ask at reception for help","Wait until tomorrow afternoon","Use the lift at the back of the building"]]]},
+  B2:{t:"Hi Sam, it's Laura from the bookshop. The book you ordered has arrived, but I'm afraid it's the paperback, not the hardback you asked for. We can keep it for you until Saturday or, if you'd rather wait, the hardback should be in stock in about a fortnight.",
+   q:[["What's wrong with Sam's order?",["It isn't the edition he wanted","It arrived damaged in the post","It's more expensive than expected"]],
+      ["What are Sam's options?",["Collect it by Saturday or wait","Cancel the order and get a refund","Pick up the hardback on Saturday"]]]},
+  C1:{t:"Morning, all. I'll keep this brief. The board has decided to put the expansion on hold, at least until the new year. I know many of you put in long hours on the proposal, so this isn't the news we were hoping for, but it's a postponement, not a rejection.",
+   q:[["What has the board decided?",["To delay the expansion plan","To reject the proposal completely","To ask the staff to work longer hours"]],
+      ["What does the speaker stress at the end?",["The plan may still go ahead later","The proposal was poorly prepared","Staff will be paid for the extra hours"]]]}}};
 var OBPROD=[["Tell me about your week. What did you do?","Conte sobre a sua semana. O que você fez? Escreva em inglês."],["Why do you want to learn English? What do you want to do with it?","Por que você quer aprender inglês? O que quer fazer com ele? Escreva em inglês."]];
 var OBMIN=2,OBNG=6;
 function obLvOf(n,cuts){for(var i=0;i<cuts.length;i++)if(n<=cuts[i])return OBLV[i];return OBLV[cuts.length]}
@@ -22559,7 +22597,7 @@ function obLvFrom(items,inclG,mn){mn=mn||2;var s={},lo=9;items.forEach(function(
   return lo<9?OBLV[Math.max(0,lo-1)]:null}
 function obSkill(items,k,mn){var x=items.filter(function(i){return i.k===k});if(!x.length)return null;
   return {lv:obLvFrom(x,0,mn)||obLvFrom(x,1,mn),c:x.filter(function(i){return i.ok}).length,n:x.length,g:x.filter(function(i){return i.g}).length}}
-function obPickPass(sk,target,used){var t=OBLV.indexOf(target),av=Object.keys(OBBANK[sk]).filter(function(k){return used.indexOf(sk+k)<0});if(!av.length)return null;
+function obPickPass(sk,target,used,B){var t=OBLV.indexOf(target),av=Object.keys((B||OBBANK)[sk]).filter(function(k){return used.indexOf(sk+k)<0});if(!av.length)return null;
   av.sort(function(a,b){var da=Math.abs(OBLV.indexOf(a)-t),db=Math.abs(OBLV.indexOf(b)-t);return da-db||OBLV.indexOf(b)-OBLV.indexOf(a)});return av[0]}
 function obStepPass(lv,res){var i=OBLV.indexOf(lv),w=res.filter(function(x){return !x.g&&!x.ok}).length,c=res.filter(function(x){return !x.g&&x.ok}).length;
   if(w)return OBLV[Math.max(0,i-1)];if(c===res.length&&c>0)return OBLV[Math.min(4,i+1)];return lv}
@@ -22568,7 +22606,7 @@ function obStartOf(comp,gram,w){var c=OBLV.indexOf(comp),g=OBLV.indexOf(gram);if
 function obCalc(items,w,mn){var rd=obSkill(items,"read",mn),ls=obSkill(items,"lis",mn),gr=obSkill(items,"gram",mn),ci=items.filter(function(i){return i.k!=="gram"}),
   comp=obLvFrom(ci,0,mn)||obLvFrom(ci,1,mn)||(gr&&gr.lv)||"A1",gram=gr?gr.lv:comp,s=obStartOf(comp,gram,w);
   return {rd:rd,ls:ls,gr:gr,comp:comp,gram:gram,base:s.base,start:s.start}}
-function obQ(id){var p=String(id).split("-"),k=p[0],lv=p[1],i=(+p[2])-1;if(k==="gram")return (OBBANK.gram[lv]||[])[i];var P=OBBANK[k]&&OBBANK[k][lv];return P&&P.q[i]}
+function obQ(id){var p=String(id).split("-"),k=p[0],lv=p[1],i=(+p[2])-1,B=OBBANK;if(k==="gram")return (OBBANK.gram[lv]||[])[i];if(k==="sread"||k==="slis"){B=OBSHORT;k=k.slice(1)}var P=B[k]&&B[k][lv];return P&&P.q[i]}
 /* ---- writing mini-corrector (rule-based, no AI) ---- */
 var OBPP="been|done|gone|seen|made|taken|got|gotten|given|written|known|eaten|drunk|spoken|broken|chosen|forgotten|begun|become|come|run|met|found|had|left|lost|read|said|told|thought|bought|brought|taught|felt|kept|slept|spent|built|sent|heard|held|won|paid|put|set|understood|grown|flown|driven|ridden|fallen|worn|shown|risen|stolen|hidden|caught|fought|sold|sat|stood|lent|meant|swum|sung|woken|let|cut|hit|hurt|quit|shut";
 var OBPAST="went|did|was|were|had|saw|made|took|got|came|met|found|left|lost|said|told|thought|bought|brought|taught|felt|kept|slept|spent|built|sent|heard|held|won|paid|gave|wrote|knew|ate|drank|spoke|broke|chose|forgot|began|became|ran|caught|fought|sold|sat|stood|meant|swam|sang|woke|drove|rode|fell|wore|grew|flew|rose|understood|read|put|let|cut";
@@ -22680,9 +22718,31 @@ function obAskExam(){var T=S.obTmp;
 function obAskTime(){var T=S.obTmp;
   obFrame(T.goal==="cam"?3:2,4,"How much time do you have a day?","🇧🇷 Quanto tempo você tem por dia?",
     obOpts(OBT.map(function(o){return [o[0],"⏱️",o[1],o[2],"🇧🇷 "+o[3]]}),function(v){T.mins=v;if(T.goal==="zero")obFinish("A1",null);else obAskLevel()}),T.goal==="cam"?obAskExam:obAskGoal)}
-function obAskLevel(){var T=S.obTmp;
-  obFrame(4,4,"How much English do you know?","🇧🇷 Quanto inglês você sabe?",obOpts([["none","🌱","Nothing yet","Start from the very beginning","🇧🇷 Nada ainda"],["some","🙂","A little","A short check finds your level","🇧🇷 Um pouco"],["ok","😎","I can get by","A short check finds your level","🇧🇷 Eu me viro"]],
-    function(v){T.know=v;if(v==="none")obFinish("A1",null);else obIntro()}),obAskTime)}
+/* LUISA-SELF (01/12, Luisa: "quem escolheu 'I can get by' era mais fraca"): 3 short can-do phrases; a tap opens 2 smaller options right below it.
+   Each option → where the level check starts: c = first reading/listening text, g = first grammar level, gi = first grammar item at that level
+   (the "+" options start at the same level with a harder first item: items 4–6 of each level are the harder ones). "none" skips the test → A1 (as "Nothing yet").
+   Saved: S.ob.know = option id, S.ob.selfLv = the self-assessed level (shown in the admin page). */
+var OBSELF=[["beg","🌱","I'm a beginner","🇧🇷 Sou iniciante",[
+   ["none","I know almost nothing","🇧🇷 Não sei quase nada","A1",null],
+   ["words","I know some words and phrases","🇧🇷 Sei algumas palavras e frases","A1+",{c:"A1",g:"A1",gi:3}]]],
+ ["conv","🙂","I can manage simple conversations","🇧🇷 Consigo ter conversas simples",[
+   ["daily","About me and my routine","🇧🇷 Sobre mim e a minha rotina","A2",{c:"A2",g:"A2",gi:0}],
+   ["stories","I can travel and tell stories, with effort","🇧🇷 Viajo e conto histórias, com esforço","A2+",{c:"A2",g:"A2",gi:3}]]],
+ ["conf","😎","I'm confident in most situations","🇧🇷 Me viro bem na maioria das situações",[
+   ["topics","I discuss many topics, with some mistakes","🇧🇷 Converso sobre muitos assuntos, com alguns erros","B1+",{c:"B1",g:"B1",gi:3}],
+   ["fluent","I'm comfortable in almost any situation","🇧🇷 Fico à vontade em quase qualquer situação","B2+",{c:"B2",g:"B2",gi:3}]]]];
+function obSelfOpt(k){var r=null;OBSELF.forEach(function(g){g[4].forEach(function(o){if(o[0]===k)r=o})});return r}
+/* older answers: "some" (A little) → A2, "ok" (I can get by) → B1 */
+function obSelfStart(k){var o=obSelfOpt(k);return (o&&o[4])||(k==="ok"?{c:"B1",g:"B1",gi:0}:{c:"A2",g:"A2",gi:0})}
+function obAskLevel(){var T=S.obTmp,box=h("div",{class:"oblist obself"}),subs=[];
+  function choose(o){T.know=o[0];T.selfLv=o[3];if(!o[4])obFinish("A1",null);else obIntro()}
+  OBSELF.forEach(function(g,gi){var sid="obsub-"+g[0],sb=h("div",{class:"obsubs",id:sid,role:"group","aria-label":g[2],hidden:true}),
+      mb=h("button",{type:"button",class:"card obopt","aria-expanded":"false","aria-controls":sid,onclick:function(){var open=sb.hidden;
+        subs.forEach(function(x){x[0].hidden=true;x[1].setAttribute("aria-expanded","false")});sb.hidden=!open;mb.setAttribute("aria-expanded",open?"true":"false");if(open){var f=sb.querySelector("button");if(f)f.focus({preventScroll:true})}}},
+        h("span",{class:"obic","aria-hidden":"true"},g[1]),h("span",{class:"obtx"},h("b",null,g[2]),h("span",{class:"obpt"},g[3])));
+    g[4].forEach(function(o){sb.appendChild(h("button",{type:"button",class:"obsub",onclick:function(){choose(o)}},h("b",null,o[1]),h("small",null,o[2])))});
+    subs.push([sb,mb]);box.appendChild(mb);box.appendChild(sb)});
+  obFrame(4,4,"How much English do you know?","🇧🇷 Quanto inglês você sabe?",box,obAskTime)}
 function obIntro(){var ch=obOpts([["short","⚡","Short test (about 5 min)","8 screens. Recommended.","🇧🇷 Teste curto (uns 5 minutos)"],["long","🎯","Longer test (more precise, about 10 min)","15 screens: more questions at each level.","🇧🇷 Teste mais longo (mais preciso, uns 10 minutos)"]],function(v){obTest(v==="long")});
   if(ch.firstChild)ch.firstChild.classList.add("obrec");
   obFrame(4,4,"Level check","",h("div",{class:"obintro"},
@@ -22705,18 +22765,19 @@ function obAsk(c){var IDK={},sel=null,btns=[],t0,box=h("div",{class:"opts",role:
   obTFrame(c.n,c.tot,c.label,h("div",{class:"obq"},c.extra||null,h("p",{class:"q"},c.q),h("small",{class:"hint"},c.hint),box,
     h("div",{class:"obnav"},h("small",{class:"hint"},"Tap an answer, then Next."),nx),c.later||null));
   obEnter=conf;t0=Date.now()}
-function obExtra(sk,P){if(sk==="read"){var d=h("div",{class:"obtext"});P.t.split("|").forEach(function(x){d.appendChild(h("p",null,x))});return d}
+function obExtra(sk,P){if(sk==="read"&&P.d){var sp1=P.d[0][0],c=h("div",{class:"obchat"});P.d.forEach(function(l){c.appendChild(h("p",{class:"obmsg"+(l[0]===sp1?"":" r")},h("b",null,l[0]),l[1]))});return c}
+  if(sk==="read"){var d=h("div",{class:"obtext"});P.t.split("|").forEach(function(x){d.appendChild(h("p",null,x))});return d}
   var sp=canSpeak();return h("div",{class:"oblis"},sp?h("button",{type:"button",class:"btn ghost",onclick:function(){sayIt(P.t,.95)}},"🔊 Listen (you can listen twice)"):null,
     sp?null:h("p",{class:"obtext"},P.t),sp?null:h("small",{class:"hint"},"Your browser can't play the audio, so read the message instead."))}
 function obLog(k,lv,id,r){return {k:k,lv:lv,id:id,a:r.a,ok:r.ok,idk:r.idk||undefined,t:r.t,g:(k!=="gram"&&!r.idk&&r.t<OBMIN)||undefined}}
 /* one text (reading or listening) at the level the staircase picks; 2 questions */
-function obPassage(sk,R,n0,tot,later,done){var lv=obPickPass(sk,R.cl,R.used);if(!lv)return done();R.used.push(sk+lv);
-  var P=OBBANK[sk][lv],res=[],qi=0;
+function obPassage(sk,R,n0,tot,later,done){var B=R.bank||OBBANK,pre=B===OBSHORT?"s":"",lv=obPickPass(sk,R.cl,R.used,B);if(!lv)return done();R.used.push(sk+lv);
+  var P=B[sk][lv],res=[],qi=0;
   (function ask(){if(qi>=P.q.length){R.cl=obStepPass(lv,res);return done()}
     var q=P.q[qi];obAsk({n:n0()+0,tot:tot(),label:sk==="read"?"📖 Reading":"🎧 Listening",extra:obExtra(sk,P),q:q[0],opts:q[1],hint:"Choose the best answer.",later:later,
-      done:function(r){var it=obLog(sk,lv,sk+"-"+lv+"-"+(qi+1),r);R.items.push(it);res.push(it);R.tm[sk]+=Math.min(300,r.t);qi++;ask()}})})()}
-function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,L0=(S.obTmp&&S.obTmp.know)==="ok"?"B1":"A2",
-    R={items:[],cl:L0,gl:L0,gs:0,used:[],gUsed:{},lisSkip:false,prod:["",""],tm:{read:0,lis:0,gap:0,prod:0},t0:Date.now(),L0:L0},plan=LONG?["read","lis","read","lis"]:["read","lis"],pi=0,gi=0;
+      done:function(r){var it=obLog(sk,lv,pre+sk+"-"+lv+"-"+(qi+1),r);R.items.push(it);res.push(it);R.tm[sk]+=Math.min(300,r.t);qi++;ask()}})})()}
+function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,SF=obSelfStart(S.obTmp&&S.obTmp.know),L0=SF.c,GU={};GU[SF.g]=SF.gi||0;
+    R={items:[],cl:L0,gl:SF.g,gs:0,used:[],gUsed:GU,bank:LONG?OBBANK:OBSHORT,lisSkip:false,prod:["",""],tm:{read:0,lis:0,gap:0,prod:0},t0:Date.now(),L0:L0},plan=LONG?["read","lis","read","lis"]:["read","lis"],pi=0,gi=0;
   function tot(){return plan.filter(function(s){return !(R.lisSkip&&s==="lis")}).length*2+NG+1}
   function nNow(){return R.items.length+1}
   function skipLis(){R.lisSkip=true;R.items=R.items.filter(function(x){return x.k!=="lis"});R.used=R.used.filter(function(u){return u.indexOf("lis")!==0});R.tm.lis=0;pi++;comp()}
@@ -22745,10 +22806,10 @@ function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,L0
       h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost",onclick:function(){fin("","")}},"Skip"),h("button",{type:"button",class:"btn obnext",onclick:next},"See my result →"))));setTimeout(function(){f1[0].focus()},50)}
   function result(){var w=obWrite(R.prod),o=obCalc(R.items,w,MN);
     obFinish(o.start,{v:2,short:LONG?undefined:1,comp:o.comp,gram:o.gram,prod:w.n?w.lv:"",me:R.prod,raw:[o.rd?o.rd.c:0,o.ls?o.ls.c:0,o.gr?o.gr.c:0,w.n],tm:R.tm,total:Math.round((Date.now()-R.t0)/1000),lisLater:R.lisSkip,
-      items:R.items,rd:o.rd,ls:o.ls,gr:o.gr,w:w,base:o.base,st:{cl:R.cl,used:R.used,L0:R.L0}})}
+      items:R.items,rd:o.rd,ls:o.ls,gr:o.gr,w:w,base:o.base,st:{cl:R.cl,used:R.used,L0:R.L0,g0:SF.g,gi:SF.gi}})}
   comp()}
 function obLisLater(){var O=S.ob,P=O&&O.pil;if(!P)return go("home");P.items=P.items||[];P.tm=P.tm||{};
-  var SHT=!!P.short,MN=SHT?1:2,st=P.st||{cl:P.comp||"B1",used:[]},R={items:[],cl:st.cl,used:(st.used||[]).filter(function(u){return u.indexOf("lis")!==0}),tm:{lis:0}},k=0,back=h("button",{type:"button",class:"link oblater",onclick:function(){go("home")}},"🔇 Not now");
+  var SHT=!!P.short,MN=SHT?1:2,st=P.st||{cl:P.comp||"B1",used:[]},R={items:[],cl:st.cl,used:(st.used||[]).filter(function(u){return u.indexOf("lis")!==0}),tm:{lis:0},bank:SHT?OBSHORT:OBBANK},k=0,back=h("button",{type:"button",class:"link oblater",onclick:function(){go("home")}},"🔇 Not now");
   function tot(){return SHT?2:4}function nNow(){return R.items.length+1}
   function next(){if(k>=(SHT?1:2)){P.items=P.items.filter(function(x){return x.k!=="lis"}).concat(R.items);P.tm.lis=R.tm.lis;P.ls=obSkill(P.items,"lis",MN);P.raw=P.raw||[0,0,0,0];P.raw[1]=P.ls.c;
       var ci=P.items.filter(function(i){return i.k!=="gram"});P.comp=obLvFrom(ci,0,MN)||obLvFrom(ci,1,MN)||P.comp;P.st={cl:R.cl,used:R.used,L0:st.L0};P.lisLater=false;
@@ -22765,7 +22826,7 @@ function obAdminDetail(P){if(!P||!P.items)return null;var ic={read:"📖",lis:"�
     W.n?h("p",null,h("b",null,"Writing "+W.lv+" · "+W.n+" words · "+W.pts+" pts · avg word "+W.len+" letters"),h("br"),
       "Linking: "+(W.link.join(", ")||"–"),h("br"),"Structures: "+(W.struct.join(", ")||"–"),h("br"),"Vocabulary: "+(W.lex.join(", ")||"–"),h("br"),"Errors: "+(W.err.join(" · ")||"none found")):h("p",null,"Writing: skipped"),
     h("small",null,"Time (teacher only): reading "+Math.round(T.read||0)+" s · listening "+Math.round(T.lis||0)+" s · grammar "+Math.round(T.gap||0)+" s · writing "+Math.round(T.prod||0)+" s"))}
-function obFinish(start,pil){var T=S.obTmp||{};S.ob={goal:T.goal||"conf",exam:T.exam||null,mins:T.mins||15,know:T.know||"none",start:start,pil:pil,d:Date.now()};
+function obFinish(start,pil){var T=S.obTmp||{};S.ob={goal:T.goal||"conf",exam:T.exam||null,mins:T.mins||15,know:T.know||"none",selfLv:T.selfLv||(T.goal==="zero"?"A1":undefined),start:start,pil:pil,d:Date.now()};
   if(T.goal==="zero"||T.know==="none")S.lang="pt";
   var g=obGoal();if(g){S.goals=[g[5]];S.gf=null}delete S.obTmp;save();
   if(pil)obResult();else go("home")}
@@ -22938,6 +22999,7 @@ setInterval(function(){if(!S||!S.name||window.NINTH)return;if(document.visibilit
   var ks=Object.keys(S.tlog);if(ks.length>120){ks.sort(function(a,b){return new Date(a)-new Date(b)});delete S.tlog[ks[0]]}S.seen=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(SB&&SBU&&!sbT){sbT=setTimeout(function(){sbT=null;sbPush()},300000)}},30000);
 (function(){var sp=sbPush;sbPush=function(){if(!SB||!SBU||sbBusy)return;S._t=S._t||Date.now();SB.from("progress").upsert({user_id:SBU.id,email:SBU.email||null,data:sbClean(S),updated_at:new Date().toISOString()}).then(function(r){if(r&&r.error&&/email/.test(r.error.message||""))sp();else if(r&&r.error)console.log("[sync] push",r.error.message)})}})();
+function obSelfTxt(o){if(!o)return "—";var x=obSelfOpt(o.know);if(x)return "“"+x[1]+"” ("+x[3]+")";return o.know==="some"?"“A little”":o.know==="ok"?"“I can get by”":o.selfLv||"—"}
 function adMin(s){return Math.round((s||0)/60)}
 function adDays(o,n){var t=0,now=new Date();for(var i=0;i<n;i++){var d=new Date(now);d.setDate(d.getDate()-i);t+=(o||{})[d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()]||0}return t}
 function adWhen(ts){if(!ts)return "—";var d=(Date.now()-new Date(ts).getTime())/864e5;return d<1/24?"now":d<1?Math.round(d*24)+" h ago":Math.round(d)+" d ago"}
@@ -22959,7 +23021,7 @@ function adminList(box,rows){var R=rows.map(function(r){var s=adSum(r.data);s.em
   q.addEventListener("input",draw);box.appendChild(q);box.appendChild(tb);draw()}
 function adminOne(s){var a=app();cur={k:"admin"};document.body.setAttribute("data-page","account");
   a.appendChild(h("p",null,h("button",{type:"button",class:"link",onclick:adminPage},"← All students")));
-  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"🛠️ "+(s.email||"")),h("h1",null,s.name),h("p",{class:"hint"},"Goal: "+(s.goal||"—")+" · Start: "+(s.start||"—")+" · XP "+s.xp+" · 🔥 "+s.streak+" · last seen "+adWhen(s.at))));
+  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"🛠️ "+(s.email||"")),h("h1",null,s.name),h("p",{class:"hint"},"Goal: "+(s.goal||"—")+" · Self-assessment: "+obSelfTxt(s.raw&&s.raw.data&&s.raw.data.ob)+" · Start: "+(s.start||"—")+" · XP "+s.xp+" · 🔥 "+s.streak+" · last seen "+adWhen(s.at))));
   var bars=h("div",{class:"adbars"}),now=new Date(),mx=1,vals=[];for(var i=13;i>=0;i--){var d=new Date(now);d.setDate(d.getDate()-i);var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),v=adMin(s.tlog[k]);vals.push([d,v]);mx=Math.max(mx,v)}
   vals.forEach(function(x){bars.appendChild(h("span",{title:x[0].toLocaleDateString()+": "+x[1]+" min"},h("i",{style:"height:"+Math.max(2,Math.round(x[1]/mx*60))+"px"}),h("small",null,String(x[0].getDate()))))});
   a.appendChild(h("section",{class:"card adcard"},h("h3",null,"⏱ Study time · last 14 days · total "+s.minsT+" min"),bars));
