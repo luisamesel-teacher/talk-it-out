@@ -25077,6 +25077,68 @@ function mhGram(m,ix){var G=GR[m.id],p=G&&G.pts[ix];if(!p){go("mod/"+m.id);retur
   w.appendChild(h("div",{class:"mh-nav"},h("button",{type:"button",class:"btn ghost",onclick:function(){go(back)}},"← Module"),
     ix<N-1?h("button",{type:"button",class:"btn",onclick:function(){go(back+"/g"+(ix+1))}},"Next point →"):null));
 }
+/* ---------- LESSON GAME (01/12, Luisa): EVERY lesson ends with ONE required Arcade game, chosen by the team as the game that best fixes THAT lesson's content,
+   so the students get to know all the games. LESSON_GAME[moduleId][lesson-1] = game key ("tubes:ed" = game + set). The games of ALSN_G use the lesson filter
+   (LSN1/LSN2/LSN3 + the lesson's practice questions); the others use the module's own bank. Full lesson: the 🕹️ Game time screen comes right before "Done!".
+   Short 15-min lesson: it is the "Games" part (the required game first; more games stay optional). The game counts after one finished round (win or lose):
+   hook = lsGamePlayed (touchStreak("game"), called by arcadeEnd and zap). Saved progress: the step is added just before the end, so old answers keep their place.
+   LG = the game being played from a lesson (memory only); #lgback returns to the lesson. Day-1 mini keeps its own game. ---------- */
+var LESSON_GAME={"a1-1":["tennis","hoops","zap"],"a1-2":["darts","zap","genius:time"],"a1-3":["cross","penalty","race"],"a1-4":["duel","cross","darts"],"a1-5":["tennis","race","hoops"],"a2-1":["tennis","penalty","bridgecar","tubes:ed"],"a2-2":["duel","genius:future","hoops"],"b1-2":["penalty","genius:modals","race"],"a2-3":["tennis","cross","pool"],"a2-4":["tubes:irregular","darts"],"a2-5":["sort","zap","genius","hoops"],"a2-6":["darts","penalty","doll","tennis"],"b1-1":["tubes:irregular","race","zap"],"b1-3":["duel","cross","hoops"],"b1-7":["penalty","tennis","darts"],"b1-4":["tubes:irregular","race","zap"],"b1-5":["penalty","genius","darts","cross"],"b1-6":["tennis","sort","bridgecar"],"b2-1":["commas","tennis","bridgecar"],"b2-2":["duel","penalty","darts","hoops"],"b2-3":["race","zap","cross"],"c1-1":["kwt","penalty","darts"],"c1-2":["duel","inv","race"],"c1-3":["sort","tennis","pool"],"c1-4":["lift","cross","hoops"],"c1-6":["race","zap","penalty","hoops"],"c1-5":["mock","duel"],"halloween":["tubes:irregular","movie"],"christmas":["genius:future","penalty"],"fifteen":["tennis","cross"],"transport":["genius:transport","race"],"doctor":["hoops","darts"],"eatout":["race","penalty"],"airport":["zap","cross"],"market":["duel","hoops"],"pharmacy":["tennis","darts"],"tr-hotel":["race","duel"],"tr-tickets":["penalty","hoops"],"tr-coffee":["darts","tennis"],"tr-help":["cross","race"],"safety":["duel","zap"],"money":["penalty","zap"],"tech":["hoops","darts"],"work":["tennis","race"],"planet":["cross","hoops"],"abroad":["tennis","penalty"],"sp-football":["penalty","duel"],"sp-volley":["hoops","penalty"],"sp-swim":["race","cross"],"sp-basket":["hoops","darts"],"sp-tennis":["tennis","hoops"],"sp-surf":["penalty","tennis"],"sp-f1":["race","zap"],"sp-mma":["duel","darts"],"renting":["cross","darts"],"bankreg":["tennis","race"],"health":["hoops","darts"],"flatmates":["penalty","zap"],"meetings":["duel","race"],"calls":["tennis","hoops"],"office":["penalty","race"],"persuade":["lift","duel"]},LG=null;
+LSPART.game=["Game time","Hora do jogo"];LSKIND.game=["Game time","Hora do jogo"];
+function lgFor(m){try{var b=m&&(m.base||m),n=(m&&m.ln)||1;if(!b||!b.id||b.rev||window.NINTH||window.ONLY_GAMES)return null;
+  var p=String((LESSON_GAME[b.id]||[])[n-1]||"").split(":"),k=p[0];
+  if(!k||!GAMES[k]||!hasGame(b,k)){k=["tennis","duel","penalty","hoops","race","zap","darts","cross"].filter(function(x){return GAMES[x]&&hasGame(b,x)})[0];p=[]}
+  return k?{k:k,mode:p[1]||null}:null}catch(e){return null}}
+function lgStepOf(st){for(var j=0;j<st.length;j++)if(st[j].k==="game")return j;return -1}
+(function(){
+  var st0=lsSteps;lsSteps=function(m){var st=st0.apply(this,arguments);try{var g=lgFor(m);if(g&&st.length&&st[st.length-1].k==="end"&&lgStepOf(st)<0)st.splice(st.length-1,0,{k:"game",n:"🕹️ Game time",game:g.k,mode:g.mode,g:"game"})}catch(e){console.error(e)}return st};
+  var bo=lsBlkOf;lsBlkOf=function(s){return s&&s.k==="game"?"games":bo.apply(this,arguments)};
+  var mg=lsMigrate;lsMigrate=function(r,st){return mg.call(this,r,(st||[]).filter(function(s){return s.k!=="game"}))};
+  var nd=lsNeed;lsNeed=function(j){var s=LS&&LS.steps[j];if(s&&s.k==="game")return !LS.done[j];return nd.apply(this,arguments)};
+  var sh=lsShow;lsShow=function(){var s=LS&&LS.steps[LS.i];if(!s||s.k!=="game")return sh.apply(this,arguments);
+    var m=LS.m;lsSave();LS.actStep=null;var a=app();a.classList.add("uxm");a.appendChild(lsTop());var b=h("div",{class:"lsn-body"});a.appendChild(b);lgStep(m,s,b);a.appendChild(lsFoot());window.scrollTo(0,0)};
+  var ft=lsFoot;lsFoot=function(){var el=ft.apply(this,arguments);try{var s=LS&&LS.steps[LS.i];if(s&&s.k==="game"&&!LS.done[LS.i]){var hn=el.querySelector(".lsn-foot .hint");if(hn)hn.textContent="Play one round to finish the lesson";
+      var bt=el.querySelector(".lsn-foot > .btn:not(.ghost)");if(bt)bt.replaceWith(h("span",null))}}catch(e){}return el};
+  var tp=lsTop;lsTop=function(){var el=tp.apply(this,arguments);try{var s=LS&&LS.steps[LS.i];if(s&&s.k==="game"){var gg=el.querySelector(".lsn-games");if(gg)gg.remove()}}catch(e){}return el};
+  var ar=arcade;arcade=function(m,k){var ui=ar.apply(this,arguments);try{if(LG&&m&&m.id===LG.id){var gb=document.querySelector("#app .gback");if(gb)gb.textContent="← Back to the lesson"}}catch(e){}return ui};
+  /* short lesson: the Games part = this lesson's game */
+  var ob=lsOpenBlock;lsOpenBlock=function(b,n,x){if(x==="games"){var base=b.base||b,mm=lsModN(base,n);if(mm&&lgFor(mm)){if(LS&&LS.sh&&lsK(LS.m)===lsK(mm)&&lgStepOf(LS.steps)>=0){lsJump("games");return}window.LSWANT="games";lessonN(base,n);return}}return ob.apply(this,arguments)};
+  var sb=lsbSub;lsbSub=function(SH,x){if(x==="games"){var j=lgStepOf(SH.steps||[]);if(j>=0){var k=SH.steps[j].game;return (GICONS[k]||"🎮")+" "+t(k)}}return sb.apply(this,arguments)};
+  /* the game counts for its lesson; outside a lesson only the lesson's own game completes the Games part */
+  var gp=lsGamePlayed;lsGamePlayed=function(id){var g=LG;
+    if(g){if(id===g.id&&cur&&cur.k===g.k){S.gplay=S.gplay||{};S.gplay[id]=today();g.done=true;var r=lsMem(g.K);r.done=r.done||{};r.done[g.j]=true;save();setTimeout(lgEndUI,0)}return}
+    try{var b=mod(id),n=b&&typeof INPUT2!=="undefined"&&INPUT2[id]?lsNextN(id):0,mm=n?lsModN(b,n):null,o=mm&&lgFor(mm);if(o&&cur&&cur.k&&cur.k!==o.k){S.gplay=S.gplay||{};S.gplay[id]=today();save();return}}catch(e){}
+    return gp.apply(this,arguments)};
+  /* the lesson's items while the lesson game is on */
+  var an=alsnN;alsnN=function(m){if(LG&&m&&m.id===LG.id&&!ALSN_OFF&&!m.games&&!m.fav){var mx=alsnMax(m.id);return LG.n<=mx?LG.n:0}return an.apply(this,arguments)};
+  /* go("lgback") (game back / quit / continue buttons) returns to the lesson; any other page change ends the lesson game */
+  var g0=go;go=function(hash){if(hash==="lgback"){if(LG)lgResume();else g0("home");return}return g0.apply(this,arguments)};
+  window.addEventListener("hashchange",function(){var k=location.hash.replace("#","").split("/")[0];if(k==="lgback"){if(LG)lgResume();else location.hash="home"}else LG=null});
+  var st=document.createElement("style");st.textContent=".lgcard{text-align:center;justify-items:center;gap:8px;max-width:560px;margin:0 auto}.lgcard .lsn-p{max-width:46ch;margin:0}.lgcard .d1gi{font-size:52px}.lgcard .hint{margin:0}.lgcard .rowend{justify-content:center;width:100%}.lgcard .rowend .btn{min-width:180px}.lgtag{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid var(--line);font-size:13px;font-weight:800}.lgdone{margin:4px 0 0;font-weight:800}";document.head.appendChild(st)})();
+function lgStep(m,s,b){var base=m.base||m,k=s.game,D=(typeof D1GTX!=="undefined"&&D1GTX[k])||[GICONS[k]||"🎮",t(k),window.gD?gD(base,k):t(k+"D"),""],dn=!!LS.done[LS.i],own=ALSN_G.indexOf(k)>=0,n=m.ln||1;
+  var pt=D[3]||((T.pt||{})[k+"D"])||"";
+  b.appendChild(h("section",{class:"lsn-card glow d1card lgcard"},
+    h("span",{class:"lsn-eyebrow"},dn?"✅ Game time · done":"🕹️ Game time"),h("div",{class:"d1gi","aria-hidden":"true"},D[0]),h("h2",{class:"lsn-h"},D[1]),h("p",{class:"lsn-p"},D[2]),
+    base.lv==="A1"&&pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+pt):null,
+    h("span",{class:"lgtag"},own?"📖 Sentences from Lesson "+n:"📚 Words from this module"),
+    h("p",{class:"hint"},dn?"Great! Play again if you like, or tap Next to finish.":"Finish one round (win or lose) to complete the lesson."),
+    h("div",{class:"rowend"},h("button",{type:"button",class:"btn"+(dn?" ghost":""),onclick:function(){lgPlay(m,s)}},dn?"↻ Play again":"▶ Play"))));
+}
+function lgPlay(m,s){var base=m.base||m,k=s.game,key=base.id+":"+k;
+  LG={K:lsK(m),id:base.id,n:m.ln||1,j:LS.i,k:k,sh:!!LS.sh,c0:LS.coins0,done:false,m:m};
+  if(s.mode){if(k==="tubes")S.tmode=s.mode;else if(k==="genius")S.gnmode=s.mode}
+  var played=(S.won&&S.won[key]!=null)||(S.best&&(S.best[key]!=null||S.best[key+":pts"]!=null))||((S.lv||{})[key]>1);if(played)GP.quick=key;save();
+  lsOut(function(){window.FROMA="lgback";GAMES[k](base)})}
+function lgEndUI(){if(!LG||!LG.done)return;var row=document.querySelector("#app .card.res .rowend");if(!row||row.querySelector(".lgcont"))return;
+  [].slice.call(row.children).forEach(function(x){if(/Arcade/.test(x.textContent)||x.textContent.trim()===t("back"))x.remove();else x.classList.add("ghost")});
+  row.appendChild(h("button",{type:"button",class:"btn lgcont",onclick:function(){go("lgback")}},LG.sh?"✓ Back to the lesson →":"🎉 Finish the lesson →"));
+  row.parentNode.insertBefore(h("p",{class:"lgdone"},"✅ Game time done!"),row)}
+function lgResume(){var g=LG;LG=null;window.FROMA=null;try{history.replaceState(null,"","#"+g.id)}catch(e){}
+  var r=lsMem(g.K),st=lsSteps(g.m),j=lgStepOf(st);if(j<0){lessonN(mod(g.id),g.n);return}
+  if(g.done){r.done=r.done||{};r.done[j]=true}
+  LS={m:g.m,steps:st,i:j,max:Math.max(r.max||0,j),ok:r.ok||0,tot:r.tot||0,coins0:g.c0,done:r.done||{},ans:r.ans||{}};LS.sh=g.sh;LS.pick=false;
+  cur={m:g.id,k:"lesson"};document.body.classList.add("lsn-on");try{bar()}catch(e){}
+  if(LS.done[j])lsGo(j+1);else lsShow()}
 </script>
 </body>
 </html>
