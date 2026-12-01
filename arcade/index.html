@@ -24231,8 +24231,8 @@ function cuPage(id){var w=cuAll().filter(function(x){return x.cu===id&&!x.doneAt
       [].forEach.call(opts.children,function(x){x.disabled=true;if(x.textContent===right)x.classList.add("ok")});if(!good)b.classList.add("no");fb.textContent=good?"✓ Correct!":"✗ The answer is “"+right+"”.";nx.hidden=false;nx.focus()};opts.appendChild(b)});
     card.appendChild(opts);card.appendChild(h("div",{class:"cu-bs end"},fb,nx))}
   function step3(){card.innerHTML="";card.appendChild(head);w.tasks[0].tries=(w.tasks[0].tries||0)+1;var pct=Math.round(ok/Q.length*100);w.tasks[0].last=pct;if(w.tasks[0].best==null||pct>w.tasks[0].best)w.tasks[0].best=pct;save();
-    card.appendChild(h("p",{class:"cu-q"},(pct>=75?"🎉 ":"")+ok+" of "+Q.length+" right."));card.appendChild(h("p",{class:"cu-sm"},"Did it click?"));
-    card.appendChild(h("div",{class:"cu-bs end"},h("button",{type:"button",class:"btn ghost",onclick:notYet},"I didn't quite get it"),h("button",{type:"button",class:"btn",onclick:gotIt},"Got it ✓")))}
+    card.appendChild(h("p",{class:"cu-q"},(pct>=75?"🎉 ":"")+ok+" of "+Q.length+" right."));card.appendChild(h("p",{class:"cu-sm"},pct<50?"Tricky one! Let's see it again later.":"Did it click?"));
+    card.appendChild(h("div",{class:"cu-bs end"},h("button",{type:"button",class:"btn"+(pct<50?"":" ghost"),onclick:notYet},"I didn't quite get it"),h("button",{type:"button",class:"btn"+(pct<50?" ghost":""),onclick:gotIt},"Got it ✓")))}
   function gotIt(){if(!w.doneAt){w.doneAt=Date.now();S.coins=(S.coins||0)+10}w.wait=null;w.snooze=null;cuFill();save();bar();lmToast("✓ Nice! +10 🪙");go("home")}
   function notYet(){w.wait=cuFin();w.waitD=today();w.snooze=null;save();card.innerHTML="";card.appendChild(head);
     card.appendChild(h("p",{class:"cu-q"},"No problem! 💪"));card.appendChild(h("p",{class:"cu-sm"},"This catch-up will come back after your next lesson. If you want to study it properly now, open the full "+I.m.lv+" module."));
