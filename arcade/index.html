@@ -24136,6 +24136,146 @@ function favLEnd(){try{if(!LS||window.NINTH)return;var pk=document.querySelector
   ".favl-rt{display:grid;min-width:0}.favl-rt b{font-size:15px}.favl-rt small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.favl-go{min-height:36px;padding:6px 14px;font-size:14px;margin:0}"+
   "@media(max-width:640px){.ci-grid,.ci-alist{grid-template-columns:minmax(0,1fr)}.favl-row{grid-template-columns:auto minmax(0,1fr) auto}.favl-row .favl-go{grid-column:2/3;justify-self:start}.favl-row .favl-mini{grid-row:1;grid-column:3}}";
   document.head.appendChild(st)})();
+/* ---------- LUISA-CATCHUP (01/12, Luisa: "aluno que entra no B1 pula o A2 e nunca viu present perfect de experiências, mas os jogos e revisões do B1 usam").
+   1) GAP CHECK at the start of DAY 2 (not in the level test): an optional card on Home, one grammar question (LSN1 item) per core module of the level BELOW
+      the start level (A2 start → A1 · B1 → A2 · B2 → B1 · C1 → B2; A1 start: none). "Not now" → tomorrow. Answered once: S.gap = {d, lv, res:{moduleId:ok}, q:[queued]}.
+   2) Each WRONG answer → an optional homework item (S.hw, w.cu = module id, one task {t:"cu"}): "🔁 Catch-up: <grammar point>", labelled "Based on your answers".
+      Complex points first (weight), max 3 active; the rest wait in S.gap.q and come in when one is done. Catch-ups don't count to the 4-homework limit or the streak.
+   3) A catch-up (#cu/<id>) = the rule (the GS slide content if the point has one, else the module guide's key rule) + 3–4 questions of that module (LSN1) →
+      "Got it ✓" (done, +10 coins) or "I didn't quite get it" (comes back after the next finished lesson; button to open the full module).
+   4) Every catch-up has "Do it later" (tomorrow). 5) Shown on Home (Meseland side column / under the day's card) and on the Homework page; never blocks the lesson. ---------- */
+/* module id → [gap question (LSN1 index), GR point index, grammar point, weight (3 = complex), practice questions (LSN1 indexes)] */
+var CU={"a1-1":[0,0,"Verb to be",1,[2,8,9,12]],"a1-2":[3,0,"Present simple: he / she / it",2,[1,2,10,13]],"a1-3":[0,0,"There is / there are",1,[1,2,3,13]],
+  "a1-4":[4,0,"Countable and uncountable nouns",1,[2,3,5,15]],"a1-5":[3,1,"Present simple or continuous?",2,[2,4,6,14]],
+  "a2-1":[8,1,"Past simple or past continuous?",2,[1,9,13,2]],"a2-2":[0,2,"Going to or will?",2,[1,2,3,6]],"b1-2":[2,1,"Mustn't or don't have to?",2,[3,12,15,0]],
+  "a2-3":[3,0,"Comparatives and superlatives",1,[0,2,4,10]],"a2-4":[0,0,"Present perfect for experiences",3,[1,2,5,8]],"a2-5":[2,0,"Relative pronouns: who, which, where",2,[0,1,5,8]],
+  "a2-6":[0,0,"Adjective order",1,[1,2,3,14]],
+  "b1-1":[3,0,"Present perfect with for / since",3,[0,1,4,6]],"b1-3":[1,1,"Second conditional",3,[2,7,10,15]],"b1-7":[1,0,"Predictions: will, might, may",2,[0,3,13,9]],
+  "b1-4":[0,0,"Passive voice",3,[1,2,8,9]],"b1-5":[0,0,"Verb + -ing or to + verb",2,[2,7,8,10]],"b1-6":[1,0,"Question tags",1,[0,2,3,15]],
+  "b2-1":[0,0,"Non-defining relative clauses",2,[1,4,8,14]],"b2-2":[0,0,"Third conditional",3,[1,2,5,13]],"b2-3":[0,0,"Have something done",3,[1,2,3]]};
+var CU_MAX=3,CU_LV=["A1","A2","B1","B2","C1"];
+function cuOn(){return !!(S.name&&S.ob&&!window.NINTH&&!window.ONLY_GAMES)}
+function cuInfo(id){var m=mod(id);if(!m)return null;var c=CU[id],L=(typeof LSN1!=="undefined"&&LSN1[id]&&LSN1[id].q)||[],G=GR[id],gp=c?c[1]:0,p=G&&G.pts?G.pts[gp]||G.pts[0]:null;
+  return {m:m,q:L[c?c[0]:0]||null,p:p,label:c?c[2]:(p?p.t:m.g),w:c?c[3]:1,prac:(c?c[4]:[1,2,3,4]).map(function(i){return L[i]}).filter(Boolean)}}
+function cuPrevLv(){var i=CU_LV.indexOf((S.ob&&S.ob.start)||"A1");return i>0?CU_LV[i-1]:null}
+function cuMods(){var lv=cuPrevLv();return lv?M.filter(function(m){return m.lv===lv&&!m.l2&&cuInfo(m.id)&&cuInfo(m.id).q}):[]}
+/* day 2 or later: the first lesson day is over */
+function cuDay2(){var D=S.d1;if(D&&(D.mini!=null||D.done!=null))return Math.min(D.mini==null?1e9:D.mini,D.done==null?1e9:D.done)<today();return !D&&obFirstDone()&&!(typeof d1On==="function"&&d1On())}
+function cuGapDue(){return cuOn()&&!S.gap&&cuMods().length>0&&cuDay2()&&(S.gapLater||0)<=today()}
+function cuFin(){var L=S.lsn||{};return Object.keys(L).filter(function(k){return L[k]&&L[k].fin}).length}
+function cuAll(){return hwList().filter(function(w){return w.cu})}
+function cuActive(){return cuAll().filter(function(w){return !w.doneAt}).sort(function(a,b){var A=cuInfo(a.cu),B=cuInfo(b.cu);return ((B&&B.w)||0)-((A&&A.w)||0)})}
+/* ready to show on Home: not done, not snoozed, and (after "I didn't quite get it") a lesson finished since */
+function cuReady(w){return !w.doneAt&&(!w.snooze||w.snooze<=today())&&(w.wait==null||cuFin()>w.wait||today()>=(w.waitD||0)+3)}
+function cuMake(id){var I=cuInfo(id);if(!I)return null;var w={id:"cu"+Date.now()+id,cu:id,created:Date.now(),due:Date.now()+14*864e5,from:"Based on your answers",
+  tasks:[{t:"cu",m:id,name:"🔁 Catch-up: "+I.label,best:null,last:null,tries:0}]};hwList().unshift(w);return w}
+/* fill the free places (max 3 active) from the queue, most complex first */
+function cuFill(){var G=S.gap;if(!G||!G.q)return;while(cuActive().length<CU_MAX&&G.q.length){var id=G.q.shift();if(!cuAll().some(function(w){return w.cu===id}))cuMake(id)}}
+function cuSaveGap(res){var wrong=Object.keys(res).filter(function(k){return !res[k]}).sort(function(a,b){return (cuInfo(b).w-cuInfo(a).w)||(M.indexOf(mod(a))-M.indexOf(mod(b)))});
+  S.gap={d:today(),lv:cuPrevLv(),res:res,q:wrong.slice()};cuFill();S.gapLater=null;save();return wrong}
+function cuRich(s){var out=[];String(s||"").split(/\*\*/).forEach(function(x,i){if(x)out.push(i%2?h("b",null,x):x)});return out}
+/* ---- the gap check card (inline, like the Quick review) ---- */
+function cuGapCard(){var ms=cuMods(),lv=cuPrevLv(),box=h("section",{class:"card cu-card cu-gap","aria-label":"Personalise your course"}),i=0,res={};
+  function intro(){box.innerHTML="";box.appendChild(h("div",{class:"cu-i"},h("span",{class:"cu-t"},h("b",null,"🎯 For a more personalised experience: "+ms.length+" quick questions"),
+      h("small",null,"One question about each "+lv+" topic · about 1 minute · optional")),
+    h("span",{class:"cu-bs"},h("button",{type:"button",class:"btn ghost cu-go",onclick:function(){i=0;res={};ask()}},"Start"),
+      h("button",{type:"button",class:"link cu-not",onclick:function(){S.gapLater=today()+1;save();box.remove()}},"Not now"))))}
+  function ask(){var m=ms[i],I=cuInfo(m.id),pp=I.q.split("|"),right=pp[1],fb=h("p",{class:"cu-fb","aria-live":"polite"}),opts=h("div",{class:"cu-o"});box.innerHTML="";
+    box.appendChild(h("div",{class:"cu-h"},h("small",null,"🎯 "+lv+" · question "+(i+1)+" of "+ms.length),h("button",{type:"button",class:"link",onclick:function(){S.gapLater=today()+1;save();box.remove()}},"✕ Later")));
+    box.appendChild(h("p",{class:"cu-q"},pp[0]));
+    shuffle(pp.slice(1)).forEach(function(o){var b=h("button",{type:"button",class:"opt"},o);b.onclick=function(){var ok=o===right;res[m.id]=ok;[].forEach.call(opts.children,function(x){x.disabled=true;if(x.textContent===right)x.classList.add("ok")});
+      if(!ok)b.classList.add("no");fb.textContent=ok?"✓ Right!":"✗ It's “"+right+"”.";setTimeout(function(){i++;if(i<ms.length)ask();else end()},ok?650:1300)};opts.appendChild(b)});
+    box.appendChild(opts);box.appendChild(fb);var f=opts.querySelector("button");if(f)f.focus()}
+  function end(){var wrong=cuSaveGap(res),n=ms.length-wrong.length;box.innerHTML="";
+    box.appendChild(h("p",{class:"cu-q"},"✓ "+n+" of "+ms.length+" right."));
+    if(wrong.length){box.appendChild(h("p",{class:"cu-sm"},"Based on your answers, we added "+Math.min(wrong.length,CU_MAX)+" short catch-up"+(Math.min(wrong.length,CU_MAX)>1?"s":"")+" (2–3 min) to your homework. They are optional."+(wrong.length>CU_MAX?" "+(wrong.length-CU_MAX)+" more will come when you finish these.":"")));
+      box.appendChild(h("ul",{class:"cu-ul"},cuActive().map(function(w){return h("li",null,w.tasks[0].name)})))}
+    else box.appendChild(h("p",{class:"cu-sm"},"Great! You know your "+lv+" grammar. Nothing to catch up on. 🎉"));
+    box.appendChild(h("div",{class:"cu-bs"},h("button",{type:"button",class:"btn",onclick:function(){route()}},"OK")))}
+  intro();return box}
+/* ---- catch-up rows (Home) ---- */
+function cuRow(w){var I=cuInfo(w.cu);if(!I)return null;var again=w.wait!=null;
+  return h("div",{class:"cu-row"},h("span",{class:"cu-t"},h("b",null,I.label),h("small",null,(again?"One more time · ":"")+I.m.lv+" · 2–3 min")),
+    h("span",{class:"cu-bs"},h("button",{type:"button",class:"btn ghost cu-go",onclick:function(){go("cu/"+w.cu)}},"Start"),
+      h("button",{type:"button",class:"link cu-not",onclick:function(ev){w.snooze=today()+1;save();var r=ev.currentTarget.closest(".cu-row"),bx=r&&r.closest(".cu-card");if(r)r.remove();if(bx&&!bx.querySelector(".cu-row"))bx.remove();lmToast("⏰ OK! It will be back tomorrow.")}},"Do it later")))}
+function cuBox(){if(!cuOn())return null;var gap=cuGapDue()?cuGapCard():null;cuFill();var R=cuActive().filter(cuReady).slice(0,CU_MAX);
+  if(gap)return gap;if(!R.length)return null;
+  var box=h("section",{class:"card cu-card","aria-label":"Catch-up homework"},h("p",{class:"cu-lab"},"🔁 Catch-up · based on your answers"));R.forEach(function(w){var r=cuRow(w);if(r)box.appendChild(r)});return box}
+function cuPlace(){try{var w=document.querySelector("#app .obtoday");if(!w||w.querySelector(".cu-card"))return;var box=cuBox();if(!box)return;
+  var mp=w.querySelector(".mes.lm"),obl=w.querySelector(".obl");
+  if(mp){box.className=box.className.replace(/\bcard /,"")+" cu-side";var v=mp.querySelector(".mes-view");mp.insertBefore(box,v||null)}
+  else if(obl&&!obl.hidden)obl.after(box);else{var ref=w.querySelector(".lm-list,.obshort,.lm-short");if(ref)ref.before(box);else w.appendChild(box)}}catch(e){console.error(e)}}
+/* ---- the catch-up page ---- */
+function cuRule(I){var m=I.m,box=h("div",{class:"cu-rule"}),D=I.p?gsFor(m,I.p):null;
+  if(D){var r=h("div",{class:"cu-gs"});r.innerHTML='<p class="cu-big">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+
+      D.ex.slice(0,2).map(function(e){return '<p class="cu-ex">'+e+'</p>'}).join('')+'<div class="gscmp"><div class="no'+(D.badLab?' soft':'')+'">'+(D.badLab||'✗')+' <s>'+D.bad[0]+'</s></div><div class="yes">'+(D.goodLab||'✓')+' '+D.bad[1]+'</div></div><p class="cu-tip">💡 '+D.tip+'</p>';box.appendChild(r);
+    if(D.pt&&m.lv!=="C1")box.appendChild(h("p",{class:"cu-pt",lang:"pt"},"🇧🇷 "+D.pt.replace(/<[^>]+>/g,"")));return box}
+  var p=I.p;if(!p){box.appendChild(h("p",{class:"cu-big"},m.g));return box}
+  box.appendChild(h("p",{class:"cu-big"},cuRich(p.use)));
+  if(p.form&&p.form.length)box.appendChild(h("ul",{class:"cu-form"},p.form.slice(0,4).map(function(r){return h("li",null,h("b",null,r[0]+": "),cuRich(r[1]))})));
+  if(p.bad&&p.bad.length>1)box.appendChild(h("div",{class:"gscmp"},h("div",{class:"no"},"✗ ",h("s",null,p.bad[0])),h("div",{class:"yes"},"✓ "+p.bad[1])));
+  if(p.warn&&p.warn[0])box.appendChild(h("p",{class:"cu-tip"},"💡 ",cuRich(p.warn[0])));
+  if(p.pt)box.appendChild(h("details",{class:"cu-ptd"},h("summary",null,"🇧🇷 Em português"),h("p",{lang:"pt"},p.pt)));
+  return box}
+function cuPage(id){var w=cuAll().filter(function(x){return x.cu===id&&!x.doneAt})[0]||cuAll().filter(function(x){return x.cu===id})[0],I=cuInfo(id);
+  if(!w||!I){go("home");return}var a=app();cur={k:"cu"};document.body.setAttribute("data-page","today");
+  var card=h("section",{class:"card cu-page"}),wrap=h("div",{class:"cu-wrap"},h("p",{class:"cu-top"},h("button",{type:"button",class:"link",onclick:function(){go("home")}},"← Home"),
+    w.doneAt?null:h("button",{type:"button",class:"link",onclick:function(){w.snooze=today()+1;save();lmToast("⏰ OK! It will be back tomorrow.");go("home")}},"⏰ Do it later")),card);
+  var head=h("div",{class:"cu-ph"},h("span",{class:"label"},"🔁 Catch-up · "+I.m.lv+" · "+I.m.t),h("h1",null,I.label),h("p",{class:"hint"},"Based on your answers · 2–3 min · optional"));
+  var Q=I.prac.slice(0,4),qi=0,ok=0;
+  function step1(){card.innerHTML="";card.appendChild(head);card.appendChild(h("p",{class:"cu-step"},"1 · The rule"));card.appendChild(cuRule(I));
+    card.appendChild(h("div",{class:"cu-bs end"},h("button",{type:"button",class:"btn",onclick:function(){qi=0;ok=0;step2()}},"Practise · "+Q.length+" questions →")));window.scrollTo(0,0)}
+  function step2(){var pp=Q[qi].split("|"),right=pp[1],fb=h("p",{class:"cu-fb","aria-live":"polite"}),opts=h("div",{class:"cu-o"}),nx=h("button",{type:"button",class:"btn",hidden:true,onclick:function(){qi++;if(qi<Q.length)step2();else step3()}},qi<Q.length-1?"Next →":"Finish");
+    card.innerHTML="";card.appendChild(head);card.appendChild(h("p",{class:"cu-step"},"2 · Practise · "+(qi+1)+" of "+Q.length));card.appendChild(h("p",{class:"cu-q"},pp[0]));
+    shuffle(pp.slice(1)).forEach(function(o){var b=h("button",{type:"button",class:"opt"},o);b.onclick=function(){var good=o===right;if(good)ok++;
+      [].forEach.call(opts.children,function(x){x.disabled=true;if(x.textContent===right)x.classList.add("ok")});if(!good)b.classList.add("no");fb.textContent=good?"✓ Correct!":"✗ The answer is “"+right+"”.";nx.hidden=false;nx.focus()};opts.appendChild(b)});
+    card.appendChild(opts);card.appendChild(h("div",{class:"cu-bs end"},fb,nx))}
+  function step3(){card.innerHTML="";card.appendChild(head);w.tasks[0].tries=(w.tasks[0].tries||0)+1;var pct=Math.round(ok/Q.length*100);w.tasks[0].last=pct;if(w.tasks[0].best==null||pct>w.tasks[0].best)w.tasks[0].best=pct;save();
+    card.appendChild(h("p",{class:"cu-q"},(pct>=75?"🎉 ":"")+ok+" of "+Q.length+" right."));card.appendChild(h("p",{class:"cu-sm"},"Did it click?"));
+    card.appendChild(h("div",{class:"cu-bs end"},h("button",{type:"button",class:"btn ghost",onclick:notYet},"I didn't quite get it"),h("button",{type:"button",class:"btn",onclick:gotIt},"Got it ✓")))}
+  function gotIt(){if(!w.doneAt){w.doneAt=Date.now();S.coins=(S.coins||0)+10}w.wait=null;w.snooze=null;cuFill();save();bar();lmToast("✓ Nice! +10 🪙");go("home")}
+  function notYet(){w.wait=cuFin();w.waitD=today();w.snooze=null;save();card.innerHTML="";card.appendChild(head);
+    card.appendChild(h("p",{class:"cu-q"},"No problem! 💪"));card.appendChild(h("p",{class:"cu-sm"},"This catch-up will come back after your next lesson. If you want to study it properly now, open the full "+I.m.lv+" module."));
+    card.appendChild(h("div",{class:"cu-bs end"},h("button",{type:"button",class:"btn ghost",onclick:function(){go(I.m.id)}},"📘 Open "+I.m.lv+" · "+I.m.t),h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Back to today")))}
+  step1();a.appendChild(wrap)}
+/* ---- wiring: Home, routes, Homework page, the homework limit ---- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  try{var st=document.createElement("style");st.id="cucss";st.textContent=
+    ".cu-card{display:grid;gap:8px;padding:10px 14px;margin:0 0 10px;border:2px dashed #4cc9f0;text-align:left;min-height:0}"+
+    ".cu-i,.cu-row{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.cu-row+.cu-row{border-top:1px solid var(--line);padding-top:8px}"+
+    ".cu-t{display:grid;gap:1px;flex:1 1 220px;min-width:0}.cu-t b{font-size:16px;line-height:1.3}.cu-t small{color:var(--muted);font-size:14px;line-height:1.3}"+
+    ".cu-bs{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}.cu-bs.end{justify-content:flex-end}.cu-bs .btn{min-height:44px}.cu-bs .link{min-height:44px;padding:0 4px}"+
+    ".cu-lab{margin:0;font-weight:800;font-size:14px;color:var(--muted)}.cu-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.cu-h .link{min-height:44px}"+
+    ".cu-q{margin:4px 0;font-size:18px;font-weight:700;line-height:1.4}.cu-sm{margin:0;font-size:16px;line-height:1.45}.cu-ul{margin:0;padding-left:20px;font-size:15px}"+
+    ".cu-o{display:grid;gap:6px}.cu-o .opt{min-height:46px}.cu-fb{margin:0;min-height:1.2em;font-weight:700;flex:1 1 auto}"+
+    ".wrap:has(#app>.cu-wrap) .navrow{display:none}.cu-row{flex-wrap:nowrap}.cu-row .cu-t{flex:1 1 auto}.cu-row .cu-bs{flex-direction:column;gap:0;flex:none}.cu-row .btn{min-height:40px;padding:6px 16px}.cu-row .link{min-height:32px;font-size:14px}.cu-rule .gsform>div{font-size:17px;line-height:1.35;text-align:center}.cu-rule .gsform .gsarr{font-size:20px}.cu-rule .gsform small{font-size:13px}"+
+    ".mes.lm>.cu-side{grid-column:2;grid-row:3;align-self:start;margin:0;background:#fff8e1;color:#2a1a0c;border:4px solid #2a1a0c;border-bottom-width:6px;border-radius:18px;padding:8px 12px;gap:6px}.cu-side .cu-t b{color:#2a1a0c;font-size:15px}.cu-side .cu-q{font-size:16px;margin:0}.cu-side .cu-sm{font-size:15px}"+
+    ".cu-side .cu-t small,.cu-side .cu-lab{color:#6b5333}.cu-side .link{color:#1d4ed8}.cu-side .cu-row+.cu-row{border-top-color:#d9c79f}.cu-side .cu-t{flex-basis:100%}"+
+    ".mes.lm>.cu-side .btn.cu-go,.mes.lm>.cu-side .btn.cu-go:hover{background:#fff;color:#2a1a0c;border:3px solid #2a1a0c;border-bottom-width:5px;box-shadow:none;text-shadow:none}.mes.lm>.cu-side .btn:not(.ghost){background:#ffd166;color:#2a1a0c;border:3px solid #2a1a0c;border-bottom-width:5px}"+
+    ".mes.lm>.cu-side .opt{background:#fff;color:#2a1a0c;border:2px solid #c9b48a;min-height:40px;padding:6px 12px;text-align:left;font-weight:700}.mes.lm>.cu-side .opt.ok{background:#d8f5e3;border-color:#2fb36b;color:#14532d}.mes.lm>.cu-side .opt.no{background:#ffe1dd;border-color:#ff877d;color:#7f1d1d}.mes.lm>.cu-side .opt:disabled{opacity:1}.mes.lm>.cu-side .cu-fb{font-size:15px}"+
+    "@media (min-width:900px){.mes.lm:has(>.cu-side)>.mes-view{grid-row:2/span 2}}"+
+    "@media (max-width:899px){.cu-side{order:0}}"+
+    ".cu-wrap{max-width:640px;margin:0 auto;padding:6px 0 24px}.cu-top{display:flex;justify-content:space-between;margin:0 0 6px}.cu-top .link{min-height:44px}"+
+    ".cu-page{display:grid;gap:10px;padding:16px 18px;text-align:left}.cu-ph h1{margin:2px 0;font-size:clamp(22px,3vw,28px)}.cu-ph .hint{margin:0}"+
+    ".cu-step{margin:4px 0 0;font-weight:800;color:#ffd166;font-size:15px}html.light .cu-step,body.light .cu-step,[data-theme=light] .cu-step{color:#7c4a00}"+
+    ".cu-rule{display:grid;gap:10px}.cu-big{margin:0;font-size:18px;line-height:1.5;font-weight:600}.cu-ex{margin:0;font-size:17px}.cu-tip{margin:0;font-size:16px}"+
+    ".cu-form{margin:0;padding-left:20px;display:grid;gap:4px;font-size:16px;line-height:1.45}.cu-pt{margin:0;font-size:14px;color:var(--muted)}.cu-ptd summary{cursor:pointer;font-size:14px;min-height:32px}.cu-ptd p{font-size:14px;margin:4px 0}"+
+    ".cu-rule .gscmp>div{padding:8px 12px;border-radius:12px;font-size:16px}.cu-rule .gsform>div{padding:8px 12px;border-radius:12px;border:2px solid var(--line);display:block}.cu-rule .gsform>.gsarr{border:0;padding:0}.cu-rule .gsform small{color:var(--muted)}"+
+    "@media(max-width:560px){.cu-q{font-size:17px}.cu-bs.end .btn{flex:1 1 auto}}";document.head.appendChild(st)}catch(e){}
+  var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);cuPlace();return r};
+  var le=lmExplore;lmExplore=function(){var r=le.apply(this,arguments);try{var w=document.querySelector("#app .obtoday"),mp=w&&w.querySelector(".mes.lm");if(mp&&!mp.querySelector(".cu-card")){cuFill();var R=cuActive().filter(cuReady).slice(0,CU_MAX);
+    if(R.length){var box=h("section",{class:"cu-card cu-side","aria-label":"Catch-up homework"},h("p",{class:"cu-lab"},"🔁 Catch-up · based on your answers"));R.forEach(function(x){var rw=cuRow(x);if(rw)box.appendChild(rw)});mp.insertBefore(box,mp.querySelector(".mes-view"))}}}catch(e){console.error(e)}return r};
+  var rt=route;route=function(){var kp=location.hash.replace("#","").split("/");if(kp[0]==="cu"&&cuOn()){cur=null;bar();document.body.setAttribute("data-tone","");cuPage(kp[1]);return}return rt.apply(this,arguments)};
+  var hs=hwStart;hwStart=function(w,ti){if(w&&w.cu){go("cu/"+w.cu);return}return hs.apply(this,arguments)};
+  var hc=hwCard;hwCard=function(w,showDone){if(!w||!w.cu)return hc.apply(this,arguments);var I=cuInfo(w.cu),tk=w.tasks[0],box=h("section",{class:"card gpt cu-hw"});
+    box.appendChild(h("span",{class:"label"},w.doneAt?"✅ Done":"Based on your answers · optional"));
+    var st=w.doneAt?"Got it ✓"+(tk.best!=null?" · "+tk.best+"%":""):w.snooze&&w.snooze>today()?"⏰ Back tomorrow":w.wait!=null&&!cuReady(w)?"Comes back after your next lesson":"From your mistakes · 2–3 min";
+    box.appendChild(h("div",{class:"rowend",style:"justify-content:space-between;flex-wrap:wrap;align-items:center"},h("p",{style:"margin:6px 0"},h("b",null,tk.name),h("br"),h("small",{class:"hint"},(I?I.m.lv+" · "+I.m.t+" · ":"")+st)),
+      h("span",null,w.doneAt?null:h("button",{class:"link",style:"min-height:44px;margin-right:8px",onclick:function(){w.snooze=today()+1;save();homeworkPage()}},"Do it later"),h("button",{class:"btn"+(w.doneAt?" ghost":""),onclick:function(){go("cu/"+w.cu)}},w.doneAt?"↻ Review":"Start"))));
+    return box};
+  var el=endLesson;endLesson=function(){var keep=S.hw,r;S.hw=hwList().filter(function(w){return !w.cu});var cuW=keep?keep.filter(function(w){return w.cu}):[];
+    try{r=el.apply(this,arguments)}finally{S.hw=(S.hw||[]).concat(cuW).sort(function(a,b){return (b.created||0)-(a.created||0)});save()}return r};
+})();
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);
 else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
 /* UX-14 (01/12): criar conta — aviso perto do botão, ver senha, regra das 8 letras visível e tela "Check your e-mail" depois do cadastro. Colar no fim do <script>, depois do bloco do acctPage/LOGIN GATE. */
