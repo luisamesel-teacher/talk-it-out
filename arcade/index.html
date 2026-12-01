@@ -23268,10 +23268,13 @@ function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" ari
   return s+'</svg>'}
 function gsTlV(D){return '<div class="gsv" role="img" aria-label="'+(D.tl.aria||'Timeline: what really happened and the imagined past')+'">'+D.vrows.map(function(r){return '<div class="gsvr '+r.k+'"><span class="gsvt">'+r.t+'</span><span class="gsvd"></span><div><p>'+r.tx+'</p>'+(r.im?'<p class="gsvim">'+r.im+'</p>':'')+'</div></div>'}).join('')+'<div class="gsvr now"><span class="gsvt">NOW</span><span class="gsvd"></span><div>'+(D.vnow?'<p>'+D.vnow+'</p>':'')+'</div></div></div>'}
 var GSLEG='<div class="gsleg"><span><i class="gsdot"></i>What really happened</span><span><i class="gsdot im"></i>The imagined past (it did not happen)</span></div>';
+/* 01/12: a deck's rule slide can show one card per use (same format as the catch-up CUV: {n,v:{t|s|two|sc|m|ic},u,e,alt}) */
+function gsUsesHtml(L){var box=h("div",{class:"cu-uses gs-uses cu-page"}),n=0;L.forEach(function(x){if(!x.alt)n++;var ex=h("p",{class:"cu-uex"});ex.innerHTML=cuMk(x.e||"");
+  box.appendChild(h("div",{class:"cu-use"+(x.alt?" alt":"")},h("p",{class:"cu-un"},x.alt?h("span",{class:"cu-num alt"},"↔"):h("span",{class:"cu-num"},String(n)),x.n),cuVisEl(x.v||{}),h("p",{class:"cu-uu"},x.u||""),ex))});return box.outerHTML}
 function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width:600px)").matches,j=LS.i,
   N=["Story","Rule","Mistake","Check"],
   S1='<span class="gsttl">1 · The story</span><p class="gsbig">'+D.story+'</p>'+(D.tl?(narrow&&D.vrows?gsTlV(D):gsTlH(D.tl))+(D.leg||GSLEG):(D.vis||"")),
-  S2='<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+D.ex.map(function(e){return '<p class="gsbig gsex">'+e+'</p>'}).join('')+(D.pt&&m.lv!=="C1"?'<p class="gspt" lang="pt">🇧🇷 '+D.pt+'</p>':''),
+  S2=D.uses?'<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p>'+gsUsesHtml(D.uses)+(D.pt&&m.lv!=="C1"?'<p class="gspt" lang="pt">🇧🇷 '+D.pt+'</p>':''):'<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+D.ex.map(function(e){return '<p class="gsbig gsex">'+e+'</p>'}).join('')+(D.pt&&m.lv!=="C1"?'<p class="gspt" lang="pt">🇧🇷 '+D.pt+'</p>':''),
   S3='<span class="gsttl">3 · The mistake</span><div class="gscmp"><div class="no'+(D.badLab?' soft':'')+'">'+(D.badLab||'✗')+' <s>'+D.bad[0]+'</s></div><div class="yes">'+(D.goodLab||'✓')+' '+D.bad[1]+'</div></div><p class="gsbig">'+D.tip+'</p>',
   S4='<span class="gsttl">4 · Check</span><div class="gsq"></div>';
   var deck=h("div",{class:"gsdeck",tabindex:"0","aria-roledescription":"carousel","aria-label":"Grammar · "+s.p.t});
