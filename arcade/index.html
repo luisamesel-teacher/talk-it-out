@@ -379,6 +379,7 @@ body[data-page="account"] #app,body[data-page="welcome"] #app{color:#17213b}
 .vilbanner .vb-tx b{font:900 17px var(--label,inherit);letter-spacing:.08em;color:#7a4a22}.vilbanner .vb-tx span{font-size:14px}
 .vilbanner .ab-go{font-weight:900;background:#ffd166;color:#12152e;border-radius:999px;padding:6px 14px;border:2px solid #12152e;border-bottom-width:3px;white-space:nowrap;font-size:13px}
 @media(min-width:601px){.gsslide .gs-uses{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1.4cqh 1.4cqw}.gsslide .gs-uses .cu-use{padding:1.2cqh 1.2cqw;gap:.6cqh}.gsslide .gs-uses .cu-un{font-size:clamp(13px,3.4cqh,18px)}.gsslide .gs-uses .cu-uu{font-size:clamp(12px,3cqh,16px)}.gsslide .gs-uses .cu-uex{font-size:clamp(13px,3.3cqh,18px)}.gsslide .gs-uses .cu-tl{max-height:16cqh}}
+.gsptw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gsptc{background:var(--gsbox);border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;color:var(--ink);font-size:clamp(13px,2.8cqh,16px)}.gsptc b{color:var(--gsy)}.gsptf{font-size:18px}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -24781,6 +24782,7 @@ GSL["b2-3"]["Polite indirect requests: Could you let me know whether…?"]={
       ["Would you mind ___ it before I send it?",["checking","to check","check"]],
       ["Helen says: don't write “I want”. What should you write?",["I was wondering if…","I would like that you…","I am wanting to know…"]]]};
 
+function gsPtHtml(t){var P=String(t).split(/\s+·\s+/);if(P.length<2)return '<p class="gspt" lang="pt">🇧🇷 '+t+'</p>';return '<div class="gspt gsptw" lang="pt"><span class="gsptf">🇧🇷</span>'+P.map(function(x){var i=x.indexOf(" = ");return '<span class="gsptc">'+(i>0?"<b>"+x.slice(0,i)+"</b> = "+x.slice(i+3):x)+"</span>"}).join("")+"</div>"}
 function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
 function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" aria-label="'+(T.aria||'Timeline: what really happened and the imagined past')+'">',y=160;
   s+='<line x1="24" y1="'+y+'" x2="600" y2="'+y+'" class="gsax" stroke-width="3"/><path d="M612 '+y+'l-14-7v14z" class="gsaxf"/>';
@@ -24800,7 +24802,7 @@ function gsUsesHtml(L){var box=h("div",{class:"cu-uses gs-uses cu-page"}),n=0;L.
 function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width:600px)").matches,j=LS.i,
   N=["Story","Rule","Mistake","Check"],
   S1='<span class="gsttl">1 · The story</span><p class="gsbig">'+D.story+'</p>'+(D.tl?(narrow&&D.vrows?gsTlV(D):gsTlH(D.tl))+(D.leg||GSLEG):(D.vis||"")),
-  S2=D.uses?'<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p>'+gsUsesHtml(D.uses)+(D.pt&&m.lv!=="C1"?'<p class="gspt" lang="pt">🇧🇷 '+D.pt+'</p>':''):'<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+D.ex.map(function(e){return '<p class="gsbig gsex">'+e+'</p>'}).join('')+(D.pt&&m.lv!=="C1"?'<p class="gspt" lang="pt">🇧🇷 '+D.pt+'</p>':''),
+  S2=D.uses?'<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p>'+gsUsesHtml(D.uses)+(D.pt&&m.lv!=="C1"?gsPtHtml(D.pt):''):'<span class="gsttl">2 · The rule</span><p class="gsbig">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+D.ex.map(function(e){return '<p class="gsbig gsex">'+e+'</p>'}).join('')+(D.pt&&m.lv!=="C1"?gsPtHtml(D.pt):''),
   S3='<span class="gsttl">3 · The mistake</span><div class="gscmp"><div class="no'+(D.badLab?' soft':'')+'">'+(D.badLab||'✗')+' <s>'+D.bad[0]+'</s></div><div class="yes">'+(D.goodLab||'✓')+' '+D.bad[1]+'</div></div><p class="gsbig">'+D.tip+'</p>',
   S4='<span class="gsttl">4 · Check</span><div class="gsq"></div>';
   var deck=h("div",{class:"gsdeck",tabindex:"0","aria-roledescription":"carousel","aria-label":"Grammar · "+s.p.t});
