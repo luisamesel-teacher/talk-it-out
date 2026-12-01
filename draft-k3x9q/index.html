@@ -23530,6 +23530,391 @@ GSL["a1-5"]["Object pronouns: me, him, her, them"]={
       ["Ana's brother is at home. Tell ___ I say hi.",["him","he","his"]],
       ["My friends are here. I'm talking to ___.",["them","they","their"]]]};
 
+/* GSL-B1 */
+/* b1-1 · Life changes */
+GSL["b1-1"]=GSL["b1-1"]||{};
+if(GSL["b1-1"]["For / since + present perfect or past simple?"])GSL["b1-1"]["For / since + present perfect or past simple?"].uses=[
+  {n:"Still true → present perfect",v:{t:{sp:[[90,230,"still true","y"]],d:[[90,"start","o",72]]}},u:"for + a period · since + the start.",e:"I[’ve had] this phone **for** three years."},
+  {alt:1,n:"Finished → past simple",v:{t:{sp:[[40,150,"three years","g"]],tx:[[195,30,"over","cu-tm"]]}},u:"It’s over, or you say when: past simple.",e:"I [worked] at a bank for three years. (Not now.)"}];
+GSL["b1-1"]["Present perfect continuous: How long have you been…?"]={
+  story:'Grandma <b class="gsr">started</b> an online English course in June. “I<b class="gsy">\'ve been learning</b> English <b class="gsy">for</b> six months. And I<b class="gsy">\'ve been listening</b> to the same Beatles song <b class="gsy">since</b> breakfast!”',
+  tl:{aria:"Timeline: two activities that started in the past and are still going on now",
+      real:[{x:140,t:"June",lab:"started",rest:" a course",sub:"online English"},{x:420,t:"8 a.m.",lab:"put on",rest:" a song",sub:"after breakfast"}],
+      spans:[{x1:140,x2:575,y:118,w:7},{x1:420,x2:575,y:130,w:7}],ghost:[],
+      boxes:[{x1:8,x2:290,to:140,l:['I<tspan class="gsy">\'ve been learning</tspan>','for six months.']},{x1:306,x2:634,to:420,l:['I<tspan class="gsy">\'ve been listening</tspan>','since breakfast.']}],
+      arrow:null,now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>It started</span><span><i class="gsdot" style="background:var(--gsy);border-radius:3px;width:24px;height:7px;vertical-align:2px"></i>Still going on now → have / has been + -ing</span></div>',
+  vrows:[{t:"June",k:"real",tx:'Grandma <b class="gsr">started</b> an English course.',im:'She<b class="gsy">\'s been learning</b> English for six months.'},{t:"8 a.m.",k:"real",tx:'She <b class="gsr">put on</b> a Beatles song.',im:'She<b class="gsy">\'s been listening</b> to it since breakfast.'}],
+  vnow:'She\'s still learning, and still listening!',
+  rule:"An activity started in the past and is still going on: have / has been + -ing.",
+  uses:[{n:"Still going on",v:{t:{sp:[[80,230,"been saving","y"]],d:[[80,"January","o",72]]}},u:"Started in the past, not finished. Often with for, since, How long.",e:"I[’ve been saving] money since January."},
+    {alt:1,n:"know, like → no -ing",v:{two:[["✗","I’ve been knowing her",0],["✓","I**’ve known** her",1]]},u:"States (know, like, have) take the present perfect simple.",e:"We[’ve had] this car for ten years."}],
+  form:['I<b class="gsy">\'ve been learning</b> English.','+ have / has been + -ing','How long <b class="gsy">have</b> you <b class="gsy">been waiting</b>?','? How long + have + been + -ing'],
+  ex:['It<b class="gsy">\'s been raining</b> since this morning.','He<b class="gsy">\'s been working</b> as a chef for two years.'],
+  pt:"Estudo inglês há seis meses = I've been studying English for six months",
+  bad:["I'm studying English for six months.",'I<b class="gsy">\'ve been studying</b> English for six months.'],
+  tip:'for / since / How long + still going → <b class="gsy">have been + -ing</b>',
+  qs:[["Grandma ___ English online for six months.",["has been learning","is learning","have been learning"]],
+      ["How long have you ___ waiting?",["been","be","being"]],
+      ["Is Grandma still listening to the Beatles song?",["Yes, since breakfast.","No, she stopped at breakfast.","No, she listened to it yesterday."]]]};
+GSL["b1-1"]["Used to"]={
+  story:'Daniel <b class="gsr">is</b> a chef now. But at school he <b class="gsy">used to burn</b> everything, even toast! He <b class="gsy">didn\'t use to cook</b> at all. Then he <b class="gsr">took</b> a course and <b class="gsr">fell</b> in love with it.',
+  tl:{aria:"Timeline: an old habit at school that is over, then a cooking course, and cooking every day now",
+      real:[{x:450,t:"2024",lab:"took",rest:" a course",sub:"became a chef"}],
+      spans:[{x1:50,x2:250}],ghost:[],
+      boxes:[{x1:8,x2:300,to:150,l:['He <tspan class="gsy">used to burn</tspan>','everything!']},{x1:330,x2:632,to:575,l:['Now he <tspan class="gsr">cooks</tspan>','every day.']}],
+      arrow:null,now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>What happened</span><span><i class="gsdot" style="background:var(--gsy);border-radius:3px;width:24px;height:7px;vertical-align:2px"></i>An old habit, over now: used to</span></div>',
+  vrows:[{t:"school",k:"real",tx:'He <b class="gsy">used to burn</b> everything.',im:'He <b class="gsy">didn\'t use to cook</b> at all.'},{t:"2024",k:"real",tx:'He <b class="gsr">took</b> a course and <b class="gsr">became</b> a chef.'}],
+  vnow:'He <b class="gsr">cooks</b> every day.',
+  rule:"used to + verb: a past habit or state that is not true now.",
+  uses:[{n:"An old habit",v:{t:{r:[[30,150,5]],tx:[[90,28,"again and again","cu-ty"],[262,30,"✗ now","cu-tm"]],now:230}},u:"You did it again and again. You don’t do it now.",e:"I [used to skip] classes. Now I give them!"},
+    {alt:1,n:"− and ? → use to",v:{two:[["+","I **used** to…",0],["− ?","didn’t **use** to · Did you **use** to…?",1]]},u:"After did and didn’t, no -d.",e:"[Did] you [use to work], Grandma?"}],
+  form:['I <b class="gsy">used to</b> + verb','+ a habit, over now','I <b class="gsy">didn\'t use to</b> + verb','− and ?: did + use to'],
+  ex:['You <b class="gsy">used to hate</b> sport at school!','I <b class="gsy">didn\'t use to like</b> vegetables.'],
+  pt:"Eu costumava / eu fazia = I used to · Ele não cozinhava = He didn't use to cook",
+  bad:["I use to play tennis when I was young.",'I <b class="gsy">used to</b> play tennis when I was young.'],
+  tip:'Old habit → <b class="gsy">used to</b> + verb · now → present simple',
+  qs:[["At school, Daniel ___ burn everything, even toast!",["used to","use to","was used to"]],
+      ["___ you use to play the guitar at school?",["Did","Were","Used"]],
+      ["Daniel: “I didn't use to cook at all.” What's true now?",["He cooks.","He still doesn't cook.","He cooked every day at school."]]]};
+
+/* b1-3 · What if… */
+GSL["b1-3"]=GSL["b1-3"]||{};
+GSL["b1-3"]["First conditional"]={
+  story:'You <b class="gsr">have</b> a job offer in Dublin, but you <b class="gsr">haven\'t decided</b> yet. “<b class="gsy">If</b> I <b class="gsy">accept</b> it, I<b class="gsy">\'ll have to</b> move next month. <b class="gsy">If</b> I <b class="gsy">go</b>, my brother <b class="gsy">will stay</b> in my flat.”',
+  vis:'<div class="gsvis" role="img" aria-label="Now: a job offer, yes or no. If I accept it, I will move next month.">'+
+    '<span style="color:var(--muted)">now</span><b class="gsr">📩</b><span>A job offer. Yes or no?</span>'+
+    '<span style="color:var(--muted)">if…</span><b class="gsy">✓</b><span><b class="gsy">If</b> I <b class="gsy">accept</b> it,</span>'+
+    '<span style="color:var(--muted)">next month</span><b class="gsy">→</b><span>I<b class="gsy">\'ll move</b> to Dublin.</span></div>',
+  rule:"A real possibility in the future: if + present, will + verb.",
+  uses:[{n:"A real possibility",v:{t:{now:60,im:[[160,"if…"],[255,"result"]],a:[[170,245]]}},u:"It can really happen. if + present, will + verb.",e:"If it [rains] tomorrow, we[’ll stay] at home."},
+    {alt:1,n:"No will after if",v:{two:[["✗","If I will go…",0],["✓","If I **go**…",1]]},u:"The if part takes the present, even for the future.",e:"If you [call] me, I[’ll pick] you up."}],
+  form:['<b class="gsy">If</b> + present','the possible situation','<b class="gsy">will</b> + verb','the result'],
+  ex:['She<b class="gsy">\'ll be</b> angry <b class="gsy">if</b> you <b class="gsy">don\'t tell</b> her.','<b class="gsy">If</b> the company <b class="gsy">pays</b>, I<b class="gsy">\'ll stay</b> in a hotel.'],
+  pt:"Se eu aceitar = If I accept (nunca If I will accept)",
+  bad:["If I will see her, I'll tell her.",'If I <b class="gsy">see</b> her, I\'ll tell her.'],
+  tip:'<b class="gsy">if</b> + present · result → <b class="gsy">will</b>',
+  qs:[["If I ___ the job, I'll have to move next month.",["accept","will accept","accepted"]],
+      ["If my brother ___ in my flat, he'll look after it.",["stays","will stay","stayed"]],
+      ["“If I go, my brother will stay in my flat.” Has the speaker decided?",["No, not yet.","Yes, he's going.","Yes, he's staying."]]]};
+GSL["b1-3"]["Second conditional"]={
+  story:'Your English is good, but you <b class="gsr">feel</b> nervous about meetings in Dublin. “<b class="gsy">If</b> I <b class="gsy">spoke</b> better, I <b class="gsy">wouldn\'t be</b> so nervous.” Your friend <b class="gsr">laughs</b>: “<b class="gsy">If I were</b> you, I<b class="gsy">\'d take</b> a course there.”',
+  tl:{aria:"Timeline: the real job offer, and an imagined present that is not true",
+      real:[{x:140,t:"Monday",lab:"got",rest:" an offer",sub:"real"}],
+      ghost:[{x:575,t:""}],
+      boxes:[{x1:290,x2:636,to:575,l:['<tspan class="gsy">If</tspan> I <tspan class="gsy">spoke</tspan> better,','I <tspan class="gsy">wouldn\'t be</tspan> nervous.']}],
+      arrow:null,now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>Real</span><span><i class="gsdot im"></i>Imagined: not true now</span></div>',
+  vrows:[{t:"Monday",k:"real",tx:'You <b class="gsr">got</b> a job offer in Dublin.'},{t:"💭",k:"ghost",tx:'<i>imagined, not real</i>',im:'<b class="gsy">If</b> I <b class="gsy">spoke</b> better, I <b class="gsy">wouldn\'t be</b> nervous.'}],
+  vnow:'Real: you <b class="gsr">feel</b> nervous about meetings.',
+  rule:"Imagine a different present or an unlikely future: if + past, would + verb.",
+  uses:[{n:"Imaginary now",v:{t:{now:150,im:[[150,"a car"]],tx:[[62,40,"real: no car","cu-tr"]]}},u:"It isn’t true now. You imagine it.",e:"If I [had] a car, it [would take] twenty minutes."},
+    {n:"Advice",v:{s:[["🧑 you","n"],["🙋 me","k"]],ar:1,note:"I put myself in your place"},u:"If I were you, I’d… = my advice.",e:"If I [were] you, I[’d try] a bike first."}],
+  form:['<b class="gsy">If</b> + past simple','the imagined situation','<b class="gsy">would</b> + verb','the imagined result'],
+  ex:['<b class="gsy">If</b> I <b class="gsy">won</b> the lottery, I<b class="gsy">\'d travel</b> around the world.','What <b class="gsy">would</b> you <b class="gsy">do</b> if you <b class="gsy">lost</b> your phone?'],
+  pt:"Se eu falasse = If I spoke · eu ficaria = I would be",
+  bad:["If I would have time, I would help you.",'If I <b class="gsy">had</b> time, I would help you.'],
+  tip:'<b class="gsy">if</b> + past · result → <b class="gsy">would</b> · never would after if',
+  qs:[["If I ___ better, I wouldn't be so nervous.",["spoke","would speak","speak"]],
+      ["If I were you, I ___ a course there.",["'d take","will take","took"]],
+      ["“If I spoke better, I wouldn't be nervous.” Is the speaker nervous?",["Yes, a bit.","No, not at all.","No, he speaks very well."]]]};
+GSL["b1-3"]["Zero conditional and time words: when, as soon as, until, in case"]={
+  story:'You and Max <b class="gsr">are planning</b> a camping trip. “<b class="gsy">When</b> you <b class="gsy">cook</b> outside, everything <b class="gsy">tastes</b> better! We<b class="gsr">\'ll leave</b> <b class="gsy">as soon as</b> I <b class="gsy">finish</b> work. And let\'s <b class="gsr">take</b> the big tent <b class="gsy">in case</b> it <b class="gsy">rains</b>.”',
+  vis:'<div class="gsvis" role="img" aria-label="Always: when you cook outside, everything tastes better. Friday: as soon as I finish work. Just in case: in case it rains.">'+
+    '<span style="color:var(--muted)">always</span><b class="gsy">🍳</b><span><b class="gsy">When</b> you <b class="gsy">cook</b> outside, it <b class="gsy">tastes</b> better.</span>'+
+    '<span style="color:var(--muted)">Friday</span><b class="gsy">⏱</b><span><b class="gsy">as soon as</b> I <b class="gsy">finish</b> work</span>'+
+    '<span style="color:var(--muted)">just in case</span><b class="gsy">☔</b><span><b class="gsy">in case</b> it <b class="gsy">rains</b></span></div>',
+  rule:"After if, when, as soon as, until and in case, use the present, even for the future.",
+  uses:[{n:"Always true",v:{t:{now:0,r:[[30,270,6]],tx:[[150,26,"every time","cu-ty"]]}},u:"if / when + present, present: it happens every time.",e:"If you [mix] blue and yellow, you [get] green."},
+    {n:"Time words + present",v:{t:{now:60,d:[[150,"come back","i"],[245,"leave","i"]],a:[[160,237]]}},u:"when, as soon as, until, in case: present, not will.",e:"Wait here until I [come] back."}],
+  form:['<b class="gsy">When</b> you <b class="gsy">heat</b> ice, it <b class="gsy">melts</b>.','always true: present + present','I\'ll call you <b class="gsy">as soon as</b> I <b class="gsy">arrive</b>.','future: time word + present'],
+  ex:['Take some water <b class="gsy">in case</b> you <b class="gsy">get</b> thirsty.','We\'ll wait <b class="gsy">until</b> the rain <b class="gsy">stops</b>.'],
+  pt:"Quando eu chegar = When I arrive · caso chova = in case it rains",
+  bad:["I'll call you as soon as I will arrive.",'I\'ll call you as soon as I <b class="gsy">arrive</b>.'],
+  tip:'<b class="gsy">when · as soon as · until · in case</b> + present, never will',
+  qs:[["We'll leave as soon as I ___ work on Friday.",["finish","will finish","finished"]],
+      ["Take the big tent ___ it rains.",["in case","if case","in cases"]],
+      ["“When you cook outside, everything tastes better.” This is…",["true every time.","only true on Friday.","an imaginary situation."]]]};
+
+/* b1-4 · News & stories */
+GSL["b1-4"]=GSL["b1-4"]||{};
+GSL["b1-4"]["Passive voice"]={
+  story:'A boy <b class="gsr">bought</b> a metal detector. A week later, a 2,000-year-old coin <b class="gsy">was found</b> in a field near Bristol. It <b class="gsy">was taken</b> to a museum, and the story <b class="gsy">was published</b> by the BBC.',
+  vis:'<div class="gsvis" role="img" aria-label="Active: a boy found a coin. Passive: a coin was found by a boy.">'+
+    '<span style="color:var(--muted)">active</span><b class="gsr">👦</b><span>A boy <b class="gsr">found</b> a coin.</span>'+
+    '<span style="color:var(--muted)">passive</span><b class="gsy">🪙</b><span>A coin <b class="gsy">was found</b> (by a boy).</span></div>',
+  rule:"Passive: be + past participle. The action matters more than who did it.",
+  uses:[{n:"The action matters",v:{s:[["The bridge","k"],["was built","v"],["in 1974","n"]]},u:"What happened is more important than who did it.",e:"The bridge [was built] in 1974."},
+    {n:"by + person (optional)",v:{s:[["This app","k"],["is used","v"],["by millions","n"]]},u:"Add by only when the person is important.",e:"This app [is used] **by** millions of people."}],
+  form:['A boy <b class="gsr">found</b> the coin.','active: who did it','The coin <b class="gsy">was found</b>.','passive: be + participle'],
+  ex:['English <b class="gsy">is spoken</b> all over the world.','My bike <b class="gsy">has been stolen</b>!'],
+  pt:"Foi encontrada = was found · É falado = is spoken",
+  bad:["The window broke by the kids.",'The window <b class="gsy">was broken</b> by the kids.'],
+  tip:'<b class="gsy">be</b> (is / was / has been) + <b class="gsy">participle</b>',
+  qs:[["A really old coin ___ in a field near Bristol.",["was found","found","is founded"]],
+      ["Then the coin ___ to a museum.",["was taken","took","is been taken"]],
+      ["Who found the coin?",["A boy.","The museum experts.","The BBC."]]]};
+GSL["b1-4"]["Past perfect: the earlier past"]={
+  story:'Julia <b class="gsr">got</b> to the airport at six, but the airline <b class="gsy">had cancelled</b> her flight. They <b class="gsy">had sent</b> an email, but she <b class="gsy">hadn\'t checked</b> her inbox.',
+  tl:{aria:"Timeline: first the airline cancelled the flight, later Julia got to the airport",
+      real:[{x:150,t:"night",lab:"cancelled",rest:"",sub:"① earlier"},{x:420,t:"6 a.m.",lab:"got",rest:" to the airport",sub:"② later"}],
+      ghost:[],
+      boxes:[{x1:8,x2:300,to:150,l:['The airline <tspan class="gsy">had</tspan>','<tspan class="gsy">cancelled</tspan> her flight.']},{x1:316,x2:632,to:420,l:['Julia <tspan class="gsr">got</tspan> to','the airport.']}],
+      arrow:[166,402],now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>① earlier → had + participle · ② later → past simple</span></div>',
+  vrows:[{t:"night",k:"real",tx:'① The airline <b class="gsr">cancelled</b> the flight.',im:'The airline <b class="gsy">had cancelled</b> her flight.'},{t:"6 a.m.",k:"real",tx:'② Julia <b class="gsr">got</b> to the airport.'}],
+  vnow:'Julia <b class="gsr">tells</b> you the story.',
+  rule:"Two past actions? The earlier one takes had + past participle.",
+  uses:[{n:"The earlier past",v:{t:{d:[[55,"① had left","o",72],[150,"② got there","o",72]],a:[[55,146]]}},u:"It happened before another moment in the past.",e:"When we [got] to the station, the train [had left]."},
+    {alt:1,n:"In order → past simple",v:{t:{d:[[60,"got up","o"],[130,"had","o"],[200,"left","o"]]}},u:"Telling actions in order? The past simple is enough.",e:"I [got] up, [had] a coffee and [left]."}],
+  form:['<b class="gsy">had</b> + participle','① the earlier action','past simple','② the later action'],
+  ex:['I didn\'t watch the film because I <b class="gsy">had seen</b> it before.','He <b class="gsy">had</b> never <b class="gsy">flown</b> before that trip.'],
+  pt:"Eu já tinha comprado = I had already bought",
+  bad:["When I arrived, the film already started.",'When I arrived, the film <b class="gsy">had</b> already <b class="gsy">started</b>.'],
+  tip:'Earlier past → <b class="gsy">had</b> + participle (já tinha…)',
+  qs:[["When Julia got to the airport, the airline ___ her flight.",["had cancelled","has cancelled","was cancelling"]],
+      ["She hadn't ___ her inbox.",["checked","check","checking"]],
+      ["What happened first?",["The email was sent.","Julia got to the airport.","Julia checked her inbox."]]]};
+GSL["b1-4"]["Reported speech"]={
+  story:'At the airport desk, the woman <b class="gsr">said</b>: “You<b class="gsy">\'ll get</b> a seat on the next flight.” Later, Julia <b class="gsr">calls</b> you: “She <b class="gsy">told me</b> I <b class="gsy">would get</b> a seat on the next flight – at two!”',
+  tl:{aria:"Timeline: the woman's words in the morning, and Julia reporting them later",
+      real:[{x:150,t:"8 a.m.",lab:"said",rest:"",sub:"her words"},{x:450,t:"later",lab:"calls",rest:" you",sub:"Julia reports"}],
+      ghost:[],
+      boxes:[{x1:8,x2:300,to:150,l:['“You<tspan class="gsy">\'ll get</tspan>','a seat.”']},{x1:316,x2:632,to:450,l:['She <tspan class="gsy">told me</tspan> I','<tspan class="gsy">would get</tspan> a seat.']}],
+      arrow:[166,432],now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>Her words → your report: one step back (will → would)</span></div>',
+  vrows:[{t:"8 a.m.",k:"real",tx:'The woman <b class="gsr">said</b>:',im:'“You<b class="gsy">\'ll get</b> a seat on the next flight.”'},{t:"later",k:"real",tx:'Julia <b class="gsr">calls</b> you:',im:'“She <b class="gsy">told me</b> I <b class="gsy">would get</b> a seat.”'}],
+  rule:"To tell what someone said, move the verb one step back in time.",
+  uses:[{n:"One step back",v:{two:[["she said","“I**’m** busy.”",0],["you report","She said she **was** busy.",1]]},u:"is → was · will → would · can → could · did → had done.",e:"They [said] they [would give] me a free meal."},
+    {alt:1,n:"say or tell?",v:{two:[["say","said (that)…",0],["tell","told **me** (that)…",1]]},u:"tell needs a person after it. say doesn’t.",e:"He [told] me he [was writing] a complaint."}],
+  form:['“I <b class="gsy">can\'t</b> swim.”','direct words','He said he <b class="gsy">couldn\'t</b> swim.','reported: one step back'],
+  ex:['“We<b class="gsy">\'ll call</b> you.” → They <b class="gsy">told me</b> they <b class="gsy">would call</b> me.','“I\'m tired.” → She <b class="gsy">said</b> she <b class="gsy">was</b> tired.'],
+  pt:"Ela disse que estava = She said she was · Ela me disse = She told me",
+  bad:["She said me she was happy.",'She <b class="gsy">told</b> me she was happy.'],
+  tip:'<b class="gsy">say</b> (that) · <b class="gsy">tell</b> + person · will → <b class="gsy">would</b>',
+  qs:[["“You'll get a seat.” → She told me I ___ a seat.",["would get","would to get","will got"]],
+      ["A man ___ Julia if she was a journalist.",["asked","told","said to"]],
+      ["The woman ___ Julia that the next flight was at two.",["told","said","say"]]]};
+GSL["b1-4"]["More passives: can be done · get + participle · have something done"]={
+  story:'Joe <b class="gsr">knocks</b> on your door. “Two bikes <b class="gsy">got stolen</b> from the garage! The lock <b class="gsy">must be repaired</b> soon. Last year I <b class="gsy">had</b> my door lock <b class="gsy">changed</b>, and now I <b class="gsr">feel</b> safer.”',
+  vis:'<div class="gsvis" role="img" aria-label="Modal passive: the lock must be repaired. Get passive: two bikes got stolen. Have something done: Joe had his lock changed.">'+
+    '<span style="color:var(--muted)">modal</span><b class="gsy">🔧</b><span>The lock <b class="gsy">must be repaired</b>.</span>'+
+    '<span style="color:var(--muted)">get</span><b class="gsy">🚲</b><span>Two bikes <b class="gsy">got stolen</b>.</span>'+
+    '<span style="color:var(--muted)">have</span><b class="gsy">🔑</b><span>Joe <b class="gsy">had</b> his lock <b class="gsy">changed</b>.</span></div>',
+  rule:"can / must / will + be + participle · get + participle · have something done.",
+  uses:[{n:"Modal + be + participle",v:{s:[["Cameras","k"],["should be installed","v"]]},u:"After can, must, should, will: be + participle.",e:"Problems like this [can be solved] quickly."},
+    {n:"have something done",v:{s:[["🙋 I","n"],["🧑‍🔧 someone does it","k"]],ar:1},u:"Someone else does the job for you.",e:"I need to [have] my car [repaired]."}],
+  form:['It <b class="gsy">must be repaired</b>.','modal + be + participle','My bike <b class="gsy">got stolen</b>.','get + participle (informal)'],
+  ex:['Phones <b class="gsy">can\'t be used</b> during the exam.','He <b class="gsy">got hurt</b> during the match.'],
+  pt:"Pode ser feito = can be done · Cortei o cabelo (no salão) = I had my hair cut",
+  bad:["The report must be send today.",'The report must be <b class="gsy">sent</b> today.'],
+  tip:'modal + <b class="gsy">be + participle</b> · have + thing + <b class="gsy">participle</b>',
+  qs:[["The lock must ___ soon.",["be repaired","been repaired","to be repaired"]],
+      ["Two bikes ___ stolen from the garage last night!",["got","get","have"]],
+      ["“Joe had his door lock changed.” Who changed the lock?",["A locksmith.","Joe.","Joe's neighbour."]]]};
+
+/* b1-5 · Opinions */
+GSL["b1-5"]=GSL["b1-5"]||{};
+GSL["b1-5"]["Verb + -ing or to + verb"]={
+  story:'At dinner, your friends <b class="gsr">talk</b> about working from home. “I <b class="gsy">enjoy working</b> from home, but I <b class="gsy">miss seeing</b> my colleagues. So I<b class="gsy">\'ve decided to ask</b> for three days at home.”',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="I enjoy working from home: after enjoy, use -ing."><span>I enjoy</span><span class="gsxtra"><b class="gsy">working</b><small>enjoy → -ing</small></span><span>from home.</span></div>',
+  rule:"Some verbs take -ing, others take to + verb. After a preposition: always -ing.",
+  uses:[{n:"verb + -ing",v:{s:[["enjoy","k"],["miss","k"],["avoid","k"],["finish","k"],["+ -ing","v"]]},u:"Likes, dislikes and finished actions.",e:"I [miss chatting] with people at lunch."},
+    {n:"verb + to",v:{s:[["want","k"],["decide","k"],["hope","k"],["plan","k"],["+ to","v"]]},u:"Decisions, plans and wishes.",e:"I[’ve decided to keep] working like this."}],
+  form:['enjoy / miss + <b class="gsy">-ing</b>','I enjoy cooking.','want / decide + <b class="gsy">to</b>','I want to cook.'],
+  ex:['She\'s thinking of <b class="gsy">starting</b> her own business.','We<b class="gsy">\'ve decided to move</b> to Curitiba.'],
+  pt:"Gosto de cozinhar = I enjoy cooking · Decidi pedir = I decided to ask",
+  bad:["I enjoy to cook.",'I enjoy <b class="gsy">cooking</b>.'],
+  tip:'enjoy, miss, avoid → <b class="gsy">-ing</b> · want, decide, hope → <b class="gsy">to</b>',
+  qs:[["I enjoy ___ from home.",["working","to work","work"]],
+      ["I've decided ___ for three days at home.",["to ask","asking","ask"]],
+      ["My friend is good at ___ problems.",["solving","to solve","solve"]]]};
+GSL["b1-5"]["Relative clauses, level 2"]={
+  story:'Nina <b class="gsr">asks</b> about films. “I <b class="gsr">saw</b> one last night about a girl <b class="gsy">whose</b> dream is to fly planes. The actress <b class="gsy">I didn\'t know</b> before is brilliant. My brother<b class="gsy">, who</b> hates sad films<b class="gsy">,</b> will stay at home!”',
+  vis:'<div class="gsvis" role="img" aria-label="whose for possession, no pronoun when it is the object, and commas for extra information.">'+
+    '<span style="color:var(--muted)">possession</span><b class="gsy">whose</b><span>a girl <b class="gsy">whose</b> dream is to fly</span>'+
+    '<span style="color:var(--muted)">object</span><b class="gsy">∅</b><span>the actress <b class="gsy">I didn\'t know</b></span>'+
+    '<span style="color:var(--muted)">extra info</span><b class="gsy">, who ,</b><span>My brother<b class="gsy">, who</b> hates sad films<b class="gsy">,</b></span></div>',
+  rule:"Drop who / that when it's the object. Use whose for possession, and commas for extra information.",
+  uses:[{n:"No pronoun (object)",v:{two:[["subject","the girl **who** sings",0],["object","the film **(that)** I saw",1]]},u:"A subject (I, we, she) comes next? You can drop who / that.",e:"The advice you [gave] me really helped."},
+    {n:"whose = possession",v:{s:[["a friend","n"],["whose","k"],["job is fun","n"]],ar:1},u:"whose + noun: it belongs to the person.",e:"I have a friend **whose** job [is] testing games."}],
+  form:['the film <b class="gsy">(that)</b> I saw','object: drop it','My brother<b class="gsy">, who</b> …<b class="gsy">,</b>','extra info: commas, never that'],
+  ex:['My boss<b class="gsy">, who</b> is usually calm<b class="gsy">,</b> got angry yesterday.','The opinion <b class="gsy">that</b> matters most is yours.'],
+  pt:"cujo sonho = whose dream · o filme que eu vi = the film I saw",
+  bad:["My sister, that lives in Lisbon, is a nurse.",'My sister<b class="gsy">, who</b> lives in Lisbon, is a nurse.'],
+  tip:'Commas → <b class="gsy">who / which</b>, never that · possession → <b class="gsy">whose</b>',
+  qs:[["It's about a girl ___ dream is to fly planes.",["whose","who","that her"]],
+      ["My brother, ___ hates sad films, will stay at home.",["who","that","which"]],
+      ["Which sentence is correct?",["The actress I saw is brilliant.","The actress I saw her is brilliant.","The actress who I saw her is brilliant."]]]};
+GSL["b1-5"]["Linkers"]={
+  story:'At dinner, Leo <b class="gsr">asks</b> about working from home. You <b class="gsr">say</b>: “I <b class="gsr">enjoy</b> it. <b class="gsy">However</b>, I <b class="gsr">miss</b> my colleagues. <b class="gsy">In my opinion</b>, two days at home <b class="gsr">is</b> perfect.”',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="I enjoy it. However, I miss my colleagues. However starts a new sentence and shows contrast."><span>I enjoy it.</span><span class="gsxtra"><b class="gsy">However,</b><small>contrast · new sentence + comma</small></span><span>I miss my colleagues.</span></div>',
+  rule:"Linkers join ideas: contrast (although, however), reason (because, so), opinion (in my opinion).",
+  uses:[{n:"although or however?",v:{two:[["although","**Although** it was late, we…",0],["however","It was late. **However**, we…",1]]},u:"although joins two parts. However starts a new sentence + comma.",e:"**Although** the ending [is] sad, it’s beautiful."},
+    {n:"Reason → result",v:{s:[["😴 tired","n"],["so","k"],["🛏️ bed","n"]],ar:1},u:"because gives the reason, so gives the result.",e:"I [was] tired, **so** I [went] to bed early."}],
+  form:['<b class="gsy">Although</b> it was late, we continued.','one sentence: although + clause','It was late. <b class="gsy">However</b>, we continued.','two sentences: However + comma'],
+  ex:['The plan was good. <b class="gsy">However</b>, it was too expensive.','I miss the office chat. <b class="gsy">That\'s why</b> I go in on Fridays.'],
+  pt:"Embora = although · No entanto = however · Na minha opinião = in my opinion",
+  bad:["However it was late, we continued.",'<b class="gsy">Although</b> it was late, we continued.'],
+  tip:'<b class="gsy">Although</b> + sentence · <b class="gsy">However,</b> starts a new sentence',
+  qs:[["I enjoy it. ___, I miss my colleagues.",["However","Although","Because"]],
+      ["___ the ending is a bit sad, it's beautiful.",["Although","However,","Despite"]],
+      ["“___ my opinion, old films are better.”",["In","For","On"]]]};
+GSL["b1-5"]["Indirect questions"]={
+  story:'You want to start swimming, so you <b class="gsr">call</b> a sports centre. “Could you tell me what time <b class="gsy">the pool opens</b> on Saturdays? And do you know how much <b class="gsy">a month costs</b>?”',
+  vis:'<div class="gsvis" role="img" aria-label="Direct: What time does the pool open? Indirect: Could you tell me what time the pool opens?">'+
+    '<span style="color:var(--muted)">direct</span><b class="gsr">?</b><span>What time <b class="gsr">does</b> the pool <b class="gsr">open</b>?</span>'+
+    '<span style="color:var(--muted)">indirect</span><b class="gsy">🙂</b><span>Could you tell me what time <b class="gsy">the pool opens</b>?</span></div>',
+  rule:"After Could you tell me…? or Do you know…?, use normal order: subject + verb, no do.",
+  uses:[{n:"Statement order",v:{s:[["where","k"],["the station","n"],["is","v"]]},u:"Question word + subject + verb.",e:"Do you know where the station [is]?"},
+    {n:"Yes / no → if / whether",v:{s:[["if","k"],["there","n"],["are","v"],["places","n"]]},u:"No question word? Use if or whether.",e:"I’d like to know **if** there [are] places this week."}],
+  form:['Where <b class="gsy">are</b> the drinks?','direct question','Could you tell me where the drinks <b class="gsy">are</b>?','indirect: subject + verb'],
+  ex:['Could you tell me how much it <b class="gsy">costs</b>?','Do you know what time the bus <b class="gsy">leaves</b>?'],
+  pt:"Você sabe onde fica? = Do you know where it is? (não: where is it)",
+  bad:["Could you tell me where are the drinks?",'Could you tell me where the drinks <b class="gsy">are</b>?'],
+  tip:'Could you tell me / Do you know + <b class="gsy">subject + verb</b>, no do',
+  qs:[["Could you tell me what time ___ on Saturdays?",["the pool opens","does the pool open","opens the pool"]],
+      ["Do you know how much ___?",["a month costs","does a month cost","costs a month"]],
+      ["I'd like to know ___ there are classes for adults.",["if","that","do"]]]};
+GSL["b1-5"]["Purpose and contrast: to, so that, despite"]={
+  story:'Leo <b class="gsr">tried</b> working from home for a month. He <b class="gsr">got up</b> early <b class="gsy">to go</b> for a run, and he <b class="gsr">bought</b> headphones <b class="gsy">so that</b> he <b class="gsy">could</b> concentrate. <b class="gsy">Despite</b> the noise, he<b class="gsr">\'s</b> happier.',
+  vis:'<div class="gsvis" role="img" aria-label="Why? To go for a run, so that he could concentrate. But: despite the noise, he is happier.">'+
+    '<span style="color:var(--muted)">why?</span><b class="gsy">🎯</b><span><b class="gsy">to</b> go · <b class="gsy">so that</b> he <b class="gsy">could</b> concentrate</span>'+
+    '<span style="color:var(--muted)">but…</span><b class="gsy">↔</b><span><b class="gsy">Despite</b> the noise, he\'s happier.</span></div>',
+  rule:"Purpose: to / so that. Contrast: despite + noun or -ing, although + a sentence.",
+  uses:[{n:"Purpose: why?",v:{s:[["headphones","n"],["so that","k"],["concentrate","n"]],ar:1},u:"to + verb, or so that + subject + can / could.",e:"I’m saving money **to** [buy] a new bike."},
+    {n:"Contrast: despite",v:{two:[["despite","+ noun / -ing",1],["although","+ sentence",0]]},u:"despite / in spite of + noun or -ing. Never despite of.",e:"**Despite** [being] nervous, he gave a great talk."}],
+  form:['I study at night <b class="gsy">to</b> practise.','purpose: to + verb','<b class="gsy">Despite</b> the rain, we went out.','contrast: despite + noun'],
+  ex:['She spoke slowly <b class="gsy">so that</b> everyone <b class="gsy">could</b> understand.','<b class="gsy">In spite of</b> the traffic, we arrived on time.'],
+  pt:"Para comprar = to buy (nunca for to buy) · Apesar da chuva = Despite the rain",
+  bad:["Despite of the rain, we went out.",'<b class="gsy">Despite</b> the rain, we went out.'],
+  tip:'Purpose → <b class="gsy">to / so that</b> · contrast → <b class="gsy">despite</b> + noun (no of)',
+  qs:[["Leo got up early ___ go for a run.",["to","for","for to"]],
+      ["He bought headphones so that he ___ concentrate.",["could","can to","would to"]],
+      ["___ the noise from his neighbours, Leo is happier.",["Despite","Despite of","Although"]]]};
+
+/* b1-6 · Small talk */
+GSL["b1-6"]=GSL["b1-6"]||{};
+GSL["b1-6"]["Question tags"]={
+  story:'At a bus stop in Dublin, Maeve <b class="gsr">smiles</b>: “Lovely weather, <b class="gsy">isn\'t it</b>?” You <b class="gsr">laugh</b>: “It <b class="gsr">rains</b> a lot here, <b class="gsy">doesn\'t it</b>?” “All the time! You\'re not from Dublin, <b class="gsy">are you</b>?”',
+  vis:'<div class="gsvis" role="img" aria-label="Positive sentence, negative tag: it rains a lot here, doesn\'t it? Negative sentence, positive tag: you\'re not from Dublin, are you?">'+
+    '<span style="color:var(--muted)">+ → −</span><span>It rains a lot here,</span><b class="gsy">doesn\'t it?</b>'+
+    '<span style="color:var(--muted)">− → +</span><span>You\'re not from Dublin,</span><b class="gsy">are you?</b></div>',
+  rule:"Positive sentence → negative tag. Negative sentence → positive tag. Repeat the auxiliary.",
+  uses:[{n:"Same auxiliary",v:{s:[["She works here,","n"],["doesn’t she?","k"]]},u:"No auxiliary in the sentence? Use do / does / did.",e:"You [took] the bus, **didn’t you**?"},
+    {alt:1,n:"Special ones",v:{s:[["Let’s go,","n"],["shall we?","k"]]},u:"I’m → aren’t I? · Let’s → shall we?",e:"I[’m] a bit late, **aren’t I**?"}],
+  form:['You<b class="gsy">\'re</b> Brazilian, <b class="gsy">aren\'t</b> you?','+ sentence → − tag','He <b class="gsy">can\'t</b> swim, <b class="gsy">can</b> he?','− sentence → + tag'],
+  ex:['You<b class="gsy">\'ve been</b> to London, <b class="gsy">haven\'t you</b>?','It<b class="gsy">\'s</b> cold today, <b class="gsy">isn\'t it</b>?'],
+  pt:"né? / não é? = isn't it? · doesn't she? · can he? (muda com o verbo)",
+  bad:["She likes coffee, isn't she?",'She likes coffee, <b class="gsy">doesn\'t she</b>?'],
+  tip:'Repeat the auxiliary: <b class="gsy">is → isn\'t · works → doesn\'t</b>',
+  qs:[["It rained all week, ___?",["didn't it","wasn't it","hasn't it"]],
+      ["You're not from Dublin, ___?",["are you","aren't you","do you"]],
+      ["The bus is here! Let's get on, ___?",["shall we","will we","don't we"]]]};
+GSL["b1-6"]["Prepositional phrases: at first, on time, by mistake…"]={
+  story:'It\'s your first day at a new office. “<b class="gsy">At first</b> I <b class="gsr">was</b> nervous. I <b class="gsr">came</b> <b class="gsy">on foot</b>, so I <b class="gsr">got</b> here <b class="gsy">in time</b>. Oh no, I <b class="gsr">pressed</b> hot chocolate <b class="gsy">by mistake</b>!”',
+  vis:'<div class="gsvis" role="img" aria-label="Fixed phrases: at first, at last. by mistake, by chance. in time, in a hurry. on time, on foot, on purpose.">'+
+    '<span style="color:var(--muted)">⏳</span><b class="gsy">at</b><span>at first · at last · at least</span>'+
+    '<span style="color:var(--muted)">😬</span><b class="gsy">by</b><span>by mistake · by chance</span>'+
+    '<span style="color:var(--muted)">🏃</span><b class="gsy">in</b><span>in time · in a hurry</span>'+
+    '<span style="color:var(--muted)">⏰</span><b class="gsy">on</b><span>on time · on foot · on purpose</span></div>',
+  rule:"Fixed phrases: learn each preposition with its phrase, as one block.",
+  uses:[{n:"in time or on time?",v:{t:{now:0,sp:[[40,140,"in time","y"]],d:[[160,"9:00 = on time","o",72]]}},u:"on time = at the planned time. in time = early enough.",e:"We [got] there just **in time**."},
+    {alt:1,n:"by mistake or on purpose?",v:{two:[["😬 not planned","**by** mistake · **by** accident",0],["😈 planned","**on** purpose",1]]},u:"Not planned → by. Planned → on purpose.",e:"I [didn’t do] it **on purpose**!"}],
+  form:['<b class="gsy">at</b> first · <b class="gsy">at</b> last','at + …','<b class="gsy">on</b> foot · <b class="gsy">on</b> purpose','on + …'],
+  ex:['I met her <b class="gsy">by chance</b>.','The bus is usually <b class="gsy">on time</b>.'],
+  pt:"de propósito = on purpose · a pé = on foot · por engano = by mistake",
+  bad:["I did it in purpose.",'I did it <b class="gsy">on</b> purpose.'],
+  tip:'Learn the block: <b class="gsy">on</b> purpose · <b class="gsy">by</b> mistake · <b class="gsy">at</b> first',
+  qs:[["Oh no, I pressed hot chocolate ___ mistake.",["by","in","for"]],
+      ["I live really close, so I came ___ foot.",["on","in","at"]],
+      ["Ollie: “I always arrive ___ a hurry.”",["in","on","at"]]]};
+GSL["b1-6"]["Verb + preposition: depend on, wait for, listen to"]={
+  story:'Ollie <b class="gsr">shows</b> you the office. “I always arrive late. It <b class="gsy">depends on</b> the bus. Sometimes I <b class="gsy">wait for</b> the 12 for twenty minutes! Oh, and <b class="gsy">listen to</b> Mia\'s ideas. They<b class="gsr">\'re</b> brilliant.”',
+  vis:'<div class="gsvis" role="img" aria-label="depend on, rely on. wait for, pay for. listen to, talk to.">'+
+    '<span style="color:var(--muted)">on</span><b class="gsy">🚌</b><span>depend <b class="gsy">on</b> · rely <b class="gsy">on</b></span>'+
+    '<span style="color:var(--muted)">for</span><b class="gsy">⏳</b><span>wait <b class="gsy">for</b> · pay <b class="gsy">for</b></span>'+
+    '<span style="color:var(--muted)">to</span><b class="gsy">👂</b><span>listen <b class="gsy">to</b> · talk <b class="gsy">to</b></span></div>',
+  rule:"Many verbs need a fixed preposition, often not the Portuguese one.",
+  uses:[{n:"PT ≠ EN",v:{two:[["🇧🇷","depender **de** · sonhar **com**",0],["🇬🇧","depend **on** · dream **about**",1]]},u:"Learn the verb and the preposition together.",e:"It all [depends] **on** the weather."},
+    {alt:1,n:"No preposition",v:{s:[["discuss","k"],["enter","k"],["call","k"],["marry","k"]],note:"✗ discuss about · ✗ enter in"},u:"Some verbs go straight to the object.",e:"We[’re discussing] the design at three."}],
+  form:['<b class="gsy">wait for</b> the bus','verb + preposition + object','<b class="gsy">discuss</b> the plan','no preposition'],
+  ex:['I\'m <b class="gsy">waiting for</b> a reply.','She <b class="gsy">apologised for</b> being late.'],
+  pt:"depender de = depend on · esperar = wait for · ouvir = listen to",
+  bad:["It depends of the price.",'It <b class="gsy">depends on</b> the price.'],
+  tip:'depend <b class="gsy">on</b> · wait <b class="gsy">for</b> · listen <b class="gsy">to</b> · discuss (nothing)',
+  qs:[["I always arrive late. It depends ___ the bus.",["on","of","from"]],
+      ["Sometimes I wait ___ the 12 for twenty minutes!",["for","by","until"]],
+      ["Tomorrow we're going to ___ the design.",["discuss","discuss about","talk"]]]};
+GSL["b1-6"]["Phrasal verbs: turn it off, look after"]={
+  story:'Mrs Kelly <b class="gsy">is looking after</b> your cat this weekend. You <b class="gsr">explain</b>: “The heating <b class="gsr">is</b> on. If it\'s too warm, just <b class="gsy">turn it down</b>. I\'ll <b class="gsy">write it down</b> and leave the note on the fridge.”',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="turn it down: the pronoun it goes in the middle."><span>turn</span><span class="gsxtra"><b class="gsy">it</b><small>pronoun in the middle</small></span><span>down</span></div>',
+  rule:"Verb + up, off, down… makes a new meaning. A pronoun goes in the middle: turn it off.",
+  uses:[{n:"Separable",v:{two:[["noun","turn off **the light** · turn **the light** off",0],["pronoun","turn **it** off",1]]},u:"A noun goes in the middle or at the end. it / them: always in the middle.",e:"It’s cold. [Put] your coat [on]. [Put] it [on]!"},
+    {alt:1,n:"Inseparable",v:{s:[["get on","k"],["the bus","n"]],note:"✗ get the bus on"},u:"Some never separate: look after, get on, run into.",e:"We [got on] the bus at last."}],
+  form:['turn <b class="gsy">off</b> the light','noun: middle or end','turn <b class="gsy">it</b> off','pronoun: always in the middle'],
+  ex:['I\'ll <b class="gsy">pick you up</b> at eight.','Please <b class="gsy">throw away</b> the old food.'],
+  pt:"Desliga isso = Turn it off (nunca turn off it)",
+  bad:["Turn off it, please.",'<b class="gsy">Turn it off</b>, please.'],
+  tip:'Pronoun → in the middle: <b class="gsy">turn it off · pick them up</b>',
+  qs:[["If it's too warm, just ___.",["turn it down","turn down it","turn it under"]],
+      ["I'll write ___ and leave the note on the fridge.",["it down","down it","it"]],
+      ["Who is looking after the cat this weekend?",["Mrs Kelly.","You.","Mrs Kelly's son."]]]};
+
+/* b1-7 · Space */
+GSL["b1-7"]=GSL["b1-7"]||{};
+GSL["b1-7"]["Predictions: will, might, may, could"]={
+  story:'After the planetarium talk, Rafael <b class="gsr">asks</b>: “Do you think people <b class="gsy">will live</b> on Mars?” “I think they <b class="gsy">will</b>, but it <b class="gsy">might take</b> a very long time. Astronauts <b class="gsy">may grow</b> vegetables on the way!”',
+  vis:'<div class="gsvis" role="img" aria-label="Sure: people will live on Mars. Possible: it might take a long time.">'+
+    '<span style="color:var(--muted)">sure</span><b class="gsy">will</b><span>People <b class="gsy">will live</b> on Mars.</span>'+
+    '<span style="color:var(--muted)">possible</span><b class="gsy">might · may</b><span>It <b class="gsy">might take</b> a long time.</span></div>',
+  rule:"Sure → will. Only possible → might, may, could. Then the verb with no to.",
+  uses:[{n:"Sure",v:{m:100,lab:"will · won’t"},u:"You’re sure. Add probably when you’re almost sure.",e:"Humans [will probably go] to Mars."},
+    {n:"Possible",v:{m:50,lab:"might · may · could"},u:"Maybe. It’s only possible.",e:"We [might find] life on another planet."}],
+  form:['<b class="gsy">will</b> + verb','sure','<b class="gsy">might / may / could</b> + verb','possible'],
+  ex:['It <b class="gsy">could be</b> scary, but it <b class="gsy">would be</b> amazing.','He <b class="gsy">might not come</b> tonight.'],
+  pt:"vai = will · talvez / pode ser que = might, may, could",
+  bad:["It might to be cold on Mars.",'It <b class="gsy">might be</b> cold on Mars.'],
+  tip:'will / might / may / could + verb: <b class="gsy">no to, no -s</b>',
+  qs:[["It ___ a very long time to get there.",["might take","might takes","might to take"]],
+      ["Do you think people ___ live on Mars one day?",["will","going","would to"]],
+      ["“Astronauts may grow vegetables.” How sure is Rafael?",["It's possible.","He's 100% sure.","It's impossible."]]]};
+GSL["b1-7"]["Be likely to · comparing planets"]={
+  story:'You and Theo <b class="gsr">are preparing</b> a talk. “The Moon is much <b class="gsy">closer</b>, so a base there <b class="gsy">is likely to be</b> easier. And Venus? It\'s <b class="gsy">the hottest</b> planet. Nobody <b class="gsy">is likely to visit</b> it!”',
+  vis:'<div class="gsvis" role="img" aria-label="likely to means will probably. Short words: close, closer, the hottest. Long words: the most distant.">'+
+    '<span style="color:var(--muted)">likely</span><b class="gsy">≈ 80%</b><span><b class="gsy">is likely to</b> + verb = will probably</span>'+
+    '<span style="color:var(--muted)">short</span><b class="gsy">-er · -est</b><span>close → <b class="gsy">closer</b> · hot → <b class="gsy">the hottest</b></span>'+
+    '<span style="color:var(--muted)">long</span><b class="gsy">more · most</b><span>distant → <b class="gsy">the most distant</b></span></div>',
+  rule:"be likely to + verb = will probably. Compare: -er / the -est, or more / the most.",
+  uses:[{n:"be likely to",v:{m:80,lab:"is likely to = will probably"},u:"A bit formal: common in science news.",e:"Tourists [are likely to visit] the Moon soon."},
+    {n:"Comparing planets",v:{sc:[["big",1,0],["bigger",2,1],["the biggest",3,1]]},u:"Short words: -er / -est. Long words: more / the most.",e:"Jupiter [is] **the biggest** planet."}],
+  form:['It<b class="gsy">\'s likely to</b> rain.','= it will probably rain','hot → <b class="gsy">hotter</b> → <b class="gsy">the hottest</b>','short adjectives'],
+  ex:['Mars is <b class="gsy">smaller than</b> Earth.','Neptune is <b class="gsy">the most distant</b> planet.'],
+  pt:"É provável que = be likely to · maior que = bigger than",
+  bad:["Mars is more small than Earth.",'Mars is <b class="gsy">smaller</b> than Earth.'],
+  tip:'Short adjective → <b class="gsy">-er / the -est</b>, never more small',
+  qs:[["A Moon base is likely ___ easier.",["to be","be","being"]],
+      ["Venus is even ___ than Mercury.",["hotter","more hot","hoter"]],
+      ["The Moon is much ___ than Mars.",["closer","more close","closest"]]]};
+GSL["b1-7"]["Guessing about now: must be, can't be, might be"]={
+  story:'You and Zoe <b class="gsr">see</b> a bright light in the night sky. “It <b class="gsy">can\'t be</b> a star. Stars <b class="gsr">don\'t move</b> like that.” “It <b class="gsy">might be</b> a plane.” “No sound, no red light… It <b class="gsy">must be</b> a satellite!”',
+  vis:'<div class="gsvis" role="img" aria-label="Almost sure yes: it must be a satellite. Maybe: it might be a plane. Almost sure no: it can\'t be a star.">'+
+    '<span style="color:var(--muted)">✓ 95%</span><b class="gsy">must be</b><span>a satellite</span>'+
+    '<span style="color:var(--muted)">? 50%</span><b class="gsy">might be</b><span>a plane</span>'+
+    '<span style="color:var(--muted)">✗ 5%</span><b class="gsy">can\'t be</b><span>a star</span></div>',
+  rule:"Guess about now: must be (almost sure, yes), might be (maybe), can't be (almost sure, no).",
+  uses:[{n:"Almost sure: yes / no",v:{two:[["✓ 95%","**must** be",1],["✗ 5%","**can’t** be",0]]},u:"You have a reason, so you’re almost sure.",e:"You’ve travelled all day. You [must be] hungry."},
+    {n:"Maybe",v:{m:50,lab:"might · may · could be"},u:"It’s possible. You’re not sure.",e:"The astronauts [could be doing] experiments."}],
+  form:['It <b class="gsy">must be</b> a satellite.','almost sure: yes','It <b class="gsy">can\'t be</b> a star.','almost sure: no'],
+  ex:['That <b class="gsy">can\'t be</b> Mars. Mars looks red.','Something interesting <b class="gsy">must be happening</b>.'],
+  pt:"Deve ser = must be · Não pode ser = can't be (não mustn't)",
+  bad:["It mustn't be true. He was with me.",'It <b class="gsy">can\'t be</b> true. He was with me.'],
+  tip:'No → <b class="gsy">can\'t be</b> · mustn\'t = not allowed, not a guess',
+  qs:[["Stars don't move like that. It ___ a star.",["can't be","mustn't be","isn't can be"]],
+      ["No sound and no red light. It ___ a satellite!",["must be","can't be","must to be"]],
+      ["You're in a T-shirt at night. You ___ freezing!",["must be","can't be","might to be"]]]};
+
 function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
 function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" aria-label="'+(T.aria||'Timeline: what really happened and the imagined past')+'">',y=160;
   s+='<line x1="24" y1="'+y+'" x2="600" y2="'+y+'" class="gsax" stroke-width="3"/><path d="M612 '+y+'l-14-7v14z" class="gsaxf"/>';
