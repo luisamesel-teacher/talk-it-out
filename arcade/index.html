@@ -13855,6 +13855,7 @@ function profMenu(btn){var old=document.getElementById("profmenu");if(old){old.r
 function route(){
   cur=null;bar();
   var k0=location.hash.replace("#",""),kp=k0.split("/"),k=kp[0],m=mod(k),part=+kp[1]||0;
+  if(typeof LS!=="undefined"&&LS&&LS.alone)LS=null;if(k!=="mod"&&!(m&&m.id===window.HUBM))HUBM=null;
   if(BETA_ON&&!betaPage(k)){location.hash="home";return}
   if(!m&&(k===""||k==="home"||k==="menu"))window.FROMM=null;
   if(k!=="arcade"&&!(cur&&GAMES[cur.k]))window.FROMA=null;
@@ -13862,6 +13863,7 @@ function route(){
   if(!S.name&&k!=="avatars"){document.body.setAttribute("data-tone","sky");welcome();return}
   if(window.NINTH){document.body.setAttribute("data-tone",k==="avatars"?"rose":"");hub(NINE);return}
   if(window.ONLY_GAMES){document.body.setAttribute("data-tone",k==="avatars"?"rose":"");if(k==="avatars")avatars();else hub(m);return}
+  if(k==="mod"&&typeof modHub==="function"&&mod(kp[1])){var mh=mod(kp[1]);document.body.setAttribute("data-tone",TONE[mh.id]||{A1:"sand",A2:"mint",B1:"lilac",B2:"sky"}[mh.lv]||"");modHub(mh,kp[2]);return}
   document.body.setAttribute("data-tone",m?(TONE[m.id]||{A1:"sand",A2:"mint",B1:"lilac",B2:"sky"}[m.lv]):(TONE[k]||""));
   if(k==="qw"&&!window.ONLY_GAMES){if(kp[1])qwPage(kp[1]);else qwList();return}
   if(k==="sports"&&!m){sportsHub();return}
@@ -23279,7 +23281,7 @@ function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width
   N.forEach(function(t,k){chips.appendChild(h("button",{type:"button",class:"gschip",onclick:function(){go(k)}},(k+1)+" "+t))});
   function go(k){cur=Math.max(0,Math.min(3,k));var sl=deck.children[cur];deck.scrollTo({left:cur*deck.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});upd()}
   function upd(){[].forEach.call(chips.children,function(c,k){c.classList.toggle("on",k===cur);c.classList.toggle("done",k<cur);c.setAttribute("aria-current",k===cur?"step":"false")});
-    cnt.textContent=(cur+1)+" / 4";pv.hidden=cur===0;var pl="Back: "+(N[cur-1]||""),nl=cur<3?"Next: "+N[cur+1]:tx("Go on with the lesson","Seguir com a aula");
+    cnt.textContent=(cur+1)+" / 4";pv.hidden=cur===0;var pl="Back: "+(N[cur-1]||""),nl=cur<3?"Next: "+N[cur+1]:LS.alone?tx("Back to the module","Voltar ao módulo"):tx("Go on with the lesson","Seguir com a aula");
     pv.querySelector(".lb").textContent=pl;pv.setAttribute("aria-label",pl);nx.querySelector(".lb").textContent=nl;nx.setAttribute("aria-label",nl);nx.classList.toggle("wait",cur===3&&!LS.done[j])}
   var tm;deck.addEventListener("scroll",function(){clearTimeout(tm);tm=setTimeout(function(){if(deck.clientWidth){cur=Math.round(deck.scrollLeft/deck.clientWidth)||0;upd()}},90)});
   deck.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
@@ -24677,6 +24679,119 @@ function acctMailSent(email){var a=app(),dom=(email.split("@")[1]||"").toLowerCa
     if(btn){var busy=t==="…";btn.disabled=busy;btn.classList.toggle("busy",busy)}
     if(/^Almost there!/.test(t)&&em){acctMailSent(em.value.trim());return}
     if(t&&t!=="…"&&msg.scrollIntoView)msg.scrollIntoView({block:"nearest",behavior:"smooth"})}).observe(msg,{childList:true,characterData:true,subtree:true})}})();
+/* ---------- MODHUB (01/12, prototype for Luisa): a simple module hub at #mod/<id>. Lessons (lesson player) · Grammar (one 4-slide GS deck per point, or one compact rule card) ·
+   Games (Arcade part) · Expressions · Final test, plus a collapsed "More practice" with the old activities. The old page (#<id>/<part>) stays for now.
+   #mod/<id>/g<n> = grammar point n on its own screen. While the student came from the hub (HUBM), "back to module" goes to the hub. ---------- */
+var HUBM=null;
+(function(){
+var CSS='.mh{max-width:760px;margin:0 auto;display:grid;gap:10px}'+
+'.mh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mh-top .link{font-size:16px}'+
+'.mh-head{display:grid;gap:4px}.mh-head .mh-lv{display:flex;align-items:center;gap:8px;font:600 13px var(--label);color:var(--muted)}'+
+'.mh-head h1{font-size:clamp(26px,6.4vw,34px);color:var(--track)}.mh-sit{margin:0;color:var(--muted);font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+'.mh-prog{display:flex;flex-wrap:wrap;gap:4px 6px;margin:2px 0 0;font:600 13px var(--label);color:var(--muted)}.mh-prog .ok{color:var(--good)}.mh-prog .nx{color:var(--track)}'+
+'.mh-card{background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 14px;display:grid;gap:8px;text-align:left}'+
+'.mh-card>h2{font-size:18px;display:flex;align-items:center;gap:8px;margin:0}.mh-card>h2 small{margin-left:auto;font:600 13px var(--label);color:var(--muted)}'+
+'.mh-les{border-color:#ffd166}.mh-gram{border-color:#93abff}'+
+'.mh-ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}'+
+'.mh-lk{position:absolute;top:5px;right:7px;font-size:12px}.mh-l{position:relative;min-width:0;display:grid;gap:1px;text-align:left;padding:9px 12px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:transparent;line-height:1.25}'+
+'.mh-l b{font-size:16px}.mh-l small{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'+
+'.mh-l.done{border-color:var(--good)}.mh-l.done b::after{content:" ✓";color:var(--good)}'+
+'.mh-l.next{background:#ffd166;border-color:#c99a2e;border-bottom-width:4px;color:#12152e}.mh-l.next small{color:#4a3a10}'+
+'.mh-l.locked{opacity:.55}.mh-l b{white-space:nowrap}'+
+'.mh-gl{display:grid;gap:6px}'+
+'.mh-g{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent}'+
+'.mh-g:hover,.mh-l:hover,.mh-t:hover{border-color:var(--brand)}.mh-l.next:hover{border-color:#12152e}'+
+'.mh-g .mh-gt{display:grid;flex:1;min-width:0;line-height:1.25}.mh-g b{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mh-g small{font-size:12.5px;color:var(--muted)}'+
+'.mh-g .mh-gk{flex:none;font:700 12px var(--label);padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--brand) 16%,transparent);white-space:nowrap}.mh-g .mh-gk.ok{background:color-mix(in srgb,var(--good) 22%,transparent)}'+
+'.mh-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'+
+'.mh-t{display:grid;justify-items:center;align-content:center;gap:2px;text-align:center;padding:10px 6px;min-height:84px;border-radius:14px;background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;line-height:1.2}'+
+'.mh-t .mh-ti{font-size:24px;line-height:1}.mh-t b{font-size:15px}.mh-t small{font-size:12.5px;color:var(--muted)}'+
+'.mh-t.g{border-color:#b07cff}.mh-t.e{border-color:#ff8fb3}.mh-t.f{border-color:#3ccf9f}.mh-t.f.ok small{color:var(--good);font-weight:700}'+
+'.mh-more{background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:4px 14px}.mh-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px}'+
+'.mh-more .mh-acts{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px}.mh-more .pillbtn{font-size:14px}'+
+'.mh-msg{margin:0;font-size:14px;color:var(--track);min-height:0}'+
+'.mh-gs{max-width:900px;margin:0 auto;display:grid;gap:10px}.mh-gs h1{font-size:clamp(21px,5vw,28px);line-height:1.2}'+
+'.mh-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.mh-nav .btn{flex:1 1 140px}.mh .mh-l{border-radius:12px!important}.mh-rule .pairs{font-size:15px;line-height:1.4}.mh-gs .mh-rule .pairs>*{padding:6px 10px!important;font-size:15px!important;line-height:1.4!important}'+
+'.mh-rule{display:grid;gap:10px}.mh-rule .mh-big{font-size:18px;font-weight:600;margin:0;line-height:1.45}'+
+'.mh-form{display:grid;gap:4px;margin:0}.mh-form>div{display:grid;grid-template-columns:minmax(0,110px) 1fr;gap:10px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--brand) 9%,transparent);font-size:15.5px;line-height:1.35}.mh-form b{font:700 13px var(--label);color:var(--muted)}'+
+'.mh-ex{margin:0;padding-left:20px;display:grid;gap:3px;font-size:16px}'+
+'.mh-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mh-cmp>div{padding:8px 10px;border-radius:10px;font-size:15.5px;line-height:1.35}.mh-cmp .no{border:2px solid var(--bad);background:var(--bad-soft)}.mh-cmp .yes{border:2px solid var(--good);background:var(--good-soft)}'+
+'.mh-rule .pairs{margin:0}.mh-rule h3{font-size:14px;font-family:var(--label);color:var(--muted);margin:0}'+
+'@media(max-width:600px){.mh-card{padding:10px 12px}.mh-ls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mh-l b{font-size:14.5px!important;white-space:normal}.mh-l{padding:8px 8px;min-height:52px}.mh-l b{font-size:15px}.mh-l small{font-size:12px;line-height:1.25;-webkit-line-clamp:2;max-height:2.5em}.mh-ls.n4,.mh-ls.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.mh-ls.n1{grid-template-columns:1fr}.mh-g{padding:7px 10px;min-height:46px}.mh-g b{font-size:15px}.mh-nav .btn{font-size:15px;padding-left:8px;padding-right:8px}.mh-cmp{grid-template-columns:1fr}.mh-form>div{grid-template-columns:1fr;gap:0}}';
+var st=document.createElement("style");st.id="mhcss";st.textContent=CSS;document.head.appendChild(st);
+/* back to the module → the hub, while the student came from it */
+var MP0=modulePage;modulePage=function(m,part){if(HUBM&&m&&m.id===HUBM&&!part){try{history.replaceState(null,"","#mod/"+m.id)}catch(e){}return modHub(m)}return MP0.apply(this,arguments)};
+var SV0=lsSave;lsSave=function(){if(LS&&LS.alone){if(LS.done[0]){S.gsSeen=S.gsSeen||{};S.gsSeen[LS.key]=1;save()}return}return SV0.apply(this,arguments)};
+var RF0=lsRefresh;lsRefresh=function(){if(LS&&LS.alone){var f=document.querySelector(".mh-gs .mh-msg");if(f&&LS.done[0])f.textContent="✓ Done! +1 grammar point.";return}return RF0.apply(this,arguments)};
+window.addEventListener("hashchange",function(){var k=location.hash.replace("#","").split("/")[0];if(k!=="mod"&&k!==HUBM)HUBM=null});
+var GO0=lsGo;lsGo=function(j){if(LS&&LS.alone){var k=LS.back;LS=null;go(k);return}return GO0.apply(this,arguments)};
+})();
+function mhNo(m){try{return mNo(m)}catch(e){return 0}}
+function mhLabel(id,ix,p){var c=typeof CU!=="undefined"&&CU[id];return c&&c[1]===ix&&c[2]?c[2]:p.t}
+function mhSeen(id,ix){return !!((S.gsSeen||{})[id+"|"+ix])}
+function mhLessons(m){var id=m.id,N=typeof INPUT2!=="undefined"&&INPUT2[id]?lsCount(id):0,nx=N?lsNextN(id):0,L=[];
+  if(!N)return [{n:1,st:(S.lsn||{})[id]&&S.lsn[id].fin?"done":"next",t:m.sit&&m.sit.t||""}];
+  for(var n=1;n<=N;n++){var D=n===1?m.sit:(INPUT2[id]["l"+n]||{}).sit,s=lsFinN(id,n)?"done":n===nx?"next":nx&&n>nx&&!lmTeacherSafe()?"locked":"open";L.push({n:n,st:s,t:D&&D.t||""})}
+  return L}
+function lmTeacherSafe(){try{return typeof lmTeacher==="function"&&lmTeacher()}catch(e){return false}}
+function modHub(m,sub){
+  if(LS&&LS.alone)LS=null;document.body.classList.remove("lsn-on");HUBM=m.id;window.FROMM="mod/"+m.id;
+  if(sub&&/^g\d+$/.test(sub))return mhGram(m,+sub.slice(1));
+  var a=app();document.body.setAttribute("data-page","modhub");
+  var G=GR[m.id],LL=mhLessons(m),pct=S.cp[m.id],_trk=typeof trackOf==="function"&&trackOf(m),_sp=/^sp-/.test(m.id);
+  var w=h("div",{class:"mh"});a.appendChild(w);
+  var prog=h("p",{class:"mh-prog","aria-label":"Your progress"});
+  LL.forEach(function(l,i){if(i)prog.appendChild(h("span",{"aria-hidden":"true"},"·"));prog.appendChild(h("span",{class:l.st==="done"?"ok":l.st==="next"?"nx":""},(LL.length>1?"Lesson "+l.n:"Lesson")+(l.st==="done"?" ✓":"")))});
+  prog.appendChild(h("span",{"aria-hidden":"true"},"·"));prog.appendChild(h("span",{class:passed(m)?"ok":""},"Final test"+(passed(m)?" ✓":"")));
+  w.appendChild(h("div",{class:"mh-head"},h("span",{class:"mh-lv"},lvTag(m.lv),(mhNo(m)?"Module "+mhNo(m):"")),h("h1",null,m.t),
+    m.sit&&(m.sit.en||m.sit.t)?h("p",{class:"mh-sit"},m.sit.en||m.sit.t):null,prog));
+  /* 1 · Lessons */
+  var msg=h("p",{class:"mh-msg",role:"status"});
+  w.appendChild(h("section",{class:"mh-card mh-les"},h("h2",null,"▶ Lessons",h("small",null,LL.filter(function(l){return l.st==="done"}).length+" of "+LL.length+" done")),
+    h("div",{class:"mh-ls n"+LL.length},LL.map(function(l){var lab=(LL.length>1?"Lesson "+l.n:"Lesson");
+      return h("button",{type:"button",class:"mh-l "+l.st,"aria-label":lab+(l.t?": "+l.t:"")+(l.st==="done"?" (done)":l.st==="locked"?" (locked)":l.st==="next"?" (next)":""),
+        onclick:function(){if(l.st==="locked"){msg.textContent="🔒 Finish Lesson "+(l.n-1)+" first.";return}window.scrollTo(0,0);if(LL.length>1||typeof INPUT2!=="undefined"&&INPUT2[m.id])lessonN(m,l.n);else lesson(m)}},
+        l.st==="locked"?h("span",{class:"mh-lk","aria-hidden":"true"},"🔒"):null,h("b",null,(l.st==="next"?"▶ ":"")+lab),l.t?h("small",null,l.t):null)})),msg));
+  /* 2 · Grammar */
+  if(G&&G.pts&&G.pts.length)w.appendChild(h("section",{class:"mh-card mh-gram"},h("h2",null,"📐 Grammar",h("small",null,G.pts.length+(G.pts.length>1?" points":" point"))),
+    h("div",{class:"mh-gl"},G.pts.map(function(p,ix){var lab=mhLabel(m.id,ix,p),deck=!!gsFor(m,p),seen=mhSeen(m.id,ix);
+      return h("button",{type:"button",class:"mh-g",onclick:function(){go("mod/"+m.id+"/g"+ix)}},
+        h("span",{class:"mh-gt"},h("b",null,lab),lab!==p.t?h("small",null,p.t):null),
+        h("span",{class:"mh-gk"+(seen?" ok":"")},seen?"✓ Done":deck?"4 slides":"1 card"))}))));
+  /* 3–5 · Games · Expressions · Final test */
+  var gl=gameList(m),won=0;gl.forEach(function(k){won+=wonOf(m,k)>0?1:0});
+  var nE=EXP[m.id]?exList(m.id).length:0;
+  w.appendChild(h("div",{class:"mh-tiles"},
+    h("button",{type:"button",class:"mh-t g",onclick:function(){go(m.id+"/5")}},h("span",{class:"mh-ti","aria-hidden":"true"},"🕹️"),h("b",null,"Games"),h("small",null,gl.length+" games"+(won?" · ★ "+won:""))),
+    nE?h("button",{type:"button",class:"mh-t e",onclick:function(){expr(m)}},h("span",{class:"mh-ti","aria-hidden":"true"},"💬"),h("b",null,"Expressions"),h("small",null,nE+" to learn")):null,
+    h("button",{type:"button",class:"mh-t f"+(passed(m)?" ok":""),onclick:function(){run(m,"cp")}},h("span",{class:"mh-ti","aria-hidden":"true"},"🎓"),h("b",null,"Final test"),h("small",null,pct!=null?Math.round(pct*100)+"%"+(passed(m)?" ✓ passed":" · try again"):"Pass with 70%"))));
+  /* More practice (old activities) */
+  var sA=S.stars[m.id]||{};
+  w.appendChild(h("details",{class:"mh-more"},h("summary",null,"➕ More practice"),
+    h("div",{class:"mh-acts"},["quiz","build","match","speed","chat","write"].map(function(k){return h("button",{type:"button",class:"pillbtn",onclick:function(){run(m,k)}},t(k)+(sA[k]?" "+"★★★".slice(0,sA[k]):""))}))));
+}
+/* one grammar point on its own screen: the 4-slide deck (with PT × EN inside), or one compact rule card */
+function mhGram(m,ix){var G=GR[m.id],p=G&&G.pts[ix];if(!p){go("mod/"+m.id);return}
+  var a=app();document.body.setAttribute("data-page","modhub");window.scrollTo(0,0);
+  var D=gsFor(m,p),N=G.pts.length,back="mod/"+m.id,lab=mhLabel(m.id,ix,p);
+  var w=h("div",{class:"mh-gs"});a.appendChild(w);
+  w.appendChild(h("span",{class:"mh-lv",style:"font:600 13px var(--label);color:var(--muted)"},lvTag(m.lv)," "+m.t+" · 📐 Grammar "+(ix+1)+" of "+N));
+  w.appendChild(h("h1",null,lab));
+  var box=h("div");w.appendChild(box);
+  if(D){LS={m:m,steps:[{k:"gs",gs:D,p:p}],i:0,max:0,ok:0,tot:0,coins0:S.coins,done:{},ans:{},alone:true,key:m.id+"|"+ix,back:back};lsGs(m,LS.steps[0],box)}
+  else{var x=(GX[m.id]||[])[ix],c=h("div",{class:"mh-card mh-gram mh-rule"});box.appendChild(c);
+    if(p.use)c.appendChild(h("p",{class:"mh-big"},p.use));
+    if(p.form&&p.form.length)c.appendChild(h("div",{class:"mh-form"},p.form.slice(0,4).map(function(r){return h("div",null,h("b",null,r[0]),h("span",null,r[1]))})));
+    if(p.ex&&p.ex.length)c.appendChild(h("div",null,h("h3",null,"Examples"),h("ul",{class:"mh-ex"},p.ex.slice(0,2).map(function(e){return h("li",null,e)}))));
+    if(p.bad)c.appendChild(h("div",null,h("h3",null,"Typical mistake"),h("div",{class:"mh-cmp"},h("div",{class:"no"},"✗ ",h("s",null,p.bad[0])),h("div",{class:"yes"},"✓ "+p.bad[1]))));
+    if(x&&x.tl&&x.tl.length&&m.lv!=="C1"){var mk0=(HLT[m.id]||[])[ix]||[],pr=h("div",{class:"pairs"},h("b",null,"Português"),h("b",null,"English"));
+      x.tl.slice(0,2).forEach(function(r,j){var mk=(mk0[j]||"|").split("|"),c1=hl(r[0],mk[0]),c2=hl(r[1],mk[1]);c1.setAttribute("lang","pt");pr.appendChild(c1);pr.appendChild(c2)});
+      c.appendChild(h("div",null,h("h3",null,"🇧🇷 PT × EN"),pr))}
+    S.gsSeen=S.gsSeen||{};S.gsSeen[m.id+"|"+ix]=1;save()}
+  w.appendChild(h("p",{class:"mh-msg",role:"status"}));
+  w.appendChild(h("div",{class:"mh-nav"},h("button",{type:"button",class:"btn ghost",onclick:function(){go(back)}},"← Module"),
+    ix<N-1?h("button",{type:"button",class:"btn",onclick:function(){go(back+"/g"+(ix+1))}},"Next point →"):null));
+}
 </script>
 </body>
 </html>
