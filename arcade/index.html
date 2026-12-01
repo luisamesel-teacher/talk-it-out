@@ -3308,7 +3308,7 @@ function home(){
     h("button",{class:"arcbanner qwbanner",onclick:function(){go("qw")}},h("span",{class:"ab-ic","aria-hidden":"true"},"⚡"),h("span",{class:"ab-tx"},h("b",null,"QUICK WINS"),h("span",null,"Fix a classic mistake in 5 minutes.")),h("span",{class:"ab-go"},"TRY ▸")),
     !S.place&&!any?h("button",{class:"arcbanner qwbanner placecard",onclick:function(){go("start")}},h("span",{class:"ab-ic","aria-hidden":"true"},"🧭"),h("span",{class:"ab-tx"},h("b",null,"LEVEL CHECK"),h("span",null,"Find your best starting module.")),h("span",{class:"ab-go"},"CHECK ▸")):null));
   if(!window.ONLY_GAMES&&window.qwRecs){var RQ=qwRecs();if(RQ.length)a.appendChild(h("div",{class:"card qwrec"},h("span",{class:"label"},"💡 Recommended for you · based on your mistakes"),
-    h("div",{class:"qwrec-l"},RQ.map(function(key){var T=qwTgt(key),x=S.qwhint[key];return h("button",{class:"qwrec-i",onclick:function(){T.go()}},h("b",null,T.title),h("span",null,h("s",null,x.got)," → ",x.right),h("span",{class:"gplay"},T.tag))}))))}
+    h("div",{class:"qwrec-l"},RQ.map(function(key){var T=qwTgt(key),x=S.qwhint[key];return h("button",{class:"qwrec-i",onclick:function(){T.go()}},h("b",null,T.title),h("span",null,h("s",null,x.got)," → ",x.right),h("span",{class:"gplay"},T.tag),T.note?h("small",{class:"qwfut"},T.note):null)}))))}
   if(S.place&&mod(S.place.entry))a.appendChild(h("button",{class:"card guide notch",onclick:function(){placeResult()}},h("span",{class:"label"},t("pfPath")),h("h3",null,TRACK[S.place.track]+" · "+t("pfStart").toLowerCase()+": "+mod(S.place.entry).t),h("p",null,t("pfLvl")+": "+S.place.lvl)));
   var nd=dueList().length,ne=(S.err||[]).length;
   if(nd)a.appendChild(h("button",{class:"card act notch",style:"min-height:0;width:100%;margin-bottom:18px",onclick:function(){go("review")}},h("span",{class:"label"},"🔁 "+t("rev")),h("h3",null,nd+" "+t("revDue")),h("p",null,t("openRev"))));
@@ -5219,7 +5219,7 @@ function mistakes(){
   order.sort(function(x,y){return G[y].length-G[x].length});
   function title(k){if(k==="other")return "📝 Other mistakes";if(/^g:/.test(k)){var gm=mod(k.slice(2));if(gm)return "📘 "+gm.lv+" · "+gm.t}var T=qwTgt(k);if(T)return T.title;var m=mod(k.split(":")[1]);return m?"📘 "+m.lv+" · "+m.t:"📝 Other mistakes"}
   var sum=h("section",{class:"card nbsum"},h("span",{class:"label"},"📊 Your mistakes by lesson"));
-  order.forEach(function(k){var T=k==="other"?null:qwTgt(k);sum.appendChild(h("div",{class:"rowend",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},h("p",{style:"margin:6px 0"},h("b",null,G[k].length+" mistake"+(G[k].length>1?"s":""))," → "+title(k)),T?h("button",{class:"btn ghost",onclick:T.go},T.btn):null))});
+  order.forEach(function(k){var T=k==="other"?null:qwTgt(k);sum.appendChild(h("div",{class:"rowend",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},h("p",{style:"margin:6px 0"},h("b",null,G[k].length+" mistake"+(G[k].length>1?"s":""))," → "+title(k),T&&T.note?h("small",{class:"qwfut"},T.note):null),T?h("button",{class:"btn ghost",onclick:T.go},T.btn):null))});
   a.appendChild(sum);
   order.forEach(function(k,ix){var L=G[k].slice(),ty={};L.forEach(function(e){e._ty=nbType(e)||"";ty[e._ty]=(ty[e._ty]||0)+1});
     L.sort(function(x,y){return (ty[y._ty]-ty[x._ty])||(x._ty<y._ty?-1:x._ty>y._ty?1:0)});
@@ -10140,7 +10140,7 @@ function gEndExtras(){var rc=document.querySelector("#app .card.res");var key=QW
 /* home page: lessons and guides recommended from your own mistakes (a Quick win leaves the list when you ace it; a guide when you read it again) */
 function qwRecs(){var H=S.qwhint||{};return Object.keys(H).filter(function(key){if(!qwTgt(key))return false;var t=key.split(":");
     if(t[0]==="qw"){var d=(S.qw||{})[t[1]];return !(d&&d.post>=3&&(d.d||0)>H[key].d)}return !((S.readAt||{})[t[1]]>H[key].d)})
-  .sort(function(a,b){return H[b].d-H[a].d}).slice(0,3)}
+  .sort(function(a,b){return ((qwFutM(a)?1:0)-(qwFutM(b)?1:0))||H[b].d-H[a].d}).slice(0,3)}
 (function(){var gm=grammar;grammar=function(m,bk){if(!S.readAt)S.readAt={};S.readAt[m.id]=Date.now();save();return gm.apply(this,arguments)}})();
 /* ---------- C1 · Times change (from private-lesson C1 Advanced lessons): the past system, habits, regrets ---------- */
 LEVELS.C1="Advanced";
@@ -23847,7 +23847,7 @@ function d1GameIntro(b){var k=d1Game(b);if(!k){go("d1done");return}var a=app();c
     h("span",{class:"lsn-eyebrow"},"🌱 Day 1 · Game time"),h("div",{class:"d1gi","aria-hidden":"true"},D[0]),h("h2",{class:"lsn-h"},D[1]),h("p",{class:"lsn-p"},D[2]),
     b.lv==="A1"&&D[3]?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+D[3]):null,
     h("p",{class:"hint"},"✓ Your lesson is saved. The rest of the conversation waits for you tomorrow."),
-    h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost",onclick:function(){go("d1done")}},"Skip the game"),h("button",{type:"button",class:"btn",onclick:function(){d1Play(b,k)}},"▶ Play")))));
+    h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){d1Play(b,k)}},"▶ Play")))));
   window.scrollTo(0,0)}
 function d1Play(b,k){var key=b.id+":"+k;if(!S.pick)S.pick={};if(!S.pick[key])S.pick[key]=1;save();GP.quick=key;window.FROMA="d1done";GAMES[k](b)}
 function d1SeenToday(){var X=S.seenx||{},t0=new Date();t0.setHours(0,0,0,0);return Object.keys(X).filter(function(e){return X[e]&&X[e].d>=t0.getTime()}).length}
@@ -24274,7 +24274,7 @@ function cuPlace(){try{var w=document.querySelector("#app .obtoday");if(!w||w.qu
   if(mp){box.className=box.className.replace(/\bcard /,"")+" cu-side";var v=mp.querySelector(".mes-view");mp.insertBefore(box,v||null)}
   else if(obl&&!obl.hidden)obl.after(box);else{var ref=w.querySelector(".lm-list,.obshort,.lm-short");if(ref)ref.before(box);else w.appendChild(box)}}catch(e){console.error(e)}}
 /* ---- the catch-up page ---- */
-function cuRule(I){var m=I.m,box=h("div",{class:"cu-rule"}),D=I.p?gsFor(m,I.p):null;
+function cuRule0(I){var m=I.m,box=h("div",{class:"cu-rule"}),D=I.p?gsFor(m,I.p):null;
   if(D){var r=h("div",{class:"cu-gs"});r.innerHTML='<p class="cu-big">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+
       D.ex.slice(0,2).map(function(e){return '<p class="cu-ex">'+e+'</p>'}).join('')+'<div class="gscmp"><div class="no'+(D.badLab?' soft':'')+'">'+(D.badLab||'✗')+' <s>'+D.bad[0]+'</s></div><div class="yes">'+(D.goodLab||'✓')+' '+D.bad[1]+'</div></div><p class="cu-tip">💡 '+D.tip+'</p>';box.appendChild(r);
     if(D.pt&&m.lv!=="C1")box.appendChild(h("p",{class:"cu-pt",lang:"pt"},"🇧🇷 "+D.pt.replace(/<[^>]+>/g,"")));return box}
@@ -24343,6 +24343,170 @@ function cuPage(id){var w=cuAll().filter(function(x){return x.cu===id&&!x.doneAt
     return box};
   var el=endLesson;endLesson=function(){var keep=S.hw,r;S.hw=hwList().filter(function(w){return !w.cu});var cuW=keep?keep.filter(function(w){return w.cu}):[];
     try{r=el.apply(this,arguments)}finally{S.hw=(S.hw||[]).concat(cuW).sort(function(a,b){return (b.created||0)-(a.created||0)});save()}return r};
+})();
+/* ---------- LUISA-CUVIS (01/12, Luisa: "amei o catch-up sucinto — dá para deixar mais bonito?"). Each catch-up keeps all its info and adds, for EACH use
+   of the point, a small card: a visual (a timeline when time matters, otherwise an order strip, a scale, a meter or a two-box contrast) + one short "use"
+   sentence + one example. [verb] = orange (never red), **word** = key word (yellow). Contrast cards (alt) are dashed. CUV[module id] = [uses].
+   Timeline (t): now = x of NOW (default 230, 0 = none) · L = left label · sp = spans [x1,x2,label,kind,labelY,y] (kind y period · o action · g finished · i imagined)
+   · d = dots [x,label,kind,labelY] (o real · i imagined · q "?") · r = repeated dots [x1,x2,n] · a = arcs [x1,x2] (still matters / leads to) · b = brackets [x1,x2,label]
+   · im = imagined boxes [x,label] · tx = texts [x,y,text,cls]. Other visuals: s = strip [[text,kind]] (+ar arrows) · two = [[head,body,ok]] · sc = bars [[label,size,on]]
+   · m = meter % · ic = emojis + cap. ---------- */
+var CUV={
+ "a1-1":[{n:"Who and what you are",v:{s:[["I","n"],["am","v"],["Ana · a teacher · 30","k"]]},u:"Say your name, job, nationality or age.",e:"I[’m] a teacher. She[’s] 30."},
+  {n:"Where and how",v:{s:[["We","n"],["are","v"],["at home · tired","k"]]},u:"Say where people are and how they feel.",e:"We[’re] at home. I[’m] tired."},
+  {n:"Questions and negatives",v:{s:[["Are","v"],["you","n"],["ready?","n"]],note:"⇄ be goes first"},u:"In questions, be comes first. In negatives, add not.",e:"[Are] you here for the class? — No, I[’m not]."}],
+ "a1-2":[{n:"Routines",v:{t:{r:[[24,276,8]],tx:[[150,24,"again and again","cu-ty"]]}},u:"Things that happen again and again: every day, usually.",e:"She [works] every day."},
+  {n:"Facts",v:{t:{sp:[[16,280,"always true","y"]]}},u:"Things that are always true.",e:"Water [boils] at 100 °C."},
+  {n:"he · she · it → -s",v:{two:[["I · you · we · they","work",0],["he · she · it","work**s** · go**es** · stud**ies**",1]]},u:"Add -s only for one other person or thing.",e:"He [doesn’t work]. [Does] she [work]?"}],
+ "a1-3":[{n:"One thing",v:{ic:"🏦",cap:"There **is** + one"},u:"Say that one thing exists in a place.",e:"There [is] a bank near here."},
+  {n:"Two or more",v:{ic:"☕ ☕ ☕",cap:"There **are** + plural"},u:"Say that two or more things exist.",e:"There [are] two cafés."},
+  {n:"Questions and negatives",v:{s:[["Is","v"],["there","k"],["a pharmacy?","n"]],note:"⇄ is / are goes first"},u:"Questions: Is there…? Are there…? Negatives: isn’t / aren’t any.",e:"[Is] there a pharmacy? There [aren’t] any shops."}],
+ "a1-4":[{n:"Things you can count",v:{ic:"🥚 🥚 🥚",cap:"an egg → two egg**s**"},u:"They have a plural. Ask How many?",e:"How **many** eggs [do] we [need]?"},
+  {n:"Things you can’t count",v:{ic:"🥛 🍚 💰",cap:"milk · rice · money (no plural)"},u:"No plural, no a / an. Ask How much?",e:"How **much** milk [is] there?"},
+  {n:"Counting them",v:{ic:"🧃 ☕ 🍰",cap:"a bottle **of** · a cup **of** · a piece **of**"},u:"Use a container to count uncountable things.",e:"Two **bottles of** water, please."}],
+ "a1-5":[{n:"Routine",v:{t:{r:[[24,276,8]],tx:[[120,24,"every day","cu-ty"]]}},u:"Habits and facts: always, usually, every day.",e:"I [work] in a bank."},
+  {n:"Right now",v:{t:{sp:[[206,254,"now!","o"]]}},u:"It’s happening at this moment.",e:"Look! It[’s raining]."},
+  {n:"Only for a while",v:{t:{sp:[[170,278,"","y"]],b:[[170,278,"this week"]]}},u:"True for a short time only: today, this week.",e:"She[’s taking] the bus this week."},
+  {alt:1,n:"Feelings → no -ing",v:{s:[["like","v"],["love","v"],["want","v"],["know","v"],["need","v"]],note:"✗ -ing"},u:"Verbs of feelings and thoughts don’t usually take -ing.",e:"I [like] pizza. (✗ I’m liking)"}],
+ "a2-1":[{n:"In progress in the past",v:{t:{sp:[[50,180,"was swimming","y",72]],d:[[115,"8 p.m.","o"]]}},u:"An action in progress at a moment in the past.",e:"At 8 p.m. I [was swimming]."},
+  {n:"Interrupted",v:{t:{sp:[[50,180,"was swimming","y",72]],d:[[130,"took!","o"]]}},u:"A short action (past simple) interrupts it.",e:"I [was swimming] when a dog [took] my sandwich."},
+  {n:"One after the other",v:{t:{d:[[50,"got up","o"],[110,"had","o"],[170,"left","o"]]}},u:"Short finished actions, in order.",e:"I [got up], [had] breakfast and [left]."},
+  {n:"At the same time",v:{t:{sp:[[40,180,"cooking","y",30,43],[60,190,"reading","o",74,57]]}},u:"Two longer actions at the same time: while.",e:"While I [was cooking], he [was reading]."}],
+ "a2-2":[{n:"A plan",v:{t:{now:110,d:[[60,"decided","o",76],[220,"book","i"]],a:[[60,220]]}},u:"A plan you already have: you decided before.",e:"I[’m going to book] a hotel."},
+  {n:"An arrangement",v:{t:{now:110,d:[[210,"📅 Sat 8 a.m.","o"]]}},u:"Fixed with a time or a place: it’s in the diary.",e:"We[’re leaving] at 8 on Saturday."},
+  {n:"A decision now",v:{t:{now:110,d:[[110,"","o"],[200,"lend","i"]],a:[[110,200]],tx:[[78,36,"decide!","cu-tr"]]}},u:"You decide as you speak: offers, promises.",e:"I[’ll lend] you one."},
+  {n:"A prediction you can see",v:{t:{now:110,d:[[200,"rain","i"]],a:[[110,200]],tx:[[110,30,"☁️","cu-tem"]]}},u:"You can see it coming now.",e:"Look at those clouds! It[’s going to rain]."}],
+ "b1-2":[{n:"Not allowed",v:{ic:"🚫",cap:"**mustn’t** = no choice"},u:"It’s forbidden.",e:"You [mustn’t drive] without a licence."},
+  {n:"Not necessary",v:{ic:"🤷",cap:"**don’t have to** = your choice"},u:"You can, but you don’t need to.",e:"You [don’t have to make] an appointment."},
+  {n:"Necessary",v:{ic:"✅",cap:"**must** · **have to**"},u:"You need to do it.",e:"You [have to show] your passport."}],
+ "a2-3":[{n:"Two things",v:{sc:[["cheap",1,0],["cheaper",2,1]]},u:"Compare two things: -er + than.",e:"This one [is] **cheaper than** that one."},
+  {n:"The whole group",v:{sc:[["cheap",1,0],["cheaper",2,0],["the cheapest",3,1]]},u:"One thing against all the others: the -est.",e:"It[’s] **the cheapest** in town."},
+  {n:"Long adjectives",v:{sc:[["expensive",1,0],["more …",2,1],["the most …",3,1]]},u:"Long adjectives: more / the most.",e:"It[’s] **more expensive than** the hotel."},
+  {n:"Equal",v:{sc:[["this",2,1],["that",2,1]]},u:"The same: as + adjective + as.",e:"It[’s] **as good as** this one."}],
+ "a2-4":[{n:"Your life so far",v:{t:{L:"born",sp:[[16,230,"your life so far","y"]],d:[[95,"?","q"],[165,"?","q"]]}},u:"An experience at some time in your life. No date.",e:"[Have] you ever [surfed]?"},
+  {n:"A period still running",v:{t:{sp:[[140,230,"","y"]],b:[[140,230,"today"]],r:[[158,214,3]]}},u:"The period isn’t over: today, this week, this year.",e:"I[’ve had] three coffees today."},
+  {n:"Recent, still matters",v:{t:{d:[[178,"landed","o",72]],a:[[178,230]],tx:[[204,20,"just","cu-ty"]]}},u:"It just happened and matters now: just, already, yet.",e:"I[’ve just landed]."},
+  {alt:1,n:"Finished time → past simple",v:{t:{b:[[55,115,"2019"]],d:[[85,"","o"]]}},u:"When you say when (yesterday, in 2019, ago), it’s finished.",e:"I [went] there in 2019."}],
+ "a2-5":[{n:"People → who",v:{s:[["👤 the girl","n"],["who","k"],["sings","v"]],ar:1},u:"Say which person you mean.",e:"the girl **who** [sings]"},
+  {n:"Things → which",v:{s:[["🚌 the bus","n"],["which","k"],["goes to the beach","v"]],ar:1},u:"Say which thing you mean.",e:"the bus **which** [goes] to the beach"},
+  {n:"Places → where",v:{s:[["📍 the café","n"],["where","k"],["we met","v"]],ar:1},u:"Say which place you mean.",e:"the café **where** we [met]"},
+  {n:"That → people or things",v:{s:[["👤 / 🎬","n"],["that","k"]],note:"= who / which"},u:"That can replace who or which.",e:"the film **that** we [saw]"}],
+ "a2-6":[{n:"Before the noun",v:{s:[["a","n"],["red","k"],["dress","n"]],note:"✗ a dress red"},u:"Adjectives come before the noun.",e:"She [has] a **red** dress."},
+  {n:"Two or more: the order",v:{s:[["opinion","k"],["size","k"],["age","k"],["colour","k"],["origin","k"],["material","k"],["noun","n"]],ar:1},u:"Many adjectives follow a fixed order.",e:"a **lovely long red silk** dress"},
+  {n:"Opinion first",v:{two:[["😍 opinion","nice · ugly · cool",1],["📏 facts","size · age · colour…",0]]},u:"What you think comes before the facts.",e:"a **beautiful old** house"}],
+ "b1-1":[{n:"Started, still true",v:{t:{sp:[[70,230,"still true","y"]],d:[[70,"start","o",72]]}},u:"It started in the past and it’s still true now.",e:"I[’ve known] you since we were twelve."},
+  {n:"for + how long",v:{t:{sp:[[110,230,"","y"]],b:[[110,230,"for two years"]]}},u:"for + a period: two years, a month, ages.",e:"He[’s been] a chef **for** two years."},
+  {n:"since + the start",v:{t:{sp:[[110,230,"","y"]],d:[[110,"since 2020","o"]]}},u:"since + the moment it started: 2020, Monday.",e:"I[’ve lived] here **since** 2020."},
+  {alt:1,n:"Finished → past simple",v:{t:{sp:[[40,150,"two years","g"]],tx:[[190,30,"over","cu-tm"]]}},u:"If it’s over, use the past simple.",e:"He [was] a chef for two years. (Now he isn’t.)"}],
+ "b1-3":[{n:"Imaginary now",v:{t:{now:150,im:[[150,"more time"]],d:[[150,"","o"]],tx:[[82,40,"real: no time","cu-tr"]]}},u:"It isn’t true now. You imagine it.",e:"If I [had] more time, I[’d travel] more."},
+  {n:"Unlikely future",v:{t:{now:120,im:[[230,"win the lottery"]]}},u:"Possible, but not likely.",e:"If I [won] the lottery, I[’d buy] a farm."},
+  {n:"Advice",v:{s:[["🧑 you","n"],["🙋 me","k"]],ar:1,note:"I put myself in your place"},u:"Give advice with If I were you.",e:"If I [were] you, I[’d go]."}],
+ "b1-7":[{n:"Sure",v:{m:100,lab:"will · won’t"},u:"You’re sure about the future.",e:"The sun [will rise] tomorrow."},
+  {n:"Probably",v:{m:75,lab:"will probably"},u:"Add probably: very likely.",e:"We[’ll probably go]."},
+  {n:"Possible",v:{m:50,lab:"might · may · could"},u:"It’s only possible.",e:"It [might rain]."},
+  {n:"Possibly not",v:{m:25,lab:"might not · may not"},u:"Maybe it won’t happen.",e:"He [might not come]."}],
+ "b1-4":[{n:"The action matters",v:{s:[["A painting","k"],["was stolen","v"],["last night","n"]]},u:"What happened is more important than who did it.",e:"A painting [was stolen] last night."},
+  {n:"Who? We don’t know",v:{ic:"📱❓",cap:"no person"},u:"You don’t know (or don’t need to say) who did it.",e:"My phone [has been stolen]!"},
+  {n:"by + person (optional)",v:{s:[["This app","k"],["is used","v"],["by millions","n"]]},u:"Add by only if the person is important.",e:"This app [is used] **by** millions of people."}],
+ "b1-5":[{n:"verb + -ing",v:{s:[["enjoy","k"],["miss","k"],["avoid","k"],["finish","k"],["+ -ing","v"]]},u:"After these verbs, use -ing.",e:"I [enjoy working] from home."},
+  {n:"verb + to",v:{s:[["want","k"],["decide","k"],["hope","k"],["plan","k"],["+ to","v"]]},u:"After these verbs, use to + verb.",e:"I[’ve decided to ask]."},
+  {n:"preposition + -ing",v:{s:[["at · of · about","k"],["+ -ing","v"]]},u:"After a preposition, always -ing.",e:"She’s good at [solving] problems."}],
+ "b1-6":[{n:"➕ sentence → ➖ tag",v:{s:[["You’re Brazilian,","n"],["aren’t you?","k"]]},u:"A positive sentence takes a negative tag.",e:"You[’re] Brazilian, **aren’t you**?"},
+  {n:"➖ sentence → ➕ tag",v:{s:[["He can’t swim,","n"],["can he?","k"]]},u:"A negative sentence takes a positive tag.",e:"He [can’t swim], **can he**?"},
+  {n:"Same auxiliary",v:{s:[["be","k"],["do","k"],["have","k"],["can","k"],["will","k"]]},u:"Use the auxiliary of the sentence (no auxiliary → do).",e:"She [works] here, **doesn’t she**?"},
+  {alt:1,n:"Special ones",v:{s:[["I’m late,","n"],["aren’t I?","k"]]},u:"I’m → aren’t I? · Let’s → shall we?",e:"Let[’s go], **shall we**?"}],
+ "b2-1":[{n:"Extra information",v:{s:[["My brother","n"],[", who lives in Rio,","k"],["is a chef.","n"]]},u:"Between commas: the sentence works without it.",e:"My brother**, who** [lives] in Rio**,** is a chef."},
+  {n:"Never that",v:{two:[["✗ , that","The museum, that…",0],["✓ , which","The museum, which…",1]]},u:"With commas, use who, which, whose or where.",e:"The museum**, which** [opened] in 1996**,** is amazing."},
+  {n:"whose · where",v:{s:[["whose","k"],["= his / her / its","n"],["where","k"],["= a place","n"]]},u:"whose for possession, where for places.",e:"Rio**, where** he [was born]**,** is beautiful."}],
+ "b2-2":[{n:"Imagine a different past",v:{t:{now:262,im:[[80,"alarm"],[175,"on time"]],d:[[80,"no alarm","o",76],[175,"late","o",76]]}},u:"Change the past and imagine its result.",e:"If you [had set] an alarm, you [would have woken up] in time."},
+  {n:"Regrets",v:{t:{now:262,im:[[130,"studied"]],d:[[130,"didn’t study","o",76]]}},u:"Say what you regret.",e:"If I [had studied], I [would have passed]."},
+  {n:"A lucky past",v:{t:{now:262,im:[[130,"caught it"]],d:[[130,"missed the flight","o",76]]}},u:"Say a good thing came from what happened.",e:"If you [had caught] that flight, you [wouldn’t have met] her."}],
+ "b2-3":[{n:"A service",v:{s:[["🙋 I","n"],["🧑‍🔧 someone does it","k"]],ar:1},u:"Someone else does it for you.",e:"I [had] my car [repaired]."},
+  {n:"get = informal",v:{s:[["have","k"],["≈","n"],["get","k"]]},u:"Get means the same, a little more informal.",e:"I[’ll get] it [fixed] tomorrow."},
+  {n:"Any tense",v:{t:{now:150,d:[[80,"had it cut","o"],[230,"going to have it cut","i"]]}},u:"Have changes; the participle stays.",e:"I[’m going to have] my hair [cut]."},
+  {alt:1,n:"by + person (optional)",v:{s:[["the walls","n"],["painted","v"],["by a company","k"]]},u:"Add by only if who did it matters.",e:"We [had] the walls [painted] **by** a local company."}]};
+function cuMk(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\[([^\]]+)\]/g,'<b class="cu-v">$1</b>').replace(/\*\*([^*]+)\*\*/g,'<b class="cu-k">$1</b>')}
+function cuEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* the small timeline (same visual language as the GS slides: grey axis, yellow NOW, orange = real, blue dashed = imagined) */
+function cuTl(T){var y=50,nw=T.now==null?230:T.now,s='<svg class="cu-tl" viewBox="0 0 300 82" role="img" aria-label="Timeline">';
+  s+='<line x1="10" y1="'+y+'" x2="282" y2="'+y+'" class="gsax" stroke-width="2.5"/><path d="M292 '+y+'l-11-6v12z" class="gsaxf"/>';
+  if(T.L)s+='<text x="12" y="76" class="cu-tm">'+cuEsc(T.L)+'</text>';
+  (T.b||[]).forEach(function(b){var c=(b[0]+b[1])/2;s+='<path d="M'+b[0]+' 38V31H'+b[1]+'V38" class="cu-br" stroke-width="2" fill="none"/><text x="'+c+'" y="24" text-anchor="middle" class="cu-ty">'+cuEsc(b[2])+'</text>'});
+  (T.sp||[]).forEach(function(p){var yy=p[5]||y,k=p[3]||"y";s+='<path d="M'+p[0]+' '+yy+'H'+p[1]+'" class="cu-s'+k+'" stroke-width="8" stroke-linecap="round"'+(k==="i"?' stroke-dasharray="6 6"':'')+'/>';
+    if(p[2])s+='<text x="'+(p[0]+p[1])/2+'" y="'+(p[4]||36)+'" text-anchor="middle" class="cu-t'+(k==="o"?"r":k==="g"?"m":k==="i"?"i":"y")+'">'+cuEsc(p[2])+'</text>'});
+  if(nw)s+='<line x1="'+nw+'" y1="14" x2="'+nw+'" y2="60" class="gsnow" stroke-width="2.5" stroke-dasharray="5 4"/><text x="'+nw+'" y="76" text-anchor="middle" class="cu-tn">NOW</text>';
+  (T.r||[]).forEach(function(r){for(var i=0;i<r[2];i++){var x=r[0]+(r[1]-r[0])*i/Math.max(1,r[2]-1);s+='<circle cx="'+x+'" cy="'+y+'" r="5" class="gsrf"/>'}});
+  (T.a||[]).forEach(function(a){var mx=(a[0]+a[1])/2;s+='<path d="M'+a[0]+' 42Q'+mx+' 18 '+(a[1]-4)+' 40" class="cu-arc" stroke-width="2.5" fill="none"/><path d="M'+(a[1]-1)+' 44l-9-3 5-7z" class="gsrf"/>'});
+  (T.im||[]).forEach(function(b){var w=Math.max(54,b[1].length*7.4+14),x1=Math.max(4,Math.min(296-w,b[0]-w/2));s+='<path d="M'+b[0]+' 26V'+(y-8)+'" class="gsim" stroke-width="2" stroke-dasharray="5 4"/><rect x="'+x1+'" y="4" width="'+w+'" height="22" rx="8" class="gsbox" stroke-width="1.5"/><text x="'+(x1+w/2)+'" y="20" text-anchor="middle" class="cu-ti">'+cuEsc(b[1])+'</text><circle cx="'+b[0]+'" cy="'+y+'" r="7" class="gsghost" stroke-width="2.5" stroke-dasharray="4 3"/>'});
+  (T.d||[]).forEach(function(d){var k=d[2]||"o";if(k==="i")s+='<circle cx="'+d[0]+'" cy="'+y+'" r="7" class="gsghost" stroke-width="2.5" stroke-dasharray="4 3"/>';
+    else if(k==="q")s+='<circle cx="'+d[0]+'" cy="'+y+'" r="9" class="cu-dq" stroke-width="2.5"/><text x="'+d[0]+'" y="'+(y+5)+'" text-anchor="middle" class="cu-tr">?</text>';
+    else s+='<circle cx="'+d[0]+'" cy="'+y+'" r="7" class="gsrf"/>';
+    if(d[1]&&k!=="q")s+='<text x="'+Math.max(30,Math.min(270,d[0]))+'" y="'+(d[3]||34)+'" text-anchor="middle" class="cu-t'+(k==="i"?"i":"r")+'">'+cuEsc(d[1])+'</text>'});
+  (T.tx||[]).forEach(function(t){s+='<text x="'+t[0]+'" y="'+t[1]+'" text-anchor="middle" class="'+t[3]+'">'+cuEsc(t[2])+'</text>'});
+  return s+'</svg>'}
+function cuVisEl(v){var b=h("div",{class:"cu-vis"});
+  if(v.t){b.innerHTML=cuTl(v.t);return b}
+  if(v.s){var st=h("div",{class:"cu-strip"+(v.s.length>5?" many":"")});v.s.forEach(function(c,i){if(i&&v.ar)st.appendChild(h("span",{class:"cu-arr","aria-hidden":"true"},"→"));st.appendChild(h("span",{class:"cu-chip "+c[1]},c[0]))});
+    b.appendChild(st);if(v.note)b.appendChild(h("small",{class:"cu-note"},v.note));return b}
+  if(v.two){var tw=h("div",{class:"cu-two"});v.two.forEach(function(x){var c=h("div",{class:"cu-box"+(x[2]?" on":"")},h("b",null,x[0]));var p=h("span");p.innerHTML=cuMk(x[1]);c.appendChild(p);tw.appendChild(c)});b.appendChild(tw);return b}
+  if(v.sc){var sc=h("div",{class:"cu-scale"});v.sc.forEach(function(x){sc.appendChild(h("div",{class:"cu-bar"+(x[2]?" on":"")},h("i",{style:"height:"+(10+x[1]*12)+"px"}),h("small",null,x[0])))});b.appendChild(sc);return b}
+  if(v.m!=null){b.appendChild(h("div",{class:"cu-mrow",role:"img","aria-label":v.m+"% sure"},h("div",{class:"cu-meter"},h("i",{style:"width:"+v.m+"%"})),h("b",null,v.m+"%")));b.appendChild(h("small",{class:"cu-note cu-ml"},v.lab));return b}
+  if(v.ic){b.appendChild(h("span",{class:"cu-ic","aria-hidden":"true"},v.ic));var cp=h("small",{class:"cu-note"});cp.innerHTML=cuMk(v.cap||"");b.appendChild(cp);return b}
+  return b}
+function cuUses(id){var L=CUV[id];if(!L)return null;var box=h("div",{class:"cu-uses"}),n=0;
+  box.appendChild(h("p",{class:"cu-ul2"},"When do we use it?"));
+  L.forEach(function(x){if(!x.alt)n++;var ex=h("p",{class:"cu-uex"});ex.innerHTML=cuMk(x.e);
+    box.appendChild(h("div",{class:"cu-use"+(x.alt?" alt":"")},h("p",{class:"cu-un"},x.alt?h("span",{class:"cu-num alt"},"↔"):h("span",{class:"cu-num"},String(n)),x.n),cuVisEl(x.v),h("p",{class:"cu-uu"},x.u),ex))});
+  return box}
+function cuRule(I){var b=cuRule0(I),u=cuUses(I.m.id);if(u){var big=b.querySelector(".cu-big");if(big)big.after(u);else b.insertBefore(u,b.firstChild)}return b}
+(function(){if(window.NINTH||window.ONLY_GAMES)return;try{var st=document.createElement("style");st.id="cuvcss";st.textContent=
+  ".cu-page{--gsr:#ffa94d;--gsy:#ffd166;--gsi:#93abff;--gsbg:#171b44;--gsbox:#262c66}[data-theme=light] .cu-page{--gsr:#c2410c;--gsy:#9a5b00;--gsi:#3b5bdb;--gsbg:#f4f1ff;--gsbox:#ffffff}"+
+  ".cu-uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.cu-ul2{grid-column:1/-1;margin:2px 0 0;font-weight:800;font-size:15px;color:var(--muted)}"+
+  ".cu-use{display:grid;align-content:start;gap:4px;padding:8px 10px 10px;border-radius:14px;background:var(--gsbg);border:2px solid color-mix(in srgb,var(--gsy) 45%,transparent)}.cu-use.alt{border-style:dashed;border-color:var(--line)}"+
+  ".cu-un{margin:0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;line-height:1.25}.cu-num{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gsy);color:#1d1a4a;font-size:14px}.cu-num.alt{background:var(--line);color:var(--ink)}"+
+  ".cu-uu{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}.cu-uex{margin:0;font-size:16px;line-height:1.4;font-weight:700}.cu-v{color:var(--gsr)}.cu-k{color:var(--gsy)}"+
+  ".cu-vis{display:grid;justify-items:center;gap:2px;min-height:0}.cu-tl{width:100%;max-width:330px;height:auto;display:block}.cu-tl text{font:700 14px var(--body,inherit);fill:var(--ink)}"+
+  ".cu-tl .gsax{stroke:var(--muted)}.cu-tl .gsaxf{fill:var(--muted)}.cu-tl .gsnow{stroke:var(--gsy)}.cu-tl .gsrf{fill:var(--gsr)}.cu-tl .gsim{stroke:var(--gsi)}.cu-tl .gsbox{fill:var(--gsbox);stroke:var(--gsi)}.cu-tl .gsghost{fill:var(--gsbg);stroke:var(--gsi)}"+
+  ".cu-tl .cu-sy{stroke:var(--gsy);opacity:.75}.cu-tl .cu-so{stroke:var(--gsr)}.cu-tl .cu-sg{stroke:var(--muted);opacity:.6}.cu-tl .cu-si{stroke:var(--gsi)}.cu-tl .cu-br{stroke:var(--gsy)}.cu-tl .cu-arc{stroke:var(--gsr)}.cu-tl .cu-dq{fill:var(--gsbg);stroke:var(--gsr)}"+
+  ".cu-tl .cu-ty,.cu-tl .cu-tn{fill:var(--gsy)}.cu-tl .cu-tr{fill:var(--gsr)}.cu-tl .cu-ti{fill:var(--gsi)}.cu-tl .cu-tm{fill:var(--muted);font-weight:600}.cu-tl .cu-tn{font-size:11.5px;letter-spacing:.04em}.cu-tl .cu-tem{font-size:20px}"+
+  ".cu-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:6px 0 2px}.cu-chip{padding:3px 9px;border-radius:999px;border:2px solid var(--line);font-weight:800;font-size:14px;line-height:1.3}"+
+  ".cu-chip.v{border-color:var(--gsr);color:var(--gsr)}.cu-chip.k{border-color:var(--gsy);color:var(--gsy)}.cu-strip.many .cu-chip{padding:2px 7px;font-size:13px}.cu-arr{color:var(--muted);font-weight:800;font-size:13px}.cu-note{color:var(--muted);font-size:13px;font-weight:700;text-align:center}"+
+  ".cu-two{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding-top:4px}.cu-box{display:grid;gap:2px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);font-size:14px;line-height:1.3;text-align:center}.cu-box b{font-size:13px;color:var(--muted)}.cu-box.on{border-color:var(--gsy)}"+
+  ".cu-scale{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding-top:4px}.cu-bar{display:grid;justify-items:center;gap:3px}.cu-bar i{display:block;width:34px;border-radius:6px 6px 2px 2px;background:var(--line)}.cu-bar.on i{background:var(--gsy)}.cu-bar small{font-size:13px;font-weight:700;color:var(--muted)}.cu-bar.on small{color:var(--ink)}"+
+  ".cu-mrow{display:flex;align-items:center;gap:8px;width:100%;max-width:290px;margin-top:8px}.cu-mrow b{font-size:14px;color:var(--gsy);min-width:40px}.cu-meter{flex:1;height:16px;border-radius:999px;background:var(--line);overflow:hidden}.cu-meter i{display:block;height:100%;background:var(--gsy);border-radius:999px}.cu-ml{color:var(--ink)}"+
+  ".cu-ic{font-size:30px;line-height:1.2;letter-spacing:2px}"+
+  "@media(max-width:560px){.cu-uses{grid-template-columns:1fr}}";document.head.appendChild(st)}catch(e){}})();
+/* ---------- LUISA-OUT (01/12, Luisa: "fiz uma lição e só queria ir para os jogos, não tinha 'Do it later'").
+   1) Every lesson screen (top bar) has "⏰ Do it later" (saves the exact place → Home; the lesson stays as today's and continues from there) and
+      "🕹️ Go to games" (saves the place → this module's Arcade part, #id/5). In the Day-1 mini lesson: only "Do it later" (the game comes next).
+   2) Mistakes on FUTURE content (a module the student hasn't reached: later in the path or above the level): the Quick win / guide recommendation is
+      OPTIONAL with a note "🔜 You'll study this properly in <Module> (<level>)". Shown once as a pop-up; repeated mistakes don't push it again
+      (the note stays in "Recommended for you" and in the game tip). Reached content: unchanged. ---------- */
+function lsLaterTo(f,msg){try{speechSynthesis.cancel()}catch(e){}lsOut(f);setTimeout(function(){lmToast(msg)},350)}
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  try{var st=document.createElement("style");st.id="lsoutcss";st.textContent=
+    ".lsn-out{grid-column:2/-1;align-self:center;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 14px;margin:-6px 0 -6px}.lsn-out .link{min-height:32px;padding:0 4px;font-size:14px;font-weight:700}"+
+    ".qwfut{display:block;grid-column:1/-1;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600}.qwtoast .qwfut{color:#3b3f6b}.qwline .qwfut{display:inline;margin-left:4px}";document.head.appendChild(st)}catch(e){}
+  var t0=lsTop;lsTop=function(){var el=t0.apply(this,arguments);try{if(!LS||!el)return el;var m=LS.m,b=m.base||m,d1=typeof d1Act==="function"&&d1Act();
+    el.appendChild(h("div",{class:"lsn-out"},h("button",{type:"button",class:"link lsn-later",onclick:function(){lsLaterTo(function(){go("home")},"⏰ Saved! Your lesson continues from here next time.")}},"⏰ Do it later"),
+      !d1&&lsHasGames(b)?h("button",{type:"button",class:"link lsn-games",onclick:function(){lsLaterTo(function(){go(b.id+"/5")},"✓ Your lesson is saved. Continue it any time.")}},"🕹️ Go to games"):null))}catch(e){console.error(e)}return el};
+})();
+/* the module of a mistake key ("qw:ID" / "g:MODULE") when the student has NOT reached it yet; null otherwise */
+function qwFutM(key){try{if(!lmOn())return null;var t=String(key).split(":"),ids=[];if(t[0]==="qw"){var q=qwById(t[1]);if(q&&q.m)ids=[q.m].concat(q.also||[])}else if(t[0]==="g")ids=[t[1]];
+  if(!ids.length)return null;var cm=obNext(),cl=lmCurLv(),L=lmLvs(),P=obPath(),LV=["A1","A2","B1","B2","C1"],fut=null;
+  for(var i=0;i<ids.length;i++){var m=mod(ids[i]);if(!m)return null;m=m.base||m;if(obDone(m)||passed(m))return null;
+    var f=P.indexOf(m)>=0?!!cm&&m!==cm&&!(L.indexOf(m.lv)<L.indexOf(cl)):LV.indexOf(m.lv)>LV.indexOf(cl);if(!f)return null;
+    if(!fut||M.indexOf(m)<M.indexOf(fut))fut=m}
+  return fut}catch(e){return null}}
+function qwFutNote(f){return "🔜 You'll study this properly in "+f.t+" ("+f.lv+"). Want a quick preview now? (optional)"}
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  var tg=qwTgt;qwTgt=function(key){var T=tg.apply(this,arguments);if(!T)return T;var f=qwFutM(key);if(f){T.fut=f;T.note=qwFutNote(f);T.tag="🔜 Optional ▸";T.btn="Quick preview ▸"}return T};
+  /* a future point: one pop-up only; if the mistake comes back, no more pushing */
+  var qt=qwToast;qwToast=function(key){var f=qwFutM(key),x=(S.qwhint||{})[key];if(f&&x&&x.n>1)return;var r=qt.apply(this,arguments);
+    if(f){var hn=document.querySelector(".qwtoast .qwt-tx .hint");if(hn)hn.textContent=qwFutNote(f)}return r};
+  var qi=qwInline;qwInline=function(key){var f=qwFutM(key),x=(S.qwhint||{})[key];if(f&&x&&x.n>1)return;var r=qi.apply(this,arguments);
+    if(f){var ln=[].slice.call(document.querySelectorAll(".qwline")).pop();if(ln&&!ln.querySelector(".qwfut"))ln.appendChild(h("span",{class:"qwfut"},"🔜 Optional: you'll study it in "+f.t+" ("+f.lv+")."))}return r};
+  var gt=gTipBox;gTipBox=function(key){var el=gt.apply(this,arguments),f=qwFutM(key);if(el&&f)el.appendChild(h("p",{class:"hint qwfut"},qwFutNote(f)));return el};
 })();
 /* ---------- LUISA-PACE (01/12, Luisa): 1) fewer long texts for lower levels · 2) ⏳ Explorer pass (bought with coins; real money later) ----------
    1) "📖 Read more" pacing (RD_PACE): A1–A2 at most once every 7 days · B1 every 4 days at first, every 3 days after 4 texts read · B2 and C1 every lesson.
