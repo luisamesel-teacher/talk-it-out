@@ -23309,7 +23309,7 @@ GSL["a1-2"]["Adverbs of frequency and word order"]={
     '<span style="color:var(--muted)">Sam</span><b class="gsy">never</b><span>🚫 breakfast</span>'+
     '<span style="color:var(--muted)">Sam</span><b class="gsy">always</b><span>⏰ late</span></div>',
   rule:"Always, usually, often, sometimes and never go before the main verb, but after be.",
-  uses:[{n:"How often?",v:{tap:1,sc:[["never",0,0],["sometimes",1,1],["often",2,0],["usually",3,0],["always",4,0]]},u:"From always (100%) to never (0%).",e:"I **sometimes** [go] to the beach."},
+  uses:[{n:"How often?",v:{tap:1,sc:[["never",0,0],["sometimes",1,1],["often",2,0],["usually",3,0],["always",4,0]]},u:"always = 100% · never = 0%",e:"I **sometimes** [go] to the beach."},
     {n:"Before the main verb",v:{s:[["I","n"],["always","k"],["before","ar"],["call","v"],["my mum","n"]]},u:"The adverb goes before the main verb.",e:"Marcos **never** [goes] to bed late."},
     {n:"After be",v:{s:[["I","n"],["am","v"],["after","ar","l"],["always","k"],["late","n"]]},u:"With am, is or are, it goes after be.",e:"He[’s] **always** in bed at nine."}],
   form:['I <b class="gsy">always</b> get up early.','before the main verb','She\'s <b class="gsy">always</b> late.','after be'],
@@ -24046,10 +24046,10 @@ GSL["a2-2"]["Will: decisions now, offers and promises"]={
       ["Jake: “I'll make dinner for you on Saturday.” This is…",["an offer made now","an old plan","a fixed appointment"]]]};
 GSL["a2-2"]["Plan, decision or arrangement?"]={
   story:'Jake <b class="gsr">writes</b> to the group: “<b class="gsy">We\'re leaving</b> on Friday at 7 a.m. Ana <b class="gsy">is going to book</b> the hotel tonight, and I<b class="gsy">\'ll send</b> you the address tomorrow.”',
-  vis:'<div role="img" aria-label="Three futures: arrangement with present continuous, plan with going to, decision now with will" class="gsvis">'+
-    '<span style="color:var(--muted)">📅 arrangement</span><b class="gsy">We\'re leaving</b><span>day + time fixed</span>'+
-    '<span style="color:var(--muted)">🗒️ plan</span><b class="gsy">is going to book</b><span>decided before</span>'+
-    '<span style="color:var(--muted)">⚡ decision now</span><b class="gsy">I\'ll send</b><span>decided while writing</span></div>',
+  vis:'<div role="img" aria-label="Three futures: arrangement with present continuous, plan with going to, decision now with will" class="gsvis" style="grid-template-columns:auto auto">'+
+    '<span style="color:var(--muted)">📅 fixed date</span><b class="gsy">We\'re leaving</b>'+
+    '<span style="color:var(--muted)">🗒️ plan</span><b class="gsy">is going to book</b>'+
+    '<span style="color:var(--muted)">⚡ decided now</span><b class="gsy">I\'ll send</b></div>',
   rule:"Plan → going to. Fixed arrangement → present continuous. Decision now → will.",
   uses:[{n:"A plan",v:{t:{now:110,d:[[60,"decided","o",76],[220,"","i"]],a:[[60,220]]}},u:"You already decided: be going to.",e:"I[’m going to take] my camera."},
     {n:"An arrangement",v:{t:{now:110,d:[[210,"📅 Fri 6:30","o"]]}},u:"Fixed with a day and a time: present continuous.",e:"We[’re meeting] at the bus station at 6:30."},
@@ -26010,7 +26010,7 @@ function cuVisEl(v){var b=h("div",{class:"cu-vis"});
   if(v.s){var st=h("div",{class:"cu-strip"+(v.s.length>5?" many":"")});v.s.forEach(function(c,i){if(i&&v.ar)st.appendChild(h("span",{class:"cu-arr","aria-hidden":"true"},"→"));if(c[1]==="ar"){st.appendChild(h("span",{class:"cu-arl"},h("small",null,c[0]),h("b",{"aria-hidden":"true"},c[2]==="l"?"←":"→")));return}st.appendChild(h("span",{class:"cu-chip "+c[1]},c[0]))});
     b.appendChild(st);if(v.note)b.appendChild(h("small",{class:"cu-note"},v.note));return b}
   if(v.two){var tw=h("div",{class:"cu-two"});v.two.forEach(function(x){var c=h("div",{class:"cu-box"+(x[2]?" on":"")},h("b",null,x[0]));var p=h("span");p.innerHTML=cuMk(x[1]);c.appendChild(p);tw.appendChild(c)});b.appendChild(tw);return b}
-  if(v.sc){var sc=h("div",{class:"cu-scale"+(v.tap?" tap":"")});v.sc.forEach(function(x){sc.appendChild(h(v.tap?"button":"div",{class:"cu-bar"+(x[2]?" on":""),type:v.tap?"button":null},h("i",{style:"height:"+(10+x[1]*12)+"px"}),h("small",null,x[0])))});b.appendChild(sc);if(v.tap)b.appendChild(h("small",{class:"cu-note"},"👆 Tap a word to change the sentence."));return b}
+  if(v.sc){var sc=h("div",{class:"cu-scale"+(v.tap?" tap":"")});v.sc.forEach(function(x){sc.appendChild(h(v.tap?"button":"div",{class:"cu-bar"+(x[2]?" on":""),type:v.tap?"button":null},h("i",{style:"height:"+(10+x[1]*12)+"px"}),h("small",null,x[0])))});b.appendChild(sc);if(v.tap)b.appendChild(h("small",{class:"cu-note"},"👆 Tap a word."));return b}
   if(v.m!=null){b.appendChild(h("div",{class:"cu-mrow",role:"img","aria-label":v.m+"% sure"},h("div",{class:"cu-meter"},h("i",{style:"width:"+v.m+"%"})),h("b",null,v.m+"%")));b.appendChild(h("small",{class:"cu-note cu-ml"},v.lab));return b}
   if(v.ic){b.appendChild(h("span",{class:"cu-ic","aria-hidden":"true"},v.ic));var cp=h("small",{class:"cu-note"});cp.innerHTML=cuMk(v.cap||"");b.appendChild(cp);return b}
   return b}
