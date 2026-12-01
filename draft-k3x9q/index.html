@@ -23915,6 +23915,396 @@ GSL["b1-7"]["Guessing about now: must be, can't be, might be"]={
       ["No sound and no red light. It ___ a satellite!",["must be","can't be","must to be"]],
       ["You're in a T-shirt at night. You ___ freezing!",["must be","can't be","might to be"]]]};
 
+/* GSL-A2 */
+/* A2 core modules: 4-slide grammar decks (01/12). Inserted just before function gsFor( */
+/* ---------- a2-1 Past stories ---------- */
+GSL["a2-1"]=GSL["a2-1"]||{};
+if(GSL["a2-1"]["Past simple"])GSL["a2-1"]["Past simple"].uses=[
+  {n:"Finished time",v:{t:{b:[[60,140,"last Saturday"]],d:[[100,"","o"]]}},u:"It happened and it’s over: yesterday, last week, in 2020.",e:"We [stayed] at the beach for two days."},
+  {n:"One after the other",v:{t:{d:[[50,"arrived","o"],[115,"swam","o"],[180,"had lunch","o"]]}},u:"Tell a story: short actions in order.",e:"We [arrived], [swam] and [had] lunch."},
+  {alt:1,n:"− and ? → did + base verb",v:{s:[["did / didn’t","k"],["+","n"],["go · buy · take","v"]]},u:"After did, the verb goes back to the base form.",e:"[Did] you [see] the dog?"}];
+GSL["a2-1"]["Past continuous"]={
+  story:'Last Saturday Ana and her sister <b class="gsy">were having</b> lunch on the beach when a dog <b class="gsr">took</b> Ana\'s sandwich! Her sister <b class="gsr">laughed</b> for ten minutes.',
+  tl:{aria:"Timeline: lunch in progress on the beach, interrupted when a dog took the sandwich",
+      real:[{x:360,t:"13:00",lab:"took",rest:" the sandwich",sub:"short action"}],
+      spans:[{x1:150,x2:520,y:130,w:9}],ghost:[],
+      boxes:[{x1:8,x2:300,to:200,l:['They <tspan class="gsy">were having</tspan>','lunch…']},{x1:330,x2:632,to:470,l:['…when a dog','<tspan class="gsr">took</tspan> the sandwich!']}],
+      arrow:null,now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot" style="background:var(--gsy);border-radius:3px;width:24px;height:7px;vertical-align:2px"></i>In progress → was / were + -ing</span><span><i class="gsdot"></i>Short action → past simple</span></div>',
+  vrows:[{t:"12:45",k:"real",tx:'They <b class="gsy">were having</b> lunch…'},{t:"13:00",k:"real",tx:'…when a dog <b class="gsr">took</b> the sandwich!'}],
+  rule:"Past continuous = was / were + -ing: an action in progress at a moment in the past.",
+  uses:[{n:"In progress at a moment",v:{t:{sp:[[50,200,"was cleaning","y",72]],d:[[125,"10 a.m.","o"]]}},u:"What was happening at that time?",e:"At 10 a.m. Mia [was cleaning] her flat."},
+    {n:"Interrupted",v:{t:{sp:[[50,180,"was walking","y",72]],d:[[130,"started!","o"]]}},u:"A short action (past simple) stops the long one.",e:"I [was walking] to the bakery when it [started] to rain."},
+    {n:"At the same time",v:{t:{sp:[[40,180,"swimming","y",30,43],[60,190,"reading","o",74,57]]}},u:"Two long actions together: while.",e:"While Ana [was swimming], her sister [was reading]."}],
+  pt:"were having = estavam almoçando · when = quando · while = enquanto",
+  bad:["We were have lunch when the dog came.",'We <b class="gsy">were having</b> lunch when the dog came.'],
+  tip:'was / were + <b class="gsy">-ing</b> = the long action · past simple = the short one',
+  qs:[["I ___ to the bakery when it started to rain.",["was walking","walked","were walking"]],
+      ["We were having lunch when a dog ___ my sandwich!",["took","was taking","takes"]],
+      ["Mia says “I was cleaning the flat all Saturday.” What does she mean?",["She was busy at home all day.","She cleaned it fast in the morning.","She stopped when Ana phoned her."]]]};
+GSL["a2-1"]["One negative only"]={
+  story:'Mia\'s weekend <b class="gsr">was</b> boring. On Sunday she <b class="gsr">stayed</b> at home. She <b class="gsy">didn\'t go anywhere</b> and she <b class="gsy">didn\'t see anybody</b>. She <b class="gsr">did</b> <b class="gsy">nothing</b> fun!',
+  vis:'<div role="img" aria-label="One negative only: didn\'t plus anywhere, anybody, anything, or a positive verb plus nowhere, nobody, nothing" class="gsvis">'+
+    '<span style="color:var(--muted)">📍</span><b class="gsy">anywhere · nowhere</b><span>didn\'t go <b class="gsy">anywhere</b></span>'+
+    '<span style="color:var(--muted)">👤</span><b class="gsy">anybody · nobody</b><span>didn\'t see <b class="gsy">anybody</b></span>'+
+    '<span style="color:var(--muted)">📦</span><b class="gsy">anything · nothing</b><span>did <b class="gsy">nothing</b> fun</span></div>',
+  rule:"Only one negative in a sentence: didn't + any-, or a positive verb + no-.",
+  uses:[{n:"didn’t + any-",v:{s:[["didn’t","v"],["+","n"],["anything · anybody · anywhere","k"]]},u:"The verb is already negative, so use any-.",e:"I [didn’t buy] **anything** at the market."},
+    {n:"positive verb + no-",v:{s:[["was · did","v"],["+","n"],["nothing · nobody · nowhere","k"]]},u:"The word no- is the negative, so the verb is positive.",e:"There [was] **nobody** at the desk."}],
+  pt:"Não fiz nada = I didn't do anything / I did nothing",
+  bad:["I didn't do nothing all weekend.",'I didn\'t do <b class="gsy">anything</b> all weekend.'],
+  tip:'didn\'t → <b class="gsy">any-</b> · positive verb → <b class="gsy">no-</b> · never both',
+  qs:[["We didn't go ___ on Sunday. We stayed at home.",["anywhere","nowhere","somewhere"]],
+      ["There was ___ at the reception, so we waited.",["nobody","anybody","not nobody"]],
+      ["Mia stayed at home on Sunday. Which sentence is correct?",["She went nowhere.","She didn't go nowhere.","She not went to anywhere."]]]};
+GSL["a2-1"]["Feelings: -ed or -ing?"]={
+  story:'Mia\'s weekend <b class="gsr">was</b> <b class="gsy">boring</b>: she <b class="gsr">cleaned</b> her flat all Saturday. On Sunday she <b class="gsr">was</b> <b class="gsy">tired</b>, so she <b class="gsr">watched</b> an old film. It <b class="gsr">was</b> really <b class="gsy">interesting</b>!',
+  vis:'<div role="img" aria-label="-ed adjectives say how a person feels; -ing adjectives describe the thing that causes the feeling" class="gsvis">'+
+    '<span style="color:var(--muted)">😴 the person feels</span><b class="gsy">-ed</b><span>Mia was <b class="gsy">tired</b>.</span>'+
+    '<span style="color:var(--muted)">🧹 the thing causes it</span><b class="gsy">-ing</b><span>Cleaning all day is <b class="gsy">tiring</b>.</span></div>',
+  rule:"-ed = how a person feels. -ing = the thing that causes the feeling.",
+  uses:[{n:"How you feel → -ed",v:{ic:"🙂 → 😮",cap:"I was surpris**ed**"},u:"Talk about a person’s feelings.",e:"I [was] **surprised** when the dog took my lunch."},
+    {n:"What causes it → -ing",v:{ic:"🎬",cap:"The film was surpris**ing**"},u:"Describe the thing, the place or the event.",e:"The end of the film [was] **surprising**."},
+    {alt:1,n:"Careful with people!",v:{two:[["I’m bored","I feel it",1],["I’m boring","others feel it!",0]]},u:"A person + -ing describes the person, not the feeling.",e:"My teacher [is] **interesting**: we love her classes."}],
+  pt:"I'm bored = estou entediado · It's boring = é chato · I'm boring = eu sou chato!",
+  bad:["I'm boring. Let's go out!",'I\'m <b class="gsy">bored</b>. Let\'s go out!'],
+  tip:'Your feeling → <b class="gsy">-ed</b> · the thing → <b class="gsy">-ing</b>',
+  qs:[["Mia cleaned all Saturday. On Sunday she was very ___.",["tired","tiring","tire"]],
+      ["I love old films. They're so ___!",["interesting","interested","interestings"]],
+      ["Ana says “I'm bored.” What does she mean?",["She has nothing fun to do.","People think she isn't fun.","She wants to watch a scary film."]]]};
+GSL["a2-1"]["Adjective + preposition: afraid of, good at, interested in"]={
+  story:'Mia <b class="gsr">asks</b>: “Are you <b class="gsy">afraid of</b> dogs?” — “Not at all. I\'m <b class="gsy">good with</b> animals.” Mia <b class="gsr">is</b> <b class="gsy">interested in</b> old films, and Ana <b class="gsr">loves</b> them too.',
+  vis:'<div role="img" aria-label="Adjective plus fixed preposition: afraid of, good at or good with, interested in" class="gsvis">'+
+    '<span style="color:var(--muted)">😨</span><b class="gsy">afraid of</b><span>dogs · the dark</span>'+
+    '<span style="color:var(--muted)">👍</span><b class="gsy">good at · good with</b><span>drawing · animals</span>'+
+    '<span style="color:var(--muted)">🎬</span><b class="gsy">interested in</b><span>old films · music</span></div>',
+  rule:"Some adjectives take a fixed preposition. Learn them together, as one chunk.",
+  uses:[{n:"Learn the chunk",v:{s:[["interested","n"],["in","k"],["photography","n"]]},u:"The preposition is fixed: don’t translate it.",e:"We[’re] excited **about** the trip."},
+    {n:"A verb after it → -ing",v:{s:[["good at","k"],["+","n"],["drawing","v"]]},u:"After the preposition, the verb takes -ing.",e:"She was good **at** [drawing]."},
+    {alt:1,n:"Not the Portuguese one",v:{two:[["PT","interessado **em** · bom **em**",0],["EN","interested **in** · good **at**",1]]},u:"Compare: the English preposition is often different.",e:"I[’m] tired **of** waiting!"}],
+  pt:"interested in = interessado em · good at = bom em · afraid of = com medo de",
+  bad:["I'm interested about music.",'I\'m interested <b class="gsy">in</b> music.'],
+  tip:'Learn the chunk: interested <b class="gsy">in</b> · good <b class="gsy">at</b> · afraid <b class="gsy">of</b>',
+  qs:[["Are you afraid ___ dogs?",["of","from","with"]],
+      ["Mia is interested ___ old films.",["in","on","about"]],
+      ["Which sentence is correct?",["She's good at singing.","She's good in sing.","She's very good at sing."]]]};
+GSL["a2-1"]["-ed sounds: /t/, /d/ or /ɪd/"]={
+  story:'Mia <b class="gsr">stayed</b> at home and <b class="gsr">watched</b> a film. Ana\'s sister <b class="gsr">laughed</b> for ten minutes. Ana <b class="gsr">wanted</b> to watch a film too!',
+  vis:'<div role="img" aria-label="Three sounds of -ed: watched sounds like t, stayed sounds like d, wanted adds a new syllable" class="gsvis">'+
+    '<span style="color:var(--muted)">/t/</span><b class="gsy">watched</b><span>“watcht” · 1 syllable</span>'+
+    '<span style="color:var(--muted)">/d/</span><b class="gsy">stayed</b><span>“stayd” · 1 syllable</span>'+
+    '<span style="color:var(--muted)">/ɪd/</span><b class="gsy">wanted</b><span>“want-id” · 2 syllables</span></div>',
+  rule:"The -ed ending adds a new syllable only after t or d: /ɪd/.",
+  uses:[{n:"/t/ after p, k, s, sh, ch, f",v:{s:[["stop","n"],["+ /t/","k"]],note:"stopped = “stopt”"},u:"One syllable: the -ed sounds like t.",e:"We [stopped] at a café."},
+    {n:"/d/ after other sounds",v:{s:[["clean","n"],["+ /d/","k"]],note:"cleaned = “cleand”"},u:"One syllable: the -ed sounds like d.",e:"She [cleaned] the kitchen."},
+    {n:"/ɪd/ after t and d",v:{s:[["visit","n"],["+ /ɪd/","v"]],note:"visited = “visit-id”"},u:"Only here: a new syllable.",e:"We [visited] my aunt."}],
+  pt:"Só depois de t ou d o -ed vira sílaba nova: wanted, needed.",
+  bad:["I work-ed all day. (2 syllables)",'I <b class="gsy">worked</b> all day. (1 syllable: “workt”)'],
+  tip:'Ends in t or d → <b class="gsy">/ɪd/</b> · all the others → no new syllable',
+  qs:[["Which verb has an extra syllable (/ɪd/)?",["decided","laughed","listened"]],
+      ["How many syllables are there in “watched”?",["One","Two","Three"]],
+      ["“We stopped for ice cream.” stopped sounds like…",["stopt","stop-ed","stop-id"]]]};
+/* ---------- a2-2 Plans ---------- */
+GSL["a2-2"]=GSL["a2-2"]||{};
+GSL["a2-2"]["Going to: plans and evidence"]={
+  story:'Ana and Jake <b class="gsr">are planning</b> a trip to Paraty. “I<b class="gsy">\'m going to book</b> the hotel tonight,” Ana <b class="gsr">says</b>. Then Jake <b class="gsr">looks</b> at the sky: “Oh no, it<b class="gsy">\'s going to rain</b>!”',
+  tl:{aria:"Timeline: Ana decided before; at the moment of speaking she says the plan; the booking is tonight, in the future",
+      real:[{x:140,t:"yesterday",lab:"decided",rest:"",sub:"the plan"}],
+      ghost:[{x:470,t:"tonight"}],
+      boxes:[{x1:300,x2:632,to:470,l:['I<tspan class="gsy">\'m going to</tspan>','<tspan class="gsy">book</tspan> the hotel.']}],
+      arrow:[160,450],now:300},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>Decided before</span><span><i class="gsdot im"></i>The future plan</span></div>',
+  vrows:[{t:"before",k:"real",tx:'Ana <b class="gsr">decided</b> to book a hotel.'}],
+  vnow:'“I<b class="gsy">\'m going to book</b> it tonight.”',
+  rule:"be going to + verb: a plan you already have, or a prediction you can see.",
+  uses:[{n:"A plan",v:{t:{now:110,d:[[60,"decided","o",76],[220,"take","i"]],a:[[60,220]]}},u:"You decided before you speak.",e:"We[’re going to take] a boat to the islands."},
+    {n:"Evidence now",v:{t:{now:110,d:[[200,"fall","i"]],a:[[110,200]],tx:[[110,30,"👀","cu-tem"]]}},u:"You can see it coming.",e:"Be careful! You[’re going to fall]!"}],
+  pt:"I'm going to book = Vou reservar · It's going to rain = Vai chover",
+  bad:["I going to book the hotel.",'I<b class="gsy">\'m going to</b> book the hotel.'],
+  tip:'Don\'t forget <b class="gsy">be</b>: I\'m / she\'s / they\'re going to',
+  qs:[["I ___ book the hotel tonight. I found a nice one.",["'m going to","going to","will going to"]],
+      ["Look at those clouds! It ___.",["'s going to rain","rains","is going to raining"]],
+      ["Why does Jake say “it's going to rain”?",["He can see dark clouds.","He read the forecast for May.","He always takes an umbrella."]]]};
+GSL["a2-2"]["Will: decisions now, offers and promises"]={
+  story:'Jake <b class="gsr">doesn\'t have</b> a big suitcase. Ana <b class="gsr">decides</b> right away: “No problem, I<b class="gsy">\'ll lend</b> you mine.” Jake <b class="gsr">smiles</b>: “I<b class="gsy">\'ll make</b> dinner for you on Saturday, then!”',
+  tl:{aria:"Timeline: at the moment of speaking Ana decides to lend her suitcase; Jake promises dinner on Saturday",
+      real:[],ghost:[{x:520,t:"Sat"}],
+      boxes:[{x1:20,x2:315,to:300,l:['No problem,','I<tspan class="gsy">\'ll lend</tspan> you mine.']},{x1:340,x2:632,to:520,l:['I<tspan class="gsy">\'ll make</tspan> dinner','for you!']}],
+      arrow:[300,505],now:300},
+  leg:'<div class="gsleg"><span><i class="gsdot" style="background:var(--gsy)"></i>You decide now, as you speak</span><span><i class="gsdot im"></i>The future</span></div>',
+  vrows:[{t:"Jake",k:"real",tx:'“I <b class="gsr">don\'t have</b> a big suitcase.”'}],
+  vnow:'Ana <b class="gsr">decides</b>: “I<b class="gsy">\'ll lend</b> you mine.”',
+  rule:"will + verb (no to): you decide now, offer, promise or give an opinion.",
+  uses:[{n:"A decision now",v:{t:{now:110,d:[[110,"","o"],[200,"close","i"]],a:[[110,200]],tx:[[78,36,"decide!","cu-tr"]]}},u:"You decide as you speak.",e:"It’s cold in here. I[’ll close] the window."},
+    {n:"Offers and promises",v:{ic:"🤝",cap:"I**’ll** help · I **won’t** forget"},u:"Say what you will do for someone.",e:"Don’t worry, I [won’t tell] anyone."},
+    {n:"Your opinion",v:{m:75,lab:"I think … will"},u:"What you think will happen.",e:"I think it[’ll be] sunny in Paraty."}],
+  pt:"I'll lend you = Eu te empresto · I won't forget = Não vou esquecer",
+  bad:["I will to call you later.",'I <b class="gsy">will call</b> you later.'],
+  tip:'<b class="gsy">will</b> + verb, no to · will not = <b class="gsy">won\'t</b>',
+  qs:[["The phone is ringing. — OK, I ___ it.",["'ll get","'m going to get","get"]],
+      ["I promise I ___ forget my charger this time.",["won't","don't","will not to"]],
+      ["Jake: “I'll make dinner for you on Saturday.” This is…",["an offer made now","an old plan","a fixed appointment"]]]};
+GSL["a2-2"]["Plan, decision or arrangement?"]={
+  story:'Jake <b class="gsr">writes</b> to the group: “<b class="gsy">We\'re leaving</b> on Friday at 7 a.m. Ana <b class="gsy">is going to book</b> the hotel tonight, and I<b class="gsy">\'ll send</b> you the address tomorrow.”',
+  vis:'<div role="img" aria-label="Three futures: arrangement with present continuous, plan with going to, decision now with will" class="gsvis">'+
+    '<span style="color:var(--muted)">📅 arrangement</span><b class="gsy">We\'re leaving</b><span>day + time fixed</span>'+
+    '<span style="color:var(--muted)">🗒️ plan</span><b class="gsy">is going to book</b><span>decided before</span>'+
+    '<span style="color:var(--muted)">⚡ decision now</span><b class="gsy">I\'ll send</b><span>decided while writing</span></div>',
+  rule:"Plan → going to. Fixed arrangement → present continuous. Decision now → will.",
+  uses:[{n:"A plan",v:{t:{now:110,d:[[60,"decided","o",76],[220,"","i"]],a:[[60,220]]}},u:"You already decided: be going to.",e:"I[’m going to take] my camera."},
+    {n:"An arrangement",v:{t:{now:110,d:[[210,"📅 Fri 6:30","o"]]}},u:"Fixed with a day and a time: present continuous.",e:"We[’re meeting] at the bus station at 6:30."},
+    {n:"A decision now",v:{t:{now:110,d:[[110,"","o"],[200,"","i"]],a:[[110,200]],tx:[[78,36,"decide!","cu-tr"]]}},u:"You decide as you speak: will.",e:"You need sunscreen? I[’ll bring] some."}],
+  pt:"plano = going to · compromisso marcado = -ing · decisão na hora = will",
+  bad:["The phone is ringing. I'm going to get it.",'The phone is ringing. I<b class="gsy">\'ll get</b> it.'],
+  tip:'Decided before → <b class="gsy">going to</b> · in the diary → <b class="gsy">-ing</b> · deciding now → <b class="gsy">will</b>',
+  qs:[["We ___ for Paraty on Friday at 7 a.m. It's all booked.",["'re leaving","'ll leave","'re going leave"]],
+      ["“There's no milk.” — “Really? I ___ some now.”",["'ll buy","'m buying","'m going to buy"]],
+      ["Ana: “I'm going to book the hotel tonight.” When did she decide?",["Before she spoke.","While she was speaking.","Jake decided for her."]]]};
+GSL["a2-2"]["Make or do?"]={
+  story:'“Before the trip I need to <b class="gsy">do</b> my homework and <b class="gsy">make</b> a list,” Ana <b class="gsr">says</b>. Jake <b class="gsr">laughs</b> and <b class="gsr">promises</b>: “I\'ll <b class="gsy">make</b> dinner on Saturday.”',
+  vis:'<div role="img" aria-label="make means create something; do is for tasks and jobs" class="gsvis">'+
+    '<span style="color:var(--muted)">🛠️ create</span><b class="gsy">make</b><span>a list · dinner · a cake</span>'+
+    '<span style="color:var(--muted)">✅ task</span><b class="gsy">do</b><span>homework · the shopping · the dishes</span></div>',
+  rule:"make = create or produce something. do = tasks, jobs and activities.",
+  uses:[{n:"make = create",v:{ic:"🎂 📝 📞",cap:"**make** a cake · a plan · a phone call"},u:"Something new exists after it.",e:"We need to [make] a decision today."},
+    {n:"do = tasks",v:{ic:"🧽 🛒 💪",cap:"**do** the dishes · the shopping · exercise"},u:"Jobs, tasks and activities.",e:"He always [does] the shopping on Saturdays."},
+    {alt:1,n:"Fixed chunks",v:{two:[["make","a mistake · friends · noise",1],["do","your best · a course",1]]},u:"Some don’t follow the rule: learn them as chunks.",e:"Don’t worry, everybody [makes] mistakes!"}],
+  pt:"Em português é tudo “fazer”: make = criar · do = tarefa",
+  bad:["I need to make my homework.",'I need to <b class="gsy">do</b> my homework.'],
+  tip:'Something new → <b class="gsy">make</b> · a task → <b class="gsy">do</b>',
+  qs:[["I'll ___ dinner for you on Saturday.",["make","do","work"]],
+      ["Can you ___ the dishes after lunch?",["do","make","have"]],
+      ["Which sentence is correct?",["I made a mistake.","I did a mistake.","I did a mistaken."]]]};
+/* ---------- a2-3 Compare ---------- */
+GSL["a2-3"]=GSL["a2-3"]||{};
+GSL["a2-3"]["Comparatives and superlatives"]={
+  story:'Ana <b class="gsr">needs</b> a new phone: hers <b class="gsr">is</b> <b class="gsy">older than</b> her car! Priya <b class="gsr">shows</b> her two. One <b class="gsr">is</b> <b class="gsy">cheaper</b>, and the other <b class="gsr">is</b> <b class="gsy">the most popular</b> in the shop.',
+  vis:'<div role="img" aria-label="Three phones: cheap, cheaper, the cheapest" class="gsvis">'+
+    '<span style="color:var(--muted)">📱 £150</span><b class="gsy">cheap</b><span>one phone</span>'+
+    '<span style="color:var(--muted)">📱 £120</span><b class="gsy">cheaper than</b><span>two phones</span>'+
+    '<span style="color:var(--muted)">📱 £99</span><b class="gsy">the cheapest</b><span>the whole shop</span></div>',
+  rule:"Two things: -er / more … than. One in the whole group: the -est / the most.",
+  uses:[{n:"Two things",v:{sc:[["light",1,0],["heavier",2,1]]},u:"Short adjectives: -er + than.",e:"The green phone [is] **heavier than** the black one."},
+    {n:"The whole group",v:{sc:[["good",1,0],["better",2,0],["the best",3,1]]},u:"One against all the others: the -est. good → the best.",e:"It [has] **the best** battery in the shop."},
+    {n:"Long adjectives",v:{sc:[["popular",1,0],["more …",2,1],["the most …",3,1]]},u:"Two or more syllables: more / the most.",e:"This one [is] **more expensive than** the green one."}],
+  pt:"cheaper than = mais barato que · the cheapest = o mais barato",
+  bad:["It's more cheap that the other one.",'It\'s <b class="gsy">cheaper than</b> the other one.'],
+  tip:'Short → <b class="gsy">-er than</b> · long → <b class="gsy">more … than</b> · “que” = <b class="gsy">than</b>',
+  qs:[["This phone is ___ than the popular one.",["cheaper","more cheap","cheapest"]],
+      ["It's ___ phone in the shop. Everybody buys it.",["the most popular","more popular than","the popularest"]],
+      ["Why does Ana take the cheaper phone?",["The other is too expensive.","It's the best phone in the shop.","It's lighter than the other one."]]]};
+GSL["a2-3"]["Very, really, too or absolutely?"]={
+  story:'The popular phone <b class="gsr">takes</b> <b class="gsy">really</b> good photos, but it<b class="gsr">\'s</b> <b class="gsy">too</b> expensive for Ana. The green one <b class="gsr">is</b> cheaper, and Ana <b class="gsr">thinks</b> it<b class="gsr">\'s</b> <b class="gsy">absolutely</b> perfect.',
+  vis:'<div role="img" aria-label="very or really with normal adjectives, absolutely with extreme adjectives, too for a problem" class="gsvis">'+
+    '<span style="color:var(--muted)">normal</span><b class="gsy">very · really</b><span>good · cheap · cold</span>'+
+    '<span style="color:var(--muted)">extreme</span><b class="gsy">absolutely · really</b><span>perfect · amazing</span>'+
+    '<span style="color:var(--muted)">a problem</span><b class="gsy">too</b><span>expensive · small</span></div>',
+  rule:"very / really + normal adjective · absolutely + extreme adjective · too = more than you want.",
+  uses:[{n:"Normal adjectives",v:{sc:[["good",1,0],["very good",2,1]]},u:"Make a normal adjective stronger.",e:"The camera [is] **very** good."},
+    {n:"Extreme adjectives",v:{sc:[["good",1,0],["very good",2,0],["amazing",4,1]]},u:"They are already 100%: use absolutely or really, not very.",e:"It [was] **absolutely** freezing last night."},
+    {alt:1,n:"too = a problem",v:{two:[["very expensive","I can still buy it",0],["too expensive","I can’t buy it",1]]},u:"Too means more than you want or need.",e:"This bag [is] **too** small for my laptop."}],
+  pt:"very = muito · absolutely amazing = simplesmente incrível · too = demais (um problema)",
+  bad:["The view was very amazing.",'The view was <b class="gsy">absolutely</b> amazing.'],
+  tip:'Extreme words (amazing, freezing, huge) → <b class="gsy">absolutely</b>, not very',
+  qs:[["It's ___ expensive. I can't buy it.",["too","very","absolutely"]],
+      ["The view from the hotel was ___ amazing!",["really","very","too much"]],
+      ["“This phone is too heavy.” What does it mean?",["It's heavier than I want.","It's nice and heavy.","It's a little heavy, but OK."]]]};
+GSL["a2-3"]["Adjective or adverb? quick / quickly, good / well"]={
+  story:'Priya <b class="gsr">says</b> the popular phone <b class="gsr">takes</b> photos <b class="gsy">really well</b> at night and <b class="gsr">charges</b> <b class="gsy">quickly</b>. It <b class="gsr">has</b> a <b class="gsy">good</b> camera and a <b class="gsy">quick</b> charger.',
+  vis:'<div role="img" aria-label="An adjective describes a noun; an adverb describes a verb" class="gsvis">'+
+    '<span style="color:var(--muted)">adjective + noun</span><b class="gsy">good · quick</b><span>a good camera</span>'+
+    '<span style="color:var(--muted)">verb + adverb</span><b class="gsy">well · quickly</b><span>it charges quickly</span></div>',
+  rule:"Adjective → describes a noun. Adverb → describes a verb (often adjective + -ly).",
+  uses:[{n:"Adjective + noun",v:{s:[["a","n"],["careful","k"],["driver","n"]]},u:"It describes the person or thing.",e:"She[’s] a **careful** driver."},
+    {n:"Verb + adverb",v:{s:[["drive","v"],["carefully","k"]],ar:1},u:"It describes how you do it.",e:"Please [drive] **carefully**."},
+    {alt:1,n:"Irregular",v:{two:[["good","→ **well**",1],["fast · hard","→ fast · hard",1]]},u:"good → well. fast and hard don’t change.",e:"He [works] **hard** and [runs] **fast**."}],
+  pt:"good = bom · well = bem · quickly = rapidamente",
+  bad:["She speaks English very good.",'She speaks English very <b class="gsy">well</b>.'],
+  tip:'How you do it → <b class="gsy">adverb</b>: well, quickly, carefully',
+  qs:[["The new phone charges very ___.",["quickly","quick","more quick"]],
+      ["You're doing ___! Most people take an hour.",["well","good","nice"]],
+      ["Which sentence is correct?",["He's a fast runner.","He runs fastly.","He's a runner fastly."]]]};
+GSL["a2-3"]["How much? a few, a little, too much, enough"]={
+  story:'“I <b class="gsr">don\'t have</b> <b class="gsy">enough</b> money for this one,” Ana <b class="gsr">says</b>. Priya <b class="gsr">shows</b> her a cheaper phone. There <b class="gsr">are</b> <b class="gsy">a few</b> nice colours, and Ana <b class="gsr">needs</b> <b class="gsy">a little</b> time to choose.',
+  vis:'<div role="img" aria-label="a few with plural nouns, a little with uncountable nouns, enough for the right amount" class="gsvis">'+
+    '<span style="color:var(--muted)">🎨</span><b class="gsy">a few · too many</b><span>+ plural: colours</span>'+
+    '<span style="color:var(--muted)">⏳</span><b class="gsy">a little · too much</b><span>+ uncountable: time</span>'+
+    '<span style="color:var(--muted)">✅</span><b class="gsy">enough</b><span>the right amount</span></div>',
+  rule:"a few + plural · a little + uncountable · too much / too many = more than you want · enough = the right amount.",
+  uses:[{n:"Things you count",v:{ic:"☕ ☕ ☕",cap:"**a few** cafés · **too many** cars"},u:"Plural nouns: a few, too many.",e:"There [are] **a few** good cafés near here."},
+    {n:"Things you can’t count",v:{ic:"🥛 🚗💨",cap:"**a little** milk · **too much** traffic"},u:"Uncountable nouns: a little, too much.",e:"There[’s] **too much** traffic in the city."},
+    {n:"enough",v:{two:[["enough + noun","enough **chairs**",1],["adjective + enough","big **enough**",1]]},u:"Before a noun, but after an adjective.",e:"This bag [isn’t] big **enough**."}],
+  pt:"a few = alguns · a little = um pouco · too much / many = demais · enough = suficiente",
+  bad:["He isn't enough old to drive.",'He isn\'t <b class="gsy">old enough</b> to drive.'],
+  tip:'enough + <b class="gsy">noun</b> · <b class="gsy">adjective</b> + enough',
+  qs:[["Can I have ___ milk in my coffee, please?",["a little","a few","a little of"]],
+      ["There are ___ cars in the city centre. It's awful!",["too many","too much","enough"]],
+      ["“I don't have enough money.” What does Ana mean?",["She can't pay for it.","She has more money than she needs.","She has the exact price."]]]};
+/* ---------- a2-4 Experiences ---------- */
+GSL["a2-4"]=GSL["a2-4"]||{};
+GSL["a2-4"]["Present perfect: your life so far and news"]={
+  story:'At a party in London, Tom <b class="gsr">asks</b>: “<b class="gsy">Have</b> you ever <b class="gsy">seen</b> this band live?” — “Yes! I<b class="gsy">\'ve seen</b> them twice.” You <b class="gsr">moved</b> to London in March, and you<b class="gsy">\'ve</b> just <b class="gsy">arrived</b> at the party.',
+  tl:{aria:"Timeline: your life so far, a move to London in March, and arriving at the party a moment ago",
+      real:[{x:330,t:"March",lab:"moved",rest:" to London",sub:"past simple"}],
+      spans:[{x1:40,x2:575,y:130,w:7}],ghost:[],
+      boxes:[{x1:8,x2:280,to:110,l:['I<tspan class="gsy">\'ve seen</tspan> them','twice.']},{x1:380,x2:632,to:555,l:['I<tspan class="gsy">\'ve just</tspan>','<tspan class="gsy">arrived</tspan>.']}],
+      arrow:null,now:575},
+  leg:'<div class="gsleg"><span><i class="gsdot"></i>Finished time → past simple</span><span><i class="gsdot" style="background:var(--gsy);border-radius:3px;width:24px;height:7px;vertical-align:2px"></i>Your life up to now → present perfect</span></div>',
+  vrows:[{t:"life",k:"real",tx:'No date: I<b class="gsy">\'ve seen</b> them twice.'},{t:"March",k:"real",tx:'You <b class="gsr">moved</b> to London.'},{t:"9 p.m.",k:"real",tx:'You<b class="gsy">\'ve just arrived</b> at the party.'}],
+  rule:"Present perfect = have / has + participle. It connects the past to now.",
+  uses:[{n:"Your life so far",v:{t:{L:"born",sp:[[16,230,"your life so far","y"]],d:[[95,"?","q"],[165,"?","q"]]}},u:"An experience at some time in your life. No date.",e:"[Have] you ever [eaten] Indian food?"},
+    {n:"A period still running",v:{t:{sp:[[140,230,"","y"]],b:[[140,230,"this week"]],r:[[158,214,2]]}},u:"The period isn’t over: today, this week, this year.",e:"We[’ve visited] two museums this week."},
+    {n:"Recent, still matters",v:{t:{d:[[178,"made friends","o",72]],a:[[178,230]],tx:[[204,20,"already","cu-ty"]]}},u:"It happened recently and the result is here now.",e:"I[’ve already made] some friends."},
+    {alt:1,n:"Finished time → past simple",v:{t:{b:[[55,115,"in 2023"]],d:[[85,"","o"]]}},u:"You say when (last year, in 2023, ago): it’s finished.",e:"I [saw] them in 2023."}],
+  pt:"Have you ever…? = Você já…? · I've just arrived = Acabei de chegar",
+  bad:["I have seen them last year.",'I <b class="gsy">saw</b> them last year.'],
+  tip:'You say when (last year, ago) → <b class="gsy">past simple</b> · no date → <b class="gsy">present perfect</b>',
+  qs:[["“___ you ever been to a quiz night?” — “No, never.”",["Have","Did","Were"]],
+      ["I ___ to London in March.",["moved","'ve moved","have been moving"]],
+      ["“I've just arrived.” When did you arrive?",["A few minutes ago.","In March, when I moved.","Tomorrow, after the quiz."]]]};
+GSL["a2-4"]["Have (possess) or present perfect?"]={
+  story:'At the restaurant, Tom <b class="gsr">says</b>: “Sorry, we <b class="gsy">don\'t have</b> a reservation.” He <b class="gsy">hasn\'t booked</b> a table, and you <b class="gsy">haven\'t had</b> dinner yet!',
+  vis:'<div role="img" aria-label="have meaning possess: negative don\'t have plus a noun. Present perfect: haven\'t plus a participle" class="gsvis">'+
+    '<span style="color:var(--muted)">🔑</span><b class="gsy">don\'t have</b><span>have = possess · + a noun</span>'+
+    '<span style="color:var(--muted)">⏱️</span><b class="gsy">haven\'t</b><span>present perfect · + a participle</span></div>',
+  rule:"have = possess → don't have. haven't comes only before a participle.",
+  uses:[{n:"have = possess",v:{s:[["I","n"],["don’t have","v"],["a car","k"]]},u:"Negative: don’t / doesn’t have. Past: didn’t have.",e:"We [didn’t have] time for lunch."},
+    {n:"Present perfect",v:{s:[["I","n"],["haven’t","v"],["booked","k"]]},u:"haven’t / hasn’t + participle (booked, called, had).",e:"She [hasn’t called] me yet."},
+    {alt:1,n:"Look at the next word",v:{two:[["+ participle","haven’t **had**",1],["+ noun","don’t have **time**",1]]},u:"A participle or a noun? That tells you.",e:"I [haven’t had] lunch, and I [don’t have] time now."}],
+  pt:"Não tenho carro = I don't have a car · Ainda não reservei = I haven't booked yet",
+  bad:["I haven't a car.",'I <b class="gsy">don\'t have</b> a car.'],badLab:'🤔 Not natural:',goodLab:'✓ Natural:',
+  tip:'haven\'t + <b class="gsy">participle</b> · don\'t have + <b class="gsy">noun</b>',
+  qs:[["Sorry, we ___ a reservation. Can we wait at the bar?",["don't have","haven't","didn't had"]],
+      ["I ___ my homework yet.",["haven't done","don't have done","didn't have done"]],
+      ["Which sentence is correct?",["We didn't have time.","We hadn't time.","We haven't time yesterday."]]]};
+/* ---------- b1-2 Rules & advice (A2) ---------- */
+GSL["b1-2"]=GSL["b1-2"]||{};
+GSL["b1-2"]["Should, have to, must"]={
+  story:'You <b class="gsr">have</b> a sore throat. Nadia, the pharmacist, <b class="gsr">says</b>: “You <b class="gsy">should drink</b> lots of warm water. You <b class="gsy">have to take</b> one tablet every six hours, and you <b class="gsy">must read</b> the leaflet first.”',
+  vis:'<div role="img" aria-label="should is advice, have to is necessary, must is a strong obligation" class="gsvis">'+
+    '<span style="color:var(--muted)">💡 advice</span><b class="gsy">should</b><span>a good idea</span>'+
+    '<span style="color:var(--muted)">📋 necessary</span><b class="gsy">have to</b><span>a rule</span>'+
+    '<span style="color:var(--muted)">❗ very strong</span><b class="gsy">must</b><span>really important</span></div>',
+  rule:"should = advice · have to = necessary, a rule · must = strong obligation.",
+  uses:[{n:"Advice",v:{m:40,lab:"should = a good idea"},u:"You recommend it, but it’s their choice.",e:"You [should go] to bed early."},
+    {n:"Necessary",v:{m:80,lab:"have to = a rule"},u:"It’s necessary, often a rule from outside.",e:"Nurses [have to wear] a uniform."},
+    {n:"Strong obligation",v:{m:100,lab:"must = very important"},u:"Very strong: signs, laws, or what you feel is essential.",e:"You [must wear] a seat belt."}],
+  pt:"should = deveria · have to = tem que · must = é obrigatório",
+  bad:["You should to rest.",'You <b class="gsy">should rest</b>.'],
+  tip:'<b class="gsy">should / must</b> + verb, no to · but <b class="gsy">have to</b> + verb',
+  qs:[["You ___ drink lots of warm water. It will help.",["should","should to","must to"]],
+      ["Nurses ___ wear a uniform at work. It's a rule.",["have to","should to","has to"]],
+      ["Nadia says “You should drink warm water.” This is…",["advice","a law","a strong rule"]]]};
+GSL["b1-2"]["Mustn't or don't have to?"]={
+  story:'“You <b class="gsy">don\'t have to see</b> a doctor for a sore throat,” Nadia <b class="gsr">says</b>. “But you <b class="gsy">mustn\'t take</b> more than four tablets a day.”',
+  vis:'<div role="img" aria-label="mustn\'t means not allowed; don\'t have to means not necessary" class="gsvis">'+
+    '<span style="color:var(--muted)">🚫 not allowed</span><b class="gsy">mustn\'t</b><span>no choice</span>'+
+    '<span style="color:var(--muted)">🤷 not necessary</span><b class="gsy">don\'t have to</b><span>your choice</span></div>',
+  rule:"mustn't = it's not allowed. don't have to = it's not necessary: you choose.",
+  uses:[{n:"Not allowed",v:{ic:"🚫",cap:"**mustn’t** = no choice"},u:"It’s forbidden or dangerous.",e:"You [mustn’t use] your phone in the exam."},
+    {n:"Not necessary",v:{ic:"🤷",cap:"**don’t have to** = you choose"},u:"You can, but you don’t need to.",e:"It’s Saturday! We [don’t have to get up] early."}],
+  pt:"mustn't = não pode (proibido) · don't have to = não precisa",
+  bad:["You don't have to smoke here. It's forbidden.",'You <b class="gsy">mustn\'t</b> smoke here. It\'s forbidden.'],
+  tip:'Forbidden → <b class="gsy">mustn\'t</b> · not necessary → <b class="gsy">don\'t have to</b>',
+  qs:[["You ___ take more than four tablets a day. It's dangerous.",["mustn't","don't have to","haven't to"]],
+      ["It's a free museum. You ___ pay.",["don't have to","mustn't","doesn't have to"]],
+      ["“You don't have to see a doctor.” What does Nadia mean?",["It isn't necessary.","You can't see a doctor.","The doctor isn't open today."]]]};
+/* ---------- a2-5 People & places ---------- */
+GSL["a2-5"]=GSL["a2-5"]||{};
+GSL["a2-5"]["Relative pronouns: who, which, where, that"]={
+  story:'At her party, Lucy <b class="gsr">explains</b> who is who. Maya is the girl <b class="gsy">who</b> <b class="gsr">made</b> the cake. The big box is the present <b class="gsy">which</b> her brother <b class="gsr">bought</b>. And this is the room <b class="gsy">where</b> she <b class="gsr">slept</b> as a child.',
+  vis:'<div role="img" aria-label="who for people, which for things, where for places, that for people or things" class="gsvis">'+
+    '<span style="color:var(--muted)">👤 people</span><b class="gsy">who</b><span>the girl who…</span>'+
+    '<span style="color:var(--muted)">🎁 things</span><b class="gsy">which</b><span>the present which…</span>'+
+    '<span style="color:var(--muted)">📍 places</span><b class="gsy">where</b><span>the room where…</span>'+
+    '<span style="color:var(--muted)">👤 / 🎁</span><b class="gsy">that</b><span>= who or which</span></div>',
+  rule:"who = people · which = things · where = places · that = people or things.",
+  uses:[{n:"People → who",v:{s:[["👤 the man","n"],["who","k"],["plays","v"]],ar:1},u:"Say which person you mean.",e:"Dan is the man **who** [plays] the guitar."},
+    {n:"Things → which",v:{s:[["🖼️ the photos","n"],["which","k"],["are on the wall","v"]],ar:1},u:"Say which thing you mean.",e:"I love the photos **which** [are] on the wall."},
+    {n:"Places → where",v:{s:[["☕ the café","n"],["where","k"],["we met","v"]],ar:1},u:"Say which place you mean.",e:"This is the café **where** we [met]."}],
+  pt:"Em português é tudo “que”. who = pessoa · which = coisa · where = lugar",
+  bad:["The man which lives here is a doctor.",'The man <b class="gsy">who</b> lives here is a doctor.'],
+  tip:'Person → <b class="gsy">who</b> · thing → <b class="gsy">which</b> · place → <b class="gsy">where</b>',
+  qs:[["Maya is the girl ___ lives next door to Lucy.",["who","which","where"]],
+      ["This is the room ___ I slept as a child.",["where","which","who"]],
+      ["“That's the present which my brother bought.” Who bought it?",["Her brother.","Lucy herself.","The girl next door."]]]};
+GSL["a2-5"]["Don't repeat the person or thing"]={
+  story:'Lucy <b class="gsr">shows</b> Ana a photo: “That\'s my grandma, the woman <b class="gsy">who</b> <b class="gsr">taught</b> me to dance. And that\'s the present <b class="gsy">which</b> my brother <b class="gsr">bought</b>.”',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="the present which my brother bought: which already means the present"><span>the present</span><span class="gsxtra"><b class="gsy">which</b> my brother bought<small>which = the present · don\'t add it again</small></span></div>',
+  rule:"who, which and that already mean the person or thing. Don't add he, she, it or them.",
+  uses:[{n:"who = the person",v:{s:[["the people","n"],["who","k"],["live here","v"]],note:"✗ who they live here"},u:"No he, she or they after who.",e:"The people **who** [live] here are friendly."},
+    {n:"which / that = the thing",v:{s:[["the phone","n"],["that","k"],["I bought","v"]],note:"✗ that I bought it"},u:"No it or them at the end.",e:"This is the jacket **that** I [lost]."}],
+  pt:"o bolo que a Maya fez = the cake that Maya made (✗ made it)",
+  bad:["This is the cake that Maya made it.",'This is the cake that Maya <b class="gsy">made</b>.'],
+  tip:'who / which / that = the person or thing → <b class="gsy">no he, she, it, them</b>',
+  qs:[["Dan is the friend ___ at university.",["Lucy met","Lucy met him","who Lucy met him"]],
+      ["The girl ___ the cake is Maya.",["who made","who she made","which made"]],
+      ["Which sentence is correct?",["That's the phone I bought.","That's the phone I bought it.","That's the phone what I bought."]]]};
+GSL["a2-5"]["That: drop it or keep it?"]={
+  story:'Lucy <b class="gsr">says</b>: “Dan is the friend I <b class="gsr">met</b> at university. And that\'s my grandma, the person <b class="gsy">that</b> <b class="gsr">taught</b> me to dance.”',
+  vis:'<div role="img" aria-label="Drop that when a subject comes after it; keep that when it is the subject" class="gsvis">'+
+    '<span style="color:var(--muted)">✂️ drop it</span><b class="gsy">(that) + I / we / she</b><span>the friend (that) I met</span>'+
+    '<span style="color:var(--muted)">📌 keep it</span><b class="gsy">that + verb</b><span>the person that taught me</span></div>',
+  rule:"Drop that when a subject comes after it. Keep it when that is the subject.",
+  uses:[{n:"You can drop it",v:{s:[["the film","n"],["(that)","k"],["we saw","v"]]},u:"A subject (I, we, she…) comes after that.",e:"The jacket I [bought] is too small."},
+    {n:"After say, think, know",v:{s:[["I think","v"],["(that)","k"],["it’s great","n"]]},u:"In conversation, people usually drop it.",e:"I [think] it’s going to rain."},
+    {alt:1,n:"Keep it",v:{s:[["the man","n"],["that","k"],["lives here","v"]],note:"that = the subject"},u:"A verb comes after that: it’s the subject. Keep it.",e:"It’s a film **that** [won] an Oscar."}],
+  pt:"Dá para tirar o that quando vem um sujeito depois: the book (that) I read",
+  bad:["The man lives next door is a pilot.",'The man <b class="gsy">that</b> lives next door is a pilot.'],
+  tip:'that + <b class="gsy">I / you / she…</b> → drop it if you want · that + <b class="gsy">verb</b> → keep it',
+  qs:[["Which sentence is correct?",["The cake Maya made is great.","The cake made Maya is great.","The cake that Maya made it is great."]],
+      ["Where can you drop that?",["the photos (that) I took","the woman (that) taught me","a film (that) won an Oscar"]],
+      ["She's the person ___ taught me to dance.",["that","what","which"]]]};
+GSL["a2-5"]["Word classes: noun, verb, adjective, adverb"]={
+  story:'Maya <b class="gsr">is</b> a <b class="gsy">great</b> cook. Dan <b class="gsr">plays</b> the guitar <b class="gsy">beautifully</b>. Lucy\'s grandma <b class="gsr">dances</b> every Sunday: it <b class="gsr">makes</b> her <b class="gsy">happy</b>.',
+  vis:'<div role="img" aria-label="Word classes: cook is a noun, dances is a verb, great and happy are adjectives, beautifully is an adverb" class="gsvis">'+
+    '<span style="color:var(--muted)">noun</span><b class="gsy">cook · guitar</b><span>a person or thing</span>'+
+    '<span style="color:var(--muted)">verb</span><b class="gsy">plays · dances</b><span>an action</span>'+
+    '<span style="color:var(--muted)">adjective</span><b class="gsy">great · happy</b><span>describes a noun</span>'+
+    '<span style="color:var(--muted)">adverb</span><b class="gsy">beautifully</b><span>describes the action</span></div>',
+  rule:"Every word has a job. The job tells you the form: help (noun / verb), helpful (adjective), helpfully (adverb).",
+  uses:[{n:"Noun",v:{s:[["a · the · my","n"],["+","n"],["teacher","k"]]},u:"A person, thing or idea. After a, the, my.",e:"She[’s] a great **teacher**."},
+    {n:"Verb",v:{s:[["I · you · to","n"],["+","n"],["teach","v"]]},u:"An action. After I, you, she… or to.",e:"She [teaches] English."},
+    {n:"Adjective",v:{s:[["a","n"],["helpful","k"],["friend","n"]]},u:"Describes a noun: before it, or after be.",e:"Lucy[’s] really **helpful**."},
+    {n:"Adverb",v:{s:[["spoke","v"],["quietly","k"]]},u:"Describes how you do something.",e:"He [spoke] **quietly**."}],
+  pt:"noun = substantivo · verb = verbo · adjective = adjetivo · adverb = advérbio",
+  bad:["She is very success.",'She is very <b class="gsy">successful</b>.'],
+  tip:'After be / very → <b class="gsy">adjective</b> · after a / the → <b class="gsy">noun</b>',
+  qs:[["Maya is a great ___. Her cakes are amazing.",["cook","cooking","cooks"]],
+      ["Dan plays the guitar really ___.",["well","good","nice"]],
+      ["Which word is an adverb?",["quietly","quiet","quietness"]]]};
+/* ---------- a2-6 Clothes & style ---------- */
+GSL["a2-6"]=GSL["a2-6"]||{};
+GSL["a2-6"]["Adjective order"]={
+  story:'Ana <b class="gsr">needs</b> a dress for a birthday dinner. “I<b class="gsr">\'d like</b> a <b class="gsy">nice long blue</b> dress,” she <b class="gsr">says</b>. Then she <b class="gsr">sees</b> some <b class="gsy">little black leather</b> shoes and <b class="gsr">loves</b> them.',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="a nice long blue dress: opinion, then size, then colour, then the noun"><span>a</span><span class="gsxtra"><b class="gsy">nice</b><small>opinion</small></span><span class="gsxtra"><b class="gsy">long</b><small>size</small></span><span class="gsxtra"><b class="gsy">blue</b><small>colour</small></span><span>dress</span></div>',
+  rule:"Adjectives go before the noun, in a fixed order: opinion → size → age → colour → origin → material.",
+  uses:[{n:"Before the noun",v:{s:[["a","n"],["green","k"],["scarf","n"]],note:"✗ a scarf green"},u:"One adjective: always before the noun.",e:"She [bought] a **green** scarf."},
+    {n:"Two or more: the order",v:{s:[["opinion","k"],["size","k"],["age","k"],["colour","k"],["origin","k"],["material","k"],["noun","n"]],ar:1},u:"Follow this order.",e:"I [found] a **small old Italian** bag."},
+    {alt:1,n:"No -s on adjectives",v:{two:[["✗","reds shoes",0],["✓","red shoe**s**",1]]},u:"Only the noun takes -s.",e:"I [love] these **white** trainers."}],
+  pt:"Português: um vestido azul longo · Inglês: a long blue dress",
+  bad:["a blue long dress",'a <b class="gsy">long blue</b> dress'],
+  tip:'opinion → size → age → <b class="gsy">colour</b> → origin → <b class="gsy">material</b> → noun',
+  qs:[["I'd like a ___ dress.",["nice long blue","blue long nice","long nice blue"]],
+      ["She's wearing ___.",["red shoes","reds shoes","shoes reds"]],
+      ["Which order is correct?",["a beautiful silk scarf","a silk beautiful scarf","a scarf beautiful silk"]]]};
+GSL["a2-6"]["Wear, put on, try on"]={
+  story:'“Can I <b class="gsy">try on</b> this dress?” Ana <b class="gsr">asks</b>. It\'s too big, so Olivia <b class="gsr">brings</b> a small one: “<b class="gsy">Put</b> it <b class="gsy">on</b>!” Then she <b class="gsr">shows</b> Ana a scarf, but Ana <b class="gsr">doesn\'t</b> usually <b class="gsy">wear</b> scarves.',
+  vis:'<div role="img" aria-label="wear: have it on; put on: start to wear; take off: remove; try on: test it in a shop" class="gsvis">'+
+    '<span style="color:var(--muted)">👕</span><b class="gsy">wear</b><span>have it on your body</span>'+
+    '<span style="color:var(--muted)">🧥</span><b class="gsy">put on · take off</b><span>start to wear · remove</span>'+
+    '<span style="color:var(--muted)">🪞</span><b class="gsy">try on</b><span>in a shop: does it fit?</span></div>',
+  rule:"wear = have it on · put on = start to wear · take off = remove · try on = test it in a shop.",
+  uses:[{n:"wear",v:{ic:"🧥",cap:"have it on your body"},u:"Now → I’m wearing. Habit → I usually wear.",e:"He[’s wearing] a pair of old jeans."},
+    {n:"put on · take off",v:{s:[["put on","k"],["↔","n"],["take off","v"]]},u:"Start to wear it · remove it.",e:"[Take off] your shoes, please."},
+    {n:"try on",v:{ic:"🪞",cap:"Does it fit?"},u:"Wear it in a shop to see if it fits.",e:"Can I [try] these jeans **on**?"}],
+  pt:"usar roupa = wear (✗ use) · vestir = put on · tirar = take off · experimentar = try on",
+  bad:["I'm using a red shirt today.",'I\'m <b class="gsy">wearing</b> a red shirt today.'],
+  tip:'Clothes on your body → <b class="gsy">wear</b>, never use',
+  qs:[["I don't usually ___ scarves.",["wear","use","put on"]],
+      ["It's hot in here. I'm going to ___ my jacket.",["take off","put on","wear off"]],
+      ["Ana asks “Can I try it on?” What does she want?",["To see if it fits.","To wear it to the party now.","To take it home for free."]]]};
+
 function gsFor(m,p){var b=GSL[m.id]||(m.base&&GSL[m.base.id])||GSL[String(m.id).split("#")[0]];return b&&p&&b[p.t]||null}
 function gsTlH(T){var s='<svg class="gstl" viewBox="0 20 640 210" role="img" aria-label="'+(T.aria||'Timeline: what really happened and the imagined past')+'">',y=160;
   s+='<line x1="24" y1="'+y+'" x2="600" y2="'+y+'" class="gsax" stroke-width="3"/><path d="M612 '+y+'l-14-7v14z" class="gsaxf"/>';
