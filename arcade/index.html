@@ -3487,10 +3487,10 @@ function finish(m,k,pct,review,note,tm){
     if(pct>=PASS&&certOK(m)&&!S.cpDate[m.id])S.cpDate[m.id]=Date.now();
   }else{
     var st=starsFor(pct),rec=S.stars[m.id]||(S.stars[m.id]={}),old=rec[k]||0;
-    if(st>old){gain=(st-old)*15;rec[k]=st}
+    var STARCOIN=15;if(st>old){gain=(st-old)*STARCOIN;rec[k]=st}
   }
-  S.coins+=gain;S.xp+=Math.round(pct*20);save();bar();var nx=nextStep(m),low=pct<.5,goal=null;if(nx&&nx.k===k)nx=null;if(k!=="cp"){var st2=starsFor(pct),best=S.stars[m.id][k]||0;goal=st2>=3?"🏆 "+tx("Perfect! Activity mastered.","Perfeito! Atividade dominada."):"🎯 "+tx("Next goal: ","Próxima meta: ")+[50,80,100][st2]+"% → "+"★★★".slice(0,st2+1)+(st2+1>best?" (+"+(st2+1-best)*10+" "+t("coins")+")":"")}
-  if(tm&&k!=="cp"){var st3=starsFor(pct),bst=S.stars[m.id][k]||0;goal=st3>=3?"🏆 "+tx("Super fast! Can you beat your record?","Muito rápido! Consegue bater o seu recorde?"):"🎯 "+tx("Finish in under ","Termine em menos de ")+fmtT(tm.goals[st3]*1000)+" → "+"★★★".slice(0,st3+1)+(st3+1>bst?" (+"+(st3+1-bst)*10+" "+t("coins")+")":"")}
+  S.coins+=gain;S.xp+=Math.round(pct*20);save();bar();var nx=nextStep(m),low=pct<.5,goal=null;if(nx&&nx.k===k)nx=null;if(k!=="cp"){var st2=starsFor(pct),best=S.stars[m.id][k]||0;goal=st2>=3?"🏆 "+tx("Perfect! Activity mastered.","Perfeito! Atividade dominada."):"🎯 "+tx("Next goal: ","Próxima meta: ")+[50,80,100][st2]+"% → "+"★★★".slice(0,st2+1)+(st2+1>best?" (+"+(st2+1-best)*STARCOIN+" "+t("coins")+")":"")}
+  if(tm&&k!=="cp"){var st3=starsFor(pct),bst=S.stars[m.id][k]||0;goal=st3>=3?"🏆 "+tx("Super fast! Can you beat your record?","Muito rápido! Consegue bater o seu recorde?"):"🎯 "+tx("Finish in under ","Termine em menos de ")+fmtT(tm.goals[st3]*1000)+" → "+"★★★".slice(0,st3+1)+(st3+1>bst?" (+"+(st3+1-bst)*STARCOIN+" "+t("coins")+")":"")}
   var box=h("div",{class:"card res notch"},
     h("span",{class:"label"},m.t+" · "+t(k)),
     tm?h("div",{class:"big tmbig"},swIcon(),h("span",null,fmtT(tm.ms))):h("div",{class:"big"},Math.round(pct*100)+"%"),
