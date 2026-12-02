@@ -40,10 +40,12 @@ h2{font:800 22px var(--disp)}
 .neutra{font:600 23px/1.42 var(--body)}
 .neutra .foco{background:var(--yel);color:#12152e;border-radius:8px;padding:2px 8px;font-weight:800;
  box-shadow:0 0 26px rgba(242,193,78,.55)}
-.pergunta{margin-top:18px;font:700 17px var(--label);color:var(--mute)}
+.pergunta{margin-top:18px;font:700 15px var(--label);color:var(--mute)}
+.tipo{display:inline-block;margin-top:6px;font:800 19px var(--label);color:#12152e;background:var(--cya);
+ border-radius:999px;padding:6px 16px}
 
 .ops{display:grid;gap:10px;margin-top:16px}
-.op{font:800 19px var(--label);cursor:pointer;padding:17px 12px;border-radius:14px;
+.op{font:600 19px/1.38 var(--body);text-align:left;cursor:pointer;padding:14px 16px;border-radius:14px;
  background:#1d2048;color:#fff;border:2px solid #3b3f8f;transition:background .12s,border-color .12s}
 .op small{display:block;font:400 14.5px var(--body);color:var(--mute);margin-top:4px}
 .op.certa{background:rgba(60,207,159,.2);border-color:var(--grn)}
@@ -78,52 +80,310 @@ footer{margin:28px auto 0;max-width:600px;text-align:center;font-size:13.5px;col
 (function(){
 "use strict";
 
-var ESTR = [
- ["it","It-cleft","It was X who / that …"],
- ["what","What-cleft","What … is / was X"],
- ["inv","Inversion","Only / Never + auxiliary + subject"]
-];
+var ESTR = {
+ it:  ["It-cleft","It was X who / that …"],
+ what:["What-cleft","What … is / was X"],
+ inv: ["Inversion","Never / Only / Not until … + auxiliary + subject"]
+};
 
-/* [frase neutra, pedaco no holofote, estrutura, frase resultante, porque] */
+/* Reusable explanations for wrong options */
+var E = {
+ WHICH_P:"<b>which</b> is for things. For a person, use <b>who</b> (or <b>that</b>).",
+ WHO_T:"<b>who</b> is only for people. For a thing, use <b>that</b>.",
+ WHAT_REL:"<b>what</b> can't link back to a noun. In an It-cleft, use <b>that</b> (or <b>who</b> for people).",
+ WHICH_ADV:"After a phrase of time, place or reason, the It-cleft uses <b>that</b>, not <b>which</b>.",
+ WERE:"The subject of the cleft is <b>it</b>, so the verb stays singular (<b>It was</b> / <b>It is</b>), even before a plural.",
+ NO_IT:"English needs a subject here: <b>It was …</b>, not just <b>Was …</b>.",
+ RES:"Extra pronoun: <b>who / that</b> already plays that role, so the added pronoun has to go.",
+ CL_INV:"No inversion after <b>that</b>: the second half of an It-cleft keeps normal word order.",
+ FOCUS:"Grammatically fine, but it puts a different part of the sentence in the spotlight.",
+ MEANING:"Grammatically fine, but the meaning changes: now the roles are swapped.",
+ WC_IT:"Extra <b>it</b>: the whole <b>What …</b> clause is already the subject of <b>is / was</b>.",
+ WC_Q:"No question order inside the <b>What</b> clause: it's a statement, not a question.",
+ WC_THAT:"The clause has to start with <b>What</b> (= the thing that).",
+ WC_ORDER:"Inside the <b>What</b> clause, keep subject + verb order.",
+ WC_BARE:"After <b>What … did was</b>, use the base form of the verb.",
+ WC_AGR:"The <b>What</b> clause counts as singular, so it takes <b>is / was</b> here.",
+ NOINV:"With a negative or limiting word at the front, the auxiliary must come <b>before</b> the subject.",
+ ORDER:"The order is auxiliary + subject + main verb.",
+ DO_BASE:"After <b>do / does / did</b>, the main verb goes back to the base form.",
+ INV_PLACE:"The inversion goes in the main clause, not inside the <b>Only when / Not until</b> part.",
+ DO_BE:"<b>be</b> doesn't take <b>do</b>: you simply invert it.",
+ DO_MOD:"Modals and perfect <b>have</b> invert on their own, without <b>do</b>.",
+ MOD_TO:"No <b>to</b> after a modal verb.",
+ THAN:"<b>No sooner</b> pairs with <b>than</b>, not <b>when</b>.",
+ WHEN:"<b>Hardly</b> pairs with <b>when</b>, not <b>than</b>."
+};
+
+/* t: structure asked · s: neutral sentence · f: part in the spotlight
+   ok: right rewrite · w: [wrong rewrite, explanation] · tip: why the right one works */
+/*BANK*/
 var Q = [
-["Clara finally understood the rule after the test.","Clara","it",
- "It was <b>Clara</b> who finally understood the rule.",
- "The spotlight is on a person, so the sentence splits around <b>It was … who</b>."],
-["Clara finally understood the rule after the test.","after the test","inv",
- "Only <b>after the test</b> did she understand the rule.",
- "The spotlight is on a time phrase with <b>only</b>, and that forces the auxiliary in front of the subject."],
-["Clara finally understood the rule after the test.","the rule","what",
- "What she finally understood was <b>the rule</b>.",
- "The spotlight is on the thing itself, so <b>What … was</b> holds it to the end of the sentence."],
-["Her coach booked the court on Friday.","Her coach","it",
- "It was <b>her coach</b> who booked the court on Friday.",
- "A person in the spotlight takes <b>It was … who</b>."],
-["I need a break.","a break","what",
- "What I need is <b>a break</b>.",
- "The thing you want goes to the end, after <b>What I need is</b>."],
-["She only told me the truth at the end.","at the end","inv",
- "Only <b>at the end</b> did she tell me the truth.",
- "<b>Only</b> at the front pulls <b>did</b> in before the subject."],
-["The weather ruined the final.","The weather","it",
- "It was <b>the weather</b> that ruined the final.",
- "For a thing rather than a person, the link word is <b>that</b>."],
-["He wants everyone to listen.","everyone to listen","what",
- "What he wants is <b>for everyone to listen</b>.",
- "A whole idea in the spotlight still fits <b>What … is</b>, with <b>for</b> before it."],
-["They realised the mistake only after the match.","only after the match","inv",
- "Only after the match <b>did they realise</b> the mistake.",
- "Move the <b>only</b> phrase to the front and the auxiliary has to follow it."],
-["I admire her honesty.","her honesty","what",
- "What I admire is <b>her honesty</b>.",
- "The thing admired moves to the end, after <b>is</b>."],
-["My sister sent the message, not me.","My sister","it",
- "It was <b>my sister</b> who sent the message, not me.",
- "Correcting who did something is exactly what the <b>It-cleft</b> is for."],
-["She had never danced in public before that night.","never","inv",
- "Never before that night <b>had she danced</b> in public.",
- "<b>Never</b> at the front is negative, so <b>had</b> jumps in front of <b>she</b>."]
-];
+/* ---------- It-cleft ---------- */
+{t:"it",s:"My sister sent the message, not me.",f:"My sister",
+ ok:"It was my sister who sent the message, not me.",
+ w:[["It was my sister which sent the message, not me.",E.WHICH_P],
+    ["It was my sister sent the message, not me.","When the spotlighted part is the subject of the next verb, <b>who / that</b> can't be left out."]],
+ tip:"Correcting who did something is exactly what the It-cleft is for."},
+{t:"it",s:"The weather ruined the final.",f:"The weather",
+ ok:"It was the weather that ruined the final.",
+ w:[["It was the weather what ruined the final.",E.WHAT_REL],
+    ["It was the weather ruined the final.","When the spotlighted part is the subject of the next verb, <b>who / that</b> can't be left out."]],
+ tip:"For a thing in the spotlight, the link word is <b>that</b>."},
+{t:"it",s:"The neighbours complained about the noise.",f:"The neighbours",
+ ok:"It was the neighbours who complained about the noise.",
+ w:[["It were the neighbours who complained about the noise.",E.WERE],
+    ["It was the neighbours complained about the noise.","When the spotlighted part is the subject of the next verb, <b>who / that</b> can't be left out."]],
+ tip:"<b>It was</b> stays singular, even with a plural noun after it."},
+{t:"it",s:"We first met on a rainy Tuesday.",f:"on a rainy Tuesday",
+ ok:"It was on a rainy Tuesday that we first met.",
+ w:[["It was on a rainy Tuesday which we first met.",E.WHICH_ADV],
+    ["It was on a rainy Tuesday that did we first meet.",E.CL_INV]],
+ tip:"A time phrase can go in the spotlight too: <b>It was + time + that</b>."},
+{t:"it",s:"The lack of sleep made me so irritable.",f:"The lack of sleep",
+ ok:"It was the lack of sleep that made me so irritable.",
+ w:[["It was the lack of sleep who made me so irritable.",E.WHO_T],
+    ["It was the lack of sleep that it made me so irritable.",E.RES]],
+ tip:"A cause in the spotlight: <b>It was … that</b> + the rest of the sentence."},
+{t:"it",s:"Her patience impressed the interview panel.",f:"Her patience",
+ ok:"It was her patience that impressed the interview panel.",
+ w:[["Was her patience that impressed the interview panel.",E.NO_IT],
+    ["It was her patience what impressed the interview panel.",E.WHAT_REL]],
+ tip:"<b>It</b> is the dummy subject; <b>her patience</b> sits in the spotlight."},
+{t:"it",s:"The manager made the final decision.",f:"The manager",
+ ok:"It was the manager who made the final decision.",
+ w:[["Was the manager who made the final decision.",E.NO_IT],
+    ["It was the final decision that the manager made.",E.FOCUS]],
+ tip:"A person in the spotlight takes <b>It was … who</b>."},
+{t:"it",s:"I only realised how tired I was when I sat down.",f:"when I sat down",
+ ok:"It was only when I sat down that I realised how tired I was.",
+ w:[["It was only when I sat down that did I realise how tired I was.",E.CL_INV],
+    ["Was only when I sat down that I realised how tired I was.",E.NO_IT]],
+ tip:"<b>It was only when … that</b> spotlights the moment, with normal order after <b>that</b>."},
+{t:"it",s:"You left the back door open.",f:"You",
+ ok:"It was you who left the back door open.",
+ w:[["It were you who left the back door open.",E.WERE],
+    ["It was you which left the back door open.",E.WHICH_P]],
+ tip:"Even with <b>you</b>, the cleft begins with <b>It was</b>."},
+{t:"it",s:"A tiny leak caused all the damage.",f:"A tiny leak",
+ ok:"It was a tiny leak that caused all the damage.",
+ w:[["It was a tiny leak what caused all the damage.",E.WHAT_REL],
+    ["Was a tiny leak that caused all the damage.",E.NO_IT]],
+ tip:"Something surprising as the cause? Put it after <b>It was</b>."},
+{t:"it",s:"I lost my keys at the station.",f:"at the station",
+ ok:"It was at the station that I lost my keys.",
+ w:[["It was the station that I lost my keys.","The preposition belongs to the spotlighted phrase: <b>at the station</b>."],
+    ["It was my keys that I lost at the station.",E.FOCUS]],
+ tip:"Keep the whole place phrase together: <b>It was at the station that …</b>"},
+{t:"it",s:"She forgot her passport, of all things.",f:"her passport",
+ ok:"It was her passport that she forgot, of all things.",
+ w:[["It was her passport that she forgot it, of all things.",E.RES],
+    ["It was her passport what she forgot, of all things.",E.WHAT_REL]],
+ tip:"The object moves into the spotlight, so it isn't repeated after <b>forgot</b>."},
+{t:"it",s:"The second chapter confused most readers.",f:"The second chapter",
+ ok:"It was the second chapter that confused most readers.",
+ w:[["It was the second chapter that most readers confused.",E.MEANING],
+    ["It was most readers that the second chapter confused.",E.FOCUS]],
+ tip:"The chapter did the confusing, so it stays the subject after <b>that</b>."},
+{t:"it",s:"Our landlord fixed the boiler, not a plumber.",f:"Our landlord",
+ ok:"It was our landlord who fixed the boiler, not a plumber.",
+ w:[["It was our landlord who he fixed the boiler, not a plumber.",E.RES],
+    ["Was our landlord who fixed the boiler, not a plumber.",E.NO_IT]],
+ tip:"Contrast (<b>not a plumber</b>) is a typical reason to use the It-cleft."},
+{t:"it",s:"Stress causes most of these headaches.",f:"Stress",
+ ok:"It is stress that causes most of these headaches.",
+ w:[["It is stress that cause most of these headaches.","After <b>that</b>, the verb agrees with <b>stress</b>: <b>stress causes</b>."],
+    ["Is stress that causes most of these headaches.",E.NO_IT]],
+ tip:"A general truth keeps the present: <b>It is … that</b>."},
+{t:"it",s:"The twins broke the window.",f:"The twins",
+ ok:"It was the twins who broke the window.",
+ w:[["It was the twins broke the window.","When the spotlighted part is the subject of the next verb, <b>who / that</b> can't be left out."],
+    ["It was the window that the twins broke.",E.FOCUS]],
+ tip:"Plural people, singular <b>It was</b>: the verb agrees with <b>it</b>."},
+{t:"it",s:"He finally apologised because of your letter.",f:"because of your letter",
+ ok:"It was because of your letter that he finally apologised.",
+ w:[["It was because of your letter why he finally apologised.","After a reason phrase, the It-cleft still uses <b>that</b>, not <b>why</b>."],
+    ["It was because of your letter that did he finally apologise.",E.CL_INV]],
+ tip:"A reason can go in the spotlight: <b>It was because of … that</b>."},
 
+/* ---------- What-cleft ---------- */
+{t:"what",s:"I need a long holiday.",f:"a long holiday",
+ ok:"What I need is a long holiday.",
+ w:[["What I need it is a long holiday.",E.WC_IT],
+    ["What I need a long holiday.","The What-cleft needs <b>is / was</b> to join its two halves."]],
+ tip:"The thing you want goes to the end, after <b>What I need is</b>."},
+{t:"what",s:"I admire her honesty.",f:"her honesty",
+ ok:"What I admire is her honesty.",
+ w:[["That I admire is her honesty.",E.WC_THAT],
+    ["The thing what I admire is her honesty.","Say <b>The thing that</b> I admire … or simply <b>What</b> I admire …"]],
+ tip:"<b>What I admire</b> = the thing that I admire."},
+{t:"what",s:"He wants everyone to listen.",f:"everyone to listen",
+ ok:"What he wants is for everyone to listen.",
+ w:[["What he wants it is for everyone to listen.",E.WC_IT],
+    ["What he wants is everyone listen.","After <b>is</b>, a whole idea needs <b>for</b> + person + <b>to</b>-infinitive."]],
+ tip:"A whole idea in the spotlight takes <b>for … to</b> after <b>is</b>."},
+{t:"what",s:"The ending surprised me.",f:"The ending",
+ ok:"What surprised me was the ending.",
+ w:[["What surprised me it was the ending.",E.WC_IT],
+    ["What I surprised was the ending.","The ending surprised <b>you</b>, so <b>me</b> stays the object: <b>What surprised me</b>."]],
+ tip:"The spotlight is held until the end: <b>What surprised me was …</b>"},
+{t:"what",s:"She simply refused to answer.",f:"refused to answer",
+ ok:"What she did was simply refuse to answer.",
+ w:[["What she did was simply refused to answer.",E.WC_BARE],
+    ["What did she was simply refuse to answer.",E.WC_ORDER]],
+ tip:"To spotlight an action, use <b>What … did was</b> + base form."},
+{t:"what",s:"The noise kept me awake, not the heat.",f:"The noise",
+ ok:"What kept me awake was the noise, not the heat.",
+ w:[["What it kept me awake was the noise, not the heat.","<b>What</b> is already the subject of <b>kept</b>, so there's no room for <b>it</b>."],
+    ["What kept me awake the noise, not the heat.","The What-cleft needs <b>is / was</b> to join its two halves."]],
+ tip:"<b>What kept me awake</b> is the subject; the answer comes after <b>was</b>."},
+{t:"what",s:"I don't understand why she left.",f:"why she left",
+ ok:"What I don't understand is why she left.",
+ w:[["What I don't understand is why did she leave.","An embedded question keeps statement order: <b>why she left</b>."],
+    ["What I don't understand why she left.","The What-cleft needs <b>is / was</b> to join its two halves."]],
+ tip:"The puzzle goes at the end: <b>What I don't understand is …</b>"},
+{t:"what",s:"The power went off in the middle of the exam.",f:"The power went off",
+ ok:"What happened was that the power went off in the middle of the exam.",
+ w:[["What it happened was that the power went off in the middle of the exam.","<b>What</b> is the subject of <b>happened</b>: no <b>it</b>."],
+    ["What was happened was that the power went off in the middle of the exam.","<b>happen</b> has no passive: <b>What happened</b>."]],
+ tip:"To spotlight a whole event: <b>What happened was that …</b>"},
+{t:"what",s:"We should call the hotel first.",f:"call the hotel first",
+ ok:"What we should do is call the hotel first.",
+ w:[["What should we do is call the hotel first.",E.WC_Q],
+    ["What we should is call the hotel first.","An action in the spotlight needs <b>do</b>: <b>What we should do is …</b>"]],
+ tip:"Spotlight a suggestion with <b>What we should do is</b> + base form."},
+{t:"what",s:"I just want some peace and quiet.",f:"some peace and quiet",
+ ok:"What I want is some peace and quiet.",
+ w:[["What want I is some peace and quiet.",E.WC_ORDER],
+    ["What I want some peace and quiet.","The What-cleft needs <b>is / was</b> to join its two halves."]],
+ tip:"Statement order inside, then <b>is</b> + the thing you want."},
+{t:"what",s:"His attitude really annoys me.",f:"His attitude",
+ ok:"What really annoys me is his attitude.",
+ w:[["What really annoys me are his attitude.",E.WC_AGR],
+    ["What really annoy me is his attitude.","<b>What</b> is singular here, so the verb is <b>annoys</b>."]],
+ tip:"The annoying thing waits until the end, after <b>is</b>."},
+{t:"what",s:"The company needs more experienced staff.",f:"more experienced staff",
+ ok:"What the company needs is more experienced staff.",
+ w:[["What needs the company is more experienced staff.",E.WC_ORDER],
+    ["What does the company need is more experienced staff.",E.WC_Q]],
+ tip:"Subject + verb inside the clause: <b>What the company needs</b>."},
+{t:"what",s:"They changed the date without telling anyone.",f:"changed the date",
+ ok:"What they did was change the date without telling anyone.",
+ w:[["What did they was change the date without telling anyone.",E.WC_ORDER],
+    ["What they did was changed the date without telling anyone.",E.WC_BARE]],
+ tip:"An action in the spotlight: <b>What they did was</b> + base form."},
+{t:"what",s:"Her reply made me laugh.",f:"Her reply",
+ ok:"What made me laugh was her reply.",
+ w:[["What made me to laugh was her reply.","<b>make</b> + object + base form: <b>made me laugh</b>."],
+    ["What made me laugh it was her reply.",E.WC_IT]],
+ tip:"<b>What made me laugh</b> is the subject; the answer comes after <b>was</b>."},
+{t:"what",s:"I miss the sea most of all.",f:"the sea",
+ ok:"What I miss most of all is the sea.",
+ w:[["What do I miss most of all is the sea.",E.WC_Q],
+    ["What I miss most of all the sea.","The What-cleft needs <b>is / was</b> to join its two halves."]],
+ tip:"Build up to it: <b>What I miss most of all is …</b>"},
+{t:"what",s:"The kids loved the treasure hunt.",f:"the treasure hunt",
+ ok:"What the kids loved was the treasure hunt.",
+ w:[["What loved the kids was the treasure hunt.",E.WC_ORDER],
+    ["What the kids loved it was the treasure hunt.",E.WC_IT]],
+ tip:"Keep <b>the kids loved</b> in normal order inside the clause."},
+
+/* ---------- Inversion ---------- */
+{t:"inv",s:"I have never seen such a mess.",f:"never",
+ ok:"Never have I seen such a mess.",
+ w:[["Never I have seen such a mess.",E.NOINV],
+    ["Never have seen I such a mess.",E.ORDER]],
+ tip:"<b>Never</b> at the front pulls <b>have</b> in front of <b>I</b>."},
+{t:"inv",s:"She not only sings but also writes her own songs.",f:"not only",
+ ok:"Not only does she sing, but she also writes her own songs.",
+ w:[["Not only she sings, but she also writes her own songs.",E.NOINV],
+    ["Not only does she sings, but she also writes her own songs.",E.DO_BASE]],
+ tip:"Present simple has no auxiliary to move, so <b>does</b> comes in."},
+{t:"inv",s:"We rarely go out on weeknights.",f:"rarely",
+ ok:"Rarely do we go out on weeknights.",
+ w:[["Rarely we go out on weeknights.",E.NOINV],
+    ["Rarely go we out on weeknights.","Main verbs don't invert in modern English: bring in <b>do</b>."]],
+ tip:"<b>Rarely</b> at the front + <b>do</b> + subject + verb."},
+{t:"inv",s:"I only realised my mistake when I got home.",f:"when I got home",
+ ok:"Only when I got home did I realise my mistake.",
+ w:[["Only when did I get home I realised my mistake.",E.INV_PLACE],
+    ["Only when I got home I realised my mistake.",E.NOINV]],
+ tip:"With <b>Only when …</b>, the inversion comes after the time clause."},
+{t:"inv",s:"As soon as we sat down, the fire alarm went off.",f:"As soon as",
+ ok:"No sooner had we sat down than the fire alarm went off.",
+ w:[["No sooner had we sat down when the fire alarm went off.",E.THAN],
+    ["No sooner we had sat down than the fire alarm went off.",E.NOINV]],
+ tip:"<b>No sooner had</b> + subject + past participle … <b>than</b>."},
+{t:"inv",s:"I had hardly closed my eyes when the phone rang.",f:"hardly",
+ ok:"Hardly had I closed my eyes when the phone rang.",
+ w:[["Hardly had I closed my eyes than the phone rang.",E.WHEN],
+    ["Hardly I had closed my eyes when the phone rang.",E.NOINV]],
+ tip:"<b>Hardly had</b> + subject … <b>when</b>: one thing right after another."},
+{t:"inv",s:"She had no idea what was waiting for her.",f:"had no idea",
+ ok:"Little did she know what was waiting for her.",
+ w:[["Little did she knew what was waiting for her.",E.DO_BASE],
+    ["Little she knew what was waiting for her.",E.NOINV]],
+ tip:"<b>Little did</b> + subject + <b>know</b> = had no idea."},
+{t:"inv",s:"You must not open this door under any circumstances.",f:"under any circumstances",
+ ok:"Under no circumstances must you open this door.",
+ w:[["Under no circumstances you must open this door.",E.NOINV],
+    ["Under no circumstances must open you this door.",E.ORDER]],
+ tip:"The negative goes to the front, and <b>must</b> jumps before <b>you</b>."},
+{t:"inv",s:"I didn't understand the joke until I read it again.",f:"until I read it again",
+ ok:"Not until I read it again did I understand the joke.",
+ w:[["Not until did I read it again I understood the joke.",E.INV_PLACE],
+    ["Not until I read it again I understood the joke.",E.NOINV]],
+ tip:"<b>Not until</b> + clause, then <b>did</b> + subject + verb."},
+{t:"inv",s:"He seldom loses his temper.",f:"seldom",
+ ok:"Seldom does he lose his temper.",
+ w:[["Seldom he loses his temper.",E.NOINV],
+    ["Seldom does he loses his temper.",E.DO_BASE]],
+ tip:"<b>Seldom</b> works like <b>rarely</b>: add <b>does</b>, base verb."},
+{t:"inv",s:"They realised the mistake only after the match.",f:"only after the match",
+ ok:"Only after the match did they realise the mistake.",
+ w:[["Only after the match they realised the mistake.",E.NOINV],
+    ["Only after the match did they realised the mistake.",E.DO_BASE]],
+ tip:"Move the <b>only</b> phrase to the front and <b>did</b> follows it."},
+{t:"inv",s:"She had never danced in public before that night.",f:"never",
+ ok:"Never before that night had she danced in public.",
+ w:[["Never before that night she had danced in public.",E.NOINV],
+    ["Never before that night had danced she in public.",E.ORDER]],
+ tip:"Past perfect already has <b>had</b>: just swap it with the subject."},
+{t:"inv",s:"The staff were never told about the changes.",f:"never",
+ ok:"At no time were the staff told about the changes.",
+ w:[["At no time the staff were told about the changes.",E.NOINV],
+    ["At no time were told the staff about the changes.",E.ORDER]],
+ tip:"<b>At no time</b> = never; the passive <b>were</b> moves before the subject."},
+{t:"inv",s:"The hotel was not only dirty but also very noisy.",f:"not only",
+ ok:"Not only was the hotel dirty, but it was also very noisy.",
+ w:[["Not only the hotel was dirty, but it was also very noisy.",E.NOINV],
+    ["Not only did the hotel be dirty, but it was also very noisy.",E.DO_BE]],
+ tip:"With <b>be</b>, just invert: <b>Not only was the hotel …</b>"},
+{t:"inv",s:"You can only improve by practising every day.",f:"by practising every day",
+ ok:"Only by practising every day can you improve.",
+ w:[["Only by practising every day you can improve.",E.NOINV],
+    ["Only by practising every day do you can improve.",E.DO_MOD]],
+ tip:"<b>Only by …</b> at the front, then the modal <b>can</b> before <b>you</b>."},
+{t:"inv",s:"I have rarely felt so welcome.",f:"rarely",
+ ok:"Rarely have I felt so welcome.",
+ w:[["Rarely I have felt so welcome.",E.NOINV],
+    ["Rarely did I have felt so welcome.",E.DO_MOD]],
+ tip:"Present perfect: <b>have</b> simply swaps with the subject."},
+{t:"inv",s:"He didn't thank us once.",f:"once",
+ ok:"Not once did he thank us.",
+ w:[["Not once he thanked us.",E.NOINV],
+    ["Not once did he thanked us.",E.DO_BASE]],
+ tip:"<b>Not once</b> at the front + <b>did</b> + subject + base verb."},
+{t:"inv",s:"Visitors must not feed the animals on any account.",f:"on any account",
+ ok:"On no account must visitors feed the animals.",
+ w:[["On no account visitors must feed the animals.",E.NOINV],
+    ["On no account must visitors to feed the animals.",E.MOD_TO]],
+ tip:"Typical of notices: <b>On no account must</b> + subject + base verb."}
+];
+/*END*/
+
+var RODADA = 12;               /* sentences per game */
+var CHAVE = "tio-spotlight-saco";
 var app=document.getElementById("app");
 var fila=[], i=0, ok=0, miss=[];
 
@@ -140,22 +400,67 @@ function h(t,at){
   }
   return e;
 }
+/* Fisher–Yates */
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
-function nome(id){for(var k=0;k<ESTR.length;k++)if(ESTR[k][0]===id)return ESTR[k][1];return id}
+
+/* Break up runs of 3+ of the same structure, so the type never follows a pattern you can bet on */
+function semSequencia(ids){
+  for(var tent=0;tent<50;tent++){
+    var mexeu=false;
+    for(var k=2;k<ids.length;k++){
+      if(Q[ids[k]].t===Q[ids[k-1]].t&&Q[ids[k]].t===Q[ids[k-2]].t){
+        var j=Math.floor(Math.random()*ids.length);
+        var t=ids[k];ids[k]=ids[j];ids[j]=t;mexeu=true;
+      }
+    }
+    if(!mexeu)break;
+  }
+  return ids;
+}
+
+/* Shuffled bag kept between games: a sentence only comes back after the whole bank has been used */
+var saco=null;
+function lerSaco(){
+  if(saco)return saco;
+  try{saco=JSON.parse(localStorage.getItem(CHAVE)||"null")}catch(e){saco=null}
+  if(!Array.isArray(saco)||saco.some(function(x){return typeof x!=="number"||!Q[x]}))saco=[];
+  return saco;
+}
+function guardarSaco(){try{localStorage.setItem(CHAVE,JSON.stringify(saco))}catch(e){}}
+function novaFila(n){
+  lerSaco();
+  var out=[];
+  while(out.length<n){
+    if(!saco.length){
+      saco=shuffle(Q.map(function(_,k){return k}).filter(function(k){return out.indexOf(k)<0}));
+      if(!saco.length)break;
+    }
+    out.push(saco.shift());
+  }
+  guardarSaco();
+  return semSequencia(out);
+}
+
+/* Options for one item, in random order */
+function opcoes(q){
+  return shuffle([{txt:q.ok,certo:true}].concat(q.w.map(function(w){return{txt:w[0],certo:false,porq:w[1]}})));
+}
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 
 function start(){
   app.innerHTML="";
   var regras=h("div",{class:"regras"});
-  ESTR.forEach(function(e){
-    regras.appendChild(h("div",{html:"<b>"+e[1]+"</b>"+e[2]}));
+  Object.keys(ESTR).forEach(function(k){
+    regras.appendChild(h("div",{html:"<b>"+ESTR[k][0]+"</b>"+ESTR[k][1]}));
   });
   app.appendChild(h("div",{class:"card"},
     h("span",{class:"label"},"Inversion and cleft sentences"),
     h("h1",null,"🔦 Spotlight"),
     h("ol",{class:"how"},
       h("li",null,h("span",{class:"e"},"🔦"),h("span",null,"One part of the sentence is lit up.")),
-      h("li",null,h("span",{class:"e"},"🎯"),h("span",{html:"Choose the structure that puts <b>that part</b> in the spotlight."})),
-      h("li",null,h("span",{class:"e"},"💡"),h("span",null,"Then you see the sentence rewritten, and why."))),
+      h("li",null,h("span",{class:"e"},"🎯"),h("span",{html:"Choose the <b>correct</b> rewrite that puts that part in the spotlight."})),
+      h("li",null,h("span",{class:"e"},"💡"),h("span",null,"Then you see why the other options don't work."))),
     h("span",{class:"label"},"The three structures"),
     regras,
     h("div",{class:"row"},h("button",{class:"btn",on:{click:jogar}},"▶ Play"))
@@ -164,7 +469,7 @@ function start(){
 }
 
 function jogar(){
-  fila=shuffle(Q); i=0; ok=0; miss=[];
+  fila=novaFila(RODADA).map(function(k){return Q[k]}); i=0; ok=0; miss=[];
   app.innerHTML="";
   var hud=h("div",{class:"hud"}), palco=h("div",{class:"palco"}),
       ops=h("div",{class:"ops"}), saida=h("div",{class:"saida"});
@@ -182,22 +487,23 @@ function jogar(){
     drawHud();
     saida.className="saida"; saida.innerHTML=""; ops.innerHTML="";
     var q=fila[i];
-    var frase=q[0].replace(q[1],'<span class="foco">'+q[1]+'</span>');
+    var frase=esc(q.s).replace(esc(q.f),'<span class="foco">'+esc(q.f)+'</span>');
     palco.innerHTML='<p class="neutra">'+frase+'</p>'+
-      '<p class="pergunta">Which structure puts that in the spotlight?</p>';
-    shuffle(ESTR).forEach(function(e){
-      var b=h("button",{class:"op",html:e[1]+"<small>"+e[2]+"</small>"});
+      '<p class="pergunta">Put it in the spotlight with</p>'+
+      '<p class="tipo">'+ESTR[q.t][0]+'</p>';
+    opcoes(q).forEach(function(o){
+      var b=h("button",{class:"op"},o.txt);
+      b._o=o;
       b.addEventListener("click",function(){
         var todos=ops.querySelectorAll(".op");
-        for(var k=0;k<todos.length;k++)todos[k].disabled=true;
-        var acertou=e[0]===q[2];
-        b.classList.add(acertou?"certa":"errada");
-        if(acertou)ok++; else{
-          miss.push(q);
-          for(var j=0;j<todos.length;j++)
-            if(todos[j].textContent.indexOf(nome(q[2]))===0)todos[j].classList.add("certa");
+        for(var k=0;k<todos.length;k++){
+          todos[k].disabled=true;
+          if(todos[k]._o.certo)todos[k].classList.add("certa");
         }
-        saida.innerHTML='<p class="res">'+q[3]+'</p><p class="porq">'+q[4]+'</p>';
+        if(o.certo)ok++; else{b.classList.add("errada");miss.push(q)}
+        saida.innerHTML=(o.certo?'<p class="res">✅ Right!</p>':
+            '<p class="res">❌ Not quite</p><p class="porq">'+o.porq+'</p>')+
+          '<p class="porq"><b>'+esc(q.ok)+'</b><br>'+q.tip+'</p>';
         saida.className="saida on";
         var seg=h("button",{class:"segue"},i===fila.length-1?"See how it went":"Next sentence");
         seg.addEventListener("click",function(){
@@ -206,6 +512,7 @@ function jogar(){
         });
         saida.appendChild(seg);
         drawHud();
+        seg.scrollIntoView({behavior:"smooth",block:"nearest"});
       });
       ops.appendChild(b);
     });
@@ -221,7 +528,7 @@ function jogar(){
     if(miss.length){
       var mi=h("div",{class:"miss"});
       miss.forEach(function(q){
-        mi.appendChild(h("div",{html:"<b>"+nome(q[2])+"</b><br>"+q[3]}));
+        mi.appendChild(h("div",{html:"<b>"+ESTR[q.t][0]+"</b><br>"+esc(q.ok)}));
       });
       c.appendChild(h("span",{class:"label"},"Look at these again"));
       c.appendChild(mi);
@@ -234,6 +541,9 @@ function jogar(){
 
   pinta();
 }
+
+/* for automated checks */
+window.SPOT={Q:Q,opcoes:opcoes,novaFila:novaFila,shuffle:shuffle};
 
 start();
 })();
