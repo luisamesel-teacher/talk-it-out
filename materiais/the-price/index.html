@@ -9,71 +9,122 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#171a3a;--ink:#fff;--mute:#b9b6d8;--yel:#f2c14e;--grn:#3ccf9f;--vio:#9d93ff;--org:#ff8a5c;
+:root{--bg:#171a3a;--ink:#fff;--mute:#b9b6d8;--yel:#f2c14e;--grn:#3ccf9f;--vio:#9d93ff;--org:#ff8a5c;--red:#ff7a85;
  --disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--label:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--body);min-height:100vh;
  padding:0 14px 40px;
  background-image:radial-gradient(circle at 20% 0,#2a2f6b 0,transparent 55%),radial-gradient(circle at 90% 100%,#2a1f56 0,transparent 50%)}
-#app{max-width:620px;margin:0 auto;padding-top:22px}
+#app{max-width:620px;margin:0 auto;padding-top:10px}
+#app.wide{max-width:800px}
 h1{color:var(--yel);font:800 clamp(28px,6vw,42px)/1.1 var(--disp);margin:6px 0 0;
  text-shadow:0 0 14px rgba(242,193,78,.35)}
 h2{font:800 22px var(--disp);margin:0}
 .label{font:700 13.5px/1.2 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .card{background:#1d2048;border:2px solid #4cc9f0;border-bottom-width:6px;border-radius:20px;padding:20px}
-.how{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
-.how li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;
- background:rgba(255,255,255,.07);border-radius:14px;padding:11px 14px;font-size:19px;line-height:1.4}
-.how .e{font-size:28px;text-align:center}
+.sub{margin:6px 0 0;color:var(--mute);font-size:17px}
+.how{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.how li{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center;
+ background:rgba(255,255,255,.07);border-radius:14px;padding:9px 12px;font-size:17.5px;line-height:1.35}
+.how .e{font-size:24px;text-align:center}
+.pt{font-size:15px;color:var(--mute);margin:4px 0 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .row.spread{justify-content:space-between}
-.btn{font:800 18px var(--label);cursor:pointer;border:0;border-radius:999px;padding:13px 22px;
+.btn{font:800 18px var(--label);cursor:pointer;border:0;border-radius:999px;padding:13px 22px;min-height:44px;
  background:var(--yel);color:#12152e;box-shadow:0 4px 0 #b98c1f}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
 .btn.small{font-size:15px;padding:9px 15px}
-.lv{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.lv button{font:700 16px var(--label);cursor:pointer;border-radius:999px;padding:10px 16px;
- border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff}
-.lv button.on{background:var(--yel);color:#12152e;border-color:var(--yel)}
-.esc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
-.fz{display:grid;gap:1px;padding:11px 8px 9px;border-radius:14px;cursor:pointer;
- background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.22);color:#fff;font:inherit;text-align:center}
-.fz b{font:800 15px var(--label)}
-.fz small{font:600 12px var(--body);opacity:.72;line-height:1.2}
-.fz.on{background:var(--yel);border-color:var(--yel);color:#12152e}
-.fz.on small{opacity:.9}
-.rev{display:grid;gap:7px;margin:14px 0 2px;max-height:46vh;overflow:auto;
- background:rgba(255,255,255,.06);border-radius:14px;padding:12px}
-.rev div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;
- padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
-.rev div b{font:400 15.5px/1.35 var(--body);opacity:.72;font-style:italic}
-.rev div span{font:700 14px var(--label);color:var(--yel);white-space:nowrap;text-align:right}
-.rev div i{grid-column:1/3;font-style:normal;font:600 17px/1.35 var(--body);opacity:1}
-.rev div i b{color:var(--yel)}
+.btn:disabled{opacity:.4;cursor:default}
+.best{display:inline-block;margin-top:10px;font:700 15px var(--label);color:var(--yel);
+ background:rgba(242,193,78,.12);border:1.5px solid rgba(242,193,78,.45);border-radius:999px;padding:6px 12px}
 
-.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.hud>div{background:#12152e;border:2px solid #3b3f8f;border-radius:14px;padding:9px 11px}
+/* ---- jogo ---- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.hud{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.hud>div{background:#12152e;border:2px solid #3b3f8f;border-radius:14px;padding:8px 11px;position:relative;overflow:visible}
 .hud .label{font-size:11.5px}
-.hud b{display:block;font:800 23px var(--label);color:var(--yel);margin-top:2px}
-.task{margin:4px 0 10px;padding:15px 16px;border-radius:15px;background:rgba(255,255,255,.1);
- border:2px solid rgba(255,255,255,.22);font:600 21px/1.4 var(--body);text-align:center}
-.task i{color:var(--yel);font-style:normal;letter-spacing:.06em}
-.task b{font:400 16.5px/1.35 var(--body);color:var(--mute);display:block;margin-bottom:8px;letter-spacing:0;font-style:italic}
-canvas{display:block;width:100%;height:auto;border-radius:18px;background:#12152e;
- box-shadow:inset 0 0 0 2px #3b3f8f;touch-action:none}
-.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
-.ctl .go{grid-column:1/4}
-.ctl button{font:800 19px var(--label);cursor:pointer;border-radius:14px;padding:15px 8px;
- border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff}
-.ctl .go{background:var(--grn);color:#12152e;border-color:var(--grn)}
-.say{min-height:30px;font:700 18px var(--body);margin:12px 0 0;text-align:center}
-.say em{font-style:normal;color:var(--yel)}
-.stars{font-size:34px;margin:8px 0}
-.miss{display:grid;gap:7px;margin-top:14px;text-align:left}
-.miss div{background:rgba(255,120,130,.14);border:2px solid rgba(255,120,130,.5);
+.hud b{display:block;font:800 21px var(--label);color:#fff;margin-top:2px;white-space:nowrap}
+.hud .cash{border-color:var(--yel);background:linear-gradient(180deg,#2a2a4a,#12152e)}
+.hud .cash b{color:var(--yel);font-size:25px;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(242,193,78,.35)}
+.cash.up{animation:pop .5s ease}
+.cash.down{animation:shake .45s ease;border-color:var(--red)}
+.cash.down b{color:var(--red)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.fly{position:absolute;left:50%;top:6px;pointer-events:none;font:800 18px var(--label);white-space:nowrap;
+ animation:flyup 1.2s ease-out forwards;transform:translateX(-50%);z-index:5}
+.fly.plus{color:var(--grn)} .fly.minus{color:var(--red)}
+.coin{position:absolute;top:24px;font-size:20px;pointer-events:none;animation:coin 1s ease-out forwards;z-index:4}
+@keyframes flyup{0%{opacity:0;transform:translate(-50%,8px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-46px)}}
+@keyframes coin{0%{opacity:1;transform:translate(0,10px) scale(.6)}100%{opacity:0;transform:translate(var(--dx),-58px) scale(1.1) rotate(200deg)}}
+
+.strip{margin:10px 0 0;background:#12152e;border:2px solid #3b3f8f;border-radius:14px;padding:9px 12px}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.dots i{height:10px;border-radius:5px;background:rgba(255,255,255,.14)}
+.dots i.done{background:var(--grn)}
+.dots i.now{background:var(--yel);box-shadow:0 0 8px rgba(242,193,78,.7)}
+.dots i.safe{outline:2px solid rgba(242,193,78,.75);outline-offset:1px}
+.strip p{margin:7px 0 0;font:600 15px var(--body);color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.strip p b{color:#fff;font-weight:700}
+
+.stage{display:grid;gap:12px;margin-top:10px}
+.q{background:#1d2048;border:2px solid #4cc9f0;border-bottom-width:6px;border-radius:20px;padding:16px}
+.qhead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font:700 12.5px/1.2 var(--label);letter-spacing:.06em;text-transform:uppercase;color:#12152e;background:var(--vio);border-radius:999px;padding:5px 10px}
+.for{font:800 15px var(--label);color:var(--yel)}
+.sent{font:600 22px/1.4 var(--body);margin:12px 0 14px;text-align:center}
+.sent i{font-style:normal;color:var(--yel);letter-spacing:.06em}
+.sent i.fill{letter-spacing:0;border-bottom:3px solid var(--grn);color:var(--grn)}
+.ops{display:grid;grid-template-columns:1fr;gap:8px}
+.op{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;min-height:50px;
+ font:700 18px/1.25 var(--body);color:#fff;background:#12152e;border:2px solid #3b3f8f;border-radius:14px;padding:9px 12px;
+ transition:background .15s,border-color .15s,transform .1s}
+.op:hover:not(:disabled){border-color:var(--yel)}
+.op:active:not(:disabled){transform:scale(.98)}
+.op .k{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+ font:800 14px var(--label);background:rgba(242,193,78,.18);color:var(--yel)}
+.op:disabled{cursor:default}
+.op.ok{background:rgba(60,207,159,.22);border-color:var(--grn)}
+.op.ok .k{background:var(--grn);color:#12152e}
+.op.no{background:rgba(255,122,133,.2);border-color:var(--red)}
+.op.no .k{background:var(--red);color:#12152e}
+.op.gone{visibility:hidden}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools .btn{flex:1 1 auto}
+.fb{margin-top:12px;border-radius:14px;padding:11px 13px;font-size:17px;line-height:1.4}
+.fb.ok{background:rgba(60,207,159,.13);border:2px solid rgba(60,207,159,.5)}
+.fb.no{background:rgba(255,122,133,.13);border:2px solid rgba(255,122,133,.5)}
+.fb b{font-family:var(--label)}
+.fb .why{display:block;color:var(--mute);margin-top:3px;font-size:16px}
+.next{margin-top:12px;width:100%}
+
+.ladder{display:none}
+@media (min-width:860px){
+ .stage.withl{grid-template-columns:1fr 210px;align-items:start}
+ .withl .ladder{display:block;background:#12152e;border:2px solid #3b3f8f;border-radius:18px;padding:8px}
+ .stripwrap.withl .strip{display:none}
+ .ops{grid-template-columns:1fr 1fr}
+}
+@media (min-width:340px) and (max-width:859px){.ops{grid-template-columns:1fr 1fr}}
+@media (max-width:519px){.q{padding:14px 12px}.sent{font-size:20px;margin:10px 0 12px}.op{font-size:17px;padding:8px 10px;gap:8px}.op .k{width:26px;height:26px}.hud b{font-size:19px}.hud .cash b{font-size:23px}}
+.ladder ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:3px}
+.ladder li{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;border-radius:9px;
+ font:700 15px var(--label);color:var(--mute);font-variant-numeric:tabular-nums}
+.ladder li span{opacity:.6;font-size:13px}
+.ladder li.safe{color:#fff}
+.ladder li.done{color:var(--grn)}
+.ladder li.now{background:var(--yel);color:#12152e}
+.ladder li.now span{opacity:.8}
+
+.big{font:800 clamp(38px,10vw,56px)/1.05 var(--label);color:var(--yel);margin:10px 0 4px;font-variant-numeric:tabular-nums;
+ text-shadow:0 0 18px rgba(242,193,78,.4)}
+.miss{display:grid;gap:7px;margin-top:10px;text-align:left}
+.miss div{background:rgba(255,120,130,.12);border:2px solid rgba(255,120,130,.45);
  border-radius:11px;padding:9px 12px;font-size:16.5px}
-.miss div b{color:#ff9aa4}
+.miss div b{color:var(--grn)}
+.miss div small{display:block;color:var(--mute);font-size:15px}
 footer{margin:26px auto 0;max-width:620px;text-align:center;font-size:13.5px;color:var(--mute)}
+.btn:focus-visible,.op:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -85,64 +136,72 @@ footer{margin:26px auto 0;max-width:620px;text-align:center;font-size:13.5px;col
 (function(){
 "use strict";
 
-/* ---------- bancos ----------
-   Mesmo formato do Arcade: "frase com ___|certa|errada|errada"
-   O radical vem em CAIXA ALTA no começo, separado por " · ".           */
+/* ---------- The Price · banco de perguntas (C1: c1-2 e c1-5) ----------
+   [frase com ___, [CERTA, errada, errada, errada], explicação, tópico, nível 1-3]
+   A certa é sempre a primeira aqui; o jogo embaralha a posição.
+   (O jogo antigo de atravessar a rua com inversão agora mora no Cross the Road → Inversion.) */
+var BANK = [
+ /* ---- nível 1 ---- */
+ ["___ I known about the strike, I would have taken a taxi.",["Had","If","Did","Would"],"Had I known = If I had known.","Inversion",1],
+ ["___ you need any further information, please contact us.",["Should","Would","Do","Unless"],"Should you need = If you need (formal).","Inversion",1],
+ ["___ I you, I'd accept the offer.",["Were","Was","Am","Would"],"Were I you = If I were you. Always were, never was.","Inversion",1],
+ ["Never ___ such a beautiful sunset.",["have I seen","I have seen","I saw","seen I have"],"Negative adverb first → auxiliary + subject: Never have I seen.","Inversion",1],
+ ["Rarely ___ people complain about the service here.",["do","are","is","does"],"Present simple needs do: Rarely do people complain.","Inversion",1],
+ ["Not only ___ late, but he also forgot the tickets.",["was he","he was","did he","he did"],"Not only + auxiliary + subject: Not only was he late.","Inversion",1],
+ ["Unless you ___ now, you'll miss the train.",["leave","don't leave","won't leave","left"],"Unless = if not. No second negative, no will.","Conditionals",1],
+ ["You can borrow my car, ___ you bring it back by six.",["provided","unless","otherwise","in case"],"provided (that) = only if.","Conditionals",1],
+ ["___ your help, I would have failed the exam.",["But for","Except","Unless","Apart"],"But for + noun = If it hadn't been for.","Conditionals",1],
+ ["If I had taken that job, I ___ in London now.",["would be living","would have lived","will live","had lived"],"Mixed conditional: past condition → present result (now).","Mixed conditionals",1],
+ ["It was Maria ___ found the mistake, not Tom.",["who","which","what","whom"],"It was + person + who / that: the cleft puts Maria in the spotlight.","Cleft sentences",1],
+ ["___ I need right now is a long holiday.",["What","That","Which","It"],"What I need is… = the thing that I need is…","Cleft sentences",1],
+ ["Little ___ they know what was about to happen.",["did","had","were","do"],"Little did they know = they had no idea (past → did).","Inversion",1],
+ ["No sooner had I sat down ___ the phone rang.",["than","when","that","then"],"No sooner… than. (Hardly / Scarcely… when.)","Inversion",1],
+ ["Hardly ___ the house when it started to pour.",["had we left","we had left","have we left","we left"],"Hardly + had + subject + past participle… when.","Inversion",1],
 
-var SETS = {
- cond: {nome:"Level 1 · Conditional inversion", sub:"should · were · had",
-  itens:[
-  "If you need any help, just call. · Should you · ___ need any help, just call.|Should you|If you|You should",
-  "If you wish to change your booking, we will help. · Should you · ___ wish to change your booking, we will help.|Should you|You should|If should",
-  "If they broke the contract, we would take action. · Were they to · ___ break the contract, we would take action.|Were they to|They were|If they were",
-  "If I went back, I would do it differently. · Were I to · ___ go back, I would do it differently.|Were I to|I were to|If I were",
-  "If I had known about the rain, I'd have taken a coat. · Had I · ___ known about the rain, I'd have taken a coat.|Had I|I had|If I had",
-  "If she had asked, I would have said yes. · Had she · ___ asked, I would have said yes.|Had she|She had|Did she",
-  "If it hadn't been for the traffic, we'd be there now. · Had it · ___ not been for the traffic, we'd be there now.|Had it|It had|If it",
-  "If you happen to see her, give her my regards. · Should you · ___ happen to see her, give her my regards.|Should you|You should|If you"]},
+ /* ---- nível 2 ---- */
+ ["If she hadn't missed the flight, she ___ here with us now.",["would be","would have been","will be","had been"],"Past condition → present result: would be.","Mixed conditionals",2],
+ ["If I were more organised, I ___ the deadline last week.",["wouldn't have missed","wouldn't miss","won't miss","hadn't missed"],"Present situation → past result: would have + past participle.","Mixed conditionals",2],
+ ["Under no circumstances ___ leave the building during the test.",["should you","you should","you must","must you to"],"Under no circumstances + auxiliary + subject: should you leave.","Inversion",2],
+ ["Only when I got home ___ that I had lost my keys.",["did I realise","I realised","I did realise","had I realise"],"Only when + clause, then the inversion: did I realise.","Inversion",2],
+ ["Not until the results came out ___ how well she had done.",["did she know","she knew","she did know","knew she"],"Not until… → inversion in the main clause: did she know.","Inversion",2],
+ ["___ we to cancel the event, we would lose a lot of money.",["Were","Should","Had","If"],"Were + subject + to-infinitive = If we were to…","Inversion",2],
+ ["Seldom ___ such a convincing performance.",["have I seen","I have seen","I had seen","did I saw"],"Seldom = rarely → auxiliary + subject: have I seen.","Inversion",2],
+ ["It wasn't until midnight ___ the guests finally left.",["that","what","than","which"],"It wasn't until… that… (cleft with a time).","Cleft sentences",2],
+ ["___ annoys me most is the constant noise.",["What","That","It","Which"],"What annoys me most is… (what = the thing that).","Cleft sentences",2],
+ ["The reason ___ I left early was that I felt ill.",["why","because","what","for"],"The reason why… was that…","Cleft sentences",2],
+ ["All I want ___ a bit of peace and quiet.",["is","are","it is","to be"],"All I want is… (all = the only thing).","Cleft sentences",2],
+ ["It's not the money ___ worries me, it's the time.",["that","what","it","who"],"It's + thing + that…: It's not the money that worries me.","Cleft sentences",2],
+ ["Supposing you ___ the lottery, what would you do first?",["won","win","had won","would win"],"Supposing + past simple for an imaginary present / future (→ would).","Conditionals",2],
+ ["As long as you ___ me the truth, I won't be angry.",["tell","will tell","told","would tell"],"As long as + present for the future. No will.","Conditionals",2],
+ ["On no account ___ the door to strangers.",["should you open","you should open","open you","you open"],"On no account + auxiliary + subject: should you open.","Inversion",2],
 
- neg: {nome:"Level 2 · Negative adverbials", sub:"never · not only · hardly",
-  itens:[
-  "I have never seen anything like it. · have I · Never ___ seen anything like it.|have I|I have|did I",
-  "He didn't only lie, he lied twice. · did he · Not only ___ lie, he lied twice.|did he|he did|he",
-  "She had no sooner sat down than the phone rang. · had she · No sooner ___ sat down than the phone rang.|had she|she had|did she",
-  "We had hardly left when it started to pour. · had we · Hardly ___ left when it started to pour.|had we|we had|did we",
-  "We rarely see a performance like that. · do we · Rarely ___ see a performance like that.|do we|we do|did we",
-  "She had little idea what was coming. · did she · Little ___ know what was coming.|did she|she did|she",
-  "I only realised how tired I was after the final. · did I · Not until the final ___ realise how tired I was.|did I|I did|I",
-  "It only made sense when she explained. · did it · Only when she explained ___ make sense.|did it|it did|it",
-  "You must not open that door under any circumstances. · are you · Under no circumstances ___ to open that door.|are you|you are|do you",
-  "They never admitted any mistake. · did they · At no time ___ admit any mistake.|did they|they did|they",
-  "I have seldom felt so proud. · have I · Seldom ___ felt so proud.|have I|I have|did I",
-  "You should not reply to that on any account. · should you · On no account ___ reply to that.|should you|you should|do you"]},
+ /* ---- nível 3 ---- */
+ ["Had it not been for the rain, we ___ the match.",["would have won","would win","had won","will have won"],"Had it not been for = If it hadn't been for (past) → would have won.","Inversion",3],
+ ["___ it not been for her quick thinking, the fire would have spread.",["Had","Were","Should","If"],"Had it not been for… (past). Were it not for… is present.","Inversion",3],
+ ["So exhausted ___ that she fell asleep at her desk.",["was she","she was","did she","she did"],"So + adjective first → be + subject: So exhausted was she that…","Inversion",3],
+ ["Such ___ the demand that tickets sold out in minutes.",["was","were","did","had"],"Such + be + noun: Such was the demand that…","Inversion",3],
+ ["Only by working together ___ solve this problem.",["can we","we can","we could","do we can"],"Only by + -ing → auxiliary + subject: can we solve.","Inversion",3],
+ ["Were the government ___ taxes, there would be protests.",["to raise","raise","raising","raised"],"Were + subject + to-infinitive: Were the government to raise…","Inversion",3],
+ ["Should the meeting ___ over time, I'll have to leave early.",["run","runs","will run","ran"],"Should + subject + bare infinitive: Should the meeting run…","Inversion",3],
+ ["If you hadn't told me about the job, I ___ unemployed now.",["would still be","would still have been","will still be","still am"],"Past condition → present result (now): would still be.","Mixed conditionals",3],
+ ["If he weren't so stubborn, he ___ our advice years ago.",["would have taken","would take","had taken","will take"],"Present trait → past result: would have taken.","Mixed conditionals",3],
+ ["What she did ___ call the police immediately.",["was","did","had","has"],"What + subject + did + was + (to) infinitive.","Cleft sentences",3],
+ ["It was only after the interview ___ I realised my mistake.",["that","what","than","where"],"It was only after… that…","Cleft sentences",3],
+ ["The thing ___ surprised me was how calm everyone was.",["that","what","it","whose"],"The thing that… was… (not the thing what).","Cleft sentences",3],
+ ["Not only ___ the exam, but she also got the highest mark.",["did she pass","she passed","passed she","she did pass"],"Not only + did + subject + verb: Not only did she pass.","Inversion",3],
+ ["At no time ___ that the company was in trouble.",["were we told","we were told","did we told","had told we"],"At no time + auxiliary + subject: were we told.","Inversion",3],
+ ["Little ___ that her life was about to change.",["did she suspect","she suspected","she did suspect","suspected she"],"Little did she suspect = she had no idea.","Inversion",3],
+ ["Never before ___ so many people at a school event.",["had we seen","we had seen","did we saw","seen we had"],"Never before + had + subject + past participle.","Inversion",3],
+ ["Without your support, I ___ this business ten years ago.",["could never have started","could never start","can never start","never could started"],"Without + noun = If it hadn't been for → could have + past participle.","Mixed conditionals",3],
+ ["Rarely ___ a politician admit a mistake so openly.",["does one hear","one hears","one does hear","hears one"],"Rarely + does + subject + verb: Rarely does one hear…","Inversion",3]
+];
 
- mix: {nome:"Level 3 · Everything mixed", sub:"the two above, shuffled",
-  itens:[
-  "If you need any help, just call. · Should you · ___ need any help, just call.|Should you|If you|You should",
-  "If you wish to change your booking, we will help. · Should you · ___ wish to change your booking, we will help.|Should you|You should|If should",
-  "If they broke the contract, we would take action. · Were they to · ___ break the contract, we would take action.|Were they to|They were|If they were",
-  "If I went back, I would do it differently. · Were I to · ___ go back, I would do it differently.|Were I to|I were to|If I were",
-  "If I had known about the rain, I'd have taken a coat. · Had I · ___ known about the rain, I'd have taken a coat.|Had I|I had|If I had",
-  "If she had asked, I would have said yes. · Had she · ___ asked, I would have said yes.|Had she|She had|Did she",
-  "If it hadn't been for the traffic, we'd be there now. · Had it · ___ not been for the traffic, we'd be there now.|Had it|It had|If it",
-  "If you happen to see her, give her my regards. · Should you · ___ happen to see her, give her my regards.|Should you|You should|If you",
-  "I have never seen anything like it. · have I · Never ___ seen anything like it.|have I|I have|did I",
-  "He didn't only lie, he lied twice. · did he · Not only ___ lie, he lied twice.|did he|he did|he",
-  "She had no sooner sat down than the phone rang. · had she · No sooner ___ sat down than the phone rang.|had she|she had|did she",
-  "We had hardly left when it started to pour. · had we · Hardly ___ left when it started to pour.|had we|we had|did we",
-  "We rarely see a performance like that. · do we · Rarely ___ see a performance like that.|do we|we do|did we",
-  "She had little idea what was coming. · did she · Little ___ know what was coming.|did she|she did|she",
-  "I only realised how tired I was after the final. · did I · Not until the final ___ realise how tired I was.|did I|I did|I",
-  "It only made sense when she explained. · did it · Only when she explained ___ make sense.|did it|it did|it",
-  "You must not open that door under any circumstances. · are you · Under no circumstances ___ to open that door.|are you|you are|do you",
-  "They never admitted any mistake. · did they · At no time ___ admit any mistake.|did they|they did|they",
-  "I have seldom felt so proud. · have I · Seldom ___ felt so proud.|have I|I have|did I",
-  "You should not reply to that on any account. · should you · On no account ___ reply to that.|should you|you should|do you"]}
-};
-var ORD = ["cond","neg","mix"];
-var SPEEDS = [["🐢 Slow",46],["🚲 Normal",68],["🚀 Fast",96]];
-var setKey = "cond", speed = 0, app = document.getElementById("app");
-var raf = null, keyh = null;
+/* escada: 12 degraus, 2 seguros */
+var LADDER=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000];
+var SAFE=[3,7];               /* índices: £1,000 e £25,000 */
+var MAXQ=15, HEARTS=2;
+var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var app=document.getElementById("app"), keyh=null;
 
 function h(t,at){
   var e=document.createElement(t);
@@ -158,272 +217,215 @@ function h(t,at){
   return e;
 }
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function parse(str){
-  var a=str.split("|"), head=a[0].split(" · ");
-  return {raiz:head[0].trim(), palavra:(head[1]||"").trim(), frase:(head[2]||"").trim(), certa:a[1], ops:a.slice(1)};
+function money(n){return "£"+Math.round(n).toLocaleString("en-GB")}
+function short(n){return n>=1000000?"£1M":n>=1000?"£"+(n/1000)+"K":"£"+n}
+function best(){try{return +localStorage.getItem("price-best")||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem("price-best",String(v))}catch(e){}}
+function unkey(){if(keyh){window.removeEventListener("keydown",keyh);keyh=null}}
+function safeBelow(step){var s=-1;SAFE.forEach(function(i){if(i<step)s=i});return s}  /* step = degraus já ganhos */
+
+/* 15 perguntas: 5 de cada nível, das mais fáceis para as mais difíceis, sem repetir */
+function deal(){
+  var out=[];
+  [1,2,3].forEach(function(lv){out=out.concat(shuffle(BANK.filter(function(q){return q[4]===lv})).slice(0,5))});
+  return out.map(function(q){return {s:q[0],certa:q[1][0],ops:shuffle(q[1]),why:q[2],tp:q[3]}});
 }
-function itens(){return SETS[setKey].itens.map(parse)}
-function best(){try{return +localStorage.getItem("price-best-"+setKey+"-"+speed)||0}catch(e){return 0}}
-function setBest(v){try{localStorage.setItem("ctr-best-"+setKey+"-"+speed,String(v))}catch(e){}}
-function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(keyh){window.removeEventListener("keydown",keyh);keyh=null}}
 
 /* ---------------- tela inicial ---------------- */
 function start(){
-  stop(); app.innerHTML="";
-  var S=SETS[setKey], lista=itens();
-
-  var esc=h("div",{class:"esc"});
-  ORD.forEach(function(k){
-    var s=SETS[k];
-    esc.appendChild(h("button",{class:"fz"+(k===setKey?" on":""),on:{click:function(){setKey=k;start()}}},
-      h("b",null,s.nome.split(" · ")[0]),
-      h("small",null,s.nome.split(" · ")[1]||"")));
-  });
-
-  var rev=h("div",{class:"rev"}); rev.style.display="none";
-  lista.forEach(function(q){
-    rev.appendChild(h("div",null,
-      h("b",null,q.raiz),
-      h("span",null,q.certa),
-      h("i",{html:q.frase.replace("___","<b>"+q.certa+"</b>")})));
-  });
-
-  var lv=h("div",{class:"lv"});
-  function drawLv(){lv.innerHTML="";SPEEDS.forEach(function(s,i){
-    lv.appendChild(h("button",{class:i===speed?"on":null,on:{click:function(){speed=i;drawLv()}}},s[0]))})}
-  drawLv();
-
+  unkey(); app.className=""; app.innerHTML="";
+  var bt=best();
   app.appendChild(h("div",{class:"card"},
-    h("span",{class:"label"},S.nome+" · "+S.sub),
-    h("h1",null,"⚡ The Price"),
-    esc,
+    h("span",{class:"label"},"C1 · Inversion · mixed conditionals · cleft sentences"),
+    h("h1",null,"💸 The Price"),
+    h("p",{class:"sub"},"Every right answer is worth money. How high can you climb?"),
     h("ol",{class:"how"},
-      h("li",null,h("span",{class:"e"},"🚶"),h("span",null,"Read the plain sentence, then the inverted one. Then cross.")),
-      h("li",null,h("span",{class:"e"},"🚗"),h("span",null,"Don't let the cars hit you.")),
-      h("li",null,h("span",{class:"e"},"🚪"),h("span",null,"At the top, walk into the door that keeps the inversion legal.")),
-      h("li",null,h("span",{class:"e"},"❤️"),h("span",null,"3 hearts. A car or a wrong door costs one. Get through "+Math.min(8,lista.length)+" doors to win."))),
-    rev,
-    h("span",{class:"label"},"Speed"), lv,
-    h("div",{class:"row"},
-      h("button",{class:"btn",on:{click:play}},"▶ Play"),
-      h("button",{class:"btn ghost small",on:{click:function(){
-        rev.style.display=rev.style.display==="none"?"grid":"none"}}},"👀 See the words first"))
+      h("li",null,h("span",{class:"e"},"🪜"),h("span",null,"12 steps from £100 to £1,000,000. Up to 15 questions.")),
+      h("li",null,h("span",{class:"e"},"🔒"),h("span",null,"£1,000 and £25,000 are safe. A wrong answer drops you to the last safe step and costs a ❤️ (you have 2).")),
+      h("li",null,h("span",{class:"e"},"✂️"),h("span",null,"One 50:50 per game: it takes away two wrong answers.")),
+      h("li",null,h("span",{class:"e"},"🚶"),h("span",null,"Not sure? Walk away and keep your cash."))),
+    h("p",{class:"pt"},"🇧🇷 Errou? Você cai para o último degrau seguro. Pode parar a qualquer momento e levar o dinheiro."),
+    bt?h("span",{class:"best"},"🏆 Your best: "+money(bt)):null,
+    h("div",{class:"row"},h("button",{class:"btn",on:{click:play}},"▶ Play"))
   ));
   window.scrollTo(0,0);
 }
 
 /* ---------------- o jogo ---------------- */
 function play(){
-  stop(); app.innerHTML="";
-  var W=640,H=460, LANES=4, laneH=62, topY=96, botY=H-44;
-  var fila=shuffle(itens()), total=Math.min(8,fila.length);
-  var G={i:0,ok:0,lives:3,over:false,miss:[],t0:performance.now(),hit:0,q:null,portas:[]};
-  var ROWS=[botY,0,0,0,0,topY-10], px=W/2, row=0, moving=false;
-  for(var _l=LANES-1;_l>=0;_l--)ROWS[LANES-_l]=topY+22+_l*laneH;
-  function py(){return ROWS[row]}
+  unkey(); app.innerHTML=""; app.className="wide";
+  var fila=deal();
+  var G={n:0,step:0,cash:0,lives:HEARTS,fifty:true,busy:false,answered:false,over:false,miss:[],ok:0,q:null};
 
-  var task=h("div",{class:"task"});
-  var cv=h("canvas",{width:W,height:H,"aria-label":"Cross the road"});
-  var cx=cv.getContext("2d");
-  var hud=h("div",{class:"hud"});
-  var say=h("p",{class:"say",role:"status"});
+  var cashB=h("b",null,money(0)), cashBox=h("div",{class:"cash"},h("span",{class:"label"},"Your cash"),cashB);
+  var heartB=h("b"), qB=h("b");
+  var dots=h("div",{class:"dots","aria-hidden":"true"}), stripTxt=h("p");
+  var lad=h("ol");
+  var tag=h("span",{class:"tag"}), forB=h("span",{class:"for"});
+  var sent=h("div",{class:"sent","aria-live":"polite"});
+  var ops=h("div",{class:"ops"});
+  var fb=h("div",{role:"status"});
+  var fiftyBtn=h("button",{class:"btn ghost small",on:{click:useFifty}},"✂️ 50:50");
+  var walkBtn=h("button",{class:"btn ghost small",on:{click:walk}},"🚶 Walk away");
 
-  app.appendChild(h("div",{class:"row spread"},h("h2",null,"⚡ The Price"),
+  app.appendChild(h("div",{class:"top"},h("h2",null,"💸 The Price"),
     h("button",{class:"btn ghost small",on:{click:start}},"← Quit")));
-  app.appendChild(hud);
-  app.appendChild(task);
-  app.appendChild(cv);
-  app.appendChild(h("div",{class:"ctl"},
-    h("button",{class:"go",on:{click:function(){mv(0,-1)}}},"▲ GO"),
-    h("button",{on:{click:function(){mv(-1,0)}}},"◀"),
-    h("button",{on:{click:function(){mv(0,1)}}},"▼"),
-    h("button",{on:{click:function(){mv(1,0)}}},"▶")));
-  app.appendChild(say);
+  app.appendChild(h("div",{class:"hud"},cashBox,
+    h("div",null,h("span",{class:"label"},"Hearts"),heartB),
+    h("div",null,h("span",{class:"label"},"Question"),qB)));
+  var wrap=h("div",{class:"stripwrap withl"},h("div",{class:"strip"},dots,stripTxt));
+  app.appendChild(wrap);
+  app.appendChild(h("div",{class:"stage withl"},
+    h("div",{class:"q"},
+      h("div",{class:"qhead"},tag,forB),
+      sent, ops,
+      h("div",{class:"tools"},fiftyBtn,walkBtn),
+      fb),
+    h("div",{class:"ladder","aria-label":"Money ladder"},lad)));
 
-  function drawHud(){
-    hud.innerHTML="";
-    hud.appendChild(h("div",null,h("span",{class:"label"},"Doors"),h("b",null,G.ok+" / "+total)));
-    hud.appendChild(h("div",null,h("span",{class:"label"},"Sentence"),h("b",null,Math.min(G.i+1,total)+" / "+total)));
-    hud.appendChild(h("div",null,h("span",{class:"label"},"Hearts"),
-      h("b",null,"❤️".repeat(G.lives)+"🖤".repeat(3-G.lives))));
+  function drawSide(){
+    heartB.textContent="❤️".repeat(G.lives)+"🖤".repeat(HEARTS-G.lives);
+    qB.textContent=Math.min(G.n+1,MAXQ)+" / "+MAXQ;
+    dots.innerHTML="";
+    LADDER.forEach(function(v,i){
+      dots.appendChild(h("i",{class:(i<G.step?"done":i===G.step?"now":"")+(SAFE.indexOf(i)>=0?" safe":"")}));
+    });
+    var sb=safeBelow(G.step);
+    stripTxt.innerHTML="<span>Next: <b>"+(G.step<LADDER.length?money(LADDER[G.step]):"—")+"</b></span>"+
+      "<span>🔒 Safe: <b>"+(sb>=0?money(LADDER[sb]):"£0")+"</b></span>";
+    lad.innerHTML="";
+    LADDER.forEach(function(v,i){
+      lad.appendChild(h("li",{class:(i<G.step?"done":i===G.step?"now":"")+(SAFE.indexOf(i)>=0?" safe":"")},
+        h("span",null,(SAFE.indexOf(i)>=0?"🔒 ":"")+(i+1)), money(v)));
+    });
+    fiftyBtn.disabled=!G.fifty||G.answered;
+    walkBtn.disabled=G.answered&&G.lives<=0;
   }
 
-  /* carros */
-  var cars=[];
-  function buildCars(){
-    cars=[];
-    var base=SPEEDS[speed][1];
-    for(var l=0;l<LANES;l++){
-      var dir=l%2?1:-1, v=(base+l*9)*(0.85+Math.random()*0.3);
-      var n=2;
-      for(var k=0;k<n;k++){
-        cars.push({lane:l,x:Math.random()*W,w:58+Math.random()*34,dir:dir,v:v,
-          c:["#ff8a5c","#3ccf9f","#9d93ff","#f2c14e","#4cc9f0"][(l+k)%5]});
-      }
-    }
-  }
-  function laneY(l){return topY+22+l*laneH}
-
-  function round(){
-    if(G.i>=total){fim(true);return}
-    G.q=fila[G.i];
-    G.portas=shuffle(G.q.ops.slice(0,3));
-    px=W/2; row=0;
-    task.innerHTML="<b>"+G.q.raiz+"</b>"+G.q.frase.replace("___","<i>_____</i>");
-    buildCars(); drawHud();
+  /* contador de dinheiro animado */
+  var tw=null;
+  function setCash(to){
+    var from=G.cash, diff=to-from; G.cash=to;
+    if(tw)cancelAnimationFrame(tw);
+    cashBox.classList.remove("up","down"); void cashBox.offsetWidth;
+    if(diff===0){cashB.textContent=money(to);return}
+    cashBox.classList.add(diff>0?"up":"down");
+    var f=h("span",{class:"fly "+(diff>0?"plus":"minus")},(diff>0?"+":"−")+money(Math.abs(diff)));
+    cashBox.appendChild(f); setTimeout(function(){f.remove()},1300);
+    if(diff>0&&!REDUCE)for(var i=0;i<6;i++)(function(i){
+      var c=h("span",{class:"coin",style:"left:"+(20+Math.random()*60)+"%;--dx:"+(Math.random()*60-30)+"px;animation-delay:"+(i*70)+"ms"},"🪙");
+      cashBox.appendChild(c); setTimeout(function(){c.remove()},1300);
+    })(i);
+    if(REDUCE){cashB.textContent=money(to);return}
+    var t0=performance.now(), dur=diff>0?900:700;
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+      cashB.textContent=money(from+diff*e);
+      if(p<1)tw=requestAnimationFrame(tick); else {tw=null;cashB.textContent=money(to)}
+    })(t0);
   }
 
-  function mv(dx,dy){
-    if(G.over||moving)return;
-    if(dx)px=Math.max(30,Math.min(W-30,px+dx*74));
-    if(dy)row=Math.max(0,Math.min(ROWS.length-1,row-dy));
-    if(row===ROWS.length-1)checkDoor();
+  function ask(){
+    if(G.step>=LADDER.length||G.n>=MAXQ||G.lives<=0){end();return}
+    G.q=fila[G.n]; G.answered=false;
+    tag.textContent=G.q.tp;
+    forB.textContent="For "+money(LADDER[G.step]);
+    sent.innerHTML=G.q.s.replace("___","<i>_____</i>");
+    ops.innerHTML=""; fb.innerHTML=""; fb.className="";
+    G.q.ops.forEach(function(o,i){
+      ops.appendChild(h("button",{class:"op","data-o":o,on:{click:function(){answer(o)}}},
+        h("span",{class:"k","aria-hidden":"true"},"ABCD"[i]),h("span",null,o)));
+    });
+    drawSide();
   }
 
-  function checkDoor(){
-    var w=W/3, idx=Math.max(0,Math.min(2,Math.floor(px/w)));
-    var escolha=G.portas[idx], certo=escolha===G.q.certa;
-    moving=true;
-    if(certo){
+  function answer(o){
+    if(G.answered||G.over)return;
+    G.answered=true;
+    var q=G.q, right=o===q.certa;
+    [].forEach.call(ops.children,function(b){
+      b.disabled=true;
+      if(b.getAttribute("data-o")===q.certa)b.classList.add("ok");
+      else if(b.getAttribute("data-o")===o)b.classList.add("no");
+    });
+    sent.innerHTML=q.s.replace("___","<i class='fill'>"+q.certa+"</i>");
+    G.n++;
+    var btn;
+    if(right){
       G.ok++;
-      say.innerHTML="✓ <em>"+G.q.palavra+"</em> — "+G.q.frase.replace("___","<em>"+G.q.palavra+"</em>");
+      var won=LADDER[G.step]; G.step++;
+      setCash(won);
+      var top=G.step>=LADDER.length;
+      fb.className="fb ok";
+      fb.innerHTML="<b>✓ Correct! You have "+money(won)+".</b>"+
+        (SAFE.indexOf(G.step-1)>=0?" 🔒 This money is safe now.":"")+"<span class='why'>"+q.why+"</span>";
+      btn=top?"🏆 Collect £1,000,000":(G.n>=MAXQ?"See your prize ▶":"Next: for "+money(LADDER[G.step])+" ▶");
     }else{
-      G.lives--;
-      G.miss.push(G.q);
-      say.innerHTML="✗ <b>"+escolha+"</b> — it is <em>"+G.q.palavra+"</em>";
+      G.lives--; G.miss.push(q);
+      var sb=safeBelow(G.step), keep=sb>=0?LADDER[sb]:0, lost=G.cash-keep;
+      G.step=sb+1;
+      setCash(keep);
+      fb.className="fb no";
+      fb.innerHTML="<b>✗ It's “"+q.certa+"”.</b> "+(lost>0?"You drop to "+money(keep)+".":keep>0?"Your "+money(keep)+" is safe.":"No money lost yet.")+
+        (G.lives>0?" ❤️ left: "+G.lives+".":"")+"<span class='why'>"+q.why+"</span>";
+      btn=G.lives<=0||G.n>=MAXQ?"See your prize ▶":"Next: for "+money(LADDER[G.step])+" ▶";
     }
-    G.i++; drawHud();
-    setTimeout(function(){
-      moving=false;
-      if(G.lives<=0){fim(false);return}
-      round();
-    },1100);
+    drawSide();
+    var nx=h("button",{class:"btn next",on:{click:ask}},btn);
+    fb.appendChild(nx);
+    setTimeout(function(){try{nx.focus({preventScroll:true})}catch(e){}
+      var r=nx.getBoundingClientRect(); if(r.bottom>innerHeight)nx.scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"end"})},250);
   }
 
-  function bateu(){
-    G.lives--; G.hit=performance.now(); drawHud();
-    say.innerHTML="🚗 A car got you. Start again from the bottom.";
-    px=W/2; row=0;
-    if(G.lives<=0)fim(false);
+  function useFifty(){
+    if(!G.fifty||G.answered)return;
+    G.fifty=false;
+    var wrong=shuffle([].filter.call(ops.children,function(b){return b.getAttribute("data-o")!==G.q.certa})).slice(0,2);
+    wrong.forEach(function(b){b.classList.add("gone");b.disabled=true});
+    drawSide();
   }
-
-  var last=performance.now();
-  function frame(now){
+  function walk(){
     if(G.over)return;
-    var dt=Math.min(.05,(now-last)/1000); last=now;
-
-    for(var i=0;i<cars.length;i++){
-      var c=cars[i]; c.x+=c.dir*c.v*dt;
-      if(c.dir>0&&c.x>W+c.w)c.x=-c.w;
-      if(c.dir<0&&c.x<-c.w)c.x=W+c.w;
-    }
-
-    /* colisão */
-    if(!moving&&now-G.hit>900){
-      for(var j=0;j<cars.length;j++){
-        var k=cars[j], y=laneY(k.lane);
-        if(Math.abs(py()-y)<20 && px>k.x-4 && px<k.x+k.w+4){ bateu(); break; }
-      }
-    }
-
-    /* desenho */
-    cx.clearRect(0,0,W,H);
-    cx.fillStyle="#1b1f4a"; cx.fillRect(0,topY,W,LANES*laneH+10);
-    cx.strokeStyle="rgba(255,255,255,.22)"; cx.lineWidth=3; cx.setLineDash([16,16]);
-    for(var l=1;l<LANES;l++){ cx.beginPath(); cx.moveTo(0,topY+10+l*laneH); cx.lineTo(W,topY+10+l*laneH); cx.stroke(); }
-    cx.setLineDash([]);
-
-    /* calçadas */
-    cx.fillStyle="#232a5e"; cx.fillRect(0,topY+LANES*laneH+10,W,H-(topY+LANES*laneH+10));
-    cx.fillRect(0,0,W,topY);
-
-    /* portas */
-    var pw=W/3;
-    for(var d=0;d<3;d++){
-      var x=d*pw+10, lab=G.portas[d]||"";
-      cx.fillStyle=["#ff8a5c","#3ccf9f","#9d93ff"][d];
-      cx.strokeStyle="#12152e"; cx.lineWidth=4;
-      roundRect(cx,x,16,pw-20,66,14); cx.fill(); cx.stroke();
-      cx.fillStyle="#12152e";
-      cx.font="800 23px Inter,system-ui,sans-serif";
-      cx.textAlign="center"; cx.textBaseline="middle";
-      cx.fillText(lab,x+(pw-20)/2,52);
-    }
-
-    /* carros */
-    for(var m=0;m<cars.length;m++){
-      var cc=cars[m], yy=laneY(cc.lane);
-      cx.fillStyle=cc.c; cx.strokeStyle="#12152e"; cx.lineWidth=3;
-      roundRect(cx,cc.x,yy-17,cc.w,34,9); cx.fill(); cx.stroke();
-      cx.fillStyle="rgba(18,21,46,.45)";
-      roundRect(cx,cc.x+(cc.dir>0?cc.w-24:10),yy-11,14,22,5); cx.fill();
-    }
-
-    /* jogador */
-    var pisca = now-G.hit<900 && Math.floor(now/110)%2===0;
-    if(!pisca){
-      cx.fillStyle="#fff"; cx.strokeStyle="#12152e"; cx.lineWidth=4;
-      cx.beginPath(); cx.arc(px,py(),19,0,6.284); cx.fill(); cx.stroke();
-      cx.font="22px system-ui,sans-serif"; cx.textAlign="center"; cx.textBaseline="middle";
-      cx.fillText("🚶",px,py()+1);
-    }
-
-    raf=requestAnimationFrame(frame);
-  }
-  function roundRect(c,x,y,w,hh,r){
-    c.beginPath();
-    c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+hh,r); c.arcTo(x+w,y+hh,x,y+hh,r);
-    c.arcTo(x,y+hh,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+    end(true);
   }
 
-  keyh=function(e){
-    var k=e.key;
-    if(k==="ArrowUp"){mv(0,-1);e.preventDefault()}
-    else if(k==="ArrowDown"){mv(0,1);e.preventDefault()}
-    else if(k==="ArrowLeft"){mv(-1,0);e.preventDefault()}
-    else if(k==="ArrowRight"){mv(1,0);e.preventDefault()}
-  };
-  window.addEventListener("keydown",keyh);
-
-  var s0=null;
-  cv.addEventListener("pointerdown",function(e){s0={x:e.clientX,y:e.clientY}});
-  cv.addEventListener("pointerup",function(e){
-    if(!s0)return;
-    var dx=e.clientX-s0.x, dy=e.clientY-s0.y; s0=null;
-    if(Math.abs(dx)<18&&Math.abs(dy)<18){mv(0,-1);return}
-    if(Math.abs(dy)>Math.abs(dx))mv(0,dy<0?-1:1); else mv(dx<0?-1:1,0);
-  });
-
-  function fim(win){
-    G.over=true; stop();
-    var el=Math.round(performance.now()-G.t0), bt=best(), rec=win&&(!bt||el<bt);
-    if(rec)setBest(el);
+  function end(walked){
+    if(G.over)return;
+    G.over=true; unkey();
+    var prize=G.cash, win=G.step>=LADDER.length, bt=best(), rec=prize>bt;
+    if(rec)setBest(prize);
     setTimeout(function(){
-      app.innerHTML="";
-      var stars=!win?0:G.miss.length===0?3:G.miss.length===1?2:1;
+      app.className=""; app.innerHTML="";
+      var title=win?"🏆 Millionaire!":walked?"🚶 You walked away":G.lives<=0?"💔 Out of hearts":"⏱ Out of questions";
       var c=h("div",{class:"card"},
-        h("span",{class:"label"},win?"You did it!":"Game over"),
-        h("h1",null,win?"🏆 All doors cleared":"💔 No hearts left"),
-        h("div",{class:"stars"},"⭐".repeat(stars)+"☆".repeat(3-stars)),
-        h("p",null,"Doors: "+G.ok+" / "+total+" · "+SPEEDS[speed][0]),
-        h("p",{class:"label"},"⏱ "+(el/1000).toFixed(1)+"s"+(rec?" · 🏆 new record":(bt?" · best "+(bt/1000).toFixed(1)+"s":""))));
+        h("span",{class:"label"},"You take home"),
+        h("div",{class:"big"},money(prize)),
+        h("h2",null,title),
+        h("p",{class:"sub"},G.ok+" right answer"+(G.ok===1?"":"s")+" · "+G.n+" question"+(G.n===1?"":"s")+
+          (rec&&prize>0?" · 🏆 new record":(bt?" · best "+money(Math.max(bt,prize)):""))));
       if(G.miss.length){
         var mi=h("div",{class:"miss"});
         G.miss.forEach(function(q){
-          mi.appendChild(h("div",{html:q.frase.replace("___","<b>"+q.certa+"</b>")+"<br><i style='opacity:.7;font-size:14.5px'>"+q.raiz+"</i>"}));
+          mi.appendChild(h("div",{html:q.s.replace("___","<b>"+q.certa+"</b>")+"<small>"+q.why+"</small>"}));
         });
-        c.appendChild(h("span",{class:"label"},"Look at these again"));
+        c.appendChild(h("div",{class:"row"},h("span",{class:"label"},"Look at these again")));
         c.appendChild(mi);
       }
       c.appendChild(h("div",{class:"row"},
-        h("button",{class:"btn",on:{click:play}},"↻ Try again"),
+        h("button",{class:"btn",on:{click:play}},"↻ Play again"),
         h("button",{class:"btn ghost small",on:{click:start}},"← Menu")));
       app.appendChild(c); window.scrollTo(0,0);
-    },700);
+    },walked?150:400);
   }
 
-  drawHud(); round();
-  last=performance.now(); raf=requestAnimationFrame(frame);
+  keyh=function(e){
+    if(e.target&&e.target.closest&&e.target.closest(".tio-bar"))return;
+    var k=e.key.toLowerCase(), i="abcd".indexOf(k); if(i<0)i="1234".indexOf(k);
+    if(i>=0&&!G.answered){var b=ops.children[i];if(b&&!b.disabled){b.click();e.preventDefault()}}
+  };
+  window.addEventListener("keydown",keyh);
+
+  ask(); window.scrollTo(0,0);
 }
 
 start();

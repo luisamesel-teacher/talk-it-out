@@ -35,20 +35,26 @@ h2{font:800 22px var(--disp);margin:0}
 .lv button{font:700 16px var(--label);cursor:pointer;border-radius:999px;padding:10px 16px;
  border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff}
 .lv button.on{background:var(--yel);color:#12152e;border-color:var(--yel)}
-.esc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.topic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 0;padding:5px;border-radius:16px;
+ background:#12152e;border:2px solid #3b3f8f}
+.topic button{font:800 16px var(--label);cursor:pointer;border:0;border-radius:11px;padding:11px 8px;min-height:44px;
+ background:transparent;color:#fff}
+.topic button.on{background:var(--yel);color:#12152e}
+.esc{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0 4px}
 .fz{display:grid;gap:1px;padding:11px 8px 9px;border-radius:14px;cursor:pointer;
  background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.22);color:#fff;font:inherit;text-align:center}
 .fz b{font:800 15px var(--label)}
-.fz small{font:600 12px var(--body);opacity:.72;line-height:1.2}
+.fz small{font:600 13px var(--body);opacity:.72;line-height:1.2}
 .fz.on{background:var(--yel);border-color:var(--yel);color:#12152e}
 .fz.on small{opacity:.9}
 .rev{display:grid;gap:7px;margin:14px 0 2px;max-height:46vh;overflow:auto;
  background:rgba(255,255,255,.06);border-radius:14px;padding:12px}
 .rev div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;
  padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
-.rev div b{font:800 18px var(--label)}
+.rev div b{font:400 15.5px/1.35 var(--body);opacity:.72;font-style:italic}
 .rev div span{font:700 14px var(--label);color:var(--yel);white-space:nowrap;text-align:right}
-.rev div i{grid-column:1/3;font-style:normal;font:400 15.5px/1.35 var(--body);opacity:.78}
+.rev div i{grid-column:1/3;font-style:normal;font:600 17px/1.35 var(--body);opacity:1}
+.rev div i b{color:var(--yel);font:inherit;font-style:normal;opacity:1}
 
 .hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
 .hud>div{background:#12152e;border:2px solid #3b3f8f;border-radius:14px;padding:9px 11px}
@@ -57,7 +63,8 @@ h2{font:800 22px var(--disp);margin:0}
 .task{margin:4px 0 10px;padding:15px 16px;border-radius:15px;background:rgba(255,255,255,.1);
  border:2px solid rgba(255,255,255,.22);font:600 21px/1.4 var(--body);text-align:center}
 .task i{color:var(--yel);font-style:normal;letter-spacing:.06em}
-.task b{font:800 23px var(--label);color:#fff;display:block;margin-bottom:5px;letter-spacing:.04em}
+.task b{font:400 16.5px/1.35 var(--body);color:var(--mute);display:block;margin-bottom:8px;letter-spacing:0;font-style:italic}
+.task b u{text-decoration:none;font:800 17px var(--label);font-style:normal;color:#fff;letter-spacing:.05em}
 canvas{display:block;width:100%;height:auto;border-radius:18px;background:#12152e;
  box-shadow:inset 0 0 0 2px #3b3f8f;touch-action:none}
 .ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
@@ -85,8 +92,11 @@ footer{margin:26px auto 0;max-width:620px;text-align:center;font-size:13.5px;col
 "use strict";
 
 /* ---------- bancos ----------
-   Mesmo formato do Arcade: "frase com ___|certa|errada|errada"
-   O radical vem em CAIXA ALTA no começo, separado por " · ".           */
+   Dois tópicos no mesmo jogo:
+   · Suffixes:  "RAIZ · palavra · frase com ___|sufixo certo|errado|errado"
+   · Inversion: "frase comum · resposta · frase invertida com ___|certa|errada|errada"
+     (antes era o jogo The Price; agora The Price é o jogo do dinheiro)
+   Link direto para a inversão: ?t=inv (ou #inv).                          */
 
 var SETS = {
  adj: {nome:"Unit 3 · Adjectives", sub:"SB p.36",
@@ -166,11 +176,47 @@ var SETS = {
   "KNOWLEDGE · knowledgeable · My grandfather was extremely ___ about astronomy.|-able|-less|-y",
   "HOPE · hopelessly · We strayed from the path and got ___ lost.|-lessly|-ively|-ial",
   "SUBSTANCE · substantial · Although several companies made ___ losses, the market was buoyant.|-ial|-y|-lessly",
-  "STRATEGY · strategically · The bookcase was placed ___ near the door to hide a crack.|-ally|-ic|-ent"]}
+  "STRATEGY · strategically · The bookcase was placed ___ near the door to hide a crack.|-ally|-ic|-ent"]},
+ cond: {nome:"Level 1 · Conditional inversion", sub:"should · were · had",
+  itens:[
+  "If you need any help, just call. · Should you · ___ need any help, just call.|Should you|If you|You should",
+  "If you wish to change your booking, we will help. · Should you · ___ wish to change your booking, we will help.|Should you|You should|If should",
+  "If they broke the contract, we would take action. · Were they to · ___ break the contract, we would take action.|Were they to|They were|If they were",
+  "If I went back, I would do it differently. · Were I to · ___ go back, I would do it differently.|Were I to|I were to|If I were",
+  "If I had known about the rain, I'd have taken a coat. · Had I · ___ known about the rain, I'd have taken a coat.|Had I|I had|If I had",
+  "If she had asked, I would have said yes. · Had she · ___ asked, I would have said yes.|Had she|She had|Did she",
+  "If it hadn't been for the traffic, we'd be there now. · Had it · ___ not been for the traffic, we'd be there now.|Had it|It had|If it",
+  "If you happen to see her, give her my regards. · Should you · ___ happen to see her, give her my regards.|Should you|You should|If you"]},
+
+ neg: {nome:"Level 2 · Negative adverbials", sub:"never · not only · hardly",
+  itens:[
+  "I have never seen anything like it. · have I · Never ___ seen anything like it.|have I|I have|did I",
+  "He didn't only lie, he lied twice. · did he · Not only ___ lie, he lied twice.|did he|he did|he",
+  "She had no sooner sat down than the phone rang. · had she · No sooner ___ sat down than the phone rang.|had she|she had|did she",
+  "We had hardly left when it started to pour. · had we · Hardly ___ left when it started to pour.|had we|we had|did we",
+  "We rarely see a performance like that. · do we · Rarely ___ see a performance like that.|do we|we do|did we",
+  "She had little idea what was coming. · did she · Little ___ know what was coming.|did she|she did|she",
+  "I only realised how tired I was after the final. · did I · Not until the final ___ realise how tired I was.|did I|I did|I",
+  "It only made sense when she explained. · did it · Only when she explained ___ make sense.|did it|it did|it",
+  "You must not open that door under any circumstances. · are you · Under no circumstances ___ to open that door.|are you|you are|do you",
+  "They never admitted any mistake. · did they · At no time ___ admit any mistake.|did they|they did|they",
+  "I have seldom felt so proud. · have I · Seldom ___ felt so proud.|have I|I have|did I",
+  "You should not reply to that on any account. · should you · On no account ___ reply to that.|should you|you should|do you"]},
+ mix: {nome:"Level 3 · Everything mixed", sub:"the two above, shuffled", itens:[]}
 };
-var ORD = ["adj","nouns","verbs","bookn","booka"];
+SETS.mix.itens=SETS.cond.itens.concat(SETS.neg.itens);
+
+var TOPICS = {
+ suf:{nome:"Suffixes", ord:["adj","nouns","verbs","bookn","booka"],
+   how:["Read the sentence and the root word. Then cross the road.","At the top, walk into the door with the right suffix."],
+   unit:"Word", see:"👀 See the words first"},
+ inv:{nome:"Inversion", ord:["cond","neg","mix"],
+   how:["Read the plain sentence, then the inverted one. Then cross.","At the top, walk into the door that keeps the inversion correct."],
+   unit:"Sentence", see:"👀 See the sentences first"}
+};
 var SPEEDS = [["🐢 Slow",46],["🚲 Normal",68],["🚀 Fast",96]];
-var setKey = "adj", speed = 0, app = document.getElementById("app");
+var topic = /[?&]t=inv\b/.test(location.search)||/^#inv\b/.test(location.hash) ? "inv" : "suf";
+var setKey = TOPICS[topic].ord[0], speed = 0, app = document.getElementById("app");
 var raf = null, keyh = null;
 
 function h(t,at){
@@ -192,6 +238,13 @@ function parse(str){
   return {raiz:head[0].trim(), palavra:(head[1]||"").trim(), frase:(head[2]||"").trim(), certa:a[1], ops:a.slice(1)};
 }
 function itens(){return SETS[setKey].itens.map(parse)}
+function isInv(){return topic==="inv"}
+/* frase completa (com a resposta em destaque) */
+function cheia(q,tag){
+  var w=isInv()?q.certa:q.palavra;
+  var f=q.frase.replace("___","<"+tag+">"+w+"</"+tag+">");
+  return f;
+}
 function best(){try{return +localStorage.getItem("ctr-best-"+setKey+"-"+speed)||0}catch(e){return 0}}
 function setBest(v){try{localStorage.setItem("ctr-best-"+setKey+"-"+speed,String(v))}catch(e){}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(keyh){window.removeEventListener("keydown",keyh);keyh=null}}
@@ -199,10 +252,17 @@ function stop(){if(raf)cancelAnimationFrame(raf);raf=null;if(keyh){window.remove
 /* ---------------- tela inicial ---------------- */
 function start(){
   stop(); app.innerHTML="";
-  var S=SETS[setKey], lista=itens();
+  var T=TOPICS[topic], S=SETS[setKey], lista=itens();
+
+  var tp=h("div",{class:"topic",role:"tablist","aria-label":"Topic"});
+  ["suf","inv"].forEach(function(k){
+    tp.appendChild(h("button",{class:k===topic?"on":null,role:"tab","aria-selected":k===topic?"true":"false",
+      on:{click:function(){if(k===topic)return;topic=k;setKey=TOPICS[k].ord[0];start()}}},
+      (k==="suf"?"🧩 ":"🔄 ")+TOPICS[k].nome));
+  });
 
   var esc=h("div",{class:"esc"});
-  ORD.forEach(function(k){
+  T.ord.forEach(function(k){
     var s=SETS[k];
     esc.appendChild(h("button",{class:"fz"+(k===setKey?" on":""),on:{click:function(){setKey=k;start()}}},
       h("b",null,s.nome.split(" · ")[0]),
@@ -213,8 +273,8 @@ function start(){
   lista.forEach(function(q){
     rev.appendChild(h("div",null,
       h("b",null,q.raiz),
-      h("span",null,q.certa+" → "+q.palavra),
-      h("i",null,q.frase.replace("___"," ___ "))));
+      h("span",null,isInv()?q.certa:q.certa+" → "+q.palavra),
+      h("i",{html:cheia(q,"b")})));
   });
 
   var lv=h("div",{class:"lv"});
@@ -225,18 +285,19 @@ function start(){
   app.appendChild(h("div",{class:"card"},
     h("span",{class:"label"},S.nome+" · "+S.sub),
     h("h1",null,"🚦 Cross the Road"),
+    tp,
     esc,
     h("ol",{class:"how"},
-      h("li",null,h("span",{class:"e"},"🚶"),h("span",null,"Read the sentence. Then cross the road.")),
+      h("li",null,h("span",{class:"e"},"🚶"),h("span",null,T.how[0])),
       h("li",null,h("span",{class:"e"},"🚗"),h("span",null,"Don't let the cars hit you.")),
-      h("li",null,h("span",{class:"e"},"🚪"),h("span",null,"At the top, walk into the door with the right suffix.")),
+      h("li",null,h("span",{class:"e"},"🚪"),h("span",null,T.how[1])),
       h("li",null,h("span",{class:"e"},"❤️"),h("span",null,"3 hearts. A car or a wrong door costs one. Get through "+Math.min(8,lista.length)+" doors to win."))),
     rev,
     h("span",{class:"label"},"Speed"), lv,
     h("div",{class:"row"},
       h("button",{class:"btn",on:{click:play}},"▶ Play"),
       h("button",{class:"btn ghost small",on:{click:function(){
-        rev.style.display=rev.style.display==="none"?"grid":"none"}}},"👀 See the words first"))
+        rev.style.display=rev.style.display==="none"?"grid":"none"}}},T.see))
   ));
   window.scrollTo(0,0);
 }
@@ -264,15 +325,15 @@ function play(){
   app.appendChild(cv);
   app.appendChild(h("div",{class:"ctl"},
     h("button",{class:"go",on:{click:function(){mv(0,-1)}}},"▲ GO"),
-    h("button",{on:{click:function(){mv(-1,0)}}},"◀"),
-    h("button",{on:{click:function(){mv(0,1)}}},"▼"),
-    h("button",{on:{click:function(){mv(1,0)}}},"▶")));
+    h("button",{"aria-label":"Left",on:{click:function(){mv(-1,0)}}},"◀"),
+    h("button",{"aria-label":"Down",on:{click:function(){mv(0,1)}}},"▼"),
+    h("button",{"aria-label":"Right",on:{click:function(){mv(1,0)}}},"▶")));
   app.appendChild(say);
 
   function drawHud(){
     hud.innerHTML="";
     hud.appendChild(h("div",null,h("span",{class:"label"},"Doors"),h("b",null,G.ok+" / "+total)));
-    hud.appendChild(h("div",null,h("span",{class:"label"},"Word"),h("b",null,Math.min(G.i+1,total)+" / "+total)));
+    hud.appendChild(h("div",null,h("span",{class:"label"},TOPICS[topic].unit),h("b",null,Math.min(G.i+1,total)+" / "+total)));
     hud.appendChild(h("div",null,h("span",{class:"label"},"Hearts"),
       h("b",null,"❤️".repeat(G.lives)+"🖤".repeat(3-G.lives))));
   }
@@ -284,8 +345,7 @@ function play(){
     var base=SPEEDS[speed][1];
     for(var l=0;l<LANES;l++){
       var dir=l%2?1:-1, v=(base+l*9)*(0.85+Math.random()*0.3);
-      var n=2;
-      for(var k=0;k<n;k++){
+      for(var k=0;k<2;k++){
         cars.push({lane:l,x:Math.random()*W,w:58+Math.random()*34,dir:dir,v:v,
           c:["#ff8a5c","#3ccf9f","#9d93ff","#f2c14e","#4cc9f0"][(l+k)%5]});
       }
@@ -298,7 +358,8 @@ function play(){
     G.q=fila[G.i];
     G.portas=shuffle(G.q.ops.slice(0,3));
     px=W/2; row=0;
-    task.innerHTML="<b>"+G.q.raiz+"</b>"+G.q.frase.replace("___","<i>_____</i>");
+    task.innerHTML=(isInv()?"<b>"+G.q.raiz+"</b>":"<b>Root word: <u>"+G.q.raiz+"</u></b>")+
+      G.q.frase.replace("___","<i>_____</i>");
     buildCars(); drawHud();
   }
 
@@ -315,18 +376,18 @@ function play(){
     moving=true;
     if(certo){
       G.ok++;
-      say.innerHTML="✓ <em>"+G.q.palavra+"</em> — "+G.q.frase.replace("___","<em>"+G.q.palavra+"</em>");
+      say.innerHTML="✓ "+(isInv()?"":"<em>"+G.q.palavra+"</em> — ")+cheia(G.q,"em");
     }else{
       G.lives--;
       G.miss.push(G.q);
-      say.innerHTML="✗ <b>"+escolha+"</b> — it is <em>"+G.q.palavra+"</em>";
+      say.innerHTML="✗ <b>"+escolha+"</b> — it is <em>"+(isInv()?G.q.certa:G.q.palavra)+"</em>";
     }
     G.i++; drawHud();
     setTimeout(function(){
       moving=false;
       if(G.lives<=0){fim(false);return}
       round();
-    },1100);
+    },isInv()?1500:1100);
   }
 
   function bateu(){
@@ -369,12 +430,13 @@ function play(){
     /* portas */
     var pw=W/3;
     for(var d=0;d<3;d++){
-      var x=d*pw+10, lab=G.portas[d]||"";
+      var x=d*pw+10, lab=G.portas[d]||"", fs=isInv()?23:28;
       cx.fillStyle=["#ff8a5c","#3ccf9f","#9d93ff"][d];
       cx.strokeStyle="#12152e"; cx.lineWidth=4;
       roundRect(cx,x,16,pw-20,66,14); cx.fill(); cx.stroke();
       cx.fillStyle="#12152e";
-      cx.font="800 30px Inter,system-ui,sans-serif";
+      cx.font="800 "+fs+"px Inter,system-ui,sans-serif";
+      while(fs>15&&cx.measureText(lab).width>pw-36){fs--;cx.font="800 "+fs+"px Inter,system-ui,sans-serif"}
       cx.textAlign="center"; cx.textBaseline="middle";
       cx.fillText(lab,x+(pw-20)/2,52);
     }
@@ -439,8 +501,9 @@ function play(){
       if(G.miss.length){
         var mi=h("div",{class:"miss"});
         G.miss.forEach(function(q){
-          mi.appendChild(h("div",{html:"<b>"+q.raiz+" "+q.certa+" → "+q.palavra+"</b><br>"+
-            q.frase.replace("___","<b>"+q.palavra+"</b>")}));
+          mi.appendChild(h("div",{html:isInv()
+            ? cheia(q,"b")+"<br><i style='opacity:.7;font-size:14.5px'>"+q.raiz+"</i>"
+            : "<b>"+q.raiz+" "+q.certa+" → "+q.palavra+"</b><br>"+cheia(q,"b")}));
         });
         c.appendChild(h("span",{class:"label"},"Look at these again"));
         c.appendChild(mi);
