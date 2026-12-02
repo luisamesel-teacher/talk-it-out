@@ -29177,18 +29177,18 @@ function h4MapBtn(m){try{var nav=document.getElementById("navrow");if(!nav||nav.
 /* the mini-map: phone = road down the left, labels on the right; laptop = road left to right, labels under the stops. Arcade annex behind a hedge. */
 function h4Narrow(){try{return matchMedia("(max-width:600px)").matches}catch(e){return false}}
 function h4Map(m,items,det,hasPlan){var N=items.N,K=items.length,nar=h4Narrow(),map=h("div",{class:"h4map "+(nar?"vt":"hz"),role:"group","aria-label":"Map of this module"}),P=[],H,AR,HED;
-  if(nar){var y0=72,dy=96;items.forEach(function(x,k){P.push({x:k%2?28:13,y:y0+k*dy})});var yl=P[K-1].y;HED=yl+60;AR={x:15,y:HED+62};H=HED+118}
+  if(nar){var y0=72,dy=96;items.forEach(function(x,k){P.push({x:k%2?31:16,y:y0+k*dy})});var yl=P[K-1].y;HED=yl+60;AR={x:8,y:HED+62};H=HED+118}
   else{H=320;items.forEach(function(x,k){P.push({x:K===1?30:12+k*(50/(K-1)),y:k%2?96:176})});HED=74;AR={x:88,y:150}}
   map.style.height=H+"px";
   var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("class","h4road");sv.setAttribute("viewBox","0 0 100 "+H);sv.setAttribute("preserveAspectRatio","none");sv.setAttribute("aria-hidden","true");
   function ln(a,b,c){var l=document.createElementNS(NS,"line");l.setAttribute("x1",a.x);l.setAttribute("y1",a.y);l.setAttribute("x2",b.x);l.setAttribute("y2",b.y);l.setAttribute("class",c);l.setAttribute("vector-effect","non-scaling-stroke");sv.appendChild(l)}
   /* the hedge between the path and the Arcade annex, with a gap for the little path */
-  if(nar){ln({x:0,y:HED},{x:5,y:HED},"hedge");ln({x:25,y:HED},{x:100,y:HED},"hedge")}else{ln({x:76,y:40},{x:76,y:122},"hedge");ln({x:76,y:178},{x:76,y:H},"hedge")}
+  /* HUB6: the gap is where the side path to the Arcade passes (phone: left edge; laptop: bottom) */if(nar)ln({x:11,y:HED},{x:100,y:HED},"hedge");else ln({x:76,y:40},{x:76,y:H-40},"hedge")
   /* side path to the Arcade (dotted) */
-  var L=P[K-1];if(nar)ln(L,{x:AR.x,y:AR.y-20},"r2");else{ln(L,{x:76,y:150},"r2");ln({x:76,y:150},{x:AR.x,y:AR.y},"r2")}
+  /* HUB6 (Luisa): the Arcade path is a side path that forks right after stop 1; the main road goes on 1 → 2 → 3 → 🏁 */var F0=P[0];if(nar){ln(F0,{x:5,y:F0.y+34},"r2");ln({x:5,y:F0.y+34},{x:5,y:AR.y-34},"r2");ln({x:5,y:AR.y-34},{x:AR.x,y:AR.y-26},"r2")}else{ln(F0,{x:3,y:F0.y},"r2");ln({x:3,y:F0.y},{x:3,y:H-18},"r2");ln({x:3,y:H-18},{x:AR.x,y:H-18},"r2");ln({x:AR.x,y:H-18},{x:AR.x,y:AR.y+72},"r2")}
   for(var i=0;i<K-1;i++)ln(P[i],P[i+1],"r0");for(var j=0;j<K-1;j++)ln(P[j],P[j+1],items[j].st==="done"?"r1 on":"r1");
   map.appendChild(sv);
-  try{(nar?[["flowers",92,H-22],["bush",70,HED+26],["flowers",8,HED+30]]:[["flowers",3,H-24],["bush",68,H-26],["flowers",96,H-24],["bush",42,52]]).forEach(function(d){map.appendChild(mesEl(MESSPR[d[0]],"left:"+d[1]+"%;top:"+d[2]+"px;transform:translate(-50%,-50%)","mh3-deco"))})}catch(e){}
+  try{(nar?[["flowers",92,H-22],["bush",70,HED+26]]:[["flowers",96,H-24],["bush",42,52]]).forEach(function(d){map.appendChild(mesEl(MESSPR[d[0]],"left:"+d[1]+"%;top:"+d[2]+"px;transform:translate(-50%,-50%)","mh3-deco"))})}catch(e){}
   var bt=[];function pick(x){h3Detail(m,items,x,det,hasPlan);bt.forEach(function(b){var on=b._x===x;b.classList.toggle("sel",on);if(b.classList.contains("h4n"))b.setAttribute("aria-pressed",on?"true":"false")})}
   items.forEach(function(x,k){var c=h3Cls(x),p=P[k],nm=x.fin?"🏁 Final test":h3Name(x,N),cap=x.fin?(x.st==="locked"?"after "+(N>1?"Lesson "+N:"the lesson"):x.st==="done"?"passed":"pass with 70%"):(x.st==="soon"?"opens tomorrow":x.t||""),
       tag=c==="done"?"✓ done":c==="cur"?"▶ you are here":c==="lock"?"🔒 locked":"";
@@ -29285,6 +29285,7 @@ try{var st=document.createElement("style");st.id="hub5css";st.textContent=
 /* 2 · the hero on the mini-map */
 ".h5hero{position:absolute;z-index:3;width:56px;height:56px;margin:-24px 0 0 -28px;transform:translateY(-100%);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}"+
 ".h5hero svg,.h5hero img{max-height:56px;max-width:56px;width:auto;height:auto;display:block}"+
+"@media(max-width:600px){.h5hero{width:50px;height:50px;margin-left:-25px}.h5hero svg,.h5hero img{max-height:50px;max-width:50px}}"+
 ".h5hero.walk{transition:left 1.2s ease-in-out,top 1.2s ease-in-out}"+
 "@media(prefers-reduced-motion:no-preference){.h5hero.walk>*{animation:mesBob .25s steps(2) infinite}}"+
 /* 3 · filters */
