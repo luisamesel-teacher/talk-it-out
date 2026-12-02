@@ -27489,9 +27489,9 @@ function lsPtApply(){if(!document.body.classList.contains("lsn-on")||!LS)return;
     var t=a.querySelector(".lsn-ptb");if(t){t.setAttribute("aria-pressed",on?"true":"false");t.classList.toggle("on",on)}}catch(e){console.error(e)}
   LSPT_BUSY=false}
 (function(){if(!navOn())return;
-  try{var st=document.createElement("style");st.textContent=".lsn-ptb{min-height:36px;padding:4px 10px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--label);cursor:pointer;white-space:nowrap}"+
-    ".lsn-ptb.on{background:#3ccf9f;border-color:#3ccf9f;color:#06261b}.lsn-on .gsptbtn{display:none!important}.gsmore,.gsmore *{text-align:left!important}";document.head.appendChild(st)}catch(e){}
-  var tp=lsTop;lsTop=function(){var el=tp.apply(this,arguments);try{if(LS&&!LS.alone&&!el.querySelector(".lsn-ptb")){var on=lsPtOn(),b=h("button",{type:"button",class:"lsn-ptb"+(on?" on":""),"aria-pressed":on?"true":"false",title:"Show / hide Portuguese","aria-label":"Português: show or hide the translations"},"🇧🇷 Português");
+  try{var st=document.createElement("style");st.textContent=".lsn-ptb{min-height:32px;padding:2px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:700 13px var(--label);cursor:pointer;white-space:nowrap}"+
+    ".lsn-ptb.on{background:transparent;border-color:#ffd166;color:#ffd166}.lsn-on .gsptbtn{display:none!important}.gsmore,.gsmore *{text-align:left!important}";document.head.appendChild(st)}catch(e){}
+  var tp=lsTop;lsTop=function(){var el=tp.apply(this,arguments);try{if(LS&&!LS.alone&&!el.querySelector(".lsn-ptb")){var on=lsPtOn(),b=h("button",{type:"button",class:"lsn-ptb"+(on?" on":""),"aria-pressed":on?"true":"false",title:"Show / hide Portuguese","aria-label":"Português: show or hide the translations"},"🇧🇷 PT");
       b.addEventListener("click",function(){S.lsPt=!lsPtOn();S.gsPt=S.lsPt;save();lsPtApply()});var cn=el.querySelector(".lsn-coins");if(cn)cn.parentNode.insertBefore(b,cn);else el.appendChild(b)}}catch(e){console.error(e)}return el};
   /* every lesson screen (and what it adds later: feedback, more lines) follows the choice */
   var sh=lsShow;lsShow=function(){try{if(LS&&!LS.alone)S.gsPt=lsPtOn()}catch(e){}var r=sh.apply(this,arguments);lsPtApply();return r};
@@ -27975,7 +27975,7 @@ function ptxDict2(){if(PTXD2)return PTXD2;var D=Object.assign({},ptxDict());func
     "My expressions round":"Uma rodada de Minhas expressões","Mini lesson: the situation + the first lines":"Mini aula: a situação + as primeiras falas","Practise and final test":"Prática e teste final",
     "✅ Done for today! See you tomorrow":"✅ Feito por hoje! Até amanhã","Want more? Keep going →":"Quer mais? Continue →","More games":"Mais jogos","All games in the Arcade →":"Todos os jogos no Arcade →",
     "🕹️ Games":"🕹️ Jogos","Show harder games":"Mostrar jogos mais difíceis","Extra lessons · for your goal":"Aulas extras · para o seu objetivo","Your path":"O seu caminho",
-    "▶ Start":"▶ Começar","▶ Continue":"▶ Continuar","▶ Play":"▶ Jogar","↻ Play":"↻ Jogar de novo","← Games":"← Jogos","← Module":"← Módulo","← Back to Arcade":"← Voltar ao Arcade","🇧🇷 Português":"mostrar / esconder o português",
+    "▶ Start":"▶ Começar","▶ Continue":"▶ Continuar","▶ Play":"▶ Jogar","↻ Play":"↻ Jogar de novo","← Games":"← Jogos","← Module":"← Módulo","← Back to Arcade":"← Voltar ao Arcade",
     "Optional. You'll study this properly in":"Opcional.","Lessons":"Aulas","Grammar":"Gramática","Games":"Jogos","Expressions":"Expressões","Final test":"Teste final","➕ More practice":"➕ Mais prática","📋 Common verbs":"📋 Verbos comuns"};
   Object.keys(NP).forEach(function(k){add(k,NP[k])});
   PTXD2=D;return D}
