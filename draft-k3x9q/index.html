@@ -26891,6 +26891,307 @@ HOW.vmem=function(l){return [["🃏","Tap two cards to turn them over."],["🔗"
 (function(){var hg=hasGame;hasGame=function(m,k){if(k==="vmem")return m&&m.games?m.games.indexOf(k)>=0:!!(m&&VLM[m.id]);return hg.apply(this,arguments)};
   var gd=gD;gD=function(m,k){if(k==="vmem"&&m&&VLM[m.id]){var s=VLM[m.id].s;return "Match each word with its "+({past:"past form (go ↔ went)",pp:"past participle (go ↔ gone)",s:"he / she form (go ↔ goes)",ing:"-ing form (run ↔ running)",cmp:"comparative (big ↔ bigger)"}[s])+"."}return gd.apply(this,arguments)}})();
 try{LESSON_GAME["a2-1"][0]="vmem";LESSON_GAME["a2-4"][0]="vmem"}catch(e){}
+/* ---------- LUISA-MISSION (01/12, Luisa): 🎯 DAILY MISSION + ✨ MY EXPRESSIONS game + 👤 MY ACCOUNT page + 📈 level-change requests.
+   Mission: S.mis = {d:"YYYY-MM-DD", l, g, e (0/1), r (reward given)} · S.misDays = dates with all 3 done · +MIS_COIN coins once a day.
+     l = a lesson part done today (lsBlkDone / finish / obDayN().fin) · g = any game round finished (touchStreak("game") / arcadeEnd) · e = one round of #myex.
+     The mission screen (#mission) is the first screen of the day: shown once a day (S.misShown) when Home is about to open, after the other first-time flows
+     (welcome, level test, tour / What's new, Day 1 mini) and never on Day 1. A compact mission card sits at the top of Home; the old Quick review card leaves Home.
+   My expressions (#myex): only the saved ♥ expressions (S.fav.x), drawn from a bag (S.exBag) so none repeats before all were seen; fewer than 6 saved → completed
+     with expressions of lessons already done. 6–8 items, 3 options, expression → meaning or meaning → expression, feedback with the example sentence.
+   My account (#account when signed in): mission + last 7 days, progress, daily time (S.ob.mins), study reminder (change = same UID S.remUid, SEQUENCE+1;
+     delete = METHOD:CANCEL), level request, password, report, sign out.
+   Level request: S.lvReq = {from, to, text, d, date, st:"wait"|"ok"|"no", sum} (syncs in progress.data). The teacher answers in #admin / #lvreqs; the answer is a
+     class_items note (body.lvdec = {d, st, to, note}) that the student's page reads (ciLoad) and applies: no database change. ONLY_GAMES / NINTH: nothing. ---------- */
+var MIS_COIN=10;
+var MIS_IT=[["l","📘","Study a lesson","Finish a part of a lesson","Lesson"],["g","🕹️","Play a game","Finish one game round","Game"],["e","✨","Review an expression","One round of My expressions","Expression"]];
+function misOn(){return !window.NINTH&&!window.ONLY_GAMES&&typeof lmOn==="function"&&lmOn()}
+function misDay(off){var d=new Date();d.setDate(d.getDate()-(off||0));function p(x){return (x<10?"0":"")+x}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function misGet(){var d=misDay();if(!S.mis||S.mis.d!==d)S.mis={d:d,l:0,g:0,e:0};return S.mis}
+function misN(){var m=misGet();return (m.l?1:0)+(m.g?1:0)+(m.e?1:0)}
+function misFirst(){var m=misGet();for(var i=0;i<MIS_IT.length;i++)if(!m[MIS_IT[i][0]])return MIS_IT[i][0];return null}
+/* the first lesson day is over (Day 1 keeps its own flow) */
+function misDay2(){try{if(typeof cuDay2==="function")return cuDay2();if(typeof d1On==="function"&&d1On())return false}catch(e){}return obFirstDone()}
+function misTick(k){if(!misOn()||GHOST)return;var M0=misGet();if(M0[k])return;M0[k]=1;try{var hc=document.querySelector("#app .mi-home");if(hc)hc.replaceWith(misCard())}catch(e){}
+  if(M0.l&&M0.g&&M0.e&&!M0.r){M0.r=1;S.misDays=S.misDays||[];if(S.misDays.indexOf(M0.d)<0)S.misDays.push(M0.d);if(S.misDays.length>400)S.misDays=S.misDays.slice(-400);
+    S.coins=(S.coins||0)+MIS_COIN;save();try{bar()}catch(e){}setTimeout(misParty,700);return}
+  save();var it=MIS_IT.filter(function(x){return x[0]===k})[0];try{obToast("🎯 Mission: "+it[1]+" "+it[2]+" ✓ · "+misN()+" of 3")}catch(e){}}
+function misSync(){if(!misOn()||GHOST)return;var M0=misGet();if(!M0.l&&S.obDay&&S.obDay.d===day()&&S.obDay.fin)misTick("l")}
+function misParty(){if(document.getElementById("misparty"))return;[].forEach.call(document.querySelectorAll(".obtoast"),function(t){t.remove()});var ov=h("div",{id:"misparty",class:"mi-pop",role:"dialog","aria-modal":"true","aria-label":"Mission complete"},
+    h("div",{class:"mi-popc"},h("div",{class:"mi-conf","aria-hidden":"true"},"🎉"),h("h2",null,"Mission complete!"),h("p",null,"You did all 3 today. ",h("b",null,"+"+MIS_COIN+" 🪙")),
+      h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 Missão do dia cumprida!"),h("button",{type:"button",class:"btn",onclick:function(){ov.remove()}},"Great!")));
+  ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});document.body.appendChild(ov);try{goldCoins(ov)}catch(e){}try{ov.querySelector(".btn").focus()}catch(e){}}
+function misGo(k){if(k==="e"){go("myex");return}var m=obNext(),n=m&&typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0;
+  if(k==="l"){if(!m){go("explore");return}if(n)lessonN(m,n);else go(m.id);return}
+  var g=null;try{if(m&&typeof lgFor==="function")g=lgFor((n?lsModN(m,n):null)||m)}catch(e){g=null}
+  if(g&&GAMES[g.k]){window.FROMA=null;GAMES[g.k](m)}else go("arcade")}
+function misList(cls){var M0=misGet();return h("div",{class:"mi-list"+(cls?" "+cls:"")},MIS_IT.map(function(x){var ok=!!M0[x[0]];
+  return h("button",{type:"button",class:"mi-it"+(ok?" ok":""),"aria-label":x[2]+(ok?", done":", not done yet"),onclick:function(){misGo(x[0])}},
+    h("span",{class:"mi-ic","aria-hidden":"true"},x[1]),h("span",{class:"mi-tx"},h("b",null,x[2]),h("small",null,x[3])),h("span",{class:"mi-ck","aria-hidden":"true"},ok?"✓":""))}))}
+function misWeek(){var D=S.misDays||[],row=h("div",{class:"mi-week",role:"img","aria-label":"Missions in the last 7 days"});
+  for(var i=6;i>=0;i--){var d=misDay(i),on=D.indexOf(d)>=0,dt=new Date();dt.setDate(dt.getDate()-i);
+    row.appendChild(h("span",{class:"mi-day"+(on?" on":"")+(i===0?" td":""),title:d},h("i",null,on?"✓":""),h("small",null,"SMTWTFS"[dt.getDay()])))}
+  return row}
+function misPage(auto){var a=app(),nx;cur={k:"mission"};document.body.setAttribute("data-page","today");misSync();nx=misFirst();
+  var nd=(S.misDays||[]).length,c=h("section",{class:"card mi-card"},
+    h("div",{class:"mi-hd"},h("span",{class:"label"},auto&&nm()?"Hi, "+nm()+"! 👋":"Daily mission"),h("span",{class:"mi-cnt"},misN()+" / 3")),
+    h("h1",{class:"mi-h"},"🎯 Today's mission"),
+    h("p",{class:"hint mi-sub"},nx?"Do these 3 things today and win +"+MIS_COIN+" 🪙.":"All done for today. See you tomorrow!"),
+    h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 "+(nx?"Faça as 3 tarefas hoje e ganhe moedas.":"Missão cumprida! Até amanhã.")),
+    misList(),
+    nd?h("div",{class:"mi-wk"},h("small",null,"🏅 "+nd+(nd===1?" day":" days")+" completed"),misWeek()):null,
+    h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){go("home")}},nx?"Later":"Home"),nx?h("button",{type:"button",class:"btn mi-start",onclick:function(){misGo(nx)}},"Start →"):null));
+  a.appendChild(h("div",{class:"mi-wrap"},c));window.scrollTo(0,0);try{var b=c.querySelector(".mi-start");if(b)b.focus({preventScroll:true})}catch(e){}}
+function misCard(){var M0=misGet(),nx=misFirst(),n=misN();
+  return h("section",{class:"card mi-home"+(nx?"":" done"),"aria-label":"Today's mission"},
+    h("button",{type:"button",class:"mi-hh",onclick:function(){go("mission")}},h("b",null,"🎯 Today's mission"),h("span",{class:"mi-cnt"},nx?n+" / 3 ›":"✓ Done · +"+MIS_COIN+" 🪙")),
+    h("div",{class:"mi-chips"},MIS_IT.map(function(x){var ok=!!M0[x[0]];return h("button",{type:"button",class:"mi-chip"+(ok?" ok":""),"aria-label":x[2]+(ok?", done":""),onclick:function(){misGo(x[0])}},h("span",{"aria-hidden":"true"},ok?"✓":x[1]),h("span",null,x[4]))})))}
+
+/* ---- ✨ My expressions game ---- */
+function mxSaved(){var L=[];try{L=lmFavs()}catch(e){L=Object.keys((S.fav||{}).x||{}).map(exFind)}return L.filter(function(x){return x&&x.e&&x.m})}
+function mxDoneMods(){var L=S.lsn||{},fin={};Object.keys(L).forEach(function(k){if(L[k]&&L[k].fin)fin[k.split("#")[0]]=1});
+  return M.concat(X).filter(function(m){if(!(EXP[m.id]||[]).length)return false;if(fin[m.id])return true;try{return obDone(m)}catch(e){return false}})}
+function mxFill(){var out=[];mxDoneMods().forEach(function(m){out=out.concat(exList(m.id))});
+  if(out.length<8){var SX=S.seenx||{};Object.keys(SX).forEach(function(e){var x=exFind(e);if(x)out.push(x)})}
+  if(out.length<8){var m=obNext();if(m)out=out.concat(exList(m.id))}
+  var u={};return out.filter(function(x){if(!x||!x.m||u[x.e])return false;u[x.e]=1;return true})}
+function mxDraw(n){var sv=mxSaved(),keys=sv.map(function(x){return x.e}),bag=(S.exBag||[]).filter(function(e){return keys.indexOf(e)>=0}),pick=[],used={};
+  while(pick.length<Math.min(n,sv.length)){if(!bag.length){bag=shuffle(keys.filter(function(e){return !used[e]}));if(!bag.length)break}var e=bag.shift();if(used[e])continue;used[e]=1;pick.push(sv[keys.indexOf(e)])}
+  S.exBag=bag;
+  if(pick.length<n){var f=shuffle(mxFill().filter(function(x){return !used[x.e]}));while(pick.length<n&&f.length){var y=f.shift();used[y.e]=1;y.fill=1;pick.push(y)}}
+  return shuffle(pick)}
+function myexPage(){var a=app(),my=Date.now();window.MXT=my;cur={k:"myex"};document.body.setAttribute("data-page","today");
+  var sv=mxSaved(),N=sv.length>=6?Math.min(8,sv.length):6,Q=mxDraw(N),ALL=[],i=0,ok=0;save();
+  Object.keys(EXP).forEach(function(id){exList(id).forEach(function(x){if(x.m)ALL.push(x)})});
+  var box=h("section",{class:"card mx-card"}),nf=Q.filter(function(x){return x.fill}).length;
+  var wrap=h("div",{class:"mi-wrap mx"},h("div",{class:"mx-top"},h("span",{class:"label"},"✨ My expressions"),h("button",{type:"button",class:"link",onclick:function(){go("library")}},"📚 Library")),box);
+  a.appendChild(wrap);window.scrollTo(0,0);
+  if(Q.length<3){box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},"♡"),h("h2",null,"Save some expressions first"),h("p",{class:"hint"},"Tap ♡ on an expression in the Library or in a lesson. Then play here. 🇧🇷 Salve expressões com ♡."),
+    h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn",onclick:function(){go("library")}},"📚 Open the Library"))));return}
+  function intro(){box.innerHTML="";box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},"✨"),h("h2",null,"Quick game: your expressions"),
+      h("p",{class:"hint"},Q.length+" questions · about 2 min. "+(sv.length?sv.length+" saved ♥":"No saved ♥ yet")+(nf?" · "+nf+" from your lessons":"")),
+      h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 Escolha o significado certo (ou a expressão certa)."),
+      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn mx-go",onclick:ask},"Start →"))));try{box.querySelector(".mx-go").focus({preventScroll:true})}catch(e){}}
+  function ask(){if(window.MXT!==my)return;var x=Q[i],dir=Math.random()<.5,ds=shuffle(ALL.filter(function(y){return y.k===x.k&&y.e!==x.e&&y.m!==x.m})).slice(0,2);
+    if(ds.length<2)ds=shuffle(ALL.filter(function(y){return y.e!==x.e&&y.m!==x.m})).slice(0,2);
+    var ans=dir?x.m:x.e,opts=shuffle([ans].concat(ds.map(function(y){return dir?y.m:y.e}))),fb=h("div",{class:"mx-fb","aria-live":"polite"}),ob=h("div",{class:"mx-opts"}),done=false,
+      nx=h("button",{type:"button",class:"btn",hidden:true,onclick:function(){i++;if(i<Q.length)ask();else end()}},i<Q.length-1?"Next →":"See my score");
+    box.innerHTML="";
+    box.appendChild(h("div",{class:"mx-hd"},h("small",null,(x.fill?"📘 From your lessons":"♥ Your expression")+" · "+(i+1)+" / "+Q.length),h("div",{class:"mx-bar"},h("i",{style:"width:"+Math.round(i/Q.length*100)+"%"}))));
+    box.appendChild(h("p",{class:"mx-ask"},dir?"What does it mean?":"Which expression means this?"));
+    box.appendChild(h("p",{class:"mx-q"+(dir?" ex":"")},dir?"“"+x.e+"”":x.m));
+    opts.forEach(function(o){ob.appendChild(h("button",{type:"button",class:"mx-o",onclick:function(ev){if(done)return;done=true;var r=o===ans;if(r)ok++;ev.currentTarget.classList.add(r?"ok":"bad");
+      [].forEach.call(ob.children,function(b){if(b.textContent===ans)b.classList.add("ok");else if(b!==ev.currentTarget)b.classList.add("dim")});
+      fb.appendChild(h("b",{class:r?"mx-r":"mx-w"},r?"✅ Right!":"Almost! “"+x.e+"” = "+x.m));
+      if(x.x)fb.appendChild(h("p",{class:"mx-ex"},"💬 "+x.x,h("button",{type:"button",class:"spk","aria-label":"Listen",onclick:function(){try{sayIt(x.x)}catch(e){}}},"🔊")));
+      if(x.pt)fb.appendChild(h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 "+x.pt));
+      nx.hidden=false;try{nx.focus({preventScroll:true})}catch(_){}}},o))});
+    box.appendChild(ob);box.appendChild(fb);box.appendChild(h("div",{class:"mi-acts mx-nx"},nx))}
+  function end(){if(window.MXT!==my)return;var was=!!misGet().e;S.xp=(S.xp||0)+5;S.mxN=(S.mxN||0)+1;save();try{bar()}catch(e){}misTick("e");var nx=misFirst();
+    box.innerHTML="";box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},ok===Q.length?"🏆":ok*2>=Q.length?"🎉":"💪"),h("h2",null,ok+" / "+Q.length+" right"),
+      h("p",{class:"hint"},(was?"":"🎯 Mission: Review an expression ✓ · ")+"+5 XP"),
+      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){myexPage()}},"🔁 Play again"),h("button",{type:"button",class:"btn",onclick:function(){go(nx?"mission":"home")}},nx?"🎯 Mission →":"Home →")),
+      h("button",{type:"button",class:"link",onclick:function(){go("library")}},"📚 Library: save more ♥")))}
+  intro()}
+
+/* ---- 📅 reminder: one UID per student, so a new file REPLACES the event; delete = METHOD:CANCEL ---- */
+function remUid(){if(!S.remUid){S.remUid="tio-remind-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"@talkitout";save()}return S.remUid}
+function remNow(){return new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"")}
+remIcs=function(c){var mins=(S.ob&&S.ob.mins)||15;
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Talk It Out//Study reminder//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+remUid(),"SEQUENCE:"+(S.remSeq||0),"DTSTAMP:"+remNow(),"DTSTART:"+remStart(c),"DURATION:PT"+mins+"M","RRULE:FREQ=WEEKLY;BYDAY="+c.d.join(","),
+    "SUMMARY:Talk It Out · "+mins+" min of English","DESCRIPTION:Your lesson is waiting: "+remUrl(),"URL:"+remUrl(),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Time for English!","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")};
+function remCancelIcs(c){var mins=(S.ob&&S.ob.mins)||15;
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Talk It Out//Study reminder//EN","CALSCALE:GREGORIAN","METHOD:CANCEL","BEGIN:VEVENT","UID:"+remUid(),"SEQUENCE:"+(S.remSeq||0),"DTSTAMP:"+remNow(),"DTSTART:"+remStart(c),"DURATION:PT"+mins+"M","RRULE:FREQ=WEEKLY;BYDAY="+c.d.join(","),
+    "SUMMARY:Talk It Out · "+mins+" min of English","STATUS:CANCELLED","END:VEVENT","END:VCALENDAR"].join("\r\n")}
+function remDl(txt,name){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);
+  window.REMLAST=txt;if(window.REMTEST)return;if(ios){location.href=href;return}var a=h("a",{href:href,download:name});document.body.appendChild(a);a.click();a.remove()}
+function remMore(panel){var msg=panel.querySelector(".remmsg"),has=!!S.remUid;
+  function say(t){if(msg)msg.textContent=t}
+  var box=h("div",{class:"mya-rem"},
+    h("div",{class:"mya-row"},
+      h("button",{type:"button",class:"btn ghost",disabled:has?null:true,onclick:function(){S.remSeq=(S.remSeq||0)+1;S.remind=S.remind||remCfg();S.remind.added=Date.now();save();remDl(remIcs(remCfg()),"talk-it-out-reminder.ics");
+        say("✓ Open the file: your calendar updates the same reminder (new time and days).")}},"🔄 Change reminder"),
+      h("button",{type:"button",class:"btn ghost mya-del",disabled:has?null:true,onclick:function(){if(!confirm("Delete your study reminder?"))return;S.remSeq=(S.remSeq||0)+1;var t=remCancelIcs(remCfg());
+        S.remDel={uid:S.remUid,at:Date.now()};delete S.remUid;S.remSeq=0;if(S.remind)delete S.remind.added;save();remDl(t,"talk-it-out-reminder-delete.ics");
+        say("✓ Open the file to remove the reminder from your calendar. Google Calendar: see the steps below.");panel.querySelectorAll(".mya-rem .btn").forEach(function(b){b.disabled=true})}},"🗑 Delete reminder")),
+    has?null:h("small",{class:"hint"},"Add a reminder first (Apple / Outlook file). Then you can change or delete it here."),
+    h("details",{class:"mya-how"},h("summary",null,"How do I delete it in Google Calendar?"),
+      h("ol",null,h("li",null,"Open Google Calendar and tap the Talk It Out event."),h("li",null,"Tap 🗑 Delete."),h("li",null,"Choose “All events” and confirm.")),
+      h("small",{class:"hint"},"The site can't change Google Calendar for you. To change the time there, delete it and add it again. 🇧🇷 No Google Agenda: abra o evento → 🗑 Excluir → Todos os eventos.")));
+  panel.insertBefore(box,msg||null)}
+
+/* ---- 📈 level request ---- */
+function lvNow(){try{return lmCurLv()}catch(e){return (S.ob&&S.ob.start)||"A1"}}
+function lvStart(txt){var O=S.ob||{};window.LVRQ={text:txt,from:lvNow(),ob:JSON.parse(JSON.stringify(O))};S.obTmp={goal:O.goal,exam:O.exam,mins:O.mins,know:O.know,selfLv:O.selfLv};obTest(false)}
+function lvDonePage(){var a=app(),R=S.lvReq;cur={k:"account"};document.body.setAttribute("data-page","myacct");
+  a.appendChild(h("div",{class:"mi-wrap"},h("section",{class:"card mi-card"},h("div",{class:"mx-big","aria-hidden":"true"},"📈"),h("h1",{class:"mi-h"},"Request sent!"),
+    h("p",null,"Your test result: ",h("b",null,R.to),". Your teacher will look at it."),h("p",{class:"hint"},"Until then you stay at "+R.from+". 🇧🇷 Você continua no nível atual até a professora aprovar."),
+    h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){go("home")}},"Home"),h("button",{type:"button",class:"btn",onclick:function(){acctPage("me")}},"My account")))));window.scrollTo(0,0)}
+function lvApply(L){var R=S.lvReq;if(!R||R.st!=="wait")return false;
+  for(var i=0;i<L.length;i++){var it=L[i]||{},D=(it.body||{}).lvdec;if(it.kind!=="note"||!D||+D.d!==+R.d)continue;
+    R.st=D.st==="ok"?"ok":"no";R.at=Date.now();if(D.note)R.tnote=String(D.note).slice(0,300);var to=OBLV.indexOf(D.to)>=0?D.to:R.to;
+    if(R.st==="ok"&&S.ob){R.old=S.ob.start;R.to=to;S.ob.start=to}save();try{obToast(R.st==="ok"?"📈 Your teacher said yes: your level is now "+to+"!":"📈 Your teacher answered your level request.")}catch(e){}return true}
+  return false}
+function lvCheck(cb){if(!S.lvReq||S.lvReq.st!=="wait"||typeof ciLoad!=="function"||typeof SBU==="undefined"||!SBU||GHOST){if(cb)cb(false);return}ciLoad(function(L){var ch=lvApply(L||[]);if(cb)cb(ch)},true)}
+function lvCheckOnce(){if(window.LVCHK||!S.lvReq||S.lvReq.st!=="wait")return;window.LVCHK=1;lvCheck(function(ch){if(ch&&cur&&cur.k==="home")route()})}
+function lvSec(){var s=h("section",{class:"card mya-s mya-lv"});
+  function draw(){s.innerHTML="";s.appendChild(h("h2",null,"📈 Ask to change my level"));var R=S.lvReq,cl=lvNow();
+    if(R&&R.st==="wait"){s.appendChild(h("p",{class:"mya-wait"},"⏳ Waiting for your teacher"));
+      s.appendChild(h("p",{class:"hint"},"You asked on "+R.date+": "+R.from+" → "+R.to+" (short test). You stay at "+cl+" until your teacher answers. 🇧🇷 Aguardando a professora."));return}
+    if(R&&R.st==="ok")s.appendChild(h("p",{class:"mya-res ok"},"✅ Your teacher said yes: "+R.from+" → "+R.to+"."+(R.tnote?" “"+R.tnote+"”":"")));
+    if(R&&R.st==="no")s.appendChild(h("p",{class:"mya-res"},"✋ Your teacher kept your level at "+R.from+"."+(R.tnote?" “"+R.tnote+"”":"")));
+    var ta=h("textarea",{class:"inp mya-ta",rows:"3",maxlength:"600",placeholder:"Why? E.g. The lessons are too easy for me. I can already…","aria-label":"Why do you want to change your level?"}),fb=h("p",{class:"hint mya-fb","aria-live":"polite"});
+    s.appendChild(h("p",{class:"hint"},"Your level now: ",h("b",null,cl),". Tell your teacher why, then take the short level test (about 5 min). 🇧🇷 Escreva o motivo (pode ser em português)."));
+    s.appendChild(ta);s.appendChild(fb);
+    s.appendChild(h("div",{class:"mya-row"},h("button",{type:"button",class:"btn",onclick:function(){var v=ta.value.trim();if(v.length<15){fb.textContent="Write a little more (at least 15 characters). 🇧🇷 Escreva um pouco mais.";fb.classList.add("bad");ta.focus();return}lvStart(v)}},"Take the short test →")))}
+  draw();lvCheck(function(ch){if(ch)draw()});return s}
+/* teacher: 📈 Level requests (reads the progress rows the Students page already reads; answers with a class_items note) */
+function lvDecide(s,st,to,note,done){var em=String(s.email||"").toLowerCase(),R=s.req;if(!em){done("This student has no e-mail saved yet.");return}
+  var row={student_email:em,kind:"note",title:st==="ok"?"📈 New level approved: "+R.from+" → "+to:"📈 Level request: you stay at "+R.from,
+    body:{text:(st==="ok"?"Your teacher approved your new level: "+to+".":"Your teacher kept your level at "+R.from+".")+(note?" "+note:""),lvdec:{d:R.d,st:st,to:to,note:note||""}}};
+  sbLoad(function(sb){if(!sb){done("No connection right now.");return}sb.from("class_items").insert(row).select().then(function(r){if(r.error){done(typeof ciMissing==="function"&&ciMissing(r.error)?"Run class_items.sql in Supabase first (the table is missing).":"Error: "+r.error.message);return}done(null)},function(e){done(String(e))})})}
+function lvAdminSec(rows,always){var L=(rows||[]).filter(function(r){return r&&r.data&&r.data.lvReq&&r.data.lvReq.d}).map(function(r){return {name:r.data.name||"—",email:r.email||"",req:r.data.lvReq}}).sort(function(a,b){return b.req.d-a.req.d});
+  if(!L.length&&!always)return null;
+  var sec=h("section",{class:"card mya-s lvadm"},h("h2",null,"📈 Level requests"));if(!L.length){sec.appendChild(h("p",{class:"hint"},"No requests yet. Students ask in 👤 My account → 📈 Ask to change my level."));return sec}
+  var list=h("div",{class:"lv-list"}),dec={};sec.appendChild(list);
+  function draw(){list.innerHTML="";L.forEach(function(s){var R=s.req,D=dec[s.email.toLowerCase()+"|"+R.d],st=D?D.st:R.st,sm=R.sum||{};
+    var row=h("div",{class:"lv-row"+(st==="wait"?" wait":"")},h("div",{class:"lv-h"},h("b",null,s.name),h("small",null,s.email+" · "+(R.date||"")),h("span",{class:"lv-pill"},R.from+" → "+R.to)),
+      h("p",{class:"lv-tx"},"“"+(R.text||"")+"”"),
+      h("small",{class:"hint"},"Short test · Understanding "+(sm.comp||"–")+" · Grammar "+(sm.gram||"–")+" · Writing "+(sm.prod||"–")),
+      sm.me&&sm.me[0]?h("details",{class:"lv-me"},h("summary",null,"Writing answer"),h("p",null,sm.me.join(" / "))):null);
+    if(st==="wait"){var sel=h("select",{class:"inp lv-sel","aria-label":"New level"},OBLV.map(function(x){return h("option",{value:x,selected:x===R.to?"selected":null},x)})),
+        nt=h("input",{class:"inp lv-note",type:"text",placeholder:"Message to the student (optional)","aria-label":"Message to the student"}),fb=h("small",{class:"hint","aria-live":"polite"});
+      function act(k){fb.textContent="Saving…";lvDecide(s,k,k==="ok"?sel.value:R.from,nt.value.trim(),function(err){if(err){fb.textContent=err;return}dec[s.email.toLowerCase()+"|"+R.d]={st:k,to:k==="ok"?sel.value:R.from};draw()})}
+      row.appendChild(h("div",{class:"lv-act"},sel,h("button",{type:"button",class:"btn",onclick:function(){act("ok")}},"✅ Approve"),h("button",{type:"button",class:"btn ghost",onclick:function(){act("no")}},"✋ Keep "+R.from),nt,fb))}
+    else row.appendChild(h("p",{class:"lv-done"},st==="ok"?"✅ Approved"+(D&&D.to?": "+D.to:"")+(D&&R.st==="wait"?" · the student sees it next time they open the site":""):"✋ Kept at "+R.from));
+    list.appendChild(row)})}
+  draw();
+  try{sbLoad(function(sb){if(!sb)return;sb.from("class_items").select("student_email,body").eq("kind","note").then(function(r){if(!r||r.error)return;(r.data||[]).forEach(function(it){var D=it.body&&it.body.lvdec;if(D)dec[String(it.student_email||"").toLowerCase()+"|"+D.d]=D});draw()})})}catch(e){}
+  return sec}
+function lvReqsPage(){var a=app();cur={k:"admin"};document.body.setAttribute("data-page","myacct");var box=h("div",{class:"mi-wrap mya-wide"},h("p",{class:"hint"},"Loading…"));
+  a.appendChild(h("p",null,h("button",{type:"button",class:"link",onclick:function(){go("admin")}},"← Students")));a.appendChild(box);
+  sbLoad(function(sb){if(!sb){box.innerHTML="";box.appendChild(h("p",null,"No connection right now."));return}
+    sb.rpc("is_admin").then(function(ra){if(!ra||ra.error||!ra.data){box.innerHTML="";box.appendChild(h("p",null,"Only the teacher can see this page."));return}
+      sb.from("progress").select("user_id,email,data,updated_at").order("updated_at",{ascending:false}).then(function(rr){box.innerHTML="";if(rr.error){box.appendChild(h("p",null,"Error: "+rr.error.message));return}box.appendChild(lvAdminSec(rr.data||[],true))})})})}
+
+/* ---- 👤 My account ---- */
+function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.body.setAttribute("data-page","myacct");misSync();
+  function sec(t2,kids,cls){return h("section",{class:"card mya-s"+(cls?" "+cls:"")},h("h2",null,t2),kids)}
+  var g=h("div",{class:"mya-grid"}),L=h("div",{class:"mya-col"}),R=h("div",{class:"mya-col"});g.appendChild(L);g.appendChild(R);
+  var face=null;try{face=h("span",{class:"mya-face"},faceEl(true))}catch(e){}
+  a.appendChild(h("div",{class:"mya"},h("div",{class:"mya-head"},face,h("div",null,h("h1",null,"My account"),h("small",{class:"hint"},(u.email||"")+" · 🇧🇷 Minha conta"))),g));
+  if(on){var nd=(S.misDays||[]).length;
+    L.appendChild(sec("🎯 Today's mission",[misList("mi-sm"),h("div",{class:"mi-wk"},h("small",null,"🏅 "+nd+(nd===1?" day":" days")+" completed"),misWeek()),
+      h("button",{type:"button",class:"link mya-mx",onclick:function(){go("myex")}},"✨ Play My expressions")]))}
+  var lsDone=Object.keys(S.lsn||{}).filter(function(k){return S.lsn[k]&&S.lsn[k].fin}).length;
+  function st(ic,v,lab){return h("div",{class:"mya-st"},h("b",null,ic+" "+v),h("small",null,lab))}
+  L.appendChild(sec("📊 My progress",h("div",{class:"mya-stats"},on?st("📈",lvNow(),"Level"):null,st("📘",String(lsDone),"Lessons done"),st("🔥",String(Math.max(S.streak||0,0)),"Day streak"),st("🪙",String(S.coins||0),"Coins"))));
+  if(on&&S.ob){var chips=h("div",{class:"mya-chips",role:"group","aria-label":"Daily time"}),tmsg=h("small",{class:"hint","aria-live":"polite"});
+    function dt(){chips.innerHTML="";OBT.forEach(function(o){var onC=+S.ob.mins===o[0];chips.appendChild(h("button",{type:"button",class:"pillbtn"+(onC?" on":""),"aria-pressed":onC?"true":"false",onclick:function(){S.ob.mins=o[0];save();dt();tmsg.textContent="✓ Saved: "+o[1]+" a day. "+o[2]+"."}},o[1]))})}
+    dt();var cm=OBT.filter(function(o){return o[0]===+S.ob.mins})[0];tmsg.textContent=cm?cm[2]+".":"";
+    L.appendChild(sec("⏱️ Daily time",[h("p",{class:"hint"},"How long do you study a day? 🇧🇷 Quanto tempo por dia?"),chips,tmsg]))}
+  if(on){var rp=remPanel(true);rp.classList.add("mya-s");var h3=rp.querySelector("h3");if(h3)h3.replaceWith(h("h2",null,"📅 Study reminder"));remMore(rp);R.appendChild(rp)}
+  if(on)L.appendChild(lvSec());
+  /* password */
+  var ids=(u.identities||[]).map(function(i){return i.provider}),prov=(u.app_metadata&&u.app_metadata.provider)||"",goo=prov==="google"||ids.indexOf("google")>=0,em=prov==="email"||ids.indexOf("email")>=0;
+  if(goo&&!em)R.appendChild(sec("🔑 Password",h("p",{class:"hint"},"You sign in with Google, so your password is managed by Google. Change it in your Google account. 🇧🇷 Sua senha é a da conta Google.")));
+  else{var p1=h("input",{class:"inp",type:"password",autocomplete:"new-password",placeholder:"New password (8+ characters)","aria-label":"New password"}),p2=h("input",{class:"inp",type:"password",autocomplete:"new-password",placeholder:"Type it again","aria-label":"Type the new password again"}),pm=h("p",{class:"hint mya-fb","aria-live":"polite"}),busy=false;
+    function pw(t,ok){pm.textContent=t;pm.className="hint mya-fb"+(ok?" ok":" bad")}
+    R.appendChild(sec("🔑 Change password",h("div",{class:"mya-pw"},p1,p2,pm,h("div",{class:"mya-row"},h("button",{type:"button",class:"btn",onclick:function(){var v=p1.value;if(busy)return;
+      if(v.length<8){pw("The password needs at least 8 characters. 🇧🇷 Pelo menos 8 caracteres.");return}if(v!==p2.value){pw("The two passwords are different. 🇧🇷 As senhas não são iguais.");return}
+      busy=true;pw("…",true);sbLoad(function(sb){if(!sb){busy=false;pw("No connection right now. Try again later.");return}sb.auth.updateUser({password:v}).then(function(r){busy=false;if(r&&r.error){pw(r.error.message||"Something went wrong.");return}p1.value=p2.value="";pw("✓ Password changed! 🇧🇷 Senha trocada!",true)},function(e){busy=false;pw(String(e))})})}},"Save new password")))))}
+  R.appendChild(sec("⚙️ More",h("div",{class:"mya-row"},typeof repOpen==="function"?h("button",{type:"button",class:"btn ghost",onclick:function(){repOpen()}},"🐞 Report a problem"):null,
+    h("button",{type:"button",class:"btn ghost mya-out",onclick:function(){sbLoad(function(sb){try{sbPush()}catch(e){}if(!sb){SBU=null;go("account");return}sb.auth.signOut().then(function(){SBU=null;bar();go("account")},function(){SBU=null;go("account")})})}},"🚪 Sign out"))));
+  window.scrollTo(0,0)}
+
+/* ---- wiring ---- */
+(function(){
+  var css=".mi-wrap{max-width:560px;margin:0 auto;padding:10px 0 24px;display:grid;gap:12px}.mi-card{display:grid;gap:8px;padding:16px 18px;text-align:left;margin:0}"+
+  ".mi-hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.mi-cnt{font-weight:900;padding:2px 10px;border-radius:999px;background:#ffd166;color:#3b2a00;font-size:14px;white-space:nowrap}"+
+  ".mi-h{margin:0;font-size:clamp(24px,5vw,30px)}.mi-sub{margin:0;font-size:16px}.mi-pt{color:var(--muted);font-size:13px}"+
+  ".mi-list{display:grid;gap:8px;margin:4px 0}.mi-it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:56px}"+
+  ".mi-it:hover,.mi-it:focus-visible{border-color:#ffd166}.mi-ic{font-size:26px;line-height:1;flex:none}.mi-tx{display:grid;gap:1px;flex:1;min-width:0}.mi-tx b{font-size:16px}.mi-tx small{color:var(--muted);font-size:13px}"+
+  ".mi-ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;flex:none}.mi-it.ok{border-color:#3ccf9f}.mi-it.ok .mi-ck{background:#3ccf9f;border-color:#3ccf9f;color:#06261b}.mi-it.ok .mi-tx b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.8}"+
+  ".mi-sm .mi-it{min-height:46px;padding:6px 10px}.mi-sm .mi-ic{font-size:20px}.mi-sm .mi-tx small{display:none}"+
+  ".mi-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.mi-acts .btn{min-width:120px}"+
+  ".mi-wk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.mi-wk>small{color:var(--muted);font-weight:700}.mi-week{display:flex;gap:4px}"+
+  ".mi-day{display:grid;justify-items:center;gap:1px}.mi-day i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}.mi-day small{font-size:10px;color:var(--muted)}"+
+  ".mi-day.on i{background:#3ccf9f;border-color:#3ccf9f;color:#06261b}.mi-day.td i{box-shadow:0 0 0 2px #ffd166}"+
+  "#app .obtoday .card.mi-home{display:grid;gap:4px;padding:8px 12px!important;margin:0 0 10px;text-align:left;border:2px solid #ffd166;justify-items:stretch}.mi-home.done{border-color:#3ccf9f}"+
+  ".mi-hh{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:inherit;padding:2px 0;cursor:pointer;min-height:36px}.mi-hh b{font-size:16px}"+
+  ".mi-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mi-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;justify-content:center;min-width:0;white-space:nowrap}"+
+  ".mi-chip.ok{background:#3ccf9f;border-color:#3ccf9f;color:#06261b}"+
+  ".mi-pop{position:fixed;inset:0;z-index:9999;background:rgba(5,8,25,.55);display:grid;place-items:center;padding:16px}.mi-popc{background:var(--surface);color:var(--ink);border:3px solid #ffd166;border-radius:20px;padding:18px 22px;display:grid;gap:6px;justify-items:center;text-align:center;max-width:340px;box-shadow:0 18px 50px rgba(0,0,0,.45)}"+
+  ".mi-popc h2,.mi-popc p{margin:0}.mi-conf{font-size:60px;line-height:1;animation:d1pop .6s ease}"+
+  ".mx-top{display:flex;justify-content:space-between;align-items:center}.mx-card{display:grid;gap:10px;padding:14px 16px;text-align:left;margin:0}"+
+  ".mx-hd{display:grid;gap:4px}.mx-hd small{color:var(--muted);font-weight:700}.mx-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.mx-bar i{display:block;height:100%;background:#ffd166}"+
+  ".mx-ask{margin:0;color:var(--muted);font-size:15px}.mx-q{margin:0;font-size:clamp(19px,4.6vw,23px);font-weight:800;line-height:1.3}.mx-q.ex{color:#ffd166}"+
+  ".mx-opts{display:grid;gap:8px}.mx-o{padding:10px 14px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer;min-height:48px}"+
+  ".mx-o:hover,.mx-o:focus-visible{border-color:#4cc9f0}.mx-o.ok{background:#3ccf9f;border-color:#3ccf9f;color:#06261b;font-weight:800}.mx-o.bad{background:rgba(255,107,107,.18);border-color:#ff6b6b}.mx-o.dim{opacity:.55}"+
+  ".mx-fb{display:grid;gap:4px;min-height:1em}.mx-fb:empty{display:none}.mx-r{color:#3ccf9f}.mx-w{color:#ffb3b3}.mx-ex{margin:0;font-style:italic;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mx-ex .spk{min-height:36px}"+
+  ".mx-end{display:grid;gap:8px;justify-items:center;text-align:center}.mx-end h2{margin:0}.mx-end p{margin:0}.mx-big{font-size:52px;line-height:1}.mx-end .mi-acts{justify-content:center}"+
+  "body[data-page=myacct] #app{max-width:1000px}.mya{display:grid;gap:12px;padding:6px 0 24px}.mya-head{display:flex;align-items:center;gap:12px}.mya-head h1{margin:0;font-size:clamp(24px,5vw,30px)}"+
+  ".mya-face{width:52px;height:52px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:30px;overflow:hidden;flex:none}.mya-face img{width:100%;height:100%;object-fit:cover}"+
+  ".mya-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}.mya-col{display:grid;gap:12px;align-content:start}@media(min-width:860px){.mya-grid{grid-template-columns:1fr 1fr}}"+
+  ".card.mya-s{display:grid;gap:8px;padding:12px 16px;text-align:left;margin:0;justify-items:stretch}.mya-s h2{margin:0;font-size:18px}.mya-s p{margin:0}"+
+  ".mya-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mya-st{display:grid;gap:1px;padding:6px 8px;border-radius:12px;border:2px solid var(--line);text-align:center}.mya-st b{font-size:17px;white-space:nowrap}.mya-st small{color:var(--muted);font-size:12px}"+
+  "@media(max-width:420px){.mya-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}"+
+  ".mya-chips{display:flex;gap:6px;flex-wrap:wrap}.mya-row{display:flex;gap:8px;flex-wrap:wrap}.mya-row .btn{flex:1 1 auto}.mya-mx{justify-self:start}"+
+  ".mya-ta{min-height:70px;resize:vertical}.mya-fb.bad{color:#ff9b9b}.mya-fb.ok{color:#3ccf9f}.mya-wait{font-weight:800;font-size:17px}.mya-res{font-weight:700}.mya-res.ok{color:#3ccf9f}"+
+  ".mya-rem .mya-row .btn{flex:1 1 40%;min-width:0;padding-left:8px;padding-right:8px}.mya-pw{display:grid;gap:8px}.mya-rem{display:grid;gap:6px}.mya-how summary{cursor:pointer;font-weight:700;padding:4px 0}.mya-how ol{margin:4px 0;padding-left:20px}.mya-how li{margin:2px 0}"+
+  ".remcard.mya-s{max-width:none}.remcard.mya-s .rembtns .btn{flex:1 1 auto}"+
+  ".lv-list{display:grid;gap:8px}.lv-row{display:grid;gap:4px;padding:8px 10px;border-radius:12px;border:2px solid var(--line)}.lv-row.wait{border-color:#ffd166}.lv-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.lv-h small{color:var(--muted)}"+
+  ".lv-pill{margin-left:auto;font-weight:900;padding:1px 10px;border-radius:999px;background:#ffd166;color:#3b2a00}.lv-tx{font-style:italic}.lv-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lv-sel{width:auto}.lv-note{flex:1 1 220px}.lv-done{font-weight:800}"+
+  ".mya-wide{max-width:900px}.card.lvadm{background:#fff!important;color:#17213b!important;border-color:#9db4e8!important}.lvadm .hint,.lvadm .lv-h small{color:#4a5578!important}.lvadm .lv-row{border-color:#cfd8ee;background:#f7f9ff}.lvadm .lv-row.wait{border-color:#e0a800}"+".lvadm .inp{background:#fff!important;color:#17213b!important;border-color:#b8c4e0!important}.lvadm .btn.ghost{background:#fff!important;color:#17213b!important;border-color:#17213b!important}.lvadm summary{cursor:pointer}";
+  try{var st=document.createElement("style");st.id="miscss";st.textContent=css;document.head.appendChild(st)}catch(e){}
+  if(typeof SPAGES!=="undefined")SPAGES.forEach(function(x,i){if(x[0]==="review")SPAGES[i]=["myex","✨","My expressions game","minhas expressões jogo revisar revisão expressions review"]});
+  /* hooks: lesson part / activity · game round */
+  var bd=lsBlkDone;lsBlkDone=function(){var r=bd.apply(this,arguments);try{misTick("l")}catch(e){}return r};
+  var fz=finish;finish=function(m,k){var r=fz.apply(this,arguments);try{if(!(typeof GAMES!=="undefined"&&GAMES[k]))misTick("l")}catch(e){}return r};
+  var ts=touchStreak;touchStreak=function(x){var r=ts.apply(this,arguments);try{if(x==="game")misTick("g")}catch(e){}return r};
+  var ae=arcadeEnd;arcadeEnd=function(){var r=ae.apply(this,arguments);try{misTick("g")}catch(e){}return r};
+  /* the Quick review card leaves Home: the mission replaces it */
+  var lq=lmQR;lmQR=function(){if(misOn())return null;return lq.apply(this,arguments)};
+  /* Home: compact mission card at the top (after Day 1) */
+  var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{if(misOn()&&!GHOST&&misDay2()){misSync();var w=document.querySelector("#app .obtoday");
+      if(w&&!w.querySelector(".mi-home")){var q=w.querySelector(".lm-qr");if(q)q.remove();var mt=w.querySelector(".obmeta")||w.querySelector(".obhead"),c=misCard();if(mt&&mt.parentNode===w)w.insertBefore(c,mt.nextSibling);else w.insertBefore(c,w.firstChild)}}
+    lvCheckOnce()}catch(e){console.error(e)}return r};
+  /* menu ☰: "🔁 Review" → "✨ My expressions" */
+  if(typeof lmMenu==="function"){var lmn=lmMenu;lmMenu=function(){var r=lmn.apply(this,arguments);try{if(misOn())[].forEach.call(document.querySelectorAll("#app .lm-tile"),function(t){var tx=t.querySelector(".lm-ttx");if(tx&&tx.textContent==="Review"){var n=t.cloneNode(true);n.querySelector(".lm-tic").textContent="✨";n.querySelector(".lm-ttx").textContent="My expressions";n.addEventListener("click",function(){go("myex")});t.replaceWith(n)}})}catch(e){console.error(e)}return r}}
+  /* old home (students without onboarding): no review card */
+  var hm=home;home=function(){var r=hm.apply(this,arguments);try{if(misOn())[].forEach.call(document.querySelectorAll("#app .card.act.notch"),function(c){if(/review/i.test(c.textContent)&&c.querySelector(".label")&&c.querySelector(".label").textContent.indexOf("🔁")===0)c.remove()})}catch(e){}return r};
+  /* Library: ✨ My expressions game */
+  if(typeof lmLibrary==="function"){var lb=lmLibrary;lmLibrary=function(){var r=lb.apply(this,arguments);try{if(misOn()){var top=document.querySelector("#app .lm-lbtop");if(top&&!top.querySelector(".mi-lb")){
+      var b=h("button",{type:"button",class:"lm-sc mi-lb",onclick:function(){go("myex")}},h("span",{"aria-hidden":"true"},"✨"),h("b",null,"My expressions game"));top.insertBefore(b,top.firstChild)}}}catch(e){console.error(e)}return r}}
+  /* My account replaces the old "Your account" card */
+  var ap=acctPage;acctPage=function(mode){if((mode==="me"||(!mode&&typeof SBU!=="undefined"&&SBU))&&typeof SBU!=="undefined"&&SBU&&S.name&&!window.NINTH&&!window.ONLY_GAMES&&!GHOST)return myAcct();return ap.apply(this,arguments)};
+  /* teacher: Level requests on the Students page */
+  if(typeof adminList==="function"){var al=adminList;adminList=function(box,rows){var r=al.apply(this,arguments);try{var s=lvAdminSec(rows,false);if(s)box.insertBefore(s,box.firstChild)}catch(e){console.error(e)}return r}}
+  var pm=profMenu;profMenu=function(btn){var r=pm.apply(this,arguments);try{var m=document.getElementById("profmenu");if(m&&!window.NINTH&&!window.ONLY_GAMES){
+      [].forEach.call(m.querySelectorAll(".pm-it"),function(b){var t=b.querySelector(".pm-tx b");if(t&&t.textContent==="Your account"){t.textContent="My account";var sm=b.querySelector(".pm-tx small");if(sm)sm.textContent="🇧🇷 Minha conta · mission, level, reminder"}});
+      if(misOn()&&!GHOST){var secs=m.querySelectorAll(".pm-sec"),at=secs[1]||null;m.insertBefore(h("button",{type:"button",class:"pm-it",role:"menuitem",onclick:function(){m.remove();btn.setAttribute("aria-expanded","false");go("mission")}},h("span",{class:"pm-ic","aria-hidden":"true"},"🎯"),h("span",{class:"pm-tx"},h("b",null,"Today's mission"),h("small",null,misN()+" of 3 done"))),at)}
+      if(window.TIO_TEACHER){var lv3=[].filter.call(m.querySelectorAll(".pm-sec"),function(x){return x.textContent==="Leaving?"})[0];m.insertBefore(h("button",{type:"button",class:"pm-it",role:"menuitem",onclick:function(){m.remove();btn.setAttribute("aria-expanded","false");go("lvreqs")}},h("span",{class:"pm-ic","aria-hidden":"true"},"📈"),h("span",{class:"pm-tx"},h("b",null,"Level requests (teacher)"),h("small",null,"🇧🇷 Pedidos de troca de nível"))),lv3||null)}}}catch(e){console.error(e)}return r};
+  /* level test as a request: keep the level, store S.lvReq */
+  var of=obFinish;obFinish=function(start,pil){var Q=window.LVRQ;if(!Q)return of.apply(this,arguments);window.LVRQ=null;delete S.obTmp;S.ob=Q.ob;var P=pil||{};
+    S.lvReq={from:Q.from,to:start||Q.from,text:Q.text,d:Date.now(),date:misDay(),st:"wait",sum:{comp:P.comp||"",gram:P.gram||"",prod:P.prod||"",raw:P.raw||[],short:1,me:(P.me||[]).filter(Boolean).map(function(t){return String(t).slice(0,400)})}};
+    save();try{sbPush()}catch(e){}lvDonePage()};
+  /* routes + the mission as the first screen of the day */
+  var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
+    if(window.LVRQ){window.LVRQ=null;if(S.obTmp&&S.ob){delete S.obTmp;save()}}
+    if(!window.NINTH&&!window.ONLY_GAMES){
+      if(k==="mission"&&misOn()){cur=null;bar();misPage(false);return}
+      if(k==="myex"&&misOn()){cur=null;bar();myexPage();return}
+      if(k==="lvreqs"&&S.name){cur=null;bar();lvReqsPage();return}}
+    var r=rt.apply(this,arguments);misAuto();return r};
+  /* start() bound the hashchange listener to the route of that moment: my pages go through the whole route chain (capture phase, before it) */
+  window.addEventListener("hashchange",function(e){var k=location.hash.replace("#","").split("/")[0];if(["mission","myex","lvreqs"].indexOf(k)>=0&&!window.NINTH&&!window.ONLY_GAMES){e.stopImmediatePropagation();route()}},true);
+  window.addEventListener("hashchange",function(){misAuto()});
+  setTimeout(misAuto,0);
+})();
+/* the first Home of the day becomes the mission screen (only when Home really opened: the other first-time flows come first) */
+function misAuto(){try{var k=location.hash.replace("#","").split("/")[0];
+  if((k===""||k==="home")&&misOn()&&!GHOST&&!(typeof lmTch==="function"&&lmTch())&&S.misShown!==misDay()&&misDay2()&&document.querySelector("#app .obtoday")&&document.body.getAttribute("data-page")==="today"&&!document.body.classList.contains("lsn-on")){
+    S.misShown=misDay();save();misPage(true)}}catch(e){console.error(e)}}
+
 </script>
 </body>
 </html>
