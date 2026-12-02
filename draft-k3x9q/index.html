@@ -25182,7 +25182,7 @@ function lmMap(){
     var ox=parseFloat(hero.style.left);if(!isNaN(ox)&&ox!==p.x){hero.classList.toggle("face-l",p.x<ox);hero.classList.add("walk");clearTimeout(hero._w);hero._w=setTimeout(function(){hero.classList.remove("walk")},430)}hero.style.left=p.x+"%";hero.style.top=p.y+"%";
     var m=p.m,s=st(m),kick="Module "+(sel+1)+" of "+A.length+" · "+lv+" · "+MESNAME[lv],main;
     if(s==="current"){var I=lmInfo(m);
-      card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("span",{class:"lm-today"},I.done?"✅ Done for today! See you tomorrow":"▶ Today's plan · ~"+I.mins+" min"),h("h3",null,m.t),h("p",null,(I.sit?I.sit+" · ":"")+I.title),!I.done&&typeof dpList==="function"&&dpOn()?dpList("dp-map"):null));
+      card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("span",{class:"lm-today"},typeof b13Kick==="function"?b13Kick(I):(I.done?"✅ Done for today! See you tomorrow":"▶ Today's plan · ~"+I.mins+" min")),h("h3",null,m.t),h("p",null,(I.sit?I.sit+" · ":"")+I.title),typeof dpList==="function"&&dpOn()?dpList("dp-map"):null));
       main=I.done?h("button",{class:"link dp-more lm-more",type:"button",onclick:function(){lmStart(m)}},"Want more? Keep going →"):h("button",{class:"mes-b mes-go lm-start",type:"button",onclick:function(){if(typeof dpOn==="function"&&dpOn())dpGo(dpFirst());else lmStart(m)}},(function(l){return [h("span",{class:"lm-lb-n"},l),h("span",{class:"lm-lb-w"},/Continue/.test(l)?"Continue here →":"Start here →")]})(typeof dpOn==="function"&&dpOn()?dpStartLabel()||"▶ Start":I.started?"▶ Continue":"▶ Start"))}
     else{card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("h3",null,m.t),h("p",{class:"mes-st "+(s==="done"?"done":"open")},s==="done"?"★ Final test passed":modStars(m)?"Started · "+modStars(m)+" ★":"Open · from an earlier level")));
       main=h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go(m.id)}},s==="done"?"Enter again":"Enter")}
@@ -27444,7 +27444,7 @@ var DP_IT={text:["📖","Read more"],piece:["📘","A few lesson screens"],core:
 /* LUISA-HUB4: does the student's goal have a goal variant (GOALV) of module m? (goal id, or its track tag in OBG) */
 function dpGoalV(m){try{if(typeof GOALV==="undefined"||!m||!S.ob||!S.ob.goal)return false;var g=S.ob.goal,V=GOALV[g];
   if(!V){var r=(typeof OBG!=="undefined"?OBG:[]).filter(function(x){return x[0]===g})[0];V=r&&GOALV[r[5]]}return !!(V&&V[(m.base||m).id])}catch(e){return false}}
-function dpOn(){return navOn()&&typeof lmOn==="function"&&lmOn()&&!(typeof lmTch==="function"&&lmTch())}
+function dpOn(){return navOn()&&typeof lmOn==="function"&&lmOn()/* LUISA-B13: teachers too (same Home) */}
 function dpMins(){return +((S.ob||{}).mins)||15}
 function dpCtx(){var m=obNext();if(!m)return null;var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id],n=I2?lsNextN(m.id):0,SH=n?lsShInfo(m,n):null;return {m:m,n:n,SH:SH}}
 function dpD1(){try{return typeof d1On==="function"&&d1On()&&!(S.d1&&S.d1.done)}catch(e){return false}}
@@ -27478,7 +27478,7 @@ function dpFirst(){var G=dpGet();if(!G)return null;for(var i=0;i<G.P.it.length;i
 function dpList(cls){var G=dpGet();if(!G)return null;var box=h("div",{class:"dp-list"+(cls?" "+cls:"")}),nx=dpFirst();
   G.P.it.forEach(function(k){var I=DP_IT[k]||["•",k],dn=dpItDone(G.P,k),t2=k==="games"&&G.C.SH?lsbSub(G.C.SH,"games"):I[1];if(k==="games"&&dpD1()){try{var dk=d1Game(G.C.m.base||G.C.m);if(dk)t2=(GICONS[dk]||"🎮")+" "+t(dk)}catch(e){}}
     if(k==="wu"){try{t2="Warm-up: "+WU[G.C.m.id].t}catch(e){}}
-    box.appendChild(h("button",{type:"button",class:"dp-it"+(dn?" ok":"")+(k===nx?" nx":""),disabled:dn?true:null,onclick:function(){dpGo(k)}},h("span",{class:"dp-ic","aria-hidden":"true"},dn?"✓":I[0]),h("span",{class:"dp-tx"},t2),h("span",{class:"dp-min"},"~"+dpMin(k,G.C)+" min")))});
+    box.appendChild(h("button",{type:"button",class:"dp-it"+(dn?" ok":"")+(k===nx?" nx":""),disabled:dn?true:null,onclick:function(){dpGo(k)}},h("span",{class:"dp-ck","aria-hidden":"true"},dn?"✓":""),h("span",{class:"dp-ic","aria-hidden":"true"},I[0]),h("span",{class:"dp-tx"},t2,dn?h("span",{class:"sr-only",style:"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"}," (done)"):null),h("span",{class:"dp-min"},"~"+dpMin(k,G.C)+" min")))});
   return box}
 function dpStartLabel(){var nx=dpFirst(),G=dpGet();if(!nx)return "";var st=false;try{var r=G.C.n?(S.lsn||{})[G.C.n===1?G.C.m.id:G.C.m.id+"#"+G.C.n]:null;st=!!(r&&(r.max||r.i))}catch(e){}return (st&&(nx==="core"||nx==="piece"))?"▶ Continue":"▶ Start"}
 (function(){if(!navOn())return;
@@ -29800,6 +29800,45 @@ var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{var w=docum
   ".lm-list .lm-lvh{padding:4px 4px 0}.lm-list .lm-lvh.lm-off{padding-top:8px}.lm-early{border-style:dashed}.lm-early summary{align-items:center;padding:8px 2px}.lm-early[open]{padding-bottom:8px}.lm-early .lm-lvh{padding-top:6px}";
   document.head.appendChild(st)}catch(e){}})();
 /* /LUISA-B12 */
+/* LUISA-B13 */
+/* ---------- LUISA-B13 (02/12, Luisa: "o botão 🏠 às vezes abre outra Home"). ONE Home for every student, from every path:
+   greeting + the Today's plan card (the map card: blue, cream mission rows ○/✓, "Today's plan · n / N") + the map or the list under it.
+   Causes fixed: 1) the Map/List Home (Home B) only appeared after a finished lesson or after a visit to #explore (S.lmMap) — before that Home was the
+   old .obl card, and a cloud pull without S.lmMap switched Home back; 2) with the teacher flag (is_admin, set async after the first render) the day plan
+   was off and Home fell back to the old "Today's lesson · 15 min / ▶ Start" card; 3) the old first-screen-of-the-day page (#plan / #mission) is Home now;
+   4) refresh while signed in: Home waits for the cloud pull (max ~800 ms) behind a tiny loader instead of drawing a local Home first. ---------- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  try{var st=document.createElement("style");st.id="b13css";st.textContent=
+    ".b13-ld{display:flex;justify-content:center;align-items:center;gap:7px;min-height:42vh}.b13-ld i{width:9px;height:9px;border-radius:50%;background:var(--muted,#99a);opacity:.35;animation:b13p 1s infinite ease-in-out}.b13-ld i:nth-child(2){animation-delay:.15s}.b13-ld i:nth-child(3){animation-delay:.3s}@keyframes b13p{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:.9;transform:scale(1)}}@media (prefers-reduced-motion:reduce){.b13-ld i{animation:none;opacity:.6}}"+
+    ".dp-it .dp-ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font:900 13px system-ui,sans-serif;line-height:1;opacity:.75;box-sizing:border-box}.dp-it.ok .dp-ck{background:#2a9d55;border-color:#2a9d55;color:#fff;opacity:1}.dp-it.ok .dp-tx{text-decoration:none}.dp-it .dp-ic{width:22px}"+
+    ".lm-today .b13-n{font-weight:900;white-space:nowrap}";document.head.appendChild(st)}catch(e){}
+  function stu(){return typeof lmOn==="function"&&lmOn()}
+  /* 1 · Home always in its Map/List form (lmHomeB) while Home is drawn */
+  var lb=lmB,IN=0;lmB=function(){if(IN&&stu())return true;return lb.apply(this,arguments)};
+  var ot=obToday;obToday=function(){IN=1;var r;try{r=ot.apply(this,arguments)}finally{IN=0}
+    try{if(stu()){var w=document.querySelector("#app .obtoday");if(w){var mes=w.querySelector(".mes.lm");if(!mes&&w.querySelector(".obl")&&typeof lmHomeB==="function"){IN=1;try{lmHomeB(w)}finally{IN=0}}
+      if(w.querySelector(".mes.lm"))[].forEach.call(w.querySelectorAll(".obl,.obprogrow"),function(x){x.hidden=true})}}}catch(e){console.error(e)}return r};
+  /* 3 · #plan / #mission (old first screen of the day) = Home */
+  var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
+    if((k==="plan"||k==="mission")&&stu()&&S.name&&S.ob){try{history.replaceState(null,"","#home")}catch(e){}k="home"}
+    /* 4 · signed in: wait for the cloud copy before drawing Home (max B13_MAX ms) */
+    if((k===""||k==="home")&&S.name&&S.ob&&b13Wait()){if(!W0)W0=Date.now();if(Date.now()-W0<B13_MAX){b13Loader();b13Poll();return}}
+    var r=rt.apply(this,arguments);
+    try{var a=document.getElementById("app");if(a&&a.children.length===1&&/^Loading your account/.test(a.textContent.trim())){a.innerHTML="";a.appendChild(b13LdEl())}}catch(e){}
+    return r};
+  var W0=0,B13_MAX=800,PT=null;
+  function b13Wait(){try{if(window.GHOST||typeof SBU==="undefined"||!SBU)return false;return sbPulledUid!==SBU.id||!!sbBusy}catch(e){return false}}
+  function b13LdEl(){return h("div",{class:"b13-ld",role:"status","aria-label":"Loading"},h("i"),h("i"),h("i"))}
+  function b13Loader(){var a=app();cur=null;document.body.setAttribute("data-page","loading");a.appendChild(b13LdEl())}
+  function b13Poll(){if(PT)return;PT=setInterval(function(){if(b13Wait()&&Date.now()-W0<B13_MAX)return;clearInterval(PT);PT=null;
+    var k=location.hash.replace("#","").split("/")[0];if((k===""||k==="home")&&document.querySelector("#app .b13-ld"))route()},50)}
+  window.b13Wait=b13Wait;
+})();
+/* the map card's header: "📅 Today's plan · n / N" (missions ticked ○ → ✓) */
+function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!G)return I.done?"✅ Done for today! See you tomorrow":"▶ Today's plan · ~"+I.mins+" min";
+  var n=G.P.it.filter(function(k){return dpItDone(G.P,k)}).length,N=G.P.it.length,all=n>=N;
+  return [all?"✅ Today's plan · ":"📅 Today's plan · ",h("span",{class:"b13-n"},n+" / "+N),all?" · Done for today!":""]}catch(e){return "📅 Today's plan"}}
+/* /LUISA-B13 */
 
 
 </script>
