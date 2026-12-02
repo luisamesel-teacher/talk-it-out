@@ -28978,7 +28978,7 @@ function fbLockPage(base,n){LS=null;document.body.classList.remove("lsn-on");var
     h("p",{class:"lsn-p"},"You finished Lesson "+(n-1)+" today. Great work! Your brain keeps new English better after a night's sleep."),
     h("small",{class:"fbnf",lang:"pt"},"A Lesson "+n+" abre amanhã. Hoje você pode revisar, se quiser."),
     h("h3",null,"Optional review"),fbOptRow(base,n),
-    h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"🏠 Back to the map")));
+    h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"🏠 Home")));
   a.appendChild(c);window.scrollTo(0,0)}
 if(typeof lesson==="function"){var ls0=lesson;lesson=function(m,again){try{var b=m&&(m.base||m);
     if(m&&m.l2&&fbLocked(b.id,m.ln||2)&&!fbEx()){fbLockPage(b,m.ln||2);return}
@@ -29032,7 +29032,7 @@ function fbEnd(){var m=LS.m,base=m.base||m,n=m.ln||1,N=lsCount(base.id),c=docume
   if(n<N){var row=c.querySelector(".lsn-end"),nx=row&&row.previousElementSibling&&row.previousElementSibling.matches("p.lsn-pt")?row.previousElementSibling:null;if(nx)nx.remove();
     var box=h("div",{class:"fbnext"},h("p",{class:"fbnext-t"},"🌙 Lesson "+(n+1)+" opens tomorrow"),h("small",{class:"fbnf",lang:"pt"},"A Lesson "+(n+1)+" abre amanhã: uma noite de sono ajuda a lembrar."),
       mb,h("h3",null,"Optional review"),fbOptRow(base,n),
-      h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn"+(mb?" ghost":""),onclick:function(){lsOut(function(){go("home")})}},"🏠 Back to the map")),
+      h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn"+(mb?" ghost":""),onclick:function(){lsOut(function(){go("home")})}},"🏠 Home")),
       fbEx()?h("button",{type:"button",class:"link fbpv",onclick:function(){lessonN(base,n+1)}},(window.TIO_PREVIEW?"(preview: unlocked) ":"(teacher: unlocked) ")+"Open Lesson "+(n+1)+" now →"):null);
     if(row)row.replaceWith(box);else c.appendChild(box)}
   else if(mb){var row2=c.querySelector(".lsn-end");if(row2)row2.parentNode.insertBefore(mb,row2)}}
@@ -29041,7 +29041,7 @@ function fbEnd(){var m=LS.m,base=m.base||m,n=m.ln||1,N=lsCount(base.id),c=docume
 if(typeof DP_IT!=="undefined"){DP_IT.gram=["📐","Grammar"]}
 function fbToday(m){if(typeof dpOn!=="function"||!dpOn())return null;var G=dpGet();if(!G||(G.C.m.base||G.C.m).id!==m.id)return null;if(typeof b9Card==="function")return b9Card("hub")/* LUISA-B9: one plan card */;var done=dpAllDone(),nx=dpFirst(),lb=dpStartLabel();
   var c=h("section",{class:"fbtd"+(done?" ok":""),"aria-label":"Today's plan"},h("div",{class:"fbtd-h"},h("b",null,done?"✅ Done for today":"📅 Today's plan"),h("small",null,done?"See you tomorrow!":"~"+dpTotal()+" min")));
-  if(!done){c.appendChild(h("p",{class:"fbtd-p"},"Do these in order. We take you step by step."));c.appendChild(h("small",{class:"fbnf fbtd-pt",lang:"pt"},"Faça nesta ordem. A gente te leva passo a passo."));c.appendChild(dpList("fbtd-l"));
+  if(!done){c.appendChild(dpList("fbtd-l"));
     var go1=h("button",{type:"button",class:"btn fbtd-go"},/Continue/.test(lb)?"Continue here →":"Start here →");go1.addEventListener("click",function(){dpGo(nx)});c.appendChild(go1)}
   else{c.appendChild(h("p",{class:"fbtd-p"},"Today's lesson is done. Great work!"))}
   var mb=done?fbMisBox(false):null;if(mb)c.appendChild(mb);return c}
@@ -29602,15 +29602,15 @@ function b9Card(where){var G=b9G(),c=h("section",{class:"fbtd b9-plan b9-"+where
     else c.appendChild(h("p",{class:"dp-done"},"✅ Done for today! See you tomorrow"));return c}
   var C=b9Cnt(G),done=dpAllDone(),nx=dpFirst(),m=G.C.m,b=m.base||m,lb=dpStartLabel(),d1=!!G.P.d1;
   c.classList.toggle("ok",done);
-  var hd;c.appendChild(hd=h("div",{class:"fbtd-h"},h("b",null,done?"✅ Done for today":"📅 Today's plan"),h("small",{class:"b9-cnt"},done?(d1?"See you tomorrow!":"+"+MIS_COIN+" 🪙 · See you tomorrow!"):C[0]+" / "+C[1]+" · ~"+dpTotal()+" min")));
+  var hd;c.appendChild(hd=h("div",{class:"fbtd-h"},h("b",null,"📅 Today's plan"),h("small",{class:"b9-cnt"},done?C[0]+" / "+C[1]+" · Done for today! ✅":C[0]+" / "+C[1]+" · ~"+dpTotal()+" min")));
   /* the header has its own PT under the instructions: no PT line squeezed into the title row */
   [].forEach.call(hd.querySelectorAll("b,small"),function(x){x.dataset.ptx="1"});
   if(where!=="hub")c.appendChild(h("p",{class:"b9-mod"},"📘 "+b.t+(G.C.n?" · Lesson "+G.C.n:"")));
-  if(!done){c.appendChild(h("p",{class:"fbtd-p"},"Do these in order. We take you step by step."));c.appendChild(h("small",{class:"fbnf fbtd-pt",lang:"pt"},"Faça nesta ordem. A gente te leva passo a passo."));
-    var L=dpList("fbtd-l");if(L)c.appendChild(L);
+  /* LUISA-B14: any order (no order line); the rows stay visible when done (✓) */var L=dpList("fbtd-l");if(L)c.appendChild(L);
+  if(!done){
     if(!d1)c.appendChild(h("p",{class:"b9-coin"},"Finish every step: +"+MIS_COIN+" 🪙"));
     var go1=h("button",{type:"button",class:"btn fbtd-go"},/Continue/.test(lb)?"Continue here →":"Start here →");go1.addEventListener("click",function(){dpGo(nx)});c.appendChild(go1)}
-  else{c.appendChild(h("p",{class:"dp-done"},"✅ Done for today! See you tomorrow"));c.appendChild(h("button",{type:"button",class:"link dp-more",onclick:function(){lmStart(m)}},"Want more? Keep going →"))}
+  else{c.appendChild(h("button",{type:"button",class:"link dp-more b14-more",onclick:function(){lmStart(m)}},"Want more? Keep going →"))}
   return c}
 /* My account: the same list + days completed */
 function b9AcctList(){var G=b9G(),box=h("div",{class:"b9-acct"});if(!G){box.appendChild(misList("mi-sm"));return box}var C=b9Cnt(G);
@@ -29839,6 +29839,64 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
   var n=G.P.it.filter(function(k){return dpItDone(G.P,k)}).length,N=G.P.it.length,all=n>=N;
   return [all?"✅ Today's plan · ":"📅 Today's plan · ",h("span",{class:"b13-n"},n+" / "+N),all?" · Done for today!":""]}catch(e){return "📅 Today's plan"}}
 /* /LUISA-B13 */
+/* LUISA-B14 */
+/* ---------- LUISA-B14 (02/12, Luisa: "a Home TEM que SER a página do módulo"). ONE screen: Home = the hub (#mod/<id>) of the student's CURRENT module
+   (obNext()): title + situation, 📅 Today's plan (rows in any order, ○ → ✓), 🧭 Your path, 🎮 Just came to play?, More ▾. No "← Back" on Home (it is the root).
+   The small "Map" button (top right) opens Meseland (#map: the map or the list of every module; #explore = #map). #mod/<current id> = Home; another
+   module opened from the map = its own hub with Back. Every path that drew the old Home (obToday and its wrappers — SHORT/PACE/DAY1/NAV/FB0212/HUB/B9–B13,
+   #plan, #mission, sbPull's re-route, the tour / What's new end) now lands here. Teachers: the same Home. ---------- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  try{var st=document.createElement("style");st.id="b14css";st.textContent=
+    ".b14map .lm-card .lm-today,.b14map .lm-card .dp-list{display:none!important}"+
+    ".mh.b14-home .b14-ext{margin:0}.mh.b14-home .b9-lts{margin:0}.mh.b14-home .cu-card{margin:0}"+
+    ".b14-save{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:14px;border:2px dashed var(--line,#3b3f8f)}.b14-save p{margin:0;flex:1 1 220px;font-size:15px}.b14-save .btn{min-height:40px;padding:6px 14px;font-size:15px}"+
+    ".fbtd.b9-hub .b14-more{justify-self:end;margin:2px 0 0}"+
+    ".mh.b14-home .b14-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}.mh.b14-home .b14-row .mh-lv{display:inline-flex;align-items:center;gap:8px;min-width:0}"+
+    ".b14-pos{font:700 14px var(--label,inherit);white-space:nowrap}"+
+    ".b14-all{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:5px 14px;border-radius:999px;border:2px solid #2a1a0c;border-bottom-width:4px;background:#fff8e1;color:#2a1a0c;font:800 14.5px var(--label,var(--body,system-ui));cursor:pointer;white-space:nowrap}"+
+    ".b14-all:hover{background:#ffd23f}.b14-all:focus-visible{outline:3px solid #ffd166;outline-offset:2px}"+
+    "body[data-page=modhub] .navrow:not(:has(*)){padding:0}";document.head.appendChild(st)}catch(e){}
+  function on(){try{return typeof lmOn==="function"&&lmOn()&&typeof modHub==="function"&&!!S.ob}catch(e){return false}}
+  function curM(){try{var m=obNext();if(m)return m;var P=obPath();return P.length?P[P.length-1]:null}catch(e){return null}}
+  window.b14Cur=curM;
+  /* Home's top row: no Back, no small Map icon (bar() can redraw the row: cleaned each time). In the title area: "Module n of N" next to the level tag
+     and a labelled "🗺️ All modules" button (opens Meseland, #map) on the right */
+  function isHome(){var k=location.hash.replace("#","").split("/")[0];return (k===""||k==="home")&&!!document.querySelector("#app .mh.b14-home")}
+  function navClean(){try{var nav=document.getElementById("navrow");if(!nav)return;[].forEach.call(nav.querySelectorAll(".navback,.h4mapbtn"),function(x){x.remove()})}catch(e){}}
+  function headRow(m){try{var hd=document.querySelector("#app .mh .mh-head"),lv=hd&&hd.querySelector(".mh-lv");if(!lv||hd.querySelector(".b14-all"))return;
+    var L=typeof lmMods==="function"?lmMods(m.lv):[],i=L.indexOf(m);
+    [].slice.call(lv.childNodes).forEach(function(n){if(n.nodeType===3)n.remove()});
+    if(i>=0)lv.appendChild(h("span",{class:"b14-pos"},"Module "+(i+1)+" of "+L.length));
+    var row=h("div",{class:"b14-row"});lv.parentNode.insertBefore(row,lv);row.appendChild(lv);
+    row.appendChild(h("button",{type:"button",class:"b14-all","aria-label":"All modules: the Meseland map",onclick:function(){go("map")}},"🗺️ All modules"))}catch(e){console.error(e)}}
+  var br=bar;bar=function(){var r=br.apply(this,arguments);try{if(isHome())navClean()}catch(e){}return r};
+  var IN=0;
+  /* Home = the current module's hub */
+  var ot=obToday;obToday=function(){if(!on())return ot.apply(this,arguments);var m=curM();if(!m)return ot.apply(this,arguments);
+    try{if(typeof dpOn==="function"&&dpOn()){dpGet();dpSync()}}catch(e){console.error(e)}
+    try{if(typeof misOn==="function"&&misOn()&&!window.GHOST&&typeof misDay2==="function"&&misDay2()&&typeof misSync==="function")misSync()}catch(e){console.error(e)}
+    var hk=location.hash.replace("#","").split("/")[0];if(hk!==""&&hk!=="home"){try{history.replaceState(null,"","#home")}catch(e){}cur=null;bar()}
+    try{document.body.setAttribute("data-tone",TONE[m.id]||{A1:"sand",A2:"mint",B1:"lilac",B2:"sky"}[m.lv]||"")}catch(e){}
+    IN=1;try{modHub(m)}finally{IN=0}
+    cur={k:"home"};
+    navClean();headRow(m);
+    try{var w=document.querySelector("#app .mh");if(w){w.classList.add("b14-home");var after=w.querySelector(":scope > .mh3-more");
+      function add(el){if(!el)return;if(after&&after.parentNode===w)after.after(el);else w.appendChild(el);after=el}
+      try{if(typeof b9LtsVis==="function"&&b9LtsVis()&&typeof b9LtsCard==="function")add(b9LtsCard(true))}catch(e){}
+      try{if(typeof cuBox==="function"){var cb=cuBox();if(cb){cb.classList.add("b14-ext");add(cb)}}}catch(e){}
+      try{if(typeof SBU!=="undefined"&&!SBU&&!window.GHOST&&typeof obFirstDone==="function"&&obFirstDone())add(h("section",{class:"b14-save b14-ext"},h("p",null,"☁️ Save your progress on any device: create a free account."),h("button",{type:"button",class:"btn ghost",onclick:function(){go("account")}},"Create account")))}catch(e){}}}catch(e){console.error(e)}
+    try{if(typeof lvCheckOnce==="function")lvCheckOnce()}catch(e){}
+  };
+  /* #mod/<current id> = Home (one screen, not two) */
+  var mh=modHub;modHub=function(m,sub){if(!IN&&!sub&&m&&on()){var c=curM();if(c&&c.id===m.id){try{history.replaceState(null,"","#home")}catch(e){}route();return}}return mh.apply(this,arguments)};
+  /* #map (and the old #explore): Meseland, the map or the list of every module (Back → Home) */
+  var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
+    if(on()){if(k==="explore"){try{history.replaceState(null,"","#map")}catch(e){}k="map"}
+      if(k==="map"){cur=null;bar();document.body.setAttribute("data-tone","");lmExplore();return}}
+    return rt.apply(this,arguments)};
+  var le=lmExplore;lmExplore=function(){var r=le.apply(this,arguments);try{var w=document.querySelector("#app .obtoday");if(w)w.classList.add("b14map")}catch(e){}return r};
+})();
+/* /LUISA-B14 */
 
 
 </script>
