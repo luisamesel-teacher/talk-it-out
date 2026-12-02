@@ -27220,7 +27220,7 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
 /* the first Home of the day becomes the mission screen (only when Home really opened: the other first-time flows come first) */
 function misAuto(){try{var k=location.hash.replace("#","").split("/")[0];
   if((k===""||k==="home")&&misOn()&&!GHOST&&!(typeof lmTch==="function"&&lmTch())&&S.misShown!==misDay()&&misDay2()&&document.querySelector("#app .obtoday")&&document.body.getAttribute("data-page")==="today"&&!document.body.classList.contains("lsn-on")){
-    S.misShown=misDay();save();misPage(true)}}catch(e){console.error(e)}}
+    S.misShown=misDay();save()/* 02/12 Luisa: no separate first screen — Home shows Today's plan */}}catch(e){console.error(e)}}
 /* ---------- LUISA-NAV (01/12, Luisa · faxina da navegação). Item 1 (bugs) + item 3 (old Level check out of the profile menu).
    a) "← Back" on the module hub: #mod/<id> → Home; #mod/<id>/<sub> → the hub. b) the ⏱ chip is a plain timer (no "End the lesson?" flow).
    c) the lesson player has its own address #lesson/<id>/<n>: entering a lesson pushes #mod/<id> + #lesson/…, so browser / phone Back = the module hub.
