@@ -28000,6 +28000,638 @@ function ptxSweep(force){var lv=ptxLv();if(lv!=="A1"&&!(lv==="A2"&&document.body
   window.addEventListener("hashchange",later);
 })();
 /* NAV-END */
+/* ---------- LUISA-GOALV (02/12): goal-themed lesson variants. GOALV[goal][moduleId] (data below, same shape for every goal)
+   overrides only the CONTEXT of a module's lessons for students whose onboarding goal (S.ob.goal, or its track in OBG) has a variant:
+   CAN/CANPT/PIC/WV (Word lab)/EXP, INPUT2 L1 fields (conv, convQs, text, textQs, who, name), m.sit (merged: the situation game's turns stay),
+   INPUT2 .l2/.l3 fields (merged, incl. nuEx grammar examples and cans) and LSCUTS. Grammar decks, games and progress keys (S.lsn[id], id#2, id#3) are shared,
+   so a lesson finished in either version counts as finished. The swap happens in place before every render (app/lesson/lessonN) and is undone
+   when the goal changes, so everyone else keeps the general version. window.GOALV_FORCE (null = general, "travel"…) overrides the goal (preview). */
+/* Talk It Out · goal-specific lesson variants · GOAL = travel ("Travelling") · level A1 (a1-1 … a1-5, Lessons 1–3 each)
+   Same grammar as the general path (GR decks, games, LSN arcade banks stay shared). Only the context changes.
+   Storyline: Ana (the student, as in the general path) spends a few days in London and stays at River House Hostel.
+
+   HOW TO READ THIS OBJECT (only overridden fields are present; anything missing = use the general lesson as it is)
+   GOALV.travel[id]
+     .can / .canPt   → replaces CAN[id] (L1 "I can…" line) and gives its CANPT translation ("I can … ." → PT)
+     .pic            → replaces PIC[id]
+     .words          → replaces WV[id] (Word lab: "emoji|word|PT|definition")
+     .exp            → replaces EXP[id] ("c|expression|definition|PT|example"); L1's two come first, so lsExpPick (A1 cap 2) shows them
+     .l1             → INPUT2[id] fields (who, name, conv, convQs, text, textQs)
+                       + sit {t, who, en, pt}: MERGE into the module's m.sit (Object.assign) so m.sit.turns / SITX stay (situation game is shared)
+                       + cuts: replaces LSCUTS[id]          (conv line that answers each convQs item; -1 = end)
+                       + exp: the 2 expressions of this lesson (already inside .exp)
+     .l2 / .l3       → INPUT2[id].l2 / .l3 fields (who, name, sit, warm, conv, convQs, prod, prac, cans, nu, prodTitle…)
+                       + cuts: replaces LSCUTS[id+"#2"] / LSCUTS[id+"#3"]
+                       + nuEx: {grammar point title: [examples]} (QA-41 field) so the shared grammar screen shows travel examples
+                       + exp: the 2 expressions of this lesson (already inside .exp)
+   cans: given as [EN, PT] pairs (format already used by a2-1, b2-3…) so the PT line shows without new CANPT keys. */
+var GOALV={travel:{
+
+/* ================= a1-1 · Hello, me · verb to be · possessives ================= */
+"a1-1":{
+ can:"check in at a hostel and give your personal details",
+ canPt:{"I can check in at a hostel and give my personal details.":"Eu consigo fazer o check-in num hostel e dar meus dados pessoais."},
+ pic:"🏨🛂👋",
+ words:["🛂|passport|passaporte|a small book with your photo; you show it at the airport","🏨|hostel|hostel, albergue|a cheap place to stay; you often share a room","🛎️|reception|recepção|the place in a hotel where you arrive and ask questions","🧑‍💼|receptionist|recepcionista|the person who works at reception","🚪|room|quarto|the place in a hotel where you sleep","🛏️|bed|cama|you sleep in it","🔑|key|chave|you open a door with it","🧳|traveller|viajante|a person on a trip","🙋|guide|guia|a person who shows a city to visitors","🚶|walking tour|passeio a pé|a visit to a city on foot, with a guide","🏳️|nationality|nacionalidade|the country you are from: Brazilian, Italian…","📛|surname|sobrenome|your family name","📧|email address|e-mail|you write it with @ (at) and . (dot)"],
+ exp:["c|Nice to meet you.|You say this when you meet someone for the first time.|Prazer em conhecer você.|I'm Emma. — Nice to meet you, Emma.","c|Your passport, please.|At a hotel or airport, they ask to see your passport.|Seu passaporte, por favor.|Your passport, please. — Here it is.","c|Is this seat free?|You ask if you can sit there.|Esse lugar está livre?|Excuse me, is this seat free? — Yes, it is.","c|See you later!|You say this when you leave.|Até mais!|Bye, Jake! See you later!","c|How do you spell that?|You ask for the letters of a word.|Como se soletra?|My surname is Souza. — How do you spell that?","c|Sorry, can you repeat that, please?|You ask someone to say something again.|Desculpe, pode repetir, por favor?|It's very windy! Sorry, can you repeat that, please?"],
+ l1:{
+  sit:{t:"Arriving at a hostel",who:"Receptionist",en:"You arrive at a hostel in London. The receptionist needs your details.",pt:"Você chega a um hostel em Londres. A recepcionista precisa dos seus dados."},
+  who:"Receptionist",name:"Emma",
+  conv:[
+   ["them","Hi there! Welcome to River House Hostel. **Is** this your first time in London?","Oi! Bem-vinda ao River House Hostel. É a sua primeira vez em Londres?"],
+   ["me","Yes, **it is**! **I'm** very excited.","É, sim! Estou muito animada."],
+   ["them","Great! **I'm** Emma. **What's** your name?","Que ótimo! Eu sou a Emma. Qual é o seu nome?"],
+   ["me","**My name's** Ana Souza. **I'm** here for three nights.","Meu nome é Ana Souza. Vou ficar três noites."],
+   ["them","Nice to meet you, Ana. Souza **is** S-O-U-Z-A, right?","Prazer, Ana. Souza é S-O-U-Z-A, certo?"],
+   ["me","Yes, that's right. Nice to meet you too.","Isso mesmo. Prazer também."],
+   ["them","And where **are you** from?","E de onde você é?"],
+   ["me","**I'm from** Brazil, from Recife.","Sou do Brasil, de Recife."],
+   ["them","Oh, nice! My flatmate **is** Brazilian. **She's** from São Paulo.","Que legal! A minha colega de apartamento é brasileira. Ela é de São Paulo."],
+   ["me","No way! **It's** a small world.","Não acredito! O mundo é pequeno."],
+   ["them","It is! Your passport, please.","É mesmo! Seu passaporte, por favor."],
+   ["me","Here **it is**. Sorry, my English **isn't** very good.","Aqui está. Desculpa, meu inglês não é muito bom."],
+   ["them","Don't worry, **your** English **is** fine! **What's your** phone number?","Não se preocupe, seu inglês está ótimo! Qual é o seu telefone?"],
+   ["me","**It's** 55 81 98754-3210.","É 55 81 98754-3210."],
+   ["them","Thanks. **Your** room **is** number 12, and **your** bed **is** number 4.","Obrigada. Seu quarto é o número 12, e a sua cama é a número 4."],
+   ["me","Room 12, bed 4. Thank you, Emma!","Quarto 12, cama 4. Obrigada, Emma!"]],
+  convQs:[
+   ["What is the conversation about?",["A traveller checks in at a hostel.","A traveller books a room on the phone.","A receptionist shows a traveller her room."],"gist","Você chega ao hostel e a recepcionista pede nome, país, passaporte e telefone: é o check-in."],
+   ["Emma's flatmate is…",["Brazilian.","from Recife.","a receptionist."],"inference","“She's from São Paulo” → ela é brasileira. Quem é de Recife é a Ana."],
+   ["Ana's bed is in room 4.",["False","True","The text doesn't say"],"tfng","Falso: o quarto é o 12; a cama é a número 4."],
+   ["How many nights is Ana at the hostel?",["3","4","12"],"detail","“I'm here for three nights” → three = 3."]],
+  cuts:[-1,8,14,3],
+  text:{genre:"Traveller profile",title:"👋 Meet the guests · River House Hostel",
+   body:"Hi! **I'm** Ana and **I'm** from Recife, in Brazil. **I'm** 34 and **I'm** a nurse. **This is** my first trip to London! **I'm** here for three nights, and **my** room **is** number 12. **My** bed **is** number 4, next to the window. **My** husband, Leo, **isn't** here. **He's** at home with **our** daughter, Bia. **She's** 6. **My** English **isn't** great, but **I'm** here to learn and to have fun! **My** favourite place in London **is** the river. **It's** beautiful at night. Say hi in the kitchen! 😊",
+   pt:"Oi! Eu sou a Ana e sou de Recife, no Brasil. Tenho 34 anos e sou enfermeira. Esta é a minha primeira viagem a Londres! Vou ficar três noites, e o meu quarto é o número 12. Minha cama é a número 4, ao lado da janela. Meu marido, Leo, não está aqui. Ele está em casa com a nossa filha, Bia. Ela tem 6 anos. Meu inglês não é ótimo, mas estou aqui para aprender e me divertir! Meu lugar favorito em Londres é o rio. É lindo à noite. Diga oi na cozinha!"},
+  textQs:[
+   ["What is this text?",["Ana introduces herself to other guests.","Ana writes about her room at the hostel.","Ana describes her family's holiday in London."],"gist","É um perfil no mural do hostel: a Ana se apresenta aos outros hóspedes."],
+   ["Who is with Ana in London?",["No one in her family.","Her husband and daughter.","Her daughter, Bia."],"inference","O Leo está em casa com a Bia: ninguém da família está com ela."],
+   ["Ana is in London for a week.",["False","True","The text doesn't say"],"tfng","Falso: ela fica três noites (three nights), não uma semana."]],
+  exp:["Nice to meet you.","Your passport, please."]},
+ l2:{who:"Traveller",name:"Jake",
+  sit:{t:"Meeting other travellers",en:"It is your second day at the hostel. You are having breakfast in the kitchen. A traveller sits next to you.",pt:"É o seu segundo dia no hostel. Você está tomando café da manhã na cozinha. Um viajante senta ao seu lado."},
+  warm:[
+   ["In Lesson 1, who is Emma?",["The receptionist.","A guest at the hostel.","Ana's friend from Recife."],"recall","A Emma é a recepcionista do hostel. Quem é de Recife é a Ana."],
+   ["Complete: “___ name is Ana.”",["My","I","Me"],"recall","Antes de um substantivo, use o possessivo: my name (meu nome)."],
+   ["Emma asks: “Where ___ you from?”",["are","is","am"],"recall","you → are: Where are you from?"],
+   ["Ana is 34. Which sentence is right?",["She's 34.","She has 34 years.","Is 34."],"recall","Idade em inglês usa be: She's 34. E a frase sempre tem sujeito."]],
+  conv:[
+   ["them","Hi! **Is** this seat free?","Oi! Esse lugar está livre?"],
+   ["me","Yes, **it is**. **I'm** Ana.","Está, sim. Eu sou a Ana."],
+   ["them","Nice to meet you, Ana. **I'm** Jake. **Are you** new here?","Prazer, Ana. Eu sou o Jake. Você é nova aqui?"],
+   ["me","Yes, **I am**. **It's** my second day. **Are you** new too?","Sou, sim. É o meu segundo dia. Você também é novo?"],
+   ["them","No, **I'm not**. **This is** my sixth day. Where **are you** from?","Não. Este é o meu sexto dia. De onde você é?"],
+   ["me","**I'm from** Brazil. And you?","Sou do Brasil. E você?"],
+   ["them","**I'm from** Canada. **My** wife **is** here too. **She's** Brazilian!","Sou do Canadá. Minha esposa também está aqui. Ela é brasileira!"],
+   ["me","Really? What's **her** name?","Sério? Qual é o nome dela?"],
+   ["them","**Her** name **is** Lia. **She's** in **our** room. **She's** very tired!","O nome dela é Lia. Ela está no nosso quarto. Está muito cansada!"],
+   ["me","**Is** this **your** first trip to London?","Esta é a primeira viagem de vocês a Londres?"],
+   ["them","No, **it isn't**. **It's our** third trip. Oh, **is** that **your** phone?","Não. É a nossa terceira viagem. Ah, aquele é o seu celular?"],
+   ["me","Yes, **it is**! **It's** my mum. See you later, Jake!","É, sim! É a minha mãe. Até mais, Jake!"]],
+  convQs:[
+   ["Where are you and Jake?",["In the hostel kitchen.","At reception, with Emma.","In a café near the hostel."],"gist","Vocês estão tomando café da manhã na cozinha do hostel."],
+   ["Who is Lia?",["Jake's wife.","Jake's mum.","Ana's friend."],"inference","Jake diz “My wife is here too… Her name is Lia”: a Lia é a esposa dele."],
+   ["This is Jake's first time in London.",["False","True","The text doesn't say"],"tfng","Falso: “It's our third trip.” É a terceira viagem."]],
+  cuts:[-1,8,10],
+  nuEx:{"Yes / no questions and short answers":["Is this seat free? — Yes, it is.","Are you new here? — No, I'm not.","Is this your first trip to London? — No, it isn't."]},
+  prod:[
+   ["Your name and where you are from","Seu nome e de onde você é","Hi! I'm Ana. I'm from Recife, in Brazil."],
+   ["Your age and your job","Sua idade e sua profissão","I'm 34 and I'm a nurse."],
+   ["Someone in your family: is he or she on the trip with you?","Alguém da sua família: ele ou ela está na viagem com você?","My husband is at home. His name is Leo."]],
+  prac:[
+   ["___ you here on holiday? — Yes, I am.",["Are","Is","Do"],"grammar","you → are. Na pergunta, o verbo vem antes: Are you…?"],
+   ["Is your friend from Canada? — Yes, ___.",["he is","he's","is"],"grammar","Resposta curta afirmativa sem contração: Yes, he is."],
+   ["This is Jake. ___ wife is Brazilian.",["His","Her","Your"],"grammar","A esposa é do Jake (ele) → his. Your é só de “você”."],
+   ["Lia is in her room. ___ very tired.",["She's","Is","Her"],"grammar","A frase precisa de sujeito: She's very tired."],
+   ["How old is your daughter? — ___ six.",["She's","She has","Has"],"grammar","Idade usa be: She's six (nunca She has six)."]],
+  cans:[["I can ask yes / no questions with be: Is this seat free? Are you new here?","Eu sei fazer perguntas de sim ou não com be: Is this seat free? Are you new here?"],["I can give short answers: Yes, I am. / No, it isn't.","Eu sei dar respostas curtas: Yes, I am. / No, it isn't."],["I can talk about other travellers with his and her.","Eu sei falar de outros viajantes com his e her."]],
+  exp:["Is this seat free?","See you later!"]},
+ l3:{who:"Tour guide",name:"Sophie",
+  sit:{t:"Joining a walking tour",en:"You want to join a free walking tour. Sophie, the guide, needs some details from you. Then you write in the tour group chat.",pt:"Você quer participar de um passeio a pé gratuito. A Sophie, a guia, precisa de alguns dados seus. Depois você escreve no grupo do passeio."},
+  warm:[
+   ["Lesson 1: Emma asks “What's your name?” What do you answer?",["My name's Ana.","I name Ana.","Me name is Ana."],"recall","Nome: My name's Ana / I'm Ana."],
+   ["Lesson 2: Jake's wife is Lia. Choose the right sentence.",["His wife's name is Lia.","Her wife's name is Lia.","Your wife's name is Lia."],"recall","A esposa é do Jake (ele) → his."],
+   ["“Is this seat free?” — “Yes, ___.”",["it is","it's","is it"],"recall","Resposta curta afirmativa sem contração: Yes, it is."]],
+  conv:[
+   ["them","Hello! **I'm** Sophie, the guide. **Are you** here for the ten o'clock tour?","Olá! Eu sou a Sophie, a guia. Você está aqui para o passeio das dez?"],
+   ["me","Yes, **I am**! **Is** it free?","Sim! É grátis?"],
+   ["them","Yes, **it is**. But I need some details. What's **your** surname?","É, sim. Mas preciso de alguns dados. Qual é o seu sobrenome?"],
+   ["me","**It's** Souza.","É Souza."],
+   ["them","Sorry, how do you spell that?","Desculpe, como se soletra?"],
+   ["me","S-O-U-Z-A.","S-O-U-Z-A."],
+   ["them","Thanks. And what's **your** email address?","Obrigada. E qual é o seu e-mail?"],
+   ["me","**It's** ana.souza@mail.com.","É ana.souza@mail.com."],
+   ["them","Sorry, can you repeat that, please? **It's** very windy!","Desculpe, pode repetir, por favor? Está ventando muito!"],
+   ["me","Ana dot Souza at mail dot com.","Ana ponto Souza arroba mail ponto com."],
+   ["them","Perfect. **Are you** alone today?","Perfeito. Você está sozinha hoje?"],
+   ["me","No, **I'm** with two friends from the hostel. **Their** names are Jake and Lia.","Não, estou com dois amigos do hostel. Os nomes deles são Jake e Lia."],
+   ["them","Great! Where **are they**?","Ótimo! Onde eles estão?"],
+   ["me","Look, **they're** at the café. **His** jacket **is** red and **her** bag **is** green.","Olha, eles estão no café. A jaqueta dele é vermelha e a bolsa dela é verde."],
+   ["them","Thank you, Ana. Oh, and please write a hello in **our** tour group chat!","Obrigada, Ana. Ah, e por favor escreva um oi no grupo do nosso passeio!"],
+   ["me","OK, no problem!","Tá bom, sem problema!"]],
+  convQs:[
+   ["Why does Sophie talk to you?",["She needs details for the tour.","She wants your number for the group chat.","She wants to show you the café."],"gist","Ela precisa dos seus dados para o passeio."],
+   ["Why does Sophie ask “Can you repeat that, please?”",["She can't hear you well.","She wants you to spell your surname.","She thinks your email is wrong."],"inference","Está ventando muito (very windy): ela não ouviu bem o e-mail."],
+   ["“Ana dot Souza at mail dot com” is…",["ana.souza@mail.com","ana-souza@mail.com.br","anasouza.at.mail.com"],"vocab","dot = ponto (.) e at = arroba (@)."],
+   ["“Their names are Jake and Lia.” Here, their means…",["Ana's friends","Sophie and Ana","Jake and Sophie"],"vocab","their = deles: os dois amigos da Ana."]],
+  cuts:[2,8,9,11],
+  nuEx:{"Possessive adjectives":["What's your surname? — It's Souza.","Their names are Jake and Lia.","His jacket is red and her bag is green."]},
+  prodStep:"Your turn: Say hello in the tour group chat",
+  prodTitle:["Say hello in the tour group chat","Diga oi no grupo do passeio"],
+  prodIntro:["Write 3 short messages for the other people on the tour.","Escreva 3 mensagens curtas para as outras pessoas do passeio."],
+  prodDone:["Real task: say hello in the tour group chat","Tarefa real: diga oi no grupo do passeio"],
+  prod:[
+   ["Hello, your name and where you are from","Oi, seu nome e de onde você é","Hi everyone! I'm Ana. I'm from Recife."],
+   ["Your job or what you do","Sua profissão ou o que você faz","I'm a nurse, and I'm on holiday!"],
+   ["Someone in your family: his or her name","Alguém da sua família: o nome dele ou dela","My husband is at home. His name is Leo."]],
+  prac:[
+   ["How do you ___ that? — S-O-U-Z-A.",["spell","say","write"],"grammar","Para pedir as letras: How do you spell that?"],
+   ["“@” in an email address is…",["at","dot","and"],"vocab","@ = at; . = dot."],
+   ["This is Ana. ___ email is ana.souza@mail.com.",["Her","His","Your"],"grammar","O e-mail é da Ana (ela) → her."],
+   ["Sophie is ___ guide. (de Jake e Lia)",["their","they","them"],"grammar","De Jake e Lia (deles) → their."],
+   ["This is Jake. ___ jacket is red.",["His","Your","Her"],"grammar","A jaqueta é do Jake (ele) → his. Your é só de “você”."],
+   ["Lia is here with ___ husband.",["her","your","his"],"grammar","O marido é da Lia (ela) → her. Your é só de “você”."],
+   ["You didn't understand. What do you say?",["Sorry, can you repeat that, please?","Sorry, you repeat?","Repeat, please you?"],"vocab","Frase pronta para pedir que repitam: Sorry, can you repeat that, please?"]],
+  cans:[["I can use my, your, his, her, its, our and their.","Eu sei usar my, your, his, her, its, our e their."],["I can spell my name and say my email address.","Eu sei soletrar meu nome e dizer meu e-mail."],["I can ask someone to repeat or to spell a word.","Eu sei pedir para alguém repetir ou soletrar uma palavra."],["I can say hello in a tour group chat.","Eu sei dizer oi no grupo de um passeio."]],
+  exp:["How do you spell that?","Sorry, can you repeat that, please?"]}},
+
+/* ================= a1-2 · My day · present simple · frequency · in/on/at time ================= */
+"a1-2":{
+ can:"talk about your days on holiday and say when you do things",
+ canPt:{"I can talk about my days on holiday and say when I do things.":"Eu consigo falar dos meus dias nas férias e dizer quando faço as coisas."},
+ pic:"⏰☕🗺️",
+ words:["⏰|get up|levantar-se|to leave your bed in the morning","🍳|have breakfast|tomar café da manhã|to eat your first meal of the day","🚶|go out|sair|to leave the hotel or your home to do something","🔙|come back|voltar|to return to a place","🏛️|museum|museu|a building where you see old or beautiful things","🔓|open|abrir; aberto|ready for people to go in","🔒|close|fechar|to stop letting people in","🚌|coach|ônibus de viagem|a big comfortable bus for long trips","🗺️|day trip|passeio de um dia|a visit to a place; you come back the same day","🕘|timetable|quadro de horários|a list of times for buses, trains or tours","😴|day off|dia de folga|a day when you don't work","🧑‍🏫|tour guide|guia turístico|a person who shows a place to visitors"],
+ exp:["c|Lucky you!|You think someone has something nice.|Que sorte a sua!|I sleep until ten on holiday. — Lucky you!","c|on the way|while you travel to a place|no caminho|I listen to music on the way.","c|How much does it cost?|You ask the price.|Quanto custa?|How much does the day trip cost? — Forty pounds.","c|See you at…|You say the time you meet again.|Até às… / Te vejo às…|See you at seven, then!","c|When are you free?|You ask when someone can meet.|Quando você está livre?|When are you free this week? — On Thursday.","c|What about…?|You suggest another day, time or idea.|E que tal…? / E…?|I can't on Wednesday. — What about Thursday?"],
+ l1:{
+  sit:{t:"A new roommate",who:"Roommate",en:"You share a room at the hostel with another traveller. She wants to know about your days in London.",pt:"Você divide o quarto no hostel com outra viajante. Ela quer saber como são os seus dias em Londres."},
+  who:"Roommate",name:"Nina",
+  conv:[
+   ["them","So, Ana, tell me about your days here. What time **do you get up**?","Então, Ana, me conta dos seus dias aqui. Que horas você acorda?"],
+   ["me","**I get up at** seven. Breakfast **starts at** half past seven.","Eu acordo às sete. O café da manhã começa às sete e meia."],
+   ["them","Wow, that's early! **Do you have** breakfast at the hostel?","Nossa, é cedo! Você toma café da manhã no hostel?"],
+   ["me","Yes, **I do**. **I usually have** tea and toast. And you?","Sim. Normalmente tomo chá e como torrada. E você?"],
+   ["them","Me? **I never have** breakfast here. **I always sleep** late!","Eu? Nunca tomo café da manhã aqui. Sempre durmo até tarde!"],
+   ["me","Ha ha! So what time **do you go** out?","Haha! Então que horas você sai?"],
+   ["them","**I go** out **at** eleven. **I like walking** by the river.","Eu saio às onze. Gosto de caminhar na beira do rio."],
+   ["me","Lucky you! **I don't sleep** late. **I go** to the museums by bus.","Que sorte! Eu não durmo até tarde. Vou aos museus de ônibus."],
+   ["them","**Does the bus take** a long time?","O ônibus demora muito?"],
+   ["me","About twenty minutes. **I listen to** music on the way.","Uns vinte minutos. Escuto música no caminho."],
+   ["them","Nice. Oh, and the hostel **has** a free dinner **on** Fridays. The cook **makes** amazing pasta!","Legal. Ah, e o hostel tem um jantar grátis às sextas. O cozinheiro faz um macarrão incrível!"],
+   ["me","Sounds delicious! **I love trying** new food.","Parece delicioso! Eu adoro experimentar comidas novas."],
+   ["them","Great! What **do you do** in the evening?","Ótimo! O que você faz à noite?"],
+   ["me","**I sometimes go** to a pub, and **I always call** my family **at** nine.","Às vezes vou a um pub, e sempre ligo para a minha família às nove."],
+   ["them","That's sweet. Welcome to room 12, Ana!","Que fofo. Bem-vinda ao quarto 12, Ana!"],
+   ["me","Thanks, Nina. See you tomorrow… early!","Obrigada, Nina. Até amanhã… cedo!"]],
+  convQs:[
+   ["What are you and Nina doing?",["Getting to know each other's habits.","Planning a Friday dinner at the hostel.","Talking about the bus and its times."],"gist","Vocês estão se conhecendo: uma conta à outra como são os dias na viagem."],
+   ["What time does breakfast start at the hostel?",["7:30","7:00","9:00"],"detail","“Breakfast starts at half past seven” → half past seven = 7:30. Às 7:00 você acorda; às 9:00 você liga para a família."],
+   ["Why do you say “Lucky you!”?",["I think sleeping late is nice.","I think Nina gets up very early.","I'm happy that breakfast is early."],"inference","“Lucky you!” = que sorte a sua! Você acha bom dormir até tarde (você acorda cedo)."]],
+  cuts:[-1,1,7],
+  text:{genre:"Blog post",title:"☀️ A day in my life · Rob, tour guide",
+   body:"**I'm** Rob and **I'm** a tour guide in London. **I get up at** 6:30 and **I have** a big breakfast. My first tour **starts at** nine **at** the station. **We walk** for three hours and **I tell** stories about the old city. **I usually have** lunch **at** one in a small café. In the afternoon, **I take** people on a boat on the river. **I never work on** Mondays — that's my day off. **On** Mondays **I sleep** until ten and **I don't talk** to anyone! 😄",
+   pt:"Eu sou o Rob e sou guia turístico em Londres. Acordo às 6h30 e tomo um café da manhã reforçado. Meu primeiro passeio começa às nove, na estação. Caminhamos por três horas e eu conto histórias sobre a cidade antiga. Normalmente almoço à uma num café pequeno. À tarde, levo as pessoas num barco no rio. Nunca trabalho às segundas: é o meu dia de folga. Às segundas, durmo até as dez e não falo com ninguém!"},
+  textQs:[
+   ["What is this post about?",["A normal day in Rob's job.","Rob's favourite places in London.","What Rob does on Mondays."],"gist","É um post sobre um dia normal de trabalho do Rob, do começo ao fim."],
+   ["“That's my day off” means…",["He doesn't work that day.","He gets up at 6:30 that day.","He works on a boat that day."],"paraphrase","day off = dia de folga: ele não trabalha às segundas."],
+   ["When is Rob's first tour?",["From 9 to 12.","From 9 to 10.","From 6:30 to 9."],"inference","Começa às nove e eles caminham por três horas: das 9 às 12."]],
+  exp:["Lucky you!","on the way"]},
+ l2:{who:"Receptionist",name:"Emma",
+  sit:{t:"A day trip",en:"You want to go on a day trip by coach. You ask Emma, the receptionist, about it.",pt:"Você quer fazer um passeio de um dia de ônibus de turismo. Você pergunta à Emma, a recepcionista."},
+  warm:[
+   ["Lesson 1: What time do you get up in London?",["At seven.","At eleven.","At nine."],"recall","Você acorda às sete: I get up at seven. Às onze a Nina sai."],
+   ["Lesson 1: How do you go to the museums?",["By bus.","On foot.","By boat."],"recall","Você vai de ônibus: I go to the museums by bus."],
+   ["Complete: “Breakfast starts ___ half past seven.”",["at","in","on"],"recall","Horas usam at: at half past seven."],
+   ["Nina sleeps late every day. Which sentence is right?",["She always sleeps late.","She sleeps always late.","Always she sleeps late."],"recall","O advérbio vem ANTES do verbo principal: She always sleeps late."]],
+  conv:[
+   ["them","Morning, Ana! **Do you want** to go on the day trip tomorrow?","Bom dia, Ana! Você quer fazer o passeio de um dia amanhã?"],
+   ["me","Maybe! What time **does** the coach **leave**?","Talvez! Que horas o ônibus sai?"],
+   ["them","It **leaves at** eight, from the station. And it **comes** back **at** six.","Ele sai às oito, da estação. E volta às seis."],
+   ["me","**Does** it **stop** for lunch?","Ele para para o almoço?"],
+   ["them","Yes, it **does**. It **stops** in a small village **at** one.","Sim, para. Ele para num vilarejo à uma."],
+   ["me","Great. **Does** the guide **speak** Portuguese?","Ótimo. A guia fala português?"],
+   ["them","No, she **doesn't**. But she **speaks** very slowly!","Não, não fala. Mas ela fala bem devagar!"],
+   ["me","Ha ha, OK. How much **does** it **cost**?","Haha, tá bom. Quanto custa?"],
+   ["them","It **costs** forty pounds. You **pay** for lunch in the village.","Custa quarenta libras. O almoço você paga no vilarejo."],
+   ["me","OK. **Does** reception **open** early? I want to pay in the morning.","Tá. A recepção abre cedo? Quero pagar de manhã."],
+   ["them","Yes, it **does**. I **start** work **at** seven. I'm always here!","Abre, sim. Eu começo a trabalhar às sete. Estou sempre aqui!"],
+   ["me","Perfect. See you **at** seven, then!","Perfeito. Até às sete, então!"]],
+  convQs:[
+   ["What is the conversation about?",["A trip out of the city for a day.","The times of the hostel reception.","A tour guide who speaks Portuguese."],"gist","Vocês falam do passeio de um dia: horário, almoço, guia e preço."],
+   ["The guide speaks Portuguese.",["False","True","The text doesn't say"],"tfng","Falso: “No, she doesn't. But she speaks very slowly!”"],
+   ["Why does Emma say “I'm always here!”?",["She starts work early.","She lives at the hostel.","She wants to go on the trip."],"inference","Ela começa a trabalhar às sete: você pode pagar de manhã cedo."]],
+  cuts:[-1,6,10],
+  nuEx:{"He / she: the -s and does":["The coach leaves at eight and comes back at six.","Does the guide speak Portuguese? — No, she doesn't.","Reception opens at seven."]},
+  prod:[
+   ["What time you get up on holiday","Que horas você acorda nas férias","On holiday I get up at nine."],
+   ["Something you usually do on a trip","Algo que você normalmente faz numa viagem","I usually visit a museum."],
+   ["Someone you travel with and what he or she does","Alguém com quem você viaja e o que ele ou ela faz","My sister takes lots of photos."]],
+  prac:[
+   ["The coach ___ at eight.",["leaves","leave","leaving"],"grammar","it → leaves (com -s)."],
+   ["___ the guide speak Portuguese?",["Does","Do","Is"],"grammar","Pergunta com he/she/it → Does."],
+   ["She ___ speak Portuguese.",["doesn't","don't","isn't"],"grammar","Negativa com she → doesn't + verbo puro."],
+   ["I love ___ new food.",["trying","try","tries"],"grammar","love + -ing: I love trying (também dá: love to try)."],
+   ["The museum opens late ___ Friday evenings.",["on","in","at"],"grammar","Dias da semana usam on: on Friday evenings."]],
+  cans:[["I can ask about a trip: What time does it leave?","Eu sei perguntar sobre um passeio: What time does it leave?"],["I can use -s with he, she and it: it leaves, she speaks.","Eu sei usar -s com he, she e it: it leaves, she speaks."],["I can ask Does it…? / Does she…?","Eu sei perguntar Does it…? / Does she…?"]],
+  exp:["How much does it cost?","See you at…"]},
+ l3:{who:"Traveller",name:"Jake",
+  sit:{t:"Let's meet for a coffee",en:"Jake, your friend from the hostel, sends you a message. He wants to meet this week, but you both have tours.",pt:"O Jake, seu amigo do hostel, manda uma mensagem. Ele quer te encontrar esta semana, mas vocês dois têm passeios."},
+  warm:[
+   ["Lesson 1: What time does Nina go out?",["At 11.","At 7:30.","At 9:00."],"recall","Ela sai às onze: I go out at eleven."],
+   ["Lesson 2: Where does the coach stop for lunch?",["In a village.","At the station.","At the hostel."],"recall","Ele para num vilarejo à uma."],
+   ["Lesson 2: Choose the right sentence.",["The guide doesn't speak Portuguese.","The guide don't speak Portuguese.","The guide doesn't speaks Portuguese."],"recall","she → doesn't + verbo puro."]],
+  conv:[
+   ["them","Hi Ana! **Do you want to** have a coffee this week?","Oi, Ana! Quer tomar um café esta semana?"],
+   ["me","Yes, great idea! When **are you** free?","Sim, ótima ideia! Quando você está livre?"],
+   ["them","**I'm** on a tour **on** Wednesday. It **finishes at** five. And you?","Na quarta eu estou num passeio. Ele termina às cinco. E você?"],
+   ["me","Hmm, **on** Wednesday **I have** the day trip. **I come** back **at** six.","Hmm, na quarta eu tenho o passeio de um dia. Volto às seis."],
+   ["them","Oh, OK. What about Thursday morning?","Ah, tá. E quinta de manhã?"],
+   ["me","Thursday is good! **I usually have** breakfast **at** half past seven.","Quinta é bom! Normalmente tomo café às sete e meia."],
+   ["them","Perfect. Nine o'clock **at** the café next to the hostel?","Perfeito. Às nove no café ao lado do hostel?"],
+   ["me","Yes! See you on Thursday!","Sim! Até quinta!"]],
+  convQs:[
+   ["Why can't you meet on Wednesday?",["I'm out of London all day.","Jake's tour finishes at six.","The café is closed that day."],"inference","Na quarta você faz o passeio de um dia e só volta às seis."],
+   ["When do you and Jake meet?",["Thursday, 9:00","Wednesday, 5:00","Thursday, 7:30"],"detail","Vocês marcam quinta, às nove (nine o'clock). Às 7:30 é o seu café da manhã."]],
+  cuts:[3,6],
+  nu:{t:"Useful expressions: making a plan on a trip",use:"Use these phrases to say when you are free and to make a plan with other travellers.",pt:"Frases para dizer quando você está livre e marcar um encontro com outros viajantes.",form:[["Ask","When are you free? · Are you free on Thursday?"],["Day / time","on Thursday · at nine · at half past seven"],["Plan","Let's meet at the café at nine. · See you then!"]],ex:["I'm on tours from Monday to Wednesday.","On Thursday the tour finishes at four.","Are you free on Friday at six?"],bad:[["She finish at five.","She finishes at five."],["I'm free in Friday.","I'm free on Friday."],["I don't works on Sundays.","I don't work on Sundays."]]},
+  prodStep:"Your turn: Answer Jake's message",
+  prodTitle:["Answer Jake's message","Responda a mensagem do Jake"],
+  prodIntro:["Jake asks: “When are you free this week?” Write 3 short messages about your days on the trip.","O Jake pergunta: “When are you free this week?” Escreva 3 mensagens curtas sobre os seus dias na viagem."],
+  prodDone:["Real task: answer Jake's message","Tarefa real: responda a mensagem do Jake"],
+  prod:[
+   ["When you have tours or trips","Quando você tem passeios","I'm on tours from Monday to Wednesday."],
+   ["What time a tour finishes on one day","Que horas um passeio termina em um dia","On Thursday the tour finishes at four."],
+   ["A day and time for coffee","Um dia e horário para o café","Are you free on Friday at six?"]],
+  prac:[
+   ["I'm free ___ Thursday.",["on","in","at"],"grammar","Dia da semana → on Thursday."],
+   ["Let's meet ___ nine o'clock.",["at","on","in"],"grammar","Hora → at."],
+   ["Do you want ___ a coffee?",["to have","have","having"],"grammar","want + to + verbo: want to have."],
+   ["The tour ___ at five.",["finishes","finish","finishs"],"grammar","it → finishes (verbo em -sh ganha -es)."],
+   ["“When are you free?” means…",["Quando você está livre?","Quando é grátis?","Você está livre agora?"],"vocab","free aqui = livre, desocupado. Cuidado: a free tour = um passeio grátis!"]],
+  cans:[["I can say when I'm free on a trip.","Eu sei dizer quando estou livre numa viagem."],["I can make a plan with a day and a time.","Eu sei marcar um encontro com dia e hora."],["I can answer a short message about my days on the trip.","Eu sei responder uma mensagem curta sobre os meus dias na viagem."]],
+  exp:["When are you free?","What about…?"]}},
+
+/* ================= a1-3 · Around town · there is / are · can · in/on/at places ================= */
+"a1-3":{
+ can:"ask for places in a city and follow directions",
+ canPt:{"I can ask for places in a city and follow directions.":"Eu consigo perguntar onde ficam os lugares numa cidade e seguir direções."},
+ pic:"🗺️🏧🚦",
+ words:["🏧|cash machine|caixa eletrônico|a machine in the street that gives you money","🏤|post office|correio|a place where you send letters and postcards","🏛️|museum|museu|a building where you see old or beautiful things","🚉|station|estação|a place where you get on a train or bus","🚏|bus stop|ponto de ônibus|the place where the bus stops for people","🚦|traffic lights|semáforo|red, yellow and green lights that control cars","↪️|corner|esquina|the place where two streets meet","🌉|bridge|ponte|a road over a river","🏞️|river|rio|water that goes through a city or the country","ℹ️|tourist office|centro de informações turísticas|a place where visitors get maps and help","🗺️|map|mapa|a picture of a place that shows its streets","⛪|church|igreja|a building where Christians pray","🛒|market|feira, mercado|a place outside where people sell food and other things"],
+ exp:["c|You look lost.|You think someone doesn't know the way.|Você parece perdido(a).|You look lost. Can I help you?","c|How can I get there?|You ask for directions to a place.|Como eu chego lá?|The museum? How can I get there?","c|around here|near this place|por aqui|Is there a good restaurant around here?","c|I can show you the way.|You offer to go with someone or explain the route.|Posso te mostrar o caminho.|The station? Come on, I can show you the way.","c|Can you see…?|You check what someone can see, to help with directions.|Você está vendo…?|Can you see a big church? — Yes, I can.","c|See you soon!|You say this when you meet again in a short time.|Até já!|I'm in front of the café. See you soon!"],
+ l1:{
+  sit:{t:"Lost in London",who:"Local",en:"You are in the city centre and you need a cash machine.",pt:"Você está no centro da cidade e precisa de um caixa eletrônico."},
+  who:"Local",name:"Ben",
+  conv:[
+   ["them","Hi! You look lost. **Can I** help you?","Oi! Você parece perdida. Posso ajudar?"],
+   ["me","Yes, please! **Is there** a cash machine near here?","Sim, por favor! Tem um caixa eletrônico aqui perto?"],
+   ["them","Hmm… **there's** one **on** Bridge Street. **It's next to** the post office.","Hmm… tem um na Bridge Street. Fica ao lado do correio."],
+   ["me","**Is it** far?","É longe?"],
+   ["them","No, **it isn't**. **You can** walk there in five minutes.","Não. Dá para ir a pé em cinco minutos."],
+   ["me","Great. How **can I** get there?","Ótimo. Como eu chego lá?"],
+   ["them","Go straight on and turn right **at** the traffic lights.","Siga reto e vire à direita no semáforo."],
+   ["me","Straight on, then right. OK.","Reto, depois à direita. Certo."],
+   ["them","Then you're **on** Bridge Street. The cash machine **is opposite** the museum.","Aí você está na Bridge Street. O caixa fica em frente ao museu."],
+   ["me","Opposite the museum… **Are there** any cafés **on** Bridge Street too? I'm so hungry!","Em frente ao museu… Tem cafés na Bridge Street também? Estou com muita fome!"],
+   ["them","Yes, **there are** three. **There's** a nice one **on the corner**.","Sim, tem três. Tem um legal na esquina."],
+   ["me","Perfect. **Can I** pay by card there?","Perfeito. Dá para pagar com cartão lá?"],
+   ["them","Yes, **you can**. Are you on holiday here?","Dá, sim. Você está de férias aqui?"],
+   ["me","Yes, **I'm** from Brazil. **I can't** read this map very well!","Sim, sou do Brasil. Não consigo ler bem este mapa!"],
+   ["them","Ha ha! Me neither, and **I** live here!","Haha! Nem eu, e eu moro aqui!"],
+   ["me","Thanks a lot. Bye!","Muito obrigada. Tchau!"]],
+  convQs:[
+   ["What does the visitor need?",["A place to get some money.","A café where she can pay by card.","The way to the post office."],"gist","Ela procura um caixa eletrônico (cash machine): um lugar para sacar dinheiro."],
+   ["“You can walk there in five minutes.” This means…",["The cash machine is near.","The cash machine is closed.","There isn't a cash machine."],"paraphrase","Cinco minutos a pé = perto (near). Cuidado: closed = fechado."],
+   ["The visitor wants something to eat.",["True","False","The text doesn't say"],"tfng","Verdadeiro: “I'm so hungry” = estou com muita fome, por isso ela pergunta dos cafés."]],
+  cuts:[1,4,9],
+  text:{genre:"Tourist leaflet",title:"🗺️ River Walk · What's near the old bridge?",
+   body:"Welcome to the River Walk! **There's** a big park **next to** the old bridge. **You can** sit on the grass and have a picnic there. **There are** four cafés **on** the river, and **there's** a market **opposite** the park **on** Saturdays. **There isn't** a cash machine **on** the bridge, but **there's** one **at** the station — five minutes on foot. **You can** buy boat tickets **at** the tourist office. **You can't** swim in the river, but **you can** take a boat trip. Questions? **You can** call the tourist office from 9 a.m. to 5 p.m.",
+   pt:"Bem-vindo ao River Walk! Tem um parque grande ao lado da ponte antiga. Você pode sentar na grama e fazer um piquenique lá. Tem quatro cafés na beira do rio, e tem uma feira em frente ao parque aos sábados. Não tem caixa eletrônico na ponte, mas tem um na estação, a cinco minutos a pé. Você pode comprar passagens de barco no centro de informações turísticas. Não pode nadar no rio, mas pode fazer um passeio de barco. Dúvidas? Pode ligar para o centro de informações das 9h às 17h."},
+  textQs:[
+   ["Who is this text for?",["People visiting the area.","People who work at the station.","People who want a boat job."],"gist","É um folheto turístico: diz o que tem perto da ponte para quem está visitando."],
+   ["Where can you get money?",["Near the station.","On the old bridge.","At the tourist office."],"inference","Não tem caixa na ponte; o mais perto fica na estação."],
+   ["You can go to the market every day.",["False","True","The text doesn't say"],"tfng","Falso: a feira é só aos sábados (on Saturdays)."]],
+  exp:["You look lost.","How can I get there?"]},
+ l2:{who:"Traveller",name:"Sara",
+  sit:{t:"Around the hostel",en:"Sara arrives at the hostel today. You know the area, so you tell her about it.",pt:"A Sara chega ao hostel hoje. Você já conhece a região, então conta para ela como é."},
+  warm:[
+   ["Lesson 1: Where is the cash machine?",["Opposite the museum.","Opposite the post office.","Next to the museum."],"recall","O caixa fica em frente ao museu (e ao lado do correio)."],
+   ["Lesson 1: You ask: “___ a cash machine near here?”",["Is there","Have","There is"],"recall","Para perguntar se existe: Is there…? (nunca “Have a cash machine…?”)."],
+   ["“Is it far?” — “No, ___.”",["it isn't","isn't","it no is"],"recall","Resposta curta com sujeito: No, it isn't."],
+   ["You ___ walk there in five minutes.",["can","can to","cans"],"recall","can + verbo puro, sem to e sem -s."]],
+  conv:[
+   ["them","Hi! I'm new here. **Is there** a supermarket **near** the hostel?","Oi! Sou nova aqui. Tem supermercado perto do hostel?"],
+   ["me","Yes, **there is**. **It's on** the corner, **next to** the bakery.","Tem, sim. Fica na esquina, ao lado da padaria."],
+   ["them","Great. **Are there** any parks?","Ótimo. Tem algum parque?"],
+   ["me","**There's** a small park **opposite** the hostel. **You can** see it from the kitchen!","Tem um parque pequeno em frente ao hostel. Dá para ver da cozinha!"],
+   ["them","Lovely! **Can I** run there in the morning?","Que bom! Posso correr lá de manhã?"],
+   ["me","Yes, **you can**. It opens **at** seven.","Pode, sim. Ele abre às sete."],
+   ["them","And **is there** a bus stop?","E tem ponto de ônibus?"],
+   ["me","**There are** two. One **is in front of** the bank.","Tem dois. Um fica em frente ao banco."],
+   ["them","**Are there** any good restaurants **around here**?","Tem restaurantes bons por aqui?"],
+   ["me","No, **there aren't**. But **there's** a great fish and chips place **between** the bank and the church.","Não, não tem. Mas tem um lugar ótimo de peixe com batata frita entre o banco e a igreja."],
+   ["them","Fish and chips? Perfect. **Can we** go tonight?","Peixe com batata frita? Perfeito. Podemos ir hoje à noite?"],
+   ["me","Sure! **I can** show you the way.","Claro! Posso te mostrar o caminho."]],
+  convQs:[
+   ["What do you tell Sara about?",["The places near the hostel.","The way from the bus stop.","The best restaurants in London."],"gist","Você conta para a Sara o que tem perto do hostel."],
+   ["You can see the park from the hostel.",["True","False","The text doesn't say"],"tfng","Verdadeiro: “You can see it from the kitchen!” A cozinha é do hostel."],
+   ["Why are you going to the fish and chips place tonight?",["There aren't any restaurants here.","It's next to the bakery, on the corner.","Sara can't cook at the hostel tonight."],"inference","Não tem restaurante na rua, mas tem o lugar de fish and chips, e a Sara diz “Perfect”."]],
+  cuts:[-1,3,10],
+  nuEx:{"Is there…? / Are there any…? and short answers":["Is there a supermarket near the hostel? — Yes, there is.","Are there any restaurants on this street? — No, there aren't.","There isn't a cash machine on the bridge."]},
+  prod:[
+   ["Something there is near your hotel or hostel","Algo que existe perto do seu hotel ou hostel","There's a bakery near my hotel."],
+   ["Something there isn't (and you want)","Algo que não tem (e você queria)","There isn't a cash machine near the hostel."],
+   ["Where a place is","Onde fica um lugar","The bus stop is opposite the hostel."]],
+  prac:[
+   ["___ any cafés near the hostel?",["Are there","Is there","Have"],"grammar","Vários → Are there any…?"],
+   ["Is there a cash machine here? — Yes, ___.",["there is","there's","it has"],"grammar","Resposta curta sem contração: Yes, there is."],
+   ["___ a swimming pool at the hostel. (não existe)",["There isn't","It isn't","Haven't"],"grammar","Não existe → There isn't."],
+   ["The fish and chips place is ___ the bank and the church.",["between","next","opposite to"],"grammar","No meio de duas coisas → between."],
+   ["Can I ___ there?",["walk","to walk","walking"],"grammar","can + verbo puro."]],
+  cans:[["I can ask Is there…? and Are there any…?","Eu sei perguntar Is there…? e Are there any…?"],["I can describe the area near my hotel or hostel.","Eu sei descrever a região perto do meu hotel ou hostel."],["I can say where places are: next to, opposite, between.","Eu sei dizer onde ficam os lugares: next to, opposite, between."]],
+  exp:["around here","I can show you the way."]},
+ l3:{who:"Traveller",name:"Sara",
+  sit:{t:"Meet me at the market",en:"You are at a market. Your friend Sara wants to meet you there. She calls you from the bus stop.",pt:"Você está numa feira. Sua amiga Sara quer te encontrar lá. Ela te liga do ponto de ônibus."},
+  warm:[
+   ["Lesson 1: “Go straight on and turn right ___ the traffic lights.”",["at","in","on"],"recall","Num ponto (semáforo) → at the traffic lights."],
+   ["Lesson 2: Where is the park?",["Opposite the hostel.","Next to the bakery.","Between the bank and the church."],"recall","O parque fica em frente ao hostel."],
+   ["Lesson 2: ___ any restaurants on this street?",["Are there","Is there","Has"],"recall","Vários → Are there any…?"]],
+  conv:[
+   ["them","Hi! **I'm at** the bus stop **on** Hill Street. How **can I** get to the market?","Oi! Estou no ponto de ônibus da Hill Street. Como chego na feira?"],
+   ["me","OK! **Can you** see a big church?","Tá! Você está vendo uma igreja grande?"],
+   ["them","Yes, **I can**.","Sim, estou."],
+   ["me","Go straight on and turn left **at** the church.","Siga reto e vire à esquerda na igreja."],
+   ["them","Left at the church… OK. **Is** the market **far**?","À esquerda na igreja… Tá. A feira é longe?"],
+   ["me","No, **it isn't**. **I'm in front of** the café, **next to** the flowers.","Não. Estou em frente ao café, ao lado das flores."],
+   ["them","Sorry, can you repeat that? **There's** a lot of traffic!","Desculpa, pode repetir? Tem muito trânsito!"],
+   ["me","**In front of** the café, **next to** the flowers. See you soon!","Em frente ao café, ao lado das flores. Até já!"]],
+  convQs:[
+   ["Why does Sara call you?",["She doesn't know the way.","She wants to buy some flowers.","She can't find the bus stop."],"gist","Ela está no ponto de ônibus e pede o caminho até a feira."],
+   ["Why do you say the last sentence again?",["Sara can't hear well.","Sara is lost near the church.","Sara doesn't know the word café."],"inference","Tem muito trânsito (barulho), então você repete."]],
+  cuts:[0,7],
+  nu:{t:"Useful expressions: giving directions",use:"Use these phrases to help a friend find you in a new city.",pt:"Frases para ajudar um amigo a te encontrar numa cidade nova.",form:[["Way","Go straight on. · Turn left / right at the…"],["Place","next to · opposite · in front of · near"],["Help","Is it far? — No, it's near. · Sorry, can you say that again?"]],ex:["There's a big church near the market.","Turn left at the church.","I'm in front of the café."],bad:[["Have a church on this street.","There's a church on this street."],["Turn left in the church.","Turn left at the church."],["It's near of the market.","It's near the market."]]},
+  prodStep:"Your turn: Tell a friend where you are",
+  prodTitle:["Tell a friend where you are","Diga a um amigo onde você está"],
+  prodIntro:["A friend wants to meet you in the city. Write 3 short messages to help.","Um amigo quer te encontrar na cidade. Escreva 3 mensagens curtas para ajudar."],
+  prodDone:["Real task: tell a friend where you are","Tarefa real: diga a um amigo onde você está"],
+  prod:[
+   ["A place near you that your friend can see","Um lugar perto de você que o amigo pode ver","There's a big church near the market."],
+   ["The way: go straight on / turn left / turn right","O caminho: siga reto / vire à esquerda / à direita","Turn left at the church."],
+   ["Where you are","Onde você está","I'm in front of the café."]],
+  prac:[
+   ["Turn left ___ the church.",["at","in","to"],"grammar","No ponto de referência → at."],
+   ["___ the market far? — No, it isn't.",["Is","Are","Has"],"grammar","the market → is."],
+   ["I'm ___ the flowers.",["next to","next","near of"],"grammar","Ao lado de → next to."],
+   ["Is it far? — No, ___ near.",["it's","is","it"],"grammar","A frase precisa do sujeito: it's near."],
+   ["“Turn left” means…",["Vire à esquerda","Vire à direita","Siga reto"],"vocab","left = esquerda; right = direita."]],
+  cans:[["I can give simple directions in a city.","Eu sei dar direções simples numa cidade."],["I can understand directions on the phone.","Eu sei entender direções pelo telefone."],["I can ask someone to repeat.","Eu sei pedir para alguém repetir."]],
+  exp:["Can you see…?","See you soon!"]}},
+
+/* ================= a1-4 · Food & shopping · countable / uncountable · some / any · ordering ================= */
+"a1-4":{
+ can:"order food in a café abroad and ask about prices",
+ canPt:{"I can order food in a café abroad and ask about prices.":"Eu consigo pedir comida num café no exterior e perguntar preços."},
+ pic:"☕🥪💷",
+ words:["📋|menu|cardápio|a list of the food and drinks in a café","🍵|tea|chá|a hot drink; in the UK people often have it with milk","🥣|soup|sopa|hot food with a lot of water, eaten with a spoon","🍟|chips|batata frita|long pieces of fried potato (in the US: fries)","🧁|scone|scone (bolinho inglês)|a small British cake, often with jam and cream","🍓|jam|geleia|sweet food made from fruit, for bread","🍞|loaf (of bread)|pão (inteiro, de forma)|bread in one big piece; two loaves","💷|pound|libra|the money in the UK: £1","🧾|bill|conta|the paper that shows how much you pay in a café","💳|card machine|maquininha|you pay by card with it","☕|mug|caneca|a big cup for tea or coffee","✉️|postcard|cartão-postal|a card with a photo that you send from a trip","🎁|souvenir|lembrancinha|a small thing you buy to remember a trip"],
+ exp:["c|a table for one|a table for one person|uma mesa para um|Hi! A table for one, please.","c|How much is it?|You ask the price.|Quanto é?|That's all, thanks. How much is it?","c|Let's buy…|You suggest buying something.|Vamos comprar…|There isn't any pasta. Let's buy a bag.","c|No problem.|You say it's OK, you can help.|Sem problema.|I don't have any pounds! — No problem, I have some.","c|Anything else?|The shop assistant asks if you want more.|Mais alguma coisa?|Anything else? — No, that's all, thanks.","c|Have a good trip!|You say this to someone who is travelling.|Boa viagem!|Thank you! — Have a good trip home!"],
+ l1:{
+  sit:{t:"At a café in London",who:"Waiter",en:"You are hungry after a morning at the museum. You walk into a small café to order something.",pt:"Você está com fome depois de uma manhã no museu. Você entra num café pequeno para fazer um pedido."},
+  who:"Waiter",name:"Sam",
+  conv:[
+   ["them","Hi there! **Would you like** a table for one?","Olá! Gostaria de uma mesa para um?"],
+   ["me","Yes, please. **Can I have** the menu?","Sim, por favor. Pode me dar o cardápio?"],
+   ["them","Sure, here you are. **Would you like** something to drink?","Claro, aqui está. Gostaria de algo para beber?"],
+   ["me","**I'd like** **a** cup of tea, please. With **some** milk.","Eu queria uma xícara de chá, por favor. Com leite."],
+   ["them","Of course. What **would you like** to eat?","Claro. O que você gostaria de comer?"],
+   ["me","**Is there any** soup today?","Tem sopa hoje?"],
+   ["them","Sorry, we don't have **any** soup today. We have **some** nice sandwiches.","Desculpe, hoje não temos sopa. Temos uns sanduíches ótimos."],
+   ["me","OK, **a** cheese sandwich, please.","Tá bom, um sanduíche de queijo, por favor."],
+   ["them","**Would you like** **some** chips with that?","Quer batata frita junto?"],
+   ["me","Yes, please! And **a** scone. **Is** it with jam?","Quero, sim! E um scone. Vem com geleia?"],
+   ["them","Yes, with jam and cream. It's homemade!","Sim, com geleia e creme. É caseiro!"],
+   ["me","Yum! That's all, thanks. **How much is it**?","Hum! É só isso, obrigada. Quanto é?"],
+   ["them","That's fourteen pounds fifty, please.","São catorze libras e cinquenta, por favor."],
+   ["me","**Can I** pay by card?","Posso pagar com cartão?"],
+   ["them","Of course. Here's **the** card machine. Is this your first time in London?","Claro. Aqui está a maquininha. É a sua primeira vez em Londres?"],
+   ["me","Yes, **it is**! **The** café **is** lovely.","É, sim! O café é uma graça."]],
+  convQs:[
+   ["Where does the conversation happen?",["In a small café.","In a soup restaurant.","In a cake shop."],"gist","Mesa, cardápio, chá e sanduíche servidos por um garçom (waiter): é um café pequeno. Não é restaurante de sopa: hoje nem tem sopa."],
+   ["Why does Ana have a sandwich?",["There's no soup today.","She doesn't like soup.","The sandwich comes with tea."],"inference","Ela perguntou por sopa, mas não tinha: então pediu um sanduíche."],
+   ["Ana has chips with her sandwich.",["True","False","The text doesn't say"],"tfng","Verdadeiro: o garçom oferece batata frita e ela diz “Yes, please!”."]],
+  cuts:[-1,6,9],
+  text:{genre:"Text message",title:"📱 Message from Jake",
+   body:"Hi Ana! Picnic in the park tomorrow? 🧺 Can you go to the market in the morning? We need **some** bread, **a** bag of apples and **some** cheese. Lia wants **some** strawberries too. **There isn't any** water in **the** hostel kitchen, so get two bottles, please. We don't need **any** cake — **there's** a big chocolate cake in **the** fridge! I have **some** plates and **a** big blanket. **The** picnic **is** at twelve, next to **the** lake. See you at reception at half past eleven! 😊 Jake",
+   pt:"Oi, Ana! Piquenique no parque amanhã? Você pode ir à feira de manhã? Precisamos de pão, um saco de maçãs e queijo. A Lia quer morangos também. Não tem água na cozinha do hostel, então compra duas garrafas, por favor. Não precisamos de bolo: tem um bolo de chocolate grande na geladeira! Eu tenho pratos e uma toalha grande. O piquenique é ao meio-dia, ao lado do lago. Te vejo na recepção às onze e meia! Jake"},
+  textQs:[
+   ["Why does Jake send this message?",["He wants you to buy food.","He needs plates for a picnic.","He wants to know what's in the fridge."],"gist","Ele pede para a Ana comprar comida na feira para o piquenique."],
+   ["What time do Ana and Jake meet?",["11:30","12:00","11:00"],"detail","“See you at reception at half past eleven” → half past eleven = 11:30. Ao meio-dia (12:00) começa o piquenique."],
+   ["There's no food in the hostel fridge.",["False","True","The text doesn't say"],"tfng","Falso: tem um bolo de chocolate grande na geladeira."]],
+  exp:["a table for one","How much is it?"]},
+ l2:{who:"Traveller",name:"Lia",
+  sit:{t:"Dinner at the hostel",en:"You are at a supermarket with Lia. You want to cook dinner in the hostel kitchen for four people.",pt:"Você está num supermercado com a Lia. Vocês querem fazer o jantar na cozinha do hostel para quatro pessoas."},
+  warm:[
+   ["Lesson 1: What do you drink at the café?",["Tea.","Coffee.","Juice."],"recall","Você pede uma xícara de chá com leite."],
+   ["Lesson 1: You say: “___ have the menu?”",["Can I","I can","Do I"],"recall","Para pedir: Can I have…?"],
+   ["“Would you like ___ chips?”",["some","a","any"],"recall","Para oferecer, use some: Would you like some…?"],
+   ["Lesson 1: You order “___ cheese sandwich”.",["a","an","some"],"recall","sandwich é contável e começa com som de consoante: a cheese sandwich."]],
+  conv:[
+   ["them","OK, what do we need for dinner?","Tá, o que a gente precisa para o jantar?"],
+   ["me","We need **some** pasta and **some** tomatoes.","Precisamos de macarrão e de tomates."],
+   ["them","**Is there any** pasta in the hostel kitchen?","Tem macarrão na cozinha do hostel?"],
+   ["me","No, **there isn't any**. Let's buy **a** bag.","Não, não tem. Vamos comprar um pacote."],
+   ["them","And how many tomatoes?","E quantos tomates?"],
+   ["me","Six, please. Oh, and **some** cheese!","Seis. Ah, e queijo!"],
+   ["them","**Would you like** some bread too?","Você quer pão também?"],
+   ["me","Yes! **I'd like** two **loaves of** bread.","Quero! Dois pães."],
+   ["them","Two loaves? We are only four people!","Dois pães? Somos só quatro pessoas!"],
+   ["me","Ha ha, OK, **one loaf**. And **a bottle of** apple juice.","Haha, tá, um pão. E uma garrafa de suco de maçã."],
+   ["them","Great. Let's pay. Oh no, **I don't have any** pounds! Only euros.","Ótimo. Vamos pagar. Ah, não, eu não tenho libras! Só euros."],
+   ["me","No problem, **I have some**. You can pay tomorrow!","Sem problema, eu tenho. Você paga amanhã!"]],
+  convQs:[
+   ["Why are you and Lia at the supermarket?",["To buy food for dinner.","To buy food for a picnic.","To buy bread for breakfast."],"gist","Vocês compram comida para o jantar no hostel."],
+   ["Why do you change two loaves to one?",["Lia thinks two is too much.","The shop has only one loaf.","Lia doesn't want to carry them."],"inference","A Lia acha que dois pães é demais para quatro pessoas."],
+   ["Why can't Lia pay?",["She has the wrong money.","She doesn't have a bank card.","She has only pounds."],"inference","Ela só tem euros, e no Reino Unido a moeda é a libra (pound)."]],
+  cuts:[1,9,10],
+  nuEx:{"Some and any":["We need some tomatoes.","Is there any pasta in the hostel kitchen? — No, there isn't any.","I don't have any pounds!"]},
+  prod:[
+   ["Something there is in your hotel room or bag","Algo que tem no seu quarto de hotel ou na sua mala","There's some chocolate in my bag."],
+   ["Something there isn't","Algo que não tem","There isn't any water in my room."],
+   ["Something you'd like to buy on your trip","Algo que você gostaria de comprar na viagem","I'd like some fruit for the picnic."]],
+  prac:[
+   ["There isn't ___ milk in the hostel fridge.",["any","some","a"],"grammar","Negativa → any."],
+   ["We need ___ tomatoes.",["some","any","a"],"grammar","Afirmativa → some."],
+   ["___ any pasta in the kitchen?",["Is there","Are there","Have"],"grammar","pasta é incontável → Is there any…? (nunca “Have pasta…?”)."],
+   ["Can I have a ___ of water?",["bottle","piece","slice"],"grammar","Água vem em garrafa: a bottle of water."],
+   ["Would you like ___ cheese?",["some","any","many"],"grammar","Oferta → some."]],
+  cans:[["I can use some and any.","Eu sei usar some e any."],["I can make a shopping list for a trip.","Eu sei fazer uma lista de compras para uma viagem."],["I can say what there is in my room or bag.","Eu sei dizer o que tem no meu quarto ou na minha mala."]],
+  exp:["Let's buy…","No problem."]},
+ l3:{who:"Shop assistant",name:"Ruby",
+  sit:{t:"Buying souvenirs",en:"It is your last day in London. You go into a gift shop to buy souvenirs for your family.",pt:"É o seu último dia em Londres. Você entra numa loja de lembrancinhas para comprar presentes para a família."},
+  warm:[
+   ["Lesson 1: You ask the price. “How much ___ it?”",["is","are","costs"],"recall","How much is it? (Quanto é?)"],
+   ["Lesson 2: “There isn't ___ pasta in the kitchen.”",["any","some","a"],"recall","Negativa → any."],
+   ["Lesson 2: You buy “a ___ of apple juice”.",["bottle","piece","slice"],"recall","a bottle of juice (uma garrafa)."]],
+  conv:[
+   ["them","Hello! Can I help you?","Olá! Posso ajudar?"],
+   ["me","Yes, please. **I'd like** a mug for my mum.","Sim, por favor. Eu queria uma caneca para a minha mãe."],
+   ["them","Sure. **What kind** of mug **would you like**? A red bus or a black taxi?","Claro. Que tipo de caneca você gostaria? Com um ônibus vermelho ou um táxi preto?"],
+   ["me","The red bus, please. And **can I have** six postcards?","A do ônibus vermelho, por favor. E pode me dar seis cartões-postais?"],
+   ["them","No problem. Anything else?","Sem problema. Mais alguma coisa?"],
+   ["me","No, that's all. **How much is it**?","Não, é só isso. Quanto é?"],
+   ["them","The mug **is** eight pounds and the postcards **are** one pound each. So that's fourteen pounds.","A caneca custa oito libras e os cartões, uma libra cada. Então são catorze libras."],
+   ["me","Here you are. **Can I have** a bag, please?","Aqui está. Pode me dar uma sacola, por favor?"],
+   ["them","Of course. Have a good trip home!","Claro. Boa viagem de volta!"]],
+  convQs:[
+   ["Why do you go to the shop?",["To buy presents.","To buy a bag for a trip.","To send postcards home."],"gist","Você compra lembrancinhas para a família: uma caneca para a mãe e cartões-postais."],
+   ["How much do you pay in total?",["£14","£8.00","£6.00"],"detail","A caneca custa £8 e os 6 cartões custam £1 cada (£6): 8 + 6 = £14."]],
+  cuts:[1,6],
+  nu:{t:"Useful expressions: buying souvenirs",use:"Use these polite phrases to buy things and ask the price in a shop.",pt:"Frases educadas para comprar coisas e perguntar o preço numa loja.",form:[["Order","I'd like… , please. · Can I have…?"],["Price","How much is it? · How much are the postcards?"],["Shop","Anything else? — No, that's all, thanks."]],ex:["I'd like a mug for my mum, please.","Can I have six postcards?","How much are they?"],bad:[["I want a mug.","I'd like a mug, please."],["How much is the postcards?","How much are the postcards?"],["There isn't some tea.","There isn't any tea."]]},
+  prodStep:"Your turn: Buy souvenirs",
+  prodTitle:["Buy souvenirs","Compre lembrancinhas"],
+  prodIntro:["You are in a gift shop. Write 3 things you say.","Você está numa loja de lembrancinhas. Escreva 3 coisas que você diz."],
+  prodDone:["Real task: buy souvenirs","Tarefa real: compre lembrancinhas"],
+  prod:[
+   ["Say what you'd like","Diga o que você gostaria","I'd like a mug for my brother, please."],
+   ["Ask for something else with Can I have…?","Peça outra coisa com Can I have…?","Can I have ten postcards?"],
+   ["Ask the price","Pergunte o preço","How much are the magnets?"]],
+  prac:[
+   ["I'd ___ a mug, please.",["like","want to","likes"],"grammar","Pedido educado: I'd like…"],
+   ["___ I have six postcards?",["Can","Do","Am"],"grammar","Para pedir: Can I have…?"],
+   ["How much ___ the postcards?",["are","is","does"],"grammar","postcards é plural → are."],
+   ["“Anything else?” means…",["Mais alguma coisa?","Tudo bem?","É só isso?"],"vocab","Anything else? = Mais alguma coisa?"],
+   ["Can I pay ___ card?",["by","with","in"],"grammar","Pagar com cartão → pay by card."]],
+  cans:[["I can buy souvenirs in a shop.","Eu sei comprar lembrancinhas numa loja."],["I can ask for things politely: I'd like… / Can I have…?","Eu sei pedir coisas com educação: I'd like… / Can I have…?"],["I can ask the price.","Eu sei perguntar o preço."]],
+  exp:["Anything else?","Have a good trip!"]}},
+
+/* ================= a1-5 · Right now · present continuous · every day or now? · object pronouns ================= */
+"a1-5":{
+ can:"say what is happening on your trip and compare it with your routine",
+ canPt:{"I can say what is happening on my trip and compare it with my routine.":"Eu consigo dizer o que está acontecendo na minha viagem e comparar com a minha rotina."},
+ pic:"📱🌧️🌉",
+ words:["📸|take photos|tirar fotos|to make pictures with a camera or phone","📱|video call|chamada de vídeo|a phone call where you can see the other person","🌧️|rain|chover; chuva|water falls from the sky: It's raining.","☂️|umbrella|guarda-chuva|you open it when it rains","☀️|shine|brilhar|The sun is shining = it's sunny.","🧍|stand|estar em pé|to be on your feet","🪑|sit|sentar; estar sentado|to be on a chair","🚶|walk around|passear, andar por aí|to walk in a place with no plan","💃|dance|dançar|to move your body to music","🎻|play (an instrument)|tocar (um instrumento)|She's playing the violin.","🧺|wash clothes|lavar roupa|to make your clothes clean","🎒|pack|fazer a mala|to put your things in a bag for a trip","⏳|wait for|esperar|to stay until someone or something comes"],
+ exp:["c|Can you hear me?|You check the call is working.|Você está me ouvindo?|Hi! Can you hear me? — Yes, I can!","c|I miss you!|You are sad because someone is far.|Estou com saudade!|Hi, Mum! I miss you!","c|Thanks for…|You say thank you for something.|Obrigado(a) por…|Thanks for the photos!","c|Good for you!|You are happy for someone.|Faz bem! / Que bom pra você!|I'm on holiday, so I'm eating ice cream! — Good for you!","c|Are you free?|You ask if someone has time now.|Você está livre?|Are you free? Let's go to the museum!","c|Call me later!|You ask someone to phone you at another time.|Me liga depois!|I'm busy now. Call me later!"],
+ l1:{
+  sit:{t:"A video call home",who:"Brother",en:"It's Saturday afternoon in London. Your brother calls you on video from Brazil and asks what you are doing.",pt:"É sábado à tarde em Londres. Seu irmão te liga por vídeo do Brasil e pergunta o que você está fazendo."},
+  who:"Brother",name:"Davi",
+  conv:[
+   ["them","Hi Ana! **Can you** hear me?","Oi, Ana! Você está me ouvindo?"],
+   ["me","Yes! Hi, Davi! **I can** hear you and see you.","Sim! Oi, Davi! Consigo te ouvir e te ver."],
+   ["them","Where are you? What **are you doing** right now?","Onde você está? O que está fazendo agora?"],
+   ["me","**I'm standing** on a bridge. Look! **I'm taking** photos of the river.","Estou em cima de uma ponte. Olha! Estou tirando fotos do rio."],
+   ["them","Wow! **Is it raining**?","Uau! Está chovendo?"],
+   ["me","Yes, **it is**. **It rains** a lot here, but I'm happy!","Está, sim. Chove muito aqui, mas estou feliz!"],
+   ["them","Ha ha! Is Lia with you?","Haha! A Lia está com você?"],
+   ["me","Yes, **she's buying** coffee for **us**. **She always drinks** coffee in the afternoon!","Sim, ela está comprando café para nós. Ela sempre toma café à tarde!"],
+   ["them","And what **are** all those people **doing**?","E o que todas aquelas pessoas estão fazendo?"],
+   ["me","**They're watching** a street band. Can you hear **them**?","Estão assistindo a uma banda de rua. Dá para ouvir?"],
+   ["them","Yes! Wow, they're good. Mum **is sitting** here with me. Say hi to **her**!","Sim! Nossa, eles são bons. A mãe está sentada aqui comigo. Dá um oi para ela!"],
+   ["me","Hi, Mum! I miss **you**!","Oi, mãe! Estou com saudade!"],
+   ["them","She says: “We miss **you** too!” **Are you having** fun?","Ela disse: “A gente também está com saudade!” Você está se divertindo?"],
+   ["me","Yes, a lot! Oh, Lia **is calling** **me**. The bus **is coming**!","Sim, muito! Ah, a Lia está me chamando. O ônibus está chegando!"],
+   ["them","Go, go! Call **us** later!","Vai, vai! Liga para a gente mais tarde!"],
+   ["me","OK, bye! Love **you**!","Tá, tchau! Amo vocês!"]],
+  convQs:[
+   ["What are you doing during the call?",["Visiting the city.","Buying coffee for Lia.","Waiting for a bus."],"gist","Você está passeando: em cima de uma ponte, tirando fotos do rio."],
+   ["“Say hi to her!” means…",["Say hello to Mum.","Say hello to Lia.","Ask Mum to say hello."],"paraphrase","É um pedido: dá um “oi” para ela (a mãe, que está ao lado do Davi)."],
+   ["Why do you end the call quickly?",["I need to catch a bus.","My phone isn't working.","Mum wants to go to bed."],"inference","O ônibus está chegando e a Lia está te chamando: você precisa ir."]],
+  cuts:[3,10,13],
+  text:{genre:"Photo post",title:"📸 Sunday at the market · @ana_travels",
+   body:"It's Sunday morning and **I'm walking** around a big food market in London! It's cold, but the sun **is shining**. Lia **is buying** fresh bread. Jake **is talking** to a man from Spain about cheese. A girl **is playing** the violin, and some children **are dancing** next to **her**. And me? **I'm eating** a hot pie and **I'm writing** this post! 😄 **I usually have** a quick breakfast at the hostel, but today **we're taking** our time. Look at **them**: everyone is smiling!",
+   pt:"É domingo de manhã e estou passeando por uma grande feira de comida em Londres! Está frio, mas o sol está brilhando. A Lia está comprando pão fresco. O Jake está conversando com um homem da Espanha sobre queijo. Uma menina está tocando violino, e algumas crianças estão dançando ao lado dela. E eu? Estou comendo uma torta quente e escrevendo este post! Normalmente tomo um café rápido no hostel, mas hoje estamos sem pressa. Olha para eles: todo mundo está sorrindo!"},
+  textQs:[
+   ["What is the post about?",["A happy morning at a market.","Ana's usual Sunday at the hostel.","A music show for children."],"gist","Ana e os amigos aproveitam uma manhã numa feira de comida."],
+   ["Ana usually has a big breakfast at the hostel.",["False","True","The text doesn't say"],"tfng","Falso: “I usually have a quick breakfast” = normalmente o café é rápido."],
+   ["Who is probably learning about food from another country?",["Jake.","Lia.","The girl."],"inference","O Jake está conversando com um homem da Espanha sobre queijo."]],
+  exp:["Can you hear me?","I miss you!"]},
+ l2:{who:"Friend",name:"Lucas",
+  sit:{t:"Holiday photos",en:"You send holiday photos to your friend Lucas in Brazil. He asks about them.",pt:"Você manda fotos da viagem para o seu amigo Lucas, no Brasil. Ele pergunta sobre elas."},
+  warm:[
+   ["Lesson 1: What are you doing on the video call?",["I'm taking photos.","I'm buying coffee.","I'm waiting for a bus."],"recall","Você está em cima de uma ponte, tirando fotos do rio. Quem está comprando café é a Lia."],
+   ["Lesson 1: “She always ___ coffee in the afternoon.”",["drinks","is drinking","drink"],"recall","Rotina (always) → present simple: she drinks."],
+   ["Lesson 1: “Say hi to ___!” (a mãe)",["her","she","hers"],"recall","Depois do verbo ou de to, use o pronome objeto: say hi to her."],
+   ["Right now: “I ___ on a bridge.”",["'m standing","stand","standing"],"recall","Agora → am/is/are + -ing: I'm standing."]],
+  conv:[
+   ["them","Hi Ana! Thanks for the photos! **Are you sitting** in a park?","Oi, Ana! Obrigado pelas fotos! Você está sentada num parque?"],
+   ["me","Yes, **I am**! It's a big park next to the hostel.","Estou, sim! É um parque grande ao lado do hostel."],
+   ["them","Who's the woman? **Is she reading**?","Quem é a mulher? Ela está lendo?"],
+   ["me","Yes, **she is**. That's Lia, my friend. **She reads** every afternoon.","Está, sim. É a Lia, minha amiga. Ela lê toda tarde."],
+   ["them","And who **are** those men? **Are they playing** football?","E quem são aqueles homens? Estão jogando futebol?"],
+   ["me","No, **they aren't**. **They're watching** a game on a big screen.","Não. Estão assistindo a um jogo num telão."],
+   ["them","Ha ha! **Are you eating** ice cream in that photo?","Haha! Você está tomando sorvete nessa foto?"],
+   ["me","Yes, **I am**! **I don't usually eat** ice cream in winter, but **I'm on holiday**!","Estou! Normalmente não tomo sorvete no inverno, mas estou de férias!"],
+   ["them","Good for you! Send **me** more photos!","Faz bem! Me manda mais fotos!"],
+   ["me","Sure! **I'm sending** **you** a video now.","Claro! Estou te mandando um vídeo agora."]],
+  convQs:[
+   ["What are you and Lucas doing?",["Talking about your photos.","Watching a game together.","Sitting in a park together."],"gist","Vocês conversam sobre as fotos que você mandou."],
+   ["Lia reads only on holiday.",["False","True","The text doesn't say"],"tfng","Falso: “She reads every afternoon” = ela lê toda tarde."],
+   ["How do you probably feel?",["Relaxed and happy.","Tired and bored.","Worried about the cold."],"inference","Você está no parque, de férias, tomando sorvete."]],
+  cuts:[-1,3,7],
+  nuEx:{"Questions and short answers: Are you…-ing?":["Are you sitting in a park? — Yes, I am.","Are they playing football? — No, they aren't.","Is she reading? — Yes, she is."]},
+  prod:[
+   ["Imagine you're on a trip: what you are doing now","Imagine que você está viajando: o que está fazendo agora","I'm sitting in a café by the river."],
+   ["What someone with you is doing now","O que alguém com você está fazendo agora","My friend is taking photos."],
+   ["Something you usually do but aren't doing on holiday","Algo que você costuma fazer mas não nas férias","I usually work on Mondays, but today I'm visiting a museum."]],
+  prac:[
+   ["___ she reading? — Yes, she is.",["Is","Does","Are"],"grammar","she → Is she…-ing?"],
+   ["Are they playing? — No, ___.",["they aren't","they don't","they not"],"grammar","Resposta curta com be: No, they aren't."],
+   ["She usually ___ at home, but today she's travelling.",["stays","is staying","stay"],"grammar","Rotina (usually) → present simple: stays."],
+   ["Send ___ the photos, please!",["me","I","my"],"grammar","Depois do verbo → me."],
+   ["What ___ you doing in London?",["are","do","is"],"grammar","What are you doing?"]],
+  cans:[["I can ask and answer Are you…-ing? questions.","Eu sei fazer e responder perguntas com Are you…-ing?"],["I can describe what people are doing in my holiday photos.","Eu sei descrever o que as pessoas estão fazendo nas fotos da viagem."],["I can compare my routine with my holiday.","Eu sei comparar a minha rotina com as férias."]],
+  exp:["Thanks for…","Good for you!"]},
+ l3:{who:"Traveller",name:"Jake",
+  sit:{t:"Sorry, I'm busy!",en:"Jake calls you. He wants to go to a museum now, but you are busy at the hostel.",pt:"O Jake te liga. Ele quer ir a um museu agora, mas você está ocupado(a) no hostel."},
+  warm:[
+   ["Lesson 1: “What ___ you doing?”",["are","do","is"],"recall","What are you doing?"],
+   ["Lesson 2: Lia ___ every afternoon.",["reads","is reading","read"],"recall","Toda tarde (rotina) → present simple: she reads."],
+   ["Lesson 2: “Are you eating ice cream?” — “Yes, ___.”",["I am","I'm","I eat"],"recall","Resposta curta: Yes, I am."]],
+  conv:[
+   ["them","Hi Ana! **Are you** free? Let's go to the science museum!","Oi, Ana! Você está livre? Vamos ao museu de ciências!"],
+   ["me","Sorry, Jake, **I'm washing** my clothes right now.","Desculpa, Jake, estou lavando a minha roupa agora."],
+   ["them","Oh! But it's a sunny day!","Ué! Mas está um dia de sol!"],
+   ["me","I know. **I don't usually do** this on holiday, but all my T-shirts **are** dirty!","Eu sei. Normalmente não faço isso nas férias, mas todas as minhas camisetas estão sujas!"],
+   ["them","OK. What time **does** the machine **finish**?","Tá. Que horas a máquina termina?"],
+   ["me","At three. **Can we** go at four?","Às três. Podemos ir às quatro?"],
+   ["them","Perfect! Call **me** later.","Perfeito! Me liga mais tarde."],
+   ["me","Great. See you!","Ótimo. Até mais!"]],
+  convQs:[
+   ["Why can't you go now?",["I'm cleaning my clothes.","I'm at the science museum.","I'm busy until four."],"gist","Você está lavando roupa agora (washing my clothes)."],
+   ["Is washing clothes normal for you on holiday?",["No, it isn't.","Yes, every day.","Yes, every Monday."],"inference","“I don't usually do this on holiday” = normalmente você não faz isso nas férias."]],
+  cuts:[1,3],
+  nu:{t:"Useful expressions: saying no to an invitation",use:"Use these phrases to say you are busy now and suggest another time on a trip.",pt:"Frases para dizer que está ocupado(a) agora e sugerir outro horário na viagem.",form:[["Now","Sorry, I'm packing right now."],["Usually","I usually go out in the evening."],["Another time","Can we go at four? · Maybe later!"]],ex:["Sorry, I'm washing my clothes right now.","I usually visit a museum in the morning.","Can we go at four?"],bad:[["I washing now.","I'm washing now."],["I'm usually going out at night.","I usually go out at night."],["Sorry, I busy.","Sorry, I'm busy."]]},
+  prodIntro:["A friend from the hostel writes: “Let's go to the market now!” You can't go now. Write 3 short messages.","Um amigo do hostel escreve: “Let's go to the market now!” Você não pode ir agora. Escreva 3 mensagens curtas."],
+  prod:[
+   ["Say what you are doing right now","Diga o que você está fazendo agora","Sorry, I'm packing my bag right now."],
+   ["Say what you usually do on a trip","Diga o que você costuma fazer numa viagem","I usually go to markets in the afternoon."],
+   ["Suggest another time","Sugira outro horário","Can we go at five?"]],
+  prac:[
+   ["Sorry, I ___ my clothes right now.",["'m washing","wash","washing"],"grammar","Agora → I'm washing."],
+   ["I ___ wash clothes on holiday.",["don't usually","am not usually","usually not"],"grammar","Rotina → present simple, e usually vem antes do verbo principal: I don't usually wash."],
+   ["What time ___ the machine finish?",["does","is","do"],"grammar","the machine = it → What time does it finish?"],
+   ["Please call ___ later. (o Jake)",["him","he","his"],"grammar","Depois do verbo → him."],
+   ["“Let's go!” means…",["Vamos!","Deixa eu ir!","Vai!"],"vocab","Let's = vamos (convite)."]],
+  exp:["Are you free?","Call me later!"]}}
+
+}};
+(function(){var ORIG={},ON=null,SKIP={cuts:1,sit:1,exp:1};
+  function key(){var g=window.GOALV_FORCE!==undefined?window.GOALV_FORCE:(S&&S.ob&&S.ob.goal);if(!g)return null;if(GOALV[g])return g;
+    var r=(typeof OBG!=="undefined"?OBG:[]).filter(function(x){return x[0]===g})[0];return r&&GOALV[r[5]]?r[5]:null}
+  function put(o,k,v){if(v===undefined)delete o[k];else o[k]=v}
+  function strip(D,keepSit){var r={};for(var k in D)if(!SKIP[k]||(keepSit&&k==="sit"))r[k]=D[k];return r}
+  function restore(){Object.keys(ORIG).forEach(function(id){var o=ORIG[id],m=mod(id);put(CAN,id,o.can);put(PIC,id,o.pic);put(WV,id,o.wv);put(EXP,id,o.exp);put(INPUT2,id,o.in2);
+    if(m)m.sit=o.sit;put(LSCUTS,id,o.c1);put(LSCUTS,id+"#2",o.c2);put(LSCUTS,id+"#3",o.c3)})}
+  function apply(g){restore();ON=g;if(!g)return;var V=GOALV[g];
+    Object.keys(V).forEach(function(id){var v=V[id],m=mod(id),I=INPUT2[id];if(!I)return;
+      var o=ORIG[id]||(ORIG[id]={can:CAN[id],pic:PIC[id],wv:WV[id],exp:EXP[id],in2:I,sit:m&&m.sit,c1:LSCUTS[id],c2:LSCUTS[id+"#2"],c3:LSCUTS[id+"#3"]});
+      if(v.can)CAN[id]=v.can;if(v.canPt)Object.assign(CANPT,v.canPt);if(v.pic)PIC[id]=v.pic;if(v.words)WV[id]=v.words.slice();if(v.exp)EXP[id]=v.exp.slice();
+      var N=Object.assign({},I);
+      if(v.l1){Object.assign(N,strip(v.l1));if(v.l1.sit&&m)m.sit=Object.assign({},o.sit,v.l1.sit);if(v.l1.cuts)LSCUTS[id]=v.l1.cuts}
+      for(var n=2;n<=9;n++){var D=v["l"+n];if(!D||!I["l"+n])continue;N["l"+n]=Object.assign({},I["l"+n],strip(D,true));if(D.cuts)LSCUTS[id+"#"+n]=D.cuts}
+      INPUT2[id]=N})}
+  function sync(){try{var g=key();if(g!==ON)apply(g)}catch(e){console.error(e)}}
+  window.goalvSync=sync;window.goalvOn=function(){return ON};
+  var a0=app;app=function(){sync();return a0.apply(this,arguments)};
+  var l0=lesson;lesson=function(){sync();return l0.apply(this,arguments)};
+  var n0=lessonN;lessonN=function(){sync();return n0.apply(this,arguments)};
+  sync()})();
 
 </script>
 </body>
