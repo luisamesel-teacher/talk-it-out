@@ -25801,7 +25801,8 @@ function start(d){
   load(d);
   try{ordPrereq()}catch(e){} try{ordSpiral()}catch(e){}
   try{betaApply()}catch(e){}
-  window.addEventListener("hashchange",route);
+  /* LUISA-NAV: always the latest route (routes added after start() no longer need their own listener) */
+  window.addEventListener("hashchange",function(){route()});
   if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){return S});
   /* tio-only-lv — quando o link define ONLY_LV, o curso mostra só aquele nível.
      Sem a variável, nada muda: continua o site geral. */
@@ -26146,7 +26147,8 @@ function cuPlace(){try{var w=document.querySelector("#app .obtoday");if(!w||w.qu
   else if(obl&&!obl.hidden)obl.after(box);else{var ref=w.querySelector(".lm-list,.obshort,.lm-short");if(ref)ref.before(box);else w.appendChild(box)}}catch(e){console.error(e)}}
 /* ---- the catch-up page ---- */
 function cuRule0(I){var m=I.m,box=h("div",{class:"cu-rule"}),D=I.p?gsFor(m,I.p):null;
-  if(D){var r=h("div",{class:"cu-gs"});r.innerHTML='<p class="cu-big">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+
+  /* LUISA-NAV: decks with one card per use have no D.form → the guide point below (+ the use cards from cuRule) */
+  if(D&&D.form&&D.ex&&D.bad){var r=h("div",{class:"cu-gs"});r.innerHTML='<p class="cu-big">'+D.rule+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+D.form[1]+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+D.form[3]+'</small></div></div>'+
       D.ex.slice(0,2).map(function(e){return '<p class="cu-ex">'+e+'</p>'}).join('')+'<div class="gscmp"><div class="no'+(D.badLab?' soft':'')+'">'+(D.badLab||'✗')+' <s>'+D.bad[0]+'</s></div><div class="yes">'+(D.goodLab||'✓')+' '+D.bad[1]+'</div></div><p class="cu-tip">💡 '+D.tip+'</p>';box.appendChild(r);
     if(D.pt&&m.lv!=="C1")box.appendChild(h("p",{class:"cu-pt",lang:"pt"},"🇧🇷 "+D.pt.replace(/<[^>]+>/g,"")));return box}
   var p=I.p;if(!p){box.appendChild(h("p",{class:"cu-big"},m.g));return box}
@@ -27183,7 +27185,7 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
       if(k==="lvreqs"&&S.name){cur=null;bar();lvReqsPage();return}}
     var r=rt.apply(this,arguments);misAuto();return r};
   /* start() bound the hashchange listener to the route of that moment: my pages go through the whole route chain (capture phase, before it) */
-  window.addEventListener("hashchange",function(e){var k=location.hash.replace("#","").split("/")[0];if(["mission","myex","lvreqs"].indexOf(k)>=0&&!window.NINTH&&!window.ONLY_GAMES){e.stopImmediatePropagation();route()}},true);
+  /* LUISA-NAV: start() now always calls the latest route, so no capture listener here */
   window.addEventListener("hashchange",function(){misAuto()});
   setTimeout(misAuto,0);
 })();
@@ -27191,6 +27193,96 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
 function misAuto(){try{var k=location.hash.replace("#","").split("/")[0];
   if((k===""||k==="home")&&misOn()&&!GHOST&&!(typeof lmTch==="function"&&lmTch())&&S.misShown!==misDay()&&misDay2()&&document.querySelector("#app .obtoday")&&document.body.getAttribute("data-page")==="today"&&!document.body.classList.contains("lsn-on")){
     S.misShown=misDay();save();misPage(true)}}catch(e){console.error(e)}}
+/* ---------- LUISA-NAV (01/12, Luisa · faxina da navegação). Item 1 (bugs) + item 3 (old Level check out of the profile menu).
+   a) "← Back" on the module hub: #mod/<id> → Home; #mod/<id>/<sub> → the hub. b) the ⏱ chip is a plain timer (no "End the lesson?" flow).
+   c) the lesson player has its own address #lesson/<id>/<n>: entering a lesson pushes #mod/<id> + #lesson/…, so browser / phone Back = the module hub.
+   d) warm-up ✕ = skip the warm-up and start the lesson (S.wu[id].skip). e) Day 1: the game's Back returns to "Game time"; Day 1 is done only after the game.
+   f) "Quick preview" of a future mistake = only the rule card (#prev/<modId>), never the locked module. ---------- */
+function navOn(){return !window.ONLY_GAMES&&!window.NINTH}
+function navK(){return location.hash.replace("#","").split("/")}
+var NAVREPL=0;
+function navLsHash(){if(!LS||LS.alone||LS.rdOnly||!LS.m)return null;var b=LS.m.base||LS.m;if(!b||!b.id||!mod(b.id))return null;return "lesson/"+b.id+"/"+(LS.m.ln||1)}
+function navLsSync(){if(!navOn())return;var w=navLsHash();if(!w)return;var c0=location.hash.replace("#",""),b=w.split("/")[1];if(c0===w)return;
+  try{if(/^lesson\//.test(c0)||c0===b||c0===""||c0==="d1game"){history.replaceState(history.state,"","#"+w)}
+    else{if(c0!=="mod/"+b)history.pushState({tioHub:1},"","#mod/"+b);history.pushState({tioLs:1},"","#"+w)}}catch(e){}}
+function navLsClose(){try{lsSave()}catch(e){}LS=null;D1L=null;document.body.classList.remove("lsn-on");try{speechSynthesis.cancel()}catch(e){}}
+/* leave the lesson for its module hub (✕, ← Back): one step back in history when the hub is right behind */
+function navLsLeave(){var kp=navK(),id=kp[1]||(LS&&(LS.m.base||LS.m).id),st=history.state||{};navLsClose();
+  if(kp[0]==="lesson"&&st.tioLs){history.back();return}
+  var m=mod(id);if(m){try{history.replaceState(null,"","#mod/"+id)}catch(e){}cur=null;bar();modHub(m)}else go("home")}
+function navLsRoute(kp){var m=mod(kp[1]),n=+kp[2]||1;if(!m){go("home");return}
+  if(LS&&navLsHash()===kp.join("/"))return;
+  var fin=typeof lsFinN==="function"&&lsFinN(m.id,n);
+  /* a finished lesson reached with Back: go on to the hub, never restart it */
+  if(fin&&(history.state||{}).tioLs){history.back();return}
+  if(fin){try{history.replaceState(null,"","#mod/"+m.id)}catch(e){}cur=null;bar();modHub(m);return}
+  cur=null;bar();if(typeof INPUT2!=="undefined"&&INPUT2[m.id])lessonN(m,n);else lesson(m)}
+/* d1game: Day 1 "Game time" screen */
+function navD1Game(){var D=S.d1||{},b=mod(D.b)||obNext();if(!b){go("home");return}cur=null;bar();d1GameIntro(b)}
+/* preview of a future grammar point: the rule only */
+function navPrev(id){var m=mod(id),I=m&&typeof cuInfo==="function"?cuInfo(id):null;if(!m||!I){go("mistakes");return}
+  var a=app();cur={k:"prev"};document.body.setAttribute("data-page","today");
+  var card=h("section",{class:"card cu-page"},h("div",{class:"cu-ph"},h("span",{class:"label"},"🔜 Preview · "+m.lv+" · "+m.t),h("h1",null,I.label),
+      h("p",{class:"hint"},"Optional. You'll study this properly in "+m.t+" ("+m.lv+")."),h("small",{class:"lsn-pt",lang:"pt"},"🇧🇷 Só uma prévia: você estuda isso com calma nesse módulo.")),
+    cuRule(I),
+    h("div",{class:"cu-bs end"},h("button",{type:"button",class:"btn",onclick:function(){if(history.length>1)history.back();else go("mistakes")}},"← Back")));
+  a.appendChild(h("div",{class:"cu-wrap"},card));window.scrollTo(0,0)}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.id="navcss";st.textContent="span.sesschip{cursor:default;pointer-events:none}";document.head.appendChild(st)}catch(e){}
+  /* a · Back */
+  var gb=goBack;goBack=function(){var kp=navK();
+    if(kp[0]==="mod"&&mod(kp[1])){if(kp[2])go("mod/"+kp[1]);else go("home");return}
+    if(kp[0]==="lesson"){navLsLeave();return}
+    if(kp[0]==="prev"){if(history.length>1)history.back();else go("mistakes");return}
+    return gb.apply(this,arguments)};
+  /* b · the timer is only a timer */
+  window.sessChip=function(){if(!S.name||typeof sessGet!=="function")return;var b=document.getElementById("bar"),x=sessGet();if(!b||!x||b.querySelector(".sesschip"))return;
+    var chip=h("span",{class:"pillbtn sesschip",role:"timer",title:"Study time","aria-label":"Study time: "+fmtMin(x.active)},"⏱ ",h("b",null,fmtMin(x.active)));
+    var sg=b.querySelector(".statgroup");if(sg&&sg.nextSibling)b.insertBefore(chip,sg.nextSibling);else b.appendChild(chip)};
+  /* b + 3 · profile menu: no "End lesson", no old "Level check" (#start) */
+  var pm=profMenu;profMenu=function(btn){var r=pm.apply(this,arguments);try{var M0=document.getElementById("profmenu");if(M0)[].forEach.call(M0.querySelectorAll(".pm-it"),function(it){var t2=it.querySelector(".pm-tx b");if(t2&&(t2.textContent==="End lesson"||t2.textContent==="Level check"))it.remove()})}catch(e){console.error(e)}return r};
+  /* c · the lesson's own address */
+  var sh=lsShow;lsShow=function(){var r=sh.apply(this,arguments);try{if(D1L&&D1L.G&&!D1L.inG&&LS&&LS.i>D1L.E&&LS.i<=D1L.G[1]){D1L.inG=1;D1L.E=D1L.G[1]}navLsSync()}catch(e){console.error(e)}return r};
+  if(typeof lsPick==="function"){var pk=lsPick;lsPick=function(){var r=pk.apply(this,arguments);try{navLsSync()}catch(e){}return r}}
+  lsExit=function(){navLsLeave()};
+  /* d · warm-up ✕ = skip it and start the lesson */
+  var wr=wuRun;wuRun=function(m,cont){var r=wr.apply(this,arguments);try{var x=document.querySelector("#app .wuhd .link");if(x){var nx=x.cloneNode(true);nx.setAttribute("aria-label","Skip the warm-up and start the lesson");nx.title="Skip the warm-up";
+      nx.addEventListener("click",function(){S.wu=S.wu||{};if(S.wu[m.id]==null)S.wu[m.id]={ok:0,n:0,d:today(),skip:1};save();cont()});x.replaceWith(nx)}}catch(e){console.error(e)}return r};
+  /* e · Day 1: the game must be played */
+  d1ToGame=function(){var E=D1L.E,m=LS.m,b=m.base||m,G=D1L.inG;if(LS.sh&&LS.steps[E+1]&&lsBlkOf(LS.steps[E+1])!=="core")lsBlkDone("core");if(G)lsBlkDone("gram");
+    LS.i=E+1;if(LS.max<E+1)LS.max=E+1;S.d1=S.d1||{day:today()};S.d1.gm=today();S.d1.b=b.id;D1L=null;save();lsOut(function(){try{history.replaceState(null,"","#d1game")}catch(e){}d1GameIntro(b)})};
+  var dp=d1Play;d1Play=function(){var r=dp.apply(this,arguments);try{var g=document.querySelector("#app .gback");if(g)g.textContent="← Back"}catch(e){}return r};
+  function d1Mark(){if(window.FROMA==="d1done"&&S.d1&&!S.d1.game){S.d1.game=today();save()}}
+  var ae=arcadeEnd;arcadeEnd=function(){d1Mark();return ae.apply(this,arguments)};
+  var ts=touchStreak;touchStreak=function(x){if(x==="game")d1Mark();return ts.apply(this,arguments)};
+  var dd=d1Done;d1Done=function(){var D=S.d1||{};
+    if(!D.done&&D.gm&&!D.game){try{history.replaceState(null,"","#d1game")}catch(e){}navD1Game();return}
+    if(D.done&&D.shown){try{history.replaceState(null,"","#home")}catch(e){}route();return}
+    var r=dd.apply(this,arguments);D=S.d1;D.shown=1;save();
+    /* the buttons of "Day 1 done!" replace this screen in history: Back never shows it again */
+    var w=document.querySelector("#app .d1wrap");if(w)w.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button"))NAVREPL=1},true);
+    return r};
+  /* a lesson opened after Day 1's mini, before the game → the game screen */
+  var ls0=lesson;lesson=function(m,again){try{var D=S.d1;if(D&&D.gm===today()&&!D.game&&!D.done&&m&&!m.l2&&(m.base||m).id===D.b){navD1Game();return}}catch(e){}return ls0.apply(this,arguments)};
+  /* f · quick preview = the rule only */
+  var tg=qwTgt;qwTgt=function(key){var T=tg.apply(this,arguments);try{if(T&&T.fut){var f=T.fut;T.go=function(){go("prev/"+f.id)}}}catch(e){}return T};
+  /* go(): "replace" mode for Day 1 done, and Day 1 done never stacks on top of the lesson */
+  var g0=go;go=function(hash){var c0=location.hash.replace("#","");
+    if((NAVREPL||(hash==="d1done"&&/^lesson\/|^d1game$/.test(c0)))&&c0!==hash){NAVREPL=0;location.replace(location.href.split("#")[0]+"#"+hash);return}
+    NAVREPL=0;return g0.apply(this,arguments)};
+  /* routes added after start(): capture phase, before start()'s listener */
+  var rt=route;route=function(){var kp=navK(),k=kp[0];
+    if(S.name&&S.ob){
+      if(k==="lesson"){navLsRoute(kp);return}
+      if(k==="d1game"){navD1Game();return}
+      if(k==="prev"){cur=null;bar();navPrev(kp[1]);return}}
+    return rt.apply(this,arguments)};
+  window.addEventListener("hashchange",function(e){var kp=navK(),k=kp[0];
+    if(k!=="lesson"&&LS&&!LS.alone&&!LS.rdOnly&&document.body.classList.contains("lsn-on"))navLsClose();
+  },true);
+  setTimeout(function(){var k=navK()[0];if(["lesson","d1game","prev"].indexOf(k)>=0)route()},0);
+})();
+/* NAV-END */
 
 </script>
 </body>
