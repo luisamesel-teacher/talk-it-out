@@ -26608,13 +26608,13 @@ function modHub(m,sub){
   var gl=gameList(m),won=0;gl.forEach(function(k){won+=wonOf(m,k)>0?1:0});
   var nE=EXP[m.id]?exList(m.id).length:0;
   w.appendChild(h("div",{class:"mh-tiles"},
-    h("button",{type:"button",class:"mh-t g",onclick:function(){go(m.id+"/5")}},h("span",{class:"mh-ti","aria-hidden":"true"},"🕹️"),h("b",null,"Games"),h("small",null,gl.length+" games"+(won?" · ★ "+won:""))),
-    nE?h("button",{type:"button",class:"mh-t e",onclick:function(){expr(m)}},h("span",{class:"mh-ti","aria-hidden":"true"},"💬"),h("b",null,"Expressions"),h("small",null,nE+" to learn")):null,
+    h("button",{type:"button",class:"mh-t g",onclick:function(){go("mod/"+m.id+"/games")}},h("span",{class:"mh-ti","aria-hidden":"true"},"🕹️"),h("b",null,"Games"),h("small",null,gl.length+" games"+(won?" · ★ "+won:""))),
+    nE?h("button",{type:"button",class:"mh-t e",onclick:function(){go("mod/"+m.id+"/expr")}},h("span",{class:"mh-ti","aria-hidden":"true"},"💬"),h("b",null,"Expressions"),h("small",null,nE+" to learn")):null,
     h("button",{type:"button",class:"mh-t f"+(passed(m)?" ok":""),onclick:function(){run(m,"cp")}},h("span",{class:"mh-ti","aria-hidden":"true"},"🎓"),h("b",null,"Final test"),h("small",null,pct!=null?Math.round(pct*100)+"%"+(passed(m)?" ✓ passed":" · try again"):"Pass with 70%"))));
   /* More practice (old activities) */
   var sA=S.stars[m.id]||{};
   w.appendChild(h("details",{class:"mh-more"},h("summary",null,"➕ More practice"),
-    h("div",{class:"mh-acts"},["quiz","build","match","speed","chat","write"].map(function(k){return h("button",{type:"button",class:"pillbtn",onclick:function(){run(m,k)}},t(k)+(sA[k]?" "+"★★★".slice(0,sA[k]):""))}))));
+    h("div",{class:"mh-acts"},/* LUISA-NAV item 11: the module quiz lives only in the lesson and in the mistakes / catch-up review */["build","match","speed","chat","write"].map(function(k){return h("button",{type:"button",class:"pillbtn",onclick:function(){run(m,k)}},t(k)+(sA[k]?" "+"★★★".slice(0,sA[k]):""))}))));
 }
 /* one grammar point on its own screen: the 4-slide deck (with PT × EN inside), or one compact rule card */
 function mhGram(m,ix){var G=GR[m.id],p=G&&G.pts[ix];if(!p){go("mod/"+m.id);return}
@@ -26794,7 +26794,7 @@ function vlSaveBtn(id){var b=h("button",{type:"button",class:"btn ghost vlsave"}
   b.addEventListener("click",function(){S.favP=S.favP||{};var K="verbs/"+id;if(S.favP[K])delete S.favP[K];else{S.favP[K]=Date.now();try{lmToast("⭐ Saved in your Library: Saved pages")}catch(e){}}save();paint()});paint();return b}
 function vlPage(m,cont){var a=app(),id=m.id,V=VLM[id],R=vlRows(id),lab=vlLab(id);if(!V){go("home");return}
   if(!cont)cur={k:"verbs",m:id};document.body.setAttribute("data-page","verbs");
-  function nav(){return cont?h("button",{type:"button",class:"btn vlgo",onclick:function(){cont()}},"Start the lesson →"):h("button",{type:"button",class:"btn ghost vlgo",onclick:function(){go("mod/"+id)}},"← "+m.t)}
+  function nav(){return cont?h("button",{type:"button",class:"btn vlgo",onclick:function(){cont()}},"Start the lesson →"):null/* LUISA-NAV: one Back (the top one) */}
   var g=h("div",{class:"vlg"}),cards=[];
   R.forEach(function(r){var c=h("button",{type:"button",class:"vlc","aria-pressed":"false","aria-label":r.b+": tap to reveal"},
       h("span",{class:"vli"},h("span",{class:"vlf"},h("b",{class:"vlb"},r.b),h("small",null,"tap")),
@@ -27273,6 +27273,56 @@ function navPrev(id){var m=mod(id),I=m&&typeof cuInfo==="function"?cuInfo(id):nu
     if(k!=="lesson"&&LS&&!LS.alone&&!LS.rdOnly&&document.body.classList.contains("lsn-on"))navLsClose();
   },true);
   setTimeout(function(){var k=navK()[0];if(["lesson","d1game","prev"].indexOf(k)>=0)route()},0);
+})();
+/* ---------- LUISA-NAV item 2 (+ 11, 20, 22–26): the module's own compact "🕹️ Games" screen (#mod/<id>/games) and no more doors to the old module page.
+   Top: the required game of the next lesson (LESSON_GAME); then the module's other games as rows (✓ played · 🆕 new) and a small link to the Arcade.
+   Students: #<id>/<part> (old page) → the hub, part 5 → the Games screen; Expressions has its address #mod/<id>/expr. Teacher: old page unchanged. ---------- */
+var NAVN=0;
+function navStu(){return navOn()&&typeof lmOn==="function"&&lmOn()&&!lmTeacher()}
+function mhPlayed(m,k){var key=m.id+":"+k;return !!((S.won&&S.won[key]!=null)||(S.best&&(S.best[key]!=null||S.best[key+":pts"]!=null))||((S.lv||{})[key]>1)||(S.gplayK||{})[key])}
+function mhGames(m){var a=app();cur=null;document.body.setAttribute("data-page","modhub");HUBM=m.id;window.FROMM="mod/"+m.id;
+  var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id],n=I2?(lsNextN(m.id)||lsCount(m.id)||1):1,mm=(I2&&typeof lsModN==="function"&&lsModN(m,n))||m,g=null,back="mod/"+m.id+"/games";
+  try{g=lgFor(mm)}catch(e){g=null}
+  function play(k,mode){if(mode){if(k==="tubes")S.tmode=mode;else if(k==="genius")S.gnmode=mode}S.gplayK=S.gplayK||{};S.gplayK[m.id+":"+k]=1;save();window.FROMA=back;GAMES[k](m)}
+  var w=h("div",{class:"mh mhg"});a.appendChild(w);
+  w.appendChild(h("div",{class:"mh-head"},h("span",{class:"mh-lv"},lvTag(m.lv),(mhNo(m)?"Module "+mhNo(m)+" · ":"")+m.t),h("h1",null,"🕹️ Games")));
+  if(g&&GAMES[g.k]){var pl=mhPlayed(m,g.k);
+    w.appendChild(h("section",{class:"mh-card mhg-top"},h("span",{class:"mhg-kick"},"⭐ "+(I2?"Lesson "+n+" game":"This module's game")+(pl?" · ✓ played":"")),
+      h("div",{class:"mhg-row"},h("span",{class:"mhg-ic","aria-hidden":"true"},GICONS[g.k]||"🎮"),h("span",{class:"mhg-tx"},h("b",null,t(g.k)),h("small",null,gD(m,g.k))),
+        h("button",{type:"button",class:"btn mhg-go",onclick:function(){play(g.k,g.mode)}},pl?"↻ Play":"▶ Play"))))}
+  var L=gameList(m).filter(function(k){return GAMES[k]&&(!g||k!==g.k)});
+  if(L.length){var box=h("section",{class:"mh-card mhg-list"},h("h2",null,"More games",h("small",null,L.length+" games")));
+    L.forEach(function(k){var pl=mhPlayed(m,k);box.appendChild(h("button",{type:"button",class:"mh-g mhg-it",onclick:function(){play(k)}},h("span",{class:"mhg-ic","aria-hidden":"true"},GICONS[k]||"🎮"),
+      h("span",{class:"mh-gt"},h("b",null,t(k)),h("small",null,gD(m,k))),h("span",{class:"mh-gk"+(pl?" ok":"")},pl?"✓ Played":"🆕 New")))});
+    w.appendChild(box)}
+  w.appendChild(h("p",{class:"mhg-arc"},h("button",{type:"button",class:"link",onclick:function(){go("arcade")}},"All games in the Arcade →")));
+  window.scrollTo(0,0)}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.textContent=".mhg-kick{font:800 13px var(--label);color:var(--muted);letter-spacing:.02em}.mhg-top{border-color:#ffd166}.mhg-row{display:flex;align-items:center;gap:10px}"+
+    ".mhg-ic{font-size:26px;line-height:1;flex:none}.mhg-tx{display:grid;gap:1px;flex:1;min-width:0}.mhg-tx b{font-size:17px}.mhg-tx small{color:var(--muted);font-size:13px;line-height:1.3}.mhg-go{flex:none;min-width:96px}"+
+    ".mhg-list{border-color:#b07cff}.mhg-it .mhg-ic{font-size:22px}.mhg-it small{-webkit-line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.mhg-arc{margin:0;text-align:right}.mhg-arc .link{font-size:15px;min-height:40px}"+
+    "@media(max-width:480px){.mhg-row{flex-wrap:wrap}.mhg-go{width:100%}}";document.head.appendChild(st)}catch(e){}
+  window.addEventListener("hashchange",function(){NAVN++});
+  /* hub sub-pages: games · expressions */
+  var mh=modHub;modHub=function(m,sub){if(sub==="games"){mhGames(m);return}if(sub==="expr"){HUBM=m.id;window.FROMM="mod/"+m.id;expr(m);return}return mh.apply(this,arguments)};
+  /* the old module page: students go to the new equivalent */
+  var mp=modulePage;modulePage=function(m,part){if(m&&part&&navStu()){if(+part===5||part==="5"){go("mod/"+m.id+"/games");return}HUBM=m.id;try{history.replaceState(null,"","#mod/"+m.id)}catch(e){}return modHub(m)}return mp.apply(this,arguments)};
+  /* expressions: one way back (the top Back), the address #mod/<id>/expr */
+  var ex=expr;expr=function(m){var r=ex.apply(this,arguments);try{if(navStu()){var a=document.getElementById("app"),p=a.querySelector(":scope > p:first-child");if(p&&p.querySelector(".link"))p.remove();
+      var re=a.querySelector(":scope > .rowend:last-child");if(re)re.remove();if(location.hash.replace("#","")!=="mod/"+m.id+"/expr")try{history.pushState(null,"","#mod/"+m.id+"/expr")}catch(e){}}}catch(e){console.error(e)}return r};
+  /* game Back button: says where it goes */
+  var ar=arcade;arcade=function(m,k){var ui=ar.apply(this,arguments);try{var gb=document.querySelector("#app .gback"),F=window.FROMA||"";if(gb&&!(LG&&m&&m.id===LG.id)){
+      if(/^arcade/.test(F))gb.textContent="← Back to Arcade";else if(/\/games$/.test(F))gb.textContent="← Games";else if(F==="d1done")gb.textContent="← Back";else if(!F&&navStu())gb.textContent="← Module"}}catch(e){}return ui};
+  /* "Open the guide" → the grammar slides of that point */
+  var tg=qwTgt;qwTgt=function(key){var T=tg.apply(this,arguments);try{var p=String(key).split(":");if(T&&!T.fut&&!T.qw&&p[0]==="g"&&navStu()){var m=mod(p[1]),G=m&&GR[m.id];
+      if(G&&G.pts&&G.pts.length){var ix=(typeof CU!=="undefined"&&CU[m.id])?CU[m.id][1]:0;if(!G.pts[ix])ix=0;T.btn="Open the slides ▸";T.go=function(){go("mod/"+m.id+"/g"+ix)}}}}catch(e){}return T};
+  /* Back: where the student came from (not on the hub itself, not inside games/activities) */
+  var gb=goBack;goBack=function(){var kp=navK(),k=kp[0];
+    if(navStu()&&NAVN>0&&!(cur&&cur.m&&cur.k)&&["library","port","arcade","avatars","words","village","mistakes","qw","myex","mission","achievements","homework","verbs","goals","menu","voice"].indexOf(k)>=0){history.back();return}
+    return gb.apply(this,arguments)};
+  /* "← All modules" at the top of a page: the top Back already does it */
+  var rt=route;route=function(){var r=rt.apply(this,arguments);try{if(navStu()){var a=document.getElementById("app"),p=a&&a.querySelector(":scope > p:first-child"),l=p&&p.querySelector(".link");
+      if(l&&p.children.length===1&&(l.textContent==="← "+t("all")||/^← (All modules|Todos os módulos)$/.test(l.textContent)))p.remove()}}catch(e){}return r};
 })();
 /* NAV-END */
 
