@@ -27387,6 +27387,9 @@ function navArcCount(){try{var cl=lmCurLv();return GLIST.filter(function(k){var 
    S.dp = {d: day(), K, it:[keys], done:{key:1}, scr} = today's plan (fixed when it is first built that day). obDayN().fin = the plan is done.
    Item 9: on Day 1, a goal extra lesson (X) of the student's level comes first (S.d1.x); the main path follows. ---------- */
 var DP_IT={text:["📖","Read more"],piece:["📘","A few lesson screens"],core:["💬","The situation + the conversation"],gram:["📐","Grammar slides"],games:["🕹️","The lesson's game"],wu:["🔥","Warm-up"],mx:["✨","My expressions round"],d1:["🌱","Mini lesson: the situation + the first lines"],mod:["🎓","Practise and final test"]};
+/* LUISA-HUB4: does the student's goal have a goal variant (GOALV) of module m? (goal id, or its track tag in OBG) */
+function dpGoalV(m){try{if(typeof GOALV==="undefined"||!m||!S.ob||!S.ob.goal)return false;var g=S.ob.goal,V=GOALV[g];
+  if(!V){var r=(typeof OBG!=="undefined"?OBG:[]).filter(function(x){return x[0]===g})[0];V=r&&GOALV[r[5]]}return !!(V&&V[(m.base||m).id])}catch(e){return false}}
 function dpOn(){return navOn()&&typeof lmOn==="function"&&lmOn()&&!(typeof lmTch==="function"&&lmTch())}
 function dpMins(){return +((S.ob||{}).mins)||15}
 function dpCtx(){var m=obNext();if(!m)return null;var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id],n=I2?lsNextN(m.id):0,SH=n?lsShInfo(m,n):null;return {m:m,n:n,SH:SH}}
@@ -27459,6 +27462,9 @@ function dpStartLabel(){var nx=dpFirst(),G=dpGet();if(!nx)return "";var st=false
       else{if(hint)hint.remove();c.appendChild(dpList());c.appendChild(h("button",{type:"button",class:"btn obgo",onclick:function(){dpGo(dpFirst())}},dpStartLabel()))}}catch(e){console.error(e)}return r};
   /* item 9: Day 1 starts with an extra lesson of the student's goal (if there is one at the level) */
   var on=obNext;obNext=function(){var m=on.apply(this,arguments);try{if(!S.ob||!m||window.NINTH||window.ONLY_GAMES)return m;var D=S.d1;
+      /* LUISA-HUB4 (02/12): the goal has a themed version of this core module (GOALV[goal][id]) → Day 1 and the day plan use the core lesson
+         in that version; the "goal extra first" rule below only applies when there is no variant. A goal extra picked before is dropped. */
+      if(dpGoalV(m)){if(D&&D.x){var ox=D.x;delete D.x;if(S.dp&&String(S.dp.K||"").split("#")[0]===ox)S.dp=null;save()}return m}
       if(D&&D.x){var x=mod(D.x);if(x&&!D.done&&!obDone(x))return x;return m}
       if(typeof d1On!=="function"||!d1On()||(D&&(D.gm||D.mini)))return m;var g=obGoal(),tag=g&&g[5];if(!tag||tag==="talk"||tag==="exam")return m;
       var lv=S.ob.start||"A1",P=obPath(),c=P.filter(function(z){return X.indexOf(z)>=0&&z.lv===lv&&goalsOf(z).indexOf(tag)>=0&&typeof INPUT2!=="undefined"&&INPUT2[z.id]&&!obDone(z)&&!(typeof lmFun==="function"&&lmFun(z))})[0];
@@ -29024,25 +29030,7 @@ try{var st=document.createElement("style");st.id="hub3css";st.textContent=
 ".mh3-s.sel:not(.cur) .mh3-pill{box-shadow:0 0 0 3px rgba(255,209,102,.5)}"+
 ".mh3-cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;font:600 12px/1.25 var(--label,inherit)!important;color:var(--muted);white-space:normal!important}.mh3-s.lock .mh3-cap{opacity:.7}.mh3-s.cur .mh3-cap{color:#ffd166!important}"+
 "@media(max-width:400px){.mh3-pill{font-size:12.5px;min-height:38px;padding:3px 2px}.mh3-cap{font-size:11.5px!important}}"+
-/* B · mini-map */
-".mh3-mapw{display:grid;gap:8px}.mh3-map{position:relative;width:100%;aspect-ratio:16/8.5;border:4px solid #2a1a0c;border-radius:16px;overflow:hidden;background:linear-gradient(#8fd3ff 0,#bfe8ff 14%,#5cc46a 14.5%,#4fb85e 100%);background-color:#4fb85e;box-shadow:0 6px 0 rgba(0,0,0,.35)}"+
-".mh3-deco{z-index:1}.mh3-map::before{content:'';position:absolute;inset:14.5% 0 0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 14px),radial-gradient(circle at 20% 90%,rgba(255,255,255,.12) 0 8%,transparent 9%),radial-gradient(circle at 60% 15%,rgba(0,0,0,.08) 0 10%,transparent 11%)}"+
-".mh3-road{position:absolute;inset:0;width:100%;height:100%}.mh3-road line{stroke-linecap:round}.mh3-road .r0{stroke:#2a1a0c;stroke-width:16}.mh3-road .r1{stroke:#e9c98b;stroke-width:10}.mh3-road .r1.on{stroke:#ffd23f}.mh3-road .r2{stroke:#e9c98b;stroke-width:6;stroke-dasharray:2 8;opacity:.9}"+
-".mh3-stop{position:absolute;width:0;height:0;z-index:2}.mh3-stop .mes-pad{position:absolute;left:-26px;top:-4px;pointer-events:none}"+
-".mh3-n{position:absolute;left:-23px;top:-25px;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border:4px solid #1a1030;background:#fff7e0;color:#1a1030;font:900 20px ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.45)}"+
-".mh3-n.done{background:#2fbf4a}.mh3-n.cur{background:#ffd23f;animation:lmGlow 1.6s ease-in-out infinite}.mh3-n.lock{background:#c9c4b8;font-size:17px}.mh3-n.sel{outline:4px dashed #fff8e1;outline-offset:3px}"+
-".mh3-lab{position:absolute;top:28px;left:0;transform:translateX(-50%);width:max-content;max-width:118px;text-align:center;padding:2px 7px;border-radius:10px;border:2px solid #2a1a0c;background:#fff8e1;color:#2a1a0c;font:700 12px/1.15 var(--body,system-ui);pointer-events:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}"+
-".mh3-lab.now{background:#ffd23f}.mh3-stop.lock .mh3-lab{background:#e4e0d4;color:#4a4036}"+
-".mh3-you{position:absolute;left:0;top:-48px;transform:translateX(-50%);padding:0 6px;border:2px solid #2a1a0c;background:#ffd23f;color:#2a1a0c;font:900 11px/16px ui-monospace,monospace}"+
-".mh3-arc{position:absolute;left:86%;top:58%;transform:translate(-50%,-62%);display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;cursor:pointer;z-index:3}.mh3-arci{width:46px;height:56px;display:block}.mh3-arci svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}"+
-".mh3-arcl{padding:2px 7px;border-radius:10px;border:2px solid #2a1a0c;background:#ffd23f;color:#2a1a0c;font:800 12px/1.15 var(--body,system-ui);width:max-content;max-width:110px;text-align:center}.mh3-arc:hover .mh3-arcl,.mh3-arc:focus-visible .mh3-arcl{background:#fff}"+
-".mh3-dm{padding:8px 12px;border-radius:14px;border:2px solid var(--line,#3b3f8f);background:var(--surface,#1f2456)}"+
-"@media(max-width:600px){.mh3-map{aspect-ratio:10/9}.mh3-n{width:40px;height:40px;left:-20px;top:-22px;font-size:17px;border-width:3px}.mh3-lab{max-width:92px;font-size:11px;top:24px;-webkit-line-clamp:3}.mh3-stop .mes-pad{transform:scale(.8);transform-origin:26px 0}.mh3-arci{width:38px;height:46px}.mh3-arcl{font-size:11px;max-width:80px}.mh3-you{top:-42px}}"+
 /* the Arcade pin (LUISA-FB0212) sat on top of module 1 on the phone map: it moves to the beach, between the stops */".lm .lm-pin.fbarc{left:62%!important;top:80%!important}@media(max-width:699px){.lm .lm-pin.fbarc{left:44%!important;top:84%!important}}"+
-/* the door */
-".mh3-door{position:fixed;inset:0;z-index:9999;display:flex;perspective:1200px;pointer-events:none}.mh3-door i{flex:1;background:#7a4a22;border:6px solid #2a1a0c;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 4px,transparent 4px 38px);transition:transform .6s cubic-bezier(.5,0,.3,1)}"+
-".mh3-door i.l{transform-origin:left center;border-right-width:3px}.mh3-door i.r{transform-origin:right center;border-left-width:3px}.mh3-door i.l::after,.mh3-door i.r::after{content:'';position:absolute}"+
-".mh3-door.open i.l{transform:rotateY(-100deg)}.mh3-door.open i.r{transform:rotateY(100deg)}"+
 "@media(min-width:700px){.mh.mh3{max-width:760px}.mh3-pill{font-size:15px}}"+
 
 /* header: coin + number on one centre line */
@@ -29067,9 +29055,7 @@ function h3Gram(m,n){var G=GR[m.id],out=[];try{var mm=m;if(n>1){var D=INPUT2[m.i
   if(!out.length&&n===1&&G&&G.pts&&G.pts[0])out.push(G.pts[0].t);return out}
 function h3Open(m,n,N){window.scrollTo(0,0);if(N>1||typeof INPUT2!=="undefined"&&INPUT2[m.id])lessonN(m,n);else lesson(m)}
 
-/* version: A = path strip with captions (default) · B = the module's mini-map (?hub=b or window.HUBV="B") */
-function h3Ver(){try{var q=(location.search||"").match(/[?&]hub=([ab])\b/i);if(q)return q[1].toUpperCase()}catch(e){}return String(window.HUBV||"A").toUpperCase()==="B"?"B":"A"}
-window.h3Ver=h3Ver;
+/* LUISA-HUB4: the path strip (A) is the hub; the old B (mini-map as the hub, ?hub=b) is gone: the mini-map is its own screen, #mod/<id>/map (below) */
 var H3_ARC='<svg viewBox="0 0 20 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="22" width="16" height="2" fill="#3b2410"/><rect x="3" y="2" width="14" height="20" fill="#6c3fc4"/><rect x="2" y="0" width="16" height="4" fill="#ff5c8a"/><rect x="4" y="1" width="12" height="2" fill="#ffd23f"/><rect x="5" y="5" width="10" height="7" fill="#12152e"/><rect x="6" y="6" width="8" height="5" fill="#3ccf9f"/><rect x="8" y="7" width="2" height="2" fill="#ffd23f"/><rect x="11" y="8" width="2" height="1" fill="#fff"/><rect x="3" y="13" width="14" height="3" fill="#4b2a8f"/><rect x="6" y="13" width="1" height="2" fill="#2a1a0c"/><rect x="5" y="12" width="3" height="1" fill="#ff5c8a"/><rect x="11" y="14" width="2" height="1" fill="#ffd23f"/><rect x="14" y="14" width="1" height="1" fill="#4cc9f0"/><rect x="5" y="17" width="10" height="3" fill="#4b2a8f"/><rect x="7" y="18" width="6" height="1" fill="#2a1a0c"/></svg>';
 
 /* the module's steps: lessons + final test, with their state */
@@ -29109,29 +29095,6 @@ function h3Strip(m,items,hasPlan){var N=items.N,box=h("section",{class:"mh3-path
     b._x=x;b.addEventListener("click",function(){pick(x)});strip.appendChild(b)});
   pick(items.cur);return box}
 
-/* B · the module's mini-map, Meseland style: stops 1 → 2 → 3 → 🏁, the Arcade as an annex building */
-function h3Map(m,items,hasPlan){var N=items.N,K=items.length,box=h("section",{class:"mh3-mapw","aria-label":"Map of this module"}),map=h("div",{class:"mh3-map"}),det=h("p",{class:"mh3-d mh3-dm",role:"status"});
-  box.appendChild(h("p",{class:"mh3-pl"},"🗺️ Your way through this module"));box.appendChild(map);box.appendChild(det);
-  var P=items.map(function(x,k){var t=K===1?.5:k/(K-1);return {x:14+t*54,y:k%2?30:62}});
-  var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("class","mh3-road");sv.setAttribute("viewBox","0 0 100 100");sv.setAttribute("preserveAspectRatio","none");sv.setAttribute("aria-hidden","true");
-  function seg(a,b,c){var l=document.createElementNS(NS,"line");l.setAttribute("x1",a.x);l.setAttribute("y1",a.y);l.setAttribute("x2",b.x);l.setAttribute("y2",b.y);l.setAttribute("class",c);l.setAttribute("vector-effect","non-scaling-stroke");sv.appendChild(l)}
-  for(var i=0;i<K-1;i++)seg(P[i],P[i+1],"r0");for(var j=0;j<K-1;j++)seg(P[j],P[j+1],items[j].st==="done"?"r1 on":"r1");
-  /* the Arcade annex: its own little path from the road */
-  seg(P[K-1],{x:86,y:58},"r2");map.appendChild(sv);
-  /* a few Meseland sprites so it looks like a corner of the island */
-  try{[["bush",5,22],["flowers",40,88],["rocks",88,88],["bush",57,18],["flowers",92,24],["bush",26,90]].forEach(function(d){map.appendChild(mesEl(MESSPR[d[0]],"left:"+d[1]+"%;top:"+d[2]+"%;transform:translate(-50%,-50%)","mh3-deco"))})}catch(e){}
-  function pick(x){h3Detail(m,items,x,det,hasPlan);[].forEach.call(map.querySelectorAll(".mh3-n"),function(b){var on=b._x===x;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on?"true":"false")})}
-  items.forEach(function(x,k){var c=h3Cls(x),p=P[k],g=h("div",{class:"mh3-stop "+c,style:"left:"+p.x+"%;top:"+p.y+"%"});
-    var lab=x.fin?"🏁 Final test":(N>1?x.n+" · ":"")+(x.t||h3Name(x,N));
-    var b=h("button",{type:"button",class:"mh3-n "+c,"aria-label":lab+(c==="done"?" (done)":c==="cur"?" (now)":c==="lock"?" (locked)":"")});
-    if(c==="done")b.textContent="✓";else if(c==="lock")b.textContent=x.fin?"🏁":"🔒";else b.textContent=x.fin?"🏁":String(x.n);
-    b._x=x;b.addEventListener("click",function(){pick(x)});g.appendChild(b);
-    if(x===items.cur&&c==="cur")g.appendChild(h("span",{class:"mh3-you","aria-hidden":"true"},"YOU"));
-    g.appendChild(h("span",{class:"mh3-lab"+(c==="cur"?" now":"")},lab+(x.fin&&x.st==="locked"?" · after "+(N>1?"Lesson "+N:"the lesson"):"")));map.appendChild(g)});
-  var ab=h("button",{type:"button",class:"mh3-arc","aria-label":"Arcade: just came to play? The games of this module"},h("span",{class:"mh3-arci"}),h("span",{class:"mh3-arcl"},"🕹️ Just came to play?"));
-  ab.firstChild.innerHTML=H3_ARC;ab.addEventListener("click",function(){go("mod/"+m.id+"/games")});map.appendChild(ab);
-  pick(items.cur);return box}
-
 /* More ▾ : Expressions · More practice */
 function h3More(m){var nE=typeof EXP!=="undefined"&&EXP[m.id]&&typeof exList==="function"?exList(m.id).length:0,sA=(S.stars||{})[m.id]||{};
   var acts=h("div",{class:"mh3-acts",hidden:""},["build","match","speed","chat","write"].map(function(k){return h("button",{type:"button",class:"pillbtn",onclick:function(){run(m,k)}},t(k)+(sA[k]?" "+"★★★".slice(0,sA[k]):""))}));
@@ -29139,20 +29102,106 @@ function h3More(m){var nE=typeof EXP!=="undefined"&&EXP[m.id]&&typeof exList==="
   return h("details",{class:"mh3-more"},h("summary",null,"More ",h("span",{class:"ar","aria-hidden":"true"},"▾")),
     h("div",{class:"mh3-mb"},nE?h("button",{type:"button",class:"pillbtn",onclick:function(){go("mod/"+m.id+"/expr")}},"💬 Expressions"):null,mp,acts))}
 
-function h3Build(m,w){var items=h3Items(m),hasPlan=!!w.querySelector(".fbtd");
-  if(h3Ver()==="B")return [h3Map(m,items,hasPlan),h3More(m)];
-  var play=h("div",{class:"mh3-play"},h("span",null,"Just came to play?"),h("button",{type:"button",class:"btn ghost",onclick:function(){go("mod/"+m.id+"/games")}},"🎮 Arcade"));
-  return [h3Strip(m,items,hasPlan),play,h3More(m)]}
+function h3Build(m,w){var items=h3Items(m),hasPlan=!!w.querySelector(".fbtd");return [h3Strip(m,items,hasPlan),h4Play(m),h3More(m)]}
 
-/* B · on Meseland, a tap on the chosen module opens a door into its mini-map */
-function h3Door(fn){var reduce=false;try{reduce=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(reduce){fn();return}
-  var d=h("div",{class:"mh3-door","aria-hidden":"true"},h("i",{class:"l"}),h("i",{class:"r"}));document.body.appendChild(d);
-  setTimeout(function(){fn();window.scrollTo(0,0);d.classList.add("open")},260);setTimeout(function(){d.remove()},1000)}
-document.addEventListener("click",function(e){try{if(h3Ver()!=="B")return;var b=e.target.closest&&e.target.closest(".mes-node.mes-sq");if(!b||!b.classList.contains("sel")||b.classList.contains("locked"))return;
-  var lab=b.getAttribute("aria-label")||"",k=+b.getAttribute("data-k"),mm=(typeof M!=="undefined"?M:[]).concat(typeof X!=="undefined"?X:[]).filter(function(m){return lab.indexOf((k+1)+". "+m.t)===0})[0];if(!mm)return;
-  e.preventDefault();e.stopPropagation();h3Door(function(){go("mod/"+mm.id)})}catch(er){console.error(er)}},true);
+/* ---------- LUISA-HUB4 (02/12, Luisa chose A): the hub keeps the path strip (A). Under it, "Just came to play?" is a compact card with 3 games
+   of this module (never played first) + "🎮 Arcade →". In the hub's top row, on the right, a small Meseland "Map" button opens the module's
+   mini-map as its own screen (#mod/<id>/map; Back → the hub): stops 1 → 2 → 3 → 🏁 on a road, labels beside (phone) or under (laptop) each stop,
+   never on top of each other; the Arcade annex sits apart, behind a hedge, with its "Just came to play?" sign. ---------- */
+try{var st4=document.createElement("style");st4.id="hub4css";st4.textContent=
+/* the Arcade card */
+".h4play{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;margin:0;padding:8px 10px 8px 12px;border-radius:16px;border:2px solid #b07cff;border-bottom-width:5px;background:var(--surface,#1f2456)}"+
+".h4play-h{display:grid;gap:1px;min-width:0}.h4play-h b{font:800 16px/1.2 var(--label,var(--body,system-ui))}.h4play-h small{font:600 12.5px/1.2 var(--label,inherit);color:var(--muted)}"+
+".h4play-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}"+
+".h4g{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;padding:4px 8px;border-radius:12px;border:2px solid var(--line,#3b3f8f);background:transparent;color:inherit;cursor:pointer;text-align:left;font:700 13.5px/1.15 var(--label,var(--body,system-ui))}"+
+".h4g:hover{border-color:#b07cff}.h4g:focus-visible{outline:3px solid #ffd166;outline-offset:2px}.h4g .ic{font-size:20px;line-height:1;flex:none}"+
+".h4g .tx{display:grid;gap:1px;min-width:0}.h4g .tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.h4g .tx i{font:800 10.5px/1.2 var(--label,inherit);font-style:normal;color:var(--muted)}.h4g .tx i.nw{color:#3ccf9f}"+
+".h4play-go{min-height:44px;padding:6px 14px;font-size:15.5px;flex:none;white-space:nowrap}"+
+"@media(max-width:640px){.h4play{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px}.h4play-g{grid-column:1/-1;grid-row:2}"+
+".h4g{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:5px 4px;font-size:12.5px}.h4g .tx{justify-items:center}}"+
+/* the Map button (top row, right) */
+".navrow:has(.h4mapbtn){align-items:center}.h4mapbtn{margin-left:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:50px;min-height:48px;padding:3px 8px 2px;border-radius:12px;border:3px solid #2a1a0c;border-bottom-width:5px;background:#fff8e1;color:#2a1a0c;cursor:pointer;flex:none}"+
+".h4mapbtn svg{width:24px;height:24px;display:block}.h4mapbtn small{font:800 11px/1 var(--label,system-ui);letter-spacing:.02em}.h4mapbtn:hover{background:#ffd23f}.h4mapbtn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}"+
+/* the mini-map screen */
+".h4mp .mh-head h1{margin:0}.h4map{position:relative;width:100%;border:4px solid #2a1a0c;border-radius:16px;overflow:hidden;background:linear-gradient(#8fd3ff 0,#bfe8ff 30px,#5cc46a 31px,#4fb85e 100%);box-shadow:0 6px 0 rgba(0,0,0,.35)}"+
+".h4map::before{content:'';position:absolute;inset:31px 0 0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 14px);pointer-events:none}"+
+".h4road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.h4road polyline,.h4road line{fill:none;stroke-linecap:round;stroke-linejoin:round}"+
+".h4road .r0{stroke:#2a1a0c;stroke-width:16}.h4road .r1{stroke:#e9c98b;stroke-width:10}.h4road .r1.on{stroke:#ffd23f}.h4road .r2{stroke:#e9c98b;stroke-width:6;stroke-dasharray:2 9}"+
+".h4road .hedge{stroke:#2e7d3a;stroke-width:10;stroke-dasharray:14 5}"+
+".h4n{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;padding:0;display:flex;align-items:center;justify-content:center;border:4px solid #1a1030;background:#fff7e0;color:#1a1030;font:900 20px ui-monospace,monospace;cursor:pointer;z-index:2;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.45)}"+
+".h4n.done{background:#2fbf4a;color:#06261b}.h4n.cur{background:#ffd23f}.h4n.lock{background:#c9c4b8;font-size:17px}.h4n.sel{outline:4px dashed #fff8e1;outline-offset:3px}.h4n:focus-visible{outline:4px solid #ffd166;outline-offset:3px}"+
+"@media(prefers-reduced-motion:no-preference){.h4n.cur{animation:lmGlow 1.6s ease-in-out infinite}}"+
+".h4lab{position:absolute;z-index:2;display:grid;gap:1px;padding:4px 9px;border-radius:10px;border:2px solid #2a1a0c;background:#fff8e1;color:#2a1a0c;text-align:left;cursor:pointer;font:600 12.5px/1.2 var(--body,system-ui);box-shadow:0 3px 0 rgba(0,0,0,.25)}"+
+".h4lab b{font:800 14px/1.15 var(--label,var(--body,system-ui))}.h4lab span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.h4lab em{font-style:normal;font-weight:800;font-size:11.5px}"+
+".h4lab.cur{background:#ffd23f}.h4lab.lock{background:#e4e0d4;color:#4a4036}.h4lab.done em{color:#1d7a33}.h4lab.sel{outline:3px dashed #2a1a0c;outline-offset:1px}"+
+".h4arc{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;color:#2a1a0c}.h4arc:focus-visible{outline:3px solid #ffd166;outline-offset:4px}"+
+".h4arci{width:44px;height:54px;flex:none;display:block}.h4arci svg{width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}"+
+".h4sign{display:grid;gap:1px;padding:5px 10px;border-radius:10px;border:3px solid #2a1a0c;border-bottom-width:5px;background:#ffd23f;text-align:left;font:600 12.5px/1.2 var(--body,system-ui)}.h4sign b{font:800 14.5px/1.15 var(--label,var(--body,system-ui))}"+
+".h4arc:hover .h4sign{background:#fff8e1}"+
+".h4map.hz .h4arc{flex-direction:column;gap:4px;transform:translate(-50%,-30px)}.h4map.hz .h4sign{text-align:center;justify-items:center;width:150px;box-sizing:border-box}"+
+".h4mp .mh3-d{padding:8px 12px;border-radius:14px;border:2px solid var(--line,#3b3f8f);background:var(--surface,#1f2456)}"+
+"@media(min-width:700px){.h4mp{max-width:760px}}"+
+/* light mode: no yellow text on white */
+":root[data-theme=\"light\"] .mh3-d b,:root[data-theme=\"light\"] .mh3-s.cur .mh3-cap{color:#8a5a00!important}:root[data-theme=\"light\"] .h4g .tx i.nw{color:#1d7a33}";
+document.head.appendChild(st4)}catch(e){}
 
-if(typeof modHub==="function"){var mh3=modHub;modHub=function(m,sub){var r=mh3.apply(this,arguments);try{if(sub)return r;var w=document.querySelector("#app .mh");if(!w||w.classList.contains("mh3"))return r;
+/* 3 games of this module for the hub card: the next lesson's game, the lessons' games, then the module's other games; never played first */
+function h4Games(m){var L=[];function add(k,mode){if(k&&GAMES[k]&&!L.some(function(y){return y.k===k}))L.push({k:k,mode:mode||null})}
+  try{var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id],n=I2?(lsNextN(m.id)||lsCount(m.id)||1):1,mm=(I2&&typeof lsModN==="function"&&lsModN(m,n))||m,g=typeof lgFor==="function"?lgFor(mm):null;if(g)add(g.k,g.mode)}catch(e){}
+  try{(typeof LESSON_GAME!=="undefined"&&LESSON_GAME[m.id]||[]).forEach(function(x){var p=String(x).split(":");add(p[0],p[1])})}catch(e){}
+  try{gameList(m).forEach(function(k){if(typeof hasGame!=="function"||hasGame(m,k))add(k)})}catch(e){}
+  var pl=function(x){return typeof mhPlayed==="function"&&mhPlayed(m,x.k)};
+  return L.filter(function(x){return !pl(x)}).concat(L.filter(pl)).slice(0,3).map(function(x){x.pl=pl(x);return x})}
+function h4PlayGame(m,x){if(x.mode){if(x.k==="tubes")S.tmode=x.mode;else if(x.k==="genius")S.gnmode=x.mode}S.gplayK=S.gplayK||{};S.gplayK[m.id+":"+x.k]=1;save();window.FROMA="mod/"+m.id;GAMES[x.k](m)}
+function h4Play(m){var G=h4Games(m),box=h("section",{class:"h4play","aria-label":"Just came to play? Games of this module"});
+  box.appendChild(h("div",{class:"h4play-h"},h("b",null,"🎮 Just came to play?"),h("small",null,"Games for this module")));
+  if(G.length)box.appendChild(h("div",{class:"h4play-g"},G.map(function(x){return h("button",{type:"button",class:"h4g","aria-label":"Play "+t(x.k)+(x.pl?" (played)":" (new)"),onclick:function(){h4PlayGame(m,x)}},
+    h("span",{class:"ic","aria-hidden":"true"},GICONS[x.k]||"🎮"),h("span",{class:"tx"},h("b",null,t(x.k)),h("i",{class:x.pl?"":"nw","aria-hidden":"true"},x.pl?"✓ played":"new")))})));
+  box.appendChild(h("button",{type:"button",class:"btn ghost h4play-go",onclick:function(){go("mod/"+m.id+"/games")}},"🎮 Arcade →"));
+  return box}
+
+/* the Map button, top row right */
+var H4_ISL='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect width="12" height="12" fill="#4cc9f0"/><rect x="0" y="9" width="12" height="3" fill="#2f9fd0"/><rect x="2" y="7" width="8" height="3" fill="#f4d58d"/><rect x="3" y="6" width="6" height="2" fill="#3ccf9f"/><rect x="4" y="5" width="3" height="1" fill="#2fbf4a"/><rect x="7" y="2" width="1" height="5" fill="#6b3f1d"/><rect x="8" y="2" width="2" height="2" fill="#ff5c8a"/><rect x="1" y="1" width="2" height="1" fill="#fff"/></svg>';
+function h4MapBtn(m){try{var nav=document.getElementById("navrow");if(!nav||nav.querySelector(".h4mapbtn"))return;
+  var b=h("button",{type:"button",class:"h4mapbtn","aria-label":"Map of this module",title:"Map of this module",onclick:function(){go("mod/"+m.id+"/map")}},h("span",{"aria-hidden":"true"}),h("small",null,"Map"));
+  b.firstChild.innerHTML=H4_ISL;nav.appendChild(b)}catch(e){}}
+
+/* the mini-map: phone = road down the left, labels on the right; laptop = road left to right, labels under the stops. Arcade annex behind a hedge. */
+function h4Narrow(){try{return matchMedia("(max-width:600px)").matches}catch(e){return false}}
+function h4Map(m,items,det,hasPlan){var N=items.N,K=items.length,nar=h4Narrow(),map=h("div",{class:"h4map "+(nar?"vt":"hz"),role:"group","aria-label":"Map of this module"}),P=[],H,AR,HED;
+  if(nar){var y0=72,dy=96;items.forEach(function(x,k){P.push({x:k%2?28:13,y:y0+k*dy})});var yl=P[K-1].y;HED=yl+60;AR={x:15,y:HED+62};H=HED+118}
+  else{H=320;items.forEach(function(x,k){P.push({x:K===1?30:12+k*(50/(K-1)),y:k%2?96:176})});HED=74;AR={x:88,y:150}}
+  map.style.height=H+"px";
+  var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("class","h4road");sv.setAttribute("viewBox","0 0 100 "+H);sv.setAttribute("preserveAspectRatio","none");sv.setAttribute("aria-hidden","true");
+  function ln(a,b,c){var l=document.createElementNS(NS,"line");l.setAttribute("x1",a.x);l.setAttribute("y1",a.y);l.setAttribute("x2",b.x);l.setAttribute("y2",b.y);l.setAttribute("class",c);l.setAttribute("vector-effect","non-scaling-stroke");sv.appendChild(l)}
+  /* the hedge between the path and the Arcade annex, with a gap for the little path */
+  if(nar){ln({x:0,y:HED},{x:5,y:HED},"hedge");ln({x:25,y:HED},{x:100,y:HED},"hedge")}else{ln({x:76,y:40},{x:76,y:122},"hedge");ln({x:76,y:178},{x:76,y:H},"hedge")}
+  /* side path to the Arcade (dotted) */
+  var L=P[K-1];if(nar)ln(L,{x:AR.x,y:AR.y-20},"r2");else{ln(L,{x:76,y:150},"r2");ln({x:76,y:150},{x:AR.x,y:AR.y},"r2")}
+  for(var i=0;i<K-1;i++)ln(P[i],P[i+1],"r0");for(var j=0;j<K-1;j++)ln(P[j],P[j+1],items[j].st==="done"?"r1 on":"r1");
+  map.appendChild(sv);
+  try{(nar?[["flowers",92,H-22],["bush",70,HED+26],["flowers",8,HED+30]]:[["flowers",3,H-24],["bush",68,H-26],["flowers",96,H-24],["bush",42,52]]).forEach(function(d){map.appendChild(mesEl(MESSPR[d[0]],"left:"+d[1]+"%;top:"+d[2]+"px;transform:translate(-50%,-50%)","mh3-deco"))})}catch(e){}
+  var bt=[];function pick(x){h3Detail(m,items,x,det,hasPlan);bt.forEach(function(b){var on=b._x===x;b.classList.toggle("sel",on);if(b.classList.contains("h4n"))b.setAttribute("aria-pressed",on?"true":"false")})}
+  items.forEach(function(x,k){var c=h3Cls(x),p=P[k],nm=x.fin?"🏁 Final test":h3Name(x,N),cap=x.fin?(x.st==="locked"?"after "+(N>1?"Lesson "+N:"the lesson"):x.st==="done"?"passed":"pass with 70%"):(x.st==="soon"?"opens tomorrow":x.t||""),
+      tag=c==="done"?"✓ done":c==="cur"?"▶ you are here":c==="lock"?"🔒 locked":"";
+    var b=h("button",{type:"button",class:"h4n "+c,style:"left:"+p.x+"%;top:"+p.y+"px","aria-label":nm.replace("🏁 ","")+(cap?": "+cap:"")+(tag?" ("+tag.replace(/^[^a-z]+/,"")+")":"")});
+    b.textContent=c==="done"?"✓":c==="lock"?(x.fin?"🏁":"🔒"):x.fin?"🏁":String(N>1?x.n:1);
+    var lb=h("button",{type:"button",class:"h4lab "+c,tabindex:"-1","aria-hidden":"true"},h("b",null,nm),cap?h("span",null,cap):null,tag?h("em",null,tag):null);
+    if(nar)lb.setAttribute("style","left:39%;right:3%;top:"+p.y+"px;transform:translateY(-50%)");
+    else lb.setAttribute("style","left:"+p.x+"%;top:"+(p.y+30)+"px;transform:translateX(-50%);width:max-content;max-width:"+Math.min(150,Math.round(7.2*(K>1?50/(K-1):60)))+"px;text-align:center;justify-items:center");
+    b._x=x;lb._x=x;[b,lb].forEach(function(e){e.addEventListener("click",function(){pick(x)});bt.push(e)});map.appendChild(b);map.appendChild(lb)});
+  var ab=h("button",{type:"button",class:"h4arc",style:"left:"+AR.x+"%;top:"+AR.y+"px;"+(nar?"transform:translate(-22px,-50%)":""),"aria-label":"Arcade: just came to play? The games of this module"},h("span",{class:"h4arci","aria-hidden":"true"}),
+    h("span",{class:"h4sign"},h("b",null,"🕹️ Just came to play?"),h("span",null,"Arcade · games of this module →")));
+  ab.firstChild.innerHTML=H3_ARC;ab.addEventListener("click",function(){go("mod/"+m.id+"/games")});map.appendChild(ab);
+  return {el:map,pick:pick}}
+function h4MapPage(m){var a=app();cur=null;document.body.setAttribute("data-page","modhub");HUBM=m.id;
+  try{var nb=document.querySelector("#navrow .navback");if(nb)nb.replaceWith(h("button",{class:"navbtn navback",onclick:function(){go("mod/"+m.id)}},"← Back"))}catch(e){}
+  var items=h3Items(m),w=h("div",{class:"mh mh3 h4mp"}),det=h("p",{class:"mh3-d",role:"status"});a.appendChild(w);
+  w.appendChild(h("div",{class:"mh-head"},h("span",{class:"mh-lv"},lvTag(m.lv),mhNo(m)?"Module "+mhNo(m):""),h("h1",null,"🗺️ "+m.t)));
+  var M4=h4Map(m,items,det,false);w.appendChild(M4.el);w.appendChild(det);M4.pick(items.cur);h3NoPt(w);window.scrollTo(0,0)}
+try{var mq4=matchMedia("(max-width:600px)");var re4=function(){if(/^mod\/[^/]+\/map$/.test(location.hash.replace("#","")))route()};if(mq4.addEventListener)mq4.addEventListener("change",re4);else if(mq4.addListener)mq4.addListener(re4)}catch(e){}
+
+if(typeof modHub==="function"){var mh3=modHub;modHub=function(m,sub){if(sub==="map"){try{h4MapPage(m)}catch(e){console.error(e);go("mod/"+m.id)}return}var r=mh3.apply(this,arguments);try{if(sub)return r;h4MapBtn(m);var w=document.querySelector("#app .mh");if(!w||w.classList.contains("mh3"))return r;
     w.classList.add("mh3");var T=h3Tch(),hd=w.querySelector(":scope > .mh-head"),td=w.querySelector(":scope > .fbtd");
     var pg=hd&&hd.querySelector(".mh-prog");if(pg)pg.remove();
     var rest=[].filter.call(w.children,function(c){return c!==hd&&c!==td});rest.forEach(function(c){c.remove()});
@@ -29161,6 +29210,55 @@ if(typeof modHub==="function"){var mh3=modHub;modHub=function(m,sub){var r=mh3.a
   }catch(e){console.error(e)}return r}}
 })();
 /* /LUISA-HUB3 */
+/* LUISA-HUB4 */
+/* ---------- LUISA-HUB4 (02/12) · Arcade: a game opened from an Arcade page (#arcade, #arcade/<game>, #arcade/fav…) comes back to the SAME page
+   with the same filters and scroll: the game's Back and the result screen say "← Back to Arcade". The page's state (address, scroll, level filter
+   ARCLV, open <details> such as "Show harder games", shown/hidden filter bars) is kept in sessionStorage "tio-arcst" at every tap on an Arcade page
+   and put back when the student returns (Back, result screen, browser Back). The sort filter (S.afilt) was already kept.
+   · Phone: the round 🐞 Report button no longer floats over the page: it sits at the very end of the page, bottom-left, above the safe area,
+   in a strip of page padding kept free for it. ---------- */
+(function(){if(window.NINTH)return;
+try{var st=document.createElement("style");st.id="hub4arc";st.textContent=
+  "@media (max-width:600px){body:has(#repfab){position:relative;min-height:100vh;min-height:100dvh;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box}"+
+  "#repfab.repfab{position:absolute!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;left:12px!important;top:auto!important;right:auto!important;z-index:5}}";document.head.appendChild(st)}catch(e){}
+var KEY="tio-arcst";
+function get(){try{return JSON.parse(sessionStorage.getItem(KEY)||"null")||{p:{}}}catch(e){return {p:{}}}}
+function put(o){try{sessionStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function hk(){return location.hash.replace(/^#/,"")}
+function isArcH(x){return /^arcade(\/|$)/.test(x||"")}
+function onArc(){return document.body.getAttribute("data-page")==="arcade"&&isArcH(hk())}
+function fromArc(){return isArcH(window.FROMA||"")}
+/* the state of the Arcade page on screen */
+function snap(){try{var a=document.getElementById("app"),o=get(),h0=hk();
+  o.p[h0]={y:window.scrollY||0,lv:typeof ARCLV!=="undefined"?ARCLV:null,det:[].map.call(a.querySelectorAll("details"),function(d){return d.open?1:0}),
+    bars:[].map.call(a.querySelectorAll(".afilt"),function(b){return b.hidden?0:1})};o.last=h0;put(o)}catch(e){}}
+document.addEventListener("click",function(){if(onArc())snap()},true);
+window.addEventListener("scroll",function(){if(!onArc())return;clearTimeout(snap.t);snap.t=setTimeout(snap,150)},{passive:true});
+/* coming back: arrive with ret=1 */
+function arm(){var o=get();o.ret=1;put(o)}
+var g0=go;go=function(p){try{if(isArcH(p)){var o=get();
+    if(fromArc()&&document.body.getAttribute("data-page")!=="arcade"){if(o.last&&o.p[o.last])p=o.last;arm()}
+    else if(onArc()&&o.p[p])arm()}}catch(e){}return g0.apply(this,arguments)};
+window.addEventListener("hashchange",function(e){try{var was=String(e.oldURL||"").split("#")[1]||"";if(isArcH(hk())&&(isArcH(was)||fromArc())&&get().p[hk()])arm()}catch(er){}},true);
+if(typeof arcadePage==="function"){var ap=arcadePage;arcadePage=function(k){var o=get(),h0=hk(),s=o.ret&&o.p[h0];
+  if(s&&s.lv!=null&&typeof ARCLV!=="undefined")ARCLV=s.lv;
+  var r=ap.apply(this,arguments);
+  if(o.ret){o.ret=0;put(o)}
+  if(s)try{var a=document.getElementById("app");
+    [].forEach.call(a.querySelectorAll("details"),function(d,i){if(s.det&&s.det[i]!=null)d.open=!!s.det[i]});
+    [].forEach.call(a.querySelectorAll(".afilt"),function(b,i){if(s.bars&&s.bars[i]!=null){b.hidden=!s.bars[i];var tg=b.previousElementSibling;if(tg&&tg.getAttribute&&tg.hasAttribute("aria-expanded"))tg.setAttribute("aria-expanded",s.bars[i]?"true":"false")}});
+    var y=s.y||0,jump=function(){window.scrollTo(0,y)};jump();setTimeout(jump,0);setTimeout(jump,60);requestAnimationFrame(jump)}catch(e){console.error(e)}
+  return r}}
+/* the game: Back says where it goes (from the hub's Arcade card: "← Module") */
+if(typeof arcade==="function"){var ar=arcade;arcade=function(m,k){var ui=ar.apply(this,arguments);try{var gb=document.querySelector("#app .gback"),F=window.FROMA||"";
+    if(gb&&fromArc())gb.textContent="← Back to Arcade";else if(gb&&/^mod\/[^/]+$/.test(F))gb.textContent="← Module"}catch(e){}return ui}}
+/* the result screen: one clear "← Back to Arcade" */
+if(typeof arcadeEnd==="function"){var ae=arcadeEnd;arcadeEnd=function(){var r=ae.apply(this,arguments);try{if(fromArc()){var row=document.querySelector("#app .card.res .rowend");if(row){
+    var dup=row.querySelector(".arcback");if(dup)dup.remove();
+    var bk=[].filter.call(row.querySelectorAll("button"),function(b){return /^(←\s*)?(Back|Voltar)$/i.test(b.textContent.trim())})[0];
+    if(bk)bk.textContent="← Back to Arcade";else row.insertBefore(h("button",{type:"button",class:"btn ghost arcback",onclick:function(){go(window.FROMA||"arcade")}},"← Back to Arcade"),row.firstChild)}}}catch(e){console.error(e)}return r}}
+})();
+/* /LUISA-HUB4 */
 </script>
 </body>
 </html>
