@@ -25225,12 +25225,18 @@ function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=
       h("span",{class:"lm-n","aria-hidden":"true"},s==="done"?"✓":s==="locked"?"🔒":String(i+1)),
       h("span",{class:"lm-rt"},h("b",null,m.t),s==="current"?h("small",null,(I.done?"✅ Done for today · ":"Today · ")+I.title):s==="done"?h("small",null,"Final test passed"):s==="open"?h("small",null,"Open"):null),
       s==="current"?h("span",{class:"lm-pill"},I.done?"✅ Done today":I.started?"▶ Continue":"▶ Start"):null)}
-  LV.forEach(function(L,i){var ms=lmMods(L);if(!ms.length||(i>ci+1&&!passOn()))return;var d=ms.filter(obDone).length;
-    if(i<ci){var det=h("details",{class:"lm-lv"},h("summary",null,h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));var l2=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l2.appendChild(row(m,j))});det.appendChild(l2);box.appendChild(det);return}
-    if(i===ci||passOn()){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" modules")));var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});box.appendChild(l);return}
-    box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+L),h("small",null,ms.length+" modules · opens when you finish "+cl)))});
-  var far=passOn()?[]:LV.slice(ci+2),n=0;far.forEach(function(L){n+=lmMods(L).length});
-  if(far.length&&n)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+far[0]+(far.length>1?" – "+far[far.length-1]:"")),h("small",null,n+" more modules")));
+  /* LUISA-B12: compact. Earlier levels in ONE collapsed row (like the Library's "Earlier levels"), the current level's modules, the next levels in one locked line */
+  function rows(ms){var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});return l}
+  var PO=passOn(),E=LV.slice(0,ci).filter(function(L){return lmMods(L).length});
+  if(E.length){var eT=0,eD=0;E.forEach(function(L){var ms=lmMods(L);eT+=ms.length;eD+=ms.filter(obDone).length});
+    var de=h("details",{class:"lm-lv lm-early"},h("summary",null,h("b",null,"🗂️ Earlier levels ("+E.join(" · ")+")"),h("small",null,eD+" of "+eT+" done")));
+    E.forEach(function(L){var ms=lmMods(L),d=ms.filter(obDone).length;de.appendChild(h("div",{class:"lm-lvh"},h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));de.appendChild(rows(ms))});
+    box.appendChild(de)}
+  var nx=[],nn=0;
+  LV.forEach(function(L,i){var ms=lmMods(L);if(!ms.length||i<ci)return;var d=ms.filter(obDone).length;
+    if(i===ci||PO){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));box.appendChild(rows(ms));return}
+    nx.push(L);nn+=ms.length});
+  if(nx.length)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 Next: "+nx.join(" · ")),h("small",null,nn+" modules · after "+cl)));
   return box}
 /* ---- shortcuts under the map ---- */
 function lmShort(v,setV){var g=obGoal(),tk=g&&{travel:"trk-travel",live:"trk-living"}[g[0]];
@@ -25245,7 +25251,9 @@ function lmHomeB(w){var v=lmView(),obl=w.querySelector(".obl"),pr=w.querySelecto
   if(ex)ex.hidden=true;
   var ns=lmShort(v,setV);if(sh)sh.replaceWith(ns);else w.appendChild(ns);
   if(v==="map"){w.classList.add("obwide");var mp=lmMap();if(obl){obl.hidden=true;obl.parentNode.insertBefore(mp,obl)}else w.insertBefore(mp,ns);if(pr)pr.hidden=true}
-  else{var L=lmList();ns.parentNode.insertBefore(L,ns)}}
+  else{/* LUISA-B12: the list shows the SAME Today's plan card as the map (the map's own card, without the island), no "B1 · 0 of N modules" bar */
+    var cd=lmMap();cd.classList.add("lm-cardonly");if(obl){obl.hidden=true;obl.parentNode.insertBefore(cd,obl)}else w.insertBefore(cd,ns);if(pr)pr.hidden=true;
+    var L=lmList();ns.parentNode.insertBefore(L,ns)}}
 function lmExplore(){var a=app();cur={k:"explore"};document.body.setAttribute("data-page","today");var v=lmView();
   function setV(x){S.lmView=x;save();lmExplore()}
   var w=h("div",{class:"obtoday lmB"+(v==="map"?" obwide":"")},h("div",{class:"obhead"},h("span",null,"🗺️ Meseland"),lmSwitch(v,setV)));
@@ -29775,6 +29783,15 @@ var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{var w=docum
    (#app > .lsn-top instead of .uxm .lsn-top: activities render without .uxm); phones: 2 short rows. ---------- */
 (function(){if(window.NINTH||window.ONLY_GAMES)return;try{var st=document.createElement("style");st.id="b11css";st.textContent=".lm .mes-card.lm-card{background:#232a5e;border-color:#232a5e;color:#dfe3ff}#app .lm .lm-card h3{color:#ffd166}.lm .lm-card .mes-info>p,.lm .lm-card .mes-kick,.lm .lm-card .mes-st,.lm .lm-card small{color:#dfe3ff}.lm .lm-card .dp-list .dp-it,.b9-hub .dp-list .dp-it{background:#fff3cf;border-color:#e0c483;color:#2a1a0c;opacity:1}.lm .lm-card .dp-list .dp-it.nx,.b9-hub .dp-list .dp-it.nx{background:#ffd166;border-color:#b8860b;box-shadow:0 0 0 2px rgba(255,209,102,.35)}.lm .lm-card .dp-list .dp-it.ok,.b9-hub .dp-list .dp-it.ok{background:#f3ead0;color:#5b4a2e}.lm .lm-card .dp-list .dp-min,.b9-hub .dp-list .dp-min{color:#5b4523}.lm .lm-card .dp-more{color:#ffd166}.fbtd.b9-hub{background:#232a5e;border-color:#232a5e;color:#dfe3ff}.fbtd.b9-hub .fbtd-h b{color:#ffd166}.fbtd.b9-hub .fbtd-h small,.fbtd.b9-hub .fbtd-p,.fbtd.b9-hub .fbtd-pt,.fbtd.b9-hub .b9-coin,.fbtd.b9-hub .dp-done{color:#dfe3ff}.fbtd.b9-hub.ok .fbtd-h b{color:#7ee0bd}html[data-theme=light] .lm .mes-card.lm-card,html[data-theme=light] .fbtd.b9-hub{background:#e6e2ff;border-color:#c9c4ef;color:#2e2a5e}html[data-theme=light] #app .lm .lm-card h3,html[data-theme=light] .fbtd.b9-hub .fbtd-h b{color:#6e4600}html[data-theme=light] .lm .lm-card .mes-info>p,html[data-theme=light] .lm .lm-card .mes-kick,html[data-theme=light] .lm .lm-card .mes-st,html[data-theme=light] .lm .lm-card small,html[data-theme=light] .fbtd.b9-hub .fbtd-h small,html[data-theme=light] .fbtd.b9-hub .fbtd-p,html[data-theme=light] .fbtd.b9-hub .fbtd-pt,html[data-theme=light] .fbtd.b9-hub .b9-coin,html[data-theme=light] .fbtd.b9-hub .dp-done{color:#2e2a5e}html[data-theme=light] .lm .lm-card .dp-more{color:#4a3fb0}html[data-theme=light] .fbtd.b9-hub.ok .fbtd-h b{color:#17663a}.lm-lb-w{display:none}@media(min-width:99999px){.lm-lb-n{display:none}.lm-lb-w{display:inline}.lm .lm-card .mes-btns,.mes.lm>.mes-card .mes-btns{display:flex!important;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:nowrap;grid-template-columns:none}.lm .lm-card .mes-btns .mes-arr{order:0;width:36px!important;min-height:36px;height:36px;padding:0;font-size:13px;border-width:2px;border-bottom-width:3px;border-radius:10px;background:transparent;color:#dfe3ff;border-color:#4b5398;opacity:.85;grid-column:auto;grid-row:auto}.lm .lm-card .mes-btns .mes-next{order:1;margin-right:auto}.lm .lm-card .mes-btns .mes-go,.lm .lm-card .mes-btns .lm-more{order:2;flex:0 0 auto;width:auto;max-width:max-content;min-height:0;padding:8px 18px;font-size:15px;border-width:3px;border-bottom-width:5px;grid-column:auto;grid-row:auto}html[data-theme=light] .lm .lm-card .mes-btns .mes-arr{color:#2e2a5e;border-color:#a9a3dc}}#app>.lsn-top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;grid-template-columns:none!important}#app>.lsn-top>*{margin:0!important;grid-column:auto!important;grid-row:auto!important;position:static!important}#app>.lsn-top .lsn-meta{flex:1 1 auto;min-width:0;order:1}#app>.lsn-top .lsn-x{order:0}#app>.lsn-top .lsn-ptb{order:2}#app>.lsn-top .lsn-coins{order:3}#app>.lsn-top .lsn-out{order:4;display:flex}#app>.lsn-top .favl-top{order:5}#app>.lsn-top .lsn-later{white-space:nowrap;font-size:13px}@media(max-width:600px){#app>.lsn-top{flex-wrap:wrap!important;row-gap:6px!important;padding:6px 10px!important}#app>.lsn-top::after{content:\"\";order:3;flex:0 0 100%;height:0}#app>.lsn-top .lsn-meta{flex:1 1 0;order:1}#app>.lsn-top .lsn-coins{order:2}#app>.lsn-top .favl-top{order:2}#app>.lsn-top .lsn-ptb{order:4;margin-left:40px!important}#app>.lsn-top .lsn-out{order:5;flex:1 1 auto;justify-content:flex-end;gap:12px}}";document.head.appendChild(st)}catch(e){}})();
 /* /LUISA-B11 */
+/* LUISA-B12 */
+/* ---------- LUISA-B12 (02/12, Luisa). Home in LIST mode: the same Today's plan card as the map (lmMap's card, island hidden: .lm-cardonly), no "B1 · 0 of N modules" bar;
+   "Your path" compact: one collapsed "Earlier levels (A1 · A2)" row, the current level's modules (current = Start), the next levels in one locked line. ---------- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;try{var st=document.createElement("style");st.id="b12css";st.textContent=
+  ".mes.lm.lm-cardonly{display:flex;flex-direction:column;gap:10px;margin:4px 0 10px}.mes.lm.lm-cardonly>.mes-top,.mes.lm.lm-cardonly>.mes-view{display:none!important}.mes.lm.lm-cardonly>.mes-card,.mes.lm.lm-cardonly>.cu-side{grid-column:auto;grid-row:auto;width:100%;box-sizing:border-box}"+
+  ".lm-list{gap:5px}.lm-list .lm-lh{margin:8px 0 0;font-size:19px}.lm-list .lm-rows{gap:5px}.lm-list .lm-row{padding:5px 10px;min-height:42px}.lm-list .lm-row b{font-size:15px}.lm-list .lm-row .lm-n{width:28px;height:28px}"+
+  ".lm-list .lm-lvh{padding:4px 4px 0}.lm-list .lm-lvh.lm-off{padding-top:8px}.lm-early{border-style:dashed}.lm-early summary{align-items:center;padding:8px 2px}.lm-early[open]{padding-bottom:8px}.lm-early .lm-lvh{padding-top:6px}";
+  document.head.appendChild(st)}catch(e){}})();
+/* /LUISA-B12 */
 
 
 </script>
