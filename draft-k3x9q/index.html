@@ -2336,6 +2336,8 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .card.authB .btn.acctg{min-height:44px}
 .card.authB .acctsw .link,.acctmail .acctsw .link{min-height:44px;padding:0 6px}
 .acctmail .acctsw{margin-top:0;padding-top:4px}
+@media(min-width:601px){.gsslide{aspect-ratio:auto!important;max-height:none!important;min-height:min(52vw,470px);height:auto;container-type:inline-size!important;overflow:visible!important}.gsdeck{align-items:stretch}}
+@media(min-width:601px) and (max-width:1000px){.gsslide .gs-uses{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -23264,7 +23266,8 @@ GSL["a1-1"]=GSL["a1-1"]||{};
 if(GSL["a1-1"]["Verb to be"])GSL["a1-1"]["Verb to be"].uses=[
   {n:"Who and what you are",v:{s:[["I","n"],["am","v"],["a name · a job · 30","k"]]},u:"Say your name, job, nationality or age.",e:"My brother[’s] a doctor. He[’s] 30."},
   {n:"Where and how",v:{s:[["We","n"],["are","v"],["at school · nervous","k"]]},u:"Say where people are and how they feel.",e:"We[’re] at school. I[’m] a bit nervous."},
-  {n:"Questions and negatives",v:{s:[["Is","v"],["he","n"],["British?","n"]],note:"⇄ be goes first · add not"},u:"In questions, be comes first. In negatives, add not.",e:"[Is] Mr Lee British? — No, he [isn’t]."}];
+  {n:"Questions",v:{s:[["Is","v"],["he","n"],["British?","n"]],note:"be comes first"},u:"In questions, be goes before the person.",e:"[Are] you a student?"},
+  {n:"Negatives",v:{s:[["He","n"],["is","v"],["not","k"],["British","n"]],note:"is not = isn’t"},u:"In negatives, add not after be.",e:"Mr Lee [isn’t] British. He[’s] Canadian."}];
 
 GSL["a1-2"]=GSL["a1-2"]||{};
 GSL["a1-2"]["Present simple"]={
@@ -24811,7 +24814,7 @@ function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width
   var chips=h("div",{class:"gschips"}),cur=0,pv=h("button",{type:"button",class:"gsside prev"}),nx=h("button",{type:"button",class:"gsside next"}),cnt=h("p",{class:"gscnt"});
   pv.innerHTML='<span class="ic" aria-hidden="true">←</span><span class="lb"></span>';nx.innerHTML='<span class="ic" aria-hidden="true">→</span><span class="lb"></span>';
   N.forEach(function(t,k){chips.appendChild(h("button",{type:"button",class:"gschip",onclick:function(){go(k)}},(k+1)+" "+t))});
-  function go(k){cur=Math.max(0,Math.min(3,k));var sl=deck.children[cur];deck.scrollTo({left:cur*deck.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});upd()}
+  function go(k){cur=Math.max(0,Math.min(3,k));var sl=deck.children[cur];deck.scrollTo({left:sl.offsetLeft-deck.children[0].offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});upd()}
   function upd(){[].forEach.call(chips.children,function(c,k){c.classList.toggle("on",k===cur);c.classList.toggle("done",k<cur);c.setAttribute("aria-current",k===cur?"step":"false")});
     cnt.textContent=(cur+1)+" / 4";pv.hidden=cur===0;var pl="Back: "+(N[cur-1]||""),nl=cur<3?"Next: "+N[cur+1]:LS.alone?tx("Back to the module","Voltar ao módulo"):tx("Go on with the lesson","Seguir com a aula");
     pv.querySelector(".lb").textContent=pl;pv.setAttribute("aria-label",pl);nx.querySelector(".lb").textContent=nl;nx.setAttribute("aria-label",nl);nx.classList.toggle("wait",cur===3&&!LS.done[j])}
