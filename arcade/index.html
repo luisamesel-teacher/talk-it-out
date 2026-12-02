@@ -18007,7 +18007,7 @@ function lsD(m){return INPUT2[m.id]["l"+(m.ln||2)]}
 function lsCount(id){var I=INPUT2[id];if(!I)return 0;var n=1;while(I["l"+(n+1)])n++;return n}
 function lsFinN(id,n){return !!((S.lsn||{})[n===1?id:id+"#"+n]||{}).fin}
 function lsNextN(id){var N=lsCount(id);for(var n=1;n<=N;n++)if(!lsFinN(id,n))return n;return 0}
-function lsSoonN(id,n){if(n<2)return false;var r=(S.lsn||{})[n===2?id:id+"#"+(n-1)];return !!(r&&r.fin&&r.finDay&&today()-r.finDay<(n===2?1:2))}
+function lsSoonN(id,n){return false/* LUISA-B15: lessons are free, no daily lock */;if(n<2)return false;var r=(S.lsn||{})[n===2?id:id+"#"+(n-1)];return !!(r&&r.fin&&r.finDay&&today()-r.finDay<(n===2?1:2))}
 function lsSoonTx(n){return n===2?tx("⏰ Recommended tomorrow: it fixes better after a night's sleep","⏰ Recomendado amanhã: fixa melhor depois de uma noite de sono"):tx("⏰ Recommended in 2 days: spacing helps you remember","⏰ Recomendado daqui a 2 dias: o intervalo ajuda a lembrar")}
 function lsL1Fin(id){return !!((S.lsn||{})[id]||{}).fin}
 function lsL2Soon(id){var r=(S.lsn||{})[id];return !!(r&&r.fin&&r.finDay&&today()-r.finDay<1)}
@@ -18097,7 +18097,7 @@ function lsEnd2(m,s,b){var D=lsD(m),N=m.ln||2,base=m.base||m,r=lsMem(lsK(m)),sel
   function out(f){lsSave();LS=null;document.body.classList.remove("lsn-on");f()}
   b.appendChild(h("div",{class:"lsn-card glow",style:"text-align:center"},h("span",{class:"lsn-big","aria-hidden":"true"},"🌟"),h("h2",{class:"lsn-h"},tx("Lesson "+N+" complete!","Lesson "+N+" concluída!")),
     h("div",{class:"lsn-stats"},h("span",null,h("b",null,LS.ok+" / "+LS.tot),tx("right answers","acertos")),h("span",null,h("b",null,String(D.prod.length)),D.prodUnit?tx(D.prodUnit[0],D.prodUnit[1]):tx("sentences","frases")),h("span",null,h("b",null,"🪙 +"+Math.max(0,S.coins-LS.coins0)),tx("coins","moedas"))),ck,
-    N<lsCount(base.id)?h("p",{class:"lsn-pt"},tx("Next: Lesson "+(N+1)+" "+(N+1===3?"in 2 days":"next time")+". The final test stays on your to-do list until you do it.","Próximo: Lesson "+(N+1)+" "+(N+1===3?"daqui a 2 dias":"na próxima vez")+". O teste final fica nas suas pendências até você fazer.")):passed(base)?h("p",{class:"lsn-pt"},tx("✓ Final test passed. Want more practice? Go to the Arcade.","✓ Teste final aprovado. Quer praticar mais? Vá para o Arcade.")):h("p",{class:"lsn-pt"},tx("Next: the final test opens the certificate. If you do it later, it stays on your to-do list.","Próximo: o teste final libera o certificado. Se deixar para depois, ele fica nas suas pendências.")),
+    N<lsCount(base.id)?h("p",{class:"lsn-pt"},tx("Next: Lesson "+(N+1)+" is open now. The final test stays on your to-do list until you do it.","Próximo: a Lesson "+(N+1)+" já está aberta. O teste final fica nas suas pendências até você fazer.")):passed(base)?h("p",{class:"lsn-pt"},tx("✓ Final test passed. Want more practice? Go to the Arcade.","✓ Teste final aprovado. Quer praticar mais? Vá para o Arcade.")):h("p",{class:"lsn-pt"},tx("Next: the final test opens the certificate. If you do it later, it stays on your to-do list.","Próximo: o teste final libera o certificado. Se deixar para depois, ele fica nas suas pendências.")),
     h("div",{class:"lsn-end"},passed(base)?null:h("button",{type:"button",class:"btn",onclick:function(){out(function(){run(base,"cp")})}},"🎓 Final test"),
       h("button",{type:"button",class:"btn",onclick:function(){out(function(){modulePage(base,5)})}},tx("🕹️ Games · more practice","🕹️ Jogos · mais prática")),
       h("button",{type:"button",class:"btn ghost",onclick:lsExit},tx("Back to module","Voltar ao módulo")))))}
@@ -25650,13 +25650,13 @@ function lsPick(just){var m=LS.m,base=m.base||m,n=m.ln||1,SH=lsShInfo(base,n);if
   a.appendChild(h("div",{class:"lsn-top"},h("button",{type:"button",class:"lsn-x","aria-label":"Close the lesson and go back to the module",onclick:lsExit},"✕"),
     h("div",{class:"lsn-meta"},h("small",null,h("b",null,SH.done+" / "+SH.total)," · parts done"),h("div",{class:"lsn-bar",role:"progressbar","aria-label":"Parts done","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(pct)},h("i",{style:"width:"+pct+"%"}))),
     h("span",{class:"lsn-coins"},"🪙 +"+Math.max(0,S.coins-LS.coins0))));
-  var T=just==="core"?["✅ Done for today","Today's lesson is done!","You did the situation and the conversation. Great work!"]:just?["✅ Done for today","Part done!","Great work!"]:dT?["✅ Done for today","Done for today!","Great work! You can do more if you like."]:["Today's lesson · "+((S.ob&&S.ob.mins)||15)+" min","Pick what to do first","These parts of the lesson are still open."];
+  var T=just==="core"?["✅ Part done","The conversation is done!","You did the situation and the conversation. Great work!"]:just?["✅ Part done","Part done!","Great work!"]:dT?["Lesson parts","Next part","These parts of the lesson are still open."]:["Today's lesson · "+((S.ob&&S.ob.mins)||15)+" min","Pick what to do first","These parts of the lesson are still open."];
   var pips=h("div",{class:"lsb-pips","aria-hidden":"true"});for(var k=0;k<SH.total;k++)pips.appendChild(h("i",{class:k<SH.done?"on":""}));pips.appendChild(h("small",null,SH.done+" of "+SH.total+" parts done"));
   var b=h("div",{class:"lsn-body"});a.appendChild(b);
   b.appendChild(h("div",{class:"lsn-card glow lsb-pick"},h("span",{class:"lsn-eyebrow"},T[0]),h("h2",{class:"lsn-h"},T[1]),h("p",{class:"lsn-p"},T[2]),pips,
     h("h3",null,dT?"Want more? Pick one (optional)":"Choose one:"),lsbOpts(base,n,SH,true),
-    h("p",{class:"hint"},"What you don't do today waits for you tomorrow. The lesson is complete when all parts are done."),
-    h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn ghost",onclick:function(){lsOut(function(){go("home")})}},dT?"That's all for today":"Not now"))));
+    h("p",{class:"hint"},"The lesson is complete when all parts are done."),
+    h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn ghost",onclick:function(){lsOut(function(){go("home")})}},"🎯 Today's mission"))));
   window.scrollTo(0,0)}
 (function(){
   var g0=lsGo;LSG0=function(j){g0(j)};
@@ -25736,7 +25736,7 @@ function d1GameIntro(b){var k=d1Game(b);if(!k){go("d1done");return}var a=app();c
   a.appendChild(h("div",{class:"d1wrap"},h("section",{class:"lsn-card glow d1card"},
     h("span",{class:"lsn-eyebrow"},"🌱 Day 1 · Game time"),h("div",{class:"d1gi","aria-hidden":"true"},D[0]),h("h2",{class:"lsn-h"},D[1]),h("p",{class:"lsn-p"},D[2]),
     b.lv==="A1"&&D[3]?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+D[3]):null,
-    h("p",{class:"hint"},"✓ Your lesson is saved. The next part waits for you tomorrow."),
+    h("p",{class:"hint"},"✓ Your lesson is saved. 🎯 Today's mission: play this game."),
     h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){d1Play(b,k)}},"▶ Play")))));
   window.scrollTo(0,0)}
 function d1Play(b,k){var key=b.id+":"+k;if(!S.pick)S.pick={};if(!S.pick[key])S.pick[key]=1;save();GP.quick=key;window.FROMA="d1done";GAMES[k](b)}
@@ -25751,7 +25751,7 @@ function d1Done(){window.FROMA=null;var D=S.d1||(S.d1={day:today()});if(!D.done)
     h("h3",{class:"d1h3"},"🔓 Now open for you"),
     h("div",{class:"d1tiles"},tile("🗺️","Meseland","Your path of modules",function(){go("explore")}),tile("🏘️","Village","Your "+lv+" village",function(){go("village/"+lv)}),
       tile("🕹️","Arcade","Play vs the robot",function(){go("arcade")}),tile("📚","Library",nx?nx+" expression"+(nx>1?"s":"")+" from today":"Your expressions",function(){go("library")})),
-    h("p",{class:"hint"},"Tomorrow: the next part of your lesson. Your place is saved."),
+    h("p",{class:"hint"},"Your place is saved."),
     h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Explore →")))));
   window.scrollTo(0,0)}
 /* ---- the tour ---- */
@@ -27028,8 +27028,8 @@ function myexPage(){var a=app(),my=Date.now();window.MXT=my;cur={k:"myex"};docum
     box.appendChild(ob);box.appendChild(fb);box.appendChild(h("div",{class:"mi-acts mx-nx"},nx))}
   function end(){if(window.MXT!==my)return;var was=!!misGet().e;S.xp=(S.xp||0)+5;S.mxN=(S.mxN||0)+1;save();try{bar()}catch(e){}misTick("e");var nx=misFirst();
     box.innerHTML="";box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},ok===Q.length?"🏆":ok*2>=Q.length?"🎉":"💪"),h("h2",null,ok+" / "+Q.length+" right"),
-      h("p",{class:"hint"},(was?"":"📅 Today's plan: Review an expression ✓ · ")+"+5 XP"),
-      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){myexPage()}},"🔁 Play again"),h("button",{type:"button",class:"btn",onclick:function(){go(nx?"plan":"home")}},nx?"📅 Today's plan →":"Home →")),
+      h("p",{class:"hint"},(was?"":"🎯 Today's mission: ✨ expression ✓ · ")+"+5 XP"),
+      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){myexPage()}},"🔁 Play again"),h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"🎯 Back to today's mission")),
       h("button",{type:"button",class:"link",onclick:function(){go("library")}},"📚 Library: save more ♥")))}
   intro()}
 
@@ -28957,7 +28957,7 @@ if(typeof arcadeEnd==="function"){var ae=arcadeEnd;arcadeEnd=function(m,k){var L
 if(window.ONLY_GAMES)return;
 
 /* ---------- 12 · the next lesson opens tomorrow ---------- */
-function fbLocked(id,n){if(!n||n<2||typeof lsFinN!=="function")return false;var r=(S.lsn||{})[n===2?id:id+"#"+(n-1)];return !!(r&&r.fin&&r.finDay!=null&&today()-r.finDay<1)}
+function fbLocked(id,n){return false/* LUISA-B15: no "opens tomorrow" */;if(!n||n<2||typeof lsFinN!=="function")return false;var r=(S.lsn||{})[n===2?id:id+"#"+(n-1)];return !!(r&&r.fin&&r.finDay!=null&&today()-r.finDay<1)}
 window.fbLocked=fbLocked;
 function fbOptRow(base,n){var row=h("div",{class:"fbopt"});
   function b(tx2,fn){var x=h("button",{type:"button",class:"btn ghost"},tx2);x.addEventListener("click",fn);row.appendChild(x)}
@@ -29022,10 +29022,10 @@ function fbEnd(){var m=LS.m,base=m.base||m,n=m.ln||1,N=lsCount(base.id),c=docume
   var h2=c.querySelector(".lsn-h");if(h2)h2.textContent="✅ Lesson "+n+" done!";
   var mb=fbMisBox(true);
   if(n<N){var row=c.querySelector(".lsn-end"),nx=row&&row.previousElementSibling&&row.previousElementSibling.matches("p.lsn-pt")?row.previousElementSibling:null;if(nx)nx.remove();
-    var box=h("div",{class:"fbnext"},h("p",{class:"fbnext-t"},"🌙 Lesson "+(n+1)+" opens tomorrow"),h("small",{class:"fbnf",lang:"pt"},"A Lesson "+(n+1)+" abre amanhã: uma noite de sono ajuda a lembrar."),
-      mb,h("h3",null,"Optional review"),fbOptRow(base,n),
-      h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn"+(mb?" ghost":""),onclick:function(){lsOut(function(){go("home")})}},"🏠 Home")),
-      fbEx()?h("button",{type:"button",class:"link fbpv",onclick:function(){lessonN(base,n+1)}},(window.TIO_PREVIEW?"(preview: unlocked) ":"(teacher: unlocked) ")+"Open Lesson "+(n+1)+" now →"):null);
+    var box=h("div",{class:"fbnext"},h("p",{class:"fbnext-t"},"🔓 Lesson "+(n+1)+" is open"),h("small",{class:"fbnf",lang:"pt"},"A Lesson "+(n+1)+" já está aberta."),
+      mb,h("h3",null,"More practice (optional)"),fbOptRow(base,n),
+      h("div",{class:"lsn-end"},h("button",{type:"button",class:"btn"+(mb?" ghost":""),onclick:function(){lsOut(function(){go("home")})}},"🎯 Back to today's mission")),
+      h("button",{type:"button",class:"link fbpv",onclick:function(){lessonN(base,n+1)}},"Lesson "+(n+1)+" →"));
     if(row)row.replaceWith(box);else c.appendChild(box)}
   else if(mb){var row2=c.querySelector(".lsn-end");if(row2)row2.parentNode.insertBefore(mb,row2)}}
 
@@ -29705,7 +29705,7 @@ try{var st=document.createElement("style");st.id="b10css";st.textContent=
   ".b9-hub.fbtd{gap:6px}.b9-hub .fbtd-p{font-size:14px;line-height:1.3;margin:0}.b9-hub .fbtd-pt{font-size:12.5px;line-height:1.25;margin:0}.b9-hub .dp-it{min-height:44px;padding-top:6px;padding-bottom:6px}.b9-hub .b9-coin{font-size:13px}";
   document.head.appendChild(st)}catch(e){}
 
-var PT={"Today's plan":"Plano de hoje","Done for today":"Feito por hoje","Progress":"Progresso","Daily time":"Tempo por dia","Reminder":"Lembrete","Change my level":"Mudar de nível",
+var PT={"Today's mission":"Missão de hoje","Today's mission complete":"Missão cumprida","Today's plan":"Plano de hoje","Done for today":"Feito por hoje","Progress":"Progresso","Daily time":"Tempo por dia","Reminder":"Lembrete","Change my level":"Mudar de nível",
   "Settings":"Configurações","My stuff":"Minhas coisas","Password":"Senha","Report a problem":"Relatar um problema","Sign out":"Sair","Sign in":"Entrar"};
 function ptOn(){try{return S.lang==="pt"||(S.ob&&lvNow()==="A1")}catch(e){return false}}
 function signed(){return typeof SBU!=="undefined"&&!!SBU}
@@ -29721,17 +29721,17 @@ var VAL={
   pw:function(){var u=SBU||{};return u.email||""}};
 var ROWS=[["save","☁️","Sign in"],["prog","📊","Progress"],["time","⏱️","Daily time"],["rem","⏰","Reminder"],["lv","📈","Change my level"],["set","⚙️","Settings"],["stuff","🧭","My stuff"],["pw","🔑","Password"]];
 function kind(s){var t=((s.querySelector("h2,h3")||{}).textContent||"");
-  if(/Today's plan|Done for today/.test(t))return "plan";if(/My progress/.test(t))return "prog";if(/Daily time/.test(t))return "time";if(/reminder/i.test(t))return "rem";
+  if(/Today's plan|Done for today|Today's mission/.test(t))return "plan";if(/My progress/.test(t))return "prog";if(/Daily time/.test(t))return "time";if(/reminder/i.test(t))return "rem";
   if(s.classList.contains("mya-lv")||/change my level/i.test(t))return "lv";if(/My stuff/.test(t))return "stuff";if(/Settings/.test(t))return "set";if(/password/i.test(t))return "pw";
   if(/Save your progress/.test(t))return "save";if(s.querySelector(".mya-out")||/^\W*More\b/.test(t))return "more";return null}
 function planLine(){var G=null,n,T,nx,done;try{G=b9G()}catch(e){}
   if(G){var c=b9Cnt(G);n=c[0];T=c[1];nx=dpFirst();done=dpAllDone()}else{n=misN();T=3;nx=misFirst();done=!nx}
-  var lab=done?"Done for today":"Today's plan",b=h("button",{type:"button",class:"b10-plan"+(done?" ok":""),"aria-label":lab+": "+n+" of "+T+" done"},
-    h("span",{class:"b10-ic","aria-hidden":"true"},done?"✅":"📅"),
-    h("span",{class:"b10-pl"},h("b",null,lab),h("small",null,done?n+" of "+T+" done · See you tomorrow!":n+" of "+T+" done"+(ptOn()?" · 🇧🇷 "+PT[lab]:""))),
+  var lab=done?"Today's mission complete":"Today's mission",b=h("button",{type:"button",class:"b10-plan"+(done?" ok":""),"aria-label":lab+": "+n+" of "+T+" done"},
+    h("span",{class:"b10-ic","aria-hidden":"true"},done?"✅":"🎯"),
+    h("span",{class:"b10-pl"},h("b",null,lab),h("small",null,done?n+" of "+T+" done · +"+MIS_COIN+" 🪙":n+" of "+T+" done"+(ptOn()&&PT[lab]?" · 🇧🇷 "+PT[lab]:""))),
     h("span",{class:"b10-go","aria-hidden":"true"},done?"›":(n?"Continue →":"Start →")));
   [b].concat([].slice.call(b.querySelectorAll("span,small,b"))).forEach(function(x){x.dataset.ptx="1"});
-  b.addEventListener("click",function(){if(done||!nx){go("plan");return}if(G)dpGo(nx);else misGo(nx)});return b}
+  b.addEventListener("click",function(){if(done||!nx){go("home");return}if(G)dpGo(nx);else misGo(nx)});return b}
 function b10Acc(){var a=document.getElementById("app"),root=a&&a.querySelector(".mya");if(!root||root.classList.contains("b10"))return;
   var cols=[].slice.call(root.querySelectorAll(".mya-col"));if(!cols.length)return;root.classList.add("b10");
   var by={},other=[];cols.forEach(function(c){[].slice.call(c.children).forEach(function(s){var k=kind(s);if(k&&!by[k])by[k]=s;else other.push(s)})});
@@ -29889,6 +29889,200 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
   var le=lmExplore;lmExplore=function(){var r=le.apply(this,arguments);try{var w=document.querySelector("#app .obtoday");if(w)w.classList.add("b14map")}catch(e){}return r};
 })();
 /* /LUISA-B14 */
+/* LUISA-B15 */
+/* ---------- LUISA-B15 (02/12, Luisa: the DAILY MISSION model). Home's card is "🎯 Today's mission": ONE mission, 3 steps — the next lesson part from where
+   the student is · a game of the module · ✨ an expression — and +MIS_COIN 🪙 once when all 3 are done.
+   S.dm = {v:1, id, d0 (today() it was made), it:[step,step,step], ok:{i:1}, r (reward given), rd (today() it was completed)}.
+   step: {k:"l", m:<module id>, n:<lesson n, 0 = final test>, b:"core"|"gram"|"text"|"games"|"mod", t:<label>, d1?} · {k:"g", m, g:<game key>, mode?, d1?} · {k:"e", m, e:<expression>}.
+   FROZEN: made once, never changes by itself; not finished → it carries over unchanged to the next day(s); finished → the NEXT day's mission is made from
+   where the student is then. A step done anywhere (lesson path, Arcade, My expressions) gets its ✓ (lesson parts are read from S.lsn; games and
+   expressions from the game end / the My expressions end). One swap a week (S.dmSw = {w: week}): "↻" on a not-done row → another game / expression /
+   the current lesson part. Lessons are free: no "opens tomorrow" (fbLocked / lsSoonN off), each lesson opens when the previous one is done; after a
+   lesson part the student goes back to Home (small "✓ … · n of 3" line in the card, nothing floating). Done → "✅ Today's mission complete! +10",
+   "Next class →" and "Explore more" (⚓ Extra lessons · 🎮 Arcade). A game opened from the mission ends with "🎯 Back to today's mission". ---------- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  try{var st=document.createElement("style");st.id="b15css";st.textContent=
+    ".b15-mis .fbtd-h{align-items:center}.b15-mis .fbtd-h small{white-space:nowrap}"+
+    ".b15-l{display:grid;gap:6px}.b15-r{display:flex;align-items:stretch;gap:6px}.b15-r > .dp-it{flex:1;min-width:0}"+
+    ".b15-r .dp-ck{width:22px;height:22px;flex:none;border-radius:50%;border:2.5px solid currentColor;display:inline-grid;place-items:center;font-weight:900;font-size:14px;line-height:1}"+
+    ".b15-r .dp-it.ok .dp-ck{background:#3ccf9f;border-color:#3ccf9f;color:#06311f}.b15-r .dp-it.ok{opacity:.85}.b15-r .dp-it.ok .dp-tx{text-decoration:none}"+
+    ".b15-sw{flex:none;min-width:44px;min-height:44px;padding:0 8px;border-radius:12px;border:2px solid rgba(223,227,255,.45);background:transparent;color:inherit;font:800 13px var(--label,inherit);cursor:pointer;white-space:nowrap}"+
+    ".b15-sw:disabled{opacity:.35;cursor:default}.b15-sw:not(:disabled):hover{border-color:#ffd166}"+
+    ".b15-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.b15-ft .fbtd-go{margin:0!important}"+
+    ".b15-meta{display:grid;gap:2px;font-size:13.5px;font-weight:700;opacity:.92}.b15-meta .b9-coin{margin:0!important;text-align:left!important;font-size:14px}"+
+    ".b15-just{margin:0;padding:6px 10px;border-radius:10px;background:rgba(60,207,159,.18);border:2px solid #3ccf9f;font-weight:800;font-size:14.5px}"+
+    ".b15-old{margin:0;font-size:13.5px;font-weight:700;opacity:.9}.b15-mod{margin:0;font-size:14px;font-weight:700;opacity:.9}"+
+    ".b15-done{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.b15-done .btn{min-height:44px;padding:8px 18px;font-size:15.5px;margin:0}"+
+    ".b15-x{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:8px;border-radius:12px;border:2px dashed rgba(223,227,255,.45)}.b15-x .btn{flex:0 0 auto;min-height:44px;margin:0;font-size:15px;padding:8px 16px}"+
+    ".b15-back{margin:8px 0 0}.res .rowend .b15-back,.rowend .b15-back{margin:0}"+
+    "html[data-theme=light] .b15-sw,html[data-theme=light] .b15-x{border-color:#9d97d6}"+
+    "@media(max-width:480px){.b15-swt{display:none}}"+"@media(max-width:420px){.b15-done .btn{flex:1 1 auto}.b15-ft .fbtd-go{flex:1 1 auto}}";document.head.appendChild(st)}catch(e){}
+
+  var LBL={core:["💬","The situation + the conversation"],gram:["📐","Grammar"],text:["📖","Read more"],games:["🕹️","Game time"],mod:["🎓","Final test"]};
+  var MIN={core:6,gram:4,text:4,games:3,mod:10};
+  function on(){try{return typeof misOn==="function"&&misOn()&&!!S.ob&&typeof obNext==="function"}catch(e){return false}}
+  function wk(){return Math.floor((today()+3)/7)}
+  function bOf(id){try{return mod(id)}catch(e){return null}}
+  function K(id,n){return n===1?id:id+"#"+n}
+  /* where the student is now: the next lesson part (null = nothing left) */
+  function dmCur(){var m=obNext();if(!m)return null;var b=m.base||m;
+    var n=typeof INPUT2!=="undefined"&&INPUT2[b.id]?lsNextN(b.id):0;
+    if(!n)return obDone(b)?null:{k:"l",m:b.id,n:0,b:"mod"};
+    var mm=lsModN(b,n),stp=[];try{stp=lsSteps(mm)}catch(e){}var r=(S.lsn||{})[K(b.id,n)]||{},bk=r.bk||{},ord=[];
+    stp.forEach(function(s){var x=lsBlkOf(s);if(x&&x!=="end"&&ord.indexOf(x)<0)ord.push(x)});
+    var part=ord.filter(function(x){return !bk[x]})[0]||"core",o={k:"l",m:b.id,n:n,b:part};
+    try{if(typeof d1On==="function"&&d1On())o.d1=1}catch(e){}return o}
+  window.dmCur=dmCur;
+  function lLabel(s){var b=bOf(s.m),N=1;try{N=lsCount(s.m)}catch(e){}var L=LBL[s.b]||LBL.core;
+    if(s.b==="mod")return [L[0],"Final test · "+(b?b.t:"")];
+    var t2=L[1];if(s.b==="games"){try{var g=lgFor(lsModN(b,s.n));if(g)t2="Game time: "+t(g.k)}catch(e){}}
+    if(s.d1&&s.b==="core"&&dpMins()<=5)t2="Mini lesson: the situation + the first lines";
+    return [L[0],(N>1?"Lesson "+s.n+" · ":"")+t2]}
+  function games(b,skip){var L=[];function add(k,mode){if(k&&GAMES[k]&&!L.some(function(x){return x.g===k})&&["lab","mock","movie","doll"].indexOf(k)<0&&(typeof hasGame!=="function"||hasGame(b,k)))L.push({g:k,mode:mode||null})}
+    try{(typeof LESSON_GAME!=="undefined"&&LESSON_GAME[b.id]||[]).forEach(function(x){var p=String(x).split(":");add(p[0],p[1])})}catch(e){}
+    try{gameList(b).forEach(function(k){add(k)})}catch(e){}
+    var pl=function(x){try{return mhPlayed(b,x.g)}catch(e){return false}};
+    var o=L.filter(function(x){return x.g!==skip});if(!o.length)o=L;return o.filter(function(x){return !pl(x)}).concat(o.filter(pl))}
+  function exPool(b){var L=[];try{L=exList(b.id).filter(function(x){return x&&x.e&&x.m})}catch(e){}if(L.length<2){try{L=L.concat(mxFill())}catch(e){}}
+    var u={};return L.filter(function(x){if(u[x.e])return false;u[x.e]=1;return true})}
+  function gStep(b,lst,avoid){var skip=null;try{if(lst.b!=="mod"&&lst.n){var g0=lgFor(lsModN(b,lst.n));if(g0)skip=g0.k}}catch(e){}
+    if(lst.d1){try{var dk=d1Game(b);if(dk&&GAMES[dk])return {k:"g",m:b.id,g:dk,d1:1}}catch(e){}}
+    var L=games(b,skip).filter(function(x){return (avoid||[]).indexOf(x.g)<0});if(!L.length)return null;var x=L[0];return {k:"g",m:b.id,g:x.g,mode:x.mode}}
+  function eStep(b,avoid){var P=exPool(b).filter(function(x){return (avoid||[]).indexOf(x.e)<0});if(!P.length)return avoid&&avoid.length?null:{k:"e",m:b.id,e:null};
+    var i=Math.abs(((S.dmN||0)*7+today())%P.length);return {k:"e",m:b.id,e:P[i].e}}
+  function build(){var c=dmCur();if(!c)return null;var b=bOf(c.m);if(!b)return null;
+    var it=[c],g=gStep(b,c);if(g)it.push(g);it.push(eStep(b));
+    c.t=lLabel(c);S.dmN=(S.dmN||0)+1;S.dm={v:1,id:S.dmN,d0:today(),it:it,ok:{},r:0};save();return S.dm}
+  function dmGet(){if(!on())return null;var D=S.dm;
+    if(window.GHOST)return D&&D.v===1?D:null;
+    if(!D||D.v!==1||(D.r&&D.rd!=null&&D.rd<today()))D=build();
+    return D}
+  window.dmGet=dmGet;
+  function lDone(s){if(s.b==="mod"){var b=bOf(s.m);return !!(b&&obDone(b))}
+    var r=(S.lsn||{})[K(s.m,s.n)];if(r&&(r.fin||(r.bk&&r.bk[s.b])))return true;
+    if(s.d1&&s.b==="core"&&S.d1&&S.d1.mini)return true;return false}
+  /* ✓ every step done anywhere; the last one → +MIS_COIN, once */
+  var TICKING=0;
+  function dmTick(quiet){var D=S.dm;if(!D||D.v!==1||window.GHOST||TICKING)return D;TICKING=1;try{var ch=0;
+    D.it.forEach(function(s,i){if(D.ok[i])return;if(s.k==="l"&&lDone(s)){D.ok[i]=1;ch=1;if(!quiet)window.DMJUST=i}});
+    var n=dmN(D);if(n>=D.it.length&&!D.r){D.r=1;D.rd=today();S.coins=(S.coins||0)+MIS_COIN;
+      try{S.misDays=S.misDays||[];var dd=misDay();if(S.misDays.indexOf(dd)<0)S.misDays.push(dd);if(S.misDays.length>400)S.misDays=S.misDays.slice(-400)}catch(e){}
+      ch=1;save();try{bar()}catch(e){}setTimeout(function(){try{misParty()}catch(e){}},600)}
+    if(ch)save()}finally{TICKING=0}return D}
+  window.dmTick=dmTick;
+  function dmN(D){D=D||S.dm;if(!D)return 0;return D.it.filter(function(s,i){return !!D.ok[i]}).length}
+  function dmFirst(D){D=D||S.dm;if(!D)return -1;for(var i=0;i<D.it.length;i++)if(!D.ok[i])return i;return -1}
+  function hitG(k){var D=S.dm;if(!D||D.v!==1||window.GHOST)return;D.it.forEach(function(s,i){if(s.k==="g"&&s.g===k&&!D.ok[i]){D.ok[i]=1;window.DMJUST=i}});save();dmTick(true)}
+  function hitE(){var D=S.dm;if(!D||D.v!==1||window.GHOST)return;D.it.forEach(function(s,i){if(s.k==="e"&&!D.ok[i]){D.ok[i]=1;window.DMJUST=i}});save();dmTick(true)}
+  /* open a step (never a chooser) */
+  function openL(s){var b=bOf(s.m);if(!b){go("home");return}
+    if(s.b==="mod"){if(typeof run==="function")run(b,"cp");else go(b.id);return}
+    if(lsFinN(b.id,s.n)){var c=dmCur();if(c&&!(c.m===s.m&&c.n===s.n))return openL(c)}
+    if(s.b!=="core")window.LSWANT=s.b;lessonN(b,s.n)}
+  function openG(s){var b=bOf(s.m)||obNext();if(!b||!GAMES[s.g]){go("arcade");return}
+    if(s.d1&&typeof d1Play==="function"&&S.d1&&!S.d1.done){d1Play(b,s.g);return}
+    var key=b.id+":"+s.g;if(s.mode){if(s.g==="tubes")S.tmode=s.mode;else if(s.g==="genius")S.gnmode=s.mode}
+    var played=false;try{played=mhPlayed(b,s.g)}catch(e){}
+    S.pick=S.pick||{};if(!S.pick[key])S.pick[key]=1;S.gplayK=S.gplayK||{};S.gplayK[key]=1;save();window.FROMA="mission";if(played)GP.quick=key;GAMES[s.g](b)}
+  function openE(s){window.DMEX=s.e||null;go("myex")}
+  function openStep(s){if(!s)return;if(s.k==="l")openL(s);else if(s.k==="g")openG(s);else openE(s)}
+  window.dmOpen=function(i){var D=dmGet();if(!D)return;if(i==null)i=dmFirst(D);if(i<0)return;openStep(D.it[i])};
+  function label(s){if(s.k==="l")return s.t||lLabel(s);if(s.k==="g")return [GICONS[s.g]||"🎮",t(s.g)];
+    return ["✨",s.e?"Expression: “"+s.e+"”":"Review an expression · My expressions"]}
+  function mins(s){return s.k==="l"?MIN[s.b]||5:s.k==="g"?3:2}
+  /* swap: one a week */
+  function swLeft(){return !(S.dmSw&&S.dmSw.w===wk())}
+  function swFor(D,i){var s=D.it[i],b=bOf(s.m);if(!b||D.ok[i])return null;
+    if(s.k==="g"){if(s.d1&&!(S.d1&&S.d1.done))return null;var avoid=D.it.filter(function(x){return x.k==="g"}).map(function(x){return x.g});var l=D.it.filter(function(x){return x.k==="l"})[0]||{};var g=gStep(b,{b:l.b,n:l.n},avoid);return g}
+    if(s.k==="e"){var e=eStep(b,[s.e]);return e&&e.e?e:null}
+    var c=dmCur();if(!c||(c.m===s.m&&c.n===s.n&&c.b===s.b))return null;c.t=lLabel(c);return c}
+  function swap(i,card){var D=dmGet();if(!D||!swLeft())return;var ns=swFor(D,i);if(!ns)return;D.it[i]=ns;delete D.ok[i];S.dmSw={w:wk()};save();dmTick(true);
+    var nc=b9Card(card&&card.dataset.where||"hub");if(card&&card.parentNode)card.replaceWith(nc);try{var f=nc.querySelectorAll(".dp-it")[i];if(f)f.focus()}catch(e){}}
+  /* the card (Home = the current module's hub, #plan, account) */
+  function card(where){var D=dmGet(),c=h("section",{class:"fbtd b9-plan b15-mis b9-"+where,"aria-label":"Today's mission"});c.dataset.where=where;
+    if(!D){c.appendChild(h("div",{class:"fbtd-h"},h("b",null,"🎯 Today's mission"),h("small",null,"")));c.appendChild(h("p",{class:"b15-mod"},"🏁 Your path is complete! Explore the extra lessons and the Arcade."));
+      c.appendChild(explore(null));return c}
+    dmTick(true);var n=dmN(D),N=D.it.length,done=n>=N,nx=dmFirst(D);c.classList.toggle("ok",done);
+    var hd=h("div",{class:"fbtd-h"},h("b",null,done?"✅ Today's mission complete! +"+MIS_COIN+" 🪙":"🎯 Today's mission"),done?null:h("small",{class:"b9-cnt"},n+" / "+N));
+    [].forEach.call(hd.querySelectorAll("b,small"),function(x){x.dataset.ptx="1"});c.appendChild(hd);
+    if(window.DMJUST!=null&&done)window.DMJUST=null;if(window.DMJUST!=null&&D.it[window.DMJUST]){var L0=label(D.it[window.DMJUST]);c.appendChild(h("p",{class:"b15-just",role:"status"},"✓ "+L0[1]+" · "+n+" of "+N+(done?"":" · next step below")));window.DMJUST=null}
+    var l=D.it.filter(function(x){return x.k==="l"})[0],cm=null;try{cm=obNext()}catch(e){}
+    if(l&&(where!=="hub"||!cm||(cm.base||cm).id!==l.m)){var lb=bOf(l.m);if(lb)c.appendChild(h("p",{class:"b15-mod"},"📘 "+lb.t))}
+    if(!done&&D.d0<today())c.appendChild(h("p",{class:"b15-old"},"⏳ Still open from "+(today()-D.d0===1?"yesterday":"an earlier day")+": finish it to get a new one."));
+    var list=h("div",{class:"dp-list fbtd-l b15-l"}),left=swLeft();
+    D.it.forEach(function(s,i){var ok=!!D.ok[i],L=label(s);
+      var b=h("button",{type:"button",class:"dp-it"+(ok?" ok":"")+(i===nx?" nx":""),"aria-label":L[1]+(ok?" (done)":" (not done yet)"),onclick:function(){openStep(s)}},
+        h("span",{class:"dp-ck","aria-hidden":"true"},ok?"✓":""),h("span",{class:"dp-ic","aria-hidden":"true"},L[0]),h("span",{class:"dp-tx"},L[1]),h("span",{class:"dp-min"},ok?"done":"~"+mins(s)+" min"));
+      var r=h("div",{class:"b15-r"},b);
+      if(!ok&&!done&&swFor(D,i)){var sw=h("button",{type:"button",class:"b15-sw","aria-label":left?"Swap this step for another one":"No swaps left this week",title:left?"Swap (1 a week)":"No swaps left this week",disabled:left?null:true,onclick:function(){swap(i,c)}},"↻",h("span",{class:"b15-swt"}," Swap"));r.appendChild(sw)}
+      list.appendChild(r)});
+    c.appendChild(list);
+    if(!done){var go1=h("button",{type:"button",class:"btn fbtd-go"},n?"Continue →":"Start →");go1.addEventListener("click",function(){openStep(D.it[dmFirst(D)])});
+      c.appendChild(h("div",{class:"b15-ft"},h("div",{class:"b15-meta"},h("p",{class:"b9-coin"},"Finish all 3: +"+MIS_COIN+" 🪙"),h("small",{class:"b15-swl"},left?"↻ 1 swap left this week":"↻ No swaps left this week")),go1))}
+    else{var xp=explore(c);xp.hidden=true;
+      var nxb=h("button",{type:"button",class:"btn b15-next"},"Next class →");nxb.addEventListener("click",function(){var cc=dmCur();if(cc)openStep(cc);else go("map")});
+      var exb=h("button",{type:"button",class:"btn ghost b15-more","aria-expanded":"false"},"Explore more");exb.addEventListener("click",function(){xp.hidden=!xp.hidden;exb.setAttribute("aria-expanded",xp.hidden?"false":"true");if(!xp.hidden)try{xp.querySelector("button").focus()}catch(e){}});
+      c.appendChild(h("div",{class:"b15-done"},exb,nxb));c.appendChild(xp)}
+    return c}
+  function explore(){var m=null;try{m=window.b14Cur?b14Cur():obNext()}catch(e){}
+    return h("div",{class:"b15-x",role:"group","aria-label":"Explore more"},
+      h("button",{type:"button",class:"btn ghost",onclick:function(){go("port")}},"⚓ Extra lessons"),
+      h("button",{type:"button",class:"btn ghost",onclick:function(){if(m)go("mod/"+m.id+"/games");else go("arcade")}},"🎮 Arcade"))}
+  window.b15Card=card;
+  /* ---- wiring: the old plan (S.dp / B9) no longer drives the card ---- */
+  b9Card=function(where){return card(where||"hub")};
+  b9G=function(){return null};
+  b9Check=function(){return false};
+  b9AcctList=function(){var D=dmGet(),box=h("div",{class:"b9-acct"});if(!D)return box;var n=dmN(D);box.appendChild(h("p",{class:"hint b9-acc-n"},n>=D.it.length?"✅ Today's mission complete · +"+MIS_COIN+" 🪙":n+" of "+D.it.length+" done · finish all 3: +"+MIS_COIN+" 🪙"));
+    var c=card("acct");var l=c.querySelector(".b15-l");if(l)box.appendChild(l);return box};
+  misN=function(){var D=dmGet();return D?dmN(D):0};
+  misFirst=function(){var D=dmGet();if(!D)return null;var i=dmFirst(D);return i<0?null:"m"+i};
+  misGo=function(k){var i=+String(k||"").replace(/^m/,"");if(isNaN(i))i=null;window.dmOpen(i)};
+  misPage=function(){try{history.replaceState(null,"","#home")}catch(e){}route()};
+  misTick=function(k){if(!on()||window.GHOST)return;try{var M0=misGet();M0[k]=1;save()}catch(e){}if(k==="e")hitE()};
+  misParty=function(){if(document.getElementById("misparty"))return;[].forEach.call(document.querySelectorAll(".obtoast"),function(t){t.remove()});
+    var ov=h("div",{id:"misparty",class:"mi-pop",role:"dialog","aria-modal":"true","aria-label":"Today's mission complete"},
+      h("div",{class:"mi-popc"},h("div",{class:"mi-conf","aria-hidden":"true"},"🎉"),h("h2",null,"Today's mission complete!"),h("p",null,"You did all 3 steps. ",h("b",null,"+"+MIS_COIN+" 🪙")),
+        h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 Missão de hoje cumprida!"),h("button",{type:"button",class:"btn",onclick:function(){ov.remove()}},"Great!")));
+    ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});document.body.appendChild(ov);try{goldCoins(ov)}catch(e){}try{ov.querySelector(".btn").focus()}catch(e){}};
+  b9MisBox=function(out){try{var D=dmGet();if(!D)return null;dmTick(true);var i=dmFirst(D);if(i<0)return null;var s=D.it[i],L=label(s);
+    var b=h("button",{type:"button",class:"btn fbmis-go"},L[0]+" "+L[1]+" →");b.addEventListener("click",function(){if(out)lsOut(function(){openStep(s)});else openStep(s)});
+    return h("div",{class:"fbmis"},h("span",{class:"fbmis-l"},"🎯 Today's mission · "+dmN(D)+" of "+D.it.length+" done"),h("p",null,"Next step: "+L[1]+" (~"+mins(s)+" min)."),b)}catch(e){return null}};
+  if(typeof b13Kick==="function")b13Kick=function(){var D=dmGet();if(!D)return "🎯 Today's mission";var n=dmN(D),N=D.it.length;return n>=N?"✅ Today's mission complete!":["🎯 Today's mission · ",h("span",{class:"b13-n"},n+" / "+N)]};
+  /* ticks from anywhere */
+  var bd=lsBlkDone;lsBlkDone=function(){var r=bd.apply(this,arguments);try{dmTick()}catch(e){console.error(e)}return r};
+  var gp=lsGamePlayed;lsGamePlayed=function(){var r=gp.apply(this,arguments);try{dmTick()}catch(e){console.error(e)}return r};
+  var ts=touchStreak;touchStreak=function(x){var r=ts.apply(this,arguments);try{if(x==="game"&&cur&&cur.k&&GAMES[cur.k])hitG(cur.k)}catch(e){console.error(e)}
+    try{if(x==="game"&&(window.FROMA==="mission"||window.FROMA==="d1done"))setTimeout(backBtn,120)}catch(e){}return r};
+  /* the end of a game opened from the mission: "🎯 Back to today's mission" */
+  function backBtn(){try{var a=document.getElementById("app");if(!a||a.querySelector(".b15-back"))return;var fa=window.FROMA;if(fa!=="mission"&&fa!=="d1done")return;
+    var bs=[].slice.call(a.querySelectorAll(".card.res button,.rowend button,button")).filter(function(b){return /^[^A-Za-z]*(Back|Voltar|Quit game|Sair)\b|^🎉 Continue →$/i.test((b.textContent||"").trim())&&!b.closest(".gnav")&&!b.closest(".fbag")});
+    var nb=h("button",{type:"button",class:"btn b15-back",onclick:function(){var f=window.FROMA;window.FROMA=null;go(f==="d1done"?"d1done":"home")}},"🎯 Back to today's mission");
+    if(bs.length){bs[0].replaceWith(nb)}else{var c=a.querySelector(".card.res")||a.querySelector(".card");if(c)c.appendChild(nb)}}catch(e){console.error(e)}}
+  window.b15BackBtn=backBtn;
+  /* Day 1's game end → Home (the mission card), not a "Day 1 done" screen */
+  if(typeof d1Done==="function"){var dd=d1Done;d1Done=function(){var r=dd.apply(this,arguments);try{if(on()){dmTick(true);app();try{history.replaceState(null,"","#home")}catch(e){}cur=null;route()}}catch(e){console.error(e)}return r}}
+  /* My expressions from the mission: its expression comes in the round */
+  if(typeof mxDraw==="function"){var md=mxDraw;mxDraw=function(n){var Q=md.apply(this,arguments);try{var e=window.DMEX;window.DMEX=null;if(e&&!Q.some(function(x){return x.e===e})){var x=exFind(e);if(x&&x.m){x=Object.assign({},x);if(Q.length)Q[0]=x;else Q.push(x)}}}catch(err){}return Q}}
+  /* lessons: after a part → back to the mission (Home); opening a lesson whose first part is done → straight to its next open part (no chooser) */
+  var pk=lsPick;lsPick=function(just){try{if(LS&&LS.sh&&!(typeof d1Act==="function"&&d1Act())){var m=LS.m,b=m.base||m,n=m.ln||1,SH=lsShInfo(b,n);
+      if(SH){var ord=[];SH.steps.forEach(function(s){var x=lsBlkOf(s);if(x&&x!=="end"&&ord.indexOf(x)<0)ord.push(x)});var left=ord.filter(function(x){return !SH.bk[x]});
+        if(!left.length)return pk.apply(this,arguments);
+        if(just){dmTick();var cm=null;try{cm=obNext()}catch(e){}var home=!cm||(cm.base||cm).id===b.id||(S.dm&&S.dm.it.some(function(s){return s.k==="l"&&s.m===b.id}));
+          lsOut(function(){go(home?"home":b.id)});return}
+        LS.pick=false;var r0=lsMem(lsK(m));r0.cb=left[0];save();lsJump(left[0]);return}}}catch(e){console.error(e)}
+    return pk.apply(this,arguments)};
+  /* toasts about parts / the plan float over buttons on phones: the card says it instead */
+  if(typeof obToast==="function"){var ob=obToast;obToast=function(txt){try{if(on()&&/parts? (done|of the lesson)|Today's plan|Mission:|All parts done/i.test(String(txt)))return}catch(e){}return ob.apply(this,arguments)}}
+  /* Home renders: keep the ✓ fresh */
+  var ot=obToday;obToday=function(){try{if(on()){dmGet();dmTick(true)}}catch(e){console.error(e)}return ot.apply(this,arguments)};
+  /* PT lines (A1) */
+  if(typeof ptxDict2==="function"){var pd=ptxDict2;ptxDict2=function(){var D=pd.apply(this,arguments);if(!D.__b15){D.__b15=1;
+    var A={"🎯 Today's mission":"Missão de hoje","Today's mission":"Missão de hoje","Next class →":"Próxima aula →","Explore more":"Explorar mais","⚓ Extra lessons":"Aulas extras",
+      "🎮 Arcade":"Arcade","🎯 Back to today's mission":"Voltar à missão de hoje","Today's mission complete!":"Missão de hoje cumprida!","↻ 1 swap left this week":"1 troca disponível nesta semana",
+      "↻ No swaps left this week":"Sem trocas nesta semana"};Object.keys(A).forEach(function(k){if(!D[k])D[k]=A[k]})}return D}}
+})();
+/* /LUISA-B15 */
 
 
 </script>
