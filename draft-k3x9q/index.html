@@ -27960,6 +27960,8 @@ function ptxApply(a){try{var m=LS&&(LS.m.base||LS.m);if(!m||["A1","A2"].indexOf(
   try{Object.keys(PTX_T||{}).forEach(function(k){if(PTX_T[k]&&T.pt&&!T.pt[k])T.pt[k]=PTX_T[k]})}catch(e){}
   var ap=lsPtApply;lsPtApply=function(){if(lsPtOn()){var a=document.getElementById("app");if(a&&LS){LSPT_BUSY=true;ptxApply(a);LSPT_BUSY=false}}return ap.apply(this,arguments)};
 })();
+/* item 3: the old Level check address (#start) → My account (the new level-change request) for students with a profile */
+(function(){if(!navOn())return;var rt=route;route=function(){var k=navK()[0];if(k==="start"&&S.name&&S.ob&&!(typeof lmTeacher==="function"&&lmTeacher())){try{history.replaceState(null,"","#account")}catch(e){}return rt.apply(this,arguments)}return rt.apply(this,arguments)}})();
 /* NAV-END */
 
 </script>
