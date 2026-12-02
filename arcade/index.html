@@ -3411,7 +3411,7 @@ function modulePage(m,part){
   part=Math.max(1,Math.min(PARTS.length,part));S.mpart[m.id]=part;save();window.FROMM=m.id+"/"+part;
   function partDone(i){var ks=PARTS[i][3];if(!ks.length)return false;return ks.every(function(k){return k==="guide"?!!S.read[m.id]:k==="cp"?passed(m):(s[k]||0)>0})}
   var mi=M.indexOf(m),sameLv=M.filter(function(z){return z.lv===m.lv});
-  var _spm=/^sp-/.test(m.id),_trk=typeof trackOf==="function"&&trackOf(m);a.appendChild(h("nav",{class:"crumbs","aria-label":"Breadcrumb"},h("button",{class:"link",onclick:function(){go(_spm?"sports":_trk?"trk-"+_trk:"home")}},"← "+(_spm?"Sports":_trk?TRACKS[_trk].t:t("all"))),h("span",null,"/"),h("button",{class:"lvswitch","aria-label":"Change level or module",title:"Change level or module",onclick:function(ev){lvMenu(m,ev.currentTarget)}},lvTag(m.lv,true)," "+LEVELS[m.lv]+" ▾"),h("span",null,"/"),h("span",{class:"crmod"},mi>=0?"Module "+(sameLv.indexOf(m)+1)+" of "+sameLv.length:"Extra lesson")));
+  var _spm=/^sp-/.test(m.id),_trk=typeof trackOf==="function"&&trackOf(m);a.appendChild(h("nav",{class:"crumbs","aria-label":"Breadcrumb"},h("button",{class:"link",onclick:function(){go(_spm?"sports":_trk?"trk-"+_trk:"home")}},"← "+(_spm?"Sports":_trk?TRACKS[_trk].t:t("all"))),h("span",null,"/"),h("button",{class:"lvswitch","aria-label":"Change level or module",title:"Change level or module",onclick:function(ev){lvMenu(m,ev.currentTarget)}},lvTag(m.lv,true)," "+LEVELS[m.lv]+" ▾"),h("span",null,"/"),h("span",{class:"crmod"},mi>=0?b16ModPos(m,sameLv):"Extra lesson")));
   a.appendChild(h("div",{class:"mhead mhead2"},h("div",{class:"mhl"},
     h("h1",null,m.t),
     h("div",{class:"chips"},h("span",{class:"chip"},"Grammar: "+m.g),h("span",{class:"chip"},"Vocabulary: "+m.v)),
@@ -4059,7 +4059,7 @@ function arcadeEnd(m,k,win,line,lvl){
     if(win){var rec=!S.best[key]||el2<S.best[key];if(rec)S.best[key]=el2;tmLine="⏱ "+fmtT(el2)+(rec?" · 🏆 New record!":" · Best "+fmtT(S.best[key]))}else tmLine="⏱ "+fmtT(el2);cur.tm=null}
   if(cur&&cur.pts!=null&&cur.pk===k){S.best=S.best||{};var pk=m.id+":"+k+":pts",pr=cur.pts>(S.best[pk]||0);if(pr)S.best[pk]=cur.pts;tmLine=(tmLine?tmLine+" · ":"")+"⚡ "+cur.pts+" points"+(pr?" · 🏆 New record!":S.best[pk]?" · Best "+S.best[pk]:"");cur.pts=null}
   var a=app(),up=false,gain=0;touchStreak("game");
-  if(win){S.won=S.won||{};S.won[m.id+":"+k]=Math.max(S.won[m.id+":"+k]||0,lvl);gain=10+lvl*5;S.xp+=30;if(lvl<5&&(S.lv[m.id+":"+k]||1)<=lvl){S.lv[m.id+":"+k]=lvl+1;up=true}if(lvl<5){if(!S.pick)S.pick={};S.pick[m.id+":"+k]=Math.min(lvl+1,maxLv(m,k))}}else S.xp+=5;
+  if(win){S.won=S.won||{};S.won[m.id+":"+k]=Math.max(S.won[m.id+":"+k]||0,lvl);gain=10/* LUISA-B16: max +10 a round */;S.xp+=30;if(lvl<5&&(S.lv[m.id+":"+k]||1)<=lvl){S.lv[m.id+":"+k]=lvl+1;up=true}if(lvl<5){if(!S.pick)S.pick={};S.pick[m.id+":"+k]=Math.min(lvl+1,maxLv(m,k))}}else S.xp+=5;
   S.coins+=gain;save();bar();
   a.appendChild(h("div",{class:"card res notch"},
     h("span",{class:"label"},m.t+" · "+t(k)+" · "+t("level")+" "+lvl),
@@ -4227,7 +4227,7 @@ function zap(m){
     field.appendChild(it.el);items.push(it);
   }
   function over(){
-    var a=app(),key=m.id+":zap",best=S.lv[key]||1,nb=lvl>best,gain=pts*2;touchStreak("game");S.best=S.best||{};var pk=m.id+":zap:pts",pr=kp>(S.best[pk]||0);if(pr)S.best[pk]=kp;
+    var a=app(),key=m.id+":zap",best=S.lv[key]||1,nb=lvl>best,gain=Math.min(10,pts*2);touchStreak("game");S.best=S.best||{};var pk=m.id+":zap:pts",pr=kp>(S.best[pk]||0);if(pr)S.best[pk]=kp;
     if(nb)S.lv[key]=lvl;S.coins+=gain;S.xp+=pts*3;save();bar();
     a.appendChild(h("div",{class:"card res notch"},
       h("span",{class:"label"},m.t+" · "+t("zap")),
@@ -4329,20 +4329,19 @@ function gIntro(m,k,ui){
   if(GP.quick===m.id+":"+k){GP.quick=null;GP.chosen=null;gReady(ui);return}
   var key=m.id+":"+k,isZ=k==="zap",lvl=isZ?Math.max(1,Math.min(5,(S.pick||{})[key]||1)):lvOf(m,k),mx=isZ?((window.ONLY_GAMES||ALL_LV)?5:Math.max(1,Math.min(5,S.lv[key]||1))):maxLv(m,k),chosen=GP.chosen===key||!!(S.pick||{})[key];GP.chosen=null;
   var tag=h("p",{class:"lvtagline lv"+lvl,style:chosen?"":"visibility:hidden"},t("level")+" "+lvl+" · "+LVN[lvl-1]+" — "+LVTAG[lvl-1]);
-  var playB=h("button",{class:"btn big"+(chosen?"":" needlvl"),"aria-disabled":chosen?"false":"true",onclick:function(){if(playB.classList.contains("needlvl")){nudge();return}gReady(ui)}},"▶ PLAY"),playW=h("span",{class:"playwrap","data-tip":isZ?"Choose your speed first ↑":"Choose your level first ↑"},playB);
-  function nudge(){playW.classList.add("show");pills.classList.remove("pulse");void pills.offsetWidth;pills.classList.add("pulse");var f=pills.querySelector(".lvpill:not([disabled])");try{f&&f.focus({preventScroll:true})}catch(e){}clearTimeout(nudge.t);nudge.t=setTimeout(function(){playW.classList.remove("show");pills.classList.remove("pulse")},2200)}
+  var playB=h("button",{class:"btn big"+(chosen?"":" needlvl"),"aria-disabled":chosen?"false":"true",onclick:function(){if(playB.classList.contains("needlvl")){nudge();return}gReady(ui)}},chosen?"▶ Play · "+LVN[lvl-1]:"Choose a level above ↑"),playW=h("span",{class:"playwrap","data-tip":isZ?"Choose your speed first ↑":"Choose your level first ↑"},playB);
+  function nudge(){try{pills.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}playW.classList.add("show");pills.classList.remove("pulse");void pills.offsetWidth;pills.classList.add("pulse");var f=pills.querySelector(".lvpill:not([disabled])");try{f&&f.focus({preventScroll:true})}catch(e){}clearTimeout(nudge.t);nudge.t=setTimeout(function(){playW.classList.remove("show");pills.classList.remove("pulse")},2200)}
   var pills=h("div",{class:"gpick"},[1,2,3,4,5].map(function(n){return h("button",{class:"pillbtn lvpill"+(chosen&&n===lvl?" on":""),disabled:n>mx,"aria-label":t("level")+" "+n+" "+LVN[n-1]+(n>mx?" (locked)":""),onclick:function(){
       if(!S.pick)S.pick={};S.pick[key]=n;save();
-      if(n===lvl){pills.querySelectorAll(".lvpill").forEach(function(b){b.classList.remove("on")});this.classList.add("on");tag.style.visibility="";playB.classList.remove("needlvl");playB.setAttribute("aria-disabled","false");playW.classList.remove("show");try{playB.focus()}catch(e){}}
+      if(n===lvl){pills.querySelectorAll(".lvpill").forEach(function(b){b.classList.remove("on")});this.classList.add("on");tag.style.visibility="";playB.classList.remove("needlvl");playB.textContent="▶ Play · "+LVN[n-1];playB.setAttribute("aria-disabled","false");playW.classList.remove("show");try{playB.focus()}catch(e){}}
       else{GP.chosen=key;GAMES[k](m)}}},(n>mx?"🔒 ":"")+n,h("small",null,LVN[n-1]))}));
   gOverlay(h("div",{class:"gbox"},
     h("div",{class:"gico","aria-hidden":"true"},GICONS[k]||"🎮"),
     h("h2",null,t(k)),
-    h("p",{class:"label"},isZ?"1 · Choose your starting speed":"1 · Choose your level"),pills,tag,
-    h("p",{class:"label"},"2 · How to play"),
+    h("p",{class:"label"},"How to play"),
     h("ol",{class:"ghow"},HOW[k](lvl).map(function(s){return h("li",null,h("span",{class:"e","aria-hidden":"true"},s[0]),h("span",null,s[1]))})),
     h("p",{class:"hint"},"⏸ Press P or the Pause button to stop the game at any time.",COACH[k]?h("button",{type:"button",class:"link",style:"margin-left:8px",onclick:function(ev){GP.coachAsk=k;ev.currentTarget.textContent="✓ "+tx("I will show you when the game starts","Vou mostrar quando o jogo começar")}},"❔ "+tx("Show me how","Me mostre como")):null),
-    h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},"← Back"),playW)));
+    h("div",{class:"b16-gfoot"},h("p",{class:"label"},isZ?"Choose your starting speed":"Choose your level"),pills,tag,h("div",{class:"rowend"},h("button",{class:"btn ghost",onclick:function(){go(window.FROMA||m.id)}},"← Back"),playW))));
   if(!chosen)setTimeout(function(){var b=pills.querySelector(".lvpill:not([disabled])");try{b&&b.focus({preventScroll:true})}catch(e){}},40);
 }
 function gCount(n,ui,first){
@@ -10149,7 +10148,7 @@ function qwFull(x,v){var q=String(x.q||"");return q.indexOf("___")>=0&&q.length<
 /* ALU-b1-4-02 (29/11): one notice at a time — LEVEL UP waits until the Classic mistake card closes */
 var TOASTQ=[],toastT=0;function toastQ(f){TOASTQ.push(f);if(!toastT)toastT=setInterval(function(){if(document.querySelector(".qwtoast"))return;var g=TOASTQ.shift();if(g)g();if(!TOASTQ.length){clearInterval(toastT);toastT=0}},500)}
 function qwToast(key){var T=qwTgt(key),x=(S.qwhint||{})[key];if(!T||!x)return;var old=document.querySelector(".qwtoast");if(old){old.remove();if(old.classList.contains("lvup"))toastQ(function(){document.body.appendChild(old);setTimeout(function(){if(old.parentNode)old.remove()},8000)})}
-  var el=h("div",{class:"qwtoast",role:"status"},
+  var el=h("div",{class:"qwtoast b16keep",role:"status"},
     h("span",{class:"qwt-ic","aria-hidden":"true"},"💡"),
     h("div",{class:"qwt-tx"},h("b",null,"Classic mistake!"),
       h("p",null,h("s",null,qwFull(x,x.got))," → ",h("b",{class:"qwt-ok"},qwFull(x,x.right))),
@@ -13705,7 +13704,7 @@ function meseland(onLv){
     if(p){var ox=parseFloat(hero.style.left);if(!isNaN(ox)&&ox!==p.x){hero.classList.toggle("face-l",p.x<ox);hero.classList.add("walk");clearTimeout(hero._w);hero._w=setTimeout(function(){hero.classList.remove("walk")},430)}hero.style.left=p.x+"%";hero.style.top=p.y+"%"}
     card.innerHTML="";if(!p){card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},lv+" · "+MESNAME[lv]),h("h3",null,"🚧 Coming soon"),h("p",null,"This island is still being built. It opens after the beta.")));card.appendChild(hint);return}var m=p.m,st=p.bonus?"bonus":stOf(m),ms=wm(lv),d=ms.filter(passed).length,biz=lv==="BIZ",nx=biz?null:LVLS[LVLS.indexOf(lv)+1];
     var status=st==="done"?"★ Final test passed":st==="current"?"▶ You are here"+(nextStep(m)?" · next: "+nextStep(m).n:""):st==="locked"?"🔒 Opens when you pass all the "+LVLS[LVLS.indexOf(lv)-1]+" Final tests":st==="bonus"?"Bonus boat · always open · doesn't count to open the next island":(modStars(m)?"Started · "+modStars(m)+" ★":"Open · not started");
-    card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},(p.bonus?"Bonus · ":"Stage "+(sel+1)+" of "+ms.length+" · ")+(biz?m.lv:lv)+" · "+MESNAME[lv]),h("h3",null,m.t),h("p",null,m.g),h("p",{class:"mes-st "+st},status)));
+    card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},(p.bonus?"Bonus · ":"Stage "+(sel+1)+" · ")+(biz?m.lv:lv)+" · "+MESNAME[lv]),h("h3",null,m.t),h("p",null,m.g),h("p",{class:"mes-st "+st},status)));
     card.appendChild(h("div",{class:"mes-btns"},
       h("button",{class:"mes-b mes-arr",type:"button","aria-label":"Move back",onclick:function(){pick(sel-1)}},"◀"),
       h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go(m.id)}},st==="locked"?"Peek inside":st==="done"?"Play again":st==="current"&&modStars(m)?"Continue":"Enter"),
@@ -14391,8 +14390,8 @@ touchStreak=function(kind){var td=day();if(S.last===td)return;
 /* level up: checked every time the top bar is drawn */
 (function(){var b0=bar;bar=function(){var r=b0.apply(this,arguments);if(window.NINTH||!S.name||document.body.classList.contains("lsn-on"))return r;var p=pLv();
   if(S.plv==null)S.plv=p.lv;else if(p.lv>S.plv){S.plv=p.lv;save();
-    var el=h("div",{class:"qwtoast lvup",role:"status"},h("span",{class:"qwt-ic","aria-hidden":"true"},"⭐"),h("div",{class:"qwt-tx"},h("b",null,"LEVEL UP! "+pRank(p.lv)),h("p",null,"Player level, from your XP. Your English level is your course level.")),h("div",{class:"qwt-b"},h("button",{class:"btn",type:"button",onclick:function(){el.remove();go("achievements")}},"See my level"),h("button",{class:"btn ghost",type:"button",onclick:function(){el.remove()}},"OK")));
-    toastQ(function(){document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},8000)})}
+    var el=h("div",{class:"qwtoast lvup",role:"status"},h("span",{class:"qwt-ic","aria-hidden":"true"},"🎉"),h("div",{class:"qwt-tx"},h("b",null,"Level up! "+pRank(p.lv)),h("p",null,"Your player rank grows with XP.")));
+    toastQ(function(){document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},4000)})}
   return r}})();
 /* medals: days in a row and player level (possible for everyone, no ranking) */
 [[3,20],[7,40],[14,60],[30,100],[60,150],[100,200]].forEach(function(x){MEDALS.push(["days"+x[0],"🔥",x[0]+" days in a row","Log in on "+x[0]+" days in a row.",x[1],function(){return (S.bestStreak||0)>=x[0]}])});
@@ -16828,14 +16827,14 @@ function lesson(m,again){var K=lsK(m),r=lsMem(K);if(again||r.fin||(r.max&&r.sv!=
 function lsExit(){var m=LS&&(LS.m.base||LS.m);lsSave();LS=null;document.body.classList.remove("lsn-on");try{speechSynthesis.cancel()}catch(e){}if(m)modulePage(m)}
 function lsTop(){var s=LS.steps[LS.i],N=LS.steps.length,pct=Math.round((LS.i+1)/N*100);
   return h("div",{class:"lsn-top"},h("button",{type:"button",class:"lsn-x","aria-label":tx("Close the lesson and go back to the module","Fechar a aula e voltar ao módulo"),onclick:lsExit},"✕"),
-    h("div",{class:"lsn-meta"},h("small",null,h("b",null,(LS.i+1)+" / "+N)," · "+s.n),h("div",{class:"lsn-bar",role:"progressbar","aria-label":"Progress","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(pct)},h("i",{style:"width:"+pct+"%"}))),
+    h("div",{class:"lsn-meta"},h("small",null,s.n),h("div",{class:"lsn-bar",role:"progressbar","aria-label":"Progress","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(pct)},h("i",{style:"width:"+pct+"%"}))),
     h("span",{class:"lsn-coins"},"🪙 +"+Math.max(0,S.coins-LS.coins0)))}
 function lsNeed(j){var s=LS.steps[j];return (s.k==="q"&&(s.qs||[s.q]).some(function(x,n){return LS.ans[n?j+"."+n:j]==null}))||((s.k==="act"||s.k==="prod")&&!LS.done[j])}
 function lsGo(j){if(j<0||j>=LS.steps.length)return;LS.i=j;if(j>LS.max)LS.max=j;lsShow()}
 function lsDots(){var box=h("nav",{class:"lsn-dots","aria-label":tx("Lesson screens","Telas da aula")}),grp=null,last=null,N=LS.steps.length;
   LS.steps.forEach(function(s,j){if(s.g!==last){last=s.g;var P=LSPART[s.g];grp=h("div",{class:"lsn-grp",role:"group",title:tx(P[0],P[1]),"aria-label":tx(P[0],P[1])});box.appendChild(grp)}
-    var K=LSKIND[s.k]||LSKIND.q,seen=j<=LS.max,lab=tx("Screen "+(j+1)+" of "+N+": "+K[0],"Tela "+(j+1)+" de "+N+": "+K[1]);
-    grp.appendChild(h("button",{type:"button",class:"lsn-dot"+(seen?" seen":"")+(j===LS.i?" cur":""),disabled:!seen,"aria-label":lab,title:lab,"aria-current":j===LS.i?"step":null,onclick:function(){if(j<=LS.max)lsGo(j)}}))});
+    var K=LSKIND[s.k]||LSKIND.q,seen=j<=LS.max,lab=tx(K[0],K[1]);
+    grp.appendChild(h("button",{type:"button",class:"lsn-dot"+(seen?" seen":"")+(j===LS.i?" cur":""),disabled:!seen,"aria-label":lab,"aria-current":j===LS.i?"step":null,onclick:function(){if(j<=LS.max)lsGo(j)}}))});
   return box}
 function lsFoot(){var s=LS.steps[LS.i],need=lsNeed(LS.i),wrap=h("div",{class:"lsn-footwrap"});
   wrap.appendChild(h("div",{class:"lsn-foot"},h("button",{type:"button",class:"btn ghost",disabled:LS.i===0,onclick:function(){lsGo(LS.i-1)}},"← Back"),
@@ -16981,7 +16980,7 @@ function lsChecklist(m){var D=INPUT2[m.id],G=GR[m.id],r=lsMem(m.id),self=r.self|
   upd();return box}
 function lsEnd(m,s,b){var acts=LS.steps.filter(function(st,j){return st.k==="act"&&LS.done[j]}).length;
   b.appendChild(h("div",{class:"lsn-card glow",style:"text-align:center"},h("span",{class:"lsn-big","aria-hidden":"true"},"🎉"),h("h2",{class:"lsn-h"},tx("Lesson complete!","Aula concluída!")),
-    h("div",{class:"lsn-stats"},h("span",null,h("b",null,LS.ok+" / "+LS.tot),tx("right answers","acertos")),h("span",null,h("b",null,acts+" / "+LSACTS.length),tx("activities","atividades")),h("span",null,h("b",null,"🪙 +"+Math.max(0,S.coins-LS.coins0)),tx("coins","moedas"))),
+    h("div",{class:"lsn-stats"},h("span",null,h("b",null,LS.ok+" / "+LS.tot),tx("right answers","acertos")),h("span",null,h("b",null,"🪙 +"+Math.max(0,S.coins-LS.coins0)),tx("coins","moedas"))),
     lsChecklist(m),
     passed(m)?h("p",{class:"lsn-pt"},tx("✓ Final test passed. Want more practice? Go to the Arcade.","✓ Teste final aprovado. Quer praticar mais? Vá para o Arcade.")):h("p",{class:"lsn-pt"},tx("Next: the final test opens the certificate. If you do it later, it stays on your to-do list.","Próximo: o teste final libera o certificado. Se deixar para depois, ele fica nas suas pendências.")),
     h("div",{class:"lsn-end"},passed(m)?null:h("button",{type:"button",class:"btn",onclick:function(){var mm=LS.m;lsSave();LS=null;document.body.classList.remove("lsn-on");run(mm,"cp")}},"🎓 Final test"),
@@ -22944,14 +22943,14 @@ function obToday(){var a=app(),O=S.ob,m=obNext(),g=obGoal(),B=obFirstDone();cur=
     /* LUISA-SHORT: 15 min or less → the day's lesson is the situation + the conversation; the other parts (games, grammar, read more) are picked later */
     var SH=n?lsShInfo(m,n):null,mid=!!(SH&&SH.mid);
     var piece=SH?"The situation and the conversation · about "+SH.coreN+" screens."+(O.mins===5?" Your place is saved.":""):"The full lesson, then a game to practise.";
-    var title=(n?navLsTitle(m.id,n):"Practise and final test")+(mid?" · "+SH.done+" of "+SH.total+" parts done":""),doneToday=dn.fin;
+    var title=(n?navLsTitle(m.id,n):"Practise and final test")+"",doneToday=dn.fin;
     var card=h("section",{class:"card obl"},h("span",{class:"label"},doneToday?"✅ Done for today":"Today's lesson · "+O.mins+" min"),
       h("h2",null,m.t),h("p",{class:"obsit"},(lmSitT(m,n)?lmSitT(m,n)+" · ":"")+title),
       h("p",{class:"hint"},mid?(doneToday?"Great work! Want more? Pick a part (optional). The rest waits for tomorrow.":"Pick what to do first:"):doneToday?"Great work! Come back tomorrow, or keep going if you want.":soon?lsSoonTx(n):piece),
       mid?lsbOpts(m,n,SH,false):h("button",{type:"button",class:"btn obgo",onclick:function(){if(n)lessonN(m,n);else go(m.id)}},doneToday?"Keep going →":started?"▶ Continue":"▶ Start"),
       !SH&&doneToday&&lsHasGames(m)?h("button",{type:"button",class:"btn ghost",onclick:function(){modulePage(m,5)}},"🕹️ Games for this module"):null);
     wrap.appendChild(card);
-    wrap.appendChild(h("div",{class:"obprogrow"},h("small",null,m.lv+" · "+lvDone+" of "+lvMods.length+" modules"),h("div",{class:"prog"},h("i",{style:"width:"+Math.round(lvDone/Math.max(1,lvMods.length)*100)+"%"}))));
+    wrap.appendChild(h("div",{class:"obprogrow"},h("small",null,m.lv),h("div",{class:"prog"},h("i",{style:"width:"+Math.round(lvDone/Math.max(1,lvMods.length)*100)+"%"}))));
     var acc=(S.obAcc||[]).slice(-2);if(acc.length===2&&acc.every(function(x){return x.a>=.9})&&!(S.skip||{})[m.id]&&!passed(m)&&BK[m.id])
       wrap.appendChild(h("section",{class:"card obeasy"},h("p",null,"😎 Your last two lessons looked easy for you. Want to try the short test and skip ",h("b",null,m.t),"?"),h("button",{type:"button",class:"btn ghost",onclick:function(){obSkipTest(m)}},"Take the skip test")))}
   if(O.pil&&O.pil.lisLater)wrap.appendChild(h("section",{class:"card obeasy"},h("p",null,"🎧 Finish your level check: the listening part takes 1 minute."),h("button",{type:"button",class:"btn ghost",onclick:obLisLater},"Do it now")));
@@ -25059,23 +25058,23 @@ function cuEsc0(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</
 function gsDu(en,pt){return pt==null||pt===""?en:'<span class="gsen">'+en+'</span><span class="gspx" lang="pt">'+pt+'</span>'}
 function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width:600px)").matches,j=LS.i,X=D.ptx,P=X||{},
   N=["Story","Rule","Mistake","Check"],NP=["História","Regra","Erro","Teste"],
-  du=function(en,pt){return X?gsDu(en,pt):en},T=function(k,en,pt){return '<span class="gsttl">'+du(k+' · '+en,k+' · '+pt)+'</span>'},
+  du=function(en,pt){return X?gsDu(en,pt):en},T=function(k,en,pt){return '<span class="gsttl">'+du(en,pt)+'</span>'},
   S1=T(1,'The story','A história')+'<p class="gsbig">'+D.story+'</p>'+(D.tl?(narrow&&D.vrows?gsTlV(D):gsTlH(D.tl))+(D.leg?(P.leg?'<div class="gsen">'+D.leg+'</div><div class="gspx" lang="pt">'+P.leg+'</div>':D.leg):(X?'<div class="gsen">'+GSLEG+'</div><div class="gspx" lang="pt">'+GSLEG_PT+'</div>':GSLEG)):(D.vis||"")),
   S2=D.uses?T(2,'The rule','A regra')+'<p class="gsbig">'+du(D.rule,P.rule)+'</p>'+gsUsesHtml(D.uses,X)+(D.pt&&m.lv!=="C1"?gsPtHtml(D.pt):''):T(2,'The rule','A regra')+'<p class="gsbig">'+du(D.rule,P.rule)+'</p><div class="gsform"><div>'+D.form[0]+'<small>'+du(D.form[1],P.form&&P.form[0])+'</small></div><div class="gsarr">→</div><div>'+D.form[2]+'<small>'+du(D.form[3],P.form&&P.form[1])+'</small></div></div>'+D.ex.map(function(e){return '<p class="gsbig gsex">'+e+'</p>'}).join('')+(D.pt&&m.lv!=="C1"?gsPtHtml(D.pt):''),
   S3=T(3,'The mistake','O erro')+'<div class="gscmp"><div class="no'+(D.badLab?' soft':'')+'">'+(D.badLab?du(D.badLab,P.bad):'✗')+' <s>'+D.bad[0]+'</s></div><div class="yes">'+(D.goodLab?du(D.goodLab,P.good):'✓')+' '+D.bad[1]+'</div></div><p class="gsbig">'+du(D.tip,P.tip)+'</p>',
   S4=T(4,'Check','Teste')+'<div class="gsq"></div>',
   pt=function(){return !!(X&&S.gsPt)},L2=function(en,ptx){return pt()?ptx:en};
   var deck=h("div",{class:"gsdeck",tabindex:"0","aria-roledescription":"carousel","aria-label":"Grammar · "+s.p.t});
-  [S1,S2,S3,S4].forEach(function(x,k){var sl=h("div",{class:"gsslide"+(k%2?" alt":""),role:"group","aria-roledescription":"slide","aria-label":(k+1)+" of 4: "+N[k]});sl.innerHTML=x;deck.appendChild(sl)});
+  [S1,S2,S3,S4].forEach(function(x,k){var sl=h("div",{class:"gsslide"+(k%2?" alt":""),role:"group","aria-roledescription":"slide","aria-label":N[k]});sl.innerHTML=x;deck.appendChild(sl)});
   var chips=h("div",{class:"gschips"}),cur=0,pv=h("button",{type:"button",class:"gsside prev"}),nx=h("button",{type:"button",class:"gsside next"}),cnt=h("p",{class:"gscnt"});
   pv.innerHTML='<span class="ic" aria-hidden="true">←</span><span class="lb"></span>';nx.innerHTML='<span class="ic" aria-hidden="true">→</span><span class="lb"></span>';
-  N.forEach(function(t,k){chips.appendChild(h("button",{type:"button",class:"gschip",onclick:function(){go(k)}},(k+1)+" "+t))});
+  N.forEach(function(t,k){chips.appendChild(h("button",{type:"button",class:"gschip",onclick:function(){go(k)}},t))});
   var wrap=h("div",{class:"gswrap"+(pt()?" gs-ptmode":"")}),ptb=X?h("button",{type:"button",class:"gsptbtn","aria-pressed":"false"}):null;
   if(ptb)ptb.onclick=function(){S.gsPt=!S.gsPt;save();wrap.classList.toggle("gs-ptmode",pt());upd()};
   function go(k){cur=Math.max(0,Math.min(3,k));var sl=deck.children[cur];deck.scrollTo({left:sl.offsetLeft-deck.children[0].offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});upd()}
-  function upd(){var Nn=pt()?NP:N;[].forEach.call(chips.children,function(c,k){c.textContent=(k+1)+" "+Nn[k];c.classList.toggle("on",k===cur);c.classList.toggle("done",k<cur);c.setAttribute("aria-current",k===cur?"step":"false")});
+  function upd(){var Nn=pt()?NP:N;[].forEach.call(chips.children,function(c,k){c.textContent=Nn[k];c.classList.toggle("on",k===cur);c.classList.toggle("done",k<cur);c.setAttribute("aria-current",k===cur?"step":"false")});
     if(ptb){ptb.textContent=pt()?"🇬🇧 Back to English":"🇧🇷 Ver em português";ptb.setAttribute("aria-pressed",pt()?"true":"false");ptb.setAttribute("lang",pt()?"en":"pt")}
-    cnt.textContent=(cur+1)+" / 4";pv.hidden=cur===0;var pl=L2("Back: ","Voltar: ")+(Nn[cur-1]||""),nl=cur<3?L2("Next: ","Próximo: ")+Nn[cur+1]:LS.alone?(X?L2("Back to the module","Voltar ao módulo"):tx("Back to the module","Voltar ao módulo")):(X?L2("Go on with the lesson","Seguir com a aula"):tx("Go on with the lesson","Seguir com a aula"));
+    cnt.textContent="";pv.hidden=cur===0;var pl=L2("Back: ","Voltar: ")+(Nn[cur-1]||""),nl=cur<3?L2("Next: ","Próximo: ")+Nn[cur+1]:LS.alone?(X?L2("Back to the module","Voltar ao módulo"):tx("Back to the module","Voltar ao módulo")):(X?L2("Go on with the lesson","Seguir com a aula"):tx("Go on with the lesson","Seguir com a aula"));
     pv.querySelector(".lb").textContent=pl;pv.setAttribute("aria-label",pl);nx.querySelector(".lb").textContent=nl;nx.setAttribute("aria-label",nl);nx.classList.toggle("wait",cur===3&&!LS.done[j])}
   var tm;deck.addEventListener("scroll",function(){clearTimeout(tm);tm=setTimeout(function(){if(deck.clientWidth){cur=Math.round(deck.scrollLeft/deck.clientWidth)||0;upd()}},90)});
   deck.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
@@ -25083,7 +25082,7 @@ function lsGs(m,s,b){var D=s.gs,narrow=window.matchMedia&&matchMedia("(max-width
   /* check: one question at a time */
   var box=deck.querySelector(".gsq"),qi=0;
   function drawQ(){box.innerHTML="";var q=D.qs[qi],o=h("div",{class:"gsopts"}),fb=h("p",{class:"gsfb",role:"status"});
-    var qc=h("p",{class:"gscnt"});qc.innerHTML=du("Question "+(qi+1)+" of "+D.qs.length,"Pergunta "+(qi+1)+" de "+D.qs.length);box.appendChild(qc);box.appendChild(h("p",{class:"gsbig gsqq"},q[0]));
+    var qc=h("p",{class:"gscnt"});qc.hidden=true;box.appendChild(qc);box.appendChild(h("p",{class:"gsbig gsqq"},q[0]));
     shuffle(q[1].slice()).forEach(function(t){var bt=h("button",{type:"button",class:"opt"},t);bt.onclick=function(){
       if(t===q[1][0]){bt.classList.add("ok");[].forEach.call(o.children,function(x){x.disabled=true});fb.className="gsfb ok";fb.innerHTML=du("✓ Correct!","✓ Certo!");
         if(qi<D.qs.length-1){var nb=h("button",{type:"button",class:"btn",style:"margin-left:10px",onclick:function(){qi++;drawQ()}});nb.innerHTML=du("Next question →","Próxima pergunta →");fb.appendChild(nb)}
@@ -25121,7 +25120,7 @@ function lmReached(){var cm=obNext(),cl=lmCurLv();return obPath().filter(functio
 function lmStart(m){var n=typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0;if(n)lessonN(m,n);else go(m.id)}
 function lmInfo(m){var O=S.ob||{},n=typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0,L=n?(S.lsn||{})[n===1?m.id:m.id+"#"+n]:null,dn=obDayN();
   var SH=n?lsShInfo(m,n):null;
-  return {title:(n?navLsTitle(m.id,n):"Practise and final test")+(SH&&SH.mid?" · "+SH.done+" of "+SH.total+" parts done":""),sit:lmSitT(m,n),started:!!(L&&(L.max||L.i)),done:!!dn.fin,mins:O.mins||15}}
+  return {title:(n?navLsTitle(m.id,n):"Practise and final test")+"",sit:lmSitT(m,n),started:!!(L&&(L.max||L.i)),done:!!dn.fin,mins:O.mins||15}}
 /* LUISA-B11: the situation title of lesson n (Lesson 1 = m.sit, Lesson 2/3 = INPUT2[id].lN.sit; goal variants are already swapped in place) */
 function lmSitT(m,n){try{if(!m)return "";if(n>1){var D=typeof INPUT2!=="undefined"&&INPUT2[m.id]&&INPUT2[m.id]["l"+n];return D&&D.sit&&D.sit.t||""}return m.sit&&m.sit.t||""}catch(e){return ""}}
 function lmToast(txt){if(typeof obToast==="function")obToast(txt)}
@@ -25163,7 +25162,7 @@ function lmMap(){
   function btns(main){return h("div",{class:"mes-btns"},h("button",{class:"mes-b mes-arr",type:"button","aria-label":"Walk back",onclick:function(){pick(sel-1)}},"◀"),main,
     h("button",{class:"mes-b mes-arr mes-next",type:"button","aria-label":"Walk forward",onclick:function(){pick(sel+1)}},"▶"))}
   function foot(){var ms=lmMods(lv),d=ms.filter(obDone).length,box=h("div",{class:"lm-foot"});
-    if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" modules"+(islandDone()?" · island complete! 🏅":""))));
+    if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),islandDone()?h("small",null,"Island complete! 🏅"):null));
     if(!dark())box.appendChild(h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){go("village/"+lv)}},"🏘️ "+lv+" village"),
       h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){castle()}},(islandDone()?"🏰 ":"🔒 ")+"Final Challenge · Castle")));
     if(!dark()&&typeof lmBoostOn==="function"&&lmBoostOn())box.appendChild(lmBoostBtn());
@@ -25229,12 +25228,12 @@ function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=
   function rows(ms){var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});return l}
   var PO=passOn(),E=LV.slice(0,ci).filter(function(L){return lmMods(L).length});
   if(E.length){var eT=0,eD=0;E.forEach(function(L){var ms=lmMods(L);eT+=ms.length;eD+=ms.filter(obDone).length});
-    var de=h("details",{class:"lm-lv lm-early"},h("summary",null,h("b",null,"🗂️ Earlier levels ("+E.join(" · ")+")"),h("small",null,eD+" of "+eT+" done")));
-    E.forEach(function(L){var ms=lmMods(L),d=ms.filter(obDone).length;de.appendChild(h("div",{class:"lm-lvh"},h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));de.appendChild(rows(ms))});
+    var de=h("details",{class:"lm-lv lm-early"},h("summary",null,h("b",null,"🗂️ Earlier levels ("+E.join(" · ")+")"),null));
+    E.forEach(function(L){var ms=lmMods(L),d=ms.filter(obDone).length;de.appendChild(h("div",{class:"lm-lvh"},h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),null));de.appendChild(rows(ms))});
     box.appendChild(de)}
   var nx=[],nn=0;
   LV.forEach(function(L,i){var ms=lmMods(L);if(!ms.length||i<ci)return;var d=ms.filter(obDone).length;
-    if(i===ci||PO){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));box.appendChild(rows(ms));return}
+    if(i===ci||PO){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),null));box.appendChild(rows(ms));return}
     nx.push(L);nn+=ms.length});
   if(nx.length)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 Next: "+nx.join(" · ")),h("small",null,nn+" modules · after "+cl)));
   return box}
@@ -25648,10 +25647,10 @@ function lsPick(just){var m=LS.m,base=m.base||m,n=m.ln||1,SH=lsShInfo(base,n);if
   LS.pick=true;LS.actStep=null;lsSave();
   var a=app();a.classList.add("uxm");document.body.classList.add("lsn-on");var dT=!!(S.ob&&obDayN().fin),pct=Math.round(SH.done/SH.total*100);
   a.appendChild(h("div",{class:"lsn-top"},h("button",{type:"button",class:"lsn-x","aria-label":"Close the lesson and go back to the module",onclick:lsExit},"✕"),
-    h("div",{class:"lsn-meta"},h("small",null,h("b",null,SH.done+" / "+SH.total)," · parts done"),h("div",{class:"lsn-bar",role:"progressbar","aria-label":"Parts done","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(pct)},h("i",{style:"width:"+pct+"%"}))),
+    h("div",{class:"lsn-meta"},h("small",null,"Lesson parts"),h("div",{class:"lsn-bar",role:"progressbar","aria-label":"Parts done","aria-valuemin":"0","aria-valuemax":"100","aria-valuenow":String(pct)},h("i",{style:"width:"+pct+"%"}))),
     h("span",{class:"lsn-coins"},"🪙 +"+Math.max(0,S.coins-LS.coins0))));
   var T=just==="core"?["✅ Part done","The conversation is done!","You did the situation and the conversation. Great work!"]:just?["✅ Part done","Part done!","Great work!"]:dT?["Lesson parts","Next part","These parts of the lesson are still open."]:["Today's lesson · "+((S.ob&&S.ob.mins)||15)+" min","Pick what to do first","These parts of the lesson are still open."];
-  var pips=h("div",{class:"lsb-pips","aria-hidden":"true"});for(var k=0;k<SH.total;k++)pips.appendChild(h("i",{class:k<SH.done?"on":""}));pips.appendChild(h("small",null,SH.done+" of "+SH.total+" parts done"));
+  var pips=h("div",{class:"lsb-pips","aria-hidden":"true"});for(var k=0;k<SH.total;k++)pips.appendChild(h("i",{class:k<SH.done?"on":""}));
   var b=h("div",{class:"lsn-body"});a.appendChild(b);
   b.appendChild(h("div",{class:"lsn-card glow lsb-pick"},h("span",{class:"lsn-eyebrow"},T[0]),h("h2",{class:"lsn-h"},T[1]),h("p",{class:"lsn-p"},T[2]),pips,
     h("h3",null,dT?"Want more? Pick one (optional)":"Choose one:"),lsbOpts(base,n,SH,true),
@@ -25665,7 +25664,7 @@ function lsPick(just){var m=LS.m,base=m.base||m,n=m.ln||1,SH=lsShInfo(base,n);if
     return g0.apply(this,arguments)};
   /* top bar: progress inside the current part */
   var t0=lsTop;lsTop=function(){var el=t0.apply(this,arguments);if(!LS||!LS.sh)return el;var b=lsBlkOf(LS.steps[LS.i]),ix=[];LS.steps.forEach(function(s,j){if(lsBlkOf(s)===b)ix.push(j)});
-    var p=ix.indexOf(LS.i)+1,N=ix.length,pct=Math.round(p/N*100),bb=el.querySelector(".lsn-meta small b"),br=el.querySelector(".lsn-bar");if(bb)bb.textContent=p+" / "+N;if(br){br.setAttribute("aria-valuenow",String(pct));if(br.firstChild)br.firstChild.style.width=pct+"%"}return el};
+    var p=ix.indexOf(LS.i)+1,N=ix.length,pct=Math.round(p/N*100),bb=el.querySelector(".lsn-meta small b"),br=el.querySelector(".lsn-bar");if(bb)bb.remove();if(br){br.setAttribute("aria-valuenow",String(pct));if(br.firstChild)br.firstChild.style.width=pct+"%"}return el};
   /* footer: "Done ✓" on the last screen of a part; dots only for the current part */
   var f0=lsFoot;lsFoot=function(){var el=f0.apply(this,arguments);if(!LS||!LS.sh)return el;var a=lsBlkOf(LS.steps[LS.i]),nx=LS.steps[LS.i+1];
     if(nx&&a!=="end"&&lsBlkOf(nx)!==a){var bt=el.querySelector(".lsn-foot > .btn:not(.ghost)");if(bt)bt.textContent="Done ✓"}
@@ -25811,7 +25810,7 @@ function d1Prune(){/* B7: kept on purpose, does nothing: seen expressions are ne
   var l1=lesson;lesson=function(m,again){D1L=again?null:d1Plan(m);if(D1L){S.d1=S.d1||{};if(S.d1.day==null){S.d1.day=today();save()}}return l1.apply(this,arguments)};
   var g1=lsGo;lsGo=function(j){if(d1Act()&&LS.i===D1L.E&&j===D1L.E+1){d1ToGame();return}return g1.apply(this,arguments)};
   var t1=lsTop;lsTop=function(){var el=t1.apply(this,arguments);if(!d1Act())return el;var E=D1L.E,p=LS.i+1,N=E+1,pct=Math.round(p/N*100),sm=el.querySelector(".lsn-meta small"),br=el.querySelector(".lsn-bar");
-    if(sm){sm.innerHTML="";sm.appendChild(h("b",null,p+" / "+N));sm.appendChild(document.createTextNode(" · 🌱 Day 1 · "+LS.steps[LS.i].n))}
+    if(sm){sm.innerHTML="";sm.appendChild(document.createTextNode(LS.steps[LS.i].n))}
     if(br){br.setAttribute("aria-valuenow",String(pct));if(br.firstChild)br.firstChild.style.width=pct+"%"}return el};
   var f1=lsFoot;lsFoot=function(){var el=f1.apply(this,arguments);if(!d1Act())return el;
     if(LS.i===D1L.E){var bt=el.querySelector(".lsn-foot > .btn:not(.ghost)");if(bt)bt.textContent="🕹️ Game time →"}
@@ -25840,7 +25839,7 @@ function lsGamePlayed(id){S.gplay=S.gplay||{};S.gplay[id]=today();var b=mod(id);
   var n=lsNextN(id);if(!n)return;var mm=lsModN(b,n),r=mm&&(S.lsn||{})[lsK(mm)];if(!r||!r.sh||r.fin){save();return}
   r.bk=r.bk||{};if(r.bk.games){save();return}r.bk.games=1;if(r.bk.core)obDayN().fin=1;var SH=lsShInfo(b,n);
   if(SH&&SH.done>=SH.total){r.fin=true;r.finDay=today();r.i=SH.steps.length-1;r.max=Math.max(r.max||0,r.i);save();obToast("🎉 All parts done: "+b.t+(n>1?" · Lesson "+n:"")+" is complete!")}
-  else{save();if(SH)obToast("🕹️ Games part done! "+SH.done+" of "+SH.total+" parts of the lesson.")}}
+  else{save();if(SH)obToast("🕹️ Games part done!")}}
 
 function start(d){
   load(d);
@@ -26776,7 +26775,7 @@ var WUCSS=".wucard{gap:10px}.wuhd{display:flex;align-items:center;justify-conten
  ".wutoast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;padding:9px 18px;border-radius:999px;background:#12152e;color:#fff;border:2px solid #ffd166;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100vw - 24px);text-align:center}"+
  "@media(max-width:560px){.wuopts .opt{font-size:17px;padding:9px 4px}.wurow{flex-direction:column}.wurow .btn{min-width:0;width:100%}.wucard .lsn-p{font-size:15px}}";
 (function(){try{var st=document.createElement("style");st.id="wucss";st.textContent=WUCSS;document.head.appendChild(st)}catch(e){}})();
-function wuOn(m,again){try{if(window.ONLY_GAMES||window.NINTH||again||!m||m.l2||!WU[m.id]||!S.name)return false;if(S.wu&&S.wu[m.id]!=null)return false;
+function wuOn(m,again){try{if(window.ONLY_GAMES||window.NINTH||again||!m||m.l2||!WU[m.id]||!S.name)return false;if(S.wu&&S.wu[m.id]!=null)return false;if(m.id==="a1-1"&&S.ob&&S.ob.goal==="zero"&&!S.ob.pil)return false/* LUISA-B16: "Start from zero" goes straight to the situation */;
   var r=(S.lsn||{})[m.id];if(r&&r.fin)return false;
   /* 01/12 (Luisa): also before the Day-1 mini, and once for a Lesson 1 started before the warm-up existed (S.wu unset) */return true}catch(e){console.error(e);return false}}
 function wuMsg(ok,n){var p=n?ok/n:0;return ok+"/"+n+" — "+(p>=.75?"nice!":p>=.5?"good start!":"the lesson will help!")}
@@ -26797,7 +26796,7 @@ function wuRun(m,cont){var W=WU[m.id],L=W.it,N=L.length,i=0,ok=0,n=0,bad=[],tk={
     [].forEach.call(dots.children,function(d,j){d.className=j<i?(tk[j]?"ok":"no"):j===i?"cur":""});
     box.innerHTML="";
     box.appendChild(h("div",{class:"wuq"},h("span",{class:"wub"},x[0]),h("span",{class:"wuar","aria-hidden":"true"},"→"),slot));
-    box.appendChild(h("p",{class:"wucue"},h("b",null,(i+1)+" / "+N)," · "+W.cue));
+    box.appendChild(h("p",{class:"wucue"},W.cue));
     box.appendChild(h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+x[4]));
     opts.forEach(function(v){ob.appendChild(h("button",{type:"button",class:"opt","data-v":v,onclick:function(){if(ob.dataset.done)return;ob.dataset.done=1;n++;var good=v===x[1];
       if(good){ok++;tk[i]=1;S.coins+=1;S.xp=(S.xp||0)+1}else bad.push(x.concat([v]));rs=good?rs+1:0;wuFlame(fl,rs);
@@ -26888,7 +26887,7 @@ var VLCSS=".vlw{max-width:980px;margin:0 auto;display:grid;gap:10px}.vlhd{displa
 /* warm-up result: score, +20 coins once per module for 8/8, offer the list */
 function wuDone(m,ok,n,N,skip,box,cont){var all=!skip&&n===N&&ok===N,gain=0;
   if(all){S.wuc=S.wuc||{};if(!S.wuc[m.id]){S.wuc[m.id]=today();gain=20;S.coins+=20;save();try{bar()}catch(e){}}}
-  var p=document.querySelector(".wucard .lsn-p");if(p)p.textContent=all?"All 8 right. You are ready!":"Warm-up done.";
+  var p=document.querySelector(".wucard .lsn-p");if(p){p.textContent=all?"All 8 right. You are ready!":"Warm-up done.";try{var px=p.nextElementSibling;if(px&&px.classList.contains("ptxa"))px.remove();delete p.dataset.ptx;delete p.dataset.ptxc;if(typeof ptxSweep==="function")setTimeout(function(){ptxSweep()},0)}catch(e){}}
   var fl=document.querySelector(".wucard .wufl");
   box.innerHTML="";var lab=vlLab(m.id);
   var r=h("div",{class:"wures"},h("p",{class:"wubig"},(all?"🎉 ":"🔥 ")+wuMsg(ok,n)),
@@ -26942,7 +26941,7 @@ try{LESSON_GAME["a2-1"][0]="vmem";LESSON_GAME["a2-4"][0]="vmem"}catch(e){}
      delete = METHOD:CANCEL), level request, password, report, sign out.
    Level request: S.lvReq = {from, to, text, d, date, st:"wait"|"ok"|"no", sum} (syncs in progress.data). The teacher answers in #admin / #lvreqs; the answer is a
      class_items note (body.lvdec = {d, st, to, note}) that the student's page reads (ciLoad) and applies: no database change. ONLY_GAMES / NINTH: nothing. ---------- */
-var MIS_COIN=10;
+var MIS_COIN=20;
 var MIS_IT=[["l","📘","Study a lesson","Finish a part of a lesson","Lesson"],["g","🕹️","Play a game","Finish one game round","Game"],["e","✨","Review an expression","One round of My expressions","Expression"]];
 function misOn(){return !window.NINTH&&!window.ONLY_GAMES&&typeof lmOn==="function"&&lmOn()}
 function misDay(off){var d=new Date();d.setDate(d.getDate()-(off||0));function p(x){return (x<10?"0":"")+x}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
@@ -27399,7 +27398,7 @@ function navGoalName(){var g=obGoal();return g?(g[0]==="cam"?"Cambridge":g[2]):"
 /* ---------- LUISA-NAV item 5: one name ("Module"), lesson counters "Lesson n of N", and named ranks instead of "Lv N" (13 names × I·II·III = 39 ranks). ---------- */
 function pRanks(){return ["🌱 Rookie","🧭 Explorer","🎒 Traveller","⛺ Adventurer","🗺️ Pathfinder","⚓ Deckhand","⛵ Sailor","🔭 Navigator","🏴‍☠️ Captain","🏅 Pro","🎯 Expert","👑 Master","🌟 Legend"]}/* a function: bar() runs before this line is reached */
 function pRank(lv){var PRANKS=pRanks();lv=Math.max(1,+lv||1);if(lv>39)return PRANKS[12]+" III";var i=Math.floor((lv-1)/3);return PRANKS[i]+" "+["I","II","III"][(lv-1)%3]}
-function navLsTitle(id,n){var N=0;try{N=typeof INPUT2!=="undefined"&&INPUT2[id]?lsCount(id):0}catch(e){}return "Lesson "+n+(N>1?" of "+N:"")}
+function navLsTitle(id,n){var N=0;try{N=typeof INPUT2!=="undefined"&&INPUT2[id]?lsCount(id):0}catch(e){}return "Lesson "+n/* LUISA-B16: no "of N" */}
 /* ---------- LUISA-NAV item 6 (+ 18): the Arcade shows the games of the student's level and below; harder ones wait behind "Show harder games";
    games never played get "🆕 New". The teacher sees everything. The tour counts the games the student really sees. ---------- */
 var NAV_EXTLV={"Preposition Domino":"A2","Preposition Baskets":"A1","Preposition Tubes":"A2","Comma Detective":"B2","Preposition Genius":"A2"};
@@ -28988,7 +28987,7 @@ function fbPages(m,s,b){var w=[].slice.call(b.querySelectorAll(".gswrap")).pop()
   /* PT × EN of the rule: folded under its own button (open beside the rule on wide screens) */
   var pt=sl[1].querySelector(".gspt");if(pt){var d=h("details",{class:"fbptx"},h("summary",null,"PT × EN · tap to compare")),rl=sl[1].querySelector(".gsbig");if(rl)rl.after(d);else pt.parentNode.insertBefore(d,pt);d.appendChild(pt);}
   var nav=null;
-  function show(n,scroll){k=n;LS.gsk=n;sl.forEach(function(x,i){x.classList.toggle("fbon",i===k)});nm.textContent=(k+1)+" of 4 · "+NM[k];[].forEach.call(dots.children,function(x,i){x.className=i<k?"d":i===k?"c":""});
+  function show(n,scroll){k=n;LS.gsk=n;sl.forEach(function(x,i){x.classList.toggle("fbon",i===k)});nm.textContent=NM[k];[].forEach.call(dots.children,function(x,i){x.className=i<k?"d":i===k?"c":""});
     S.fbgs[key]=k;save();if(LS.alone)upd();else if(typeof lsRefresh==="function")lsRefresh();
     if(scroll){var y=w.getBoundingClientRect().top+window.scrollY-90;if(window.scrollY>y)window.scrollTo(0,Math.max(0,y))}}
   function upd(){if(!nav)return;nav.innerHTML="";var bk=h("button",{type:"button",class:"btn ghost",disabled:k===0?true:null},"← Back"),dn=!!LS.done[j];bk.addEventListener("click",function(){if(k>0)show(k-1,1)});
@@ -29150,7 +29149,7 @@ function h3Strip(m,items,hasPlan){var N=items.N,box=h("section",{class:"mh3-path
     var b=h("button",{type:"button",role:"listitem",class:"mh3-s "+c,"aria-label":h3Name(x,N)+(cap?": "+cap:"")+(c==="done"?" (done)":c==="cur"?" (now)":c==="lock"?" (locked)":"")},
       h("span",{class:"mh3-pill"},h("b",null,h3Name(x,N)),c==="done"?h("i",{"aria-hidden":"true"},"✓"):c==="lock"?h("i",{class:"lk","aria-hidden":"true"},"🔒"):null),
       cap?h("small",{class:"mh3-cap"},cap):null);
-    b._x=x;b.addEventListener("click",function(){pick(x)});strip.appendChild(b)});
+    b._x=x;b.addEventListener("click",function(){if(typeof b16PathTap==="function"&&b16PathTap(m,items,x,det,c,function(){h3Open(m,x.n,N)},function(){run(m,"cp")}))return;pick(x)});strip.appendChild(b)});
   pick(items.cur);return box}
 
 /* More ▾ : Expressions · More practice */
@@ -29726,9 +29725,9 @@ function kind(s){var t=((s.querySelector("h2,h3")||{}).textContent||"");
   if(/Save your progress/.test(t))return "save";if(s.querySelector(".mya-out")||/^\W*More\b/.test(t))return "more";return null}
 function planLine(){var G=null,n,T,nx,done;try{G=b9G()}catch(e){}
   if(G){var c=b9Cnt(G);n=c[0];T=c[1];nx=dpFirst();done=dpAllDone()}else{n=misN();T=3;nx=misFirst();done=!nx}
-  var lab=done?"Today's mission complete":"Today's mission",b=h("button",{type:"button",class:"b10-plan"+(done?" ok":""),"aria-label":lab+": "+n+" of "+T+" done"},
+  var lab=done?"Today's mission complete":"Today's mission",b=h("button",{type:"button",class:"b10-plan"+(done?" ok":""),"aria-label":lab},
     h("span",{class:"b10-ic","aria-hidden":"true"},done?"✅":"🎯"),
-    h("span",{class:"b10-pl"},h("b",null,lab),h("small",null,done?n+" of "+T+" done · +"+MIS_COIN+" 🪙":n+" of "+T+" done"+(ptOn()&&PT[lab]?" · 🇧🇷 "+PT[lab]:""))),
+    h("span",{class:"b10-pl"},h("b",null,lab),h("small",null,done?"+"+MIS_COIN+" 🪙":"Finish all 3: +"+MIS_COIN+" 🪙"+(ptOn()&&PT[lab]?" · 🇧🇷 "+PT[lab]:""))),
     h("span",{class:"b10-go","aria-hidden":"true"},done?"›":(n?"Continue →":"Start →")));
   [b].concat([].slice.call(b.querySelectorAll("span,small,b"))).forEach(function(x){x.dataset.ptx="1"});
   b.addEventListener("click",function(){if(done||!nx){go("home");return}if(G)dpGo(nx);else misGo(nx)});return b}
@@ -30005,7 +30004,7 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
     dmTick(true);var n=dmN(D),N=D.it.length,done=n>=N,nx=dmFirst(D);c.classList.toggle("ok",done);
     var hd=h("div",{class:"fbtd-h"},h("b",null,done?"✅ Today's mission complete! +"+MIS_COIN+" 🪙":"🎯 Today's mission"),done?null:h("small",{class:"b9-cnt"},n+" / "+N));
     [].forEach.call(hd.querySelectorAll("b,small"),function(x){x.dataset.ptx="1"});c.appendChild(hd);
-    if(window.DMJUST!=null&&done)window.DMJUST=null;if(window.DMJUST!=null&&D.it[window.DMJUST]){var L0=label(D.it[window.DMJUST]);c.appendChild(h("p",{class:"b15-just",role:"status"},"✓ "+L0[1]+" · "+n+" of "+N+(done?"":" · next step below")));window.DMJUST=null}
+    if(window.DMJUST!=null&&done)window.DMJUST=null;if(window.DMJUST!=null&&D.it[window.DMJUST]){var L0=label(D.it[window.DMJUST]);c.appendChild(h("p",{class:"b15-just",role:"status"},"✓ "+L0[1]+(done?"":" · next step below")));window.DMJUST=null}
     var l=D.it.filter(function(x){return x.k==="l"})[0],cm=null;try{cm=obNext()}catch(e){}
     if(l&&(where!=="hub"||!cm||(cm.base||cm).id!==l.m)){var lb=bOf(l.m);if(lb)c.appendChild(h("p",{class:"b15-mod"},"📘 "+lb.t))}
     if(!done&&D.d0<today())c.appendChild(h("p",{class:"b15-old"},"⏳ Still open from "+(today()-D.d0===1?"yesterday":"an earlier day")+": finish it to get a new one."));
@@ -30033,7 +30032,7 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
   b9Card=function(where){return card(where||"hub")};
   b9G=function(){return null};
   b9Check=function(){return false};
-  b9AcctList=function(){var D=dmGet(),box=h("div",{class:"b9-acct"});if(!D)return box;var n=dmN(D);box.appendChild(h("p",{class:"hint b9-acc-n"},n>=D.it.length?"✅ Today's mission complete · +"+MIS_COIN+" 🪙":n+" of "+D.it.length+" done · finish all 3: +"+MIS_COIN+" 🪙"));
+  b9AcctList=function(){var D=dmGet(),box=h("div",{class:"b9-acct"});if(!D)return box;var n=dmN(D);box.appendChild(h("p",{class:"hint b9-acc-n"},n>=D.it.length?"✅ Today's mission complete · +"+MIS_COIN+" 🪙":"Finish all 3: +"+MIS_COIN+" 🪙"));
     var c=card("acct");var l=c.querySelector(".b15-l");if(l)box.appendChild(l);return box};
   misN=function(){var D=dmGet();return D?dmN(D):0};
   misFirst=function(){var D=dmGet();if(!D)return null;var i=dmFirst(D);return i<0?null:"m"+i};
@@ -30047,8 +30046,8 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
     ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});document.body.appendChild(ov);try{goldCoins(ov)}catch(e){}try{ov.querySelector(".btn").focus()}catch(e){}};
   b9MisBox=function(out){try{var D=dmGet();if(!D)return null;dmTick(true);var i=dmFirst(D);if(i<0)return null;var s=D.it[i],L=label(s);
     var b=h("button",{type:"button",class:"btn fbmis-go"},L[0]+" "+L[1]+" →");b.addEventListener("click",function(){if(out)lsOut(function(){openStep(s)});else openStep(s)});
-    return h("div",{class:"fbmis"},h("span",{class:"fbmis-l"},"🎯 Today's mission · "+dmN(D)+" of "+D.it.length+" done"),h("p",null,"Next step: "+L[1]+" (~"+mins(s)+" min)."),b)}catch(e){return null}};
-  if(typeof b13Kick==="function")b13Kick=function(){var D=dmGet();if(!D)return "🎯 Today's mission";var n=dmN(D),N=D.it.length;return n>=N?"✅ Today's mission complete!":["🎯 Today's mission · ",h("span",{class:"b13-n"},n+" / "+N)]};
+    return h("div",{class:"fbmis"},h("span",{class:"fbmis-l"},"🎯 Today's mission"),h("p",null,"Next step: "+L[1]+" (~"+mins(s)+" min)."),b)}catch(e){return null}};
+  if(typeof b13Kick==="function")b13Kick=function(){var D=dmGet();if(!D)return "🎯 Today's mission";var n=dmN(D),N=D.it.length;return n>=N?"✅ Today's mission complete!":"🎯 Today's mission"};
   /* ticks from anywhere */
   var bd=lsBlkDone;lsBlkDone=function(){var r=bd.apply(this,arguments);try{dmTick()}catch(e){console.error(e)}return r};
   var gp=lsGamePlayed;lsGamePlayed=function(){var r=gp.apply(this,arguments);try{dmTick()}catch(e){console.error(e)}return r};
@@ -30059,7 +30058,7 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
     var bs=[].slice.call(a.querySelectorAll(".card.res button,.rowend button,button")).filter(function(b){return /^[^A-Za-z]*(Back|Voltar|Quit game|Sair)\b|^🎉 Continue →$/i.test((b.textContent||"").trim())&&!b.closest(".gnav")&&!b.closest(".fbag")});
     var nb=h("button",{type:"button",class:"btn b15-back",onclick:function(){var f=window.FROMA;window.FROMA=null;go(f==="d1done"?"d1done":"home")}},"🎯 Back to today's mission");
     if(bs.length){bs[0].replaceWith(nb)}else{var c=a.querySelector(".card.res")||a.querySelector(".card");if(c)c.appendChild(nb)}}catch(e){console.error(e)}}
-  window.b15BackBtn=backBtn;
+  window.b15BackBtn=backBtn;window.B15X={dmCur:dmCur,openStep:openStep}/* LUISA-B16 */;
   /* Day 1's game end → Home (the mission card), not a "Day 1 done" screen */
   if(typeof d1Done==="function"){var dd=d1Done;d1Done=function(){var r=dd.apply(this,arguments);try{if(on()){dmTick(true);app();try{history.replaceState(null,"","#home")}catch(e){}cur=null;route()}}catch(e){console.error(e)}return r}}
   /* My expressions from the mission: its expression comes in the round */
@@ -30083,6 +30082,82 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
       "↻ No swaps left this week":"Sem trocas nesta semana"};Object.keys(A).forEach(function(k){if(!D[k])D[k]=A[k]})}return D}}
 })();
 /* /LUISA-B15 */
+/* LUISA-B16 */
+/* ---------- LUISA-B16 (02/12, Luisa, audit teste-aluno-2): 1) fewer counters: the student sees only Home's "Module n of N" (= the real modules of the level,
+   lmMods) + the mission "n / 3", the "Your path" strip (Lesson 1 · 2 · 3 · Final test with ✓ / now / 🔒) and, inside a lesson, ONLY a thin bar
+   (no "1 / 6", no "Screen x of y" dots, no "x of y parts done", no "2/3 activities", no "Lesson 1 of 3"; aria-valuenow stays for screen readers).
+   2) Path strip taps: ✓ lesson → reopens it (review) · current → its next open part (= "Next class →") · 🔒 → inline "Finish Lesson N first" (4 s) ·
+   Final test → opens when unlocked. 3) Game start box: How to play first, then a sticky footer "Choose your level" + 5 pills in one row + the main button
+   ("Choose a level above ↑" dashed → "▶ Play · Hard"). 4) Toasts = a thin bar under the header (3 s, only ✕ is tappable); LEVEL UP = a small bar (4 s),
+   player rank only. 5) "Start from zero" skips the A1 warm-up; PT caption of "Warm-up done" fixed. 6) minor: situation title full width on phones,
+   game UI in English (+ PT line under text for A1, none under buttons), no "Go to games" at the lesson top, dark theme only (toggle hidden), no empty
+   error box on sign-up, game rounds max +10 🪙, mission +20 🪙. ---------- */
+function b16ModPos(m,same){try{var L=typeof lmMods==="function"?lmMods(m.lv):[],i=L.indexOf(m);if(i>=0)return "Module "+(i+1)+" of "+L.length}catch(e){}return "Module "+(same.indexOf(m)+1)}
+function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;var N=items.N,box=det.parentNode,note=box&&box.querySelector(".b16-note");
+  function say(t){if(!note){note=h("p",{class:"b16-note",role:"status"});det.after(note)}note.textContent=t;clearTimeout(note._t);note._t=setTimeout(function(){if(note)note.textContent=""},4000)}
+  if(c==="lock"){say("🔒 Finish "+(x.fin?(N>1?"Lesson "+N:"the lesson"):"Lesson "+(x.n-1))+" first.");return true}
+  if(note)note.textContent="";
+  if(x.fin){window.scrollTo(0,0);cp();return true}
+  if(c==="done"){open();return true}
+  var X=window.B15X,cc=X&&X.dmCur&&X.dmCur();if(cc&&cc.k==="l"&&cc.m===(m.base||m).id&&cc.n===x.n){X.openStep(cc);return true}
+  open();return true}catch(e){console.error(e);return false}}
+(function(){if(window.NINTH)return;
+  try{var st=document.createElement("style");st.id="b16css";st.textContent=
+    /* 1 · lesson: the bar only */
+    ".lsn-dots{display:none!important}.lsb-pips small{display:none!important}.gswrap .gscnt:empty,.gscnt[hidden]{display:none!important}"+
+    ".b16-note{margin:4px 0 0;min-height:0;font-weight:800;font-size:14.5px;color:#ffd166}.b16-note:empty{display:none}"+
+    /* 3 · game start box */
+    ".gbox .b16-gfoot{position:sticky;bottom:-18px;margin:12px -22px -18px;padding:10px 22px 14px;background:#1f2456;border-top:2px solid rgba(76,201,240,.45);border-radius:0 0 18px 18px;z-index:2}"+
+    ".b16-gfoot > .label{margin:0 0 6px}.b16-gfoot .gpick{flex-wrap:nowrap!important;gap:6px;margin:0 0 6px}"+
+    ".b16-gfoot .gpick .lvpill{flex:1 1 0!important;min-width:0!important;padding:6px 2px!important;font-size:19px;font-weight:900;line-height:1.05;overflow:hidden}"+
+    ".b16-gfoot .gpick .lvpill small{display:block;font-size:12px!important;font-weight:700;letter-spacing:-.02em!important;white-space:nowrap;overflow:visible;text-overflow:clip}"+
+    ".b16-gfoot .lvtagline{margin:0 0 6px;font-size:13.5px}.b16-gfoot .rowend{margin-top:4px!important;align-items:center}"+
+    ".b16-gfoot .lvtagline[style*=hidden]{display:none}.b16-gfoot .rowend{flex-wrap:nowrap!important}.b16-gfoot .rowend .playwrap{flex:1 1 auto;display:flex;justify-content:flex-end;min-width:0}.b16-gfoot .rowend .btn.big{width:100%;max-width:340px;margin:0;min-height:52px;white-space:nowrap;padding-left:10px;padding-right:10px}.b16-gfoot .rowend > .btn.ghost{flex:none;margin:0}"+
+    "@media(max-width:380px){.gov .gbox{padding-left:9px!important;padding-right:9px!important}.gbox .b16-gfoot{margin-left:-9px;margin-right:-9px;padding-left:9px;padding-right:9px}.b16-gfoot .gpick{gap:3px!important}}"+
+    ".b16-gfoot .playwrap::after,.b16-gfoot .playwrap::before{display:none!important}"+
+    ".b16-gfoot .btn.big{background:#ffd166!important;color:#2a1a0c!important;opacity:1!important;filter:none!important}"+
+    ".b16-gfoot .btn.big.needlvl{background:transparent!important;color:#ffd166!important;border:2px dashed #ffd166!important;box-shadow:none!important;cursor:pointer!important;font-size:16px}"+
+    ".gbox .ghow{margin:4px 0 8px;gap:6px}.gbox .ghow li{grid-template-columns:28px 1fr;gap:8px;padding:7px 10px;font-size:15px;line-height:1.35}.gbox .ghow li .e{font-size:20px}.gbox .gico{font-size:34px;line-height:1}.gbox > h2{margin:2px 0 4px}.b16-gfoot .gpick .lvpill{border-radius:14px!important}.gbox button .ptxa,body[data-page=game] #app button .ptxa,.card.res button .ptxa{display:none!important}"+
+    "@media(max-width:420px){.gov .gbox{padding:16px 12px 14px}.gbox .b16-gfoot{margin:10px -12px -14px;padding:8px 12px 12px;bottom:-14px}.b16-gfoot .gpick{gap:4px}"+
+    ".b16-gfoot .gpick .lvpill{padding:5px 1px!important;font-size:17px}.b16-gfoot .gpick .lvpill small{font-size:11px!important;font-weight:600!important;letter-spacing:-.045em!important}.b16-gfoot .gpick .lvpill{padding:5px 0!important;border-width:2px!important}.b16-gfoot .rowend .btn.big{font-size:15px}.gbox .ghow li{font-size:14.5px}}"+
+    /* 4 · toasts: a thin bar under the header */
+    "html body .b16bar{position:fixed!important;top:var(--b16top,64px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(560px,calc(100vw - 16px))!important;max-width:none!important;box-sizing:border-box;"+
+    "display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;padding:5px 6px 5px 12px!important;min-height:0!important;margin:0!important;border-radius:12px!important;font-size:14px!important;line-height:1.3!important;font-weight:700;"+
+    "pointer-events:none;z-index:9000!important;animation:b16in .25s ease both!important;background:#12152e!important;color:#fff!important;border:2px solid #ffd166!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}"+
+    "@keyframes b16in{from{opacity:0;margin-top:-8px!important}to{opacity:1}}"+
+    ".b16bar button{pointer-events:auto}.b16bar .qwt-ic{font-size:18px;flex:none}.b16bar .qwt-tx{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}"+
+    ".b16bar .qwt-tx p{margin:0!important;font-size:13px;opacity:.9;color:inherit!important}.b16bar .qwt-tx b{font-size:14px;color:inherit}.b16bar .qwt-tx .qwt-ok{color:#3ccf9f}"+
+    ".b16bar:not(.b16keep) .qwt-b{display:none!important}.b16bar.b16keep .qwt-b{display:flex!important;flex-direction:row!important;gap:6px;flex:none}.b16bar.b16keep .qwt-b .btn{min-height:36px;padding:4px 10px;font-size:13px;margin:0}"+
+    ".b16bar .b16x,.b16bar > button.link{flex:none;min-width:36px;min-height:36px;border:0;background:transparent!important;color:#fff!important;font-size:16px;cursor:pointer;padding:0;margin:0!important;text-decoration:none}"+
+    ".b16bar.lvup{border-color:#3ccf9f!important}"+
+    /* 6 · minor */
+    ".lsn-top .lsn-games{display:none!important}.tswitch{display:none!important}.b16-thm{display:none!important}.acctmsg:empty,.card.welcome p.hint:empty{display:none!important}"+
+    "@media(max-width:600px){#app :has(> .lsn-sitti){display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important}#app :has(> .lsn-sitti) > .lsn-sitti{flex:1 1 100%!important;width:100%!important;max-width:none!important}#app :has(> .lsn-sitti) > :not(.lsn-sitti){order:-1;flex:0 0 auto}}"+
+    ".obstep{display:none!important}.fbgsd{display:none!important}"+
+    "@media(max-width:600px){.lsn-card .lsn-h,.lsn-card h2,.sit-h,.lsn-sit h2{width:100%!important;max-width:none!important;flex:1 1 100%!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}}";
+    document.head.appendChild(st)}catch(e){}
+  /* 4 · toasts */
+  function top(){var y=8;try{var hd=document.getElementById("bar");if(hd&&!document.body.classList.contains("lsn-on")){var r=hd.getBoundingClientRect();if(r.bottom>0&&r.height)y=Math.min(Math.round(r.bottom)+6,150)}}catch(e){}document.documentElement.style.setProperty("--b16top",y+"px")}
+  function toast(el){if(el._b16)return;el._b16=1;top();el.classList.add("b16bar");var keep=el.classList.contains("b16keep"),lv=el.classList.contains("lvup");
+    [].forEach.call(el.querySelectorAll(":scope > button.link"),function(b){if(/^OK$/i.test(b.textContent.trim())){b.textContent="✕";b.setAttribute("aria-label","Close")}});
+    if(!keep&&el.classList.contains("qwtoast")&&!el.querySelector(".b16x")){var x=h("button",{type:"button",class:"b16x","aria-label":"Close"},"✕");x.addEventListener("click",function(){el.remove()});el.appendChild(x)}
+    setTimeout(function(){if(el.parentNode)el.remove()},keep?8000:lv?4000:3000)}
+  try{new MutationObserver(function(ms){ms.forEach(function(r){[].forEach.call(r.addedNodes,function(n){if(n.nodeType===1&&n.classList&&(n.classList.contains("obtoast")||n.classList.contains("qwtoast")))toast(n)})})}).observe(document.body,{childList:true})}catch(e){}
+  window.addEventListener("hashchange",function(){[].forEach.call(document.querySelectorAll(".b16bar.lvup"),function(e){e.remove()})});
+  /* 6 · dark only: the stored light choice is ignored, the switches are hidden */
+  try{themeNow=function(){return "dark"};applyTheme()}catch(e){}
+  function thm(){try{[].forEach.call(document.querySelectorAll("#app button, .profmenu button, .profmenu [role=menuitem], #app [role=menuitem]"),function(b){if(!b.classList.contains("b16-thm")&&/^\W*(Light|Dark) mode\b/.test((b.textContent||"").trim())&&(b.textContent||"").length<70)b.classList.add("b16-thm")})}catch(e){}}
+  try{new MutationObserver(function(){thm()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  /* 6 · games speak English (the A1 PT line comes underneath from the PT layer), also when the old "Ajuda em português" (S.lang) is on */
+  function inGame(){return document.body.getAttribute("data-page")==="game"||!!window.B16G}
+  try{var t0=t,tx0=tx;t=function(k){if(S.lang==="pt"&&inGame())return (T.en&&T.en[k])||t0(k);return t0(k)};tx=function(en,pt){if(S.lang==="pt"&&inGame())return en;return tx0(en,pt)}}catch(e){}
+  if(typeof arcadeEnd==="function"){var ae=arcadeEnd;arcadeEnd=function(){window.B16G=1;try{return ae.apply(this,arguments)}finally{window.B16G=0}}}
+  /* PT lines (A1) */
+  if(typeof ptxDict2==="function"){var pd=ptxDict2;ptxDict2=function(){var D=pd.apply(this,arguments);if(!D.__b16){D.__b16=1;
+    var A={"Choose your level":"Escolha o seu nível","Choose your starting speed":"Escolha a velocidade inicial","How to play":"Como jogar","Warm-up done.":"Aquecimento feito.","All 8 right. You are ready!":"Acertou as 8. Você está pronto!"};
+    Object.keys(A).forEach(function(k){if(!D[k])D[k]=A[k]})}return D}}
+})();
+/* /LUISA-B16 */
 
 
 </script>
