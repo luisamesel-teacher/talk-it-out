@@ -3272,7 +3272,7 @@ function bar(){
   var langB=h("button",{class:"pillbtn langbtn","aria-label":t("lang"),onclick:function(){S.lang=S.lang==="en"?"pt":"en";save();route()}},h("span",{class:"l"},t("lang")),h("span",{class:"s","aria-hidden":"true"},S.lang==="en"?"PT":"EN"));
   if(!S.name){b.appendChild(langB);return}
   var sg=h("span",{class:"statgroup"});b.appendChild(sg);
-  sg.appendChild(h("span",{class:"stat plvl",title:t("plv"),"aria-label":t("plv")+" "+pLv().lv+" · "+pLv().title},"⭐ ",h("b",null,"Lv "+pLv().lv)));
+  sg.appendChild(h("span",{class:"stat plvl",title:t("plv"),"aria-label":t("plv")+" "+pLv().lv+" · "+pLv().title},"⭐ ",h("b",null,pRank(pLv().lv))));
   sg.appendChild(h("span",{class:"stat mini",title:t("streak"),"aria-label":"Day "+Math.max(S.streak||0,1)+" "+t("streak")},"🔥",h("b",null,Math.max(S.streak||0,1))));
   if(!window.NINTH)sg.appendChild(h("span",{class:"stat mini",title:t("coins"),"aria-label":S.coins+" "+t("coins")},"🪙",h("b",null,S.coins)));
   b.appendChild(langB);
@@ -13828,7 +13828,7 @@ function profMenu(btn){var old=document.getElementById("profmenu");if(old){old.r
   function it(ic,label,sub,fn){return h("button",{type:"button",class:"pm-it",role:"menuitem",onclick:function(){close();fn()}},h("span",{class:"pm-ic","aria-hidden":"true"},ic),h("span",{class:"pm-tx"},h("b",null,label),sub?h("small",null,sub):null))}
   function sec(t2){return h("p",{class:"pm-sec"},t2)}
   var m=h("div",{id:"profmenu",class:"profmenu",role:"menu","aria-label":"Your profile"},
-    h("div",{class:"pm-head"},h("span",{class:"pm-face"},faceEl(true)),h("span",null,h("b",null,S.name||"You"),h("small",null,"Lv "+lv+" · 🔥 "+Math.max(S.streak||0,1)+(window.NINTH?"":" · 🪙 "+(S.coins||0))))),
+    h("div",{class:"pm-head"},h("span",{class:"pm-face"},faceEl(true)),h("span",null,h("b",null,S.name||"You"),h("small",null,pRank(lv)+" · 🔥 "+Math.max(S.streak||0,1)+(window.NINTH?"":" · 🪙 "+(S.coins||0))))),
     sec("Your stuff"),
     course?it("📚","All lessons","Every module and lab",function(){go("menu")}):null,
     course?it("📋","Homework",P?P+" waiting":"Nothing waiting",function(){go("homework")}):null,
@@ -14383,7 +14383,7 @@ touchStreak=function(kind){var td=day();if(S.last===td)return;
 /* level up: checked every time the top bar is drawn */
 (function(){var b0=bar;bar=function(){var r=b0.apply(this,arguments);if(window.NINTH||!S.name||document.body.classList.contains("lsn-on"))return r;var p=pLv();
   if(S.plv==null)S.plv=p.lv;else if(p.lv>S.plv){S.plv=p.lv;save();
-    var el=h("div",{class:"qwtoast lvup",role:"status"},h("span",{class:"qwt-ic","aria-hidden":"true"},"⭐"),h("div",{class:"qwt-tx"},h("b",null,"LEVEL UP! Lv "+p.lv+" · "+p.title),h("p",null,"Player level, from your XP. Your English level is your course level.")),h("div",{class:"qwt-b"},h("button",{class:"btn",type:"button",onclick:function(){el.remove();go("achievements")}},"See my level"),h("button",{class:"btn ghost",type:"button",onclick:function(){el.remove()}},"OK")));
+    var el=h("div",{class:"qwtoast lvup",role:"status"},h("span",{class:"qwt-ic","aria-hidden":"true"},"⭐"),h("div",{class:"qwt-tx"},h("b",null,"LEVEL UP! "+pRank(p.lv)),h("p",null,"Player level, from your XP. Your English level is your course level.")),h("div",{class:"qwt-b"},h("button",{class:"btn",type:"button",onclick:function(){el.remove();go("achievements")}},"See my level"),h("button",{class:"btn ghost",type:"button",onclick:function(){el.remove()}},"OK")));
     toastQ(function(){document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},8000)})}
   return r}})();
 /* medals: days in a row and player level (possible for everyone, no ranking) */
@@ -14392,9 +14392,9 @@ touchStreak=function(kind){var td=day();if(S.last===td)return;
 LVLS.forEach(function(lv){MEDALS.push(["crown_"+lv,"👑",lv+" crown","Beat the World boss of "+MESNAME[lv]+".",0,function(){return !!(S.crown||{})[lv]}])});
 /* achievements page: player level card on top */
 (function(){var a0=achievements;achievements=function(){var r=a0.apply(this,arguments);var a=document.getElementById("app"),hd=a&&a.querySelector(".mhead");if(!hd)return r;var p=pLv(),sm=S.sk||{w:1,d:0};
-  var card=h("section",{class:"card plvcard"},h("span",{class:"label"},"⭐ Player level"),h("h2",null,"Lv "+p.lv+" · "+p.title),
-    h("div",{class:"plvrow"},h("div",{class:"plvbar plvbar2",role:"progressbar","aria-label":"Progress","aria-valuemin":"0","aria-valuemax":String(p.need),"aria-valuenow":String(p.into),"aria-label":"XP to the next level"},h("i",{style:"width:"+Math.max(3,Math.round(p.into/p.need*100))+"%"}),h("span",{class:"plvxp"},p.into+" / "+p.need+" XP")),h("b",{class:"plvnext"},"Lv "+(p.lv+1))),
-    h("div",{class:"plvranks"},PLT.slice().reverse().map(function(r){var got=p.lv>=r[0],now=p.title===r[1];return h("span",{class:"plvrank"+(got?" got":"")+(now?" now":"")},h("b",null,r[1]),h("small",null,(got&&!now?"✓ ":"")+"Lv "+r[0]))})),
+  var card=h("section",{class:"card plvcard"},h("span",{class:"label"},"⭐ Player level"),h("h2",null,pRank(p.lv)),
+    h("div",{class:"plvrow"},h("div",{class:"plvbar plvbar2",role:"progressbar","aria-label":"Progress","aria-valuemin":"0","aria-valuemax":String(p.need),"aria-valuenow":String(p.into),"aria-label":"XP to the next level"},h("i",{style:"width:"+Math.max(3,Math.round(p.into/p.need*100))+"%"}),h("span",{class:"plvxp"},p.into+" / "+p.need+" XP")),h("b",{class:"plvnext"},pRank(p.lv+1))),
+    h("div",{class:"plvranks"},pRanks().map(function(r,i){var L0=i*3+1,got=p.lv>=L0,now=p.lv>=L0&&(i===12||p.lv<L0+3);return h("span",{class:"plvrank"+(got?" got":"")+(now?" now":"")},h("b",null,r),h("small",null,(got&&!now?"✓ ":"")+"I · II · III"))})),
     h("p",{class:"hint plvnote"},"Player level grows with your XP. Your English level is the level of your modules."),
     h("div",{class:"plvpills"},h("span",null,"🔥 "+Math.max(S.streak||0,1)+" days in a row",h("small",null,"best: "+Math.max(S.bestStreak||0,S.streak||0))),h("span",null,"📅 Week "+(sm.w||1)+", day "+Math.max(sm.d||1,1)),h("span",null,"🎁 Tomorrow: +"+skNext()+" 🪙"),h("span",null,"🛡️ Free shield",h("small",null,(sm.shield===skMon(day()))?"used this month":"ready this month"))));
   hd.parentNode.insertBefore(card,hd.nextSibling);return r}})();
@@ -22932,7 +22932,7 @@ function obToday(){var a=app(),O=S.ob,m=obNext(),g=obGoal(),B=obFirstDone();cur=
     /* LUISA-SHORT: 15 min or less → the day's lesson is the situation + the conversation; the other parts (games, grammar, read more) are picked later */
     var SH=n?lsShInfo(m,n):null,mid=!!(SH&&SH.mid);
     var piece=SH?"The situation and the conversation · about "+SH.coreN+" screens."+(O.mins===5?" Your place is saved.":""):"The full lesson, then a game to practise.";
-    var title=(n?(n===1?"Lesson":"Lesson "+n):"Practise and final test")+(mid?" · "+SH.done+" of "+SH.total+" parts done":""),doneToday=dn.fin;
+    var title=(n?navLsTitle(m.id,n):"Practise and final test")+(mid?" · "+SH.done+" of "+SH.total+" parts done":""),doneToday=dn.fin;
     var card=h("section",{class:"card obl"},h("span",{class:"label"},doneToday?"✅ Done for today":"Today's lesson · "+O.mins+" min"),
       h("h2",null,m.t),h("p",{class:"obsit"},(m.sit&&m.sit.t?m.sit.t+" · ":"")+title),
       h("p",{class:"hint"},mid?(doneToday?"Great work! Want more? Pick a part (optional). The rest waits for tomorrow.":"Pick what to do first:"):doneToday?"Great work! Come back tomorrow, or keep going if you want.":soon?lsSoonTx(n):piece),
@@ -25109,9 +25109,9 @@ function lmReached(){var cm=obNext(),cl=lmCurLv();return obPath().filter(functio
 function lmStart(m){var n=typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0;if(n)lessonN(m,n);else go(m.id)}
 function lmInfo(m){var O=S.ob||{},n=typeof INPUT2!=="undefined"&&INPUT2[m.id]?lsNextN(m.id):0,L=n?(S.lsn||{})[n===1?m.id:m.id+"#"+n]:null,dn=obDayN();
   var SH=n?lsShInfo(m,n):null;
-  return {title:(n?(n===1?"Lesson":"Lesson "+n):"Practise and final test")+(SH&&SH.mid?" · "+SH.done+" of "+SH.total+" parts done":""),started:!!(L&&(L.max||L.i)),done:!!dn.fin,mins:O.mins||15}}
+  return {title:(n?navLsTitle(m.id,n):"Practise and final test")+(SH&&SH.mid?" · "+SH.done+" of "+SH.total+" parts done":""),started:!!(L&&(L.max||L.i)),done:!!dn.fin,mins:O.mins||15}}
 function lmToast(txt){if(typeof obToast==="function")obToast(txt)}
-function lmLockMsg(m){var cm=obNext();return cm?"Finish “"+cm.t+"” first.":"Finish the stages before this one first."}
+function lmLockMsg(m){var cm=obNext();return cm?"Finish “"+cm.t+"” first.":"Finish the modules before this one first."}
 function lmSwitch(v,fn){var bM=h("button",{type:"button",class:"vsw-b"+(v==="map"?" on":""),"aria-pressed":v==="map"?"true":"false",onclick:function(){if(v!=="map")fn("map")}},"🗺️ Map"),
   bL=h("button",{type:"button",class:"vsw-b"+(v==="list"?" on":""),"aria-pressed":v==="list"?"true":"false",onclick:function(){if(v!=="list")fn("list")}},"📋 List");
   return h("div",{class:"vswitch lm-sw",role:"group","aria-label":"Map or list"},bM,bL)}
@@ -25140,32 +25140,32 @@ function lmMap(){
   function center(){var A=nodes(),p=A[sel]||A[0],vw=view.clientWidth,ww=world.offsetWidth;if(!p)return;var tx=ww>vw?Math.max(vw-ww,Math.min(0,vw/2-p.x/100*ww)):0;world.style.transform="translateX("+tx+"px)"}
   function goLv(L,where){lv=L;sel=-1;draw();if(where==="end"){var A=nodes();pick(A.length-1)}}
   function pick(k){var A=nodes(),i=li();
-    if(k>=A.length){if(LV[i+1]&&(i+1<=ci||passOn())){goLv(LV[i+1]);return}if(LV[i+1]&&!dark()){var nx=LV[i+1];info({lock:true,kick:nx+" · 🔒",t:"The next island is locked",p:"Finish every stage of "+lv+" to sail to "+nx+"."});return}return}
+    if(k>=A.length){if(LV[i+1]&&(i+1<=ci||passOn())){goLv(LV[i+1]);return}if(LV[i+1]&&!dark()){var nx=LV[i+1];info({lock:true,kick:nx+" · 🔒",t:"The next island is locked",p:"Finish every module of "+lv+" to sail to "+nx+"."});return}return}
     if(k<0){if(i>0)goLv(LV[i-1],"end");return}
     var p=A[k];if(!dark()&&st(p.m)==="locked"){lockInfo(p,k);flash(k);return}
-    if(dark()){info({lock:true,kick:lv+" · 🔒 locked island",t:"Stage "+(k+1)+" of "+A.length,p:"Finish every stage of "+cl+" to open this island."});return}
+    if(dark()){info({lock:true,kick:lv+" · 🔒 locked island",t:"Module "+(k+1)+" of "+A.length,p:"Finish every module of "+cl+" to open this island."});return}
     sel=k;drawSel();center()}
   function flash(k){var b=layer.querySelector('.mes-sq[data-k="'+k+'"]');if(b){b.classList.remove("lm-no");void b.offsetWidth;b.classList.add("lm-no")}}
   function btns(main){return h("div",{class:"mes-btns"},h("button",{class:"mes-b mes-arr",type:"button","aria-label":"Walk back",onclick:function(){pick(sel-1)}},"◀"),main,
     h("button",{class:"mes-b mes-arr mes-next",type:"button","aria-label":"Walk forward",onclick:function(){pick(sel+1)}},"▶"))}
   function foot(){var ms=lmMods(lv),d=ms.filter(obDone).length,box=h("div",{class:"lm-foot"});
-    if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" stages"+(islandDone()?" · island complete! 🏅":""))));
+    if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" modules"+(islandDone()?" · island complete! 🏅":""))));
     if(!dark())box.appendChild(h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){go("village/"+lv)}},"🏘️ "+lv+" village"),
       h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){castle()}},(islandDone()?"🏰 ":"🔒 ")+"Castle")));
     if(!dark()&&typeof lmBoostOn==="function"&&lmBoostOn())box.appendChild(lmBoostBtn());
     return box}
-  function castle(){if(islandDone()){go("wboss/"+lv);return}var ms=lmMods(lv);info({lock:true,kick:lv+" · "+MESNAME[lv],t:"🏰 The Castle is closed",p:"It opens when you finish this island ("+ms.filter(obDone).length+" of "+ms.length+" stages)."})}
+  function castle(){if(islandDone()){go("wboss/"+lv);return}var ms=lmMods(lv);info({lock:true,kick:lv+" · "+MESNAME[lv],t:"🏰 The Castle is closed",p:"It opens when you finish this island ("+ms.filter(obDone).length+" of "+ms.length+" modules)."})}
   function info(o){card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},o.kick),h("h3",null,o.t),h("p",{class:"mes-st locked"},o.p),o.lock&&!/Castle/.test(o.t)?passHint():null));
     card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){if(dark())goLv(cl);else{sel=startSel();drawSel();center()}}},cm?"Back to you":"Back")));card.appendChild(foot())}
-  function lockInfo(p,k){var A=nodes();card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},"Stage "+(k+1)+" of "+A.length+" · "+lv),h("h3",null,p.m.t+" 🔒"),h("p",{class:"mes-st locked"},lmLockMsg(p.m)),passHint()));
+  function lockInfo(p,k){var A=nodes();card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},"Module "+(k+1)+" of "+A.length+" · "+lv),h("h3",null,p.m.t+" 🔒"),h("p",{class:"mes-st locked"},lmLockMsg(p.m)),passHint()));
     card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){sel=startSel();drawSel();center()}},"Back to you")));card.appendChild(foot())}
   function drawSel(){var A=nodes(),p=A[sel];[].forEach.call(layer.querySelectorAll(".mes-sq"),function(b){b.classList.toggle("sel",+b.getAttribute("data-k")===sel)});
     card.innerHTML="";
-    if(dark()){hero.hidden=true;var nn=A.length;card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},lv+" · 🔒 locked island"),h("h3",null,"Coming up: "+lv),h("p",{class:"mes-st locked"},nn+" stages. Finish every stage of "+cl+" to sail here.")));
+    if(dark()){hero.hidden=true;var nn=A.length;card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},lv+" · 🔒 locked island"),h("h3",null,"Coming up: "+lv),h("p",{class:"mes-st locked"},nn+" modules. Finish every module of "+cl+" to sail here.")));
       card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){goLv(cl)}},"◀ Back to "+cl)));return}
     hero.hidden=false;if(!p){card.appendChild(h("div",{class:"mes-info"},h("h3",null,"🚧 Coming soon")));return}
     var ox=parseFloat(hero.style.left);if(!isNaN(ox)&&ox!==p.x){hero.classList.toggle("face-l",p.x<ox);hero.classList.add("walk");clearTimeout(hero._w);hero._w=setTimeout(function(){hero.classList.remove("walk")},430)}hero.style.left=p.x+"%";hero.style.top=p.y+"%";
-    var m=p.m,s=st(m),kick="Stage "+(sel+1)+" of "+A.length+" · "+lv+" · "+MESNAME[lv],main;
+    var m=p.m,s=st(m),kick="Module "+(sel+1)+" of "+A.length+" · "+lv+" · "+MESNAME[lv],main;
     if(s==="current"){var I=lmInfo(m);
       card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("span",{class:"lm-today"},I.done?"✅ Done for today":"▶ Today's lesson · "+I.mins+" min"),h("h3",null,m.t),h("p",null,(m.sit&&m.sit.t?m.sit.t+" · ":"")+I.title)));
       main=h("button",{class:"mes-b mes-go lm-start",type:"button",onclick:function(){lmStart(m)}},I.done?"Keep going →":I.started?"▶ Continue":"▶ Start")}
@@ -25176,7 +25176,7 @@ function lmMap(){
     LV.slice(0,PO?LV.length:ci+2).forEach(function(L,i){var on=L===lv,lk=i>ci&&!PO,ms0=lmMods(L),dn=i<ci&&ms0.length>0&&ms0.every(obDone);
       tabs.appendChild(h("button",{type:"button",class:"mes-tab"+(on?" on":"")+(lk?" lm-tdark":""),role:"tab","aria-selected":on?"true":"false","aria-label":L+(lk?" locked":dn?" done":""),onclick:function(){if(L!==lv)goLv(L)}},
         h("b",null,(lk?"🔒 ":dn?"✓ ":"")+L),on&&!lk?h("span",null,MESNAME[L]):null))});
-    if(far.length)tabs.appendChild(h("span",{class:"mes-tab lm-tfar","aria-label":far.length+" more islands, locked"},"🔒 +"+far.length+" island"+(far.length>1?"s":"")+" · "+farN+" stages"))}
+    if(far.length)tabs.appendChild(h("span",{class:"mes-tab lm-tfar","aria-label":far.length+" more islands, locked"},"🔒 +"+far.length+" island"+(far.length>1?"s":"")+" · "+farN+" modules"))}
   function draw(){phone=window.innerWidth<700;drawTabs();var i=LVLS.indexOf(lv);world.style.backgroundImage="url("+(MESBG[i]||MESBG[0])+")";world.classList.toggle("lm-dark",dark());layer.innerHTML="";
     var A=nodes(),ww=1000,wh=phone?625:531;
     /* Luisa (30/11): the route must be obvious. A thick road with a dark outline (gold where it is done) and an arrow in the middle of each step */
@@ -25190,7 +25190,7 @@ function lmMap(){
     A.forEach(function(p,k){var m=p.m,s=st(m),g=h("div",{class:"mes-stop "+s,style:"left:"+p.x+"%;top:"+p.y+"%"});
       g.appendChild(mesEl(MESSPR.pad(s==="locked"?"#9aa0b8":"#59d36a",s==="locked"?"#7a8098":"#2a9a45"),"","mes-pad"));
       if(s==="current")g.appendChild(mesEl(MESSPR.torch+MESSPR.torch,"","mes-torch"));
-      var b=h("button",{class:"mes-node mes-sq "+s,"data-k":String(k),type:"button","aria-label":dark()?"Stage "+(k+1)+", locked":(k+1)+". "+m.t+(s==="done"?", Final test passed":s==="locked"?", locked":s==="current"?", today's lesson":""),onclick:function(){if(sel===k&&!dark()&&s!=="locked"){if(s==="current")lmStart(m);else go(m.id)}else pick(k)}});
+      var b=h("button",{class:"mes-node mes-sq "+s,"data-k":String(k),type:"button","aria-label":dark()?"Module "+(k+1)+", locked":(k+1)+". "+m.t+(s==="done"?", Final test passed":s==="locked"?", locked":s==="current"?", today's lesson":""),onclick:function(){if(sel===k&&!dark()&&s!=="locked"){if(s==="current")lmStart(m);else go(m.id)}else pick(k)}});
       if(s==="done")b.innerHTML=MESSPR.check;else if(s==="locked")b.innerHTML=MESSPR.lock;else b.appendChild(h("span",null,String(k+1)));
       if(s==="done"||s==="locked")g.appendChild(h("span",{class:"lm-num","aria-hidden":"true"},String(k+1)));
       g.appendChild(b);if(!dark())g.appendChild(h("span",{class:"mes-lab lm-lab"+(s==="current"?" now":""),title:m.t},m.t));layer.appendChild(g)});
@@ -25213,10 +25213,10 @@ function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=
       s==="current"?h("span",{class:"lm-pill"},I.done?"Keep going":I.started?"▶ Continue":"▶ Start"):null)}
   LV.forEach(function(L,i){var ms=lmMods(L);if(!ms.length||(i>ci+1&&!passOn()))return;var d=ms.filter(obDone).length;
     if(i<ci){var det=h("details",{class:"lm-lv"},h("summary",null,h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));var l2=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l2.appendChild(row(m,j))});det.appendChild(l2);box.appendChild(det);return}
-    if(i===ci||passOn()){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" stages")));var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});box.appendChild(l);return}
-    box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+L),h("small",null,ms.length+" stages · opens when you finish "+cl)))});
+    if(i===ci||passOn()){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" modules")));var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});box.appendChild(l);return}
+    box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+L),h("small",null,ms.length+" modules · opens when you finish "+cl)))});
   var far=passOn()?[]:LV.slice(ci+2),n=0;far.forEach(function(L){n+=lmMods(L).length});
-  if(far.length&&n)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+far[0]+(far.length>1?" – "+far[far.length-1]:"")),h("small",null,n+" more stages")));
+  if(far.length&&n)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 "+far[0]+(far.length>1?" – "+far[far.length-1]:"")),h("small",null,n+" more modules")));
   return box}
 /* ---- shortcuts under the map ---- */
 function lmShort(v,setV){var g=obGoal(),tk=g&&{travel:"trk-travel",live:"trk-living"}[g[0]];
@@ -25235,7 +25235,7 @@ function lmHomeB(w){var v=lmView(),obl=w.querySelector(".obl"),pr=w.querySelecto
 function lmExplore(){var a=app();cur={k:"explore"};document.body.setAttribute("data-page","today");var v=lmView();
   function setV(x){S.lmView=x;save();lmExplore()}
   var w=h("div",{class:"obtoday lmB"+(v==="map"?" obwide":"")},h("div",{class:"obhead"},h("span",null,"🗺️ Meseland"),lmSwitch(v,setV)));
-  if(!lmB())w.appendChild(h("p",{class:"hint obmeta"},v==="map"?"Your first stage is open. Your village is open too: follow the trail to the 🏘️ Village sign.":"Your first stage is open. Your village is open too: tap 🏘️ Village below."));
+  if(!lmB())w.appendChild(h("p",{class:"hint obmeta"},v==="map"?"Your first module is open. Your village is open too: follow the trail to the 🏘️ Village sign.":"Your first module is open. Your village is open too: tap 🏘️ Village below."));
   w.appendChild(v==="map"?lmMap():lmList());w.appendChild(lmShort(v,setV));
   a.appendChild(w);window.scrollTo(0,0)}
 /* ---- favourite expressions (S.fav.x) ---- */
@@ -25244,7 +25244,7 @@ function lmHeart(e){return heartEl(lmFavOn(e),lmFavOn(e)?"Remove from my express
 function lmFavs(){return Object.keys((S.fav||{}).x||{}).map(exFind).filter(Boolean)}
 /* ---- Library ---- */
 function lmLibrary(){var a=app();cur={k:"library"};document.body.setAttribute("data-page","library");
-  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"📚 Library"),h("h1",null,"Your expressions"),h("p",{class:"hint"},"Expressions from the stages you have reached. Tap ♡ to save one.")));
+  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"📚 Library"),h("h1",null,"Your expressions"),h("p",{class:"hint"},"Expressions from the modules you have reached. Tap ♡ to save one.")));
   a.appendChild(h("div",{class:"lm-lbtop"},h("button",{type:"button",class:"lm-sc",onclick:function(){go("words")}},h("span",{"aria-hidden":"true"},"🖼️"),h("b",null,"Word lab")),
     h("button",{type:"button",class:"lm-sc",onclick:function(){go("arcade/fav")}},h("span",{"aria-hidden":"true"},"🎮"),h("b",null,"Play with my expressions"))));
   var q=h("input",{class:"inp lm-q",type:"search",placeholder:"Search an expression","aria-label":"Search an expression"}),f="all",chips=h("div",{class:"lm-chips",role:"group","aria-label":"Filter"}),box=h("div",{class:"lm-drw"});
@@ -25271,11 +25271,11 @@ function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-pa
   var PO=passOn(),open=xs.filter(function(m){return PO||(LV.indexOf(m.lv)<=ci&&!pl(m))}),shut=xs.filter(function(m){return !PO&&(LV.indexOf(m.lv)>ci||pl(m))});
   if(!xs.length)a.appendChild(h("p",{class:"hint"},"No extra lessons for this goal yet."));
   if(open.length)a.appendChild(h("div",{class:"lm-grid"},open.map(function(m){return h("button",{type:"button",class:"lm-xc",onclick:function(){go(m.id)}},h("span",{class:"lm-xt"},lvTag(m.lv),passed(m)?h("span",{class:"lm-ok"},"✓"):null),h("b",null,m.t),h("small",null,m.g))})));
-  if(shut.length){a.appendChild(h("p",{class:"label lm-later"},"Later on your path"));a.appendChild(h("div",{class:"lm-chips"},shut.map(function(m){return h("span",{class:"lm-chip off"},"🔒 "+m.t+" · "+(LV.indexOf(m.lv)>ci?"at "+m.lv:"stage "+(P.indexOf(m)-P.indexOf(P.filter(function(z){return z.lv===m.lv})[0])+1)+" of "+m.lv))})))}
+  if(shut.length){a.appendChild(h("p",{class:"label lm-later"},"Later on your path"));a.appendChild(h("div",{class:"lm-chips"},shut.map(function(m){return h("span",{class:"lm-chip off"},"🔒 "+m.t+" · "+(LV.indexOf(m.lv)>ci?"at "+m.lv:"module "+(P.indexOf(m)-P.indexOf(P.filter(function(z){return z.lv===m.lv})[0])+1)+" of "+m.lv))})))}
   window.scrollTo(0,0)}
 /* ---- Village per island: houses filtered by what is open ---- */
 (function(){if(typeof VIL_B==="undefined")return;VIL_B[0]={k:"gym",n:"Gym",d:"Quick wins and a review of your own mistakes.",roof:"#16a085",wall:"#e3f4e4",x:3,y:2};
-  var D={arcade:"The games of the stages you have reached.",castle:"The World boss of this island. It opens when you finish the island.",library:"Word lab and the expressions you have seen. Save your favourites with ♡.",shop:"Avatars, characters and fun extra lessons. Pay with coins.",port:"Free extra lessons for your goal."};
+  var D={arcade:"The games of the modules you have reached.",castle:"The World boss of this island. It opens when you finish the island.",library:"Word lab and the expressions you have seen. Save your favourites with ♡.",shop:"Avatars, characters and fun extra lessons. Pay with coins.",port:"Free extra lessons for your goal."};
   VIL_B.forEach(function(b){if(D[b.k])b.d=D[b.k]})})();
 (function(){var va=vilActs;vilActs=function(b){if(!lmOn())return va.apply(this,arguments);var lv=window.LM_VLV||lmCurLv(),ms=lmMods(lv),done=ms.length>0&&ms.every(obDone);
   if(b.k==="gym")return [["⚡ Quick wins",function(){go("qw")}],["📓 My mistakes",function(){go("mistakes")}]];
@@ -25283,7 +25283,7 @@ function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-pa
   if(b.k==="library")return [["📚 Expressions",function(){go("library")}],["🖼️ Word lab",function(){go("words")}]];
   if(b.k==="port")return [["⚓ Extra lessons",function(){go("port")}]];
   if(b.k==="shop")return [["🎉 Fun lessons",function(){go("avatars/fun")}],["🛍️ Avatars",function(){go("avatars")}]];
-  if(b.k==="castle")return done?[["🏰 World boss · "+lv,function(){go("wboss/"+lv)}]]:[["🔒 Finish "+lv+" first ("+ms.filter(obDone).length+"/"+ms.length+")",function(){lmToast("🏰 The Castle opens when you finish every stage of "+lv+".")}]];
+  if(b.k==="castle")return done?[["🏰 World boss · "+lv,function(){go("wboss/"+lv)}]]:[["🔒 Finish "+lv+" first ("+ms.filter(obDone).length+"/"+ms.length+")",function(){lmToast("🏰 The Castle opens when you finish every module of "+lv+".")}]];
   return va.apply(this,arguments)}})();
 function lmVillage(lv){var LV=lmLvs(),ci=LV.indexOf(lmCurLv());if(LV.indexOf(lv)<0||(LV.indexOf(lv)>ci&&!passOn()))lv=lmCurLv();window.LM_VLV=lv;village();
   var a=document.getElementById("app"),hd=a&&a.querySelector(".mhead");if(hd){hd.innerHTML="";hd.appendChild(h("span",{class:"label"},"🏘️ "+lv+" · "+MESNAME[lv]));hd.appendChild(h("h1",null,"The "+lv+" village"));hd.appendChild(h("p",{class:"hint"},"Walk to a house, or tap a name below."))}
@@ -25336,14 +25336,14 @@ function lmNumMod(m){return /number|money|price|shop|ticket|time|transport|airpo
 function lmBonusGo(m,k,fn){S.bonus=S.bonus||{};var key=m.id+":"+k;if(!S.bonus[key]){S.bonus[key]=Date.now();S.coins+=20;save();bar()}fn()}
 function lmBonusOpts(m){var o=[],gk=["tennis","duel","hoops","penalty","zap","race"].filter(function(k){return GAMES[k]&&hasGame(m,k)})[0],g=obGoal(),tag=g?g[5]:"talk",LV=lmLvs(),ci=LV.indexOf(lmCurLv());
   if(lmNumMod(m))o.push(["num","🔢","Numbers lab","Prices, times and dates",function(){go("numbers")}]);
-  if(gk)o.push(["game",GICONS[gk]||"🎮",t(gk),"The game of this stage",function(){window.FROMA=null;GAMES[gk](m)}]);
+  if(gk)o.push(["game",GICONS[gk]||"🎮",t(gk),"The game of this module",function(){window.FROMA=null;GAMES[gk](m)}]);
   var px=X.filter(function(x){return x!==m&&!lmFun(x)&&goalsOf(x).indexOf(tag)>=0&&LV.indexOf(x.lv)<=ci&&!passed(x)&&!(obPath().indexOf(x)>=0&&lmSt(x,obNext(),lmCurLv())==="locked")})[0];
   if(px)o.push(["port","⚓",px.t,"Extra lesson from the Port",function(){go(px.id)}]);
   return o.slice(0,3)}
 function lmBonus(m){var a=document.getElementById("app");if(!a)return;var O=lmBonusOpts(m),B=S.bonus||{};
-  var box=h("section",{class:"card lm-bonus","aria-label":"Stage cleared"},h("span",{class:"lm-star","aria-hidden":"true"},"⭐"),h("h2",null,"Stage cleared!"),h("p",null,m.t+" is done. Want a bonus stage? ",h("b",null,"Optional, +20 🪙 each.")));
+  var box=h("section",{class:"card lm-bonus","aria-label":"Module cleared"},h("span",{class:"lm-star","aria-hidden":"true"},"⭐"),h("h2",null,"Module cleared!"),h("p",null,m.t+" is done. Want a bonus stage? ",h("b",null,"Optional, +20 🪙 each.")));
   if(O.length)box.appendChild(h("div",{class:"lm-bopts"},O.map(function(x){var got=!!B[m.id+":"+x[0]];return h("button",{type:"button",class:"lm-bo",onclick:function(){lmBonusGo(m,x[0],x[4])}},h("span",{class:"lm-boi","aria-hidden":"true"},x[1]),h("span",{class:"lm-rt"},h("b",null,x[2]),h("small",null,got?"✓ +20 collected":x[3])),h("span",{class:"lm-pill lm-coinpill"},got?"Play":"+20 🪙"))})));
-  box.appendChild(h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Go on to the next stage →")));
+  box.appendChild(h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Go on to the next module →")));
   a.insertBefore(box,a.firstChild);window.scrollTo(0,0)}
 (function(){var fz=finish;finish=function(m,k,pct){var was=k==="cp"&&m&&passed(m),sk=k==="cp"&&m&&S.obSkip===m.id;var r=fz.apply(this,arguments);
   try{if(k==="cp"&&lmOn()&&!was&&!sk&&passed(m))lmBonus(m)}catch(e){console.error(e)}return r}})();
@@ -25496,7 +25496,7 @@ function lmMenu(){var a=app();cur={k:"menu"};var cm=obNext();
 /* a locked module opened by a link: back to the map with "Finish … first" */
 (function(){var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0],m=mod(k);
   if(m&&lmBlocked(m)){var cm=obNext();try{history.replaceState(null,"","#explore")}catch(_){}cur=null;bar();document.body.setAttribute("data-tone","");lmExplore();
-    setTimeout(function(){passOffer("🔒 "+(cm?"Finish “"+cm.t+"” first.":"This stage is still locked."))},50);return}
+    setTimeout(function(){passOffer("🔒 "+(cm?"Finish “"+cm.t+"” first.":"This module is still locked."))},50);return}
   return rt.apply(this,arguments)}})();
 
 /* ---- LUISA-MAP (30/11, round 3): a more detailed village. The static scene (grass, stone paths, houses with tiled roofs, framed windows, wooden signs, props, trees)
@@ -25720,13 +25720,13 @@ function d1Done(){window.FROMA=null;var D=S.d1||(S.d1={day:today()});if(!D.done)
     h("p",{class:"lsn-p"},(nm()?"Great start, "+nm()+"! ":"Great start! ")+"You read the situation, followed the conversation and played your first game."),
     h("p",{class:"d1stat"},h("span",null,"🔥 "+Math.max(1,S.streak||1)+" day streak"),h("span",null,"🪙 "+(S.coins||0)+" coins")),
     h("h3",{class:"d1h3"},"🔓 Now open for you"),
-    h("div",{class:"d1tiles"},tile("🗺️","Meseland","Your path of stages",function(){go("explore")}),tile("🏘️","Village","Your "+lv+" village",function(){go("village/"+lv)}),
+    h("div",{class:"d1tiles"},tile("🗺️","Meseland","Your path of modules",function(){go("explore")}),tile("🏘️","Village","Your "+lv+" village",function(){go("village/"+lv)}),
       tile("🕹️","Arcade","Play vs the robot",function(){go("arcade")}),tile("📚","Library",nx?nx+" expression"+(nx>1?"s":"")+" from today":"Your expressions",function(){go("library")})),
     h("p",{class:"hint"},"Tomorrow: the rest of the conversation. Your place is saved."),
     h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Explore →")))));
   window.scrollTo(0,0)}
 /* ---- the tour ---- */
-var D1TOUR=[["map","🗺️ Meseland: your path of stages","Each stage is a lesson topic of your level. Finish one and the path opens to the next.","Cada fase é um tema: termine uma e o caminho abre."],
+var D1TOUR=[["map","🗺️ Meseland: your path of modules","Each module is one topic of your level. Finish one and the path opens to the next.","Cada fase é um tema: termine uma e o caminho abre."],
   ["arc","🕹️ Arcade: 20 games against the robot","Play with what you learn: tennis, boss battles, races and more.","Jogue com o que você aprende."],
   ["lib","📚 Library: save the expressions you like","Expressions from your lessons go here. Tap ♡ to keep one forever.","As expressões das aulas ficam aqui. Toque no ♡ para guardar."],
   ["shop","🪙 Coins & shop: fun lessons and avatars","Right answers give you coins. Spend them on avatars and fun lessons.","Acertos dão moedas: troque por avatares e aulas divertidas."]];
@@ -26593,7 +26593,7 @@ function modHub(m,sub){
     m.sit&&(m.sit.en||m.sit.t)?h("p",{class:"mh-sit"},m.sit.en||m.sit.t):null,prog));
   /* 1 · Lessons */
   var msg=h("p",{class:"mh-msg",role:"status"});
-  w.appendChild(h("section",{class:"mh-card mh-les"},h("h2",null,"▶ Lessons",h("small",null,LL.filter(function(l){return l.st==="done"}).length+" of "+LL.length+" done")),
+  w.appendChild(h("section",{class:"mh-card mh-les"},h("h2",null,"▶ Lessons",h("small",null,LL.filter(function(l){return l.st==="done"}).length+" of "+LL.length+(LL.length===1?" lesson":" lessons"))),
     h("div",{class:"mh-ls n"+LL.length},LL.map(function(l){var lab=(LL.length>1?"Lesson "+l.n:"Lesson");
       return h("button",{type:"button",class:"mh-l "+l.st,"aria-label":lab+(l.t?": "+l.t:"")+(l.st==="done"?" (done)":l.st==="locked"?" (locked)":l.st==="next"?" (next)":""),
         onclick:function(){if(l.st==="locked"){msg.textContent="🔒 Finish Lesson "+(l.n-1)+" first.";return}window.scrollTo(0,0);if(LL.length>1||typeof INPUT2!=="undefined"&&INPUT2[m.id])lessonN(m,l.n);else lesson(m)}},
@@ -27350,6 +27350,10 @@ function navGoalName(){var g=obGoal();return g?(g[0]==="cam"?"Cambridge":g[2]):"
   var pt=lmPort;lmPort=function(){var r=pt.apply(this,arguments);try{var hd=document.querySelector("#app .mhead");if(hd){var lb2=hd.querySelector(".label"),h1=hd.querySelector("h1");if(lb2)lb2.textContent="⚓ Port";if(h1){h1.textContent="Extra lessons · for your goal";var gn=navGoalName();if(gn)h1.appendChild(h("small",{style:"display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:2px"},gn))}}}catch(e){}return r};
   /* the village page: its "🗺️ Meseland" button opens the map on Home */
 })();
+/* ---------- LUISA-NAV item 5: one name ("Module"), lesson counters "Lesson n of N", and named ranks instead of "Lv N" (13 names × I·II·III = 39 ranks). ---------- */
+function pRanks(){return ["🌱 Rookie","🧭 Explorer","🎒 Traveller","⛺ Adventurer","🗺️ Pathfinder","⚓ Deckhand","⛵ Sailor","🔭 Navigator","🏴‍☠️ Captain","🏅 Pro","🎯 Expert","👑 Master","🌟 Legend"]}/* a function: bar() runs before this line is reached */
+function pRank(lv){var PRANKS=pRanks();lv=Math.max(1,+lv||1);if(lv>39)return PRANKS[12]+" III";var i=Math.floor((lv-1)/3);return PRANKS[i]+" "+["I","II","III"][(lv-1)%3]}
+function navLsTitle(id,n){var N=0;try{N=typeof INPUT2!=="undefined"&&INPUT2[id]?lsCount(id):0}catch(e){}return "Lesson "+n+(N>1?" of "+N:"")}
 /* NAV-END */
 
 </script>
