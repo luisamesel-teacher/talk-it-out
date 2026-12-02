@@ -29241,7 +29241,7 @@ var g0=go;go=function(p){try{if(isArcH(p)){var o=get();
     else if(onArc()&&o.p[p])arm()}}catch(e){}return g0.apply(this,arguments)};
 window.addEventListener("hashchange",function(e){try{var was=String(e.oldURL||"").split("#")[1]||"";if(isArcH(hk())&&(isArcH(was)||fromArc())&&get().p[hk()])arm()}catch(er){}},true);
 if(typeof arcadePage==="function"){var ap=arcadePage;arcadePage=function(k){var o=get(),h0=hk(),s=o.ret&&o.p[h0];
-  if(s&&s.lv!=null&&typeof ARCLV!=="undefined")ARCLV=s.lv;
+  /* HUB5: the level filter is not put back from the saved state (ARCLV already lives in memory; an old value locked the filter) */
   var r=ap.apply(this,arguments);
   if(o.ret){o.ret=0;put(o)}
   if(s)try{var a=document.getElementById("app");
@@ -29259,6 +29259,122 @@ if(typeof arcadeEnd==="function"){var ae=arcadeEnd;arcadeEnd=function(){var r=ae
     if(bk)bk.textContent="← Back to Arcade";else row.insertBefore(h("button",{type:"button",class:"btn ghost arcback",onclick:function(){go(window.FROMA||"arcade")}},"← Back to Arcade"),row.firstChild)}}}catch(e){console.error(e)}return r}}
 })();
 /* /LUISA-HUB4 */
+/* LUISA-HUB5 */
+/* ---------- LUISA-HUB5 (02/12) · 1) the hub's "🎮 Just came to play?" card has red arcade accents (red frame, red game buttons, red Arcade button).
+   2) The module mini-map (#mod/<id>/map) shows the student's map hero (mheroEl, the Meseland hero) on the road: it walks from the last done stop
+   to the current one when the map opens (no walk with prefers-reduced-motion). 3) Arcade filters can always be undone: "✕ Clear" beside the level
+   Filter, and a game's page has the level chips (All · A1 …) instead of a one-way note; the HUB4 return state no longer puts back an old level.
+   4) Every game can be found: a search box on the Arcade; a game with no module reached yet still shows under "Show harder games" (🔒 opens with …);
+   "Grammar genius" (prepositions are one of its topics) also answers to "Preposition Genius"; the separate Preposition Genius card stays out. 5) Light theme: "Today's plan" title no longer yellow on white. ---------- */
+(function(){if(window.NINTH)return;
+try{var st=document.createElement("style");st.id="hub5css";st.textContent=
+/* 1 · red arcade card */
+".h4play{border-color:#ff3b4e!important;box-shadow:0 0 0 3px rgba(255,59,78,.16)}.h4play-h b{color:#ff6b78}"+
+".h4g{border-color:rgba(255,92,108,.75)}.h4g:hover{border-color:#ff3b4e;background:rgba(255,59,78,.12)}"+
+".h4play .btn.h4play-go{background:#e5283a!important;color:#fff!important;border:2px solid #9b111e!important;border-bottom-width:4px!important}.h4play .btn.h4play-go:hover{background:#ff3b4e!important}"+
+":root[data-theme=\"light\"] .h4play{border-color:#d61f33!important;box-shadow:0 0 0 3px rgba(214,31,51,.12)}:root[data-theme=\"light\"] .h4play-h b{color:#b3121f}"+
+":root[data-theme=\"light\"] .h4g{border-color:#e25563}:root[data-theme=\"light\"] .h4g:hover{background:#fff0f1}"+
+/* 2 · the hero on the mini-map */
+".h5hero{position:absolute;z-index:3;width:56px;height:56px;margin:-24px 0 0 -28px;transform:translateY(-100%);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}"+
+".h5hero svg,.h5hero img{max-height:56px;max-width:56px;width:auto;height:auto;display:block}"+
+".h5hero.walk{transition:left 1.2s ease-in-out,top 1.2s ease-in-out}"+
+"@media(prefers-reduced-motion:no-preference){.h5hero.walk>*{animation:mesBob .25s steps(2) infinite}}"+
+/* 3 · filters */
+".h5clr{margin-left:6px}.h5lv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}.h5lv>span{font:800 13px var(--label,inherit);color:var(--muted)}"+
+/* 4 · search */
+".h5srch{display:flex;gap:6px;align-items:center;margin:4px 0 10px}.h5srch input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line,#3b3f8f);background:var(--surface,#1f2456);color:inherit;font:600 16px var(--body,system-ui)}"+
+".h5srch input:focus-visible{outline:3px solid #ffd166;outline-offset:1px}.h5srch button{min-height:44px}.h5sx{display:none!important}.h5none{margin:4px 0 10px}"+
+".gcard .h5lock{font:800 12px var(--label,inherit);color:var(--muted)}"+
+/* 5 · Today's plan title in light theme */
+":root[data-theme=\"light\"] .fbtd-h b{color:#7a4d00}:root[data-theme=\"light\"] .fbtd.ok .fbtd-h b{color:#17663a}:root[data-theme=\"light\"] .fbtd{border-color:#e0a800}";
+document.head.appendChild(st)}catch(e){}
+
+function stu(){try{return lmOn()&&!lmTeacher()}catch(e){return false}}
+function allMods(k){return M.concat(X).filter(function(m){try{return hasGame(m,k)}catch(e){return false}})}
+var LVS=["A1","A2","B1","B2","C1"];
+function lvMin(ms){return ms.map(function(m){return m.lv}).filter(function(l){return LVS.indexOf(l)>=0}).sort(function(a,b){return LVS.indexOf(a)-LVS.indexOf(b)})[0]||""}
+var ALIAS={genius:"preposition genius prepositions in on at time"};
+/* Luisa (02/12): prepositions live INSIDE Grammar genius (no separate Preposition Genius card); its card says so */
+try{T.en.geniusD="Watch the sequence, then tap it back in order. Topics: prepositions (in/on/at, by…), who/which/that, modals, future forms.";
+  T.pt.geniusD="Veja a sequência e repita na ordem. Temas: preposições (in/on/at, by…), who/which/that, modais, futuro."}catch(e){}
+
+/* ---------- 2 · mini-map hero ---------- */
+function mapHero(){try{var map=document.querySelector("#app .h4map");if(!map||map.querySelector(".h5hero"))return;
+  var N=[].slice.call(map.querySelectorAll(".h4n"));if(!N.length)return;
+  var ci=N.findIndex(function(b){return b.classList.contains("cur")});
+  if(ci<0){var ld=-1;N.forEach(function(b,i){if(b.classList.contains("done"))ld=i});ci=ld>=0?ld:0}
+  var fi=ci>0&&N[ci-1].classList.contains("done")?ci-1:ci;
+  var hero=h("div",{class:"h5hero","aria-hidden":"true"});var src="";try{src=mheroEl()}catch(e){}
+  if(!src)return;hero.innerHTML=src;
+  function at(b){hero.style.left=b.style.left;hero.style.top=b.style.top}
+  at(N[fi]);map.appendChild(hero);
+  var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  if(rm||fi===ci){at(N[ci]);return}
+  void hero.offsetWidth;hero.classList.add("walk");
+  setTimeout(function(){at(N[ci])},250);
+  hero.addEventListener("transitionend",function(){hero.classList.remove("walk")});
+  setTimeout(function(){hero.classList.remove("walk")},1800)}catch(e){console.error(e)}}
+if(typeof modHub==="function"){var mh=modHub;modHub=function(m,sub){var r=mh.apply(this,arguments);if(sub==="map")mapHero();return r}}
+
+/* ---------- 3 + 4 · Arcade ---------- */
+function gameCard(k,ms){var lv=lvMin(ms),c=h("button",{type:"button",class:"gcard g-"+k+" h5later",onclick:function(){go("arcade/"+k)}},
+    h("span",{class:"gicon","aria-hidden":"true"},GICONS[k]||"🎮"),h("b",{class:"gname"},t(k)),h("span",{class:"gdesc"},t(k+"D")),
+    h("span",{class:"gfoot"},h("span",{class:"h5lock"},"🔒 Opens "+(lv?"at "+lv:"later")),h("span",{class:"gplay"},"▶ SEE")));
+  return c}
+function addLater(a){if(!stu())return;var miss=GLIST.filter(function(k){return GAMES[k]&&!a.querySelector(".gcard.g-"+k)&&allMods(k).length});if(!miss.length)return;
+  var det=a.querySelector("details.navhard");
+  if(!det){det=h("details",{class:"navhard"},h("summary",null,"Show harder games (0)"),h("div",{class:"arcgrid solo"}));a.appendChild(det)}
+  var g=det.querySelector(".arcgrid")||det.appendChild(h("div",{class:"arcgrid solo"}));
+  miss.forEach(function(k){g.appendChild(gameCard(k,allMods(k)))});
+  var sm=det.querySelector("summary");if(sm)sm.textContent="Show harder games ("+g.querySelectorAll(".gcard").length+")"}
+function search(a){var box=a.querySelector(".arcadebox")||a.querySelector(".mhead");if(!box||a.querySelector(".h5srch"))return;
+  [].forEach.call(a.querySelectorAll(".gcard"),function(c){var k=(/(?:^| )g-([a-z0-9]+)/.exec(c.className)||[])[1];if(k&&ALIAS[k])c.setAttribute("data-alias",ALIAS[k])});
+  var inp=h("input",{type:"text",enterkeyhint:"search",placeholder:"🔎 Search a game (e.g. genius, tennis)","aria-label":"Search the games",autocomplete:"off"}),
+      x=h("button",{type:"button",class:"pillbtn",hidden:true,"aria-label":"Clear the search"},"✕"),none=h("p",{class:"hint h5none",hidden:true},"No game with that name. Try another word.");
+  var row=h("div",{class:"h5srch",role:"search"},inp,x);
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+  function run(){var q=norm(inp.value).trim(),n=0;x.hidden=!q;
+    [].forEach.call(a.querySelectorAll(".gcard"),function(c){var tx=norm(((c.querySelector(".gname")||{}).textContent||"")+" "+((c.querySelector(".gdesc")||{}).textContent||"")+" "+(c.getAttribute("data-alias")||""));
+      var ok=!q||q.split(/\s+/).every(function(w){return tx.indexOf(w)>=0});c.classList.toggle("h5sx",!ok);if(ok&&q&&c.style.display!=="none")n++});
+    [].forEach.call(a.querySelectorAll(".arcgrid"),function(g){var vis=!q||[].some.call(g.children,function(c){return !c.classList.contains("h5sx")});
+      g.classList.toggle("h5sx",!vis);var p=g.previousElementSibling;if(p&&p.tagName==="H2")p.classList.toggle("h5sx",!vis)});
+    [].forEach.call(a.querySelectorAll("details.navhard"),function(d){if(q&&d.querySelector(".gcard:not(.h5sx)"))d.open=true});
+    [].forEach.call(a.querySelectorAll(".labs"),function(l){l.classList.toggle("h5sx",!!q);var p=l.previousElementSibling;if(p&&p.tagName==="H2")p.classList.toggle("h5sx",!!q)});
+    none.hidden=!q||!!a.querySelector(".gcard:not(.h5sx)")}
+  inp.addEventListener("input",run);x.addEventListener("click",function(){inp.value="";run();inp.focus()});
+  var lf=box.querySelector(".lvfrow");if(lf)box.insertBefore(row,lf);else{var tt=box.querySelector(".arctitle");if(tt&&tt.nextSibling)box.insertBefore(row,tt.nextSibling);else box.appendChild(row)}
+  row.parentNode.insertBefore(none,row.nextSibling)}
+/* the level Filter of the Arcade: an "✕ Clear" while a level is on; the chips show while a level is on */
+function clearBtn(a){var row=a.querySelector(".lvfrow");if(!row||row.querySelector(".h5clr"))return;var tg=row.querySelector(":scope > .pillbtn"),chips=row.querySelector(".lvfilt");
+  var c=h("button",{type:"button",class:"pillbtn h5clr","aria-label":"Clear the level filter: show all levels"},"✕ Clear");
+  function upd(){var on=typeof ARCLV!=="undefined"&&ARCLV!=="all";c.hidden=!on;if(on&&chips&&chips.hidden){chips.hidden=false;if(tg)tg.setAttribute("aria-expanded","true")}}
+  c.addEventListener("click",function(){var al=chips&&chips.querySelector('[data-lv="all"]');if(al)al.click();else{ARCLV="all";arcadePage()}upd()});
+  if(tg&&tg.nextSibling)row.insertBefore(c,tg.nextSibling);else row.appendChild(c);
+  row.addEventListener("click",function(){setTimeout(upd,0)});upd()}
+/* a game's page: level chips (All + the levels this game has) instead of the one-way "Show all levels" */
+function gameLv(a,k){var ms=arcadeMods(k);var lvs=LVS.filter(function(l){return ms.some(function(m){return m.lv===l})});if(lvs.length<2&&(typeof ARCLV==="undefined"||ARCLV==="all"))return;
+  var old=a.querySelector(".lvnote"),cur=typeof ARCLV!=="undefined"?ARCLV:"all";
+  if(cur!=="all"&&lvs.indexOf(cur)<0)lvs.push(cur);
+  var bar=h("div",{class:"afilt lvfilt h5lv",role:"toolbar","aria-label":"Filter the modules by level"},h("span",null,"Level:"));
+  [["all","All"]].concat(lvs.map(function(l){return [l,l]})).forEach(function(f){var on=f[0]===cur;
+    bar.appendChild(h("button",{type:"button",class:"pillbtn"+(on?" on":""),"data-lv":f[0],"aria-pressed":on?"true":"false",onclick:function(){ARCLV=f[0];var y=window.scrollY;arcadePage(k);window.scrollTo(0,y)}},f[1]))});
+  if(cur!=="all")bar.appendChild(h("button",{type:"button",class:"pillbtn h5clr","aria-label":"Clear the level filter"},"✕ Clear"));
+  var cl=bar.querySelector(".h5clr");if(cl)cl.onclick=function(){ARCLV="all";var y=window.scrollY;arcadePage(k);window.scrollTo(0,y)};
+  var lab=[].filter.call(a.querySelectorAll("p.label"),function(p){return /Choose the module/.test(p.textContent)})[0];
+  if(old){old.parentNode.insertBefore(bar,old);var lk=old.querySelector(".link");if(lk)lk.remove();if(/Showing/.test(old.textContent))old.remove()}
+  else if(lab)lab.parentNode.insertBefore(bar,lab.nextSibling)}
+/* a game with no module reached yet: say which modules open it */
+function laterNote(a,k){if(!stu()||arcadeMods(k).length)return;var ms=allMods(k).filter(function(m){return !m.rev});if(!ms.length)return;
+  var lab=[].filter.call(a.querySelectorAll("p.label"),function(p){return /Choose the module/.test(p.textContent)})[0];
+  var box=h("div",{class:"h5later"},h("p",{class:"hint"},"🔒 This game opens with these modules. Keep going on your path!"),
+    h("ul",{class:"hint"},ms.slice(0,8).map(function(m){return h("li",null,lvTag(m.lv)," "+(typeof mNo==="function"&&M.indexOf(m)>=0?mNo(m)+". ":"")+m.t)})));
+  if(lab)lab.parentNode.insertBefore(box,lab.nextSibling);else a.appendChild(box)}
+if(typeof arcadePage==="function"){var ap=arcadePage;arcadePage=function(k){var r=ap.apply(this,arguments);if(window.ONLY_GAMES)return r;
+  try{var a=document.getElementById("app");
+    if(!k){addLater(a);search(a);clearBtn(a)}
+    else if(GAMES[k]){gameLv(a,k);laterNote(a,k)}}catch(e){console.error(e)}return r}}
+})();
+/* /LUISA-HUB5 */
 </script>
 </body>
 </html>
