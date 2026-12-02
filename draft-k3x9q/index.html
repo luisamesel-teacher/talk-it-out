@@ -27963,6 +27963,42 @@ function ptxApply(a){try{var m=LS&&(LS.m.base||LS.m);if(!m||["A1","A2"].indexOf(
 })();
 /* item 3: the old Level check address (#start) → My account (the new level-change request) for students with a profile */
 (function(){if(!navOn())return;var rt=route;route=function(){var k=navK()[0];if(k==="start"&&S.name&&S.ob&&!(typeof lmTeacher==="function"&&lmTeacher())){try{history.replaceState(null,"","#account")}catch(e){}return rt.apply(this,arguments)}return rt.apply(this,arguments)}})();
+/* ---------- LUISA-NAV (02/12, Luisa): A1 = every instruction bilingual BY DEFAULT (the PT line visible under the English) on every screen: warm-up,
+   lesson steps, game how-to and buttons, checks, mission, account. A2: the same PT lines inside lessons, behind the 🇧🇷 Português button (default ON for A2 too).
+   Data: PTX_* (block above) + HOW/PTX_HOW (game how-to by level) + WU/PTX_WU (warm-up title and cue). Target English examples stay English. ---------- */
+var PTXD2=null;
+function ptxDict2(){if(PTXD2)return PTXD2;var D=Object.assign({},ptxDict());function add(en,pt){if(typeof en==="string"&&typeof pt==="string"&&en.trim()&&pt.trim()&&!D[en.trim()]&&en.trim()!==pt.trim())D[en.trim()]=pt.trim()}
+  try{Object.keys(PTX_HOW||{}).forEach(function(k){var f=PTX_HOW[k];if(typeof f!=="function"||typeof HOW[k]!=="function")return;for(var l=1;l<=5;l++){try{var E=HOW[k](l),P=f(l);(E||[]).forEach(function(r,i){if(P&&P[i])add(r[1],P[i][1])})}catch(e){}}})}catch(e){}
+  try{Object.keys(PTX_WU||{}).forEach(function(id){var W=WU[id],P=PTX_WU[id];if(W&&P){add(W.t,P.t);add(W.cue,P.cue)}})}catch(e){}
+  /* the new navigation texts */
+  var NP={"A few lesson screens":"Algumas telas da aula","The situation + the conversation":"A situação + a conversa","Grammar slides":"Slides de gramática","The lesson's game":"O jogo da aula","Warm-up":"Aquecimento",
+    "My expressions round":"Uma rodada de Minhas expressões","Mini lesson: the situation + the first lines":"Mini aula: a situação + as primeiras falas","Practise and final test":"Prática e teste final",
+    "✅ Done for today! See you tomorrow":"✅ Feito por hoje! Até amanhã","Want more? Keep going →":"Quer mais? Continue →","More games":"Mais jogos","All games in the Arcade →":"Todos os jogos no Arcade →",
+    "🕹️ Games":"🕹️ Jogos","Show harder games":"Mostrar jogos mais difíceis","Extra lessons · for your goal":"Aulas extras · para o seu objetivo","Your path":"O seu caminho",
+    "▶ Start":"▶ Começar","▶ Continue":"▶ Continuar","▶ Play":"▶ Jogar","↻ Play":"↻ Jogar de novo","← Games":"← Jogos","← Module":"← Módulo","← Back to Arcade":"← Voltar ao Arcade","🇧🇷 Português":"mostrar / esconder o português",
+    "Optional. You'll study this properly in":"Opcional.","Lessons":"Aulas","Grammar":"Gramática","Games":"Jogos","Expressions":"Expressões","Final test":"Teste final","➕ More practice":"➕ Mais prática","📋 Common verbs":"📋 Verbos comuns"};
+  Object.keys(NP).forEach(function(k){add(k,NP[k])});
+  PTXD2=D;return D}
+function ptxLv(){try{if(LS&&LS.m)return (LS.m.base||LS.m).lv;if(cur&&cur.m&&mod(cur.m))return mod(cur.m).lv;var kp=navK();if((kp[0]==="mod"||kp[0]==="verbs"||kp[0]==="prev")&&mod(kp[1]))return mod(kp[1]).lv;return typeof lmCurLv==="function"&&S.ob?lmCurLv():null}catch(e){return null}}
+var PTX_SKIP=".gswrap,.lsn-pt,[lang=pt],#bar,.profmenu,.srov,.mx-o,.cu-o,.wuopts,.vmg,.uxbb,.lm-ex,.exsec,textarea,input,select,canvas";
+function ptxSweep(force){var lv=ptxLv();if(lv!=="A1"&&!(lv==="A2"&&document.body.classList.contains("lsn-on")&&lsPtOn()))return;if(lv==="A1"&&document.body.classList.contains("lsn-on")&&S.lsPt===false)return;
+  var D=ptxDict2();LSPT_BUSY=true;
+  try{[].forEach.call(document.querySelectorAll("#app p, #app h1, #app h2, #app h3, #app li, #app b, #app small, #app span, #app button, #app summary, #app label, .gbox p, .gbox b, .gbox span, .gbox button, .gbox h2, .gbox h3"),function(el){
+    if(el.dataset.ptx||el.closest(PTX_SKIP))return;
+    if(el.children.length){if(el.tagName!=="P")return;var tn=[].filter.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}).pop(),k2=tn&&tn.textContent.replace(/^[\s·]+/,"").trim();
+      if(k2&&D[k2]&&!el.dataset.ptx){el.dataset.ptx=1;el.after(h("small",{class:"lsn-pt ptx ptxa",lang:"pt"},"🇧🇷 "+D[k2]))}return}var tx=el.textContent.trim();if(!tx||tx.length<2)return;if(el.dataset.ptxc===tx)return;el.dataset.ptxc=tx;
+    var pt=D[tx],pre="";if(!pt){var m=tx.match(/^(.*·\s)(.+)$/);if(m&&D[m[2].trim()]){pt=D[m[2].trim()]}}if(!pt)return;
+    el.dataset.ptx=1;var s=h("small",{class:"lsn-pt ptx ptxa",lang:"pt"},"🇧🇷 "+pt);
+    if(el.tagName==="BUTTON"||el.tagName==="SUMMARY"||(el.tagName==="SPAN"&&el.parentNode&&getComputedStyle(el.parentNode).display.indexOf("flex")>=0))el.appendChild(s);else if(/^(B|SPAN|SMALL)$/.test(el.tagName)&&el.parentNode&&el.parentNode.tagName==="BUTTON")el.parentNode.appendChild(s);else el.after(s)})}catch(e){console.error(e)}
+  LSPT_BUSY=false}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.textContent="body:has(.wucard) .repfab,body:has(.d1card) .repfab{display:none!important}.ptxa{display:block;font-weight:500;font-size:.82em;opacity:.85;line-height:1.3;margin-top:1px;text-transform:none;letter-spacing:0}button .ptxa{font-size:.78em}";document.head.appendChild(st)}catch(e){}
+  /* A2: the Português button starts ON */
+  lsPtOn=function(){if(S.lsPt!=null)return !!S.lsPt;try{return ["A1","A2"].indexOf((LS.m.base||LS.m).lv)>=0}catch(e){return false}};
+  var tm=0;function later(){clearTimeout(tm);tm=setTimeout(function(){if(!LSPT_BUSY)ptxSweep()},120)}
+  try{new MutationObserver(function(){if(!LSPT_BUSY)later()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  window.addEventListener("hashchange",later);
+})();
 /* NAV-END */
 
 </script>
