@@ -27362,6 +27362,32 @@ function navGoalName(){var g=obGoal();return g?(g[0]==="cam"?"Cambridge":g[2]):"
 function pRanks(){return ["🌱 Rookie","🧭 Explorer","🎒 Traveller","⛺ Adventurer","🗺️ Pathfinder","⚓ Deckhand","⛵ Sailor","🔭 Navigator","🏴‍☠️ Captain","🏅 Pro","🎯 Expert","👑 Master","🌟 Legend"]}/* a function: bar() runs before this line is reached */
 function pRank(lv){var PRANKS=pRanks();lv=Math.max(1,+lv||1);if(lv>39)return PRANKS[12]+" III";var i=Math.floor((lv-1)/3);return PRANKS[i]+" "+["I","II","III"][(lv-1)%3]}
 function navLsTitle(id,n){var N=0;try{N=typeof INPUT2!=="undefined"&&INPUT2[id]?lsCount(id):0}catch(e){}return "Lesson "+n+(N>1?" of "+N:"")}
+/* ---------- LUISA-NAV item 6 (+ 18): the Arcade shows the games of the student's level and below; harder ones wait behind "Show harder games";
+   games never played get "🆕 New". The teacher sees everything. The tour counts the games the student really sees. ---------- */
+var NAV_EXTLV={"Preposition Domino":"A2","Preposition Baskets":"A1","Preposition Tubes":"A2","Comma Detective":"B2","Preposition Genius":"A2"};
+function navLvIx(l){return ["A1","A2","B1","B2","C1"].indexOf(l)}
+function navCardLv(c){try{var nmx=(c.querySelector(".gname")||{}).textContent||"";
+  var k=[].map.call(c.classList,function(x){return x}).filter(function(x){return /^g-/.test(x)})[0];k=k&&k.slice(2);
+  if(k&&GAMES[k]){var ms=arcadeMods(k);if(!ms.length)return null;return ms.map(function(m){return m.lv}).sort(function(a,b){return navLvIx(a)-navLvIx(b)})[0]}
+  if(NAV_EXTLV[nmx])return NAV_EXTLV[nmx];
+  var x=(typeof SOLO!=="undefined"?SOLO:[]).filter(function(s){return s.n===nmx})[0];
+  if(x){var L=M.filter(function(m){try{return x.mods(m)}catch(e){return false}}).map(function(m){return m.lv}).sort(function(a,b){return navLvIx(a)-navLvIx(b)});return L[0]||null}}catch(e){}return null}
+function navGPlayed(k){var A=[S.won||{},S.best||{},S.lv||{},S.gplayK||{}];return A.some(function(o){return Object.keys(o).some(function(key){var p=key.split(":");return p[1]===k&&(o!==S.lv||o[key]>1)})})}
+function navArcCount(){try{var cl=lmCurLv();return GLIST.filter(function(k){var ms=arcadeMods(k);return ms.length&&ms.some(function(m){return navLvIx(m.lv)<=navLvIx(cl)})}).length}catch(e){return 0}}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.textContent=".navnew{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#3ccf9f;color:#06261b;font:800 11px var(--label);vertical-align:middle}"+
+    ".navhard{margin:18px 0 0;border:1.5px dashed var(--line);border-radius:14px;padding:2px 12px}.navhard>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--muted)}.navhard .arcgrid{margin:4px 0 12px}";document.head.appendChild(st)}catch(e){}
+  var ap=arcadePage;arcadePage=function(k){var r=ap.apply(this,arguments);try{if(k||!lmOn()||lmTeacher())return r;var a=document.getElementById("app"),cl=lmCurLv(),hard=[];
+      [].forEach.call(a.querySelectorAll(".gcard"),function(c){var L=navCardLv(c);if(L&&navLvIx(L)>navLvIx(cl)){hard.push(c);return}
+        var kk=[].filter.call(c.classList,function(x){return /^g-/.test(x)})[0];kk=kk&&kk.slice(2);if(kk&&GAMES[kk]&&!navGPlayed(kk)){var nm0=c.querySelector(".gname");if(nm0&&!nm0.querySelector(".navnew"))nm0.appendChild(h("span",{class:"navnew"},"🆕 New"))}});
+      if(hard.length){var g=h("div",{class:"arcgrid solo"});hard.forEach(function(c){g.appendChild(c)});
+        a.appendChild(h("details",{class:"navhard"},h("summary",null,"Show harder games ("+hard.length+")"),g));
+        /* section titles left without cards go */
+        [].forEach.call(a.querySelectorAll("h2.lvl"),function(t2){var n=t2.nextElementSibling;if(n&&n.classList.contains("arcgrid")&&!n.children.length){n.remove();t2.remove()}})}
+      var cnt=a.querySelector(".arctitle span");if(cnt)cnt.textContent=a.querySelectorAll(".arcgrid:not(.solo) .gcard,.arcgrid.solo:not(.navhard .arcgrid) .gcard").length+" games"}catch(e){console.error(e)}return r};
+  /* tour: the real number of games */
+  try{if(typeof D1TOUR!=="undefined"){var d1t=d1Tour;d1Tour=function(){var r=d1t.apply(this,arguments);try{var n=navArcCount();[].forEach.call(document.querySelectorAll(".d1sl h2"),function(x){if(/Arcade:/.test(x.textContent))x.textContent="🕹️ Arcade: "+(n?n+" games":"games")+" against the robot"})}catch(e){}return r}}}catch(e){}
+})();
 /* NAV-END */
 
 </script>
