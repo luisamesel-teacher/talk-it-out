@@ -2349,6 +2349,7 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .acctmail .acctsw{margin-top:0;padding-top:4px}
 @media(min-width:601px){.gsslide{aspect-ratio:auto!important;max-height:none!important;min-height:min(52vw,470px);height:auto;container-type:inline-size!important;overflow:visible!important}.gsdeck{align-items:stretch}}
 @media(min-width:601px) and (max-width:1000px){.gsslide .gs-uses{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.diff .lvpill{padding-left:1px!important;padding-right:1px!important;min-width:0!important;overflow:hidden}.diff .lvpill small{font-size:8px!important;letter-spacing:-.04em!important;white-space:nowrap!important}
 </style>
 </head>
 <body>
@@ -26344,6 +26345,8 @@ window.addEventListener("hashchange",function(){var k=location.hash.replace("#",
 var GO0=lsGo;lsGo=function(j){if(LS&&LS.alone){var k=LS.back;LS=null;go(k);return}return GO0.apply(this,arguments)};
 })();
 function mhNo(m){try{return mNo(m)}catch(e){return 0}}
+/* games: after Check, bring the feedback + Next button into view (01/12, Luisa: on a big screen she had to scroll to find Next) */
+(function(){try{new MutationObserver(function(L){L.forEach(function(r){[].forEach.call(r.addedNodes,function(n){if(n.nodeType!==1)return;if(document.body.getAttribute("data-page")!=="game")return;var bt=(n.matches&&n.matches("button")?[n]:[].slice.call(n.querySelectorAll?n.querySelectorAll("button"):[])).filter(function(x){return /^\s*(Next|See the result|Finish|Continue|Próxim)/i.test(x.textContent)})[0];if(!bt)return;var b=bt.closest(".rowend")||bt;setTimeout(function(){var R=b.getBoundingClientRect();if(R.bottom>innerHeight-80||R.top<0)window.scrollBy({top:R.bottom-innerHeight+90,behavior:"smooth"});var x=b.querySelector(".btn");if(x)try{x.focus({preventScroll:true})}catch(e){}},60)})})}).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
 /* old Grammar guide → the 4-slide decks (01/12, Luisa: the guide had too much information) */
 (function(){if(window.ONLY_GAMES||window.NINTH)return;var GR0=grammar;grammar=function(m,bk){var G=m&&GR[m.id];if(G&&G.pts&&G.pts.some(function(p){return gsFor(m,p)})){if(G.pts.length===1){go("mod/"+m.id+"/g0");return}HUBM=m.id;go("mod/"+m.id);setTimeout(function(){var g=document.querySelector(".mh-gram");if(g)g.scrollIntoView({block:"start",behavior:"smooth"})},120);return}return GR0.apply(this,arguments)}})();
 function mhLabel(id,ix,p){var c=typeof CU!=="undefined"&&CU[id];return c&&c[1]===ix&&c[2]?c[2]:p.t}
