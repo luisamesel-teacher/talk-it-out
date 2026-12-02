@@ -25167,8 +25167,8 @@ function lmMap(){
     var ox=parseFloat(hero.style.left);if(!isNaN(ox)&&ox!==p.x){hero.classList.toggle("face-l",p.x<ox);hero.classList.add("walk");clearTimeout(hero._w);hero._w=setTimeout(function(){hero.classList.remove("walk")},430)}hero.style.left=p.x+"%";hero.style.top=p.y+"%";
     var m=p.m,s=st(m),kick="Module "+(sel+1)+" of "+A.length+" · "+lv+" · "+MESNAME[lv],main;
     if(s==="current"){var I=lmInfo(m);
-      card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("span",{class:"lm-today"},I.done?"✅ Done for today":"▶ Today's lesson · "+I.mins+" min"),h("h3",null,m.t),h("p",null,(m.sit&&m.sit.t?m.sit.t+" · ":"")+I.title)));
-      main=h("button",{class:"mes-b mes-go lm-start",type:"button",onclick:function(){lmStart(m)}},I.done?"Keep going →":I.started?"▶ Continue":"▶ Start")}
+      card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("span",{class:"lm-today"},I.done?"✅ Done for today! See you tomorrow":"▶ Today's plan · ~"+I.mins+" min"),h("h3",null,m.t),h("p",null,(m.sit&&m.sit.t?m.sit.t+" · ":"")+I.title),!I.done&&typeof dpList==="function"&&dpOn()?dpList("dp-map"):null));
+      main=I.done?h("button",{class:"link dp-more lm-more",type:"button",onclick:function(){lmStart(m)}},"Want more? Keep going →"):h("button",{class:"mes-b mes-go lm-start",type:"button",onclick:function(){if(typeof dpOn==="function"&&dpOn())dpGo(dpFirst());else lmStart(m)}},typeof dpOn==="function"&&dpOn()?dpStartLabel():I.started?"▶ Continue":"▶ Start")}
     else{card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},kick),h("h3",null,m.t),h("p",{class:"mes-st "+(s==="done"?"done":"open")},s==="done"?"★ Final test passed":modStars(m)?"Started · "+modStars(m)+" ★":"Open · from an earlier level")));
       main=h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go(m.id)}},s==="done"?"Enter again":"Enter")}
     card.appendChild(btns(main));card.appendChild(foot())}
@@ -25210,7 +25210,7 @@ function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=
     return h("button",{type:"button",class:"lm-row "+s,"aria-label":m.t+(s==="locked"?", locked":""),onclick:function(){if(s==="locked")passOffer("🔒 "+lmLockMsg(m));else if(s==="current")lmStart(m);else go(m.id)}},
       h("span",{class:"lm-n","aria-hidden":"true"},s==="done"?"✓":s==="locked"?"🔒":String(i+1)),
       h("span",{class:"lm-rt"},h("b",null,m.t),s==="current"?h("small",null,(I.done?"✅ Done for today · ":"Today · ")+I.title):s==="done"?h("small",null,"Final test passed"):s==="open"?h("small",null,"Open"):null),
-      s==="current"?h("span",{class:"lm-pill"},I.done?"Keep going":I.started?"▶ Continue":"▶ Start"):null)}
+      s==="current"?h("span",{class:"lm-pill"},I.done?"✅ Done today":I.started?"▶ Continue":"▶ Start"):null)}
   LV.forEach(function(L,i){var ms=lmMods(L);if(!ms.length||(i>ci+1&&!passOn()))return;var d=ms.filter(obDone).length;
     if(i<ci){var det=h("details",{class:"lm-lv"},h("summary",null,h("b",null,(d===ms.length?"✓ ":"")+L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" done")));var l2=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l2.appendChild(row(m,j))});det.appendChild(l2);box.appendChild(det);return}
     if(i===ci||passOn()){box.appendChild(h("div",{class:"lm-lvh"},h("b",null,L+" · "+MESNAME[L]),h("small",null,d+" of "+ms.length+" modules")));var l=h("div",{class:"lm-rows"});ms.forEach(function(m,j){l.appendChild(row(m,j))});box.appendChild(l);return}
@@ -25706,7 +25706,7 @@ function d1GameIntro(b){var k=d1Game(b);if(!k){go("d1done");return}var a=app();c
   a.appendChild(h("div",{class:"d1wrap"},h("section",{class:"lsn-card glow d1card"},
     h("span",{class:"lsn-eyebrow"},"🌱 Day 1 · Game time"),h("div",{class:"d1gi","aria-hidden":"true"},D[0]),h("h2",{class:"lsn-h"},D[1]),h("p",{class:"lsn-p"},D[2]),
     b.lv==="A1"&&D[3]?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+D[3]):null,
-    h("p",{class:"hint"},"✓ Your lesson is saved. The rest of the conversation waits for you tomorrow."),
+    h("p",{class:"hint"},"✓ Your lesson is saved. The next part waits for you tomorrow."),
     h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){d1Play(b,k)}},"▶ Play")))));
   window.scrollTo(0,0)}
 function d1Play(b,k){var key=b.id+":"+k;if(!S.pick)S.pick={};if(!S.pick[key])S.pick[key]=1;save();GP.quick=key;window.FROMA="d1done";GAMES[k](b)}
@@ -25721,7 +25721,7 @@ function d1Done(){window.FROMA=null;var D=S.d1||(S.d1={day:today()});if(!D.done)
     h("h3",{class:"d1h3"},"🔓 Now open for you"),
     h("div",{class:"d1tiles"},tile("🗺️","Meseland","Your path of modules",function(){go("explore")}),tile("🏘️","Village","Your "+lv+" village",function(){go("village/"+lv)}),
       tile("🕹️","Arcade","Play vs the robot",function(){go("arcade")}),tile("📚","Library",nx?nx+" expression"+(nx>1?"s":"")+" from today":"Your expressions",function(){go("library")})),
-    h("p",{class:"hint"},"Tomorrow: the rest of the conversation. Your place is saved."),
+    h("p",{class:"hint"},"Tomorrow: the next part of your lesson. Your place is saved."),
     h("div",{class:"rowend"},h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Explore →")))));
   window.scrollTo(0,0)}
 /* ---- the tour ---- */
@@ -27379,6 +27379,91 @@ function navArcCount(){try{var cl=lmCurLv();return GLIST.filter(function(k){var 
   /* tour: the real number of games */
   try{if(typeof D1TOUR!=="undefined"){var d1t=d1Tour;d1Tour=function(){var r=d1t.apply(this,arguments);try{var n=navArcCount();[].forEach.call(document.querySelectorAll(".d1sl h2"),function(x){if(/Arcade:/.test(x.textContent))x.textContent="🕹️ Arcade: "+(n?n+" games":"games")+" against the robot"})}catch(e){}return r}}}catch(e){}
 })();
+/* ---------- LUISA-NAV items 7, 8, 9: the day plan follows the student's daily time (S.ob.mins), and "done for today" means the plan is done.
+   5 min → a few lesson screens + the warm-up (if the module has one waiting) or one ✨ My expressions round · 15 min → the situation + conversation + the lesson's game
+   · 30 min → the situation + conversation + the grammar slides + the game. Every item shows ~N min; the total is their sum. Day 1 follows the same time.
+   All students use the lesson in parts (LUISA-SHORT); after a part, the next part of today's plan opens straight away; "Read more" stays optional.
+   S.dp = {d: day(), K, it:[keys], done:{key:1}, scr} = today's plan (fixed when it is first built that day). obDayN().fin = the plan is done.
+   Item 9: on Day 1, a goal extra lesson (X) of the student's level comes first (S.d1.x); the main path follows. ---------- */
+var DP_IT={text:["📖","Read more"],piece:["📘","A few lesson screens"],core:["💬","The situation + the conversation"],gram:["📐","Grammar slides"],games:["🕹️","The lesson's game"],wu:["🔥","Warm-up"],mx:["✨","My expressions round"],d1:["🌱","Mini lesson: the situation + the first lines"],mod:["🎓","Practise and final test"]};
+function dpOn(){return navOn()&&typeof lmOn==="function"&&lmOn()&&!(typeof lmTch==="function"&&lmTch())}
+function dpMins(){return +((S.ob||{}).mins)||15}
+function dpCtx(){var m=obNext();if(!m)return null;var I2=typeof INPUT2!=="undefined"&&INPUT2[m.id],n=I2?lsNextN(m.id):0,SH=n?lsShInfo(m,n):null;return {m:m,n:n,SH:SH}}
+function dpD1(){try{return typeof d1On==="function"&&d1On()&&!(S.d1&&S.d1.done)}catch(e){return false}}
+function dpMin(k,C){var SH=C&&C.SH;if(k==="core"){var n=SH?SH.coreN:8;return Math.max(3,Math.round(n*0.7))}
+  if(k==="gram"){var g=SH?SH.steps.filter(function(s){return lsBlkOf(s)==="gram"}):[],d=g.filter(function(s){return s.k==="gs"}).length;return Math.max(2,Math.round(d*3+(g.length-d)*0.8))}
+  return {piece:3,games:3,wu:1,mx:2,d1:3,mod:10}[k]||3}
+function dpKeys(C){var mins=dpMins(),SH=C.SH,bk=(SH&&SH.bk)||{},L=[];
+  if(!C.n)return ["mod"];
+  if(dpD1()){if(mins<=5)return ["d1","games"];if(mins<=15)return ["core","games"];return SH&&SH.blocks.indexOf("gram")>=0?["core","gram","games"]:["core","games"]}
+  if(mins<=5){L=[bk.core?(SH.blocks.filter(function(x){return !bk[x]&&x!=="text"})[0]||"piece"):"piece"];var wu=false;try{wu=C.n===1&&wuOn(C.m)}catch(e){}L.push(wu?"wu":"mx");return L}
+  var T=mins<=15?["core","games"]:["core","gram","games"];
+  L=T.filter(function(x){return x==="core"?!bk.core:(SH.blocks.indexOf(x)>=0&&!bk[x])});
+  /* fewer parts left than the template: the other open parts of this lesson fill the day (the lesson ends only when every part is done) */
+  SH.blocks.forEach(function(x){if(L.length<T.length&&!bk[x]&&L.indexOf(x)<0)L.push(x)});
+  if(!L.length)L=["core"];return L}
+function dpGet(){if(!dpOn())return null;var C=dpCtx();if(!C)return null;var d=day();
+  if(!S.dp||S.dp.d!==d){S.dp={d:d,K:C.SH?C.SH.K:C.m.id,it:dpKeys(C),done:{},scr:0};save()}
+  return {C:C,P:S.dp}}
+function dpItDone(P,k){if(P.done[k])return true;if(k==="piece")return (P.scr||0)>=4;if(k==="games"&&dpD1())return !!(S.d1&&S.d1.game);if(k==="d1")return !!(S.d1&&S.d1.gm);return false}
+function dpAllDone(){var G=dpGet();if(!G)return !!obDayN().fin;return G.P.it.every(function(k){return dpItDone(G.P,k)})}
+function dpTotal(){var G=dpGet();if(!G)return dpMins();return G.P.it.reduce(function(s,k){return s+dpMin(k,G.C)},0)}
+function dpMark(k){if(!S.dp||S.dp.d!==day())return;if(k==="core"&&S.dp.it.indexOf("piece")>=0)S.dp.done.piece=1;S.dp.done[k]=1;save();dpSync()}
+function dpSync(){try{if(!dpOn()||!S.dp||S.dp.d!==day())return;var D=obDayN(),was=!!D.fin;D.fin=dpAllDone()?1:0;if(D.fin&&!was&&typeof touchStreak==="function")touchStreak();save()}catch(e){console.error(e)}}
+function dpGo(k){var C=dpCtx();if(!C)return;var m=C.m,n=C.n;
+  if(k==="mx"){go("myex");return}if(k==="mod"||!n){go(m.id);return}
+  if(k==="games"&&dpD1()&&S.d1&&S.d1.gm){go("d1game");return}
+  if(k==="games"||k==="gram"){lsOpenBlock(m,n,k);return}
+  lessonN(m,n)}
+function dpFirst(){var G=dpGet();if(!G)return null;for(var i=0;i<G.P.it.length;i++)if(!dpItDone(G.P,G.P.it[i]))return G.P.it[i];return null}
+function dpList(cls){var G=dpGet();if(!G)return null;var box=h("div",{class:"dp-list"+(cls?" "+cls:"")}),nx=dpFirst();
+  G.P.it.forEach(function(k){var I=DP_IT[k]||["•",k],dn=dpItDone(G.P,k),t2=k==="games"&&G.C.SH?lsbSub(G.C.SH,"games"):I[1];if(k==="games"&&dpD1()){try{var dk=d1Game(G.C.m.base||G.C.m);if(dk)t2=(GICONS[dk]||"🎮")+" "+t(dk)}catch(e){}}
+    if(k==="wu"){try{t2="Warm-up: "+WU[G.C.m.id].t}catch(e){}}
+    box.appendChild(h("button",{type:"button",class:"dp-it"+(dn?" ok":"")+(k===nx?" nx":""),disabled:dn?true:null,onclick:function(){dpGo(k)}},h("span",{class:"dp-ic","aria-hidden":"true"},dn?"✓":I[0]),h("span",{class:"dp-tx"},t2),h("span",{class:"dp-min"},"~"+dpMin(k,G.C)+" min")))});
+  return box}
+function dpStartLabel(){var nx=dpFirst(),G=dpGet();if(!nx)return "";var st=false;try{var r=G.C.n?(S.lsn||{})[G.C.n===1?G.C.m.id:G.C.m.id+"#"+G.C.n]:null;st=!!(r&&(r.max||r.i))}catch(e){}return (st&&(nx==="core"||nx==="piece"))?"▶ Continue":"▶ Start"}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.textContent=".dp-list{display:grid;gap:6px;width:100%;margin:4px 0}.dp-it{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;text-align:left;min-height:44px;cursor:pointer}"+
+    ".dp-it.nx{border-color:#ffd166}.dp-it.ok{opacity:.7}.dp-it.ok .dp-tx{text-decoration:line-through}.dp-ic{width:24px;text-align:center;flex:none}.dp-tx{flex:1;min-width:0;font-weight:700}.dp-min{flex:none;font:700 13px var(--label);color:var(--muted)}"+
+    ".dp-done{margin:4px 0 0;font-size:18px;font-weight:800}.dp-more{font-size:15px;min-height:40px}.lm .dp-list .dp-it{color:#2a1a0c;border-color:#d9c79f;background:#fff}.lm .dp-list .dp-it.nx{border-color:#c99a2e;background:#fff3cc}.lm .dp-list .dp-min{color:#6b5333}"+
+    ".obl .dp-list{max-width:460px;margin:6px auto}";document.head.appendChild(st)}catch(e){}
+  /* every student: lessons in parts */
+  lsShortOn=function(){return !!(S.ob&&!window.NINTH&&!window.ONLY_GAMES)};
+  /* hooks: parts done, game played, warm-up, My expressions, screens */
+  var bd=lsBlkDone;lsBlkDone=function(a){var r=bd.apply(this,arguments);try{dpMark(a)}catch(e){}return r};
+  var gp=lsGamePlayed;lsGamePlayed=function(id){var r=gp.apply(this,arguments);try{var C=dpCtx();if(C&&C.m.id===id)dpMark("games")}catch(e){}return r};
+  var wd=wuDone;wuDone=function(m){var r=wd.apply(this,arguments);try{dpMark("wu")}catch(e){}return r};
+  var mt=misTick;misTick=function(k){var r=mt.apply(this,arguments);try{if(k==="e")dpMark("mx");if(k==="g"&&dpD1())dpSync()}catch(e){}return r};
+  var lg=lsGo;lsGo=function(j){try{if(LS&&!LS.alone&&j>LS.i&&S.dp&&S.dp.d===day()){S.dp.scr=(S.dp.scr||0)+1;if(S.dp.scr===4&&S.dp.it.indexOf("piece")>=0)dpSync()}}catch(e){}
+    /* Day 1 for 30 min: after the conversation, straight into the grammar, then the game */
+    try{if(typeof d1Act==="function"&&d1Act()&&D1L.G&&!D1L.inG&&LS.i===D1L.E&&j===D1L.E+1){lsBlkDone("core");D1L.inG=1;D1L.E=D1L.G[1];LS.pick=false;LSG0(D1L.G[0]);return}}catch(e){console.error(e)}
+    return lg.apply(this,arguments)};
+  /* Day 1 follows the chosen time: 15 → the whole situation + conversation; 30 → + the grammar */
+  d1Plan=function(m){if(!m||m.l2||typeof INPUT2==="undefined"||!INPUT2[m.id]||!d1On())return null;var st=lsSteps(m),E=-1;
+    for(var j=0;j<st.length;j++)if(st[j].a!=null){E=j;break}if(E<1)return null;
+    if(st[E].k!=="q"&&st[E+1]&&st[E+1].a!=null&&st[E+1].k==="q")E++;
+    var mins=dpMins(),G=null;if(mins>=15){var ce=lsIdx(st,"core",1);if(ce>E)E=ce}
+    if(mins>=30){var g0=lsIdx(st,"gram"),g1=lsIdx(st,"gram",1);if(g0>E&&g1>=g0)G=[g0,g1]}
+    var r=(S.lsn||{})[m.id];if(r&&(r.fin||(r.i||0)>(G?G[1]:E)))return null;return {K:m.id,E:E,G:G}};
+  /* after a part: the next part of today's plan opens straight away */
+  var pk=lsPick;lsPick=function(just){try{if(just&&LS&&LS.sh&&S.dp&&S.dp.d===day()){var nx=dpFirst();if((nx==="games"||nx==="gram")&&lsIdx(LS.steps,nx)>=0){var r0=lsMem(lsK(LS.m));if(!(r0.bk||{})[nx]){lsJump(nx);return}}}}catch(e){console.error(e)}return pk.apply(this,arguments)};
+  /* the map card and the list use the plan */
+  var li=lmInfo;lmInfo=function(m){var I=li.apply(this,arguments);try{if(dpOn()&&m===obNext()){I.done=dpAllDone();I.mins=dpTotal()}}catch(e){}return I};
+  /* Home A: the plan in the day's card */
+  var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{if(!dpOn())return r;var G=dpGet();dpSync();var c=document.querySelector("#app .obtoday .obl");if(!G||!c)return r;var m=G.C.m,done=dpAllDone();
+      var lab=c.querySelector(".label"),hint=c.querySelector(":scope > .hint");[].forEach.call(c.querySelectorAll(":scope > .btn, :scope > .lsb-opts"),function(x){x.remove()});
+      if(lab)lab.textContent=done?"✅ Done for today":(dpD1()?"🌱 Day 1 · ":"Today's plan · ")+"~"+dpTotal()+" min";
+      if(done){if(hint)hint.replaceWith(h("p",{class:"dp-done"},"✅ Done for today! See you tomorrow"));c.appendChild(h("button",{type:"button",class:"link dp-more",onclick:function(){lmStart(m)}},"Want more? Keep going →"))}
+      else{if(hint)hint.remove();c.appendChild(dpList());c.appendChild(h("button",{type:"button",class:"btn obgo",onclick:function(){dpGo(dpFirst())}},dpStartLabel()))}}catch(e){console.error(e)}return r};
+  /* item 9: Day 1 starts with an extra lesson of the student's goal (if there is one at the level) */
+  var on=obNext;obNext=function(){var m=on.apply(this,arguments);try{if(!S.ob||!m||window.NINTH||window.ONLY_GAMES)return m;var D=S.d1;
+      if(D&&D.x){var x=mod(D.x);if(x&&!D.done&&!obDone(x))return x;return m}
+      if(typeof d1On!=="function"||!d1On()||(D&&(D.gm||D.mini)))return m;var g=obGoal(),tag=g&&g[5];if(!tag||tag==="talk"||tag==="exam")return m;
+      var lv=S.ob.start||"A1",P=obPath(),c=P.filter(function(z){return X.indexOf(z)>=0&&z.lv===lv&&goalsOf(z).indexOf(tag)>=0&&typeof INPUT2!=="undefined"&&INPUT2[z.id]&&!obDone(z)&&!(typeof lmFun==="function"&&lmFun(z))})[0];
+      if(c&&c!==m){S.d1=S.d1||{day:today()};S.d1.x=c.id;save();return c}}catch(e){console.error(e)}return m};
+})();
+/* Day 1 · 30 min: the button at the end of the conversation leads to the grammar */
+(function(){if(!navOn())return;var f=lsFoot;lsFoot=function(){var el=f.apply(this,arguments);try{if(typeof d1Act==="function"&&d1Act()&&D1L.G&&!D1L.inG&&LS.i===D1L.E){var bt=el.querySelector(".lsn-foot > .btn:not(.ghost)");if(bt)bt.textContent="📐 Grammar →"}}catch(e){}return el}})();
 /* NAV-END */
 
 </script>
