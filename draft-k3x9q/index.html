@@ -2358,6 +2358,7 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 @media(min-width:601px) and (max-width:1000px){.gsslide .gs-uses{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .diff .lvpill{padding-left:1px!important;padding-right:1px!important;min-width:0!important;overflow:hidden}.diff .lvpill small{font-size:8px!important;letter-spacing:-.04em!important;white-space:nowrap!important}
 .gsslide .gs-uses .cu-bar small{font-size:10px!important;letter-spacing:-.2px}.gsslide .gs-uses .cu-bar i{width:22px!important}.gsslide .gs-uses .cu-scale{gap:2px!important;flex-wrap:nowrap}.gsslide .gs-uses .cu-use{min-width:0;overflow:hidden}
+.uxm .lsn-top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:8px 12px!important;grid-template-columns:none!important}.uxm .lsn-top>*{margin:0!important;grid-column:auto!important;grid-row:auto!important;position:static!important}.uxm .lsn-top .lsn-meta{flex:1 1 auto;min-width:0;order:1}.uxm .lsn-top .lsn-x{order:0}.uxm .lsn-top .lsn-ptb{order:2}.uxm .lsn-top .lsn-coins{order:3}.uxm .lsn-top .lsn-out{order:4;display:flex}.uxm .lsn-top .favl-top{order:5}.uxm .lsn-top .lsn-later{white-space:nowrap;font-size:13px}@media(max-width:600px){.uxm .lsn-top{flex-wrap:wrap!important}.uxm .lsn-top .lsn-meta{flex-basis:calc(100% - 100px)}.uxm .lsn-top .lsn-ptb{margin-left:40px!important}}.obtoast{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -22949,7 +22950,7 @@ function obToday(){var a=app(),O=S.ob,m=obNext(),g=obGoal(),B=obFirstDone();cur=
       g?h("button",{type:"button",class:"card obsc",onclick:function(){if(tk)go(tk);else{S.gf=g[5];save();go("explore")}}},h("span",{"aria-hidden":"true"},g[1]),h("b",null,g[0]==="cam"?"Cambridge":g[2])):null))}
   wrap.appendChild(h("button",{type:"button",class:"link obexp",onclick:function(){go("explore")}},"🧭 Explore everything"));
   a.appendChild(wrap);window.scrollTo(0,0);if(window.obPop){var pa=window.obPop;window.obPop=null;setTimeout(function(){skPop.apply(null,pa)},700)}}
-function obToast(txt){var t0=document.querySelector(".obtoast");if(t0)t0.remove();var el=h("div",{class:"obtoast",role:"status"},txt,h("button",{type:"button",class:"link",onclick:function(){el.remove()}},"OK"));document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},9000)}
+function obToast(txt){var t0=document.querySelector(".obtoast");if(t0)t0.remove();var el=h("div",{class:"obtoast",role:"status"},txt,h("button",{type:"button",class:"link",onclick:function(){el.remove()}},"OK"));document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},4000)}
 function obSkipTest(m){S.obSkip=m.id;save();checkpoint(m)}
 (function(){
   var sp=skPop;skPop=function(){if(document.body.getAttribute("data-page")==="ob"){window.obPop=[].slice.call(arguments);return}return sp.apply(this,arguments)};
