@@ -13715,7 +13715,7 @@ function meseland(onLv){
     if(nx&&(sel>=nMods-1||(d===ms.length&&ms.length)))card.appendChild(h("button",{class:"mes-b mes-go mes-sail",type:"button",onclick:function(){goLv(nx,"start")}},"⛵ Sail to "+nx+" · "+MESNAME[nx]+" →"));
     card.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" Final tests"+(d===ms.length&&ms.length?" · island complete! 🏅":biz?" · always open · English for work, A2 → C1":nx?" · pass them all to sail to "+MESNAME[nx]:""))));
     if(biz){card.appendChild(h("p",{class:"mes-hint"},"◀ ▶ keys or swipe to walk · English for work, one lesson per level (A2 → C1)",h("button",{type:"button",class:"mhlink",onclick:function(){go("avatars/mapheroes")}},"🧭 Change your hero")));return}
-    var wbx=h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test",type:"button",onclick:function(){go("wboss/"+lv)}},((S.crown||{})[lv]?"👑 ":"🏰 ")+"World boss · optional"),worldMods(lv).length>=2?h("button",{class:"mes-b mes-test",type:"button",onclick:function(){go("ckp/"+lv)}},((S.ckp||{})[lv]?"✅ ":"🧭 ")+"Checkpoint · optional"):null,worldDone(lv)?h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go("lvcert/"+lv)}},"📜 "+lv+" certificate"):null);card.appendChild(wbx);
+    var wbx=h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test",type:"button",onclick:function(){go("wboss/"+lv)}},((S.crown||{})[lv]?"👑 ":"🏰 ")+"Final Challenge · Castle"),worldMods(lv).length>=2?h("button",{class:"mes-b mes-test",type:"button",onclick:function(){go("ckp/"+lv)}},((S.ckp||{})[lv]?"✅ ":"🧭 ")+"Checkpoint · optional"):null,worldDone(lv)?h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go("lvcert/"+lv)}},"📜 "+lv+" certificate"):null);card.appendChild(wbx);
     card.appendChild(hint)}
   function draw(){drawTabs();var i=lv==="BIZ"?5:LVLS.indexOf(lv);world.style.backgroundImage="url("+(MESBG[i]||MESBG[0])+")";layer.innerHTML="";
     var A=stops(),N=A.filter(function(p){return !p.bonus}),ww=1000,wh=625;
@@ -13735,7 +13735,7 @@ function meseland(onLv){
       var b=h("button",{class:"mes-node mes-sq "+st,"data-k":String(k),type:"button","aria-label":(k+1)+". "+m.t+(st==="done"?", Final test passed":st==="locked"?", locked":st==="current"?", you are here":""),onclick:function(){if(sel===k)go(m.id);else pick(k)}});
       if(st==="done")b.innerHTML=MESSPR.check;else if(st==="locked")b.innerHTML=MESSPR.lock;else b.appendChild(h("span",null,String(k+1)));
       g.appendChild(b);g.appendChild(h("span",{class:"mes-lab"},m.t));layer.appendChild(g)});
-    var NL=A.filter(function(p){return !p.bonus}),lp=NL[NL.length-1];if(lp&&lv!=="BIZ"){var cb=h("button",{class:"mes-castle",type:"button",style:"left:"+Math.min(96,lp.x+7)+"%;top:"+Math.max(14,lp.y-6)+"%","aria-label":"World boss of "+lv+" (optional)",onclick:function(){go("wboss/"+lv)}});cb.innerHTML='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="3" height="10" fill="#8a8fb0"/><rect x="12" y="5" width="3" height="10" fill="#8a8fb0"/><rect x="4" y="8" width="8" height="7" fill="#a3a8c8"/><rect x="1" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="3" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="12" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="14" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="7" y="11" width="2" height="4" fill="#3b2a1a"/><rect x="7" y="1" width="1" height="7" fill="#5a3a1a"/><rect x="8" y="1" width="4" height="3" fill="#e0457b"/><rect x="2" y="7" width="1" height="2" fill="#2a2f50"/><rect x="13" y="7" width="1" height="2" fill="#2a2f50"/></svg>';layer.appendChild(cb)}
+    var NL=A.filter(function(p){return !p.bonus}),lp=NL[NL.length-1];if(lp&&lv!=="BIZ"){var cb=h("button",{class:"mes-castle",type:"button",style:"left:"+Math.min(96,lp.x+7)+"%;top:"+Math.max(14,lp.y-6)+"%","aria-label":"Final Challenge · Castle, "+lv+" (optional)",onclick:function(){go("wboss/"+lv)}});cb.innerHTML='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="5" width="3" height="10" fill="#8a8fb0"/><rect x="12" y="5" width="3" height="10" fill="#8a8fb0"/><rect x="4" y="8" width="8" height="7" fill="#a3a8c8"/><rect x="1" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="3" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="12" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="14" y="3" width="1" height="2" fill="#8a8fb0"/><rect x="7" y="11" width="2" height="4" fill="#3b2a1a"/><rect x="7" y="1" width="1" height="7" fill="#5a3a1a"/><rect x="8" y="1" width="4" height="3" fill="#e0457b"/><rect x="2" y="7" width="1" height="2" fill="#2a2f50"/><rect x="13" y="7" width="1" height="2" fill="#2a2f50"/></svg>';layer.appendChild(cb)}
     if(sel<0||sel>=A.length)sel=startSel();drawSel();setTimeout(center,0)}
   view.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();pick(sel+1)}else if(e.key==="ArrowLeft"){e.preventDefault();pick(sel-1)}});
   /* 28/11: the arrow keys also work without clicking the map first, while the map is on screen */
@@ -14397,7 +14397,7 @@ touchStreak=function(kind){var td=day();if(S.last===td)return;
 /* medals: days in a row and player level (possible for everyone, no ranking) */
 [[3,20],[7,40],[14,60],[30,100],[60,150],[100,200]].forEach(function(x){MEDALS.push(["days"+x[0],"🔥",x[0]+" days in a row","Log in on "+x[0]+" days in a row.",x[1],function(){return (S.bestStreak||0)>=x[0]}])});
 [[5,30],[10,50],[20,80],[30,120],[50,200]].forEach(function(x){MEDALS.push(["plv"+x[0],"⭐","Player level "+x[0],"Reach player level "+x[0]+" with your XP.",x[1],function(){return pLv().lv>=x[0]}])});
-LVLS.forEach(function(lv){MEDALS.push(["crown_"+lv,"👑",lv+" crown","Beat the World boss of "+MESNAME[lv]+".",0,function(){return !!(S.crown||{})[lv]}])});
+LVLS.forEach(function(lv){MEDALS.push(["crown_"+lv,"👑",lv+" crown","Pass the Final Challenge of "+MESNAME[lv]+".",0,function(){return !!(S.crown||{})[lv]}])});
 /* achievements page: player level card on top */
 (function(){var a0=achievements;achievements=function(){var r=a0.apply(this,arguments);var a=document.getElementById("app"),hd=a&&a.querySelector(".mhead");if(!hd)return r;var p=pLv(),sm=S.sk||{w:1,d:0};
   var card=h("section",{class:"card plvcard"},h("span",{class:"label"},"⭐ Player level"),h("h2",null,pRank(p.lv)),
@@ -14498,15 +14498,15 @@ function wbItems(lv){var ms=worldMods(lv),pool=[];ms.forEach(function(m){((BK[m.
   return shuffle(pool).slice(0,9).concat(shuffle(traps).slice(0,3)).sort(function(){return Math.random()-.5})}
 function wBoss(lv){if(LVLS.indexOf(lv)<0)lv="A1";var a=app();cur={k:"wboss"};var L=LVLS.indexOf(lv)+1,qs=wbItems(lv),qi=0,hits=0,NEED=9,name=MESNAME[lv]+" Guardian";
   a.appendChild(h("p",null,h("button",{class:"link",type:"button",onclick:function(){go("home")}},"← Meseland")));
-  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"🏰 World boss · "+lv+" · "+MESNAME[lv]),h("h1",null,name),h("p",{class:"hint"},"Optional · no timer · try as many times as you want. 12 questions from every "+lv+" module, with classic traps. Get "+NEED+" right to win the "+lv+" crown 👑.")));
+  a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"🏰 Final Challenge · Castle · "+lv+" · "+MESNAME[lv]),h("h1",null,name),h("p",{class:"hint"},"Optional · no timer · try as many times as you want. 12 questions from every "+lv+" module, with classic traps. Get "+NEED+" right to win the "+lv+" crown 👑.")));
   if(qs.length<6){a.appendChild(h("p",{class:"hint"},"This boss is still getting ready. Come back soon!"));return}
-  var order=["hornL","hornR","armL","armR","legL","legR","plate","head"],pic=h("div",{class:"bosspic enter"}),segs=h("div",{class:"hpseg"}),num=h("b",null,""),box=h("div",{class:"bossbox"},h("div",null,h("span",{class:"label"},"Boss · "+lv),h("h3",null,name),segs,num),pic),panel=h("div",{class:"card wbpanel"});
+  var order=["hornL","hornR","armL","armR","legL","legR","plate","head"],pic=h("div",{class:"bosspic enter"}),segs=h("div",{class:"hpseg"}),num=h("b",null,""),box=h("div",{class:"bossbox"},h("div",null,h("span",{class:"label"},"Castle guardian · "+lv),h("h3",null,name),segs,num),pic),panel=h("div",{class:"card wbpanel"});
   pic.innerHTML=bossSVG(L);a.appendChild(box);a.appendChild(panel);
   function score(){[].forEach.call(pic.querySelectorAll(".part"),function(g){var n=g.getAttribute("data-p"),i=order.indexOf(n);g.classList.toggle("off",n==="torso"?hits>=NEED:(i>=0&&i<hits))});
     segs.innerHTML="";for(var i=0;i<NEED;i++)segs.appendChild(h("i",{class:i<NEED-hits?"":"off"}));num.textContent="HP "+Math.max(0,NEED-hits)+" / "+NEED+" · question "+Math.min(qi+1,qs.length)+" / "+qs.length}
   function end(){var win=hits>=NEED,first=win&&!(S.crown||{})[lv],gain=win?(first?80:20):0;panel.innerHTML="";
     if(win){S.crown=S.crown||{};if(first)S.crown[lv]=Date.now();S.coins+=gain;S.xp=(S.xp||0)+(first?40:10)}touchStreak();save();bar();if(window.checkMedals)checkMedals();
-    panel.appendChild(h("div",{style:"text-align:center;display:grid;gap:10px"},h("h2",null,win?"👑 You beat the "+lv+" World boss!":"The guardian is still standing"),h("p",null,hits+" / "+qs.length+" right"+(win?" · +"+gain+" 🪙":" · you need "+NEED+". Your mistakes went to your notebook and the Rematch.")),
+    panel.appendChild(h("div",{style:"text-align:center;display:grid;gap:10px"},h("h2",null,win?"👑 You passed the "+lv+" Final Challenge!":"The guardian is still standing"),h("p",null,hits+" / "+qs.length+" right"+(win?" · +"+gain+" 🪙":" · you need "+NEED+". Your mistakes went to your notebook and the Rematch.")),
       h("div",{class:"rowend",style:"justify-content:center"},h("button",{class:"btn",type:"button",onclick:function(){wBoss(lv)}},win?"Play again":"Try again"),h("button",{class:"btn ghost",type:"button",onclick:function(){go("home")}},"Back to Meseland"))))}
   function ask(){if(qi>=qs.length)return end();var it=qs[qi],opts=h("div",{class:"opts"}),fb=h("div",null),done=false;panel.innerHTML="";
     panel.appendChild(h("span",{class:"label"},(it.trap?"⚠️ Trap · ":"")+it.src.t));panel.appendChild(h("p",{class:"q",style:"font-size:21px"},it.q));panel.appendChild(opts);panel.appendChild(fb);
@@ -14538,7 +14538,7 @@ function lvCert(lv){if(LVLS.indexOf(lv)<0)lv="A1";var a=app();cur={k:"lvcert"};v
 var VIL_B=[
  {k:"school",n:"School",d:"Your modules, A1 to C1. Continue where you stopped.",roof:"#c0392b",wall:"#f3e1b5",x:3,y:2},
  {k:"arcade",n:"Arcade",d:"All the games. Play to practise and earn coins.",roof:"#8e44ad",wall:"#ffe6a8",x:10,y:2},
- {k:"castle",n:"Castle",d:"The World boss of your level. Optional: no timer, try as often as you like.",roof:"#5d6680",wall:"#d7dbe8",x:16,y:2},
+ {k:"castle",n:"Final Challenge · Castle",d:"The Final Challenge of your level. Optional: no timer, try as often as you like.",roof:"#5d6680",wall:"#d7dbe8",x:16,y:2},
  {k:"library",n:"Library",d:"Word lab and Grammar by topic: words with pictures and every grammar topic, A1 to C1.",roof:"#2c6fbb",wall:"#efe3c4",x:3,y:8},
  {k:"shop",n:"Shop",d:"Avatars and characters. Spend the coins you earn studying.",roof:"#e67e22",wall:"#fff0cc",x:16,y:7},
  {k:"port",n:"Port",d:"Ships leave for real life: Travel, Living abroad and Business.",roof:"#1f8a70",wall:"#f6e7c1",x:13,y:9}];
@@ -14546,7 +14546,7 @@ function vilNext(){var n=M.filter(function(m){return !passed(m)})[0];return n||M
 function vilActs(b){var nx=vilNext();
   if(b.k==="school")return [["▶ "+(nx?mNo(nx)+". "+nx.t:"Modules"),function(){go(nx?nx.id:"home")}],["🗺️ All modules",function(){go("home")}]];
   if(b.k==="arcade")return [["🕹️ Arcade",function(){go("arcade")}]];
-  if(b.k==="castle")return [["🏰 World boss · "+(nx?nx.lv:"A1"),function(){go("wboss/"+(nx?nx.lv:"A1"))}]];
+  if(b.k==="castle")return [["🏰 Final Challenge · Castle · "+(nx?nx.lv:"A1"),function(){go("wboss/"+(nx?nx.lv:"A1"))}]];
   if(b.k==="library")return [["🖼️ Word lab",function(){go("words")}],["📚 Grammar by topic",function(){go("grammar")}]];
   if(b.k==="shop")return [["🛍️ Shop",function(){go("avatars")}]];
   if(b.k==="port")return Object.keys(TRACKS).map(function(k){return [TRACKS[k].ic+" "+TRACKS[k].t,function(){go("trk-"+k)}]});
@@ -23085,7 +23085,7 @@ function adminOne(s){var a=app();cur={k:"admin"};document.body.setAttribute("dat
   if(s.pil)a.appendChild(h("section",{class:"card adcard"},h("h3",null,"📊 Level check"),h("p",null,"Start "+(s.start||"–")+" · Understanding "+s.pil.comp+" · Grammar "+s.pil.gram+" · Writing "+(s.pil.prod||"–")+(s.pil.total?" · "+Math.round(s.pil.total/60)+" min":"")),obAdminDetail(s.pil),s.me.filter(Boolean).length?h("div",{class:"adme"},s.me.filter(Boolean).map(function(t){return h("blockquote",null,t)})):null));
   a.appendChild(h("section",{class:"card adcard"},h("h3",null,"📚 Lessons and tests"),h("p",null,"Lessons finished: "+(s.lf.map(function(k){var id=k.split("#")[0],md=mod(id);return (md?md.t:id)+(k.indexOf("#")>0?" (L"+k.split("#")[1]+")":"")}).join(", ")||"—")),
     h("p",null,"Final tests: "+(Object.keys(s.cp).map(function(k){var md=mod(k);return (md?md.t:k)+" "+Math.round(s.cp[k]*100)+"%"}).join(" · ")||"—")),s.skip.length?h("p",null,"Skipped (Too easy): "+s.skip.map(function(k){var md=mod(k);return md?md.t:k}).join(", ")):null,h("p",null,"Homework done: "+s.hwDone+" (on time: "+s.hwOn+")")));
-  var el=h("div",{class:"aderr"});s.err.slice(0,15).forEach(function(e){var md=mod(e.m);el.appendChild(h("div",null,h("small",null,(md?md.t:e.m)+" · "+(e.k||"")+" · "+(e.d?new Date(e.d).toLocaleDateString():"")),h("p",null,String(e.q||"")),h("p",null,h("s",null,String(e.got||"")),"  →  ",h("b",null,String(e.right||"")))))});
+  var el=h("div",{class:"aderr"});s.err.slice(0,15).forEach(function(e){var md=mod(e.m);el.appendChild(h("div",null,h("small",null,(md?md.t:e.m)+" · "+(typeof errTest==="function"&&errTest(e)?"📝 from the level test":(e.k||""))+" · "+(e.d?new Date(e.d).toLocaleDateString():"")),h("p",null,String(e.q||"")),h("p",null,h("s",null,String(e.got||"")),"  →  ",h("b",null,String(e.right||"")))))});
   a.appendChild(h("section",{class:"card adcard"},h("h3",null,"❌ Recent mistakes ("+s.errN+") · most in: "+(s.top.join(", ")||"—")),el));window.scrollTo(0,0)}
 (function(){var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];if(k==="admin"){cur=null;bar();adminPage();return}return rt.apply(this,arguments)}})();
 
@@ -25163,10 +25163,10 @@ function lmMap(){
   function foot(){var ms=lmMods(lv),d=ms.filter(obDone).length,box=h("div",{class:"lm-foot"});
     if(!dark())box.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" modules"+(islandDone()?" · island complete! 🏅":""))));
     if(!dark())box.appendChild(h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){go("village/"+lv)}},"🏘️ "+lv+" village"),
-      h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){castle()}},(islandDone()?"🏰 ":"🔒 ")+"Castle")));
+      h("button",{class:"mes-b mes-test lm-vb",type:"button",onclick:function(){castle()}},(islandDone()?"🏰 ":"🔒 ")+"Final Challenge · Castle")));
     if(!dark()&&typeof lmBoostOn==="function"&&lmBoostOn())box.appendChild(lmBoostBtn());
     return box}
-  function castle(){if(islandDone()){go("wboss/"+lv);return}var ms=lmMods(lv);info({lock:true,kick:lv+" · "+MESNAME[lv],t:"🏰 The Castle is closed",p:"It opens when you finish this island ("+ms.filter(obDone).length+" of "+ms.length+" modules)."})}
+  function castle(){if(islandDone()){go("wboss/"+lv);return}var ms=lmMods(lv);info({lock:true,kick:lv+" · "+MESNAME[lv],t:"🔒 Final Challenge · Castle",p:"It opens when you finish this island ("+ms.filter(obDone).length+" of "+ms.length+" modules)."})}
   function info(o){card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},o.kick),h("h3",null,o.t),h("p",{class:"mes-st locked"},o.p),o.lock&&!/Castle/.test(o.t)?passHint():null));
     card.appendChild(btns(h("button",{class:"mes-b mes-go",type:"button",onclick:function(){if(dark())goLv(cl);else{sel=startSel();drawSel();center()}}},cm?"Back to you":"Back")));card.appendChild(foot())}
   function lockInfo(p,k){var A=nodes();card.innerHTML="";card.appendChild(h("div",{class:"mes-info"},h("span",{class:"mes-kick"},"Module "+(k+1)+" of "+A.length+" · "+lv),h("h3",null,p.m.t+" 🔒"),h("p",{class:"mes-st locked"},lmLockMsg(p.m)),passHint()));
@@ -25207,7 +25207,7 @@ function lmMap(){
       if(s==="done"||s==="locked")g.appendChild(h("span",{class:"lm-num","aria-hidden":"true"},String(k+1)));
       g.appendChild(b);if(!dark())g.appendChild(h("span",{class:"mes-lab lm-lab"+(s==="current"?" now":""),title:m.t},m.t));layer.appendChild(g)});
     if(!dark()){lmTrail(layer,A,phone,lv);var vb=h("button",{class:"lm-pin lm-vil",type:"button",style:"left:84%;top:"+lmGateY(A,phone)+"%","aria-label":lv+" village"},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},"🏘️ Village"),h("small",{class:"lm-pinsub"},"Arcade · Library · Shop"));vb.firstChild.innerHTML=LM_GATE;vb.onclick=function(){go("village/"+lv)};layer.appendChild(vb);
-      var cb=h("button",{class:"lm-pin lm-cas"+(islandDone()?"":" shut"),type:"button",style:"left:86%;top:"+(phone?70:65)+"%","aria-label":"Castle: World boss of "+lv+(islandDone()?"":", locked")},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},islandDone()?"Castle":"🔒 Castle"));cb.firstChild.innerHTML=LM_CASTLE;cb.onclick=castle;layer.appendChild(cb)}
+      var cb=h("button",{class:"lm-pin lm-cas"+(islandDone()?"":" shut"),type:"button",style:"left:86%;top:"+(phone?70:65)+"%","aria-label":"Final Challenge · Castle, "+lv+(islandDone()?"":", locked")},h("span",{class:"lm-pinic"}),h("span",{class:"lm-pinlab"},islandDone()?"🏰 Final Challenge · Castle":"🔒 Final Challenge · Castle"));cb.firstChild.innerHTML=LM_CASTLE;cb.onclick=castle;layer.appendChild(cb)}
     if(sel<0||sel>=A.length)sel=startSel();drawSel();setTimeout(center,0)}
   view.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();pick(sel+1)}else if(e.key==="ArrowLeft"){e.preventDefault();pick(sel-1)}});
   view.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("button"))return;downX=e.clientX});
@@ -25294,7 +25294,7 @@ function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-pa
   window.scrollTo(0,0)}
 /* ---- Village per island: houses filtered by what is open ---- */
 (function(){if(typeof VIL_B==="undefined")return;VIL_B[0]={k:"gym",n:"Gym",d:"Quick wins and a review of your own mistakes.",roof:"#16a085",wall:"#e3f4e4",x:3,y:2};
-  var D={arcade:"The games of the modules you have reached.",castle:"The World boss of this island. It opens when you finish the island.",library:"Word lab and the expressions you have seen. Save your favourites with ♡.",shop:"Avatars, characters and fun extra lessons. Pay with coins.",port:"Free extra lessons for your goal."};
+  var D={arcade:"The games of the modules you have reached.",castle:"The Final Challenge of this island: a last quiz on everything. It opens when you finish the island.",library:"Word lab and the expressions you have seen. Save your favourites with ♡.",shop:"Avatars, characters and fun extra lessons. Pay with coins.",port:"Free extra lessons for your goal."};
   VIL_B.forEach(function(b){if(D[b.k])b.d=D[b.k]})})();
 (function(){var va=vilActs;vilActs=function(b){if(!lmOn())return va.apply(this,arguments);var lv=window.LM_VLV||lmCurLv(),ms=lmMods(lv),done=ms.length>0&&ms.every(obDone);
   if(b.k==="gym")return [["⚡ Quick wins",function(){go("qw")}],["📒 Mistakes notebook",function(){go("mistakes")}]];
@@ -25302,7 +25302,7 @@ function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-pa
   if(b.k==="library")return [["📚 Expressions",function(){go("library")}],["🖼️ Word lab",function(){go("words")}]];
   if(b.k==="port")return [["⚓ Extra lessons",function(){go("port")}]];
   if(b.k==="shop")return [["🎉 Fun lessons",function(){go("avatars/fun")}],["🛍️ Avatars",function(){go("avatars")}]];
-  if(b.k==="castle")return done?[["🏰 World boss · "+lv,function(){go("wboss/"+lv)}]]:[["🔒 Finish "+lv+" first ("+ms.filter(obDone).length+"/"+ms.length+")",function(){lmToast("🏰 The Castle opens when you finish every module of "+lv+".")}]];
+  if(b.k==="castle")return done?[["🏰 Final Challenge · Castle · "+lv,function(){go("wboss/"+lv)}]]:[["🔒 Finish "+lv+" first ("+ms.filter(obDone).length+"/"+ms.length+")",function(){lmToast("🏰 Final Challenge · Castle opens when you finish every module of "+lv+".")}]];
   return va.apply(this,arguments)}})();
 function lmVillage(lv){var LV=lmLvs(),ci=LV.indexOf(lmCurLv());if(LV.indexOf(lv)<0||(LV.indexOf(lv)>ci&&!passOn()))lv=lmCurLv();window.LM_VLV=lv;village();
   var a=document.getElementById("app"),hd=a&&a.querySelector(".mhead");if(hd){hd.innerHTML="";hd.appendChild(h("span",{class:"label"},"🏘️ "+lv+" · "+MESNAME[lv]));hd.appendChild(h("h1",null,"The "+lv+" village"));hd.appendChild(h("p",{class:"hint"},"Walk to a house, or tap a name below."))}
@@ -25559,7 +25559,7 @@ function lmShade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,bl=n&
 function lmVilHouse(b,h0,T){function R(x,y,w,h,c){b.fillStyle=c;b.fillRect(x,y,w,h)}var px=h0.x*T,py=h0.y*T,wall=h0.wall,roof=h0.roof,dk=lmShade(roof,-.35),lt=lmShade(roof,.25);
   R(px-3,py+35,54,3,"rgba(0,0,0,.28)");
   function win(x,y){R(x-.6,y-.6,9.2,9.2,"#6b3b1a");R(x,y,8,8,"#9fd3ff");R(x,y,8,2.5,"#c9ecff");R(x+.6,y+.6,1.4,1.4,"#ffffff");R(x+3.6,y,.8,8,"#6b3b1a");R(x,y+3.6,8,.8,"#6b3b1a");R(x-1,y+8.6,10,1.6,"#8a5428");R(x-.5,y+7.6,1.2,1.2,"#ff8fab");R(x+3.4,y+7.6,1.2,1.2,"#ffd166");R(x+7.2,y+7.6,1.2,1.2,"#ff8fab")}
-  function sign(cx,y,txt){b.font="bold 7px system-ui,sans-serif";var w=Math.ceil(b.measureText(txt).width)+8,x=Math.round(cx-w/2);y-=1;
+  function sign(cx,y,txt){b.font="bold 7px system-ui,sans-serif";var w=Math.ceil(b.measureText(txt).width)+8,x=Math.round(cx-w/2);y-=1;try{var CW=b.canvas.width/((b.getTransform&&b.getTransform().a)||1);if(x+w>CW-2)x=Math.floor(CW-2-w);if(x<2)x=2}catch(e){}/* LUISA-B9: long signs (Final Challenge · Castle) stay inside */
     R(x+2,y+9,1,4,"#5a3414");R(x+w-3,y+9,1,4,"#5a3414");R(x-.6,y-.6,w+1.2,10.2,"#4a2a10");R(x,y,w,9,"#b07a42");R(x,y,w,1,"#cf9a5e");R(x,y+7.8,w,1.2,"#8a5428");R(x+1,y+3.5,.6,.6,"#4a2a10");R(x+w-1.6,y+3.5,.6,.6,"#4a2a10");
     b.fillStyle="#fff4d6";b.textAlign="center";b.textBaseline="middle";b.fillText(txt,x+w/2,y+4.9)}
   if(h0.k==="castle"){var st="#c9cede",sd="#9aa0b8";
@@ -26964,7 +26964,7 @@ function misGo(k){if(k==="e"){go("myex");return}var m=obNext(),n=m&&typeof INPUT
 function misList(cls){var M0=misGet();return h("div",{class:"mi-list"+(cls?" "+cls:"")},MIS_IT.map(function(x){var ok=!!M0[x[0]];
   return h("button",{type:"button",class:"mi-it"+(ok?" ok":""),"aria-label":x[2]+(ok?", done":", not done yet"),onclick:function(){misGo(x[0])}},
     h("span",{class:"mi-ic","aria-hidden":"true"},x[1]),h("span",{class:"mi-tx"},h("b",null,x[2]),h("small",null,x[3])),h("span",{class:"mi-ck","aria-hidden":"true"},ok?"✓":""))}))}
-function misWeek(){var D=S.misDays||[],row=h("div",{class:"mi-week",role:"img","aria-label":"Missions in the last 7 days"});
+function misWeek(){var D=S.misDays||[],row=h("div",{class:"mi-week",role:"img","aria-label":"Plans done in the last 7 days"});
   for(var i=6;i>=0;i--){var d=misDay(i),on=D.indexOf(d)>=0,dt=new Date();dt.setDate(dt.getDate()-i);
     row.appendChild(h("span",{class:"mi-day"+(on?" on":"")+(i===0?" td":""),title:d},h("i",null,on?"✓":""),h("small",null,"SMTWTFS"[dt.getDay()])))}
   return row}
@@ -27025,8 +27025,8 @@ function myexPage(){var a=app(),my=Date.now();window.MXT=my;cur={k:"myex"};docum
     box.appendChild(ob);box.appendChild(fb);box.appendChild(h("div",{class:"mi-acts mx-nx"},nx))}
   function end(){if(window.MXT!==my)return;var was=!!misGet().e;S.xp=(S.xp||0)+5;S.mxN=(S.mxN||0)+1;save();try{bar()}catch(e){}misTick("e");var nx=misFirst();
     box.innerHTML="";box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},ok===Q.length?"🏆":ok*2>=Q.length?"🎉":"💪"),h("h2",null,ok+" / "+Q.length+" right"),
-      h("p",{class:"hint"},(was?"":"🎯 Mission: Review an expression ✓ · ")+"+5 XP"),
-      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){myexPage()}},"🔁 Play again"),h("button",{type:"button",class:"btn",onclick:function(){go(nx?"mission":"home")}},nx?"🎯 Mission →":"Home →")),
+      h("p",{class:"hint"},(was?"":"📅 Today's plan: Review an expression ✓ · ")+"+5 XP"),
+      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){myexPage()}},"🔁 Play again"),h("button",{type:"button",class:"btn",onclick:function(){go(nx?"plan":"home")}},nx?"📅 Today's plan →":"Home →")),
       h("button",{type:"button",class:"link",onclick:function(){go("library")}},"📚 Library: save more ♥")))}
   intro()}
 
@@ -27117,7 +27117,7 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
   var face=null;try{face=h("span",{class:"mya-face"},faceEl(true))}catch(e){}
   a.appendChild(h("div",{class:"mya"},h("div",{class:"mya-head"},face,h("div",null,h("h1",null,"My account"),h("small",{class:"hint"},(u.email||"")+" · 🇧🇷 Minha conta"))),g));
   if(on){var nd=(S.misDays||[]).length;
-    L.appendChild(sec("🎯 Today's mission",[misList("mi-sm"),h("div",{class:"mi-wk"},h("small",null,"🏅 "+nd+(nd===1?" day":" days")+" completed"),misWeek()),
+    L.appendChild(sec("📅 Today's plan",[b9AcctList(),h("div",{class:"mi-wk"},h("small",null,"🏅 "+nd+(nd===1?" day":" days")+" completed"),misWeek()),
       h("button",{type:"button",class:"link mya-mx",onclick:function(){go("myex")}},"✨ Play My expressions")]))}
   var lsDone=Object.keys(S.lsn||{}).filter(function(k){return S.lsn[k]&&S.lsn[k].fin}).length;
   function st(ic,v,lab){return h("div",{class:"mya-st"},h("b",null,ic+" "+v),h("small",null,lab))}
@@ -27204,8 +27204,8 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
   /* teacher: Level requests on the Students page */
   if(typeof adminList==="function"){var al=adminList;adminList=function(box,rows){var r=al.apply(this,arguments);try{var s=lvAdminSec(rows,false);if(s)box.insertBefore(s,box.firstChild)}catch(e){console.error(e)}return r}}
   var pm=profMenu;profMenu=function(btn){var r=pm.apply(this,arguments);try{var m=document.getElementById("profmenu");if(m&&!window.NINTH&&!window.ONLY_GAMES){
-      [].forEach.call(m.querySelectorAll(".pm-it"),function(b){var t=b.querySelector(".pm-tx b");if(t&&t.textContent==="Your account"){t.textContent="My account";var sm=b.querySelector(".pm-tx small");if(sm)sm.textContent="🇧🇷 Minha conta · mission, level, reminder"}});
-      if(misOn()&&!GHOST){var secs=m.querySelectorAll(".pm-sec"),at=secs[1]||null;m.insertBefore(h("button",{type:"button",class:"pm-it",role:"menuitem",onclick:function(){m.remove();btn.setAttribute("aria-expanded","false");go("mission")}},h("span",{class:"pm-ic","aria-hidden":"true"},"🎯"),h("span",{class:"pm-tx"},h("b",null,"Today's mission"),h("small",null,misN()+" of 3 done"))),at)}
+      [].forEach.call(m.querySelectorAll(".pm-it"),function(b){var t=b.querySelector(".pm-tx b");if(t&&t.textContent==="Your account"){t.textContent="My account";var sm=b.querySelector(".pm-tx small");if(sm)sm.textContent="🇧🇷 Minha conta · plano de hoje, nível, lembrete"}});
+      if(misOn()&&!GHOST){var secs=m.querySelectorAll(".pm-sec"),at=secs[1]||null;m.insertBefore(h("button",{type:"button",class:"pm-it",role:"menuitem",onclick:function(){m.remove();btn.setAttribute("aria-expanded","false");go("mission")}},h("span",{class:"pm-ic","aria-hidden":"true"},"📅"),h("span",{class:"pm-tx"},h("b",null,"Today's plan"),h("small",null,misN()+" of "+b9Tot()+" done"))),at)}
       if(window.TIO_TEACHER){var lv3=[].filter.call(m.querySelectorAll(".pm-sec"),function(x){return x.textContent==="Leaving?"})[0];m.insertBefore(h("button",{type:"button",class:"pm-it",role:"menuitem",onclick:function(){m.remove();btn.setAttribute("aria-expanded","false");go("lvreqs")}},h("span",{class:"pm-ic","aria-hidden":"true"},"📈"),h("span",{class:"pm-tx"},h("b",null,"Level requests (teacher)"),h("small",null,"🇧🇷 Pedidos de troca de nível"))),lv3||null)}}}catch(e){console.error(e)}return r};
   /* level test as a request: keep the level, store S.lvReq */
   var of=obFinish;obFinish=function(start,pil){var Q=window.LVRQ;if(!Q)return of.apply(this,arguments);window.LVRQ=null;delete S.obTmp;S.ob=Q.ob;var P=pil||{};
@@ -27565,7 +27565,7 @@ function navIntro(){var a=app();cur={k:"intro"};document.body.setAttribute("data
   a.appendChild(h("section",{class:"in-wrap"},h("div",{class:"in-bot","aria-hidden":"true"},"🤖"),h("p",{class:"in-brand"},"Talk It Out"),
     h("h1",null,"Learn English for real life"),h("p",{class:"in-sub"},"Short lessons, games and grammar in 4 slides."),
     h("p",{class:"in-pt",lang:"pt"},"🇧🇷 Inglês para a vida real: aulas curtas, jogos e gramática em 4 slides."),
-    h("div",{class:"in-tiles"},tile("📘","Lessons","Real situations, a few minutes"),tile("🕹️","Games","Play against the robot"),tile("🎯","Daily mission","Three small tasks a day")),
+    h("div",{class:"in-tiles"},tile("📘","Lessons","Real situations, a few minutes"),tile("🕹️","Games","Play against the robot"),tile("📅","Today's plan","Small steps every day")),
     h("button",{type:"button",class:"btn in-go",onclick:function(){go2("up")}},"Start →"),
     h("button",{type:"button",class:"link in-in",onclick:function(){go2("in")}},"I already have an account · Já tenho conta")));window.scrollTo(0,0)}
 (function(){if(!navOn())return;
@@ -28995,7 +28995,7 @@ if(typeof lsFoot==="function"){var ft=lsFoot;lsFoot=function(){var el=ft.apply(t
   }catch(e){console.error(e)}return el}}
 
 /* ---------- 7 · the mission's missing item comes first ---------- */
-function fbMisBox(out,skipG){try{if(typeof misOn!=="function"||!misOn())return null;var M0=misGet(),k=["e","g"].filter(function(x){return !M0[x]&&!(skipG&&x==="g")})[0];if(!k)return null;var it=MIS_IT.filter(function(x){return x[0]===k})[0];
+function fbMisBox(out,skipG){if(typeof b9MisBox==="function")return b9MisBox(out,skipG)/* LUISA-B9 */;try{if(typeof misOn!=="function"||!misOn())return null;var M0=misGet(),k=["e","g"].filter(function(x){return !M0[x]&&!(skipG&&x==="g")})[0];if(!k)return null;var it=MIS_IT.filter(function(x){return x[0]===k})[0];
   var b=h("button",{type:"button",class:"btn fbmis-go"},it[1]+" "+it[2]+" →");b.addEventListener("click",function(){if(out)lsOut(function(){misGo(k)});else misGo(k)});
   return h("div",{class:"fbmis"},h("span",{class:"fbmis-l"},"🎯 Today's mission · "+misN()+" of 3 done"),h("p",null,"One more thing for today: "+it[2].toLowerCase()+" (~2 min)."),b)}catch(e){return null}}
 if(typeof lsPick==="function"){var pk=lsPick;lsPick=function(){var r=pk.apply(this,arguments);try{var c=document.querySelector("#app .lsb-pick");if(c&&!c.querySelector(".fbmis")){var mb=fbMisBox(true);
@@ -29016,7 +29016,7 @@ function fbEnd(){var m=LS.m,base=m.base||m,n=m.ln||1,N=lsCount(base.id),c=docume
 
 /* ---------- 1 · module hub: today's plan first ---------- */
 if(typeof DP_IT!=="undefined"){DP_IT.gram=["📐","Grammar"]}
-function fbToday(m){if(typeof dpOn!=="function"||!dpOn())return null;var G=dpGet();if(!G||(G.C.m.base||G.C.m).id!==m.id)return null;var done=dpAllDone(),nx=dpFirst(),lb=dpStartLabel();
+function fbToday(m){if(typeof dpOn!=="function"||!dpOn())return null;var G=dpGet();if(!G||(G.C.m.base||G.C.m).id!==m.id)return null;if(typeof b9Card==="function")return b9Card("hub")/* LUISA-B9: one plan card */;var done=dpAllDone(),nx=dpFirst(),lb=dpStartLabel();
   var c=h("section",{class:"fbtd"+(done?" ok":""),"aria-label":"Today's plan"},h("div",{class:"fbtd-h"},h("b",null,done?"✅ Done for today":"📅 Today's plan"),h("small",null,done?"See you tomorrow!":"~"+dpTotal()+" min")));
   if(!done){c.appendChild(h("p",{class:"fbtd-p"},"Do these in order. We take you step by step."));c.appendChild(h("small",{class:"fbnf fbtd-pt",lang:"pt"},"Faça nesta ordem. A gente te leva passo a passo."));c.appendChild(dpList("fbtd-l"));
     var go1=h("button",{type:"button",class:"btn fbtd-go"},/Continue/.test(lb)?"Continue here →":"Start here →");go1.addEventListener("click",function(){dpGo(nx)});c.appendChild(go1)}
@@ -29440,7 +29440,7 @@ try{var st=document.createElement("style");st.id="b7css";st.textContent=
 function b7Stuff(){var P=window.hwPending?hwPending().length:0,g=(S.goals||[]).map(function(k){var x=goalInfo(k);return x?x[1]:""}).join(" ");
   function lk(ic,t2,sub,fn){return h("button",{type:"button",class:"b7-lk",onclick:fn},h("span",{"aria-hidden":"true"},ic),h("span",null,h("b",null,t2),sub?h("small",null,sub):null))}
   return h("section",{class:"card mya-s b7-stuff"},h("h2",null,"🧭 My stuff"),h("div",{class:"b7-lks"},
-    !signed()&&typeof misOn==="function"&&misOn()?lk("🎯","Today's mission",misN()+" of 3 done",function(){go("mission")}):null,
+    !signed()&&typeof misOn==="function"&&misOn()?lk("📅","Today's plan",misN()+" of "+b9Tot()+" done",function(){go("plan")}):null,
     lk("📋","Homework",P?P+" waiting":"Nothing waiting",function(){go("homework")}),
     lk("🏅","Achievements","Medals and certificates",function(){go("achievements")}),
     lk("♥","Favourite games","In the Arcade",function(){S.afilt="fav";save();go("arcade")}),
@@ -29510,6 +29510,147 @@ if(typeof arcadeEnd==="function"){var ae=arcadeEnd;arcadeEnd=function(){var r=ae
 var b1=bar;bar=function(){var r=b1.apply(this,arguments);try{if(window.ONLY_GAMES&&/^#?(arcade)?$/.test(location.hash)){var nb=document.querySelector("#navrow .navback");if(nb)nb.remove()}}catch(e){}return r};
 })();
 /* /LUISA-B7 */
+/* LUISA-B9 */
+/* ---------- LUISA-B9 (02/12, Luisa). 1) ONE thing: the daily mission IS "📅 Today's plan". The plan (S.dp, LUISA-NAV items 7–9) lists the day's steps:
+   the lesson part(s) for the daily minutes + the lesson's game + ✨ Review an expression (one My expressions round). Each step ticks itself (lesson parts:
+   lsBlkDone; game: the lesson's game OR any game round, like the old mission; expression: one #myex round). "Start here →" = the first unticked step.
+   The whole plan done → +MIS_COIN coins + 🎉 once a day (S.mis.r, S.misDays). The first screen of the day (#plan, old #mission) shows the SAME card
+   as the module hub (b9Card); Home has one plan card (no separate mission card). Day 1 keeps its own short plan (no expression step, no coins).
+   2) Level-test mistakes: at the test result and on Day 1 Home, a short "📚 Things you'll learn soon" list (topic + "You'll learn this in <Module> ·
+   Lesson N (A2)"), S.lts = {k, day, it:[{q,top,m,n}], hide}. From the next day (or after "Got it") they leave the student's view; they also go to S.err
+   with src:"test" so they feed the quick reviews when that module is reached (B8). Teacher's Students page: "📝 from the level test".
+   3) Castle: one name everywhere, "🏰 Final Challenge · Castle" (A1 PT line: "Desafio final"); no "World boss" in student text. ---------- */
+var B9_TM={
+ "My sister ___ a teacher.":["Verb to be: am / is / are","a1-1",1],
+ "___ you like coffee?":["Questions with do / does","a1-2",2],
+ "There ___ two chairs in the kitchen.":["There is / there are","a1-3",1],
+ "He ___ to work by bus every day.":["he / she / it + -s (present simple)","a1-2",1],
+ "I'm hungry. Can I have ___ apple?":["a / an","a1-4",1],
+ "We usually have dinner ___ seven o'clock.":["In, on, at: time","a1-2",1],
+ "I ___ my keys yesterday, so I couldn't get in.":["Past simple","a2-1",1],
+ "Ben is ___ than his brother.":["Comparatives: taller, more…","a2-3",1],
+ "We ___ to the beach next weekend. We've already booked the hotel.":["Plans: going to","a2-2",1],
+ "How ___ money do you need for the trip?":["How much? / How many?","a1-4",1],
+ "I was watching TV when the phone ___.":["Past simple or past continuous","a2-1",1],
+ "You ___ wear a uniform at my school. It's a rule.":["Have to, must, should","b1-2",1],
+ "I've lived in this city ___ 2019.":["for / since","b1-1",1],
+ "If it rains tomorrow, we ___ the picnic.":["First conditional","b1-3",1],
+ "I'm not used to ___ up so early.":["-ing after some words (be used to getting)","b1-5",1],
+ "This is the café ___ we first met.":["who, which, where","a2-5",1],
+ "She asked me where ___.":["Reported questions","b1-4",2],
+ "Could you ___ the music down? I'm trying to sleep.":["Phrasal verbs: turn down, look after…","b1-6",3],
+ "If I ___ about the traffic, I would have left earlier.":["Third conditional","b2-2",1],
+ "The new bridge ___ to be the longest in the country.":["It is said that… / is said to…","b2-3",1],
+ "I wish I ___ so much last night. I feel awful.":["I wish + past perfect","c1-1",2],
+ "He ___ the email: he replied straight away.":["Must have, can't have","b2-2",2],
+ "By the time we arrived, the film ___.":["Past perfect","b1-4",2],
+ "I'm really looking forward ___ you next week.":["Verb patterns: looking forward to seeing","b1-5",1],
+ "Hardly ___ the house when it started to pour with rain.":["Inversion: Hardly had I…","c1-2",2],
+ "___ really annoys me is when people talk during films.":["Cleft sentences: What… is…","c1-2",3],
+ "If she hadn't missed that flight, she ___ married to him now.":["Mixed conditionals","c1-2",1],
+ "Rising sea levels ___ a serious threat to coastal towns.":["Collocations: pose a threat","c1-3",3],
+ "The success of the project is largely dependent ___ the funding we receive.":["Word + preposition: dependent on","a2-1",3],
+ "Formal letter: \"I am writing to ___ my dissatisfaction with the service I received.\"":["Formal register","c1-4",1]};
+if(typeof DP_IT!=="undefined")DP_IT.mx=["✨","Review an expression · My expressions"];
+function b9G(){try{if(!misOn()||GHOST||typeof dpOn!=="function"||!dpOn())return null;return dpGet()}catch(e){return null}}
+function b9Cnt(G){var it=G.P.it;return [it.filter(function(k){return dpItDone(G.P,k)}).length,it.length]}
+function b9Tot(){var G=b9G();return G?G.P.it.length:3}
+function b9Lab(k,G){var I=DP_IT[k]||["•",k],t2=I[1];try{if(k==="games"&&G.C.SH)t2=lsbSub(G.C.SH,"games");if(k==="games"&&dpD1()){var dk=d1Game(G.C.m.base||G.C.m);if(dk)t2=(GICONS[dk]||"🎮")+" "+t(dk)}if(k==="wu")t2="Warm-up: "+WU[G.C.m.id].t}catch(e){}return [I[0],t2]}
+/* the plan is done → coins + party, once a day (never on Day 1: it has its own end) */
+function b9Check(){if(!misOn()||GHOST)return false;var M0=misGet();if(M0.r)return false;var G=b9G(),done;
+  if(G){if(G.P.d1)return false;done=dpAllDone()}else done=!!(M0.l&&M0.g&&M0.e);
+  if(!done)return false;M0.r=1;S.misDays=S.misDays||[];if(S.misDays.indexOf(M0.d)<0)S.misDays.push(M0.d);if(S.misDays.length>400)S.misDays=S.misDays.slice(-400);
+  S.coins=(S.coins||0)+MIS_COIN;save();try{bar()}catch(e){}setTimeout(misParty,700);return true}
+misTick=function(k){if(!misOn()||GHOST)return;var M0=misGet(),was=!!M0[k],r0=M0.r;M0[k]=1;
+  try{if(S.dp&&S.dp.d===day()&&!S.dp.d1){if(k==="e"&&S.dp.it.indexOf("mx")>=0)S.dp.done.mx=1;if(k==="g"&&S.dp.it.indexOf("games")>=0)S.dp.done.games=1}}catch(e){}
+  save();try{dpSync()}catch(e){}if(M0.r!==r0||b9Check())return;
+  if(!was&&(k==="e"||k==="g")){var G=b9G();if(G&&!G.P.d1){var c=b9Cnt(G),key=k==="e"?"mx":"games";if(G.P.it.indexOf(key)>=0){var L=b9Lab(key,G);try{obToast("📅 Today's plan: "+L[0]+" "+L[1]+" ✓ · "+c[0]+" of "+c[1])}catch(e){}}}}};
+misN=function(){var G=b9G();if(G)return b9Cnt(G)[0];var m=misGet();return (m.l?1:0)+(m.g?1:0)+(m.e?1:0)};
+misFirst=function(){var G=b9G();if(G)return dpFirst();var m=misGet();for(var i=0;i<MIS_IT.length;i++)if(!m[MIS_IT[i][0]])return MIS_IT[i][0];return null};
+misCard=function(){return h("span",{class:"mi-home",hidden:true})};
+misParty=function(){if(document.getElementById("misparty"))return;[].forEach.call(document.querySelectorAll(".obtoast"),function(t){t.remove()});var ov=h("div",{id:"misparty",class:"mi-pop",role:"dialog","aria-modal":"true","aria-label":"Today's plan: done"},
+    h("div",{class:"mi-popc"},h("div",{class:"mi-conf","aria-hidden":"true"},"🎉"),h("h2",null,"Today's plan: done!"),h("p",null,"You did every step today. ",h("b",null,"+"+MIS_COIN+" 🪙")),
+      h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 Plano de hoje concluído!"),h("button",{type:"button",class:"btn",onclick:function(){ov.remove()}},"Great!")));
+  ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});document.body.appendChild(ov);try{goldCoins(ov)}catch(e){}try{ov.querySelector(".btn").focus()}catch(e){}};
+/* ONE card: hub, Home first screen of the day, account */
+function b9Card(where){var G=b9G(),c=h("section",{class:"fbtd b9-plan b9-"+where+"","aria-label":"Today's plan"});
+  if(!G){var M0=misGet(),nx0=misFirst(),n0=misN();c.appendChild(h("div",{class:"fbtd-h"},h("b",null,nx0?"📅 Today's plan":"✅ Done for today"),h("small",null,nx0?n0+" / 3":"+"+MIS_COIN+" 🪙")));
+    if(nx0){c.appendChild(misList("mi-sm"));var g0=h("button",{type:"button",class:"btn fbtd-go"},"Start here →");g0.addEventListener("click",function(){misGo(nx0)});c.appendChild(g0)}
+    else c.appendChild(h("p",{class:"dp-done"},"✅ Done for today! See you tomorrow"));return c}
+  var C=b9Cnt(G),done=dpAllDone(),nx=dpFirst(),m=G.C.m,b=m.base||m,lb=dpStartLabel(),d1=!!G.P.d1;
+  c.classList.toggle("ok",done);
+  var hd;c.appendChild(hd=h("div",{class:"fbtd-h"},h("b",null,done?"✅ Done for today":"📅 Today's plan"),h("small",{class:"b9-cnt"},done?(d1?"See you tomorrow!":"+"+MIS_COIN+" 🪙 · See you tomorrow!"):C[0]+" / "+C[1]+" · ~"+dpTotal()+" min")));
+  /* the header has its own PT under the instructions: no PT line squeezed into the title row */
+  [].forEach.call(hd.querySelectorAll("b,small"),function(x){x.dataset.ptx="1"});
+  if(where!=="hub")c.appendChild(h("p",{class:"b9-mod"},"📘 "+b.t+(G.C.n?" · Lesson "+G.C.n:"")));
+  if(!done){c.appendChild(h("p",{class:"fbtd-p"},"Do these in order. We take you step by step."));c.appendChild(h("small",{class:"fbnf fbtd-pt",lang:"pt"},"Faça nesta ordem. A gente te leva passo a passo."));
+    var L=dpList("fbtd-l");if(L)c.appendChild(L);
+    if(!d1)c.appendChild(h("p",{class:"b9-coin"},"Finish every step: +"+MIS_COIN+" 🪙"));
+    var go1=h("button",{type:"button",class:"btn fbtd-go"},/Continue/.test(lb)?"Continue here →":"Start here →");go1.addEventListener("click",function(){dpGo(nx)});c.appendChild(go1)}
+  else{c.appendChild(h("p",{class:"dp-done"},"✅ Done for today! See you tomorrow"));c.appendChild(h("button",{type:"button",class:"link dp-more",onclick:function(){lmStart(m)}},"Want more? Keep going →"))}
+  return c}
+/* My account: the same list + days completed */
+function b9AcctList(){var G=b9G(),box=h("div",{class:"b9-acct"});if(!G){box.appendChild(misList("mi-sm"));return box}var C=b9Cnt(G);
+  box.appendChild(h("p",{class:"hint b9-acc-n"},C[0]>=C[1]?"✅ All done today"+(G.P.d1?"":" · +"+MIS_COIN+" 🪙"):C[0]+" of "+C[1]+" done today"+(G.P.d1?"":" · finish every step: +"+MIS_COIN+" 🪙")));var L=dpList("mi-sm");if(L)box.appendChild(L);return box}
+/* the first screen of the day */
+misPage=function(auto){var a=app();cur={k:"mission"};document.body.setAttribute("data-page","today");misSync();var nd=(S.misDays||[]).length,card=b9Card("page"),nx=misFirst();
+  a.appendChild(h("div",{class:"mi-wrap b9-first"},auto&&nm()?h("p",{class:"b9-hi"},"Hi, "+nm()+"! 👋"):null,card,
+    nd?h("div",{class:"mi-wk"},h("small",null,"🏅 "+nd+(nd===1?" day":" days")+" completed"),misWeek()):null,
+    h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){go("home")}},nx?"Later":"Home"))));
+  window.scrollTo(0,0);try{var b=card.querySelector(".fbtd-go");if(b)b.focus({preventScroll:true})}catch(e){}};
+/* the module hub uses the same card (fbToday in LUISA-FB0212 calls b9Card) */
+/* after a lesson part: the next step of the plan when it's outside the lesson (expression / game) */
+function b9MisBox(out,skipG){try{var G=b9G();if(!G||G.P.d1)return null;var k=dpFirst();if(!k||["mx","games","wu"].indexOf(k)<0||(skipG&&k==="games"))return null;
+  var C=b9Cnt(G),L=b9Lab(k,G),b=h("button",{type:"button",class:"btn fbmis-go"},L[0]+" "+L[1]+" →");b.addEventListener("click",function(){if(out)lsOut(function(){dpGo(k)});else dpGo(k)});
+  return h("div",{class:"fbmis"},h("span",{class:"fbmis-l"},"📅 Today's plan · "+C[0]+" of "+C[1]+" done"),h("p",null,"Next step: "+L[1]+" (~"+dpMin(k,G.C)+" min)."),b)}catch(e){return null}}
+
+/* ---- 2 · 📚 Things you'll learn soon (level-test mistakes) ---- */
+function b9LtsBuild(){var O=S.ob||{},P=O.pil||{};if(window.LVRQ||!P.items||!P.items.length)return;var key=String(O.d||P.t0||"x");if(S.lts&&S.lts.k===key)return;
+  var out=[],seen={};
+  P.items.forEach(function(it){if(!it||it.k!=="gram"||it.ok)return;var p=String(it.id||"").split("-"),lv=p[1],ix=+p[2]-1,q=OBBANK.gram[lv]&&OBBANK.gram[lv][ix];if(!q)return;
+    var T=B9_TM[q[0]];if(!T||seen[T[0]])return;seen[T[0]]=1;var m=mod(T[1]);if(!m)return;out.push({q:q[0],top:T[0],m:T[1],n:T[2]});
+    try{S.err=(S.err||[]).filter(function(e){return e.q!==q[0]});S.err.unshift({m:T[1],k:"place",src:"test",q:q[0],got:it.a||"—",right:q[1][0],why:T[0],n:T[2],d:Date.now()});if(S.err.length>60)S.err.length=60}catch(e){}});
+  var ord=M.concat(X);out.sort(function(a,b){return ord.indexOf(mod(a.m))-ord.indexOf(mod(b.m))||a.n-b.n});
+  S.lts={k:key,day:today(),it:out.slice(0,6)};save()}
+function b9LtsVis(){var L=S.lts;try{if(typeof lmTch==="function"&&lmTch())return false}catch(e){}return !!(L&&L.it&&L.it.length&&!L.hide&&L.day===today())}
+function b9LtsCard(home){var L=S.lts,st=S.ob&&S.ob.start||"A1",LV=["A1","A2","B1","B2","C1"],ul=h("ul",{class:"b9-lts-l"});
+  L.it.forEach(function(x){var m=mod(x.m);if(!m)return;var N=1;try{N=mhLessons(m).length}catch(e){}var early=LV.indexOf(m.lv)<LV.indexOf(st);
+    ul.appendChild(h("li",null,h("b",null,x.top),h("small",null,(early?"Review it in ":"You'll learn this in ")+m.t+(N>1&&x.n?" · Lesson "+x.n:"")+" ("+m.lv+")")))});
+  var c=h("section",{class:"card b9-lts"+(home?" b9-lts-home":""),"aria-label":"Things you'll learn soon"},h("h2",null,"📚 Things you'll learn soon"),
+    h("p",{class:"hint"},"These were new for you in the test. No problem: they're in your path."),h("small",{class:"mi-pt b9-pt",lang:"pt"},"🇧🇷 No teste, isto era novo para você. Tudo bem: está no seu caminho."),ul);
+  if(home)c.appendChild(h("button",{type:"button",class:"link b9-lts-ok",onclick:function(){S.lts.hide=1;save();c.remove()}},"Got it ✓"));
+  return c}
+
+/* ---- wiring ---- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+  try{var st=document.createElement("style");st.id="b9css";st.textContent=
+    ".b9-plan .b9-mod{margin:0;font-weight:800;font-size:16px}.b9-plan .b9-coin{margin:0;font-size:14px;font-weight:700;color:var(--muted,#aab)}.b9-plan .b9-cnt{font-weight:800}"+
+    ".b9-first{gap:10px}.b9-first .b9-hi{margin:0;font:800 20px var(--display,inherit)}.b9-first .b9-plan{margin:0}.b9-acct{display:grid;gap:6px}.b9-acc-n{margin:0}"+
+    ".b9-lts{display:grid;gap:6px;padding:14px 16px;margin:10px 0;text-align:left;border:2px dashed var(--line,#3b3f8f)}.b9-lts h2{margin:0;font-size:19px}.b9-lts .hint{margin:0}"+
+    ".b9-lts-l{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px}.b9-lts-l li{display:grid;gap:1px;padding:7px 10px;border-radius:10px;background:rgba(127,127,127,.1)}"+
+    ".lm-cas .lm-pinlab{white-space:normal;text-align:center;max-width:104px;line-height:1.15;display:inline-block}.b9-lts-l b{font-size:15px}.b9-lts-l small{font-size:13.5px;color:var(--muted,#99a)}.b9-lts-ok{justify-self:end;font-weight:800}.obres .b9-lts{margin:12px 0;color:inherit}";
+    document.head.appendChild(st)}catch(e){}
+  /* plan items: + the lesson's game + ✨ expression (not on Day 1) */
+  var dg=dpGet;dpGet=function(){var G=dg.apply(this,arguments);try{if(G&&!G.P.d1&&misOn()){var it=G.P.it,ch=0;if(G.C.n&&it.indexOf("games")<0&&it.indexOf("mod")<0){it.push("games");ch=1}if(it.indexOf("mx")<0){it.push("mx");ch=1}if(ch)save()}}catch(e){}return G};
+  var ds=dpSync;dpSync=function(){var r=ds.apply(this,arguments);try{b9Check()}catch(e){}return r};
+  /* Home: one plan card (the mission card is gone), the count and the coins on it; Day 1: Things you'll learn soon */
+  var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{[].forEach.call(document.querySelectorAll("#app .mi-home"),function(x){x.remove()});
+      var G=b9G(),c=document.querySelector("#app .obtoday .obl");
+      if(G&&c&&!G.P.d1){var C=b9Cnt(G),lab=c.querySelector(".label");if(lab&&!dpAllDone())lab.textContent="📅 Today's plan · "+C[0]+" / "+C[1]+" · ~"+dpTotal()+" min";
+        var gb=c.querySelector(":scope > .obgo");if(gb&&!c.querySelector(".b9-coin")){gb.textContent=/Continue/.test(gb.textContent)?"Continue here →":"Start here →";gb.before(h("p",{class:"b9-coin"},"Finish every step: +"+MIS_COIN+" 🪙"))}}
+      var w=document.querySelector("#app .obtoday");if(w&&b9LtsVis()&&!w.querySelector(".b9-lts")){var after=w.querySelector(".mes.lm")||c;var card=b9LtsCard(true);if(after&&after.parentNode===w)after.after(card);else w.appendChild(card)}}catch(e){console.error(e)}return r};
+  /* the level result: the list under the result */
+  var orr=obResult;obResult=function(){var r=orr.apply(this,arguments);try{b9LtsBuild();var R=document.querySelector("#app .obres");if(R&&b9LtsVis()&&!R.querySelector(".b9-lts")){var d=R.querySelector("details");var cd=b9LtsCard(false);if(d)R.insertBefore(cd,d);else R.appendChild(cd)}}catch(e){console.error(e)}return r};
+  /* #plan = the first-screen page */
+  var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];if(k==="plan"&&misOn()){cur=null;bar();misPage(false);return}return rt.apply(this,arguments)};
+  /* PT lines (A1) */
+  if(typeof ptxDict2==="function"){var pd=ptxDict2;ptxDict2=function(){var D=pd.apply(this,arguments);if(!D.__b9){D.__b9=1;
+    var A={"📅 Today's plan":"Plano de hoje","Today's plan":"Plano de hoje","✅ Done for today":"Feito por hoje","Review an expression · My expressions":"Revisar uma expressão · Minhas expressões",
+      "Today's plan: done!":"Plano de hoje concluído!","Great!":"Ótimo!","Later":"Depois","Start here →":"Comece aqui →","Continue here →":"Continue aqui →",
+      "🏰 Final Challenge · Castle":"Desafio final","🔒 Final Challenge · Castle":"Desafio final","Final Challenge · Castle":"Desafio final",
+      "📚 Things you'll learn soon":"Coisas que você vai aprender em breve","Got it ✓":"Entendi ✓"};Object.keys(A).forEach(function(k){if(!D[k])D[k]=A[k]})}return D}}
+})();
+/* /LUISA-B9 */
 
 </script>
 </body>
