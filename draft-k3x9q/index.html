@@ -26260,7 +26260,7 @@ var CSS='.mh{max-width:760px;margin:0 auto;display:grid;gap:10px}'+
 '@media(max-width:600px){.mh-card{padding:10px 12px}.mh-ls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mh-l b{font-size:14.5px!important;white-space:normal}.mh-l{padding:8px 8px;min-height:52px}.mh-l b{font-size:15px}.mh-l small{font-size:12px;line-height:1.25;-webkit-line-clamp:2;max-height:2.5em}.mh-ls.n4,.mh-ls.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.mh-ls.n1{grid-template-columns:1fr}.mh-g{padding:7px 10px;min-height:46px}.mh-g b{font-size:15px}.mh-nav .btn{font-size:15px;padding-left:8px;padding-right:8px}.mh-cmp{grid-template-columns:1fr}.mh-form>div{grid-template-columns:1fr;gap:0}}';
 var st=document.createElement("style");st.id="mhcss";st.textContent=CSS;document.head.appendChild(st);
 /* back to the module → the hub, while the student came from it */
-var MP0=modulePage;modulePage=function(m,part){if(HUBM&&m&&m.id===HUBM&&!part){try{history.replaceState(null,"","#mod/"+m.id)}catch(e){}return modHub(m)}return MP0.apply(this,arguments)};
+var MP0=modulePage;modulePage=function(m,part){if(m&&!part&&!window.ONLY_GAMES&&!window.NINTH){HUBM=m.id;try{history.replaceState(null,"","#mod/"+m.id)}catch(e){}return modHub(m)}return MP0.apply(this,arguments)};
 var SV0=lsSave;lsSave=function(){if(LS&&LS.alone){if(LS.done[0]){S.gsSeen=S.gsSeen||{};S.gsSeen[LS.key]=1;save()}return}return SV0.apply(this,arguments)};
 var RF0=lsRefresh;lsRefresh=function(){if(LS&&LS.alone){var f=document.querySelector(".mh-gs .mh-msg");if(f&&LS.done[0])f.textContent="✓ Done! +1 grammar point.";return}return RF0.apply(this,arguments)};
 window.addEventListener("hashchange",function(){var k=location.hash.replace("#","").split("/")[0];if(k!=="mod"&&k!==HUBM)HUBM=null});
