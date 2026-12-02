@@ -29643,6 +29643,117 @@ function b9LtsCard(home){var L=S.lts,st=S.ob&&S.ob.start||"A1",LV=["A1","A2","B1
       "📚 Things you'll learn soon":"Coisas que você vai aprender em breve","Got it ✓":"Entendi ✓"};Object.keys(A).forEach(function(k){if(!D[k])D[k]=A[k]})}return D}}
 })();
 /* /LUISA-B9 */
+/* LUISA-B10 */
+/* ---------- LUISA-B10 (02/12, Luisa: "the student's page still scrolls a lot — simplify").
+   1) 👤 My account fits about one phone screen: ONE header card (face, name, level, rank, 🔥 streak, 🪙 coins), "📅 Today's plan" in ONE line
+   (n of N done · Start →), then one row per area — Progress · Daily time · Reminder · Change my level · Settings · My stuff · Password ·
+   Report a problem · Sign out — icon + label + current value + ›. A row opens in place (accordion, one open at a time); the old cards live
+   inside the rows unchanged (same code, same buttons). Same on #me (signed out: "☁️ Sign in" row first).
+   2) Home (map/list): no goal line (it's in My account), no "+N islands" tab, no "0 / N modules" bar, no Castle chip (it's on the map),
+   no "Your path"/"Meseland" tile (the Map/List switch does it); ONE compact row below: ⚓ Extra lessons · ⚡ Got 3 minutes?.
+   3) Module hub: tighter Today's plan card (smaller instructions, shorter rows). ---------- */
+(function(){if(window.NINTH||window.ONLY_GAMES)return;
+try{var st=document.createElement("style");st.id="b10css";st.textContent=
+  "body[data-page=myacct] #app{max-width:640px}.mya.b10{gap:8px;padding:4px 0 20px}"+
+  ".card.b10-hd{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:0;text-align:left}.b10-hd .mya-face{width:48px;height:48px}"+
+  ".b10-who{display:grid;gap:1px;flex:1;min-width:0}.b10-who b{font-size:18px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b10-who small{color:var(--muted,#aab);font-size:13px;font-weight:700}"+
+  ".b10-chips{display:grid;gap:4px;justify-items:end}.b10-chips span{font-weight:900;font-size:15px;white-space:nowrap;padding:1px 9px;border-radius:999px;border:2px solid var(--line,#3a4180)}"+
+  ".b10-plan{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;min-height:52px;border-radius:14px;border:2px solid #ffd166;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
+  ".b10-plan.ok{border-color:#3ccf9f}.b10-plan .b10-pl{display:grid;flex:1;min-width:0}.b10-plan .b10-pl b{font-size:16px}.b10-plan .b10-pl small{color:var(--muted,#aab);font-size:13px;font-weight:700}"+
+  ".b10-go{font-weight:900;white-space:nowrap;padding:5px 12px;border-radius:999px;background:#ffd166;color:#3b2a00}.b10-plan.ok .b10-go{background:none;color:inherit;padding:0 4px;font-size:22px}"+
+  ".card.b10-list{display:grid;padding:2px 12px;margin:0;text-align:left;justify-items:stretch}"+
+  ".b10-it{border-bottom:1px solid var(--line,#3a4180)}.b10-it:last-child{border-bottom:0}"+
+  ".b10-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto 14px;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}"+
+  ".b10-row:focus-visible{outline:3px solid #ffd166;outline-offset:2px;border-radius:8px}.b10-ic{font-size:19px;text-align:center;line-height:1}"+
+  ".b10-lab{display:grid;font-size:15.5px;font-weight:800;line-height:1.15}.b10-lab .b10-pt{font-size:11.5px;font-weight:500;font-style:italic;color:var(--muted,#aab)}"+
+  ".b10-v{color:var(--muted,#aab);font-size:13.5px;font-weight:700;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}"+
+  ".b10-ch{font-size:20px;font-weight:900;color:var(--muted,#aab);transition:transform .15s;text-align:center}.b10-it.open .b10-ch{transform:rotate(90deg)}"+
+  ".b10-it.out .b10-lab,.b10-it.out .b10-ic{color:#ff9b9b}html[data-theme=light] .b10-it.out .b10-lab{color:#c0392b}"+
+  ".b10-body{padding:2px 0 12px}.b10-body>.card{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none}"+
+  ".b10-body>section>h2,.b10-body>section>h2+.ptxa,.b10-body>section>h2+small[lang=pt]{display:none}"+
+  "@media(min-width:860px){body[data-page=myacct] .b10-v{max-width:300px}}"+
+  /* 2 · Home */
+  ".obtoday.obB>.obmeta,.obtoday .mes-tab.lm-tfar,.obtoday .lm-foot .mes-prog{display:none!important}.obtoday .mes-tabs{flex-wrap:nowrap}"+
+  ".obtoday .lm-short.b10-sh{display:flex;gap:8px;margin-top:10px}.obtoday .lm-short.b10-sh>*{flex:1 1 0;min-width:0;min-height:46px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:6px 10px;margin:0;width:auto}"+
+  ".obtoday .lm-short.b10-sh .lm-sc small{display:none}.obtoday .lm-short.b10-sh .lm-sc b{font-size:15px;line-height:1.2}.obtoday .lm-short.b10-sh .lm-sc>span:first-child{font-size:20px}"+
+  ".obtoday .lm-short.b10-sh .lm-bob{border-radius:16px;font-size:15px}"+
+  ".obtoday .dp-map{gap:6px}.obtoday .dp-map .dp-it{min-height:42px;padding-top:5px;padding-bottom:5px}.obtoday .dp-map .dp-tx{font-size:15px;line-height:1.25}.obtoday .mes-card .mes-info{gap:4px}"+
+  /* 3 · hub */
+  ".b9-hub.fbtd{gap:6px}.b9-hub .fbtd-p{font-size:14px;line-height:1.3;margin:0}.b9-hub .fbtd-pt{font-size:12.5px;line-height:1.25;margin:0}.b9-hub .dp-it{min-height:44px;padding-top:6px;padding-bottom:6px}.b9-hub .b9-coin{font-size:13px}";
+  document.head.appendChild(st)}catch(e){}
+
+var PT={"Today's plan":"Plano de hoje","Done for today":"Feito por hoje","Progress":"Progresso","Daily time":"Tempo por dia","Reminder":"Lembrete","Change my level":"Mudar de nível",
+  "Settings":"Configurações","My stuff":"Minhas coisas","Password":"Senha","Report a problem":"Relatar um problema","Sign out":"Sair","Sign in":"Entrar"};
+function ptOn(){try{return S.lang==="pt"||(S.ob&&lvNow()==="A1")}catch(e){return false}}
+function signed(){return typeof SBU!=="undefined"&&!!SBU}
+function lsDone(){return Object.keys(S.lsn||{}).filter(function(k){return S.lsn[k]&&S.lsn[k].fin}).length}
+var VAL={
+  save:function(){return "Save your progress"},
+  prog:function(){var n=lsDone();return "📘 "+n+(n===1?" lesson":" lessons")},
+  time:function(){var o=(typeof OBT!=="undefined"?OBT:[]).filter(function(o){return S.ob&&o[0]===+S.ob.mins})[0];return o?o[0]+" min a day":""},
+  rem:function(){try{return S.remUid?remCfg().t:"Off"}catch(e){return ""}},
+  lv:function(){var R=S.lvReq,l=lvNow();return R&&R.st==="wait"?"⏳ "+R.from+" → "+R.to:l},
+  set:function(){try{return themeNow()==="light"?"☀️ Light":"🌙 Dark"}catch(e){return ""}},
+  stuff:function(){var P=0;try{P=window.hwPending?hwPending().length:0}catch(e){}return P?"📋 "+P+" homework":"Homework, goals…"},
+  pw:function(){var u=SBU||{};return u.email||""}};
+var ROWS=[["save","☁️","Sign in"],["prog","📊","Progress"],["time","⏱️","Daily time"],["rem","⏰","Reminder"],["lv","📈","Change my level"],["set","⚙️","Settings"],["stuff","🧭","My stuff"],["pw","🔑","Password"]];
+function kind(s){var t=((s.querySelector("h2,h3")||{}).textContent||"");
+  if(/Today's plan|Done for today/.test(t))return "plan";if(/My progress/.test(t))return "prog";if(/Daily time/.test(t))return "time";if(/reminder/i.test(t))return "rem";
+  if(s.classList.contains("mya-lv")||/change my level/i.test(t))return "lv";if(/My stuff/.test(t))return "stuff";if(/Settings/.test(t))return "set";if(/password/i.test(t))return "pw";
+  if(/Save your progress/.test(t))return "save";if(s.querySelector(".mya-out")||/^\W*More\b/.test(t))return "more";return null}
+function planLine(){var G=null,n,T,nx,done;try{G=b9G()}catch(e){}
+  if(G){var c=b9Cnt(G);n=c[0];T=c[1];nx=dpFirst();done=dpAllDone()}else{n=misN();T=3;nx=misFirst();done=!nx}
+  var lab=done?"Done for today":"Today's plan",b=h("button",{type:"button",class:"b10-plan"+(done?" ok":""),"aria-label":lab+": "+n+" of "+T+" done"},
+    h("span",{class:"b10-ic","aria-hidden":"true"},done?"✅":"📅"),
+    h("span",{class:"b10-pl"},h("b",null,lab),h("small",null,done?n+" of "+T+" done · See you tomorrow!":n+" of "+T+" done"+(ptOn()?" · 🇧🇷 "+PT[lab]:""))),
+    h("span",{class:"b10-go","aria-hidden":"true"},done?"›":(n?"Continue →":"Start →")));
+  [b].concat([].slice.call(b.querySelectorAll("span,small,b"))).forEach(function(x){x.dataset.ptx="1"});
+  b.addEventListener("click",function(){if(done||!nx){go("plan");return}if(G)dpGo(nx);else misGo(nx)});return b}
+function b10Acc(){var a=document.getElementById("app"),root=a&&a.querySelector(".mya");if(!root||root.classList.contains("b10"))return;
+  var cols=[].slice.call(root.querySelectorAll(".mya-col"));if(!cols.length)return;root.classList.add("b10");
+  var by={},other=[];cols.forEach(function(c){[].slice.call(c.children).forEach(function(s){var k=kind(s);if(k&&!by[k])by[k]=s;else other.push(s)})});
+  /* Progress keeps the "days completed" week and ✨ My expressions that sat in the plan card */
+  if(by.plan&&by.prog){[].forEach.call(by.plan.querySelectorAll(".mi-wk,.mya-mx"),function(x){by.prog.appendChild(x)})}
+  var face=root.querySelector(".mya-face"),p={lv:1};try{p=pLv()}catch(e){}
+  var sub=[];if(S.ob)try{sub.push("📈 "+lvNow())}catch(e){}try{sub.push(pRank(p.lv))}catch(e){}
+  var hd=h("section",{class:"card b10-hd","aria-label":"My account"},face,h("div",{class:"b10-who"},h("b",null,S.name||"You"),h("small",null,sub.join(" · "))),
+    h("div",{class:"b10-chips"},h("span",{title:"Day streak"},"🔥 "+Math.max(S.streak||0,0)),h("span",{title:"Coins"},"🪙 "+(S.coins||0))));
+  var list=h("section",{class:"card b10-list","aria-label":"My account"}),its=[];
+  function closeAll(){[].forEach.call(list.querySelectorAll(".b10-it.open"),function(o){o.classList.remove("open");o.querySelector(".b10-body").hidden=true;o.querySelector(".b10-row").setAttribute("aria-expanded","false")})}
+  function upd(){its.forEach(function(it){if(it._k&&VAL[it._k])it._v.textContent=VAL[it._k]()})}
+  function row(k,ic,lab,sec,fn,cls){var v=h("small",{class:"b10-v"},k&&VAL[k]?VAL[k]():""),L=h("b",{class:"b10-lab"},lab,ptOn()&&PT[lab]?h("small",{class:"b10-pt"},PT[lab]):null),
+      btn=h("button",{type:"button",class:"b10-row"},h("span",{class:"b10-ic","aria-hidden":"true"},ic),L,v,h("span",{class:"b10-ch","aria-hidden":"true"},"›")),
+      it=h("div",{class:"b10-it"+(cls?" "+cls:"")},btn);
+    [btn,L,v].concat([].slice.call(btn.querySelectorAll("span,small,b"))).forEach(function(x){x.dataset.ptx="1"});
+    if(sec){var body=h("div",{class:"b10-body"});body.hidden=true;body.appendChild(sec);it.appendChild(body);btn.setAttribute("aria-expanded","false");
+      btn.addEventListener("click",function(){var open=body.hidden;closeAll();upd();if(open){body.hidden=false;it.classList.add("open");btn.setAttribute("aria-expanded","true");try{it.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}})}
+    else btn.addEventListener("click",fn);
+    it._k=k;it._v=v;its.push(it);list.appendChild(it);return it}
+  ROWS.forEach(function(R){var s=by[R[0]];if(!s)return;if(R[0]==="save"){row("save",R[1],R[2],null,function(){go("account")});s.remove();return}row(R[0],R[1],R[2],s)});
+  other.forEach(function(s){var t2=s.querySelector("h2,h3"),tx=t2?t2.textContent.trim():"More",m=tx.match(/^(\S+)\s+(.+)$/);row(null,m?m[1]:"•",m?m[2]:tx,s)});
+  if(typeof repOpen==="function")row(null,"🐞","Report a problem",null,function(){repOpen()});
+  var out=by.more&&by.more.querySelector(".mya-out");if(out)row(null,"🚪","Sign out",null,function(){out.click()},"out");
+  /* the old shell goes; the cards now live inside the rows */
+  var head=root.querySelector(".mya-head"),grid=root.querySelector(".mya-grid");
+  root.innerHTML="";root.appendChild(hd);if(typeof misOn==="function"&&misOn()&&!GHOST)try{root.appendChild(planLine())}catch(e){console.error(e)}root.appendChild(list);
+  /* a visually hidden page title for screen readers */
+  root.insertBefore(h("h1",{"data-ptx":"1",class:"sr-only b10-h1",style:"position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0"},"My account"),root.firstChild);
+  window.scrollTo(0,0)}
+window.b10Acc=b10Acc;
+if(typeof myAcct==="function"){var ma=myAcct;myAcct=function(){var r=ma.apply(this,arguments);try{b10Acc()}catch(e){console.error(e)}return r}}
+var rt=route;route=function(){var r=rt.apply(this,arguments);try{var k=location.hash.replace("#","").split("/")[0];if(k==="me"||k==="account")b10Acc()}catch(e){console.error(e)}return r};
+
+/* ---- 2 · Home: one compact row, no repeated blocks ---- */
+var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{var w=document.querySelector("#app .obtoday");if(w&&w.querySelector(".mes")){
+    [].forEach.call(w.querySelectorAll(".lm-foot .mes-extra button"),function(b){if(/Castle/.test(b.textContent))b.remove()});
+    [].forEach.call(w.querySelectorAll(".lm-foot .mes-extra"),function(x){if(!x.querySelector("button"))x.remove()});
+    var sh=w.querySelector(".lm-short");if(sh){sh.classList.add("b10-sh");
+      [].forEach.call(sh.querySelectorAll(".lm-sc"),function(b){var tx=b.textContent;if(/Your path|Meseland/.test(tx)&&w.querySelector(".obhead button,.obhead [role=tab],.lm-sw,.obhead .pillbtn"))b.remove()});
+      var bob=w.querySelector(".lm-foot .lm-bob");if(bob)sh.appendChild(bob)}
+    var ft=w.querySelector(".lm-foot");if(ft&&!ft.querySelector("button:not([hidden])")&&!ft.textContent.trim().replace(/\d+\s*\/\s*\d+\s*modules?/,""))ft.style.display="none"}}catch(e){console.error(e)}return r};
+})();
+/* /LUISA-B10 */
+
 
 </script>
 </body>
