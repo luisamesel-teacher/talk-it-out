@@ -25480,7 +25480,7 @@ function lmMenu(){var a=app();cur={k:"menu"};var cm=obNext();
   var done=obPath().filter(obDone),ex=X.filter(function(m){return lmSeen(m)&&!obDone(m)&&m!==cm});
   if(done.length)L.appendChild(sec("Done",h("div",{class:"lm-tiles two"},done.map(function(m){return tile("✓",m.t,function(){go(m.id)},"done")}))));
   if(ex.length)L.appendChild(sec("Extras",h("div",{class:"lm-tiles two"},ex.map(function(m){return tile(lmFun(m)?"🎉":"⚓",m.t,function(){go(m.id)})}))));
-  Rr.appendChild(sec("Places",h("div",{class:"lm-tiles"},tile("🗺️","Meseland",function(){go("explore")}),tile("🏘️","Village",function(){go("village/"+lmCurLv())}),tile("🕹️","Arcade",function(){go("arcade")}),tile("📚","Library",function(){go("library")}),tile("⚓","Port",function(){go("port")}),
+  Rr.appendChild(sec("Places",h("div",{class:"lm-tiles"},tile("🗺️","Meseland",function(){go("explore")}),/* LUISA-NAV: one village door (on the map) */tile("🕹️","Arcade",function(){go("arcade")}),tile("📚","Library",function(){go("library")}),tile("⚓","Extra lessons",function(){go("port")}),
     tile("⚡","Quick wins",function(){go("qw")}),tile("📓","My mistakes",function(){go("mistakes")}),tile("🔁","Review",function(){go("review")}),tile("🛍️","Shop",function(){go("avatars")}))));
   Rr.appendChild(sec("You",h("div",{class:"lm-tiles"},tile("🙂",t("avatars"),function(){go("avatars")}),tile("✏️","Your name",function(){welcome(true)}),
     tile(themeNow()==="light"?"🌙":"☀️",themeNow()==="light"?"Dark mode":"Light mode",function(){S.theme=themeNow()==="light"?"dark":"light";S.themeSet=true;save();applyTheme();lmMenu()}),
@@ -27331,6 +27331,32 @@ function mhGames(m){var a=app();cur=null;document.body.setAttribute("data-page",
   /* "← All modules" at the top of a page: the top Back already does it */
   var rt=route;route=function(){var r=rt.apply(this,arguments);try{if(navStu()){var a=document.getElementById("app"),p=a&&a.querySelector(":scope > p:first-child"),l=p&&p.querySelector(".link");
       if(l&&p.children.length===1&&(l.textContent==="← "+t("all")||/^← (All modules|Todos os módulos)$/.test(l.textContent)))p.remove()}}catch(e){}return r};
+})();
+/* ---------- LUISA-NAV item 4 (+ 28): one map, one village door on Home. #explore → #home (the map lives on Home); Home A gets only "🗺️ Meseland";
+   the map keeps one village door (the gate at the end of the trail), no "A2 village" button, no Village shortcut; the goal button = "⚓ Extra lessons · for your goal".
+   Phone: the whole island fits the screen width (no sideways scroll). ---------- */
+function navGoalName(){var g=obGoal();return g?(g[0]==="cam"?"Cambridge":g[2]):""}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.textContent=".lm-foot .mes-extra .lm-vb.navvil,.lm-vsign{display:none!important}"+
+    ".lm-sc.navport{display:grid;justify-items:center;gap:0;line-height:1.15}.lm-sc.navport small{font-size:12.5px;color:var(--muted);font-weight:600}"+
+    "@media (max-width:699px){.lm .mes-world{width:100%!important;min-width:0!important;aspect-ratio:10/9!important;background-size:cover!important;background-position:center!important}.lm .mes-stop{transform:scale(.62)}.lm .mes-stop.locked .mes-lab,.lm .mes-stop.locked .lm-num{display:none}.lm .mes-lab{font-size:15px;max-width:150px}.lm .lm-pin small{display:none}.lm .lm-pin{transform:translate(-50%,-50%) scale(.8)}}";document.head.appendChild(st)}catch(e){}
+  /* the map is on Home: opening "Meseland" shows Home with the map */
+  var lb=lmB;lmB=function(){return lb.apply(this,arguments)||!!S.lmMap};
+  var rt=route;route=function(){var k=navK()[0];if(k==="explore"&&typeof lmOn==="function"&&lmOn()){S.lmMap=1;S.lmView="map";save();try{history.replaceState(null,"","#home")}catch(e){}}return rt.apply(this,arguments)};
+  /* the map card: the village button goes (the gate on the map stays) */
+  var mp=lmMap;lmMap=function(){var w=mp.apply(this,arguments);try{new MutationObserver(function(){[].forEach.call(w.querySelectorAll(".lm-foot .lm-vb"),function(b){if(/village/i.test(b.textContent))b.classList.add("navvil")})}).observe(w,{childList:true,subtree:true});
+    [].forEach.call(w.querySelectorAll(".lm-foot .lm-vb"),function(b){if(/village/i.test(b.textContent))b.classList.add("navvil")})}catch(e){}return w};
+  /* shortcuts under the map: Arcade · Extra lessons for your goal · list/map */
+  lmShort=function(v,setV){function b(ic,tx2,fn,sub,cls){return h("button",{type:"button",class:"lm-sc"+(cls?" "+cls:""),onclick:fn},h("span",{"aria-hidden":"true"},ic),h("b",null,tx2),sub?h("small",null,sub):null)}
+    var gn=navGoalName();
+    return h("div",{class:"lm-short"},b("🕹️","Arcade",function(){go("arcade")}),gn?b("⚓","Extra lessons · for your goal",function(){go("port")},gn,"navport"):null,
+      v==="map"?b("📋","Your path",function(){setV("list")}):b("🗺️","Meseland",function(){setV("map")}))};
+  /* Home A: one door (Meseland); the old goal shortcut on Home → the same Port button */
+  var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);try{var w=document.querySelector("#app .obtoday");if(w){[].forEach.call(w.querySelectorAll(".obexp .link"),function(l){if(/Village/.test(l.textContent))l.remove()});
+      [].forEach.call(w.querySelectorAll(".obshort .obsc"),function(c){if(!/Arcade/.test(c.textContent)){var gn=navGoalName();c.replaceWith(h("button",{type:"button",class:"card obsc navport",onclick:function(){go("port")}},h("span",{"aria-hidden":"true"},"⚓"),h("b",null,"Extra lessons · for your goal"),gn?h("small",null,gn):null))}})}}catch(e){console.error(e)}return r};
+  /* the Port page: same label */
+  var pt=lmPort;lmPort=function(){var r=pt.apply(this,arguments);try{var hd=document.querySelector("#app .mhead");if(hd){var lb2=hd.querySelector(".label"),h1=hd.querySelector("h1");if(lb2)lb2.textContent="⚓ Port";if(h1){h1.textContent="Extra lessons · for your goal";var gn=navGoalName();if(gn)h1.appendChild(h("small",{style:"display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:2px"},gn))}}}catch(e){}return r};
+  /* the village page: its "🗺️ Meseland" button opens the map on Home */
 })();
 /* NAV-END */
 
