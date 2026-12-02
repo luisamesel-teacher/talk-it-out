@@ -2252,7 +2252,7 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
 .lm-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--body,system-ui);cursor:pointer}
 .lm-chip.on{background:#ffd166;color:#12152e;border-color:#ffd166}.lm-chip.off{cursor:default;opacity:.8;display:inline-flex;align-items:center;font-weight:600}
 .lm-drw{display:grid;gap:8px}
-.lm-d{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px}
+.lm-d{border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px}.lm-dearly{border-style:dashed}.lm-dearly>.lm-d{margin:0 0 10px}.lm-dearly>.lm-empty{margin:0 0 10px}.lm-eopen{margin:0 0 8px}
 .lm-d summary{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-size:16px;min-height:28px}.lm-d summary small{color:var(--muted)}
 .lm-cnt{margin-left:auto;font:800 13px var(--body,system-ui);padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--line) 80%,transparent)}
 .lm-dfav{border-color:#ff6b9a}.lm-empty{margin:0 0 10px}
@@ -3347,7 +3347,7 @@ function home(){
   if(!window.ONLY_GAMES&&window.qwRecs){var RQ=qwRecs();if(RQ.length)a.appendChild(h("div",{class:"card qwrec"},h("span",{class:"label"},"💡 Recommended for you · based on your mistakes"),
     h("div",{class:"qwrec-l"},RQ.map(function(key){var T=qwTgt(key),x=S.qwhint[key];return h("button",{class:"qwrec-i",onclick:function(){T.go()}},h("b",null,T.title),h("span",null,h("s",null,x.got)," → ",x.right),h("span",{class:"gplay"},T.tag),T.note?h("small",{class:"qwfut"},T.note):null)}))))}
   if(S.place&&mod(S.place.entry))a.appendChild(h("button",{class:"card guide notch",onclick:function(){placeResult()}},h("span",{class:"label"},t("pfPath")),h("h3",null,TRACK[S.place.track]+" · "+t("pfStart").toLowerCase()+": "+mod(S.place.entry).t),h("p",null,t("pfLvl")+": "+S.place.lvl)));
-  var nd=dueList().length,ne=(S.err||[]).length;
+  var nd=dueList().length,ne=errVis().length;
   if(nd)a.appendChild(h("button",{class:"card act notch",style:"min-height:0;width:100%;margin-bottom:18px",onclick:function(){go("review")}},h("span",{class:"label"},"🔁 "+t("rev")),h("h3",null,nd+" "+t("revDue")),h("p",null,t("openRev"))));
   var LVS=TIO_LVS,curLv=LVS.indexOf(S.homeLv)>=0?S.homeLv:(nextM&&LVS.indexOf(nextM.lv)>=0?nextM.lv:"A1");
   var tabs=h("div",{class:"lvtabs",role:"tablist","aria-label":"Levels"}),box=h("div",{class:"modgrid"});
@@ -3989,9 +3989,15 @@ var SERVE=["Ready? Here it comes!","Watch the ball!","Can you reach this one?","
 function miss(m,k,q,got,right,why){
   if(!S.err)S.err=[];
   S.err=S.err.filter(function(e){return e.q!==q});
-  S.err.unshift({m:m?m.id:"",k:k,q:q,got:got,right:right,why:why||"",d:Date.now()});
+  S.err.unshift({m:m?m.id:"",k:k,q:q,got:got,right:right,why:why||"",d:Date.now(),src:k==="place"?"test":undefined});
   if(S.err.length>60)S.err.length=60;save();
 }
+/* B8 (02/12, Luisa): mistakes from the level test never show in the Mistakes notebook (or its counts / Rematch); they stay in S.err
+   (src:"test"; older entries: k:"place") and only feed the quick reviews once the student reaches that module. */
+function errTest(e){return !!e&&(e.src==="test"||e.k==="place")}
+function errVis(){return (S.err||[]).filter(function(e){return !errTest(e)})}
+function errReach(e){if(!errTest(e))return true;var m=e.m&&mod(e.m);if(!m)return false;try{if(obDone(m))return true;if(S.ob&&(obNext()===m||lmLvs().indexOf(m.lv)<lmLvs().indexOf(lmCurLv())))return true}catch(x){}return !!((S.lsn||{})[m.id]||passed(m))}
+function errFor(){return (S.err||[]).filter(errReach)}
 /* ALL_LV: for now every level of every game is open (no need to win level N to play N+1). Set to false to lock them again. */
 var ALL_LV=true;
 function maxLv(m,k){return (window.ONLY_GAMES||ALL_LV)&&k!=="zap"?5:S.lv[m.id+":"+k]||1}
@@ -4994,7 +5000,7 @@ function wgenius(m){
   function draw1(){if(pi>=pool.length){pool=shuffle(set.items);pi=0}return pool[pi++]}
   /* show the answer inside the sentence only when the pad is a real word for the gap ("I going to study" / "at — nothing tomorrow" are not English) */
   function fillG(s,p){if(/^—/.test(p))return s.replace(/___ ?/,"")+" (no preposition)";if(set===GN.future||s.indexOf("___")<0)return s+" → "+p;return s.replace("___",p)}
-  seq=[draw1(),draw1()];
+  seq=[draw1()];/* B8: classic Simon — 1, then 2, then 3… */
   var modes=h("div",{class:"chips",style:"justify-content:center;margin:6px 0 10px"},GM.length<2?[]:GM.map(function(k){return h("button",{class:"pillbtn"+(GN[k]===set?" on":""),onclick:function(){S.gnmode=k;save();wgenius(m)}},GN[k].t)}));
   var strip=h("div",{class:"gnstrip"}),center=h("div",{class:"gncenter"}),board=h("div",{class:"gnboard"}),msg=h("p",{class:"wtsay",role:"status"});
   var cols=["#ff8a5c","#3ccf9f","#9d93ff","#f2b84b"];
@@ -5253,7 +5259,7 @@ function mistakes(){
   var a=app();cur={k:"mistakes"};
   a.appendChild(backBtn());
   a.appendChild(h("div",{class:"mhead"},h("h1",null,t("nb")),h("p",{class:"hint"},t("nbD"))));
-  var list=S.err||[];
+  var list=errVis();
   if(!list.length){a.appendChild(h("p",null,t("nbEmpty")));return}
   var nrm=rmPool().length;
   if(nrm)a.appendChild(h("section",{class:"card"},h("span",{class:"label"},"⚔️ Rematch"),h("p",null,"Replay your own mistakes. Win one on two different days, at least 2 days apart, and it leaves the notebook (+2 coins), together with the other mistakes of the same type."),h("div",{class:"rowend"},h("button",{class:"btn",onclick:rematch},"⚔️ Start the rematch ("+Math.min(8,nrm)+")"))));
@@ -5834,7 +5840,7 @@ function progressCard(){
   all.forEach(function(m){stars+=modStars(m);if(passed(m)){tests++;cans.appendChild(h("li",null,CAN[m.id]))}});
   function num(v,l){return h("div",{class:"pnum"},h("b",null,v),h("span",{class:"label"},l))}
   return h("section",{class:"card gpt",style:"margin-bottom:18px"},h("span",{class:"label"},t("prog")),
-    h("div",{class:"pnums"},num(stars+" / "+all.length*ACTS.length*3,t("progStars")),num(tests+" / "+all.length,t("progTests")),num(Object.keys(S.srs||{}).length,t("progExp")),num((S.err||[]).length,t("progNb"))),
+    h("div",{class:"pnums"},num(stars+" / "+all.length*ACTS.length*3,t("progStars")),num(tests+" / "+all.length,t("progTests")),num(Object.keys(S.srs||{}).length,t("progExp")),num(errVis().length,t("progNb"))),
     h("span",{class:"label"},t("canT")+"…"),tests?cans:h("p",{class:"hint"},t("canNone")));
 }
 
@@ -12771,7 +12777,7 @@ function rmItem(e){var q=String(e.q||""),got=String(e.got||""),right=String(e.ri
   if(/^“.*”$/.test(q)){var s=q.slice(1,-1);if(!right||right===s||right.length>140)return null;return {e:e,q:"Which one is correct?",opts:[right,s],ans:right}}
   if(!got||!right||got===right||/^(—|\(time\)|-)$/.test(got)||got.length>140||right.length>140)return null;
   return {e:e,q:q,opts:[right,got],ans:right}}
-function rmPool(){var d=today();return (S.err||[]).filter(function(e){var r=e.rw||[];return !(r.length&&r[r.length-1]===d)}).map(rmItem).filter(Boolean)}
+function rmPool(){var d=today();return errVis().filter(function(e){var r=e.rw||[];return !(r.length&&r[r.length-1]===d)}).map(rmItem).filter(Boolean)}
 function rematch(){var a=app();cur={k:"mistakes"};var items=shuffle(rmPool()).slice(0,8),i=0,ok=0,run=0,beat=0,coins=0,bad=[],d=today();
   a.appendChild(h("p",null,h("button",{class:"link",onclick:mistakes},"← "+t("nb"))));
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"⚔️ Rematch"),h("h1",null,"Beat your own mistakes"),h("p",{class:"hint"},"Get a mistake right on two different days, at least 2 days apart, and it leaves your notebook. +2 coins for each one you beat.")));
@@ -13456,7 +13462,7 @@ function hwMake(x,errs,lr){
   if(!tasks.length)return null;
   var w={id:"hw"+Date.now(),created:Date.now(),due:Date.now()+7*864e5,from:studied?studied.t:"",tasks:tasks};hwList().unshift(w);return w}
 function endLesson(auto,x){x=x||sessGet();if(!x)return null;var now=Date.now();
-  var lr=sessLearned(x),errs=(S.err||[]).filter(function(e){return (e.d||0)>=x.start}),L={id:x.id,start:x.start,end:auto?x.last:now,active:x.active,auto:!!auto,acts:x.acts,qws:lr.qws,reads:lr.reads,qq:lr.qq,coins:Math.max(0,S.coins-x.coins0),beat:Math.max(0,(S.beat||0)-(x.beat0||0)),errs:errs.map(function(e){return {q:e.q,got:e.got,right:e.right,m:e.m,k:e.k,d:e.d}}),hw:null,why:""};
+  var lr=sessLearned(x),errs=errVis().filter(function(e){return (e.d||0)>=x.start}),L={id:x.id,start:x.start,end:auto?x.last:now,active:x.active,auto:!!auto,acts:x.acts,qws:lr.qws,reads:lr.reads,qq:lr.qq,coins:Math.max(0,S.coins-x.coins0),beat:Math.max(0,(S.beat||0)-(x.beat0||0)),errs:errs.map(function(e){return {q:e.q,got:e.got,right:e.right,m:e.m,k:e.k,d:e.d}}),hw:null,why:""};
   var learned=lr.acts.length+lr.reads.length+lr.qws.length+lr.qq.length;
   if(x.active<3*60000&&(L.end-x.start)<3*60000)L.why="short";else if(!learned)L.why="nolearn";else if(hwPending().length>=HW_MAX)L.why="full";
   else{var w=hwMake(x,errs,lr);if(w)L.hw=w.id;else L.why="nolearn"}
@@ -13600,7 +13606,7 @@ function lockPage(m){var a=app();cur={k:"lock"};var prev=LVLS[LVLS.indexOf(m.lv)
     [].forEach.call(tabs.children,function(b){var lv=b.getAttribute("data-lv");if(LOCKS_ON&&!lvUnlocked(lv)){b.insertBefore(h("span",{"aria-hidden":"true"},"🔒 "),b.firstChild);b.title="Opens when you pass all the "+LVLS[LVLS.indexOf(lv)-1]+" Final tests"}b.addEventListener("click",function(){setTimeout(upd,0)})});upd()}
   var hq=document.querySelector("#app .homequick");
   if(hq&&betaPage("questions")){hq.appendChild(h("button",{class:"arcbanner qwbanner",onclick:function(){go("questions")}},h("span",{class:"ab-ic","aria-hidden":"true"},"❓"),h("span",{class:"ab-tx"},h("b",null,"ONLY QUESTIONS"),h("span",null,"Ask it right, from A1 to C1.")),h("span",{class:"ab-go"},"ASK ▸")));var pcd=hq.querySelector(".placecard");if(pcd)hq.appendChild(pcd);
-    var extra=[],P=hwPending(),ready=(S.err||[]).filter(function(e){var r=e.rw||[];return r.length&&today()-r[0]>=2}).length,LA=S.lastAuto&&(S.lessons||[]).filter(function(l){return l.id===S.lastAuto})[0];
+    var extra=[],P=hwPending(),ready=errVis().filter(function(e){var r=e.rw||[];return r.length&&today()-r[0]>=2}).length,LA=S.lastAuto&&(S.lessons||[]).filter(function(l){return l.id===S.lastAuto})[0];
     if(LA)extra.push(h("button",{class:"card act notch",style:"min-height:0;width:100%",onclick:function(){S.lastAuto=null;save();lessonPage(LA)}},h("span",{class:"label"},"📋 Your last lesson"),h("h3",null,fmtMin(LA.active)+(LA.hw?" · Homework ready":"")),h("p",null,"See the summary of what you did.")));
     if(P.length)extra.push(h("button",{class:"card act notch",style:"min-height:0;width:100%",onclick:function(){go("homework")}},h("span",{class:"label"},"📚 Homework"),h("h3",null,P.length+" homework"+(P.length>1?"s":"")+" waiting"),h("p",null,"Short tasks from your own lessons. Try again to beat your score.")));
     if(ready)extra.push(h("button",{class:"card act notch",style:"min-height:0;width:100%",onclick:function(){go("mistakes")}},h("span",{class:"label"},"⚔️ Rematch"),h("h3",null,ready+" mistake"+(ready>1?"s are":" is")+" ready for a rematch"),h("p",null,"Win again today and beat them for good.")));
@@ -25255,7 +25261,8 @@ function lmLibrary(){var a=app();cur={k:"library"};document.body.setAttribute("d
   var q=h("input",{class:"inp lm-q",type:"search",placeholder:"Search an expression","aria-label":"Search an expression"}),f="all",chips=h("div",{class:"lm-chips",role:"group","aria-label":"Filter"}),box=h("div",{class:"lm-drw"});
   [["all","All"],["c","Everyday phrases"],["i","Idioms"],["p","Phrasal verbs"]].forEach(function(x){chips.appendChild(h("button",{type:"button",class:"lm-chip"+(x[0]===f?" on":""),"aria-pressed":x[0]===f?"true":"false",onclick:function(ev){f=x[0];[].forEach.call(chips.children,function(c){c.classList.remove("on");c.setAttribute("aria-pressed","false")});ev.currentTarget.classList.add("on");ev.currentTarget.setAttribute("aria-pressed","true");draw()}},x[1]))});
   a.appendChild(q);a.appendChild(chips);a.appendChild(box);
-  var cl=lmCurLv(),mods=lmReached().filter(function(m){return m.lv===cl&&(EXP[m.id]||[]).length});
+  var cl=lmCurLv(),mods=lmReached().filter(function(m){return m.lv===cl&&(EXP[m.id]||[]).length}),LVe=lmLvs(),cie=LVe.indexOf(cl),
+    early=lmReached().filter(function(m){return LVe.indexOf(m.lv)<cie&&(EXP[m.id]||[]).length});/* B8: earlier levels stay open for review, in one collapsed drawer */
   function item(x,lv){var pt=x.pt&&["A1","A2"].indexOf(lv)>=0?h("small",{class:"lm-pt",lang:"pt"},"🇧🇷 "+x.pt):null;
     return h("div",{class:"lm-ex"},h("div",{class:"lm-exh"},h("b",null,x.e),h("button",{type:"button",class:"spk","aria-label":"Listen: "+x.e,onclick:function(){try{sayIt(x.e)}catch(e){}}},"🔊"),lmHeart(x.e)),h("small",null,x.m),pt)}
   function ok(x){var s=q.value.trim().toLowerCase();return (f==="all"||x.k===f)&&(!s||(x.e+" "+x.m).toLowerCase().indexOf(s)>=0)}
@@ -25263,8 +25270,15 @@ function lmLibrary(){var a=app();cur={k:"library"};document.body.setAttribute("d
     var fv=lmFavs().filter(ok),d0=h("details",{class:"lm-d lm-dfav",open:true},h("summary",null,h("b",null,"❤️ My expressions"),h("span",{class:"lm-cnt"},String(fv.length))));
     if(fv.length){var l0=h("div",{class:"lm-exs"});fv.forEach(function(x){l0.appendChild(item(x,cl))});d0.appendChild(l0)}else d0.appendChild(h("p",{class:"hint lm-empty"},s||f!=="all"?"No saved expression matches.":"Tap ♡ on an expression to save it here."));
     box.appendChild(d0);if(typeof d1SeenDrawer==="function")box.appendChild(d1SeenDrawer(ok,item,!!s||f!=="all"));
-    mods.forEach(function(m){var L=exList(m.id).filter(ok);if(!L.length)return;any=true;var d=h("details",{class:"lm-d",open:!!s},h("summary",null,h("b",null,m.t),h("small",null,m.lv),h("span",{class:"lm-cnt"},String(L.length))));
-      var l=h("div",{class:"lm-exs"});d.addEventListener("toggle",function(){if(d.open&&!l.childNodes.length)L.forEach(function(x){l.appendChild(item(x,m.lv))})},{once:false});if(s)L.forEach(function(x){l.appendChild(item(x,m.lv))});d.appendChild(l);box.appendChild(d)});
+    function modD(m,ea){var L=exList(m.id).filter(ok);if(!L.length)return null;var d=h("details",{class:"lm-d",open:!!s},h("summary",null,h("b",null,m.t),h("small",null,m.lv),h("span",{class:"lm-cnt"},String(L.length))));
+      if(ea)d.appendChild(h("p",{class:"lm-eopen"},h("button",{type:"button",class:"link",onclick:function(){go(m.id)}},"📘 Open this module →")));
+      var l=h("div",{class:"lm-exs"});d.addEventListener("toggle",function(){if(d.open&&!l.childNodes.length)L.forEach(function(x){l.appendChild(item(x,m.lv))})},{once:false});if(s)L.forEach(function(x){l.appendChild(item(x,m.lv))});d.appendChild(l);return d}
+    mods.forEach(function(m){var d=modD(m);if(d){any=true;box.appendChild(d)}});
+    var E=early.map(function(m){return modD(m,1)}).filter(Boolean);
+    if(E.length){any=true;var lvs=[];early.forEach(function(m){if(lvs.indexOf(m.lv)<0)lvs.push(m.lv)});
+      var de=h("details",{class:"lm-d lm-dearly",open:!!s},h("summary",null,h("b",null,"🗂️ Earlier levels"),h("small",null,lvs.join(" · ")+" · review"),h("span",{class:"lm-cnt"},String(E.length))));
+      de.appendChild(h("p",{class:"hint lm-empty"},"Modules from the levels before yours. Not your focus now, but you can open them any time to review."));
+      E.forEach(function(d){de.appendChild(d)});box.appendChild(de)}
     if(!any)box.appendChild(h("p",{class:"hint"},mods.length?"Nothing matches your search.":"Finish your first lesson to fill the Library."))}
   q.addEventListener("input",draw);draw();window.scrollTo(0,0)}
 /* ---- Port: extra lessons for the student's goal ---- */
@@ -25357,7 +25371,7 @@ function lmQRItems(){var out=[],ex=[],er=[],gr=[];
   var pool=[];Object.keys(EXP).forEach(function(id){exList(id).forEach(function(x){pool.push(x)})});
   shuffle(dueList()).slice(0,2).forEach(function(e){var x=exFind(e);if(!x)return;var ds=shuffle(pool.filter(function(y){return y.m!==x.m&&y.k===x.k})).slice(0,2).map(function(y){return y.m});if(ds.length<2)return;
     ex.push({kind:"exp",tag:"🗣️ Expression",q:"What does “"+x.e+"” mean?",ans:x.m,opts:shuffle([x.m].concat(ds)),e:x.e})});
-  (S.err||[]).filter(function(e){return e.q&&e.right&&e.got&&e.right!==e.got&&String(e.right).length<60&&String(e.got).length<60}).slice(0,2).forEach(function(e){er.push({kind:"err",tag:"📓 Your mistake",q:e.q,ans:e.right,opts:shuffle([e.right,e.got])})});
+  errFor().filter(function(e){return e.q&&e.right&&e.got&&e.right!==e.got&&String(e.right).length<60&&String(e.got).length<60}).slice(0,2).forEach(function(e){er.push({kind:"err",tag:"📓 Your mistake",q:e.q,ans:e.right,opts:shuffle([e.right,e.got])})});
   var L=S.lsn||{},last=null,ld=-1;Object.keys(L).forEach(function(k){if(L[k]&&L[k].fin){var d=L[k].finDay||0;if(d>=ld){ld=d;last=k.split("#")[0]}}});
   if(last&&BK[last]&&BK[last].g)shuffle(BK[last].g.slice()).slice(0,2).forEach(function(s){var it=bkItem(s);gr.push({kind:"gr",tag:"✏️ Grammar · "+((mod(last)||{}).t||""),q:it.q,ans:it.ans,opts:it.opts})});
   while(ex.length||er.length||gr.length){if(gr.length)out.push(gr.shift());if(ex.length)out.push(ex.shift());if(er.length)out.push(er.shift())}
@@ -25393,7 +25407,7 @@ function lmBoostBank(m){var n=m===obNext()&&typeof INPUT2!=="undefined"&&INPUT2[
   if(!o.length&&typeof BK!=="undefined"&&BK[m.id]&&BK[m.id].g)o=BK[m.id].g.slice();return o}
 function lmBoostItems(){var B=lmBoostDay(),last=B.last||[];
   function build(useLast){var er=[],ex=[],bk=[],seen={},out=[];function fresh(q){return !seen[q]&&!(useLast&&last.indexOf(q)>=0)}
-    shuffle((S.err||[]).filter(function(e){return e.q&&e.right&&e.got&&e.right!==e.got&&String(e.right).length<60&&String(e.got).length<60}).slice(0,10)).forEach(function(e){
+    shuffle(errFor().filter(function(e){return e.q&&e.right&&e.got&&e.right!==e.got&&String(e.right).length<60&&String(e.got).length<60}).slice(0,10)).forEach(function(e){
       if(er.length<2&&fresh(e.q)){seen[e.q]=1;er.push({kind:"err",tag:"📓 Your mistake",q:e.q,ans:e.right,opts:shuffle([e.right,e.got])})}});
     var pool=[];Object.keys(EXP).forEach(function(id){exList(id).forEach(function(x){pool.push(x)})});
     var SX=S.seenx||{},ks=Object.keys(SX).sort(function(p,q){return ((SX[q]||{}).d||0)-((SX[p]||{}).d||0)}).slice(0,12).concat(Object.keys((S.fav||{}).x||{}),dueList()),u={};

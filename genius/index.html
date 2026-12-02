@@ -129,7 +129,7 @@ function start(){
 }
 function play(){
   paused=false;var pool=shuffle(comps());
-  G={seq:[pool.pop(),pool.pop()],pool:pool,i:0,lives:3,state:"show",best:0,miss:[],my:{},won:false};
+  G={seq:[pool.pop()],/* B8: classic Simon — 1, then 2, then 3… */pool:pool,i:0,lives:3,state:"show",best:0,miss:[],my:{},won:false};
   app.innerHTML="";
   var strip=h("div",{class:"strip","aria-live":"polite"}),hud=h("div",{class:"hud"}),center=h("div",{class:"center"}),say=h("p",{class:"say",role:"status"}),board=h("div",{class:"board"});
   var pads=PREPS.map(function(p){var b=h("button",{class:"pad "+p,"aria-label":p,on:{pointerdown:function(e){e.preventDefault();tap(p,b)}}},p);board.appendChild(b);return b});
@@ -143,7 +143,7 @@ function play(){
     if(paused){saved=say.textContent;say.className="say";say.textContent="⏸ Paused. Press Resume when you are ready."}else if(saved!=null)say.textContent=saved}
   window.onkeydown=function(e){if(e.key==="p"||e.key==="P"){togglePause();return}var n=parseInt(e.key,10);if(n>=1&&n<=4){tap(PREPS[n-1],pads[n-1])}};
   function drawHud(){hud.innerHTML="";hud.appendChild(h("div",null,h("span",{class:"label"},"Level "+(speed+1)),h("b",null,G.best+" / "+goal)));
-    hud.appendChild(h("div",null,h("span",{class:"label"},"Round"),h("b",null,String(G.seq.length-1))));
+    hud.appendChild(h("div",null,h("span",{class:"label"},"Round"),h("b",null,String(G.seq.length))));
     hud.appendChild(h("div",null,h("span",{class:"label"},"Hearts"),h("b",null,"❤️".repeat(G.lives)+"🖤".repeat(3-G.lives))))}
   function centerSet(w,s,show){center.innerHTML="";center.className="center"+(show?" show":"");center.appendChild(h("div",null,h("div",{class:"w"},w),s?h("div",{class:"s"},s):null,dots()))}
   function dots(){var d=h("div",{class:"dots"});G.seq.forEach(function(_,k){d.appendChild(h("i",{class:G.state==="input"?(k<G.i?"ok":k===G.i?"now":""):""}))});return d}

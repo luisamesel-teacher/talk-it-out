@@ -66,6 +66,12 @@ h1{color:var(--yel);font-size:clamp(30px,6vw,46px);text-shadow:0 0 14px rgba(255
  border:2px solid rgba(255,255,255,.22);color:#fff;font:inherit;text-align:center}
 .fz b{font:800 14px var(--label)} .fz small{font:600 11px var(--body);opacity:.72;line-height:1.2}
 .fz.on{background:#f2c14e;border-color:#f2c14e;color:#12152e}
+/* B7: root + suffix → word */
+.sfx{white-space:normal}.sfx-r,.sfx-pre{font-weight:700}.sfx-d{color:#ff8a80;text-decoration-thickness:2px}.sfx-s{color:#9d93ff;font-weight:800}
+.sfx-w{font-weight:800}.sfx-a{background:#f2c14e;color:#12152e;border-radius:4px;padding:0 2px}.sfx-w .sfx-pre{background:#9d93ff;color:#12152e;border-radius:4px;padding:0 2px;font-weight:800}
+.sfx-n{font-size:.8em;color:#ff8a80;font-weight:700}
+.sfx{white-space:normal}
+.chip .sfx-a,.center .sfx-a{padding:0 1px}
 </style>
 </head>
 <body>
@@ -168,6 +174,29 @@ function twin(a,b){return TWIN.some(function(t){return t.indexOf(a)>=0&&t.indexO
 /* real phrases, but not the ones we practise: no heart lost, just a note */
 var NEAR={"at hand":"“at hand” exists (= near), but it's not one of our phrases.","in hand":"“in hand” exists, but it's not one of our phrases.","on hand":"“on hand” exists, but it's not one of our phrases.","at the end":"“at the end (of)” exists, but here we practise “in the end”.","by the end":"“by the end (of)” exists, but it's not one of our phrases.","in the moment":"Here we practise “at the moment” (= now).","by foot":"People sometimes say it, but the correct phrase is “on foot”.","at the time":"“at the time” exists (= then), but here we practise “by the time”.","in all":"“in all” exists (= in total), but here we practise “at all”.","by time":"Not quite! We say “by the time”.","at time":"Not quite! We say “at times” (= sometimes)."};
 
+/* B7 (02/12, Luisa): show how root + suffix becomes the word, with the spelling change marked:
+   imagin<s>e</s> + -ation → imagin[ation] · happ<s>y</s> + -ness → happ[iness] (y → i) · dis + courte<s>sy</s> + -ous */
+function sfxEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function sfxParts(root,word){var r=String(root).toLowerCase().trim(),w=String(word).toLowerCase().trim(),k=r.length,pos=-1;
+  for(;k>=2;k--){pos=w.indexOf(r.slice(0,k));if(pos>=0)break}
+  if(pos<0)return null;
+  return {pre:w.slice(0,pos),kept:w.slice(pos,pos+k),drop:r.slice(k),add:w.slice(pos+k)}}
+function sfxNote(p,suf){var s=String(suf||"").replace(/^[-–]/,"").toLowerCase(),last=p.kept.slice(-1);
+  if(p.drop==="y"&&p.add.charAt(0)==="i"&&s.charAt(0)!=="i")return "y → i";
+  if(p.drop==="e")return "the e drops";
+  if(p.drop)return "“"+p.drop+"” drops";
+  if(p.add.length>1&&p.add.charAt(0)===last&&s.charAt(0)!==last)return "double "+last;
+  return ""}
+function sfxHTML(root,suf,word){var p=sfxParts(root,word);if(!p)return sfxEsc(String(root).toLowerCase())+" + "+sfxEsc(suf)+" → <b class=\"sfx-w\">"+sfxEsc(word)+"</b>";
+  var n=sfxNote(p,suf);
+  return "<span class=\"sfx\">"+(p.pre?"<span class=\"sfx-pre\">"+sfxEsc(p.pre)+"-</span> + ":"")+
+    "<span class=\"sfx-r\">"+sfxEsc(p.kept)+(p.drop?"<s class=\"sfx-d\">"+sfxEsc(p.drop)+"</s>":"")+"</span> + <span class=\"sfx-s\">"+sfxEsc(suf)+"</span> → "+
+    "<b class=\"sfx-w\">"+(p.pre?"<span class=\"sfx-pre\">"+sfxEsc(p.pre)+"</span>":"")+sfxEsc(p.kept)+"<mark class=\"sfx-a\">"+sfxEsc(p.add)+"</mark></b>"+
+    (n?" <small class=\"sfx-n\">("+sfxEsc(n)+")</small>":"")+"</span>"}
+function sfxText(root,suf,word){var p=sfxParts(root,word);return (p&&p.pre?p.pre+"- + ":"")+String(root).toLowerCase()+" + "+suf+" → "+word}
+/* B8: the word you build (root + suffix), with the spelling change marked */
+function built(p,c){var x=P.filter(function(z){return z[0]===p&&z[1]===c})[0];if(!x)return c;var t=String(x[2]),m=t.match(/→\s*([A-Za-z-]+)/)||t.match(/^([A-Za-z-]+)\s*—/);return m?m[1].toLowerCase():c}
+function bHTML(p,c){return sfxHTML(c,p,built(p,c))}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function h(t,at){var e=document.createElement(t);if(at)for(var k in at){if(k==="on")for(var ev in at.on)e.addEventListener(ev,at.on[ev]);else if(at[k]!=null)e.setAttribute(k,at[k])}
@@ -194,7 +223,7 @@ function start(){
   app.appendChild(h("div",{class:"card"},h("span",{class:"label"},CONJ[FASE].sub),h("h1",null,"🧩 Suffix Genius"),esc,
     h("ol",{class:"how"},
       h("li",null,h("span",{class:"e"},"👀"),h("span",null,"Watch the roots, one by one.")),
-      h("li",null,h("span",{class:"e"},"🧠"),h("span",null,"Tap the suffix that turns each root into a noun, in the same order.")),
+      h("li",null,h("span",{class:"e"},"🧠"),h("span",null,"Tap the suffix that goes with each root, in the same order. You see the new word each time.")),
       h("li",null,h("span",{class:"e"},"➕"),h("span",null,"Each round adds a word. Reach the goal to pass the level.")),
       h("li",null,h("span",{class:"e"},"❤️"),h("span",null,"3 hearts. Each mistake costs one."))),
     h("span",{class:"label"},"Level"),box,
@@ -202,7 +231,7 @@ function start(){
 }
 function play(){
   paused=false;var pool=shuffle(comps());
-  G={seq:[pool.pop(),pool.pop()],pool:pool,i:0,lives:3,state:"show",best:0,miss:[],my:{},won:false};
+  G={seq:[pool.pop()],/* B8: classic Simon — 1, then 2, then 3… */pool:pool,i:0,lives:3,state:"show",best:0,miss:[],my:{},won:false};
   app.innerHTML="";
   var strip=h("div",{class:"strip","aria-live":"polite"}),hud=h("div",{class:"hud"}),center=h("div",{class:"center"}),say=h("p",{class:"say",role:"status"}),board=h("div",{class:"board"});
   var pads=PREPS.map(function(p,pi){var b=h("button",{class:"pad p"+pi,"aria-label":p,on:{pointerdown:function(e){e.preventDefault();tap(p,b)}}},p);board.appendChild(b);return b});
@@ -216,11 +245,11 @@ function play(){
     if(paused){saved=say.textContent;say.className="say";say.textContent="⏸ Paused. Press Resume when you are ready."}else if(saved!=null)say.textContent=saved}
   window.onkeydown=function(e){if(e.key==="p"||e.key==="P"){togglePause();return}var n=parseInt(e.key,10);if(n>=1&&n<=4){tap(PREPS[n-1],pads[n-1])}};
   function drawHud(){hud.innerHTML="";hud.appendChild(h("div",null,h("span",{class:"label"},"Level "+(speed+1)),h("b",null,G.best+" / "+goal)));
-    hud.appendChild(h("div",null,h("span",{class:"label"},"Round"),h("b",null,String(G.seq.length-1))));
+    hud.appendChild(h("div",null,h("span",{class:"label"},"Round"),h("b",null,String(G.seq.length))));
     hud.appendChild(h("div",null,h("span",{class:"label"},"Hearts"),h("b",null,"❤️".repeat(G.lives)+"🖤".repeat(3-G.lives))))}
-  function centerSet(w,s,show){center.innerHTML="";center.className="center"+(show?" show":"");center.appendChild(h("div",null,h("div",{class:"w"},w),s?h("div",{class:"s"},s):null,dots()))}
+  function centerSet(w,s,show){center.innerHTML="";center.className="center"+(show?" show":"");center.appendChild(h("div",null,h("div",{class:"w",style:String(w).length>9?"font-size:clamp(14px,"+Math.max(3,5.5-(String(w).length-9)*.3).toFixed(1)+"vw,"+Math.max(18,28-(String(w).length-9)*1.2).toFixed(0)+"px);overflow-wrap:anywhere":null},w),s?h("div",{class:"s"},s):null,dots()))}
   function dots(){var d=h("div",{class:"dots"});G.seq.forEach(function(_,k){d.appendChild(h("i",{class:G.state==="input"?(k<G.i?"ok":k===G.i?"now":""):""}))});return d}
-  function drawStrip(upto){if(!SPEEDS[speed][2])return;strip.innerHTML="";G.seq.slice(0,upto).forEach(function(w,k){var done=G.state==="input"&&k<G.i,now=G.state==="input"&&k===G.i;strip.appendChild(h("span",{class:"chip"+(done?" ok":"")+(now?" now":"")},(k+1)+". "+(done?G.done[k]+" ":"")+w))})}
+  function drawStrip(upto){if(!SPEEDS[speed][2])return;strip.innerHTML="";G.seq.slice(0,upto).forEach(function(w,k){var done=G.state==="input"&&k<G.i,now=G.state==="input"&&k===G.i;strip.appendChild(h("span",{class:"chip"+(done?" ok":"")+(now?" now":"")},(k+1)+". "+(done?built(G.done[k],w):w)))})}
   function lock(on){pads.forEach(function(b){b.disabled=on})}
   function show(){
     G.state="show";G.i=0;lock(true);drawHud();drawStrip(0);say.className="say";say.textContent="👀 Watch and remember…";
@@ -239,7 +268,7 @@ function play(){
     b.classList.remove("lit","no");void b.offsetWidth;
     if(ok){
       b.classList.add("lit");setTimeout(function(){b.classList.remove("lit")},260);
-      G.done[G.i]=p;G.i++;drawStrip(G.seq.length);centerSet(p+" "+w,"✓",true);say.className="say good";say.textContent="✓ "+p+" "+w+(w==="time"?" (in time = early enough · on time = not late)":"");
+      G.done[G.i]=p;G.i++;drawStrip(G.seq.length);centerSet(built(p,w),"✓",true);say.className="say good";say.innerHTML="✓ "+bHTML(p,w);
       if(G.i>=G.seq.length){
         G.best=Math.max(G.best,G.seq.length);G.state="wait";lock(true);drawHud();
         if(G.best>=goal){G.won=true;say.textContent="🏆 "+G.best+" in a row! Level complete!";wait(1200,end,tok);return}
@@ -249,8 +278,8 @@ function play(){
       }else wait(500,function(){if(G.state==="input")centerSet("?","word "+(G.i+1)+" of "+G.seq.length,false)},tok);
     }else{
       b.classList.add("no");G.lives--;G.state="wait";lock(true);
-      var right=preps(w);G.miss.push({bad:p+" "+w,right:right.map(function(r){return r+" "+w}).join(" / "),m:meaning(right[0],w)});
-      centerSet(right.join("/")+" "+w,"not “"+p+"”",true);say.className="say bad";say.textContent="✗ We say “"+right.map(function(r){return r+" "+w}).join("” or “")+"”.";drawHud();
+      var right=preps(w);G.miss.push({bad:w+" + "+p,right:right.map(function(r){return built(r,w)}).join(" / "),m:meaning(right[0],w),r:right[0],w:w});
+      centerSet(built(right[0],w),"not “"+p+"”",true);say.className="say bad";say.innerHTML="✗ Not “"+sfxEsc(p)+"”. "+right.map(function(r){return bHTML(r,w)}).join(" or ");drawHud();
       wait(2200,function(){if(G.lives<=0)end();else show()},tok);
     }
   }
@@ -268,14 +297,13 @@ function end(){
   row.appendChild(h("button",{class:"btn ghost",on:{click:start}},"⚙️ Change level"));
   c.appendChild(row);
   if(g.miss.length){c.appendChild(h("h3",{class:"redh",style:"margin-top:14px"},"✗ Your mistakes"));
-    c.appendChild(h("div",{class:"list"},g.miss.map(function(m){return h("div",{class:"wrongrow"},h("b",null,"✗ "+m.bad),h("span",null,"→ "+m.right+(m.m?" · "+m.m:"")))})))}
+    c.appendChild(h("div",{class:"list"},g.miss.map(function(m){return h("div",{class:"wrongrow"},h("b",null,"✗ "+m.bad),(function(){var sp=h("span",null);sp.innerHTML="→ "+bHTML(m.r,m.w);return sp})())})))}
   c.appendChild(h("h3",{style:"margin-top:14px"},"The words in your last sequence"));
-  c.appendChild(h("div",{class:"list"},g.seq.map(function(w){var r=preps(w);return h("div",null,h("b",null,r.join(" / ")+" "+w),h("span",null,meaning(r[0],w)))})));
+  c.appendChild(h("div",{class:"list"},g.seq.map(function(w){var r=preps(w),b=h("b",null);b.innerHTML=bHTML(r[0],w);return h("div",null,b,h("span",null,/—/.test(meaning(r[0],w))?meaning(r[0],w).replace(/^[^—]*—\s*/,""):""))})));
   app.appendChild(c);window.scrollTo(0,0);
 }
 start();
 </script>
-<script>if(/github\.io$/.test(location.hostname)){var bk=document.createElement("a");bk.href="#";bk.textContent="← Back";bk.onclick=function(e){e.preventDefault();if(history.length>1)history.back();else window.close()};bk.style.cssText="position:fixed;left:12px;bottom:12px;z-index:50;font:800 14px Inter,system-ui,sans-serif;background:#ffd166;color:#12152e;border:2px solid #12152e;border-bottom-width:4px;border-radius:999px;padding:8px 14px;text-decoration:none";document.body.appendChild(bk)}</script>
 <script data-goatcounter="https://englisharcade.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 
