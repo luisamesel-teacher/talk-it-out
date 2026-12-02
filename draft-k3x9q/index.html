@@ -28791,6 +28791,9 @@ window.tdictFind=function(w){var r=dFind(w);return r?r.k+" = "+r.pt:null};
 window.tdictTest=function(sent,word){var T=dToks(sent),i=-1;T.forEach(function(t,j){if(i<0&&t.full===dNorm(word))i=j});if(i<0)return null;var m=dMulti(T,i),o=dFind(word);return {multi:m?m.k+" = "+m.pt:null,one:o?o.k+" = "+o.pt:null}};
 })();
 /* /LUISA-DICT */
+/* LUISA-SPLIT (02/12, Luisa): on wide screens the conversation piece and its question(s) sit side by side, less scrolling */
+(function(){if(window.ONLY_GAMES||window.NINTH)return;try{var st=document.createElement("style");st.textContent=".lsn-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}.lsn-split-r{position:sticky;top:12px;display:grid;gap:12px}.lsn-split-l>*:first-child{margin-top:0}@media(min-width:900px){body .uxm .lsn-body:has(.lsn-split){max-width:1100px}}";document.head.appendChild(st)}catch(e){}
+ var Q0=lsQ;lsQ=function(m,s,b){if(s&&s.a!=null&&matchMedia("(min-width:900px)").matches){var L=h("div",{class:"lsn-split-l"}),R=h("div",{class:"lsn-split-r"});b.appendChild(h("div",{class:"lsn-split"},L,R));lsConv(m,s,L);(s.qs||[s.q]).forEach(function(q,n){lsQ1(m,s,R,q,n?LS.i+"."+n:LS.i)});return}return Q0.apply(this,arguments)}})();
 </script>
 </body>
 </html>
