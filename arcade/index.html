@@ -26386,6 +26386,70 @@ function lgResume(){var g=LG;LG=null;window.FROMA=null;try{history.replaceState(
   LS={m:g.m,steps:st,i:j,max:Math.max(r.max||0,j),ok:r.ok||0,tot:r.tot||0,coins0:g.c0,done:r.done||{},ans:r.ans||{}};LS.sh=g.sh;LS.pick=false;
   cur={m:g.id,k:"lesson"};document.body.classList.add("lsn-on");try{bar()}catch(e){}
   if(LS.done[j])lsGo(j+1);else lsShow()}
+/* ---------- LUISA-WARMUP (01/12, Luisa: "quem começou Past simple sem saber os verbos irregulares fica perdido").
+   Before Lesson 1 of some core modules: a ~1-minute "🔥 Warm-up" with the FORMS the lesson needs (he/she -s, -ing, irregular past, comparatives, participles).
+   8 items, one at a time, 3 options (right + 2 typical Brazilian-learner errors), instant feedback. After ≥4 answers with ≥50% right the student may skip
+   ("I know these → Start the lesson"). Shown only the first time Lesson 1 is opened (not if it is already started or finished, not in the Day-1 mini,
+   not in the Arcade build). S.wu[modId] = {ok, n, d}. Wrong items go to the mistake notebook (S.err, k:"warmup") → Rematch / catch-up. ---------- */
+var WU={
+  "a1-2":{t:"He / she + -s",cue:"She … / He …",pt:"ele / ela …",it:[["go","goes","gos","goies","ir"],["work","works","workes","working","trabalhar"],["have","has","haves","have","ter"],["do","does","dos","doing","fazer"],["study","studies","studys","studyes","estudar"],["finish","finishes","finishs","finishies","terminar"],["play","plays","plaies","playes","jogar / tocar"],["take","takes","takees","took","pegar / levar"]]},
+  "a1-5":{t:"The -ing form",cue:"I'm … right now",pt:"estou …-ndo agora",it:[["run","running","runing","runnig","correr"],["make","making","makeing","makking","fazer"],["sit","sitting","siting","sitteing","sentar"],["swim","swimming","swiming","swimeing","nadar"],["work","working","workking","workeing","trabalhar"],["study","studying","studing","studiing","estudar"],["write","writing","writeing","writting","escrever"],["take","taking","takeing","takking","pegar / levar"]]},
+  "a2-1":{t:"Irregular past verbs",cue:"Yesterday I …",pt:"ontem eu …",it:[["go","went","goed","wented","ir"],["buy","bought","buyed","brought","comprar"],["see","saw","seed","seen","ver"],["have","had","haved","has","ter"],["take","took","taked","tooked","pegar / levar"],["eat","ate","eated","ated","comer"],["make","made","maked","maded","fazer"],["run","ran","runned","run","correr"]]},
+  "a2-3":{t:"Comparatives",cue:"… than",pt:"mais … do que",it:[["big","bigger","biger","more big","grande"],["good","better","gooder","more good","bom"],["bad","worse","badder","more bad","ruim"],["easy","easier","easyer","more easy","fácil"],["expensive","more expensive","expensiver","most expensive","caro"],["cheap","cheaper","more cheap","cheapper","barato"],["small","smaller","more small","smaler","pequeno"],["old","older","more old","oldder","velho"]]},
+  "a2-4":{t:"Past participles",cue:"I have …",pt:"eu já …",it:[["go","gone","went","goed","ir"],["see","seen","saw","seed","ver"],["be","been","was","beed","ser / estar"],["eat","eaten","ate","eated","comer"],["do","done","did","doed","fazer"],["write","written","wrote","writed","escrever"],["try","tried","tryed","try","experimentar"],["lose","lost","losed","lose","perder"]]},
+  "b1-1":{t:"Past participles",cue:"I have …",pt:"eu tenho …",it:[["be","been","was","beed","ser / estar"],["live","lived","livied","leaved","morar"],["work","worked","worken","workd","trabalhar"],["know","known","knew","knowed","conhecer / saber"],["move","moved","moven","moveed","mudar(-se)"],["have","had","haved","has","ter"],["meet","met","meeted","meet","conhecer"],["leave","left","leaved","lefted","sair / deixar"]]},
+  "b1-4":{t:"Past participles",cue:"It was … / It had been …",pt:"foi … (passiva)",it:[["build","built","builded","builted","construir"],["steal","stolen","stole","stealed","roubar"],["find","found","finded","founded","encontrar"],["write","written","wrote","writed","escrever"],["take","taken","took","taked","levar"],["break","broken","broke","breaked","quebrar"],["tell","told","telled","tolden","contar / dizer"],["leave","left","leaved","leaven","deixar"]]},
+  "b2-2":{t:"Past participles",cue:"I should have … / If I had …",pt:"eu deveria ter …",it:[["go","gone","went","goed","ir"],["take","taken","took","taked","pegar / levar"],["forget","forgotten","forgot","forgetted","esquecer"],["choose","chosen","chose","choosed","escolher"],["know","known","knew","knowed","saber"],["tell","told","telled","tolded","contar"],["see","seen","saw","seed","ver"],["do","done","did","doed","fazer"]]},
+  "b2-3":{t:"Past participles",cue:"I had my … / I got it …",pt:"mandei …",it:[["cut","cut","cutted","cutten","cortar"],["fix","fixed","fixen","fix","consertar"],["steal","stolen","stole","stealed","roubar"],["repair","repaired","repair","repairen","consertar"],["do","done","did","doed","fazer"],["paint","painted","painten","paint","pintar"],["take","taken","took","taked","levar"],["make","made","maked","maden","fazer"]]}};
+var WUCSS=".wucard{gap:10px}.wuhd{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.wuhd .link{min-height:44px;min-width:44px;padding:0 6px;font-size:18px}"+
+ ".wucard .lsn-h{font-size:clamp(21px,3vw,26px)}.wucard .lsn-p{font-size:16px;line-height:1.45}"+
+ ".wudots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.wudots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}.wudots i.cur{background:#ffd166;width:26px;border-radius:8px}.wudots i.ok{background:#3ccf9f}.wudots i.no{background:var(--muted)}"+
+ ".wuq{display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:16px;border:2px solid var(--track,#ffd166);border-bottom-width:4px;background:color-mix(in srgb,var(--track,#ffd166) 10%,transparent);font:800 clamp(24px,4vw,30px)/1.2 var(--display,inherit)}"+
+ ".wuq .wuar{color:var(--muted);font-weight:700}.wuq .wus{min-width:1.2em;text-align:center}.wuq .wus.on,.wufb .wuf{color:#ff9f43}"+
+ ":root[data-theme=\"light\"] .wuq .wus.on,:root[data-theme=\"light\"] .wufb .wuf{color:#b35900}"+
+ ".wucue{margin:0;color:var(--muted);font-size:15px}.wucue b{color:var(--ink)}"+
+ ".wuopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.wuopts .opt{margin:0;text-align:center;font-size:18px;font-weight:700;padding:10px 6px;min-height:52px;overflow-wrap:anywhere}"+
+ ".wuopts .opt.wuno{opacity:.75;text-decoration:line-through;border-color:var(--muted)!important;background:transparent!important}"+
+ ".wufb{margin:0;min-height:24px;font-size:17px;font-weight:700}.wufb .wuf{font-weight:900}"+
+ ".wurow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.wurow .btn{min-width:170px}"+
+ ".wutoast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9999;padding:9px 18px;border-radius:999px;background:#12152e;color:#fff;border:2px solid #ffd166;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100vw - 24px);text-align:center}"+
+ "@media(max-width:560px){.wuopts .opt{font-size:17px;padding:9px 4px}.wurow{flex-direction:column}.wurow .btn{min-width:0;width:100%}.wucard .lsn-p{font-size:15px}}";
+(function(){try{var st=document.createElement("style");st.id="wucss";st.textContent=WUCSS;document.head.appendChild(st)}catch(e){}})();
+function wuOn(m,again){try{if(window.ONLY_GAMES||window.NINTH||again||!m||m.l2||!WU[m.id]||!S.name)return false;if(S.wu&&S.wu[m.id]!=null)return false;
+  var r=(S.lsn||{})[m.id];if(r&&(r.fin||r.max||r.i||r.bk&&r.bk.core))return false;
+  if(typeof d1Plan==="function"&&d1Plan(m))return false;return true}catch(e){console.error(e);return false}}
+function wuMsg(ok,n){var p=n?ok/n:0;return ok+"/"+n+" — "+(p>=.75?"nice!":p>=.5?"good start!":"the lesson will help!")}
+function wuRun(m,cont){var W=WU[m.id],L=W.it,N=L.length,i=0,ok=0,n=0,bad=[],tk={};
+  var a=app();cur={k:"wu",m:m.id};document.body.setAttribute("data-page","today");
+  var dots=h("div",{class:"wudots","aria-hidden":"true"}),box=h("div",{class:"wubox",style:"display:grid;gap:10px;justify-items:center;width:100%"});
+  L.forEach(function(){dots.appendChild(h("i"))});
+  function out(){a.innerHTML="";modulePage(m)}
+  a.appendChild(h("div",{class:"d1wrap"},h("section",{class:"lsn-card glow d1card wucard"},
+    h("div",{class:"wuhd"},h("span",{class:"lsn-eyebrow"},"🔥 Warm-up · Lesson 1"),h("button",{type:"button",class:"link","aria-label":"Close the warm-up and go back to the module",onclick:out},"✕")),
+    h("h2",{class:"lsn-h"},W.t),h("p",{class:"lsn-p"},"Pick the right form. 8 quick ones, about 1 minute."),dots,box)));
+  function end(skip){S.wu=S.wu||{};S.wu[m.id]={ok:ok,n:n,d:today()};if(skip)S.wu[m.id].skip=1;
+    try{if(!S.err)S.err=[];bad.forEach(function(x){var q=x[0]+" → ___ ("+W.t+")";S.err=S.err.filter(function(e){return e.q!==q});S.err.unshift({m:m.id,k:"warmup",q:q,got:x[5],right:x[1],why:x[0]+" → "+x[1],d:Date.now()})});if(S.err.length>60)S.err.length=60}catch(e){}
+    save();var msg="🔥 Warm-up: "+wuMsg(ok,n);cont();try{var t=h("div",{class:"wutoast",role:"status"},msg);document.body.appendChild(t);setTimeout(function(){if(t.parentNode)t.remove()},2800)}catch(e){}}
+  function show(){var x=L[i],opts=[x[1],x[2],x[3]],slot=h("span",{class:"wus"},"?"),ob=h("div",{class:"wuopts",role:"group","aria-label":"Options"}),fb=h("p",{class:"wufb","aria-live":"polite"}),row=h("div",{class:"wurow"});
+    /* stable random order per item; the right answer is never always first */
+    opts.sort(function(p,q){return lsKey(m.id+x[0]+p)-lsKey(m.id+x[0]+q)});
+    [].forEach.call(dots.children,function(d,j){d.className=j<i?(tk[j]?"ok":"no"):j===i?"cur":""});
+    box.innerHTML="";
+    box.appendChild(h("div",{class:"wuq"},h("span",{class:"wub"},x[0]),h("span",{class:"wuar","aria-hidden":"true"},"→"),slot));
+    box.appendChild(h("p",{class:"wucue"},h("b",null,(i+1)+" / "+N)," · "+W.cue));
+    box.appendChild(h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 "+x[4]));
+    opts.forEach(function(v){ob.appendChild(h("button",{type:"button",class:"opt","data-v":v,onclick:function(){if(ob.dataset.done)return;ob.dataset.done=1;n++;var good=v===x[1];
+      if(good){ok++;tk[i]=1;S.coins+=1;S.xp=(S.xp||0)+1}else bad.push(x.concat([v]));
+      [].forEach.call(ob.children,function(b){b.disabled=true;var w=b.getAttribute("data-v");if(w===x[1]){b.classList.add("ok");b.textContent="✓ "+w}else if(w===v){b.classList.add("wuno");b.textContent="✗ "+w}});
+      slot.textContent=x[1];slot.classList.add("on");dots.children[i].className=good?"ok":"no";
+      fb.appendChild(document.createTextNode(good?"✓ Right! ":"✗ Not quite: "));fb.appendChild(document.createTextNode(x[0]+" → "));fb.appendChild(h("span",{class:"wuf"},x[1]));
+      var last=i===N-1,nx=h("button",{type:"button",class:"btn",onclick:function(){if(last){end(false);return}i++;show()}},last?"Start the lesson →":"Next →");row.appendChild(nx);
+      if(!last&&n>=4&&ok/n>=.5)row.appendChild(h("button",{type:"button",class:"btn ghost wuskip",onclick:function(){end(true)}},"I know these → Start the lesson"));
+      try{bar()}catch(e){}try{nx.focus({preventScroll:true})}catch(e){}}},v))});
+    box.appendChild(ob);box.appendChild(fb);box.appendChild(row)}
+  show();window.scrollTo(0,0)}
+(function(){var lw=lesson;lesson=function(m,again){if(!wuOn(m,again))return lw.apply(this,arguments);var self=this,args=arguments,want=window.LSWANT;
+  wuRun(m,function(){window.LSWANT=want;lw.apply(self,args)})}})();
 </script>
 </body>
 </html>
