@@ -25246,8 +25246,7 @@ function lmFavs(){return Object.keys((S.fav||{}).x||{}).map(exFind).filter(Boole
 /* ---- Library ---- */
 function lmLibrary(){var a=app();cur={k:"library"};document.body.setAttribute("data-page","library");
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"📚 Library"),h("h1",null,"Your expressions"),h("p",{class:"hint"},"Expressions from the modules you have reached. Tap ♡ to save one.")));
-  a.appendChild(h("div",{class:"lm-lbtop"},h("button",{type:"button",class:"lm-sc",onclick:function(){go("words")}},h("span",{"aria-hidden":"true"},"🖼️"),h("b",null,"Word lab")),
-    h("button",{type:"button",class:"lm-sc",onclick:function(){go("arcade/fav")}},h("span",{"aria-hidden":"true"},"🎮"),h("b",null,"Play with my expressions"))));
+  a.appendChild(h("div",{class:"lm-lbtop"},h("button",{type:"button",class:"lm-sc",onclick:function(){go("words")}},h("span",{"aria-hidden":"true"},"🖼️"),h("b",null,"Word lab")))/* LUISA-NAV item 10: one "✨ My expressions" button (the new game, added by LUISA-MISSION) */);
   var q=h("input",{class:"inp lm-q",type:"search",placeholder:"Search an expression","aria-label":"Search an expression"}),f="all",chips=h("div",{class:"lm-chips",role:"group","aria-label":"Filter"}),box=h("div",{class:"lm-drw"});
   [["all","All"],["c","Everyday phrases"],["i","Idioms"],["p","Phrasal verbs"]].forEach(function(x){chips.appendChild(h("button",{type:"button",class:"lm-chip"+(x[0]===f?" on":""),"aria-pressed":x[0]===f?"true":"false",onclick:function(ev){f=x[0];[].forEach.call(chips.children,function(c){c.classList.remove("on");c.setAttribute("aria-pressed","false")});ev.currentTarget.classList.add("on");ev.currentTarget.setAttribute("aria-pressed","true");draw()}},x[1]))});
   a.appendChild(q);a.appendChild(chips);a.appendChild(box);
@@ -25280,7 +25279,7 @@ function lmPort(){var a=app();cur={k:"port"};document.body.setAttribute("data-pa
   VIL_B.forEach(function(b){if(D[b.k])b.d=D[b.k]})})();
 (function(){var va=vilActs;vilActs=function(b){if(!lmOn())return va.apply(this,arguments);var lv=window.LM_VLV||lmCurLv(),ms=lmMods(lv),done=ms.length>0&&ms.every(obDone);
   if(b.k==="gym")return [["⚡ Quick wins",function(){go("qw")}],["📓 My mistakes",function(){go("mistakes")}]];
-  if(b.k==="arcade")return [["🕹️ Play",function(){go("arcade")}],["❤️ My expressions",function(){go("arcade/fav")}]];
+  if(b.k==="arcade")return [["🕹️ Play",function(){go("arcade")}],["✨ My expressions",function(){go("myex")}]];
   if(b.k==="library")return [["📚 Expressions",function(){go("library")}],["🖼️ Word lab",function(){go("words")}]];
   if(b.k==="port")return [["⚓ Extra lessons",function(){go("port")}]];
   if(b.k==="shop")return [["🎉 Fun lessons",function(){go("avatars/fun")}],["🛍️ Avatars",function(){go("avatars")}]];
@@ -27145,7 +27144,7 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
   ".lv-pill{margin-left:auto;font-weight:900;padding:1px 10px;border-radius:999px;background:#ffd166;color:#3b2a00}.lv-tx{font-style:italic}.lv-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lv-sel{width:auto}.lv-note{flex:1 1 220px}.lv-done{font-weight:800}"+
   ".mya-wide{max-width:900px}.card.lvadm{background:#fff!important;color:#17213b!important;border-color:#9db4e8!important}.lvadm .hint,.lvadm .lv-h small{color:#4a5578!important}.lvadm .lv-row{border-color:#cfd8ee;background:#f7f9ff}.lvadm .lv-row.wait{border-color:#e0a800}"+".lvadm .inp{background:#fff!important;color:#17213b!important;border-color:#b8c4e0!important}.lvadm .btn.ghost{background:#fff!important;color:#17213b!important;border-color:#17213b!important}.lvadm summary{cursor:pointer}";
   try{var st=document.createElement("style");st.id="miscss";st.textContent=css;document.head.appendChild(st)}catch(e){}
-  if(typeof SPAGES!=="undefined")SPAGES.forEach(function(x,i){if(x[0]==="review")SPAGES[i]=["myex","✨","My expressions game","minhas expressões jogo revisar revisão expressions review"]});
+  if(typeof SPAGES!=="undefined")SPAGES.forEach(function(x,i){if(x[0]==="review")SPAGES[i]=["myex","✨","My expressions","minhas expressões jogo revisar revisão expressions review"]});
   /* hooks: lesson part / activity · game round */
   var bd=lsBlkDone;lsBlkDone=function(){var r=bd.apply(this,arguments);try{misTick("l")}catch(e){}return r};
   var fz=finish;finish=function(m,k){var r=fz.apply(this,arguments);try{if(!(typeof GAMES!=="undefined"&&GAMES[k]))misTick("l")}catch(e){}return r};
@@ -27163,7 +27162,7 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
   var hm=home;home=function(){var r=hm.apply(this,arguments);try{if(misOn())[].forEach.call(document.querySelectorAll("#app .card.act.notch"),function(c){if(/review/i.test(c.textContent)&&c.querySelector(".label")&&c.querySelector(".label").textContent.indexOf("🔁")===0)c.remove()})}catch(e){}return r};
   /* Library: ✨ My expressions game */
   if(typeof lmLibrary==="function"){var lb=lmLibrary;lmLibrary=function(){var r=lb.apply(this,arguments);try{if(misOn()){var top=document.querySelector("#app .lm-lbtop");if(top&&!top.querySelector(".mi-lb")){
-      var b=h("button",{type:"button",class:"lm-sc mi-lb",onclick:function(){go("myex")}},h("span",{"aria-hidden":"true"},"✨"),h("b",null,"My expressions game"));top.insertBefore(b,top.firstChild)}}}catch(e){console.error(e)}return r}}
+      var b=h("button",{type:"button",class:"lm-sc mi-lb",onclick:function(){go("myex")}},h("span",{"aria-hidden":"true"},"✨"),h("b",null,"My expressions"));top.insertBefore(b,top.firstChild)}}}catch(e){console.error(e)}return r}}
   /* My account replaces the old "Your account" card */
   var ap=acctPage;acctPage=function(mode){if((mode==="me"||(!mode&&typeof SBU!=="undefined"&&SBU))&&typeof SBU!=="undefined"&&SBU&&S.name&&!window.NINTH&&!window.ONLY_GAMES&&!GHOST)return myAcct();return ap.apply(this,arguments)};
   /* teacher: Level requests on the Students page */
