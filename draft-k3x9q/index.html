@@ -27496,6 +27496,14 @@ function lsPtApply(){if(!document.body.classList.contains("lsn-on")||!LS)return;
   var sh=lsShow;lsShow=function(){try{if(LS&&!LS.alone)S.gsPt=lsPtOn()}catch(e){}var r=sh.apply(this,arguments);lsPtApply();return r};
   try{var tm=0;new MutationObserver(function(){if(LSPT_BUSY||!document.body.classList.contains("lsn-on"))return;clearTimeout(tm);tm=setTimeout(lsPtApply,30)}).observe(document.getElementById("app"),{childList:true,subtree:true})}catch(e){}
 })();
+/* ---------- LUISA-NAV item 13: the Explorer pass is paused (PASS_ON=false): no offer, no shop card, no "Unlock everything" button.
+   A pass already bought keeps working until it ends (passOn() is unchanged). Set PASS_ON=true to bring it back. ---------- */
+var PASS_ON=false;
+(function(){var pc=passCan;passCan=function(){return PASS_ON&&pc.apply(this,arguments)}})();
+/* ---------- LUISA-NAV item 14: on the phone the "🐞 Report" side tab becomes a small round 🐞 in the bottom-left corner (lesson Back/Next and the game
+   Pause button are on the right or in the page flow; the tab is already hidden in lessons and games). Laptop keeps the side tab. ---------- */
+(function(){try{var st=document.createElement("style");st.textContent="@media (max-width:600px){.repfab{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;left:10px!important;right:auto!important;transform:none!important;width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%!important;border:2px solid var(--line)!important;font-size:0!important;display:grid;place-items:center;opacity:.85;box-shadow:0 4px 14px rgba(0,0,0,.3)}"+
+  ".repfab::before{content:'🐞';font-size:19px;line-height:1}body[data-page=\"game\"] .repfab,body.lsn-on .repfab,body[data-page=\"village\"] .repfab,body[data-page=\"act\"] .repfab{display:none!important}}";document.head.appendChild(st)}catch(e){}})();
 /* NAV-END */
 
 </script>
