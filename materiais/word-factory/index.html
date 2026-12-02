@@ -102,6 +102,11 @@ h1{color:var(--yel);font-size:clamp(30px,6vw,46px);text-shadow:0 0 14px rgba(255
 .ajuda b{color:#fff}
 @media (max-width:560px){.bk{font-size:15px;line-height:1.1;padding:12px 2px 10px;hyphens:none}.bk small{display:none}.word{font-size:27px;padding:10px 14px;max-width:94%}.word small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* B7: root + suffix → word */
+.sfx{white-space:normal}.sfx-r,.sfx-pre{font-weight:700}.sfx-d{color:#ff8a80;text-decoration-thickness:2px}.sfx-s{color:#9d93ff;font-weight:800}
+.sfx-w{font-weight:800}.sfx-a{background:#f2c14e;color:#12152e;border-radius:4px;padding:0 2px}.sfx-w .sfx-pre{background:#9d93ff;color:#12152e;border-radius:4px;padding:0 2px;font-weight:800}
+.sfx-n{font-size:.8em;color:#ff8a80;font-weight:700}
 </style>
 </head>
 <body>
@@ -285,6 +290,26 @@ var app=document.getElementById("app"),G=null,raf=null,keyh=null,speed=1;
 var SPEEDS=[["🐢 Slow",11000],["🚲 Normal",8000],["🚀 Fast",5500]];
 function fmtT(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function bestT(l){try{return +localStorage.getItem("wf-best-"+PHASE+"-"+l)||0}catch(e){return 0}}
+/* B7 (02/12, Luisa): show how root + suffix becomes the word, with the spelling change marked:
+   imagin<s>e</s> + -ation → imagin[ation] · happ<s>y</s> + -ness → happ[iness] (y → i) · dis + courte<s>sy</s> + -ous */
+function sfxEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function sfxParts(root,word){var r=String(root).toLowerCase().trim(),w=String(word).toLowerCase().trim(),k=r.length,pos=-1;
+  for(;k>=2;k--){pos=w.indexOf(r.slice(0,k));if(pos>=0)break}
+  if(pos<0)return null;
+  return {pre:w.slice(0,pos),kept:w.slice(pos,pos+k),drop:r.slice(k),add:w.slice(pos+k)}}
+function sfxNote(p,suf){var s=String(suf||"").replace(/^[-–]/,"").toLowerCase(),last=p.kept.slice(-1);
+  if(p.drop==="y"&&p.add.charAt(0)==="i"&&s.charAt(0)!=="i")return "y → i";
+  if(p.drop==="e")return "the e drops";
+  if(p.drop)return "“"+p.drop+"” drops";
+  if(p.add.length>1&&p.add.charAt(0)===last&&s.charAt(0)!==last)return "double "+last;
+  return ""}
+function sfxHTML(root,suf,word){var p=sfxParts(root,word);if(!p)return sfxEsc(String(root).toLowerCase())+" + "+sfxEsc(suf)+" → <b class=\"sfx-w\">"+sfxEsc(word)+"</b>";
+  var n=sfxNote(p,suf);
+  return "<span class=\"sfx\">"+(p.pre?"<span class=\"sfx-pre\">"+sfxEsc(p.pre)+"-</span> + ":"")+
+    "<span class=\"sfx-r\">"+sfxEsc(p.kept)+(p.drop?"<s class=\"sfx-d\">"+sfxEsc(p.drop)+"</s>":"")+"</span> + <span class=\"sfx-s\">"+sfxEsc(suf)+"</span> → "+
+    "<b class=\"sfx-w\">"+(p.pre?"<span class=\"sfx-pre\">"+sfxEsc(p.pre)+"</span>":"")+sfxEsc(p.kept)+"<mark class=\"sfx-a\">"+sfxEsc(p.add)+"</mark></b>"+
+    (n?" <small class=\"sfx-n\">("+sfxEsc(n)+")</small>":"")+"</span>"}
+function sfxText(root,suf,word){var p=sfxParts(root,word);return (p&&p.pre?p.pre+"- + ":"")+String(root).toLowerCase()+" + "+suf+" → "+word}
 function row(v){return V.filter(function(x){return x[1]===v})[0]}
 
 /* ---- pausa, reinício e contagem (mesmo padrão dos outros jogos) ---- */
@@ -414,9 +439,9 @@ function play(){
     var chosen=B[i][0],r=row(c.w),right=r[0],good=chosen===right,b=bk[i];
     b.classList.remove("hit","bad");void b.offsetWidth;b.classList.add(good?"hit":"bad");
     var forma=(r[3].match(/<b>(.*?)<\/b>/)||[0,right])[1];
-    var rotulo=PHASE===1?r[1]+" is "+(/^[aeiou]/.test(right)?"an ":"a ")+right:r[1]+" → "+forma;
-    if(good){G.ok++;if(G.good.indexOf(c.w)<0)G.good.push(c.w);toast("✓ "+rotulo,PHASE===1?r[3].replace(/<[^>]+>/g,""):r[4],"ok");say.innerHTML="<b>"+rotulo+"</b> — "+r[3]}
-    else{G.lives--;G.miss.push({bad:r[1]+" "+(chosen==="—"?"+ nothing":chosen),right:rotulo});toast("✗ "+rotulo,PHASE===1?r[3].replace(/<[^>]+>/g,""):r[4],"no");say.innerHTML="<b>"+rotulo+"</b> — "+r[3]}
+    var sfx=PHASE!==1&&right!=="—";var rotulo=PHASE===1?r[1]+" is "+(/^[aeiou]/.test(right)?"an ":"a ")+right:sfx?sfxText(r[1],right,forma):r[1]+" → "+forma,sayL=sfx?sfxHTML(r[1],right,forma)+(r[4]?" — "+r[4]:""):"<b>"+rotulo+"</b> — "+r[3];
+    if(good){G.ok++;if(G.good.indexOf(c.w)<0)G.good.push(c.w);toast("✓ "+rotulo,PHASE===1?r[3].replace(/<[^>]+>/g,""):r[4],"ok");say.innerHTML=sayL}
+    else{G.lives--;G.miss.push({bad:r[1]+" "+(chosen==="—"?"+ nothing":chosen),right:rotulo});toast("✗ "+rotulo,PHASE===1?r[3].replace(/<[^>]+>/g,""):r[4],"no");say.innerHTML=(sfx?"✗ Not "+chosen+". ":"")+sayL}
     drawHud();G.last=performance.now();
     if(G.lives<=0)end(false);
   }

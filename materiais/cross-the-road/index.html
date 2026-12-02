@@ -81,6 +81,12 @@ canvas{display:block;width:100%;height:auto;border-radius:18px;background:#12152
 .miss div b{color:#ff9aa4}
 footer{margin:26px auto 0;max-width:620px;text-align:center;font-size:13.5px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* B7: root + suffix → word */
+.sfx{white-space:normal}.sfx-r,.sfx-pre{font-weight:700}.sfx-d{color:#ff8a80;text-decoration-thickness:2px}.sfx-s{color:#9d93ff;font-weight:800}
+.sfx-w{font-weight:800}.sfx-a{background:#f2c14e;color:#12152e;border-radius:4px;padding:0 2px}.sfx-w .sfx-pre{background:#9d93ff;color:#12152e;border-radius:4px;padding:0 2px;font-weight:800}
+.sfx-n{font-size:.8em;color:#ff8a80;font-weight:700}
+.say .sfx{display:inline-block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -240,6 +246,26 @@ function parse(str){
 function itens(){return SETS[setKey].itens.map(parse)}
 function isInv(){return topic==="inv"}
 /* frase completa (com a resposta em destaque) */
+/* B7 (02/12, Luisa): show how root + suffix becomes the word, with the spelling change marked:
+   imagin<s>e</s> + -ation → imagin[ation] · happ<s>y</s> + -ness → happ[iness] (y → i) · dis + courte<s>sy</s> + -ous */
+function sfxEsc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function sfxParts(root,word){var r=String(root).toLowerCase().trim(),w=String(word).toLowerCase().trim(),k=r.length,pos=-1;
+  for(;k>=2;k--){pos=w.indexOf(r.slice(0,k));if(pos>=0)break}
+  if(pos<0)return null;
+  return {pre:w.slice(0,pos),kept:w.slice(pos,pos+k),drop:r.slice(k),add:w.slice(pos+k)}}
+function sfxNote(p,suf){var s=String(suf||"").replace(/^[-–]/,"").toLowerCase(),last=p.kept.slice(-1);
+  if(p.drop==="y"&&p.add.charAt(0)==="i"&&s.charAt(0)!=="i")return "y → i";
+  if(p.drop==="e")return "the e drops";
+  if(p.drop)return "“"+p.drop+"” drops";
+  if(p.add.length>1&&p.add.charAt(0)===last&&s.charAt(0)!==last)return "double "+last;
+  return ""}
+function sfxHTML(root,suf,word){var p=sfxParts(root,word);if(!p)return sfxEsc(String(root).toLowerCase())+" + "+sfxEsc(suf)+" → <b class=\"sfx-w\">"+sfxEsc(word)+"</b>";
+  var n=sfxNote(p,suf);
+  return "<span class=\"sfx\">"+(p.pre?"<span class=\"sfx-pre\">"+sfxEsc(p.pre)+"-</span> + ":"")+
+    "<span class=\"sfx-r\">"+sfxEsc(p.kept)+(p.drop?"<s class=\"sfx-d\">"+sfxEsc(p.drop)+"</s>":"")+"</span> + <span class=\"sfx-s\">"+sfxEsc(suf)+"</span> → "+
+    "<b class=\"sfx-w\">"+(p.pre?"<span class=\"sfx-pre\">"+sfxEsc(p.pre)+"</span>":"")+sfxEsc(p.kept)+"<mark class=\"sfx-a\">"+sfxEsc(p.add)+"</mark></b>"+
+    (n?" <small class=\"sfx-n\">("+sfxEsc(n)+")</small>":"")+"</span>"}
+function sfxText(root,suf,word){var p=sfxParts(root,word);return (p&&p.pre?p.pre+"- + ":"")+String(root).toLowerCase()+" + "+suf+" → "+word}
 function cheia(q,tag){
   var w=isInv()?q.certa:q.palavra;
   var f=q.frase.replace("___","<"+tag+">"+w+"</"+tag+">");
@@ -376,18 +402,18 @@ function play(){
     moving=true;
     if(certo){
       G.ok++;
-      say.innerHTML="✓ "+(isInv()?"":"<em>"+G.q.palavra+"</em> — ")+cheia(G.q,"em");
+      say.innerHTML=isInv()?"✓ "+cheia(G.q,"em"):"✓ "+sfxHTML(G.q.raiz,G.q.certa,G.q.palavra)+"<br>"+cheia(G.q,"em");
     }else{
       G.lives--;
       G.miss.push(G.q);
-      say.innerHTML="✗ <b>"+escolha+"</b> — it is <em>"+(isInv()?G.q.certa:G.q.palavra)+"</em>";
+      say.innerHTML=isInv()?"✗ <b>"+escolha+"</b> — it is <em>"+G.q.certa+"</em>":"✗ Not <b>"+escolha+"</b>. "+sfxHTML(G.q.raiz,G.q.certa,G.q.palavra);
     }
     G.i++; drawHud();
     setTimeout(function(){
       moving=false;
       if(G.lives<=0){fim(false);return}
       round();
-    },isInv()?1500:1100);
+    },isInv()?1500:2300);
   }
 
   function bateu(){
@@ -503,7 +529,7 @@ function play(){
         G.miss.forEach(function(q){
           mi.appendChild(h("div",{html:isInv()
             ? cheia(q,"b")+"<br><i style='opacity:.7;font-size:14.5px'>"+q.raiz+"</i>"
-            : "<b>"+q.raiz+" "+q.certa+" → "+q.palavra+"</b><br>"+cheia(q,"b")}));
+            : sfxHTML(q.raiz,q.certa,q.palavra)+"<br>"+cheia(q,"b")}));
         });
         c.appendChild(h("span",{class:"label"},"Look at these again"));
         c.appendChild(mi);
