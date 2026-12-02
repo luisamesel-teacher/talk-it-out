@@ -27472,6 +27472,30 @@ function dpStartLabel(){var nx=dpFirst(),G=dpGet();if(!nx)return "";var st=false
 })();
 /* Day 1 · 30 min: the button at the end of the conversation leads to the grammar */
 (function(){if(!navOn())return;var f=lsFoot;lsFoot=function(){var el=f.apply(this,arguments);try{if(typeof d1Act==="function"&&d1Act()&&D1L.G&&!D1L.inG&&LS.i===D1L.E){var bt=el.querySelector(".lsn-foot > .btn:not(.ghost)");if(bt)bt.textContent="📐 Grammar →"}}catch(e){}return el}})();
+/* ---------- LUISA-NAV item 12 (+ 27): ONE "🇧🇷 Português" button, always in the lesson's top bar, shows / hides every translation on the screen
+   (situation, conversation bubbles, questions, feedback, tips). The choice is remembered (S.lsPt; default: on for A1, off from A2).
+   The grammar decks follow the same choice (S.gsPt); their "PT × EN · Por que o brasileiro erra isso" panel stays inside the slides. PT × EN text is left-aligned. ---------- */
+function lsPtOn(){if(S.lsPt!=null)return !!S.lsPt;try{return (LS.m.base||LS.m).lv==="A1"}catch(e){return false}}
+var LSPT_BUSY=false;
+function lsPtApply(){if(!document.body.classList.contains("lsn-on")||!LS)return;var a=document.getElementById("app");if(!a)return;LSPT_BUSY=true;var on=lsPtOn();
+  try{/* the old single toggles go: this button does it all */
+    [].forEach.call(a.querySelectorAll('.lsn-body button[aria-label="Ver em português"], .lsn-body .uxtool, .lsn-body .supbtn'),function(b){if(b.classList.contains("play"))return;if(b.classList.contains("uxtool")&&!/Tradução|Translation|English only/.test(b.textContent))return;if(!b.hidden)b.hidden=true});
+    [].forEach.call(a.querySelectorAll(".lsn-body button.link"),function(b){if(/^(🇧🇷 Ver em português|🇬🇧 Back to English)$/.test(b.textContent.trim())&&!b.closest(".gswrap")&&!b.hidden)b.hidden=true});
+    [].forEach.call(a.querySelectorAll(".lsn-body .lsn-pt, .lsn-body .uxpt, .lsn-body .suppt, .lsn-body .lsn-sitpt"),function(p){if(p.closest(".gswrap"))return;if(p.hidden===on)p.hidden=!on;var bb=p.closest(".uxbb");if(bb){bb.classList.toggle("open",on);if(bb.hasAttribute("aria-expanded"))bb.setAttribute("aria-expanded",on?"true":"false")}});
+    /* a hidden explanation block toggled by the old link (situation) */
+    [].forEach.call(a.querySelectorAll(".lsn-body [lang=pt]"),function(p){if(p.closest(".gswrap")||p.closest("button"))return;if(/lsn-pt|uxpt|suppt/.test(p.className))return;if(p.hidden===on)p.hidden=!on});
+    var gb=a.querySelector(".gswrap .gsptbtn");if(gb&&!!S.gsPt!==on)gb.click();
+    var t=a.querySelector(".lsn-ptb");if(t){t.setAttribute("aria-pressed",on?"true":"false");t.classList.toggle("on",on)}}catch(e){console.error(e)}
+  LSPT_BUSY=false}
+(function(){if(!navOn())return;
+  try{var st=document.createElement("style");st.textContent=".lsn-ptb{min-height:36px;padding:4px 10px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--label);cursor:pointer;white-space:nowrap}"+
+    ".lsn-ptb.on{background:#3ccf9f;border-color:#3ccf9f;color:#06261b}.lsn-on .gsptbtn{display:none!important}.gsmore,.gsmore *{text-align:left!important}";document.head.appendChild(st)}catch(e){}
+  var tp=lsTop;lsTop=function(){var el=tp.apply(this,arguments);try{if(LS&&!LS.alone&&!el.querySelector(".lsn-ptb")){var on=lsPtOn(),b=h("button",{type:"button",class:"lsn-ptb"+(on?" on":""),"aria-pressed":on?"true":"false",title:"Show / hide Portuguese","aria-label":"Português: show or hide the translations"},"🇧🇷 Português");
+      b.addEventListener("click",function(){S.lsPt=!lsPtOn();S.gsPt=S.lsPt;save();lsPtApply()});var cn=el.querySelector(".lsn-coins");if(cn)cn.parentNode.insertBefore(b,cn);else el.appendChild(b)}}catch(e){console.error(e)}return el};
+  /* every lesson screen (and what it adds later: feedback, more lines) follows the choice */
+  var sh=lsShow;lsShow=function(){try{if(LS&&!LS.alone)S.gsPt=lsPtOn()}catch(e){}var r=sh.apply(this,arguments);lsPtApply();return r};
+  try{var tm=0;new MutationObserver(function(){if(LSPT_BUSY||!document.body.classList.contains("lsn-on"))return;clearTimeout(tm);tm=setTimeout(lsPtApply,30)}).observe(document.getElementById("app"),{childList:true,subtree:true})}catch(e){}
+})();
 /* NAV-END */
 
 </script>
