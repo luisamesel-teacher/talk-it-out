@@ -30191,6 +30191,306 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     Object.keys(A).forEach(function(k){if(!D[k])D[k]=A[k]})}return D}}
 })();
 /* /LUISA-B16 */
+/* LUISA-B19 */
+/* ---------- LUISA-B19 (02/12, Luisa tested B1 · b1-1 Lesson 1 live): 1) expressions: the English phrase itself in yellow (#FAC775, bold) in the lesson's
+   expressions screen, the ✨ mission row and the My expressions round. 2) lesson flow: a part that is not the first starts with a small heading
+   ("Part 2 · Read more"); the end of a part (15-min lesson) shows "✅ Part done" with "Continue the lesson →" and "🎯 Back to today's mission" instead of
+   jumping Home. A FINISHED lesson (✓) opened from Your path / Review ↺ opens in REVIEW mode from the situation: free Next / ← Back (old answers shown),
+   a compact "↺ Restart" on the first screen (clears the answers on screen only); the lesson keeps its ✓, nothing is saved, no coins / XP again.
+   3) games follow the student's lesson: inside a lesson, from the mission and from the hub tiles the lesson-filter games use the current lesson
+   (b1-1 L1 → present perfect + for / since); top-ups from the module bank and the lesson's Sentence builder leave out items of ANOTHER lesson's
+   grammar (keyword heuristics B19T: "used to" belongs to b1-1 L3). 4) game icons: one helper (b19Icon) with a fallback for every game key.
+   5) My expressions: "◀ Previous" next to Next, and plausible distractors (same / nearby level, same kind, shared words, similar length). ---------- */
+(function(){if(window.NINTH)return;
+  try{var st=document.createElement("style");st.id="b19css";st.textContent=
+    ".lsn-exph b,.b19-ex{color:#FAC775!important;font-weight:800!important}"+
+    ".b19-ex{display:inline;padding:0 5px;border-radius:6px;background:#14173a;box-decoration-break:clone;-webkit-box-decoration-break:clone}"+
+    "html[data-theme=light] .lsn-exph b,html[data-theme=light] .mx-q.ex{color:#3a2600!important;background:#FAC775;padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}"+
+    ".mx-q.ex{color:#FAC775!important;font-weight:800}.mx-o .b19-exo{color:#FAC775;font-weight:800}.mx-o.ok .b19-exo,.mx-o.bad .b19-exo{color:inherit}"+
+    "html[data-theme=light] .mx-o .b19-exo{color:#7a4f00}"+
+    ".mx-nx{display:flex;justify-content:space-between;align-items:center;gap:8px}.mx-nx .b19-prev{min-height:44px}.mx-nx .b19-prev:only-child{margin-right:auto}"+
+    ".b19-part{display:inline-flex;align-self:flex-start;margin:0 0 8px;padding:4px 12px;border-radius:999px;border:2px solid #FAC775;color:#FAC775;font:800 14px/1.2 var(--label,inherit);letter-spacing:.02em}"+
+    "html[data-theme=light] .b19-part{color:#7a4f00;border-color:#d9a441}"+
+    ".b19-rv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:6px 10px;border-radius:12px;border:2px dashed rgba(223,227,255,.45);font-weight:700;font-size:14px}"+
+    ".b19-rv .btn{min-height:40px;margin:0;padding:4px 14px;font-size:14.5px}html[data-theme=light] .b19-rv{border-color:#9d97d6}"+
+    ".b19-pd .lsn-end{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.b19-pd .b19-nx{margin:2px 0 0;font-weight:800}";
+    document.head.appendChild(st)}catch(e){}
+
+  /* ---- 4 · icons ---- */
+  var GFB={tennis:"🎾",duel:"👾",zap:"⚡",race:"🏎️",penalty:"⚽",sort:"🧺",pool:"🎱",hoops:"🏀",tubes:"🧪",genius:"🔴",commas:"🔍",movie:"🎬",doll:"👗",darts:"🎯",cross:"🚦",bridgecar:"🌉",lift:"⬆️",kwt:"🔁",inv:"🔄",mock:"📝",vmem:"🃏",lab:"🖼️",story:"📖",myex:"✨"};
+  try{if(typeof GICONS!=="undefined"){GICONS.lift="⬆️";GICONS.kwt="🔁";Object.keys(GFB).forEach(function(k){if(!GICONS[k])GICONS[k]=GFB[k]});
+    if(typeof GAMES!=="undefined")Object.keys(GAMES).forEach(function(k){if(!GICONS[k])GICONS[k]="🎮"})}}catch(e){}
+  window.b19Icon=function(k){try{return (typeof GICONS!=="undefined"&&GICONS[k])||GFB[k]||"🎮"}catch(e){return "🎮"}};
+
+  /* ---- 3 · grammar topics (keyword heuristics) ---- */
+  var PP="(\\w+ed|been|gone|seen|done|known|had|met|taken|made|eaten|written|lost|found|got|bought|left|heard|become|grown|told|said|spoken|read|won|forgotten|begun|drunk|swum|run|come|sent|spent|thought|felt|kept|given|broken|chosen|driven|flown|forgiven)";
+  var T=[
+    ["usedto",/used to|past habits/i,/\b(used to|use to)\b/i],
+    ["ppc",/present perfect continuous|have you been…|been doing/i,/(\b(have|has|haven't|hasn't)|'ve|'s)\s+(not\s+)?(\w+\s+)?been\s+\w+ing\b/i],
+    ["pastpc",/past perfect continuous/i,/\b(had|'d)\s+(\w+\s+)?been\s+\w+ing\b/i],
+    ["pp",/present perfect(?! continuous)|for \/ since|just, already, yet|It's years since/i,new RegExp("\\b(have|has|'ve|haven't|hasn't)\\s+(just |already |never |ever |not |recently |always |finally )?"+PP+"\\b(?!\\s+\\w+ing\\b)","i")],
+    ["pastp",/past perfect(?! continuous)/i,new RegExp("\\b(had|hadn't)\\s+(already |just |never |not |only )?"+PP+"\\b(?!\\s+\\w+ing\\b)","i")],
+    ["third",/third conditional/i,/\bif\b[^.?!]*\b(had|hadn't|'d)\b[^.?!]*\b(would|could|might|'d)(n't)?( not)? have\b|\b(would|could|might|'d)(n't)?( not)? have\b[^.?!]*\bif\b[^.?!]*\b(had|hadn't|'d)\b|\bhad (i|we|you|she|he|they) (known|been|had|gone|left|seen)\b/i],
+    ["mpast",/should have|must have|could have|might have/i,/\b(should|shouldn't|must|can't|couldn't|could|might|may)\s+(not\s+)?have\s+(been|\w+ed|\w+en|\w+wn|done|gone|left|seen|said|told|bought|lost|made|known|taken|had|got|run|come|met|sent|spent|thought|felt|kept|forgotten)\b/i],
+    ["wish",/I wish|if only|I'd rather/i,/\b(wish|wishes|if only|would rather|'d rather)\b/i],
+    ["inv",/inversion/i,/^(never|rarely|seldom|not only|hardly|scarcely|no sooner|little did|under no|at no|only (then|when|after|by|later))\b|^had (i|we|you|she|he|they)\b/i],
+    ["cleft",/cleft/i,/^it (was|is|'s)\b[^.?!]+\b(who|that)\b|^what (i|we|you|he|she|they) (really )?(need|want|like|love|hate|did|do|mean|said)\b/i],
+    ["fut2",/future continuous|future perfect|will be doing|will have done/i,/\b(will|'ll|won't)\s+(be\s+\w+ing|have\s+(been|\w+ed|done|finished|gone|\w+en))\b/i],
+    ["rep",/reported speech|reporting verbs|reported questions|Reporting advice/i,/\b(said|told \w+|asked( \w+)?|explained|warned( \w+)?|advised( \w+)?)\s+(that|if|whether|to|not to|why|what|where|when|how)\b|\b(said|told (me|him|her|us|them|\w+))\s+(that\s+)?(he|she|they|i|we|you|it)\b/i],
+    ["indq",/indirect questions|indirect requests|Could you tell me|Do you know if/i,/\b(could you tell me|can you tell me|do you know (if|whether|where|what|when|why|how)|i wonder (if|whether)|could you let me know|would you mind telling me)\b/i],
+    ["hadto",/had to|didn't have to/i,/\b(had to|didn't have to)\b/i],
+    ["cond1",/first conditional|If \+ present, will|If we…, we'll/i,/\bif\b[^.?!|]*\b(will|'ll|won't)\b|\b(will|'ll|won't)\b[^.?!|]*\bif\b/i],
+    ["cond2",/second conditional/i,/\bif\b[^.?!|]*\b(would|'d|could|might)\b(?!\s+have)/i],
+    ["timew",/zero conditional|as soon as|in case/i,/\b(as soon as|until|in case|unless)\b/i],
+    ["tags",/question tags|tricky tags/i,/,\s*(is|isn't|are|aren't|do|don't|does|doesn't|did|didn't|was|wasn't|were|weren't|will|won't|can|can't|have|haven't|has|hasn't|should|shouldn't|would|wouldn't|shall)\s+(i|you|he|she|it|we|they|there)\s*\?/i],
+    ["pastc",/past continuous/i,/\b(was|were|wasn't|weren't)\s+(not\s+)?(?!(boring|interesting|exciting|disappointing|amazing|tiring|relaxing|annoying|surprising|confusing|embarrassing|shocking|frightening|worrying|amusing|charming|thing|something|anything|nothing|everything|morning|evening|building|ceiling|king|ring|spring|wedding|meeting|feeling|clothing|during)\b)\w+ing\b/i],
+    ["goingto",/going to|Plan, decision or arrangement/i,/\bgoing to\b|\bgonna\b/i],
+    ["presc",/am \/ is \/ are \+ -ing|Right now|Are you…-ing|Every day or right now/i,/\b(am|is|are|isn't|aren't)\s+(i|you|he|she|it|we|they)\s+\w+ing\b|\b(am|is|are|'m|'re|isn't|aren't)\s+(not\s+)?(?!(boring|interesting|exciting|disappointing|amazing|tiring|relaxing|annoying|surprising|confusing|embarrassing|shocking|frightening|worrying|amusing|charming|thing|something|anything|nothing|everything|morning|evening|building|ceiling|king|ring|spring|wedding|meeting|feeling|clothing|during)\b)\w+ing\b/i],
+    ["there",/There is|there are|Is there…|Are there/i,/\bthere (is|are|isn't|aren't|'s|was|were)\b|\b(is|are) there\b/i],
+    ["deduce",/must be, can't be|Guessing about now/i,/\b(must|can't|might|may|could)\s+be\b/i],
+    ["passive",/passive|More passives|get \+ participle|have something done|Causative|have \/ get something done/i,/\b(is|are|was|were|be|been|being|get|got|gets)\s+(\w+ly\s+)?(\w+ed|built|made|done|given|taken|written|stolen|sold|seen|known|said|told|found|held|sent|paid|spoken|chosen|broken|driven|eaten|grown|hidden|shown|thrown|won|caught|bought|brought|taught|kept|left|lost|put|cut|hit|fixed)\b|\b(have|has|had|get|got)\s+(my|his|her|their|our|your|the|a|it)\s+(\w+\s+)?(\w+ed|done|cut|made|fixed|stolen|taken)\b/i],
+    ["nondef",/Non-defining|Whose,/i,/,\s*(who|which|whose|where)\b|\bwhose\b/i],
+    /* weak topics: only used to keep items of THIS lesson (never to drop items) */
+    ["be",/Verb to be|Yes \/ no questions and short answers/i,/\b(am|is|are|isn't|aren't|'m|'re)\b/i,1],
+    ["ps",/Present simple|the -s and does|He \/ she \+ -s|do \/ does|present simple|Routines/i,/\b(do|does|don't|doesn't)\b|\b(he|she|it)\s+\w+s\b/i,1],
+    ["past",/Past simple|Telling the story|Telling what happened|story of the match/i,/\b(did|didn't|was|were|\w+ed|went|saw|had|got|took|made|came|left|bought|ate|met|said|told|found|lost|gave|began|wrote|stole|ran|won|broke|fell|scored)\b/i,1],
+    ["will",/\bWill:|Predictions: will|will, might|Plan, decision or arrangement/i,/\b(will|won't|'ll)\b/i,1],
+    ["cmp",/Comparatives|comparing|Comparing|as … as|More, less|faster, more slowly/i,/\b\w+er than\b|\b(more|less|fewer)\b|\bthe (most|least|\w+est)\b|\bas \w+ as\b/i,1],
+    ["intens",/Very, really, too or absolutely|Very or absolutely/i,/\b(very|really|too|absolutely|extremely)\b/i,1],
+    ["adv",/Adjective or adverb|How we run/i,/\b\w+ly\b|\bwell\b/i,1],
+    ["oblig",/Should, have to, must|Mustn't or don't have to|have to, don't have to|Rules: can|Tournament rules|House rules|Instructions: take/i,/\b(must|mustn't|have to|has to|don't have to|doesn't have to|should|shouldn't|can't|can)\b/i,1],
+    ["rel",/Relative|Don't repeat the person|That: drop it/i,/\b(who|which|where|that|whose)\b/i,1],
+    ["likely",/Be likely to|Predictions/i,/\b(likely|might|may|could|will|won't)\b/i,1],
+    ["ingto",/Verb \+ -ing or|\+ to or -ing|-ing after prepositions/i,/\b\w+ing\b|\bto \w+/i,1],
+    ["link",/Linkers|Purpose and contrast|whereas and while|Whereas/i,/\b(although|though|however|despite|in spite of|so that|in order to|because|whereas|while)\b/i,1],
+    ["prep",/Prepositional phrases|Verb \+ preposition|Adjective \+ preposition|Verb, noun and preposition|In, on, at|By, on, in|on, for, from|on, at, What time/i,/\b(on|at|by|in|for|of|to|about|with|from|after)\b/i,1],
+    ["phr",/Phrasal verbs/i,/\b\w+\s+(\w+\s+)?(up|off|on|out|down|over|after|back|away|into)\b/i,1],
+    ["edin",/-ed or -ing/i,/\b\w+(ed|ing)\b/i,1],
+    ["makedo",/Make or do/i,/\b(make|makes|made|making|do|does|did|done|doing)\b/i,1],
+    ["poss",/Possessive|Whose is it|Whose party/i,/\b(my|your|his|her|its|our|their|mine|yours|hers|ours|theirs|whose)\b|\w's\b/i,1],
+    ["count",/Countable|Some and any|Containers and quantities|How much\?|a few, a little/i,/\b(some|any|much|many|a lot of|how much|how many|a few|a little|enough)\b/i,1],
+    ["freq",/Adverbs of frequency/i,/\b(always|usually|often|sometimes|never|rarely|hardly ever)\b/i,1],
+    ["objp",/Object pronouns/i,/\b(me|him|her|us|them)\b/i,1],
+    ["wear",/Wear, put on, try on/i,/\b(wear|wears|wearing|wore|put on|try on|tried on|trying on|puts on)\b/i,1],
+    ["neg1",/One negative only/i,/n't\b|\b(not|never|nothing|nobody|anything|anybody|any)\b/i,1],
+    ["artic",/Articles|Irregular plurals/i,/\b(a|an|the)\b|\b(children|people|men|women|feet|teeth|mice)\b/i,1],
+    ["canv",/\bCan\b|Can I…\?|Can you…\?|Could you…|Polite requests|Ordering politely|I'd like/i,/\b(can|can't|could|would you|i'd like|may i)\b/i,1],
+    ["ppbeen",/Been to, been in or gone to/i,/\b(been|gone) (to|in)\b/i,1]
+  ];
+  window.B19T=T;
+  function itemTxt(x){try{if(x==null)return "";if(typeof x==="string")return x;if(Array.isArray(x))return x.map(itemTxt).join(" | ");if(typeof x==="object"){var o=[];Object.keys(x).forEach(function(k){var v=x[k];if(typeof v==="string")o.push(v);else if(Array.isArray(v))o.push(itemTxt(v))});return o.join(" | ")}}catch(e){}return String(x)}
+  /* the RIGHT sentence of an item: "q ___|right|wrong|wrong" → q with the right answer · "wrong|right" → right · bkItem → .fix */
+  function rightTxt(x){try{if(x&&typeof x==="object"&&!Array.isArray(x))return String(x.fix||((x.q||"")+" "+(x.ans||"")));
+      var a=Array.isArray(x)?x.map(String):String(x).split("|");if(a.length>=3)return a[0].indexOf("___")>=0?a[0].replace(/_{2,}/,a[1]):a[0]+" "+a[1];if(a.length===2)return a[1];return a[0]}catch(e){return itemTxt(x)}}
+  function itTopics(x){var s=rightTxt(x).replace(/\*\*/g,"").replace(/[’‘]/g,"'"),o={};T.forEach(function(t){if(t[2].test(s))o[t[0]]=1});return o}
+  var LTC={};
+  function lsnGram(id,n){var b=mod(id),out=[];if(!b)return out;try{var mm=n>1?lsModN(b,n):b;if(!mm)return out;lsSteps(mm).forEach(function(s){var p=s.p;if(p&&p.t&&out.indexOf(p.t)<0)out.push(p.t)});
+      if(n>1&&typeof INPUT2!=="undefined"&&INPUT2[id]&&INPUT2[id]["l"+n]){var D=INPUT2[id]["l"+n];[D.nuLabel,D.warmLabel,D.prodStep].forEach(function(x){if(typeof x==="string")out.push(x)})}}catch(e){}return out}
+  function lsnTopics(id,n){var k=id+"#"+n;if(LTC[k])return LTC[k];var o={},g=lsnGram(id,n).join(" · ");T.forEach(function(t){if(t[1].test(g))o[t[0]]=1});return LTC[k]=o}
+  function nLs(id){try{return typeof INPUT2!=="undefined"&&INPUT2[id]?lsCount(id):0}catch(e){return 0}}
+  /* the topics of the OTHER lessons of the module that this lesson does not have */
+  function foreign(id,n){var own=lsnTopics(id,n),f={},N=nLs(id);for(var k=1;k<=N;k++){if(k===n)continue;var o=lsnTopics(id,k);Object.keys(o).forEach(function(t){if(!own[t])f[t]=1})}return f}
+  var WEAK={},RESC={makedo:1,wear:1,freq:1,count:1,edin:1,poss:1,ppbeen:1};T.forEach(function(t){if(t[3])WEAK[t[0]]=1});
+  /* tier: 0 = another lesson's grammar only (leave out) · 1 = neutral · 2 = has this lesson's target grammar */
+  function tier(id,n,x){if(!id||!n)return 1;var f=foreign(id,n),own=lsnTopics(id,n),it=itTopics(x),bad=false,mineS=false,mine=false;
+    if(!Object.keys(own).length)return 1;/* a lesson without a detectable grammar point (useful expressions…) keeps all its items */
+    Object.keys(it).forEach(function(t){if(f[t]&&!WEAK[t])bad=true;if(own[t]){mine=true;if(!WEAK[t]||RESC[t])mineS=true}});
+    if(bad&&!mineS)return 0;return mine?2:1}
+  function fits(id,n,x){return tier(id,n,x)>0}
+  function hasOwn(id,n){return Object.keys(lsnTopics(id,n)).length>0}
+  /* this lesson's items first: target-grammar items; neutral ones only to reach "need" */
+  function pick(id,n,L,need){var A=[],B=[];(L||[]).forEach(function(x){var r=tier(id,n,x);if(r===2)A.push(x);else if(r===1)B.push(x)});
+    if(!hasOwn(id,n))return A.concat(B);return A.length>=need?A:A.concat(B)}
+  window.B19={fits:fits,tier:tier,pick:pick,hasOwn:hasOwn,lsnTopics:lsnTopics,itTopics:itTopics,foreign:foreign,lsnGram:lsnGram};
+
+  /* the lesson the student is on, for a game opened from a lesson, the mission or the hub tiles (null = the old rule) */
+  function ctxN(m){try{if(!m||!m.id||m.games||m.fav||m.rev||(typeof ALSN_OFF!=="undefined"&&ALSN_OFF))return null;var id=m.id;
+    if(typeof LSN1==="undefined"||!LSN1[id])return null;if(typeof LG!=="undefined"&&LG)return null;var mx=alsnMax(id),n=null;
+    if(typeof LS!=="undefined"&&LS&&LS.m&&(LS.m.base||LS.m).id===id)n=LS.m.ln||1;
+    else{var fa=window.FROMA;
+      if(fa==="mission"){var D=S.dm;if(D&&D.it)D.it.forEach(function(s){if(s.k==="l"&&s.m===id&&s.n)n=s.n});if(n==null)n=lsNextN(id)}
+      else if(typeof fa==="string"&&/^mod\//.test(fa)){var A=S.alsn||{};if(Object.prototype.hasOwnProperty.call(A,id)&&+A[id]>0)n=+A[id];else n=lsNextN(id)}}
+    if(n==null)return null;return n>0&&n<=mx?n:0}catch(e){return null}}
+  window.b19Ctx=ctxN;
+  if(typeof alsnN==="function"){var an=alsnN;alsnN=function(m){var c=ctxN(m);return c==null?an.apply(this,arguments):c}}
+  /* lesson pools and top-ups: leave out items of another lesson's grammar */
+  var C19=null;
+  if(typeof alsnPool==="function"){var ap=alsnPool;window.B19RAW=ap;alsnPool=function(id,n){var P=ap.apply(this,arguments);var c={id:id,n:n};C19=c;try{Promise.resolve().then(function(){if(C19===c)C19=null})}catch(e){}
+      try{var ND={q:6,z:3,b:4};["q","z","b"].forEach(function(k){var L=P[k]||[],F=pick(id,n,L,ND[k]);if(F.length>=Math.min(L.length,2))P[k]=F})}catch(e){}return P}}
+  if(typeof alsnMix==="function"){var am=alsnMix;alsnMix=function(les,oth,need,key){var c=C19;C19=null;
+      if(c&&c.n)try{var A=[],B=[];(oth||[]).forEach(function(x){var r=tier(c.id,c.n,x);if(r===2)A.push(x);else if(r===1)B.push(x)});oth=A.concat(B)}catch(e){}return am.call(this,les,oth,need,key)}}
+  /* the lesson's Sentence builder: this lesson's sentences first, then module sentences of this lesson's grammar */
+  if(typeof build==="function"&&typeof GAMES!=="undefined"){var bu=build;build=function(m){try{var n=ctxN(m);if(n&&typeof LS!=="undefined"&&LS){var id=m.id,base=mod(id)||m,P=alsnPool(id,n).b||[];C19=null;
+        var rest=(base.build||[]).concat(base.raceX||[]).filter(function(s){return P.indexOf(s)<0}),A=[],B=[];rest.forEach(function(x){var r=tier(id,n,x);if(r===2&&A.indexOf(x)<0)A.push(x);else if(r===1&&B.indexOf(x)<0)B.push(x)});
+        var L=shuffle(P.filter(function(x){return tier(id,n,x)===2})).concat(shuffle(A),shuffle(P.filter(function(x){return tier(id,n,x)===1})),shuffle(B)).slice(0,5);
+        if(L.length>=3){var m2=Object.create(m);m2.build=L;return bu.call(this,m2)}}}catch(e){console.error(e)}return bu.apply(this,arguments)}}
+
+  if(typeof quizItems==="function"){var qi=quizItems;quizItems=function(m){var L=qi.apply(this,arguments);try{var n=typeof LS!=="undefined"&&LS?ctxN(m):null;if(n){var F=pick(m.id,n,L,6);if(F.length>=4)return F}}catch(e){}return L}}
+  /* ---- 2 · lesson flow ---- */
+  if(typeof lsShow!=="function"||typeof INPUT2==="undefined")return;
+  var PN={core:"The situation + the conversation",text:"Read more",gram:"Grammar",games:"Game time"};
+  function ordOf(st){var o=[];st.forEach(function(s){var x=lsBlkOf(s);if(x&&x!=="end"&&o.indexOf(x)<0)o.push(x)});return o}
+  function partHead(){try{if(!LS||LS.pick)return;var st=LS.steps,s=st[LS.i],x=lsBlkOf(s);if(!x||x==="end"||x==="core")return;
+      var j=lsIdx(st,x);if(j!==LS.i)return;var o=ordOf(st),k=o.indexOf(x)+1;if(k<2)return;
+      var b=document.querySelector("#app .lsn-body")||document.querySelector("#app .lsn-top");if(!b||document.querySelector("#app .b19-part"))return;
+      var el=h("p",{class:"b19-part",role:"heading","aria-level":"2"},"Part "+k+" · "+(PN[x]||x));el.dataset.ptx="1";
+      if(b.classList.contains("lsn-body"))b.insertBefore(el,b.firstChild);else b.after(el)}catch(e){console.error(e)}}
+  function rvBar(){try{if(!LS||!LS.rv||LS.i!==0)return;var b=document.querySelector("#app .lsn-body");if(!b||b.querySelector(".b19-rv"))return;
+      var row=h("div",{class:"b19-rv"},h("span",null,LS.free?"↺ Review: page through freely":"↺ New try: answers are not saved"),
+        h("button",{type:"button",class:"btn ghost b19-rs","aria-label":"Restart this lesson: clear the answers and try again",onclick:function(){LS.ans={};LS.done={};LS.ok=0;LS.tot=0;LS.max=0;LS.free=false;LS.i=0;lsShow()}},"↺ Restart"));
+      row.dataset.ptx="1";b.insertBefore(row,b.firstChild)}catch(e){console.error(e)}}
+  var sh=lsShow;lsShow=function(){var r=sh.apply(this,arguments);partHead();rvBar();return r};
+  if(typeof lsDecorate==="function"){var dc=lsDecorate;lsDecorate=function(){var r=dc.apply(this,arguments);try{if(LS&&LS.actStep!=null&&!document.querySelector("#app .b19-part")){var st=LS.steps,x=lsBlkOf(st[LS.i]),j=lsIdx(st,x),o=ordOf(st),k=o.indexOf(x)+1;
+        if(j===LS.i&&k>=2){var tp=document.querySelector("#app > .lsn-top");if(tp){var el=h("p",{class:"b19-part",style:"margin:8px auto 0;display:flex;width:max-content"},"Part "+k+" · "+(PN[x]||x));el.dataset.ptx="1";tp.after(el)}}}}catch(e){}return r}}
+
+  /* review mode: no saving, free paging, no coins / XP again */
+  function clamp(){if(LS&&LS.rv){if(S.coins>LS.rvC)S.coins=LS.rvC;if((S.xp||0)>LS.rvX)S.xp=LS.rvX}}
+  var sv=lsSave;lsSave=function(){if(LS&&LS.rv){clamp();try{save()}catch(e){}return}return sv.apply(this,arguments)};
+  var nd=lsNeed;lsNeed=function(j){if(LS&&LS.rv&&LS.free)return false;return nd.apply(this,arguments)};
+  var rf=lsRefresh;lsRefresh=function(){clamp();var r=rf.apply(this,arguments);try{bar()}catch(e){}return r};
+  if(typeof finish==="function"){var fi=finish;finish=function(){var rv=LS&&LS.rv;var r=fi.apply(this,arguments);if(rv){clamp();try{save();bar()}catch(e){}}return r}}
+  function review(b,n){var mm=lsModN(b,n);if(!mm)return false;var K=lsK(mm),r=(S.lsn||{})[K]||{};var st=lsSteps(mm);
+    LS={m:mm,steps:st,i:0,max:st.length-1,ok:r.ok||0,tot:r.tot||0,coins0:S.coins,done:Object.assign({},r.done||{}),ans:Object.assign({},r.ans||{})};
+    LS.rv=true;LS.free=true;LS.rvC=S.coins;LS.rvX=S.xp||0;LS.sh=false;LS.pick=false;
+    try{cur={m:b.id,k:"lesson"}}catch(e){}document.body.classList.add("lsn-on");lsShow();return true}
+  window.b19Review=review;
+  var ln=lessonN;lessonN=function(m,n){try{var b=m.base||m;if(!window.B19AGAIN&&b&&b.id&&lsFinN(b.id,n)&&!(typeof d1Act==="function"&&d1Act())){window.LSWANT=null;if(review(b,n))return}}catch(e){console.error(e)}
+    return ln.apply(this,arguments)};
+  /* the lesson game from a review comes back to the review */
+  if(typeof lgPlay==="function"){var lp=lgPlay;lgPlay=function(){var rv=LS&&LS.rv;var r=lp.apply(this,arguments);try{if(rv&&LG)LG.rv=1}catch(e){}return r}}
+  if(typeof lgResume==="function"){var lr=lgResume;lgResume=function(){var g=LG;var r=lr.apply(this,arguments);try{if(g&&g.rv&&LS){LS.rv=true;LS.free=true;LS.rvC=S.coins;LS.rvX=S.xp||0;LS.sh=false;LS.max=LS.steps.length-1;lsShow()}}catch(e){console.error(e)}return r}}
+
+  /* the end of a part (15-min lesson): a small "Part done" screen, never a silent jump Home */
+  if(typeof lsPick==="function"){var pk=lsPick;lsPick=function(just){try{if(just&&LS&&LS.sh&&!LS.rv&&!(typeof d1Act==="function"&&d1Act())){var m=LS.m,b=m.base||m,n=m.ln||1,SH=lsShInfo(b,n);
+        if(SH){var o=ordOf(SH.steps),left=o.filter(function(x){return !SH.bk[x]});
+          if(left.length){try{dmTick()}catch(e){}partDone(just,left[0],o);return}}}}catch(e){console.error(e)}return pk.apply(this,arguments)}}
+  function partDone(just,nx,o){LS.pick=true;LS.actStep=null;lsSave();var a=app();a.classList.add("uxm");document.body.classList.add("lsn-on");
+    var D=null;try{D=dmGet()}catch(e){}var misOpen=!!(D&&D.it&&D.it.some(function(s,i){return !D.ok[i]}));
+    a.appendChild(h("div",{class:"lsn-top"},h("button",{type:"button",class:"lsn-x","aria-label":"Close the lesson and go back to the module",onclick:lsExit},"✕"),
+      h("div",{class:"lsn-meta"},h("small",null,"Part done")),h("span",{class:"lsn-coins"},"🪙 +"+Math.max(0,S.coins-LS.coins0))));
+    var k=o.indexOf(nx)+1,b=h("div",{class:"lsn-body"});a.appendChild(b);
+    var cont=h("button",{type:"button",class:"btn b19-cont",onclick:function(){LS.pick=false;lsJump(nx)}},"Continue the lesson →");
+    var back=h("button",{type:"button",class:"btn ghost",onclick:function(){lsOut(function(){go("home")})}},misOpen?"🎯 Back to today's mission":"🏠 Home");
+    b.appendChild(h("div",{class:"lsn-card glow lsb-pick b19-pd",style:"text-align:center;justify-items:center"},h("span",{class:"lsn-eyebrow"},"✅ Part done"),
+      h("h2",{class:"lsn-h"},(PN[just]||"This part")+": done!"),h("p",{class:"lsn-p"},"Great work! Your lesson is saved."),
+      h("p",{class:"b19-nx"},"Next: Part "+k+" · "+(PN[nx]||nx)),
+      h("div",{class:"lsn-end"},back,cont)));
+    window.scrollTo(0,0);try{cont.focus({preventScroll:true})}catch(e){}}
+
+
+  /* ---- 6 · lesson warm-ups: one compact intro screen (why + table), "📋 Table" during the game, a one-line transition after ---- */
+  var WUWHY={"a1-1":["the verb to be (am, is, are)","o verbo to be (am, is, are)",["Who","be"]],"a1-2":["he / she + -s (she works, he goes)","he / she + -s (she works, he goes)",["Verb","he / she …"]],
+    "a1-5":["the -ing form","a forma -ing",["Verb","-ing"]],"a2-1":["irregular past verbs (went, saw, bought)","verbos irregulares no passado (went, saw, bought)",["Verb","Past"]],
+    "a2-3":["comparatives (bigger, better, more expensive)","comparativos (bigger, better, more expensive)",["Adjective","Comparative"]],
+    "a2-4":["past participles (I have seen…)","o particípio passado (I have seen…)",["Verb","Past participle"]],"b1-1":["past participles (I have known…)","o particípio passado (I have known…)",["Verb","Past participle"]],
+    "b1-4":["past participles (it was built…)","o particípio passado (it was built…)",["Verb","Past participle"]],"b2-2":["past participles (I should have gone…)","o particípio passado (I should have gone…)",["Verb","Past participle"]],
+    "b2-3":["past participles (I had my hair cut…)","o particípio passado (I had my hair cut…)",["Verb","Past participle"]]};
+  function wuInfo(m){var W=WU[m.id],I=WUWHY[m.id]||[(W.t||"these forms").toLowerCase(),W.pt||"",["Word","Form"]];return {W:W,en:I[0],pt:I[1],hd:I[2]}}
+  function wuTable(m){var I=wuInfo(m),W=I.W,tb=h("table",{class:"b19-wut"},h("thead",null,h("tr",null,h("th",null,I.hd[0]),h("th",null,I.hd[1]),h("th",{lang:"pt"},"🇧🇷"))));
+    var bd=h("tbody");W.it.slice(0,10).forEach(function(x){bd.appendChild(h("tr",null,h("td",null,x[0]),h("td",null,h("b",null,x[1])),h("td",{lang:"pt"},x[4]||"")))});tb.appendChild(bd);
+    [tb].concat([].slice.call(tb.querySelectorAll("*"))).forEach(function(e){e.dataset.ptx="1"});return tb}
+  window.b19WuTable=wuTable;
+  if(typeof wuRun==="function"&&typeof WU!=="undefined"){
+    try{var s6=document.createElement("style");s6.id="b19wu";s6.textContent=
+      ".b19-wui{max-width:520px;margin:0 auto;padding:14px 0 20px}.b19-wui .lsn-card{gap:8px;justify-items:center;text-align:center}"+
+      ".b19-wui .lsn-p{margin:0;font-size:16px;line-height:1.45;max-width:44ch}.b19-wui .lsn-pt{margin:0}"+
+      ".b19-wut{border-collapse:collapse;margin:4px auto 2px;font-size:15px;line-height:1.25;width:auto!important;max-width:100%;display:table}.b19-wut td[lang=pt]{max-width:14em}"+
+      ".b19-wut th{font:800 12px/1.2 var(--label,inherit);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:3px 10px;text-align:left;border-bottom:2px solid var(--line)}"+
+      ".b19-wut td{padding:3px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.b19-wut td b{color:#FAC775}.b19-wut td[lang=pt]{color:var(--muted);font-size:13.5px;white-space:normal}"+
+      "html[data-theme=light] .b19-wut td b{color:#7a4f00}"+
+      ".b19-wui .rowend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;margin-top:4px}.b19-wui .rowend .btn{min-width:170px;margin:0}"+
+      ".b19-wutb{min-height:40px;padding:2px 10px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit;font:800 13.5px var(--label,inherit);cursor:pointer}"+
+      ".b19-wupop{width:100%;display:grid;justify-items:center}.b19-wupop[hidden]{display:none}.b19-wunx{margin:2px 0 0;font-weight:700;font-size:15px}"+
+      "@media(max-width:560px){.b19-wui .rowend{flex-direction:column}.b19-wui .rowend .btn{width:100%;min-width:0}.b19-wut{font-size:14.5px}.b19-wut td,.b19-wut th{padding:3px 7px}}";
+      document.head.appendChild(s6)}catch(e){}
+    var wr=wuRun;wuRun=function(m,cont){var self=this,args=arguments,a=app(),I=wuInfo(m),lv=(m.base||m).lv,showPt=lv==="A1"||lv==="A2";cur={k:"wu",m:m.id};document.body.setAttribute("data-page","today");
+      var go1=h("button",{type:"button",class:"btn b19-wugo",onclick:function(){var r=wr.apply(self,args);try{tableBtn(m)}catch(e){}return r}},"▶ Start the warm-up");
+      var card=h("section",{class:"lsn-card glow b19-wuc"},h("span",{class:"lsn-eyebrow"},"🔥 Warm-up"),h("h2",{class:"lsn-h"},"Warm-up before Lesson 1"),
+        h("p",{class:"lsn-p"},"This lesson uses "+I.en+". Quick check before we start."),
+        showPt&&I.pt?h("p",{class:"lsn-pt",lang:"pt"},"🇧🇷 Esta lição usa "+I.pt+". Um aquecimento rápido antes de começar."):null,
+        wuTable(m),
+        h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost b19-wusk",onclick:function(){S.wu=S.wu||{};S.wu[m.id]={ok:0,n:0,d:today(),skip:1};save();cont()}},"Skip — I know this"),go1));
+      [].forEach.call(card.querySelectorAll(".lsn-eyebrow,.lsn-h,.lsn-p,.btn"),function(e){e.dataset.ptx="1"});
+      a.appendChild(h("div",{class:"b19-wui"},card));window.scrollTo(0,0);try{go1.focus({preventScroll:true})}catch(e){}};
+    function tableBtn(m){var hd=document.querySelector("#app .wucard .wuhd");if(!hd||hd.querySelector(".b19-wutb"))return;var pop=h("div",{class:"b19-wupop",hidden:true},wuTable(m));
+      var b=h("button",{type:"button",class:"b19-wutb","aria-expanded":"false",onclick:function(){pop.hidden=!pop.hidden;b.setAttribute("aria-expanded",pop.hidden?"false":"true")}},"📋 Table");b.dataset.ptx="1";
+      var x=hd.querySelector(".link");hd.insertBefore(b,x);var c=document.querySelector("#app .wucard .wudots");if(c)c.after(pop)}
+    if(typeof wuDone==="function"){var wd=wuDone;wuDone=function(m,ok,n,N,skip,box,cont){var r=wd.apply(this,arguments);try{var res=box.querySelector(".wures");if(res&&!res.querySelector(".b19-wunx")){var t0=(m.sit&&m.sit.t)||"";
+        var el=h("p",{class:"b19-wunx"},"✅ Warm-up done. Next: Lesson 1"+(t0?" · "+t0:"")+".");el.dataset.ptx="1";res.insertBefore(el,res.querySelector(".wurow"))}
+        var pop=document.querySelector("#app .b19-wupop");if(pop)pop.hidden=true}catch(e){}return r}}
+  }
+  /* the lesson's game step (the last part): say which lesson it closes */
+  if(typeof lgStep==="function"){var lg=lgStep;lgStep=function(m,s,b){var r=lg.apply(this,arguments);try{var c=b.querySelector(".lgcard"),base=m.base||m,n=m.ln||1;if(c&&!c.querySelector(".b19-lgn")){
+      var el=h("p",{class:"hint b19-lgn"},"The last part of Lesson "+n+(m.sit&&m.sit.t?" · "+m.sit.t:"")+": a game to practise this lesson.");el.dataset.ptx="1";var hh=c.querySelector(".lsn-h");if(hh)hh.after(el)}}catch(e){}return r}}
+
+
+  /* ---- 7 · "Next" that seems to do nothing: on a grammar deck the footer Next walks the 4 slides (Story · Rule · Mistake · Check) inside the deck,
+     so on a laptop the screen looked the same → the button now says "Next slide →", the deck scrolls into view and flashes. Safety net: if the footer is
+     rebuilt between press and release (lsRefresh after an answer / a slide), the press still counts once. ---- */
+  try{var s7=document.createElement("style");s7.id="b19next";s7.textContent="@keyframes b19fl{0%{box-shadow:0 0 0 0 rgba(250,199,117,.85)}100%{box-shadow:0 0 0 14px rgba(250,199,117,0)}}.b19-flash{animation:b19fl .6s ease-out;border-radius:16px}@media(prefers-reduced-motion:reduce){.b19-flash{animation:none}}";document.head.appendChild(s7)}catch(e){}
+  var lf=lsFoot;lsFoot=function(){var el=lf.apply(this,arguments);try{var s=LS&&LS.steps[LS.i];if(s&&s.k==="gs"&&!LS.alone&&LS.gsk!=null&&LS.gsk<3){var nx=el.querySelector(".lsn-foot > .btn:not(.ghost)");
+      if(nx&&/^Next/.test(nx.textContent.trim())){nx.textContent="Next slide →";nx.classList.add("b19-nsl");nx.addEventListener("click",function(){setTimeout(function(){try{var w=[].slice.call(document.querySelectorAll("#app .gswrap")).pop();if(!w)return;
+        var r=w.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)window.scrollTo({top:Math.max(0,r.top+scrollY-80),behavior:"smooth"});var st=w.querySelector(".gsstage")||w;st.classList.remove("b19-flash");void st.offsetWidth;st.classList.add("b19-flash")}catch(e){}},30)})}}}catch(e){}return el};
+  var PD=null;
+  document.addEventListener("pointerdown",function(e){var b=e.target&&e.target.closest&&e.target.closest("#app .lsn-foot button");PD=b?{b:b,t:(b.textContent||"").trim(),x:e.clientX,y:e.clientY}:null},true);
+  document.addEventListener("pointerup",function(e){var d=PD;PD=null;try{if(!d||document.contains(d.b))return;if(Math.abs(e.clientX-d.x)>12||Math.abs(e.clientY-d.y)>12)return;
+      var n=document.elementFromPoint(e.clientX,e.clientY),b=n&&n.closest&&n.closest("#app .lsn-foot button");if(b&&!b.disabled&&(b.textContent||"").trim()===d.t)setTimeout(function(){if(document.contains(b))b.click()},0)}catch(err){}},true);
+
+  /* ---- 1 · the ✨ mission row: the expression in yellow ---- */
+  function exRow(el){try{[].forEach.call(el.querySelectorAll(".dp-tx"),function(t){if(t.querySelector(".b19-ex"))return;var s=t.textContent,mm=/^(Expression: )“(.+)”$/.exec(s);if(!mm)return;
+      t.textContent="";t.appendChild(document.createTextNode(mm[1]));t.appendChild(h("span",{class:"b19-ex"},"“"+mm[2]+"”"))})}catch(e){}return el}
+  if(typeof b9Card==="function"){var bc=b9Card;b9Card=function(){return exRow(bc.apply(this,arguments))}}
+  if(typeof window.b15Card==="function"){var c15=window.b15Card;window.b15Card=function(){return exRow(c15.apply(this,arguments))}}
+
+  /* ---- 5 · My expressions: plausible options + ◀ Previous ---- */
+  var SW={a:1,an:1,the:1,to:1,of:1,"in":1,on:1,at:1,"for":1,and:1,or:1,is:1,are:1,be:1,it:1,you:1,your:1,i:1,my:1,me:1,"do":1,that:1,"this":1,with:1,something:1,someone:1,somebody:1,sth:1,sb:1,very:1,so:1,not:1,"a lot":1};
+  function words(s){return String(s||"").toLowerCase().replace(/[^a-z' ]+/g," ").split(/\s+/).filter(function(w){return w&&w.length>2&&!SW[w]})}
+  var LVI={A1:0,A2:1,B1:2,B2:3,C1:4};
+  function exAll(){var A=[];Object.keys(EXP).forEach(function(id){var b=null;try{b=mod(id)}catch(e){}var lv=b&&LVI[b.lv]!=null?LVI[b.lv]:2;exList(id).forEach(function(x){if(x&&x.e&&x.m)A.push(Object.assign({lv:lv,id:id},x))})});return A}
+  function lvOfEx(x,A){for(var i=0;i<A.length;i++)if(A[i].e===x.e)return A[i].lv;return 2}
+  /* dir=true: options are meanings; false: options are expressions */
+  function distract(x,A,dir){var key=dir?"m":"e",ans=String(x[key]),aw=words(ans),ew=words(x.e),lv=lvOfEx(x,A),L=ans.length,seen={},C=[];seen[ans.toLowerCase()]=1;
+    A.forEach(function(y){if(y.e===x.e)return;var v=String(y[key]||"");if(!v||seen[v.toLowerCase()])return;seen[v.toLowerCase()]=1;
+      var vw=words(v),sh=vw.filter(function(w){return aw.indexOf(w)>=0}).length,ov=aw.length?sh/Math.max(aw.length,vw.length):0;
+      if(ov>=.5||sh>=2)return;/* too close: two right answers */
+      var d=Math.abs(y.lv-lv),sc=(d===0?3:d===1?1.5:-3)+(y.k===x.k?1.2:0)+Math.min(sh,1)*2+Math.min(words(y.e).filter(function(w){return ew.indexOf(w)>=0}).length,1)*1+(y.id===x.id?.8:0);
+      var r=v.length/Math.max(1,L);sc-=Math.abs(1-r)*3;if(r>1.45||r<.55)sc-=3;C.push({v:v,s:sc+Math.random()*.9})});
+    C.sort(function(p,q){return q.s-p.s});return shuffle(C.slice(0,5)).slice(0,2).map(function(c){return c.v})}
+  window.b19Distract=distract;
+  if(typeof myexPage==="function"){myexPage=function(){var a=app(),my=Date.now();window.MXT=my;cur={k:"myex"};document.body.setAttribute("data-page","today");
+    var sv=mxSaved(),N=sv.length>=6?Math.min(8,sv.length):6,Q=mxDraw(N),ALL=exAll(),i=0,ok=0,R=[];save();
+    var box=h("section",{class:"card mx-card"}),nf=Q.filter(function(x){return x.fill}).length;
+    a.appendChild(h("div",{class:"mi-wrap mx"},h("div",{class:"mx-top"},h("span",{class:"label"},"✨ My expressions"),h("button",{type:"button",class:"link",onclick:function(){go("library")}},"📚 Library")),box));window.scrollTo(0,0);
+    if(Q.length<3){box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},"♡"),h("h2",null,"Save some expressions first"),h("p",{class:"hint"},"Tap ♡ on an expression in the Library or in a lesson. Then play here. 🇧🇷 Salve expressões com ♡."),
+      h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn",onclick:function(){go("library")}},"📚 Open the Library"))));return}
+    function intro(){box.innerHTML="";box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},"✨"),h("h2",null,"Quick game: your expressions"),
+        h("p",{class:"hint"},Q.length+" questions · about 2 min. "+(sv.length?sv.length+" saved ♥":"No saved ♥ yet")+(nf?" · "+nf+" from your lessons":"")),
+        h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 Escolha o significado certo (ou a expressão certa)."),
+        h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn mx-go",onclick:function(){ask()}},"Start →"))));try{box.querySelector(".mx-go").focus({preventScroll:true})}catch(e){}}
+    function prep(k){if(R[k])return R[k];var x=Q[k],dir=Math.random()<.5,AP=ALL;try{if(typeof fbMxPool==="function"){var B=fbMxPool(ALL);if(B&&B.length>=4)AP=B}}catch(e){}
+      var ds=distract(x,AP,dir);if(ds.length<2)ds=ds.concat(distract(x,ALL,dir).filter(function(v){return ds.indexOf(v)<0})).slice(0,2);
+      var ans=dir?x.m:x.e;return R[k]={x:x,dir:dir,ans:ans,opts:shuffle([ans].concat(ds)),pick:null}}
+    function ask(){if(window.MXT!==my)return;var P=prep(i),x=P.x,dir=P.dir,ans=P.ans,fb=h("div",{class:"mx-fb","aria-live":"polite"}),ob=h("div",{class:"mx-opts"});
+      var nx=h("button",{type:"button",class:"btn",hidden:P.pick==null,onclick:function(){i++;if(i<Q.length)ask();else end()}},i<Q.length-1?"Next →":"See my score");
+      var pv=i>0?h("button",{type:"button",class:"btn ghost b19-prev","aria-label":"Previous question",onclick:function(){i--;ask()}},"◀ Previous"):null;
+      box.innerHTML="";
+      box.appendChild(h("div",{class:"mx-hd"},h("small",null,(x.fill?"📘 From your lessons":"♥ Your expression")+" · "+(i+1)+" / "+Q.length),h("div",{class:"mx-bar"},h("i",{style:"width:"+Math.round(i/Q.length*100)+"%"}))));
+      box.appendChild(h("p",{class:"mx-ask"},dir?"What does it mean?":"Which expression means this?"));
+      box.appendChild(h("p",{class:"mx-q"+(dir?" ex":"")},dir?"“"+x.e+"”":x.m));
+      function result(sel){[].forEach.call(ob.children,function(b){var v=b.getAttribute("data-v");if(v===ans)b.classList.add("ok");else if(v===sel)b.classList.add("bad");else b.classList.add("dim")});
+        var r=sel===ans;fb.innerHTML="";fb.appendChild(h("b",{class:r?"mx-r":"mx-w"},r?"✅ Right!":["Almost! ",h("span",{class:"b19-ex"},"“"+x.e+"”")," = "+x.m]));
+        if(x.x)fb.appendChild(h("p",{class:"mx-ex"},"💬 "+x.x,h("button",{type:"button",class:"spk","aria-label":"Listen",onclick:function(){try{sayIt(x.x)}catch(e){}}},"🔊")));
+        if(x.pt)fb.appendChild(h("small",{class:"mi-pt",lang:"pt"},"🇧🇷 "+x.pt));nx.hidden=false}
+      P.opts.forEach(function(o){ob.appendChild(h("button",{type:"button",class:"mx-o","data-v":o,onclick:function(){if(P.pick!=null)return;P.pick=o;if(o===ans)ok++;result(o);try{nx.focus({preventScroll:true})}catch(_){}}},dir?o:h("span",{class:"b19-exo"},o)))});
+      box.appendChild(ob);box.appendChild(fb);box.appendChild(h("div",{class:"mi-acts mx-nx"},pv,nx));if(P.pick!=null)result(P.pick)}
+    function end(){if(window.MXT!==my)return;var was=!!misGet().e;S.xp=(S.xp||0)+5;S.mxN=(S.mxN||0)+1;save();try{bar()}catch(e){}misTick("e");
+      box.innerHTML="";box.appendChild(h("div",{class:"mx-end"},h("div",{class:"mx-big","aria-hidden":"true"},ok===Q.length?"🏆":ok*2>=Q.length?"🎉":"💪"),h("h2",null,ok+" / "+Q.length+" right"),
+        h("p",{class:"hint"},(was?"":"🎯 Today's mission: ✨ expression ✓ · ")+"+5 XP"),
+        h("div",{class:"mi-acts"},h("button",{type:"button",class:"btn ghost",onclick:function(){myexPage()}},"🔁 Play again"),h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"🎯 Back to today's mission")),
+        h("button",{type:"button",class:"link",onclick:function(){go("library")}},"📚 Library: save more ♥")))}
+    intro()}}
+})();
+/* /LUISA-B19 */
 
 
 </script>
