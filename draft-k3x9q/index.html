@@ -29219,10 +29219,10 @@ function h4Games(m){var L=[];function add(k,mode){if(k&&GAMES[k]&&!L.some(functi
   return L.filter(function(x){return !pl(x)}).concat(L.filter(pl)).slice(0,3).map(function(x){x.pl=pl(x);return x})}
 function h4PlayGame(m,x){if(x.mode){if(x.k==="tubes")S.tmode=x.mode;else if(x.k==="genius")S.gnmode=x.mode}S.gplayK=S.gplayK||{};S.gplayK[m.id+":"+x.k]=1;save();window.FROMA="mod/"+m.id;GAMES[x.k](m)}
 function h4Play(m){var G=h4Games(m),box=h("section",{class:"h4play","aria-label":"Just came to play? Games of this module"});
-  box.appendChild(h("div",{class:"h4play-h"},h("b",null,"🎮 Just came to play?"),h("small",null,"Games for this module")));
+  var top=h("div",{class:"h4play-top"},h("div",{class:"h4play-h"},h("b",null,"Just came to play?"),h("small",null,"Games for this module")));box.appendChild(top);
   if(G.length)box.appendChild(h("div",{class:"h4play-g"},G.map(function(x){return h("button",{type:"button",class:"h4g","aria-label":"Play "+t(x.k)+(x.pl?" (played)":" (new)"),onclick:function(){h4PlayGame(m,x)}},
     h("span",{class:"ic","aria-hidden":"true"},GICONS[x.k]||"🎮"),h("span",{class:"tx"},h("b",null,t(x.k)),h("i",{class:x.pl?"":"nw","aria-hidden":"true"},x.pl?"✓ played":"new")))})));
-  box.appendChild(h("button",{type:"button",class:"btn ghost h4play-go",onclick:function(){go("mod/"+m.id+"/games")}},"🎮 Arcade →"));
+  top.appendChild(h("button",{type:"button",class:"btn ghost h4play-go",onclick:function(){go("mod/"+m.id+"/games")}},"🎮 Arcade →"));
   return box}
 
 /* the Map button, top row right */
@@ -29441,6 +29441,31 @@ if(typeof arcadePage==="function"){var ap=arcadePage;arcadePage=function(k){var 
     else if(GAMES[k]){gameLv(a,k);laterNote(a,k)}}catch(e){console.error(e)}return r}}
 })();
 /* /LUISA-HUB5 */
+/* LUISA-HUB17 */
+/* ---------- LUISA-HUB17 (02/12, Luisa chose NEON ARCADE) · the hub's "Just came to play?" card: very dark navy, red neon frame + glow,
+   yellow title, red arcade "🎮 Arcade →" button (pressable), 3 game tiles in a row (phone and laptop), each with its own neon colour
+   (purple · teal · amber). Same look in light and dark theme. Behaviour unchanged. ---------- */
+try{var st17=document.createElement("style");st17.id="hub17css";st17.textContent=
+".h4play,:root[data-theme=\"light\"] .h4play{display:block!important;margin:0;padding:10px 12px 12px!important;border-radius:16px!important;border:2px solid #E24B4A!important;background:#14173a!important;box-shadow:0 0 14px rgba(226,75,74,.45)!important;color:#fff}"+
+".h4play-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;min-width:0}"+
+".h4play .h4play-h{display:grid;gap:2px;min-width:0}"+
+".h4play .h4play-h b,:root[data-theme=\"light\"] .h4play .h4play-h b{color:#FAC775!important;font:800 19px/1.15 var(--label,var(--body,system-ui));letter-spacing:.01em;text-shadow:0 0 8px rgba(250,199,117,.35)}"+
+".h4play .h4play-h small{color:#a9add8!important;font:600 12.5px/1.2 var(--label,inherit)}"+
+".h4play .btn.h4play-go,:root[data-theme=\"light\"] .h4play .btn.h4play-go{flex:none;min-height:44px;margin:0;padding:6px 15px;border-radius:999px;background:#E24B4A!important;color:#fff!important;border:0!important;border-bottom:4px solid #791F1F!important;box-shadow:0 0 10px rgba(226,75,74,.4)!important;font:800 15px/1 var(--label,var(--body,system-ui));white-space:nowrap;transition:transform .08s,box-shadow .15s,background .15s}"+
+".h4play .btn.h4play-go:hover{background:#ef5a59!important;box-shadow:0 0 16px rgba(226,75,74,.6)!important}"+
+".h4play .btn.h4play-go:active{transform:translateY(2px)}"+
+".h4play .h4play-g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin:0;grid-column:auto;grid-row:auto}"+
+".h4play .h4g{--n:#7F77DD;--nb:#26215C;--ng:rgba(127,119,221,.45);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;min-height:44px;padding:8px 5px 7px;border-radius:12px;border:1.5px solid var(--n)!important;background:var(--nb)!important;box-shadow:0 0 8px var(--ng);color:#fff;text-align:center;cursor:pointer;font:700 13.5px/1.15 var(--label,var(--body,system-ui));transition:box-shadow .15s,transform .08s}"+
+".h4play .h4g:nth-child(3n+2){--n:#1D9E75;--nb:#04342C;--ng:rgba(29,158,117,.5)}.h4play .h4g:nth-child(3n+3){--n:#EF9F27;--nb:#412402;--ng:rgba(239,159,39,.45)}"+
+".h4play .h4g:hover{box-shadow:0 0 16px var(--ng),inset 0 0 8px var(--ng)}.h4play .h4g:active{box-shadow:0 0 20px var(--ng),inset 0 0 10px var(--ng);transform:scale(.97)}"+
+".h4play .h4g:focus-visible{outline:3px solid #FAC775;outline-offset:2px}"+
+".h4play .h4g .ic{font-size:22px;line-height:1;flex:none}.h4play .h4g .tx{display:grid;justify-items:center;gap:2px;min-width:0;width:100%}"+
+".h4play .h4g .tx b{color:#fff;font-weight:800;overflow-wrap:anywhere}"+
+".h4play .h4g .tx i,:root[data-theme=\"light\"] .h4play .h4g .tx i{font:800 10.5px/1.2 var(--label,inherit);font-style:normal;color:#a9add8}"+
+".h4play .h4g .tx i.nw,:root[data-theme=\"light\"] .h4play .h4g .tx i.nw{color:#5DCAA5}"+
+"@media(max-width:380px){.h4play .h4play-h b{font-size:17.5px}.h4play .btn.h4play-go{padding:6px 12px;font-size:14px}.h4play .h4g{font-size:12.5px;padding:7px 3px 6px}}";
+document.head.appendChild(st17)}catch(e){}
+/* /LUISA-HUB17 */
 /* LUISA-B7 (02/12, Luisa): 1) a short profile menu: 👤 My account (progress + every setting inside) · 📚 Library · 📒 Mistakes notebook · 🚪 Sign out;
    teacher: 👀 All content · 📈 Level requests · 👩‍🏫 Students. "⏹️ End lesson" only inside a lesson. The old items live in My account (🧭 My stuff + ⚙️ Settings);
    signed out, "My account" opens #me (the same page + a sign-in card).
