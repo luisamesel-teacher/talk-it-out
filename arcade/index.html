@@ -4088,7 +4088,9 @@ function tennis(m,KEY){KEY=KEY||"tennis";var CH=KEY==="tch"||lvOf(m,KEY)>=5;
   var cs=getComputedStyle(document.documentElement),C=function(n){return cs.getPropertyValue(n).trim()};
   var col={court:C("--good-soft"),line:C("--good"),bot:C("--brand"),eye:C("--on-brand"),ball:C("--track"),ink:C("--ink")};
   var qs0=qs;if(CH){qs=qFresh(m,"tennis",shuffle(gameQ0(m,"tennis").concat(gameQ0(m,"duel")).concat(BK[m.id]&&BK[m.id].hoops?gameQ0(m,"hoops"):[])))}
-  var rw=Math.max(70,130-(lvl-1)*12),base=Math.max(900,1500-(lvl-1)*120),reach0=220+(lvl-1)*40,rx=W/2,botX=W/2,bx0=W/2,bx1=W/2,ball=null,phase="wait",swing=0;
+  /* LUISA-B20: one change per level — 1 Easy: prediction line, no wind, slow · 2 Normal: medium speed · 3 Hard: no prediction line · 4 Expert: light wind + fast · 5 Impossible: strong wind + very fast */
+  var TNLV=[null,{pred:1,wp:0,ms:1750},{pred:1,wp:0,ms:1350},{pred:0,wp:0,ms:1350},{pred:0,wp:.4,w0:22,w1:18,ms:1050},{pred:0,wp:.65,w0:55,w1:30,ms:850}],TN=TNLV[CH?5:Math.max(1,Math.min(5,lvl))];
+  var rw=118,base=TN.ms,reach0=300,rx=W/2,botX=W/2,bx0=W/2,bx1=W/2,ball=null,phase="wait",swing=0;
   function clamp(x){return Math.max(rw/2,Math.min(W-rw/2,x))}
   function move(d){if(phase!=="ask")rx=clamp(rx+d)}
   function point(e){if(phase==="ask")return;var r=cv.getBoundingClientRect();rx=clamp((e.clientX-r.left)/r.width*W)}
@@ -4101,7 +4103,7 @@ function tennis(m,KEY){KEY=KEY||"tennis";var CH=KEY==="tch"||lvOf(m,KEY)>=5;
   function chF(){if(!CH)return 1;var mins=chT0?(gclk(performance.now())-chT0)/60000:0;return Math.max(.45,Math.pow(.9,mins*2+cq*.5))}
   function score(){ui.board([faceEl()," "+t("you")],you,[t("level")+" "+lvl+" · "+(CH?"🔥 challenge ×"+(1/chF()).toFixed(1):t("first5")),t("rally")+" "+rally],"🤖 Robot",bot)}
   function incoming(){
-    if(CH&&!chT0)chT0=gclk(performance.now());ball={x0:botX,x1:50+Math.random()*(W-100),y0:TOP,y1:BOT,c:((lvl>=3||CH)&&Math.random()<(CH?.35:[0,0,0,.25,.3,.35][lvl]))?(Math.random()<.5?-1:1)*(40+Math.random()*35):0,t0:gclk(performance.now()),dur:Math.max(CH?340:480,base*Math.pow(.93,rally)*chF()),p:0};
+    if(CH&&!chT0)chT0=gclk(performance.now());ball={x0:botX,x1:50+Math.random()*(W-100),y0:TOP,y1:BOT,c:(TN.wp&&Math.random()<TN.wp)?(Math.random()<.5?-1:1)*(TN.w0+Math.random()*TN.w1):0,t0:gclk(performance.now()),dur:Math.max(CH?340:480,base*Math.pow(.93,rally)*chF()),p:0};
     var mid=(ball.x0+ball.x1)/2,lim=Math.max(0,Math.min(mid-40,W-40-mid));ball.c=Math.max(-lim,Math.min(lim,ball.c));
     phase="fly";
   }
@@ -4147,7 +4149,7 @@ function tennis(m,KEY){KEY=KEY||"tennis";var CH=KEY==="tch"||lvOf(m,KEY)>=5;
     if(ball&&phase==="fly"&&Math.abs(ball.c)>12){var wd=ball.c>0?1:-1,wa=Math.min(1,Math.abs(ball.c)/90)*Math.sin(Math.PI*Math.min(1,ball.p+.15));cx.save();cx.strokeStyle="rgba(255,255,255,"+(.25+.45*wa)+")";cx.lineWidth=2.5;cx.lineCap="round";
       for(var wi=0;wi<9;wi++){var wy=TOP+18+wi*((BOT-TOP-30)/8),sp=(now/4+wi*97)%(W+160)-80,wx=wd>0?sp:W-sp,ln=34+(wi%3)*14;cx.beginPath();cx.moveTo(wx,wy);cx.quadraticCurveTo(wx+wd*ln*.5,wy-6,wx+wd*ln,wy);cx.stroke()}
       cx.fillStyle="rgba(18,21,46,.75)";rr(W/2-62,TOP-30,124,24,12);cx.fill();cx.fillStyle="#fff";cx.font="800 13px system-ui";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(wd>0?"🌬️ Wind  →→":"←←  Wind 🌬️",W/2,TOP-18);cx.restore()}
-    if(ball&&phase==="fly"&&lvl<=2){cx.globalAlpha=.3;cx.fillStyle=col.ink;cx.beginPath();cx.ellipse(ball.x1,BOT,20,7,0,0,Math.PI*2);cx.fill();cx.globalAlpha=1}
+    if(ball&&phase==="fly"&&TN.pred){var pp0=ball.p,px0=ball.x0+(ball.x1-ball.x0)*pp0+Math.sin(Math.PI*pp0)*ball.c,py0=ball.y0+(ball.y1-ball.y0)*pp0;cx.save();cx.globalAlpha=.55;cx.strokeStyle=col.ink;cx.lineWidth=2.5;cx.setLineDash([6,7]);cx.beginPath();cx.moveTo(px0,py0);cx.lineTo(ball.x1,BOT);cx.stroke();cx.setLineDash([]);cx.globalAlpha=.3;cx.fillStyle=col.ink;cx.beginPath();cx.ellipse(ball.x1,BOT,20,7,0,0,Math.PI*2);cx.fill();cx.restore()}
     cx.strokeStyle=col.bot;cx.lineWidth=3;cx.beginPath();cx.moveTo(botX,20);cx.lineTo(botX,8);cx.stroke();
     cx.fillStyle=col.ball;cx.beginPath();cx.arc(botX,7,4,0,Math.PI*2);cx.fill();
     cx.fillStyle=col.bot;rr(botX-28,20,56,40,9);cx.fill();rr(botX-44,62,88,7,3);cx.fill();
@@ -30483,6 +30485,197 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     intro()}}
 })();
 /* /LUISA-B19 */
+/* LUISA-B20 */
+/* ---------- LUISA-B20 (02/12, Luisa approved): A) "⏭ Skip" inside lessons: every activity screen (questions, quiz, builder, matching, grammar check,
+   writing / speaking, lesson game) has a small Skip control under the footer. Tapping it opens two choices inline:
+   "Not now" = 1 of 3 skips a day (S.skD = {d, n}); the activity goes to the "⏭ Skipped" list (S.skList; Home → More ▾ → ⏭ Skipped, each item reopens
+   that activity on its own) · "Too easy" = free, counts as done, no coins, logged in S.tooEasy [{m, n, a, d, t}] (≥5 in 7 days → one compact
+   suggestion on Home; the teacher's per-student page shows the count). Writing / speaking production ("Your turn"…) is optional: "Skip" (free)
+   or "Save for later" (free, goes to the list). Skipped steps: S.lsn[K].skp = {step: "now"|"easy"|"opt"} (lsNeed → false). Review mode: no Skip.
+   B) robot tennis: one change per level (see TNLV in tennis()). C) game questions only from what the student has already seen:
+   lessons up to the current lesson of the current module (+ previous modules); a past module = the whole module. ---------- */
+(function(){
+  try{var st=document.createElement("style");st.id="b20css";st.textContent=
+    ".b20-skw{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin:-4px 0 0}"+
+    ".b20-skb{min-height:36px;padding:3px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);font:700 13.5px var(--label,inherit);cursor:pointer}"+
+    ".b20-skb:hover,.b20-skb[aria-expanded=true]{color:inherit;border-color:var(--muted)}"+
+    ".b20-skc{width:100%;max-width:440px;display:grid;gap:7px;padding:10px 12px;border-radius:14px;border:2px dashed var(--line);background:var(--surface,transparent)}"+
+    ".b20-skc[hidden]{display:none}.b20-skc p{margin:0;font-size:14px;line-height:1.4}.b20-skc .b20-pt{color:var(--muted);font-size:13px}"+
+    ".b20-skr{display:flex;flex-wrap:wrap;gap:8px}.b20-skr .btn{flex:1 1 120px;min-height:42px;margin:0;padding:6px 12px;font-size:15px}"+
+    ".b20-skn{font:700 12.5px var(--label,inherit);color:var(--muted)}.b20-skn.zero{color:var(--bad,#ff6b6b)}"+
+    ".b20-toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,460px);padding:9px 16px;border-radius:12px;background:#12152e;color:#fff;font:700 14.5px/1.35 var(--body,system-ui);box-shadow:0 6px 24px rgba(0,0,0,.35);text-align:center}"+
+    ".b20-sk{max-width:720px;margin:0 auto;display:grid;gap:10px}.b20-sk h1{margin:0;font-size:clamp(22px,5vw,28px)}.b20-sk>.hint{margin:0}"+
+    ".b20-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px 10px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}"+
+    ".b20-it .b20-ic{font-size:22px;line-height:1}.b20-it b{display:block;font-size:15.5px;line-height:1.25}.b20-it small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}"+
+    ".b20-it .btn{min-height:40px;margin:0;padding:4px 14px;font-size:14.5px}.b20-it .b20-rm{min-width:40px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}"+
+    ".b20-te{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 10px;padding:7px 10px 7px 12px;border-radius:14px;border:2px solid #FAC775;background:var(--surface);font-size:14.5px;line-height:1.35}"+
+    ".b20-te p{margin:0;flex:1 1 220px}.b20-te .link{font-weight:800}.b20-te .b20-x{min-width:36px;min-height:36px;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer}"+
+    "@media(max-width:560px){.b20-it{grid-template-columns:auto minmax(0,1fr) auto}.b20-it .btn{grid-column:2/3;justify-self:start}.b20-it .b20-rm{grid-row:1;grid-column:3}}";
+    document.head.appendChild(st)}catch(e){}
+
+  /* ================= B · robot tennis: the start box text ================= */
+  window.TNTAG=["🎯 Prediction line · no wind · slow ball","🎯 Prediction line · no wind · medium speed","No prediction line · no wind · medium speed","No prediction line · 🌬️ light wind · fast ball","No prediction line · 🌬️ strong wind · very fast ball"];
+  try{if(typeof HOW!=="undefined"&&HOW.tennis){var ht=HOW.tennis;HOW.tennis=function(l){var r=ht.apply(this,arguments).slice();
+      if(l<=2)r.splice(2,0,["🎯","The dotted line shows where the ball will land."]);else if(l===4)r.splice(2,0,["🌬️","Light wind: sometimes it pushes the ball to one side."]);return r}}}catch(e){}
+  try{if(typeof PTX_HOW!=="undefined"&&PTX_HOW.tennis){var hp=PTX_HOW.tennis;PTX_HOW.tennis=function(l){var r=hp.apply(this,arguments).slice();
+      if(l<=2)r.splice(2,0,["🎯","A linha pontilhada mostra onde a bola vai cair."]);else if(l===4)r.splice(2,0,["🌬️","Vento fraco: às vezes ele empurra a bola para um lado."]);return r}}}catch(e){}
+  if(typeof gIntro==="function"){var gi=gIntro;gIntro=function(m,k){var r=gi.apply(this,arguments);try{if(k==="tennis"){var key=m.id+":"+k,lv=lvOf(m,k),tg=document.querySelector(".gbox .lvtagline");
+        if(tg)tg.textContent=t("level")+" "+lv+" · "+LVN[lv-1]+" — "+TNTAG[lv-1]}}catch(e){console.error(e)}return r}}
+
+  /* ================= C · games use only what the student has already seen ================= */
+  var WEAK={};try{(window.B19T||[]).forEach(function(x){if(x[3])WEAK[x[0]]=1})}catch(e){}
+  function bOf(m){try{return m&&m.id?(mod(m.id)||m):null}catch(e){return null}}
+  function hiFin(id,N){var h0=0;for(var k=1;k<=N;k++)if(lsFinN(id,k))h0=k;return h0}
+  /* null = no limit · {id, n, N} = lessons 1…n of this module */
+  function lim(m,cm){try{if(!m||!m.id||window.ONLY_GAMES||window.NINTH||m.games||m.fav||m.rev||!S.ob||typeof INPUT2==="undefined")return null;
+      var b=bOf(m);if(!b||!INPUT2[b.id]||M.indexOf(b)<0)return null;var N=alsnMax(b.id);if(N<2)return null;
+      if(obDone(b)||lsNextN(b.id)===0)return null;
+      if(cm===undefined){cm=null;try{cm=obNext()}catch(e){}}cm=cm&&(cm.base||cm);
+      if(!cm)return null;var PA=[];try{PA=obPath()}catch(e){}var i=PA.indexOf(b),j=PA.indexOf(cm);if(i<0||j<0){i=M.indexOf(b);j=M.indexOf(cm)}if(i>=0&&j>=0&&i<j)return null;
+      var n=lsNextN(b.id)||N,c=null;try{c=window.b19Ctx?b19Ctx(b):null}catch(e){}if(c>0)n=Math.max(n,c);n=Math.max(n,hiFin(b.id,N));
+      return n>=N?null:{id:b.id,n:n,N:N}}catch(e){return null}}
+  window.b20Lim=lim;
+  var LC={},INF=0;
+  function info(L){var key=L.id+"#"+L.n;if(LC[key])return LC[key];if(INF)return null;INF=1;try{return info0(L,key)}finally{INF=0}}
+  function info0(L,key){var raw=window.B19RAW||alsnPool,mine={},later={},own={},lt={};
+    for(var k=1;k<=L.N;k++){var P={q:[],z:[],b:[]};try{P=raw(L.id,k)||P}catch(e){}var tg=k<=L.n?mine:later;
+      (P.q||[]).forEach(function(s){try{tg["q:"+qKey(bkItem(s))]=1}catch(e){}});(P.z||[]).forEach(function(s){tg["z:"+s]=1});(P.b||[]).forEach(function(s){tg["b:"+s]=1});
+      var T={};try{T=window.B19?B19.lsnTopics(L.id,k):{}}catch(e){}Object.keys(T).forEach(function(x){if(!WEAK[x])(k<=L.n?own:lt)[x]=1})}
+    Object.keys(mine).forEach(function(x){delete later[x]});Object.keys(own).forEach(function(x){delete lt[x]});
+    return LC[key]={later:later,lt:lt,own:own}}
+  /* an item about grammar that only LATER lessons teach is left out */
+  function okTop(I,x){var it={};try{it=B19.itTopics(x)}catch(e){return true}var bad=false,mine=false;Object.keys(it).forEach(function(t){if(I.lt[t])bad=true;if(I.own[t])mine=true});return !(bad&&!mine)}
+  function okQ(I,x){try{if(I.later["q:"+qKey(x)])return false}catch(e){}return okTop(I,x)}
+  window.b20Info=function(m){var L=lim(m);return L?{L:L,I:info(L)}:null};
+  /* expressions the student has met: the Lesson-1 expressions screen + expressions used in the texts of lessons 1…n + saved / seen ones */
+  var EC={};
+  function stem(e){var ws=String(e||"").toLowerCase().replace(/[^a-z' ]+/g," ").trim().split(/\s+/).filter(Boolean);if(!ws.length)return null;
+    return new RegExp("\\s"+ws.map(function(w){return w.length>=4?w.slice(0,w.length-1)+"[a-z']*":w}).join("\\s+")+"(?=\\s)")}
+  function lsnTxt(id,k){var I=INPUT2[id],D=k===1?I:I&&I["l"+k],P=[];if(!D)return "";
+    try{(D.conv||[]).forEach(function(c){P.push(String(c[1]||"").replace(/\*\*/g,""))});
+      [].concat(D.convQs||[],D.prac||[],D.warm||[],D.textQs||[]).forEach(function(q){if(!q)return;P.push(String(q[0]||""));(q[1]||[]).forEach(function(o){P.push(String(o))})});
+      if(D.text)P.push(typeof D.text==="string"?D.text:JSON.stringify(D.text))}catch(e){}
+    return " "+P.join(" ").toLowerCase().replace(/[^a-z' ]+/g," ")+" "}
+  function expSeen(id,n){var key=id+"#"+n,o=EC[key];if(!o){o={};var ALL=EXP[id]||[];try{lsExpPick(mod(id),ALL).forEach(function(x){o[x.split("|")[1]]=1})}catch(e){}
+      var T="";for(var k=1;k<=n;k++)T+=lsnTxt(id,k);ALL.forEach(function(x){var e=x.split("|")[1],re=stem(e);if(re&&re.test(T))o[e]=1});EC[key]=o}
+    var r=Object.assign({},o);try{Object.keys(S.seenx||{}).forEach(function(e){r[e]=1});Object.keys(((S.fav||{}).x)||{}).forEach(function(e){r[e]=1})}catch(e){}return r}
+  window.b20ExpSeen=expSeen;
+  function unseen(){var U={},cm=null;try{cm=obNext()}catch(e){}M.forEach(function(m){var L=lim(m,cm);if(!L)return;var sn=expSeen(L.id,L.n);(EXP[m.id]||[]).forEach(function(x){var e=x.split("|")[1];if(e&&!sn[e])U[e]=1})});return U}
+  window.b20Unseen=unseen;
+
+  if(typeof gameQ0==="function"){var gq=gameQ0;gameQ0=function(m,k){var L=gq.apply(this,arguments);try{var Li=lim(m);if(Li&&L&&L.length&&!INF){var I=info(Li);if(!I)return L;var F=L.filter(function(x){return okQ(I,x)});
+        if(F.length<4){var b=bOf(m),PA=[];try{PA=obPath()}catch(e){}var p=PA.indexOf(b)>0?PA[PA.indexOf(b)-1]:M[M.indexOf(b)-1];if(p)try{F=F.concat(gq.call(this,p,k).filter(function(x){return F.every(function(y){return qKey(y)!==qKey(x)})}))}catch(e){}}
+        if(F.length>=3)return F}}catch(e){console.error(e)}return L}}
+  if(typeof alsnAll==="function"){var aa=alsnAll;alsnAll=function(id,k){var Li=null;try{Li=lim(mod(id))}catch(e){}if(!Li)return aa.apply(this,arguments);
+      var o=[];[LSN1,LSN2,LSN3].forEach(function(B,i){if(i+1<=Li.n&&B[id])o=o.concat(B[id][k]||[])});return o}}
+  if(typeof zap==="function"&&typeof ZAPX!=="undefined"){var zz=zap;zap=function(m){var Li=lim(m);if(!Li||!ZAPX[m.id])return zz.apply(this,arguments);var I=info(Li);if(!I)return zz.apply(this,arguments);var orig=ZAPX[m.id],
+      F=orig.filter(function(s){return !I.later["z:"+s]&&okTop(I,s)});if(F.length<2)return zz.apply(this,arguments);ZAPX[m.id]=F;try{return zz.apply(this,arguments)}finally{ZAPX[m.id]=orig}};
+    try{GAMES.zap=zap}catch(e){}}
+  if(typeof race==="function"){var rc=race;race=function(m){var Li=lim(m);if(!Li)return rc.apply(this,arguments);var I=info(Li);if(!I)return rc.apply(this,arguments);var ob=m.build,ox=m.raceX,f=function(s){return !I.later["b:"+s]&&okTop(I,s)};
+      var fb=(ob||[]).filter(f),fx=(ox||[]).filter(f);if(fb.length+fx.length<3)return rc.apply(this,arguments);m.build=fb;m.raceX=fx;try{return rc.apply(this,arguments)}finally{m.build=ob;m.raceX=ox}}}
+  /* vocabulary / expression questions (phrasal verbs in tennis, duel, hoops…) */
+  if(typeof pvPool==="function"){var pp=pvPool;pvPool=function(m){var P=pp.apply(this,arguments);try{var Li=lim(m);if(Li&&P&&P.now){var sn=expSeen(Li.id,Li.n);P.now=P.now.filter(function(x){return sn[x.e]})}if(P&&P.old&&P.old.length&&!window.ONLY_GAMES){var U=unseen();P.old=P.old.filter(function(x){return !U[x.e]})}}catch(e){console.error(e)}return P}}
+  /* ✨ My expressions: no expressions of lessons not reached yet (questions and options) */
+  if(typeof mxFill==="function"){var mf=mxFill;mxFill=function(){var L=mf.apply(this,arguments);try{var U=unseen(),F=L.filter(function(x){return x&&!U[x.e]});if(F.length>=3)return F}catch(e){}return L}}
+  try{var fp=window.fbMxPool;window.fbMxPool=function(A){var B=fp?fp(A):A;try{var U=unseen(),C=(B||[]).filter(function(y){return y&&!U[y.e]});if(C.length>=4)return C}catch(e){}return B}}catch(e){}
+  /* 🎯 Today's mission: the ✨ expression row only uses an expression already met */
+  function fixDm(){try{var D=S.dm;if(!D||!D.it||!D.ok)return;var ch=false;D.it.forEach(function(s,i){if(!s||s.k!=="e"||!s.e||D.ok[i])return;var b=null;try{b=mod(s.m)}catch(e){}var Li=lim(b);if(!Li)return;
+        var sn=expSeen(Li.id,Li.n);if(sn[s.e])return;var P=exList(Li.id).filter(function(x){return x&&x.e&&x.m&&sn[x.e]});if(!P.length)try{P=mxFill()}catch(e){}
+        if(P.length){s.e=P[Math.abs(today())%P.length].e;ch=true}});if(ch)save()}catch(e){console.error(e)}}
+  window.b20FixDm=fixDm;
+  ["b15Card","b9Card"].forEach(function(nm){try{var f=window[nm];if(typeof f==="function")window[nm]=function(){fixDm();return f.apply(this,arguments)}}catch(e){}});
+
+  /* ================= A · Skip inside lessons ================= */
+  if(window.NINTH||window.ONLY_GAMES||typeof lsShow!=="function")return;
+  var SKK=["q","act","prod","gs","game"],MAXSK=3;
+  function skLeft(){var D=S.skD;return MAXSK-(D&&D.d===misDay()?(+D.n||0):0)}
+  function skUse(){var d=misDay();if(!S.skD||S.skD.d!==d)S.skD={d:d,n:0};S.skD.n=(+S.skD.n||0)+1}
+  function skp(){if(!LS)return {};if(!LS.skp){var r=(S.lsn||{})[lsK(LS.m)];LS.skp=Object.assign({},(r&&r.skp)||{})}return LS.skp}
+  function plain(){return !!LS&&!LS.rv&&!LS.alone&&!LS.sk1&&!LS.pick}
+  function opt(s){return !!s&&s.k==="prod"}
+  function lowLv(){try{var b=LS.m.base||LS.m;return b.lv==="A1"||b.lv==="A2"}catch(e){return false}}
+  function toast(msg){try{[].forEach.call(document.querySelectorAll(".b20-toast"),function(x){x.remove()});var el=h("div",{class:"b20-toast",role:"status"},msg);document.body.appendChild(el);setTimeout(function(){el.remove()},2600)}catch(e){}}
+  window.b20Toast=toast;
+  function stepName(s){var x=String(s&&s.n||"Activity").replace(/^Practise · /,"").replace(/^Check · (.+)$/,"$1 · questions");return x.charAt(0).toUpperCase()+x.slice(1)}
+  function addList(s,j){var b=LS.m.base||LS.m,n=LS.m.ln||1,L=S.skList=S.skList||[],key=b.id+"#"+n+"#"+j;
+    for(var i=L.length-1;i>=0;i--)if(L[i].id+"#"+L[i].n+"#"+L[i].j===key)L.splice(i,1);
+    L.unshift({id:b.id,n:n,j:j,k:s.k,nm:s.n,act:s.act||null,game:s.game||null,mode:s.mode||null,d:misDay(),t:Date.now()});if(L.length>30)L.length=30}
+  function mark(how){var j=LS.i,s=LS.steps[j];skp()[j]=how;
+    if(how==="easy"){var b=LS.m.base||LS.m;S.tooEasy=S.tooEasy||[];S.tooEasy.push({m:b.id,n:LS.m.ln||1,a:stepName(s),j:j,d:misDay(),t:Date.now()});if(S.tooEasy.length>100)S.tooEasy.splice(0,S.tooEasy.length-100)}
+    lsSave();save();try{bar()}catch(e){}lsGo(j+1)}
+  function skBox(){var s=LS.steps[LS.i],o=opt(s),left=skLeft(),pt=lowLv();
+    var c=h("div",{class:"b20-skc",hidden:true,role:"group","aria-label":o?"Skip this optional task":"Skip this activity"});
+    var tg=h("button",{type:"button",class:"b20-skb","aria-expanded":"false"},o?"⏭ Skip — optional":"⏭ Skip");
+    tg.addEventListener("click",function(){var op=c.hidden;c.hidden=!op;tg.setAttribute("aria-expanded",op?"true":"false");if(op)try{c.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}});
+    if(o){c.appendChild(h("p",null,"This task is optional. Skipping it is free. Save it for later if you want to do it another time."));
+      if(pt)c.appendChild(h("p",{class:"b20-pt",lang:"pt"},"🇧🇷 Esta tarefa é opcional. Pular é grátis. “Save for later” guarda a tarefa em ⏭ Skipped."));
+      c.appendChild(h("div",{class:"b20-skr"},h("button",{type:"button",class:"btn ghost b20-opt",onclick:function(){mark("opt")}},"⏭ Skip"),
+        h("button",{type:"button",class:"btn ghost b20-later",onclick:function(){addList(s,LS.i);toast("💾 Saved in ⏭ Skipped (Home → More)");mark("opt")}},"💾 Save for later")))}
+    else{c.appendChild(h("p",null,h("b",null,"Not now"),": uses 1 of your 3 skips today. It waits for you in ⏭ Skipped. ",h("b",null,"Too easy"),": free. It counts as done (no coins)."));
+      if(pt)c.appendChild(h("p",{class:"b20-pt",lang:"pt"},"🇧🇷 Pular: “Not now” usa 1 dos 3 pulos de hoje e guarda a atividade em ⏭ Skipped. “Too easy” é grátis e conta como feita (sem moedas)."));
+      c.appendChild(h("div",{class:"b20-skr"},h("button",{type:"button",class:"btn ghost b20-now",disabled:left<=0,onclick:function(){if(skLeft()<=0)return;skUse();addList(s,LS.i);var l=skLeft();
+          toast("🕒 Saved in ⏭ Skipped · "+(l>0?l+(l===1?" skip":" skips")+" left today":"no skips left today"));mark("now")}},"🕒 Not now"),
+        h("button",{type:"button",class:"btn ghost b20-easy",onclick:function(){toast("😎 Too easy: counted as done");mark("easy")}},"😎 Too easy")));
+      c.appendChild(h("small",{class:"b20-skn"+(left<=0?" zero":"")},left<=0?"No skips left today":left+(left===1?" skip":" skips")+" left today"))}
+    return h("div",{class:"b20-skw"},tg,c)}
+  window.b20SkLeft=skLeft;
+  var nd=lsNeed;lsNeed=function(j){try{if(LS&&!LS.rv&&!LS.alone&&!LS.sk1&&skp()[j])return false}catch(e){}return nd.apply(this,arguments)};
+  var sv=lsSave;lsSave=function(){if(LS&&LS.sk1){try{save()}catch(e){}return}var r=sv.apply(this,arguments);try{if(plain()&&LS.skp){var R=lsMem(lsK(LS.m));R.skp=LS.skp;save()}}catch(e){}return r};
+  var ft=lsFoot;lsFoot=function(){var el=ft.apply(this,arguments);try{if(!LS)return el;var s=LS.steps[LS.i];
+      if(LS.sk1){var bk=el.querySelector(".lsn-foot > .btn.ghost");if(bk)bk.replaceWith(h("span",null));var dt=el.querySelector(".lsn-dots");if(dt)dt.remove();
+        var nx=el.querySelector(".lsn-foot > .btn:not(.ghost)");if(nx)nx.textContent="Done ✓";return el}
+      if(plain()&&s&&SKK.indexOf(s.k)>=0&&nd(LS.i)&&!skp()[LS.i]){var dots=el.querySelector(".lsn-dots"),bx=skBox();if(dots)el.insertBefore(bx,dots);else el.appendChild(bx)}}catch(e){console.error(e)}return el};
+  /* a skipped activity, opened again from the list */
+  function rmItem(it){var L=S.skList||[],i=L.indexOf(it);if(i>=0)L.splice(i,1);else{for(var k=L.length-1;k>=0;k--)if(L[k].id===it.id&&L[k].n===it.n&&L[k].j===it.j)L.splice(k,1)}save()}
+  function skOut(msg){LS=null;document.body.classList.remove("lsn-on");try{speechSynthesis.cancel()}catch(e){}go("skipped");if(msg)setTimeout(function(){toast(msg)},50)}
+  var lg=lsGo;lsGo=function(j){if(LS&&LS.sk1){var it=LS.sk1;if(j>LS.i&&!lsNeed(LS.i)){rmItem(it);skOut("✅ Done! Removed from ⏭ Skipped")}else if(j<LS.i)skOut();return}return lg.apply(this,arguments)};
+  var lx=lsExit;lsExit=function(){if(LS&&LS.sk1){skOut();return}return lx.apply(this,arguments)};
+  function openIt(it){var b=null;try{b=mod(it.id)}catch(e){}if(!b){rmItem(it);skPage();return}
+    if(it.k==="game"&&it.game&&GAMES[it.game]){rmItem(it);if(it.mode){if(it.game==="tubes")S.tmode=it.mode;else if(it.game==="genius")S.gnmode=it.mode}save();window.FROMA="skipped";GAMES[it.game](b);return}
+    var mm=lsModN(b,it.n);if(!mm){rmItem(it);skPage();return}var st=lsSteps(mm),j=it.j;
+    if(!st[j]||st[j].k!==it.k||st[j].n!==it.nm){j=-1;for(var k=0;k<st.length;k++)if(st[k].k===it.k&&st[k].n===it.nm){j=k;break}}
+    if(j<0){rmItem(it);skPage();toast("This activity changed. It was removed from the list.");return}
+    LS={m:mm,steps:st,i:j,max:j,ok:0,tot:0,coins0:S.coins,done:{},ans:{},sh:false,pick:false,sk1:it};try{cur={m:b.id,k:"lesson"}}catch(e){}
+    document.body.classList.add("lsn-on");lsShow()}
+  window.b20Open=openIt;
+  var KIC={q:"❓",act:"🧩",prod:"✍️",gs:"📐",game:"🕹️"};
+  function skPage(){var a=app();try{cur={k:"skipped"}}catch(e){}document.body.setAttribute("data-page","today");var L=(S.skList||[]).slice(),left=skLeft();
+    var box=h("div",{class:"b20-sk"},h("p",{style:"margin:0"},h("button",{type:"button",class:"link",onclick:function(){go("home")}},"← Home")),
+      h("h1",null,"⏭ Skipped"),h("p",{class:"hint"},"Activities you skipped with “Not now” or saved for later. Open one to do it now. · "+(left>0?left+(left===1?" skip":" skips")+" left today":"No skips left today")));
+    if(!L.length)box.appendChild(h("section",{class:"card",style:"margin:0"},h("p",{style:"margin:0"},"Nothing here. In a lesson, tap ⏭ Skip → Not now and the activity waits here.")));
+    L.forEach(function(it){var b=null;try{b=mod(it.id)}catch(e){}var N=1;try{N=lsCount(it.id)}catch(e){}
+      box.appendChild(h("div",{class:"b20-it"},h("span",{class:"b20-ic","aria-hidden":"true"},it.k==="game"&&it.game&&window.b19Icon?b19Icon(it.game):(KIC[it.k]||"⏭")),
+        h("div",{style:"min-width:0"},h("b",null,it.k==="game"&&it.game?t(it.game):stepName({n:it.nm})),h("small",null,(b?b.t:it.id)+(N>1?" · Lesson "+it.n:"")+" · "+it.d)),
+        h("button",{type:"button",class:"btn b20-open",onclick:function(){openIt(it)}},"Open →"),
+        h("button",{type:"button",class:"b20-rm","aria-label":"Remove from the list",title:"Remove",onclick:function(){rmItem(it);skPage()}},"✕")))});
+    a.appendChild(box);window.scrollTo(0,0)}
+  window.b20SkPage=skPage;
+  var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];if(k==="skipped"&&S.name){try{bar()}catch(e){}skPage();return}
+    var r=rt.apply(this,arguments);try{if(k===""||k==="home"){teHint();setTimeout(function(){try{teHint()}catch(e){}},400)}}catch(e){console.error(e)}return r};
+  /* Home → More ▾ → ⏭ Skipped */
+  function moreBtn(){try{[].forEach.call(document.querySelectorAll("#app .mh3-more .mh3-mb"),function(mb){if(mb.querySelector(".b20-skl"))return;var n=(S.skList||[]).length;
+      mb.appendChild(h("button",{type:"button",class:"pillbtn b20-skl",onclick:function(){go("skipped")}},"⏭ Skipped"+(n?" ("+n+")":"")))})}catch(e){}}
+  var MBT=0;try{new MutationObserver(function(){if(MBT)return;MBT=setTimeout(function(){MBT=0;moreBtn()},60)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true})}catch(e){}
+  /* "Too easy" ≥ 5 times in 7 days → one compact suggestion on Home */
+  function teN(){var t7=Date.now()-7*864e5;return (S.tooEasy||[]).filter(function(x){return x&&x.t>=t7}).length}
+  function nextLesson(){try{var m=obNext();if(!m)return go("home");var b=m.base||m,n=lsNextN(b.id);if(n&&typeof lessonN==="function"){lessonN(b,n);return}go(b.id)}catch(e){go("home")}}
+  function askLevel(){go("account");var k=0;(function poll(){var s=document.querySelector("#app .mya-lv");if(s){var it=s.closest(".b10-it"),bt=it&&it.querySelector(".b10-row");if(bt&&bt.getAttribute("aria-expanded")!=="true")bt.click();
+        try{(it||s).scrollIntoView({block:"center"})}catch(e){}return}if(++k<30)setTimeout(poll,100)})()}
+  window.b20AskLevel=askLevel;
+  function teHint(){var H=S.teHint;if(teN()<5&&!(H&&H.d===misDay()&&!H.x))return;if(H&&(H.d!==misDay()||H.x))return;
+    var w=document.querySelector("#app .mh.b14-home")||document.querySelector("#app .mh");if(!w||w.querySelector(".b20-te"))return;
+    if(!H){S.teHint={d:misDay()};save()}
+    var box=h("div",{class:"b20-te",role:"note"},h("span",{"aria-hidden":"true"},"😎"),
+      h("p",null,"Finding it too easy? ",h("button",{type:"button",class:"link",onclick:nextLesson},"Try the next lesson")," or ",h("button",{type:"button",class:"link",onclick:askLevel},"ask for a harder level →")),
+      h("button",{type:"button",class:"b20-x","aria-label":"Close",onclick:function(){S.teHint=S.teHint||{d:misDay()};S.teHint.x=1;save();box.remove()}},"✕"));
+    var hd=w.querySelector(".mh-head");if(hd&&hd.parentNode===w)hd.after(box);else w.insertBefore(box,w.firstChild)}
+  window.b20TeHint=teHint;
+  /* teacher: per-student page */
+  if(typeof adminOne==="function"){var ao=adminOne;adminOne=function(s){var r=ao.apply(this,arguments);try{var d=(s&&s.raw&&s.raw.data)||{},T=d.tooEasy||[],t7=Date.now()-7*864e5,n7=T.filter(function(x){return x&&x.t>=t7}).length,sl=(d.skList||[]).length;
+        var sec=[].filter.call(document.querySelectorAll("#app .adcard"),function(c){return /Lessons and tests/.test((c.querySelector("h3")||{}).textContent||"")})[0];
+        if(sec)sec.appendChild(h("p",{class:"b20-adm"},"⏭ Too easy: "+T.length+" (last 7 days: "+n7+") · Skipped for later: "+sl))}catch(e){console.error(e)}return r}}
+})();
+/* /LUISA-B20 */
 
 
 </script>
