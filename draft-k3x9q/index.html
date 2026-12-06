@@ -22900,7 +22900,7 @@ function obPassage(sk,R,n0,tot,later,done){var B=R.bank||OBBANK,pre=B===OBSHORT?
       done:function(r){var it=obLog(sk,lv,pre+sk+"-"+lv+"-"+(qi+1),r);R.items.push(it);res.push(it);R.tm[sk]+=Math.min(300,r.t);qi++;ask()}})})()}
 function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,SF=obSelfStart(S.obTmp&&S.obTmp.know),L0=SF.c,GU={};GU[SF.g]=SF.gi||0;
     R={items:[],cl:L0,gl:SF.g,gs:0,used:[],gUsed:GU,bank:LONG?OBBANK:OBSHORT,lisSkip:false,prod:["",""],tm:{read:0,lis:0,gap:0,prod:0},t0:Date.now(),L0:L0},plan=LONG?["read","lis","read","lis"]:["read","lis"],pi=0,gi=0;
-  function tot(){return Math.max(plan.filter(function(s){return !(R.lisSkip&&s==="lis")}).length*2+NG+1,R.items.length+2)}
+  function tot(){return Math.max(plan.filter(function(s){return !(R.lisSkip&&s==="lis")}).length*2+NG+2,R.items.length+3)}
   function nNow(){return R.items.length+1}
   function skipLis(){R.lisSkip=true;R.items=R.items.filter(function(x){return x.k!=="lis"});R.used=R.used.filter(function(u){return u.indexOf("lis")!==0});R.tm.lis=0;pi++;comp()}
   function comp(){while(pi<plan.length&&R.lisSkip&&plan[pi]==="lis")pi++;if(pi>=plan.length)return gram();
@@ -22920,7 +22920,7 @@ function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,SF
       ta.addEventListener("input",function(){var n=obWords(ta.value);cnt.textContent=n+(n===1?" word":" words")+(j?" · optional":"");cnt.classList.toggle("ok",n>=20);upd()});F.push(ta);return [ta,cnt]}
     var f1=mk(0),f2=mk(1),more=h("details",{class:"obmore"},h("summary",null,"➕ Want a more precise diagnosis? Write more (optional)"),
       h("div",{class:"obmorein"},h("p",{class:"q"},OBPROD[1][0]),h("small",{class:"hint"},"🇧🇷 "+OBPROD[1][1]),f2[0],h("div",{class:"obwrow"},f2[1])));
-    function fin(a,b){R.tm.prod+=Math.min(900,(Date.now()-t0)/1000);R.prod=[a,b];result()}
+    function fin(a,b){R.tm.prod+=Math.min(900,(Date.now()-t0)/1000);R.prod=[a,b];/* 06/12: 20 s of speaking with AI feedback */if(typeof tioSpeak==="function")tioSpeak(nNow()+1,tot(),function(sp){R.sp=sp||undefined;result()});else result()}
     function next(){var v=f1[0].value.trim(),v2=f2[0].value.trim();if(!v||(v.split(/[.!?\n]+/).filter(function(z){return obWords(z)>=2}).length<2&&obWords(v)<12)){fb.textContent="Write at least 2 sentences, or tap \"Skip\".";return}
       if(obIsPT(v)||(v2&&obIsPT(v2))){warn.hidden=false;fb.textContent="";return}fin(v,v2)}
     obTFrame(nNow(),tot(),"💬 Writing",h("div",{class:"obq"},h("p",{class:"q"},OBPROD[0][0]),
@@ -22928,7 +22928,7 @@ function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,SF
       h("small",{class:"hint"},"🇧🇷 "+OBPROD[0][1]),f1[0],h("div",{class:"obwrow"},f1[1]),more,warn,fb,
       h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost",onclick:function(){fin("","")}},"Skip"),h("button",{type:"button",class:"btn obnext",onclick:next},"See my result →"))));setTimeout(function(){f1[0].focus()},50)}
   function result(){var w=obWrite(R.prod),o=obCalc(R.items,w,MN);
-    obFinish(o.start,{v:2,short:LONG?undefined:1,comp:o.comp,gram:o.gram,prod:w.n?w.lv:"",me:R.prod,raw:[o.rd?o.rd.c:0,o.ls?o.ls.c:0,o.gr?o.gr.c:0,w.n],tm:R.tm,total:Math.round((Date.now()-R.t0)/1000),lisLater:R.lisSkip,
+    obFinish(o.start,{v:2,short:LONG?undefined:1,comp:o.comp,gram:o.gram,prod:w.n?w.lv:"",me:R.prod,raw:[o.rd?o.rd.c:0,o.ls?o.ls.c:0,o.gr?o.gr.c:0,w.n],tm:R.tm,total:Math.round((Date.now()-R.t0)/1000),lisLater:R.lisSkip,sp:R.sp,
       items:R.items,rd:o.rd,ls:o.ls,gr:o.gr,w:w,base:o.base,st:{cl:R.cl,used:R.used,L0:R.L0,g0:SF.g,gi:SF.gi}})}
   comp()}
 function obLisLater(){var O=S.ob,P=O&&O.pil;if(!P)return go("home");P.items=P.items||[];P.tm=P.tm||{};
@@ -31004,6 +31004,87 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   var mo=new MutationObserver(function(){if(sync.t)return;sync.t=setTimeout(function(){sync.t=0;sync()},30)});
   function start(){sync();var app=document.getElementById("app");if(app)mo.observe(app,{childList:true});mo.observe(document.body,{attributes:true,attributeFilter:["data-page"]})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+  }catch(e){}
+})();
+</script>
+<script>
+/* ===== SPEAKING WITH AI (06/12): 20 s of speaking in the placement test. The browser turns speech into text; only the text goes to our server function (speak-feedback), which asks the AI for feedback. Audio is never recorded or stored. ===== */
+(function(){
+  try{
+  var css=".spk{display:flex;flex-direction:column;gap:12px}"+
+  ".spk .q{margin:0}"+
+  ".spkmic{display:flex;align-items:center;gap:12px;flex-wrap:wrap}"+
+  ".spkbtn{min-height:52px;padding:10px 22px;border-radius:999px;border:3px solid #12152e;border-bottom-width:6px;background:#ffd166;color:#12152e;font:800 18px var(--label,inherit);cursor:pointer}"+
+  ".spkbtn.on{background:#ff8fd6;animation:spkp 1.2s ease-in-out infinite}"+
+  "@keyframes spkp{50%{box-shadow:0 0 0 10px rgba(255,143,214,.18)}}"+
+  ".spktime{font:800 28px var(--display,inherit);color:#b07800;min-width:56px}"+
+  ".spktx{min-height:72px;padding:12px 14px;border-radius:14px;border:2px solid #3a4180;background:#12152e;color:#fff;font:500 17px/1.45 var(--body,inherit)}"+
+  ".spktx:empty::before{content:attr(data-ph);color:#a4adc7}"+
+  ".spkpriv{font-size:14px;opacity:.8;margin:0}"+
+  ".spkfb{margin:16px 0;padding:16px;border-radius:18px;border:2px solid #3ccf9f;border-bottom-width:5px;background:#1f2456;color:#fff;text-align:left}"+
+  ".spkfb li,.spkfb .tip{color:#fff}"+
+  ".spkfb h3{margin:0 0 4px;font:800 20px var(--display,inherit);color:#ffd166}"+
+  ".spkfb .lvchip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:8px;background:#3ccf9f;color:#06311f;font:800 15px var(--label,inherit)}"+
+  ".spkfb ul{margin:8px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}"+
+  ".spkfb li{padding:8px 12px;border-radius:12px;background:#12152e;border:1px solid #3a4180;font-size:16px;line-height:1.4}"+
+  ".spkfb li.ok::before{content:'✓ ';color:#3ccf9f;font-weight:800}"+
+  ".spkfb .said{color:#ff9f9f;text-decoration:line-through}.spkfb .better{color:#3ccf9f;font-weight:700}"+
+  ".spkfb small{display:block;color:#c3c9e8;font-size:14px;margin-top:2px}"+
+  ".spkfb .tip{margin:8px 0 0;font-size:16px}";
+  var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+  var TASK="Tell me about your week. What did you do, and what are you going to do next?";
+  function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
+  function ask(text,mode,level){
+    return new Promise(function(res){
+      if(typeof SB==="undefined"||!SB||!SB.functions){res(null);return}
+      var done=false,t=setTimeout(function(){if(!done){done=true;res(null)}},20000);
+      SB.functions.invoke("speak-feedback",{body:{transcript:text,task:TASK,mode:mode||"placement",level:level||""}}).then(function(r){if(done)return;done=true;clearTimeout(t);res(r&&r.data&&!r.error?r.data:null)}).catch(function(){if(!done){done=true;clearTimeout(t);res(null)}})})}
+  window.tioSpeakAsk=ask;
+
+  window.tioSpeak=function(n,tot,cb){
+    var R0=SR(),txt="",rec=null,on=false,left=20,iv=null,
+      tx=h("div",{class:"spktx","aria-live":"polite","data-ph":R0?"Your words will appear here as you speak.":"Type here what you would say (2 or 3 sentences)."}),
+      time=h("span",{class:"spktime","aria-hidden":"true"},"0:20"),
+      fb=h("p",{class:"hint obfb"}),
+      btn=h("button",{type:"button",class:"spkbtn",onclick:toggle},"🎙️ Start speaking"),
+      nx=h("button",{type:"button",class:"btn obnext",onclick:finish},"See my result →");
+    if(!R0){tx.setAttribute("contenteditable","true");tx.setAttribute("role","textbox");btn.hidden=true;time.hidden=true}
+    function show(){time.textContent="0:"+(left<10?"0":"")+left}
+    function stop(){on=false;btn.classList.remove("on");btn.textContent="🎙️ Speak again";clearInterval(iv);try{rec&&rec.stop()}catch(e){}}
+    function toggle(){if(on){stop();return}
+      txt="";tx.textContent="";left=20;show();
+      try{rec=new R0();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
+        rec.onresult=function(e){var f="",i;for(i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+" ";txt=f.trim();tx.textContent=txt};
+        rec.onerror=function(e){if(e&&e.error==="not-allowed"){fb.textContent="🎙️ The microphone is blocked. Allow it in the browser, or tap \"Skip\".";}stop()};
+        rec.onend=function(){if(on){try{rec.start()}catch(e){}}};
+        rec.start();on=true;btn.classList.add("on");btn.textContent="⏹ Stop";fb.textContent="";
+        iv=setInterval(function(){left--;show();if(left<=0)stop()},1000)}catch(e){fb.textContent="Your browser can't listen here. Try Chrome or Edge, or tap \"Skip\"."}}
+    function finish(){if(on)stop();var t=(R0?txt:tx.textContent||"").trim();
+      if(t.split(/\s+/).filter(Boolean).length<3){fb.textContent=R0?"Tap 🎙️ and speak for a few seconds, or tap \"Skip\".":"Write 2 or 3 sentences, or tap \"Skip\".";return}
+      nx.disabled=true;nx.textContent="Listening to your answer…";
+      ask(t,"placement").then(function(d){cb({txt:t,typed:!R0,cefr:d&&d.cefr||"",strengths:d&&d.strengths||[],fix:d&&d.fix||[],tip:d&&d.tip||""})})}
+    obTFrame(n,tot,"🗣️ Speaking",h("div",{class:"obq spk"},
+      h("p",{class:"q"},TASK),
+      h("p",{class:"hint"},R0?"Speak for about 20 seconds. Simple English is fine!":"Your browser can't listen here, so type what you would say."),
+      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale por uns 20 segundos sobre a sua semana. Inglês simples já basta!"),
+      h("div",{class:"spkmic"},btn,time),tx,
+      h("p",{class:"spkpriv"},"🔒 Your voice is not recorded or stored. Only the words go to the AI for feedback."),
+      fb,
+      h("div",{class:"rowend"},h("button",{type:"button",class:"link oblater",onclick:function(){if(on)stop();cb(null)}},"🔇 Can't talk now? Skip"),nx)));
+  };
+
+  /* the result page: a speaking card with the AI feedback */
+  window.tioSpeakCard=function(sp){
+    if(!sp||!sp.txt)return null;
+    var box=h("section",{class:"spkfb","aria-label":"Speaking feedback"});
+    box.appendChild(h("h3",null,"🗣️ Your speaking",sp.cefr?h("span",{class:"lvchip"},sp.cefr):null));
+    if(!sp.cefr){box.appendChild(h("p",{class:"tip"},"We couldn't analyse your answer right now. You can practise speaking in every lesson."));return box}
+    var ul=h("ul");(sp.strengths||[]).forEach(function(x){ul.appendChild(h("li",{class:"ok"},x))});
+    (sp.fix||[]).forEach(function(f){ul.appendChild(h("li",null,h("span",{class:"said"},f.said)," → ",h("span",{class:"better"},f.better),f.why?h("small",null,f.why):null))});
+    box.appendChild(ul);if(sp.tip)box.appendChild(h("p",{class:"tip"},"💡 "+sp.tip));return box};
+  (function(){if(typeof obResult!=="function")return;var o=obResult;obResult=function(){var r=o.apply(this,arguments);
+    try{var P=S.ob&&S.ob.pil,c=P&&tioSpeakCard(P.sp),bt=Array.prototype.filter.call(document.querySelectorAll("#app button"),function(b){return /today's lesson/i.test(b.textContent)})[0],at=bt?(bt.parentNode.classList.contains("rowend")?bt.parentNode:bt):document.querySelector("#app .obcrit");if(c&&at)at.parentNode.insertBefore(c,at)}catch(e){}return r}})();
   }catch(e){}
 })();
 </script>
