@@ -32978,11 +32978,11 @@ obStart=function(){var d=door();S.obTmp={};if(d&&G3[d]){S.obTmp.goal=d;if(d==="c
 
 /* ---------- 3 · how to find the level ---------- */
 obIntro=function(){var T=S.obTmp||(S.obTmp={}),cam=T.goal==="cam",LQ=typeof window.tioLevelQuest==="function",list=[];
-  list.push(["quick","⚡","Quick check · about 5 min","Reading, listening, grammar, a little writing and 20 seconds of speaking.","🇧🇷 Teste rápido · uns 5 minutos"]);
-  if(LQ)list.push(["quest","🎮","Level Quest · a game, about 6 min","Climb the levels from A1 to C1. You have 3 lives.","🇧🇷 Um jogo: suba os níveis do A1 ao C1"]);
-  list.push(["full","🎯","Full diagnostic · about 10 min","More questions at each level: the most precise.","🇧🇷 Diagnóstico completo · uns 10 minutos"]);
+  list.push(["quick","⚡","Quick check","About 5 minutes. A bit of every skill.","🇧🇷 Teste rápido, uns 5 minutos"]);
+  if(LQ)list.push(["quest","🎮","Level Quest","About 6 minutes. Climb 5 floors with 3 hearts.","🇧🇷 Um jogo: suba os andares"]);
+  list.push(["full","🎯","Full diagnostic","About 10 minutes. The most precise.","🇧🇷 Diagnóstico completo, uns 10 minutos"]);
   var ch=obOpts(list,function(v){if(v==="quest")return quest();obTest(v==="full")});ch.classList.add("ob4t");
-  [].forEach.call(ch.children,function(b,i){var k=list[i][0];if(k==="quest"){b.classList.add("ob4feat");b.appendChild(h("span",{class:"ob4badge"},"⭐ NEW · GAME"))}
+  [].forEach.call(ch.children,function(b,i){var k=list[i][0];if(k==="quest"){b.classList.add("ob4feat");b.appendChild(h("span",{class:"ob4badge"},"⭐ New game"))}
     if(k==="full"&&cam)b.appendChild(h("span",{class:"ob4badge cam"},"BEST FOR CAMBRIDGE"))});
   var lv=h("div",{class:"ob4chips",hidden:true,role:"group","aria-label":"Choose your level"});
   OBLV.forEach(function(L){lv.appendChild(h("button",{type:"button",class:"ob4c",onclick:function(){T.selfLv=L;fin(L)}},L))});
@@ -33130,5 +33130,40 @@ var or=obResult;obResult=function(){var r=or.apply(this,arguments);try{
     R.appendChild(Lc);R.appendChild(Rc);R.classList.add("ysk-2c")}
 }catch(e){if(window.console)console.warn("Your skills:",e)}return r};
 }catch(e){if(window.console)console.warn("Your skills:",e)}})();
+</script>
+<script>
+/* ===== CHECAGEM VISUAL (06/12) — entrada e testes cabem na tela do notebook; letra ≥ 14 px; toque ≥ 44 px; uma ideia por linha ===== */
+(function(){try{
+var css=
+ /* about you: two columns on the computer */
+ "@media (min-width:1000px){body[data-page=ob] .card.obcard:has(.ob4){max-width:1040px!important;padding-top:12px!important}"+
+ ".ob4:has(.ob4doors){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;align-items:start;text-align:left}"+
+ ".ob4:has(.ob4doors)>.ob4sec:nth-child(1){grid-column:1;grid-row:1}.ob4:has(.ob4doors)>.ob4sec:nth-child(2){grid-column:2;grid-row:1}.ob4:has(.ob4doors)>.ob4sec:nth-child(3){grid-column:1;grid-row:2}.ob4:has(.ob4doors) .ob4go{grid-column:2;grid-row:2;align-self:end;justify-self:center}"+
+ "body[data-page=ob] .card.obcard:has(.ob4doors) .wbot,body[data-page=ob] .card.obcard:has(.ob4t) .wbot{display:none}"+
+ "body[data-page=ob] .card.obcard:has(.ob4doors) .wbot img{width:48px;height:48px}body[data-page=ob] .card.obcard:has(.ob4doors) h1{font-size:26px}"+
+ ".ob4 .ob4d{min-height:84px}"+
+ /* test choice: three tiles side by side */
+ "body[data-page=ob] .card.obcard:has(.ob4t){max-width:640px!important;padding-top:12px!important}body[data-page=ob] .card.obcard:has(.ob4t) .wbot img{width:48px;height:48px}"+
+ "body[data-page=ob] .card.obcard:has(.ob4t) > div:not([class]){display:none}body[data-page=ob] .card.obcard:has(.ob4t){gap:6px!important}body[data-page=ob] .card.obcard:has(.ob4t) .obopt{padding-top:8px!important;padding-bottom:8px!important}"+
+ /* reading question: text left, question right */
+ "body[data-page=ob] .card.obcard:has(.obchat){max-width:1080px!important}.obq:has(> .obchat){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 24px;align-items:start}.obq:has(> .obchat)>.obchat{grid-column:1;grid-row:1/6;margin:0}.obq:has(> .obchat)>*:not(.obchat){grid-column:2}"+
+ /* result */
+ "body[data-page=ob] .card.obcard.obres{padding-top:12px!important}}"+
+ /* card tops: less empty space */
+ "body[data-page=ob] .card.obcard .obprog{margin-top:0}"+
+ /* letters ≥ 14 px */
+ ".flab .lab,.obchat b,.obchat small,.obres .hint,.b9-lts small,.b9-lts i,.ob4badge{font-size:14px!important}"+
+ ".lq-brand{font-size:.9em!important}.lq-tag{font-size:.86em!important}.lq-qn{font-size:.9em!important}.lq-lad li .nm{font-size:.86em!important}.lq-tpt{font-size:.88em!important}"+
+ /* touch ≥ 44 px */
+ "body[data-page=ob] .link,body[data-page=account] .link,.obnav .link,.ob4adj button,.ob4adj a{min-height:44px;display:inline-flex;align-items:center}"+
+ ".lq-x{min-width:44px!important;min-height:44px!important}"+
+ ".tio-2l{display:block}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+/* one idea per line: split "English · Português" lines into two lines */
+function split2(root){try{(root||document).querySelectorAll("#app button,#app small,#app p,#app span").forEach(function(e){if(e.childElementCount||e.dataset.t2)return;var t=e.textContent;
+  var m=t.match(/^(I already have an account) · (Já tenho conta)$/)||t.match(/^(At least 8 characters) · (🇧🇷 pelo menos 8 caracteres)$/);
+  if(m){e.dataset.t2=1;e.textContent="";e.appendChild(document.createTextNode(m[1]));e.appendChild(h("span",{class:"tio-2l",style:"font-size:.9em;opacity:.85"},m[2]))}})}catch(x){}}
+new MutationObserver(function(){split2()}).observe(document.documentElement,{childList:true,subtree:true});split2();
+}catch(e){if(window.console)console.warn("Checagem visual:",e)}})();
 </script>
 </body></html>
