@@ -31371,10 +31371,12 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   ".spkfb li.ok::before{content:'✓ ';color:#3ccf9f;font-weight:800}"+
   ".spkfb .said{color:#ff9f9f;text-decoration:line-through}.spkfb .better{color:#3ccf9f;font-weight:700}"+
   ".spkfb small{display:block;color:#c3c9e8;font-size:14px;margin-top:2px}"+
-  ".spkfb .tip{margin:8px 0 0;font-size:16px}";
+  ".spkfb .tip{margin:8px 0 0;font-size:16px}"+
+  ".obcard.obtest .obtop .label{color:#34408f!important;opacity:1!important}"+
+  ".obcard .spktx{background:#fff;color:#1a2050;border-color:#9aa6dc}.obcard .spktx:empty::before{color:#6b7394}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
-  var TASK="Tell me about your week. What did you do, and what are you going to do next?";
+  var TASK="Tell me about your favourite place to eat. Where is it? What do you usually order? Why do you like it?";
   function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
   function ask(text,mode,level){
     return new Promise(function(res){
@@ -31408,7 +31410,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     obTFrame(n,tot,"🗣️ Speaking",h("div",{class:"obq spk"},
       h("p",{class:"q"},TASK),
       h("p",{class:"hint"},R0?"Speak for about 20 seconds. Simple English is fine!":"Your browser can't listen here, so type what you would say."),
-      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale por uns 20 segundos sobre a sua semana. Inglês simples já basta!"),
+      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale uns 20 segundos sobre o seu lugar favorito para comer: onde fica, o que você costuma pedir e por que gosta. Inglês simples já basta!"),
       h("div",{class:"spkmic"},btn,time),tx,
       h("p",{class:"spkpriv"},"🔒 Your voice is not recorded or stored. Only the words go to the AI for feedback."),
       fb,
