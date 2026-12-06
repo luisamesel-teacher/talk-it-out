@@ -40,11 +40,10 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: h });
   if (req.method !== "POST") return json({ error: "method" }, 405, h);
   try {
-    const auth = req.headers.get("Authorization") || "";
-    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
-      global: { headers: { Authorization: auth } },
-    });
-    const { data } = await sb.auth.getUser();
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_ANON_KEY") || "";
+    const sb = createClient(Deno.env.get("SUPABASE_URL")!, key);
+    const { data } = await sb.auth.getUser(token);
     if (!data || !data.user) return json({ error: "login" }, 401, h);
 
     const b = await req.json().catch(() => ({}));
@@ -63,19 +62,21 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         model: "claude-haiku-5-5",
-        max_tokens: 600,
+        max_tokens: 1500,
+        thinking: { type: "disabled" },
         system: SYSTEM,
         messages: [{ role: "user", content: `Mode: ${mode}\nTask: ${task}\nLevel of the lesson: ${level || "unknown"}\nStudent said: """${said}"""` }],
       }),
     });
-    if (!r.ok) return json({ error: "ai", status: r.status }, 502, h);
+    if (!r.ok) return json({ error: "ai", status: r.status, raw: (await r.text()).slice(0, 300) }, 502, h);
     const out = await r.json();
     const text = (out.content || []).map((c: { text?: string }) => c.text || "").join("");
     const m = text.match(/\{[\s\S]*\}/);
-    if (!m) return json({ error: "format" }, 502, h);
-    const fb = JSON.parse(m[0]);
+    if (!m) return json({ error: "format", raw: JSON.stringify(out).slice(0, 400) }, 502, h);
+    let fb;
+    try { fb = JSON.parse(m[0]); } catch (_p) { return json({ error: "parse", raw: text.slice(0, 600) }, 502, h); }
     return json({ cefr: fb.cefr, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "" }, 200, h);
-  } catch (_e) {
-    return json({ error: "server" }, 500, h);
+  } catch (e) {
+    return json({ error: "server", msg: String(e).slice(0, 300) }, 500, h);
   }
 });
