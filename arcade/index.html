@@ -32490,4 +32490,219 @@ if(typeof PTX_LS!=="undefined"){PTX_LS["firstjob"]={
 if(typeof LESSON_GAME!=="undefined"){LESSON_GAME.firstjob=["race","tennis"];LESSON_GAME.results=["duel","race"]}
 }catch(e){if(window.console)console.error("Trilha Work:",e)}})();
 </script>
+<script>
+/* ===== PRIMEIRA VISITA (06/12) =====
+   Fase 4 · the first visit (design approved by Luisa: claude/primeira-visita.md).
+   1) navIntro = the new landing page: "Real situations. / Real English.", video card (#tio-promo, poster until a video exists:
+      set window.TIO_PROMO_SRC = "url.mp4" to show a <video>), three doors (Travel · Work · Cambridge) remembered in localStorage "tioDoor",
+      Lume strip, "What you get", Start / I already have an account.
+   2) obStart → obAbout: ONE screen before the test (goal + "how much English" in 1 tap + "What do you want to improve most?" → S.ob.improve).
+   3) obIntro: Quick check · Level Quest (window.tioLevelQuest(cb), featured; hidden if it doesn't exist) · Full diagnostic · Skip.
+   4) obResult: "Your starting point" + milestone name (Travel/Work) or CEFR (Cambridge/others), "Start here", one level lower / higher.
+   5) obWeek: weekly goal (days × minutes) after the result (and before finishing on the skip paths) → S.ob.days, S.ob.mins.
+   Lume's face replaces the robot on the onboarding screens. ===== */
+(function(){
+try{
+if(window.NINTH||window.ONLY_GAMES)return;
+function lume(k){try{if(typeof LUME_IMG==="function")return LUME_IMG(k)}catch(e){}return ((typeof TIO_BASE!=="undefined"?TIO_BASE:"/")+"img/lume-"+(k||"neutral")+".webp")}
+function door(){try{return localStorage.getItem("tioDoor")||""}catch(e){return ""}}
+function setDoor(g){try{if(g)localStorage.setItem("tioDoor",g);else localStorage.removeItem("tioDoor")}catch(e){}}
+
+/* ---------- styles ---------- */
+var css=
+/* landing */
+"body[data-page=\"intro\"] .navrow,body[data-page=\"intro\"] .repfab{display:none!important}"+
+"@media (min-width:2400px){html body[data-page=\"intro\"] .wrap{max-width:1620px!important}body[data-page=\"intro\"] .lp{zoom:1.3}}"+
+".lp{display:grid;gap:22px;margin:10px auto 30px;color:#eef1ff;max-width:1180px}"+
+".lp-hero{display:grid;gap:22px;align-items:start}"+
+"@media (min-width:960px){.lp-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}}"+
+".lp-l,.lp-r{display:grid;gap:14px;min-width:0}"+
+".lp-h{margin:0;padding:0 0 14px;border-bottom:2px solid #3a4180;font:800 clamp(36px,7.6vw,58px)/1.04 'Bricolage Grotesque',var(--display,sans-serif);letter-spacing:-.01em}"+
+".lp-h span{display:block;color:#ffd166;text-shadow:0 0 22px rgba(255,209,102,.35)}.lp-h em{display:block;font-style:normal;color:#4cc9f0;text-shadow:0 0 20px rgba(76,201,240,.6)}"+
+".lp-d{margin:0;font-size:clamp(17px,2.2vw,20px);font-weight:700;line-height:1.4;max-width:34em}.lp-pt{margin:-6px 0 0;font-size:15px;color:#b9bde6;line-height:1.4}"+
+".lp-dq{margin:4px 0 0;font:800 15px var(--label,inherit);letter-spacing:.06em;text-transform:uppercase;color:#b9bde6}"+
+".lp-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}"+
+".lp-door{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:start;justify-items:start;gap:3px;padding:12px 14px 12px;border-radius:16px;background:#1f2456;border:2px solid #3b3f8f;border-bottom:5px solid var(--dc,#ffd166);color:#eef1ff;transition:transform .15s,border-color .15s}"+
+".lp-door:hover{transform:translateY(-2px);border-color:var(--dc,#ffd166)}.lp-door:focus-visible{outline:3px solid #4cc9f0;outline-offset:2px}"+
+".lp-door .ic{font-size:30px;line-height:1}.lp-door b{font-size:18px;color:#fff}.lp-door small{font-size:14px;line-height:1.3;color:#b9bde6}"+
+"@media (max-width:600px){.lp-doors{grid-template-columns:1fr}.lp-door{grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:10px 14px}.lp-door .ic{grid-row:span 2;font-size:28px}}"+
+".lp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.lp-go{min-height:52px;font-size:19px;padding-inline:34px}.lp-in{font-size:15px;min-height:44px;color:#ffd166!important}"+
+/* video card */
+".lp-vid{position:relative;aspect-ratio:16/9;width:100%;border-radius:20px;overflow:hidden;border:2px solid #3b3f8f;background:#0d1030;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(76,201,240,.08);container-type:inline-size}"+
+".lp-vid video{display:block;width:100%;height:100%;object-fit:cover}"+
+".lp-pos{position:absolute;inset:0;background:radial-gradient(circle at 78% 40%,rgba(76,201,240,.25),transparent 45%),radial-gradient(circle at 15% 90%,rgba(255,209,102,.16),transparent 40%),linear-gradient(135deg,#1a1f52,#10132e)}"+
+".lp-mock{position:absolute;left:6cqw;top:7cqw;width:52cqw;display:grid;gap:2.2cqw;padding:3.2cqw;border-radius:3cqw;background:#1f2456;border:.4cqw solid #3b3f8f;box-shadow:0 2cqw 5cqw rgba(0,0,0,.4)}"+
+".lp-mock .tg{font:800 3cqw/1 var(--label,inherit);color:#ffd166;letter-spacing:.04em}"+
+".lp-mock p{margin:0;padding:1.6cqw 2.4cqw;border-radius:2.4cqw;font-size:3.1cqw;line-height:1.25;background:#2b3170;color:#eef1ff;max-width:88%}"+
+".lp-mock p.r{justify-self:end;background:#4cc9f0;color:#0d1030;font-weight:700}"+
+".lp-mock .yt{justify-self:start;padding:1cqw 2.4cqw;border-radius:99px;border:.3cqw dashed #ffd166;color:#ffd166;font-weight:800;font-size:2.8cqw}"+
+".lp-face{position:absolute;right:8cqw;top:7cqw;width:27cqw;height:27cqw;border-radius:50%;box-shadow:0 0 0 .8cqw #ffd166,0 0 6cqw rgba(76,201,240,.55)}"+
+".lp-wave{position:absolute;right:15.5cqw;top:37cqw;display:flex;gap:1cqw;align-items:center;height:5cqw}.lp-wave i{width:1.2cqw;border-radius:1cqw;background:#4cc9f0;animation:lpw 1.2s ease-in-out infinite}"+
+".lp-wave i:nth-child(1){height:40%}.lp-wave i:nth-child(2){height:90%;animation-delay:.15s}.lp-wave i:nth-child(3){height:60%;animation-delay:.3s}.lp-wave i:nth-child(4){height:100%;animation-delay:.45s}.lp-wave i:nth-child(5){height:50%;animation-delay:.6s}"+
+"@keyframes lpw{50%{transform:scaleY(.45)}}@media (prefers-reduced-motion:reduce){.lp-wave i{animation:none}}"+
+".lp-soon{position:absolute;right:4cqw;bottom:4.5cqw;display:flex;align-items:center;gap:1.6cqw;padding:1.4cqw 3cqw 1.4cqw 1.4cqw;border-radius:99px;background:rgba(13,16,48,.82);border:.3cqw solid #3b3f8f;font-weight:700;font-size:max(13px,3cqw);color:#eef1ff;white-space:nowrap}"+
+".lp-soon .pl{display:grid;place-items:center;width:max(26px,6cqw);height:max(26px,6cqw);border-radius:50%;background:#ffd166;color:#12152e;font-size:max(12px,2.6cqw)}"+
+/* Lume strip + what you get */
+".lp-lume{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:16px;background:#1f2456;border:2px solid #3b3f8f}"+
+".lp-lume img{width:56px;height:56px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #ffd166}.lp-lume b{display:block;font-size:17px;color:#fff;line-height:1.3}.lp-lume span{display:block;font-size:15px;color:#d5d8f5}.lp-lume small{display:block;font-size:14px;color:#9ea3d6;margin-top:2px}"+
+".lp-get{display:grid;gap:8px}.lp-get ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}"+
+".lp-get li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:#171b45;border:2px solid #2d3274;font-size:15px;font-weight:700;line-height:1.3}.lp-get li span{font-size:24px;line-height:1}"+
+"@media (max-width:900px){.lp-get ul{grid-template-columns:repeat(2,minmax(0,1fr))}}"+
+/* onboarding: Lume as the guide */
+".obcard .wbot.ob4lume{animation:none;font-size:0;line-height:0}.ob4lume img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px #ffd166}"+
+/* one screen before the test (light sign-in card) */
+".ob4{display:grid;gap:16px;text-align:left;margin-top:4px}.ob4sec{display:grid;gap:8px}"+
+".ob4q{margin:0;font-weight:800;font-size:17px;line-height:1.3;color:#17213b}.ob4q small{display:block;font-weight:600;font-size:14px;color:#4a5578}"+
+".ob4doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}"+
+".ob4d{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:2px;text-align:center;padding:10px 6px;border-radius:14px;background:#f5f8ff;border:2px solid #c9d3f0;color:#17213b}"+
+".ob4d .ic{font-size:26px;line-height:1}.ob4d b{font-size:16px}.ob4d small{font-size:14px;color:#4a5578}"+
+".ob4d[aria-pressed=true],.ob4c[aria-pressed=true],.ob4k[aria-pressed=true]{background:#ffd166!important;border-color:#c99a2e!important}"+
+".ob4d:focus-visible,.ob4c:focus-visible,.ob4k:focus-visible{outline:3px solid #3b5bdb;outline-offset:2px}"+
+".ob4chips{display:flex;flex-wrap:wrap;gap:8px}"+
+".ob4c{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#f5f8ff;border:2px solid #c9d3f0;color:#17213b;font-weight:700;font-size:16px}"+
+".ob4know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media (max-width:520px){.ob4know{grid-template-columns:1fr}}"+
+".ob4k{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:1px;padding:8px 12px;border-radius:12px;background:#f5f8ff;border:2px solid #c9d3f0;color:#17213b}.ob4k b{font-size:16px;line-height:1.25}.ob4k small{font-size:14px;color:#4a5578}"+
+".ob4go{justify-self:center;min-width:220px;min-height:50px;font-size:18px}.ob4go[disabled]{opacity:.5;cursor:not-allowed}"+
+/* test choice */
+".ob4t{display:grid;gap:10px;text-align:left}.ob4t .obopt{position:relative}"+
+".ob4t .obopt.ob4feat{border:2px solid #3b5bdb!important;background:linear-gradient(135deg,#eef3ff,#fff6dc)!important;box-shadow:0 6px 18px rgba(59,91,219,.18)}"+
+".ob4badge{position:absolute;top:-10px;right:12px;padding:2px 10px;border-radius:99px;background:#3b5bdb;color:#fff;font:800 13px/1.6 var(--label,inherit);letter-spacing:.03em}"+
+".ob4badge.cam{background:#17613f}"+
+".ob4skip{justify-self:center;font-size:15px;min-height:40px}.ob4sk{display:grid;gap:10px;padding:12px;border-radius:14px;background:#f5f8ff;border:2px dashed #c9d3f0}"+
+".ob4sk .rowend{justify-content:center;flex-wrap:wrap;gap:8px}.ob4sk .ob4chips{justify-content:center}"+
+/* result */
+".ob4ms{display:grid;justify-items:center;gap:2px;margin:2px 0}.ob4ms b{font:900 clamp(30px,7vw,42px)/1.05 var(--display,inherit);color:#1f3a8a}.ob4ms small{font-size:15px;font-weight:700;color:#4a5578}"+
+".ob4adj{display:grid;justify-items:center;gap:2px;margin:0}.ob4adj .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.ob4adj .link{font-size:15px;min-height:36px}.ob4adj small{font-size:14px;color:#4a5578}"+
+/* weekly goal */
+".ob4wk{display:grid;gap:16px;text-align:left}";
+var st=document.createElement("style");st.id="ob4-css";st.textContent=css;document.head.appendChild(st);
+
+/* ---------- 1 · landing page ---------- */
+var DOORS=[["travel","✈️","Travel","Airports, hotels, food","#ffd166"],["work","💼","Work","Meetings, calls, emails","#4cc9f0"],["cam","🎓","Cambridge","B2 First · C1 Advanced","#7ee0a1"]];
+function promo(){var v=h("div",{class:"lp-vid",id:"tio-promo"});
+  if(window.TIO_PROMO_SRC){v.appendChild(h("video",{src:window.TIO_PROMO_SRC,controls:true,playsinline:true,preload:"metadata",poster:window.TIO_PROMO_POSTER||null}));return v}
+  v.setAttribute("role","img");v.setAttribute("aria-label","A lesson chat at the airport and Lume, the AI tutor. Video coming soon.");
+  v.appendChild(h("div",{class:"lp-pos","aria-hidden":"true"},
+    h("div",{class:"lp-mock"},h("span",{class:"tg"},"✈️ AT THE AIRPORT"),h("p",null,"Excuse me, where's gate 12?"),h("p",{class:"r"},"Straight ahead, on your left."),h("span",{class:"yt"},"🎤 Your turn")),
+    h("img",{class:"lp-face",src:lume("neutral"),alt:""}),h("div",{class:"lp-wave"},h("i"),h("i"),h("i"),h("i"),h("i")),
+    h("div",{class:"lp-soon"},h("span",{class:"pl"},"▶"),"Video coming soon")));return v}
+navIntro=function(){var a=app();cur={k:"intro"};document.body.setAttribute("data-page","intro");
+  function go2(mode){try{sessionStorage.setItem("tioIntro","1")}catch(e){}try{history.replaceState(null,"","#account")}catch(e){}cur=null;bar();acctPage(mode)}
+  var doors=h("div",{class:"lp-doors"});
+  DOORS.forEach(function(d){doors.appendChild(h("button",{type:"button",class:"lp-door",style:"--dc:"+d[4],onclick:function(){setDoor(d[0]);try{S.obTmp={goal:d[0]}}catch(e){}go2("up")}},
+    h("span",{class:"ic","aria-hidden":"true"},d[1]),h("b",null,d[2]),h("small",null,d[3])))});
+  var get=[["📘","Lessons from real situations"],["🎮","Games to practise"],["🗣️","Speaking practice with Lume"],["✍️","Writing Studio for Cambridge"]];
+  a.appendChild(h("section",{class:"lp"},
+    h("div",{class:"lp-hero"},
+      h("div",{class:"lp-l"},
+        h("h1",{class:"lp-h"},h("span",null,"Real situations."),h("em",null,"Real English.")),
+        h("p",{class:"lp-d"},"An English course for Brazilian adults, from A1 to C1."),
+        h("p",{class:"lp-pt",lang:"pt"},"🇧🇷 Inglês de situações reais, do básico ao avançado."),
+        h("p",{class:"lp-dq",id:"lp-dq"},"Where do you want to go?"),
+        (doors.setAttribute("role","group"),doors.setAttribute("aria-labelledby","lp-dq"),doors),
+        h("div",{class:"lp-cta"},h("button",{type:"button",class:"btn lp-go",onclick:function(){go2("up")}},"Start →"),
+          h("button",{type:"button",class:"link lp-in",onclick:function(){go2("in")}},"I already have an account · Já tenho conta"))),
+      h("div",{class:"lp-r"},promo(),
+        h("div",{class:"lp-lume"},h("img",{src:lume("neutral"),alt:"Lume"}),h("div",null,h("b",null,"Practise speaking with Lume, your AI tutor"),
+          h("span",null,"She listens and gives you friendly feedback."),h("small",null,"Talk It Out AI tutor, powered by Claude"))))),
+    h("div",{class:"lp-get"},h("p",{class:"lp-dq"},"What you get"),h("ul",null,get.map(function(g){return h("li",null,h("span",{"aria-hidden":"true"},g[0]),g[1])})))));
+  window.scrollTo(0,0)};
+/* the old intro may already be on screen (the first route runs before this block loads) */
+function reIntro(){try{if(document.body.getAttribute("data-page")==="intro"&&!document.getElementById("tio-promo")&&navIntroOn()){cur=null;bar();navIntro()}}catch(e){}}
+reIntro();setTimeout(reIntro,0);document.addEventListener("DOMContentLoaded",reIntro);
+
+/* ---------- Lume instead of the robot on the onboarding screens ---------- */
+var of0=obFrame;obFrame=function(){var r=of0.apply(this,arguments);
+  try{var b=document.querySelector("#app .obcard .wbot");if(b){b.textContent="";b.classList.add("ob4lume");b.appendChild(h("img",{src:lume("neutral"),alt:""}))}}catch(e){}return r};
+
+/* ---------- 2 · one screen before the test ---------- */
+var G3={travel:["✈️","Travel","Viajar"],work:["💼","Work","Trabalho"],cam:["🎓","Cambridge","B2 / C1"]},
+  GM=[["live","🏠","Living abroad"],["conf","💬","General English"],["zero","🌱","Start from zero"]],
+  IMP=[["speak","🗣️","Speaking"],["listen","🎧","Listening"],["read","📖","Reading"],["write","✍️","Writing"],["gram","🧩","Grammar"],["vocab","🔤","Vocabulary"]];
+window.obAbout=function(){var T=S.obTmp||(S.obTmp={});if(!T.improve)T.improve=[];
+  var goBtn=h("button",{type:"button",class:"btn ob4go",disabled:true,onclick:next},"Continue →"),knowSec,all=[];
+  function sync(){all.forEach(function(x){x[0].setAttribute("aria-pressed",x[1]()?"true":"false")});knowSec.hidden=T.goal==="zero";goBtn.disabled=!T.goal||(T.goal!=="zero"&&!T.know)}
+  function pickGoal(g){T.goal=g;T.exam=g==="cam"?(OBEX[0]&&OBEX[0][0])||"c1adv":null;setDoor(g==="travel"||g==="work"||g==="cam"?g:"");sync()}
+  var doors=h("div",{class:"ob4doors",role:"group","aria-label":"Your goal"});
+  ["travel","work","cam"].forEach(function(k){var d=G3[k],b=h("button",{type:"button",class:"ob4d",onclick:function(){pickGoal(k)}},h("span",{class:"ic","aria-hidden":"true"},d[0]),h("b",null,d[1]),h("small",null,d[2]));all.push([b,function(){return T.goal===k}]);doors.appendChild(b)});
+  var more=h("div",{class:"ob4chips",role:"group","aria-label":"Other goals"});
+  GM.forEach(function(g){var b=h("button",{type:"button",class:"ob4c",onclick:function(){pickGoal(g[0])}},h("span",{"aria-hidden":"true"},g[1]),g[2]);all.push([b,function(){return T.goal===g[0]}]);more.appendChild(b)});
+  var kn=h("div",{class:"ob4know",role:"group","aria-label":"How much English do you think you know?"});
+  OBSELF.forEach(function(gr){gr[4].forEach(function(o){var b=h("button",{type:"button",class:"ob4k",onclick:function(){T.know=o[0];T.selfLv=o[3];sync()}},h("b",null,o[1]),h("small",{lang:"pt"},o[2]));
+    all.push([b,function(){return T.know===o[0]}]);kn.appendChild(b)})});
+  var imp=h("div",{class:"ob4chips",role:"group","aria-label":"What do you want to improve most?"});
+  IMP.forEach(function(x){var b=h("button",{type:"button",class:"ob4c",onclick:function(){var i=T.improve.indexOf(x[0]);if(i<0)T.improve.push(x[0]);else T.improve.splice(i,1);sync()}},h("span",{"aria-hidden":"true"},x[1]),x[2]);
+    all.push([b,function(){return T.improve.indexOf(x[0])>=0}]);imp.appendChild(b)});
+  knowSec=h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"How much English do you think you know?",h("small",{lang:"pt"},"🇧🇷 Quanto inglês você acha que sabe?")),kn);
+  function next(){if(goBtn.disabled)return;if(T.goal==="zero"){T.know="none";T.selfLv="A1"}
+    if(T.goal==="zero"||T.know==="none")return obWeek(function(){obFinish("A1",null)},obAbout);obIntro()}
+  obFrame(1,3,hi("Welcome, {n}!"),"🇧🇷 Conte um pouco sobre você.",
+    h("div",{class:"ob4"},
+      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What's your goal?",h("small",{lang:"pt"},"🇧🇷 Qual é o seu objetivo?")),doors,more),
+      knowSec,
+      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What do you want to improve most?",h("small",{lang:"pt"},"🇧🇷 O que você mais quer melhorar? Escolha quantos quiser.")),imp),
+      goBtn),null);
+  sync()};
+/* the old goal screen may already be on screen (first route before this block loads) */
+function reOb(){try{if(document.body.getAttribute("data-page")==="ob"&&S.name&&!S.ob&&!window.LVRQ&&!document.querySelector("#app .ob4")&&/main goal/.test((document.querySelector("#app .obcard h1")||{}).textContent||""))obStart()}catch(e){}}
+setTimeout(reOb,0);document.addEventListener("DOMContentLoaded",reOb);
+obStart=function(){var d=door();S.obTmp={};if(d&&G3[d]){S.obTmp.goal=d;if(d==="cam")S.obTmp.exam=(OBEX[0]&&OBEX[0][0])||"c1adv"}obAbout()};
+
+/* ---------- 3 · how to find the level ---------- */
+obIntro=function(){var T=S.obTmp||(S.obTmp={}),cam=T.goal==="cam",LQ=typeof window.tioLevelQuest==="function",list=[];
+  list.push(["quick","⚡","Quick check · about 5 min","Reading, listening, grammar, a little writing and 20 seconds of speaking.","🇧🇷 Teste rápido · uns 5 minutos"]);
+  if(LQ)list.push(["quest","🎮","Level Quest · a game, about 6 min","Climb the levels from A1 to C1. You have 3 lives.","🇧🇷 Um jogo: suba os níveis do A1 ao C1"]);
+  list.push(["full","🎯","Full diagnostic · about 10 min","More questions at each level: the most precise.","🇧🇷 Diagnóstico completo · uns 10 minutos"]);
+  var ch=obOpts(list,function(v){if(v==="quest")return quest();obTest(v==="full")});ch.classList.add("ob4t");
+  [].forEach.call(ch.children,function(b,i){var k=list[i][0];if(k==="quest"){b.classList.add("ob4feat");b.appendChild(h("span",{class:"ob4badge"},"⭐ NEW · GAME"))}
+    if(k==="full"&&cam)b.appendChild(h("span",{class:"ob4badge cam"},"BEST FOR CAMBRIDGE"))});
+  var lv=h("div",{class:"ob4chips",hidden:true,role:"group","aria-label":"Choose your level"});
+  OBLV.forEach(function(L){lv.appendChild(h("button",{type:"button",class:"ob4c",onclick:function(){T.selfLv=L;fin(L)}},L))});
+  function fin(L){obWeek(function(){obFinish(L,null)},obIntro)}
+  var sk=h("div",{class:"ob4sk",hidden:true},h("p",{class:"ob4q"},"No test today?",h("small",{lang:"pt"},"🇧🇷 Sem teste hoje? Você pode fazer depois.")),
+    h("div",{class:"rowend"},h("button",{type:"button",class:"ob4c",onclick:function(){fin("A1")}},"🌱 Start from the beginning"),
+      h("button",{type:"button",class:"ob4c",onclick:function(){lv.hidden=!lv.hidden}},"🎯 I know my level")),lv);
+  obFrame(2,3,"How do you want to find your level?","🇧🇷 Como você quer descobrir o seu nível?",
+    h("div",{class:"ob4t"},h("p",{class:"obnote"},"The questions adapt to you. Not sure? Tap “I don't know”.",h("br"),h("small",{lang:"pt"},"🇧🇷 As perguntas se adaptam a você. Não sabe? Toque em “I don't know”.")),ch,
+      h("button",{type:"button",class:"link ob4skip","aria-expanded":"false",onclick:function(e){sk.hidden=!sk.hidden;e.currentTarget.setAttribute("aria-expanded",sk.hidden?"false":"true")}},"Skip the test"),sk),obAbout)};
+function quest(){try{window.tioLevelQuest(function(r){if(!r)return obIntro();var L=typeof r==="string"?r:(r.start||r.level),P=(r&&typeof r==="object"&&r.pil)||{v:2,quest:1,items:(r&&r.items)||[]};
+  if(OBLV.indexOf(L)<0)L="A1";obFinish(L,P)})}catch(e){console.error(e);obTest(false)}}
+
+/* ---------- 5 · weekly goal (days × minutes) ---------- */
+window.obWeek=function(done,back){var T=S.obTmp,O=T?T:(S.ob||{}),days=+O.days||3,mins=+O.mins||15;
+  var dRow=h("div",{class:"ob4chips",role:"group","aria-label":"Days a week"}),mRow=h("div",{class:"ob4chips",role:"group","aria-label":"Minutes a day"}),bd=[],bm=[];
+  function sync(){bd.forEach(function(x){x[0].setAttribute("aria-pressed",x[1]===days?"true":"false")});bm.forEach(function(x){x[0].setAttribute("aria-pressed",x[1]===mins?"true":"false")})}
+  [1,2,3,4,5,6,7].forEach(function(n){var b=h("button",{type:"button",class:"ob4c",onclick:function(){days=n;sync()}},n+(n===1?" day":" days"));bd.push([b,n]);dRow.appendChild(b)});
+  OBT.forEach(function(o){var b=h("button",{type:"button",class:"ob4c",onclick:function(){mins=o[0];sync()}},"⏱️ "+o[1]);bm.push([b,o[0]]);mRow.appendChild(b)});
+  function ok(){if(S.obTmp){S.obTmp.days=days;S.obTmp.mins=mins;S.obTmp.wk=1}else if(S.ob){S.ob.days=days;S.ob.mins=mins;S.ob.wk=1;save()}done()}
+  obFrame(3,3,"Your weekly goal","🇧🇷 A sua meta da semana",
+    h("div",{class:"ob4wk"},
+      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"How many days a week?",h("small",{lang:"pt"},"🇧🇷 Quantos dias por semana? Quaisquer dias.")),dRow),
+      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"How long each day?",h("small",{lang:"pt"},"🇧🇷 Quanto tempo por dia?")),mRow),
+      h("button",{type:"button",class:"btn ob4go",onclick:ok},"Let's go →")),back||null);
+  sync()};
+var ofin=obFinish;obFinish=function(start,pil){var T=S.obTmp||{},Q=window.LVRQ,keep={improve:T.improve,days:T.days,wk:T.wk};
+  var r=ofin.apply(this,arguments);
+  try{if(!Q&&S.ob){if(keep.improve)S.ob.improve=keep.improve.slice();if(keep.days)S.ob.days=keep.days;if(keep.wk)S.ob.wk=1;setDoor("");save()}}catch(e){console.error(e)}return r};
+
+/* ---------- 4 · the result ---------- */
+var MS={travel:{A1:"First trip",A2:"Easy traveller",B1:"Confident traveller",B2:"Independent traveller",C1:"Expert traveller"},
+  work:{A1:"First day at work",A2:"Team member",B1:"Confident professional",B2:"Fluent professional",C1:"Expert professional"}};
+var ores=obResult;obResult=function(){var r=ores.apply(this,arguments);
+  try{var O=S.ob||{},L=O.start||"A1",R=document.querySelector("#app .obres");if(!R)return r;
+    var h1=R.querySelector("h1");if(h1){h1.textContent=hi("Your starting point, {n}");R.insertBefore(h("div",{class:"wbot ob4lume","aria-hidden":"true"},h("img",{src:lume("neutral"),alt:""})),h1)}
+    var big=R.querySelector(".lvbig"),ms=MS[O.goal]&&MS[O.goal][L];
+    if(big){var nb=ms?h("div",{class:"ob4ms"},h("b",null,ms),h("small",null,"≈ "+L)):h("div",{class:"ob4ms"},h("b",null,L),O.goal==="cam"?h("small",null,"Your goal: "+(L==="C1"?"C1 Advanced":L==="B2"?"B2 First, then C1 Advanced":"B2 First and C1 Advanced")):null);big.replaceWith(nb)}
+    var bt=[].filter.call(R.querySelectorAll("button"),function(b){return /today's lesson/i.test(b.textContent)})[0];
+    if(bt){var nbt=h("button",{type:"button",class:"btn",onclick:function(){if(S.ob&&S.ob.wk)go("home");else obWeek(function(){go("home")},obResult)}},"Start here (recommended) →");bt.replaceWith(nbt);
+      var i=OBLV.indexOf(L),lk=h("div",{class:"lk"});
+      function mv(d){S.ob.start=OBLV[i+d];save();obResult()}
+      if(i>0)lk.appendChild(h("button",{type:"button",class:"link",onclick:function(){mv(-1)}},"Start one level lower"));
+      if(i<OBLV.length-1)lk.appendChild(h("button",{type:"button",class:"link",onclick:function(){mv(1)}},"Start one level higher"));
+      var row=nbt.parentNode&&nbt.parentNode.classList.contains("rowend")?nbt.parentNode:nbt;
+      row.after(h("div",{class:"ob4adj"},lk,h("small",null,"Your level adjusts as you study.")))}
+    [].forEach.call(R.querySelectorAll("details .hint"),function(x){if(/Too easy\?/.test(x.textContent))x.remove()})}catch(e){console.error(e)}return r};
+}catch(e){if(window.console)console.error("Primeira visita:",e)}
+})();
+</script>
 </body></html>
