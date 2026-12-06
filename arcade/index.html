@@ -13718,7 +13718,7 @@ function meseland(onLv){
       h("button",{class:"mes-b mes-arr mes-next",type:"button","aria-label":"Move forward",onclick:function(){pick(sel+1)}},"▶")));
     var nMods=stops().filter(function(q){return !q.bonus}).length;
     if(nx&&(sel>=nMods-1||(d===ms.length&&ms.length)))card.appendChild(h("button",{class:"mes-b mes-go mes-sail",type:"button",onclick:function(){goLv(nx,"start")}},"⛵ Sail to "+nx+" · "+MESNAME[nx]+" →"));
-    card.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" Final tests"+(d===ms.length&&ms.length?" · island complete! 🏅":biz?" · always open · English for work, A2 → C1":nx?" · pass them all to sail to "+MESNAME[nx]:""))));
+    card.appendChild(h("div",{class:"mes-prog"},h("div",{class:"mes-bar"},h("i",{style:"width:"+(ms.length?Math.round(d/ms.length*100):0)+"%"})),h("small",null,d+" / "+ms.length+" Final tests"+(d===ms.length&&ms.length?" · island complete! 🏅":biz?" · always open · English for work, A1 → C1":nx?" · pass them all to sail to "+MESNAME[nx]:""))));
     if(biz){card.appendChild(h("p",{class:"mes-hint"},"◀ ▶ keys or swipe to walk · English for work, one lesson per level (A2 → C1)",h("button",{type:"button",class:"mhlink",onclick:function(){go("avatars/mapheroes")}},"🧭 Change your hero")));return}
     var wbx=h("div",{class:"mes-extra"},h("button",{class:"mes-b mes-test",type:"button",onclick:function(){go("wboss/"+lv)}},((S.crown||{})[lv]?"👑 ":"🏰 ")+"Final Challenge · Castle"),worldMods(lv).length>=2?h("button",{class:"mes-b mes-test",type:"button",onclick:function(){go("ckp/"+lv)}},((S.ckp||{})[lv]?"✅ ":"🧭 ")+"Checkpoint · optional"):null,worldDone(lv)?h("button",{class:"mes-b mes-go",type:"button",onclick:function(){go("lvcert/"+lv)}},"📜 "+lv+" certificate"):null);card.appendChild(wbx);
     card.appendChild(hint)}
@@ -13904,7 +13904,7 @@ function route(){
   document.body.setAttribute("data-tone",m?(TONE[m.id]||{A1:"sand",A2:"mint",B1:"lilac",B2:"sky"}[m.lv]):(TONE[k]||""));
   if(k==="qw"&&!window.ONLY_GAMES){if(kp[1])qwPage(kp[1]);else qwList();return}
   if(k==="sports"&&!m){sportsHub();return}
-  if(!m&&k.indexOf("trk-")===0&&typeof TRACKS!=="undefined"&&TRACKS[k.slice(4)]){trackHub(k.slice(4));return}
+  if(!m&&k.indexOf("trk-")===0&&typeof TRACKS!=="undefined"&&TRACKS[k.slice(4)]){trackHub(k.slice(4)==="biz"?"work":k.slice(4));return}
   if(!m&&k==="goals"&&typeof goalsPage==="function"){goalsPage(false);return}
   if(m)modulePage(m,part);else if(k==="arcade"&&!window.ONLY_GAMES)arcadePage(kp[1]);else if(k==="avatars")avatars();else if(k==="verbs"){if(kp[1]&&typeof vlPage==="function"&&VLM[kp[1]]&&mod(kp[1]))vlPage(mod(kp[1]));else verbs()}else if(k==="review")review(false);else if(k==="mistakes")mistakes();else if(k==="emails")mail(0);else if(k==="essays")essay(0);else if(k==="spelling")spelling();else if(k==="sentences")gym();else if(k==="stories")storyList();else if(k==="culture")culture();else if(k==="numbers")numbers(0);else if(k==="words")words();else if(k==="voice")voicePage();else if(k==="menu")menu();else if(k==="start")place();else home();
 }
@@ -16580,20 +16580,20 @@ INPUT2["b2-3"].l2={who:"IT support",name:"Marcus",
   ["My hair is too long. I'm going to ___ tomorrow.",["have it cut","cut it by someone","have cut it"],"grammar","Object before the participle: have it cut."],
   ["Which sentence means someone else fixed it?",["I had my phone repaired.","I had repaired my phone.","I repaired my phone."],"grammar","had + object + participle = someone else did it. “I had repaired” is past perfect: you did it."],
   ["Could you tell me ___?",["when the laptop will be ready","when will the laptop be ready","when the laptop will it be ready"],"grammar","Indirect question: normal order — the laptop will be ready."]]};
-INPUT2.meetings={who:"Team leader",name:"Priya",grN:2,
+INPUT2.meetings={who:"Team leader",name:"Priya",grN:1,
  conv:[
   ["them","Right, let's get started. The new app launches on the first of March. **What do you think**?","Certo, vamos começar. O aplicativo novo lança no dia primeiro de março. O que você acha?"],
   ["me","**I think it's** a bit early. We still need more time for testing.","Acho que é um pouco cedo. Ainda precisamos de mais tempo para testes."],
   ["them","Hmm. And Leo? **Does he agree**?","Hum. E o Leo? Ele concorda?"],
   ["me","He's on holiday this week, but he sent me a message. **He agrees** with me.","Ele está de férias esta semana, mas me mandou mensagem. Ele concorda comigo."],
-  ["them","OK. **How about moving** the launch to the fifteenth?","Ok. Que tal passar o lançamento para o dia quinze?"],
+  ["them","OK. How about moving the launch to the fifteenth?","Ok. Que tal passar o lançamento para o dia quinze?"],
   ["me","**That sounds good.** Two more weeks is perfect.","Parece bom. Mais duas semanas é perfeito."],
   ["them","Great. Now, the budget. **I don't think** we can spend more on ads.","Ótimo. Agora, o orçamento. Acho que não podemos gastar mais com anúncios."],
-  ["me","**I see your point, but** we need more people to know about the app. **Why don't we** use social media? It's cheaper.","Entendo, mas precisamos que mais pessoas conheçam o app. Por que não usamos redes sociais? É mais barato."],
+  ["me","**I see your point, but** we need more people to know about the app. Why don't we use social media? It's cheaper.","Entendo, mas precisamos que mais pessoas conheçam o app. Por que não usamos redes sociais? É mais barato."],
   ["them","**I'm not sure about that.** Who has time to do it?","Não tenho certeza. Quem tem tempo para fazer isso?"],
-  ["me","I can do it. **I'm going to** make a plan this week.","Eu posso. Vou fazer um plano esta semana."],
+  ["me","I can do it. I'm going to make a plan this week.","Eu posso. Vou fazer um plano esta semana."],
   ["them","Brilliant. So, to sum up: the launch moves to the fifteenth, and you're doing social media.","Ótimo. Então, resumindo: o lançamento passa para o dia quinze, e você cuida das redes sociais."],
-  ["me","Exactly. **Let's** meet again next Monday.","Exatamente. Vamos nos reunir de novo na segunda que vem."],
+  ["me","Exactly. Let's meet again next Monday.","Exatamente. Vamos nos reunir de novo na segunda que vem."],
   ["them","Good idea. Thanks, everyone. That was quick for once!","Boa ideia. Obrigada, pessoal. Desta vez foi rápido!"]],
  convQs:[
   ["What is the meeting mainly about?",["The plans for a new product.","A problem with a client.","Choosing a new team leader."],"gist","The launch date and the budget for the new app. ⟦O lançamento do aplicativo.⟧"],
@@ -16602,7 +16602,7 @@ INPUT2.meetings={who:"Team leader",name:"Priya",grN:2,
   ["Why does Priya agree in the end?",["Someone offers to take care of it.","Leo sends a message.","The budget gets bigger."],"inference","The speaker says “I can do it.” ⟦Alguém se ofereceu.⟧"],
   ["“That was quick for once!” suggests that…",["their meetings usually take a long time","the meeting was too short","Priya is in a hurry"],"inference","For once = this time, which is unusual. ⟦Desta vez (normalmente não é assim).⟧"]],
  text:{genre:"Meeting notes",title:"📝 App launch meeting — notes",
-  body:"Date: Monday 10 February\nPresent: Priya (team leader), the design team. Leo was away.\n\n1. Launch date: The team **thinks** the first of March is too early because testing isn't finished. **Everyone agreed** to move the launch to 15 March.\n\n2. Budget: Priya **doesn't think** we can spend more on ads. **The team suggested** using social media because it is cheaper.\n\n3. Next steps: The design team **is going to** prepare a social media plan this week. Priya **is going to** talk to the director about the new date.\n\nNext meeting: Monday 17 February, 10 am. Please bring your ideas for posts!",
+  body:"Date: Monday 10 February\nPresent: Priya (team leader), the design team. Leo was away.\n\n1. Launch date: The team **thinks** the first of March is too early because testing isn't finished. **Everyone agreed** to move the launch to 15 March.\n\n2. Budget: Priya **doesn't think** we can spend more on ads. The team suggested using social media because it is cheaper.\n\n3. Next steps: The design team is going to prepare a social media plan this week. Priya is going to talk to the director about the new date.\n\nNext meeting: Monday 17 February, 10 am. Please bring your ideas for posts!",
   pt:"Data: segunda, 10 de fevereiro\nPresentes: Priya (líder), a equipe de design. O Leo não estava.\n\n1. Data de lançamento: A equipe acha que primeiro de março é cedo demais porque os testes não terminaram. Todos concordaram em passar o lançamento para 15 de março.\n\n2. Orçamento: A Priya acha que não podemos gastar mais com anúncios. A equipe sugeriu usar redes sociais porque é mais barato.\n\n3. Próximos passos: A equipe de design vai preparar um plano de redes sociais esta semana. A Priya vai conversar com a diretora sobre a nova data.\n\nPróxima reunião: segunda, 17 de fevereiro, 10h. Tragam ideias de posts!"},
  textQs:[
   ["What are meeting notes for?",["To remember what a team decided and what to do next.","To invite people to a meeting.","To sell the app to clients."],"gist","Notes = a record of decisions and next steps. ⟦Registro das decisões.⟧"],
@@ -16610,18 +16610,18 @@ INPUT2.meetings={who:"Team leader",name:"Priya",grN:2,
   ["Who still needs to hear about the new launch date?",["The director.","The design team.","Leo's clients."],"detail","“Priya is going to talk to the director about the new date.”"],
   ["The director likes the new date.",["The text doesn't say","True","False"],"tfng","Priya is going to talk to her — we don't know what she thinks. ⟦O texto não diz.⟧"],
   ["What should people do before the next meeting?",["Think of ideas for posts.","Finish the ads.","Write new notes."],"detail","“Please bring your ideas for posts!”"]]};
-INPUT2.calls={who:"Supplier",name:"Oliver",grN:2,
+INPUT2.calls={who:"Supplier",name:"Oliver",grN:1,
  conv:[
   ["them","Hello? Can you hear me?","Alô? Você está me ouvindo?"],
   ["me","Yes, but **you're breaking up** a bit. Could you turn your camera off?","Sim, mas sua voz está cortando um pouco. Você pode desligar a câmera?"],
   ["them","Sure. Is that better?","Claro. Melhorou?"],
-  ["me","Much better, thanks. **I'm calling about** our order. The boxes **haven't arrived yet**.","Bem melhor, obrigado(a). Estou ligando por causa do nosso pedido. As caixas ainda não chegaram."],
+  ["me","Much better, thanks. **I'm calling about** our order. The boxes haven't arrived yet.","Bem melhor, obrigado(a). Estou ligando por causa do nosso pedido. As caixas ainda não chegaram."],
   ["them","Oh, I'm sorry to hear that. **Could you hold on** a second? I'll check the system.","Ah, sinto muito. Você pode aguardar um segundo? Vou olhar no sistema."],
   ["me","Of course.","Claro."],
-  ["them","Thanks for holding. Right, I can see the order. **It was sent** last Monday.","Obrigado por aguardar. Certo, estou vendo o pedido. Foi enviado na segunda passada."],
-  ["me","Last Monday? **Could you tell me where it is** now? We need it for a big event on Friday.","Segunda passada? Você pode me dizer onde ele está agora? Precisamos dele para um evento grande na sexta."],
+  ["them","Thanks for holding. Right, I can see the order. It was sent last Monday.","Obrigado por aguardar. Certo, estou vendo o pedido. Foi enviado na segunda passada."],
+  ["me","Last Monday? Could you tell me where it is now? We need it for a big event on Friday.","Segunda passada? Você pode me dizer onde ele está agora? Precisamos dele para um evento grande na sexta."],
   ["them","It's stuck at customs in São Paulo, I'm afraid. **I'll call** the delivery company today.","Infelizmente está parado na alfândega em São Paulo. Vou ligar para a transportadora hoje."],
-  ["me","Thank you. And **could you let me know when** it's going to arrive?","Obrigado(a). E você pode me avisar quando vai chegar?"],
+  ["me","Thank you. And could you let me know when it's going to arrive?","Obrigado(a). E você pode me avisar quando vai chegar?"],
   ["them","Definitely. **I'll send you an email** before five. **I promise.**","Com certeza. Te mando um e-mail antes das cinco. Prometo."],
   ["me","Great. Oh, sorry, **I think you're on mute**.","Ótimo. Ah, desculpe, acho que você está no mudo."],
   ["them","Sorry! I said: if it doesn't arrive by Thursday, **we'll send** a new box by air, for free.","Desculpe! Eu disse: se não chegar até quinta, mandamos uma caixa nova por avião, de graça."],
@@ -16633,7 +16633,7 @@ INPUT2.calls={who:"Supplier",name:"Oliver",grN:2,
   ["How does Oliver try to keep the customer happy?",["He offers a free replacement if the delay continues.","He gives her money back immediately.","He blames the speaker."],"inference","“We'll send a new box by air, for free.”"],
   ["“You're on mute” means…",["your microphone is off","your camera is broken","you are speaking too fast"],"paraphrase","On mute = no mudo."]],
  text:{genre:"Follow-up email",title:"✉️ Re: Order 4471 — delivery update",
-  body:"Dear Ms Costa,\n\nThank you for your call this morning, and **I'm sorry** about the poor connection.\n\n**As promised**, I contacted the delivery company. Your order **has now left** customs and **is expected to** arrive in São Paulo on Wednesday afternoon, two days before your event.\n\n**If there are any further delays**, we will send a replacement box by air at no extra cost. **Could you let me know** who will receive the delivery at your office?\n\n**Please don't hesitate to** call me if you have any questions.\n\nBest regards,\nOliver Grant\nCustomer Service",
+  body:"Dear Ms Costa,\n\nThank you for your call this morning, and **I'm sorry** about the poor connection.\n\n**As promised**, I contacted the delivery company. Your order has now left customs and is expected to arrive in São Paulo on Wednesday afternoon, two days before your event.\n\nIf there are any further delays, we will send a replacement box by air at no extra cost. Could you let me know who will receive the delivery at your office?\n\n**Please don't hesitate to** call me if you have any questions.\n\nBest regards,\nOliver Grant\nCustomer Service",
   pt:"Prezada Sra. Costa,\n\nObrigado pela sua ligação hoje de manhã, e desculpe pela conexão ruim.\n\nComo prometido, entrei em contato com a transportadora. Seu pedido já saiu da alfândega e deve chegar a São Paulo na quarta à tarde, dois dias antes do seu evento.\n\nSe houver mais atrasos, enviaremos uma caixa substituta por avião, sem custo extra. Você poderia me informar quem vai receber a entrega no seu escritório?\n\nNão hesite em me ligar se tiver dúvidas.\n\nAtenciosamente,\nOliver Grant\nAtendimento ao cliente"},
  textQs:[
   ["Why does Oliver write this email?",["To confirm what he did after the call.","To ask for payment.","To cancel the order."],"gist","He keeps his promise from the call. ⟦Ele cumpre o que prometeu.⟧"],
@@ -16648,8 +16648,8 @@ INPUT2["meetings"].l2={ who:"Colleague",
  warm:[
   ["“I think ___ a bit early.”",["it's","is","it"],"recall","I think + subject + verb: I think it's… (✗ I think is…)."],
   ["“I ___ with you.”",["agree","am agree","agreeing"],"recall","agree is a verb: I agree (✗ I'm agree)."],
-  ["How about ___ the launch?",["moving","to move","move"],"recall","How about + -ing."],
-  ["A plan you've already decided:",["I'm going to make a plan this week.","I'm going make a plan this week.","I going to make a plan this week."],"recall","be going to + verb."]],
+  ["“I don't ___ we can spend more on ads.”",["think","agree","sure"],"recall","I don't think + subject + verb."],
+  ["A polite way to disagree:",["I see your point, but we need more people.","I'm not agree, but we need more people.","I see your point, but we needs more people."],"recall","I see your point, but… (✗ I'm not agree)."]],
  conv:[
   ["them","OK, everyone, let's get started. We have one day in May to help the community. **Any ideas?**","Ok, pessoal, vamos começar. Temos um dia em maio para ajudar a comunidade. Alguma ideia?"],
   ["me","**I think** we should do something outdoors. **How about cleaning** the beach near the office?","Acho que deveríamos fazer algo ao ar livre. Que tal limpar a praia perto do escritório?"],
@@ -16671,8 +16671,8 @@ INPUT2["meetings"].l2={ who:"Colleague",
   ["Why is the school an especially good choice?",["Its staff wanted the company's support before.","It has a big kitchen for lunch.","It is next to the beach."],"inference","“The school asked us for help last year.”"],
   ["When the speaker says “I see his point, but…”, they…",["accept Ravi's worry and offer another answer","agree that nobody should paint","want to end the meeting"],"feeling","I see your / his point, but… = polite disagreement."],
   ["The café downstairs is going to give the team cheaper food.",["The text doesn't say","True","False"],"tfng","The speaker is going to ask. We don't know the answer yet."]],
- nuT:["Opinions and agreeing in meetings","Suggestions and plans: How about…? Why don't we…? going to"],
- nuLabel:"Same grammar, new meeting",
+ nuT:"Suggestions and plans: How about…? Why don't we…? going to",
+ nuLabel:"New grammar, new meeting",nuEyebrow:["New grammar","Gramática nova"],
  prodTitle:["Your lines in the planning meeting", "Suas falas na reunião de planejamento"],prodDone:["You planned the volunteering day in a meeting", "Você planejou o dia de voluntariado numa reunião"],
   prod:[
   ["Give your opinion about a team activity (I think / I don't think)","Dê sua opinião sobre uma atividade em equipe (I think / I don't think)","I think cleaning the park is a great idea."],
@@ -16700,8 +16700,8 @@ INPUT2["calls"].l2={ who:"Client",
  sit:{"t":"A client calls about a late report","en":"Now you're on the other side. You work for a Brazilian market research company. Rachel, a client in Toronto, calls you on a video app about a report she is waiting for.","pt":"Agora você está do outro lado. Você trabalha numa empresa brasileira de pesquisa de mercado. A Rachel, cliente em Toronto, liga por um aplicativo de vídeo sobre um relatório que ela está esperando."},
  warm:[
   ["“I'm calling ___ our last order.”",["about","for","of"],"recall","I'm calling about… = the reason for your call."],
-  ["“Could you tell me where ___ now?”",["it is","is it","does it be"],"recall","Indirect question: normal order."],
-  ["The boxes ___ yet.",["haven't arrived","didn't arrived","don't arrived"],"recall","News with no result yet → present perfect + yet."],
+  ["Sorry, I can't hear you well. You're ___ up.",["breaking","cutting","falling"],"recall","You're breaking up = the sound keeps cutting out."],
+  ["“Could you ___ on a second? I'll check the system.”",["hold","wait","keep"],"recall","Could you hold on? = Could you wait on the line?"],
   ["A promise made at the moment of speaking:",["I'll send you an email before five.","I send you an email before five, I promise.","I going to send you an email before five."],"recall","will for promises and offers."]],
  conv:[
   ["them","Hi, it's Rachel Moore from Maple Foods in Toronto. **I'm calling about** the coffee market report.","Oi, aqui é a Rachel Moore, da Maple Foods, em Toronto. Estou ligando por causa do relatório do mercado de café."],
@@ -16726,8 +16726,8 @@ INPUT2["calls"].l2={ who:"Client",
   ["“I think you froze” means…",["your picture stopped moving on the screen","you sound cold","you ended the call"],"vocab","freeze (froze) = the picture stopped moving. ⟦A imagem travou.⟧"],
   ["“Leave it with me” shows that the speaker…",["is taking responsibility for the task","wants Rachel to write the report","wants to leave the call"],"feeling","Leave it with me = I'll deal with it. ⟦Pode deixar comigo.⟧"],
   ["Rachel's director is unhappy with the speaker's company.",["The text doesn't say","True","False"],"tfng","We only know that the director wants the report before Thursday."]],
- nuT:["Phone and video call language","Polite questions and news on calls"],
- nuLabel:"Same grammar, other side of the call",
+ nuT:"Polite questions and news on calls",
+ nuLabel:"New grammar, other side of the call",nuEyebrow:["New grammar","Gramática nova"],
  prodTitle:["Your part of the call with Rachel", "A sua parte da ligação com a Rachel"],prodDone:["You called a client back in English", "Você retornou a ligação de uma cliente em inglês"],
   prod:[
   ["Start a call and say why you're calling (I'm calling about…)","Comece uma ligação e diga o motivo (I'm calling about…)","Hi Rachel, it's Marta. I'm calling back about your report."],
@@ -16789,7 +16789,7 @@ var GOALS=[["talk","💬","Conversation","Conversação","Everyday English and s
 var GOALTAG={"a1-1":"talk travel live","a1-2":"talk live","a1-3":"travel live","a1-4":"travel live","a1-5":"talk","a2-1":"talk","a2-2":"talk travel","a2-4":"talk travel","a2-5":"work talk","a2-6":"travel live","a2-7":"talk fun","b1-1":"live talk","a2-3":"live work","b1-2":"work exam","b1-4":"exam work","b1-5":"work exam talk","b1-6":"talk work travel","b1-3":"fun exam","b2-1":"exam work","b2-2":"exam talk","b2-3":"work exam","c1-1":"exam","c1-2":"exam","c1-3":"exam","c1-4":"exam work","c1-6":"exam","c1-5":"exam",
  halloween:"fun",christmas:"fun",fifteen:"fun",transport:"travel live",doctor:"travel live",pharmacy:"travel live",eatout:"travel talk",airport:"travel",market:"travel live",safety:"travel live",money:"travel live work",tech:"talk work",work:"work",planet:"exam talk",abroad:"live exam",meetings:"work",calls:"work"};
 var GOALPLACE={gen:"talk",fun:"fun",travel:"travel",work:"work",live:"live",biz:"work",exam:"exam"};
-function goalsOf(m){if(!m)return [];var g=(GOALTAG[m.id]||"").split(" ").filter(Boolean),tk={travel:"travel",living:"live",biz:"work"}[m.trk];if(tk)g.push(tk);if(/^sp-/.test(m.id))g.push("fun");
+function goalsOf(m){if(!m)return [];var g=(GOALTAG[m.id]||"").split(" ").filter(Boolean),tk={travel:"travel",living:"live",biz:"work",work:"work"}[m.trk];if(tk)g.push(tk);if(/^sp-/.test(m.id))g.push("fun");
   return g.filter(function(x,i){return g.indexOf(x)===i})}
 function goalInfo(k){return GOALS.filter(function(g){return g[0]===k})[0]}
 function goalOk(m){return !S.gf||goalsOf(m).indexOf(S.gf)>=0}
@@ -20712,7 +20712,7 @@ INPUT2["christmas"].l2={"who": "Coworker", "name": "Hannah", "sit": {"t": "Shopp
 /* LUISA-33 (equipe de apoio, 29/11) · halloween: Lesson 2 opcional — na manhã seguinte, você conta à Mrs Carter a noite na Maple Street (a gata Pepper e os doces); past simple + past continuous */
 INPUT2["halloween"].l2={"who": "Neighbour", "name": "Mrs Carter", "sit": {"t": "The morning after", "en": "The next morning, you meet Mrs Carter in the street. She wants to hear all about your Halloween night.", "pt": "Na manhã seguinte, você encontra a Mrs Carter na rua. Ela quer saber tudo sobre a sua noite de Halloween."}, "warm": [["In Lesson 1, what did Mrs Carter give you?", ["Candy", "Apples", "A pumpkin"], "recall", "“Here, take some candy!”"], ["We ___ our costumes last night.", ["made", "maked", "make"], "recall", "Past simple: make → made."], ["When we ___ past number 12, the pumpkin's eyes lit up.", ["were walking", "was walking", "were walk"], "recall", "we → were + -ing."], ["Did you ___ the big pumpkin?", ["see", "saw", "seeing"], "recall", "After did, use the base verb: Did you see…?"]], "conv": [["them", "Good morning! **Did** you **have** a good Halloween?", "Bom dia! Teve um bom Halloween?"], ["me", "Yes, it **was** amazing! We **got** so much candy.", "Sim, foi incrível! Ganhamos muito doce."], ["them", "Wonderful! Where **did** you **go** after my house?", "Que maravilha! Aonde vocês foram depois da minha casa?"], ["me", "We **went** to Maple Street. Every house **was** decorated.", "Fomos para a Maple Street. Todas as casas estavam decoradas."], ["them", "Oh, Maple Street is the best. **Did** anything funny **happen**?", "Ah, a Maple Street é a melhor. Aconteceu alguma coisa engraçada?"], ["me", "Yes! While we **were waiting** at one door, a big black cat **jumped** out of a bush.", "Sim! Enquanto esperávamos numa porta, um gato preto enorme pulou de um arbusto."], ["them", "Ha! I bet you **screamed**.", "Ha! Aposto que vocês gritaram."], ["me", "My friend **screamed**. I **dropped** my bag, and all my candy **fell** on the ground!", "Minha amiga gritou. Eu derrubei a sacola, e todos os meus doces caíram no chão!"], ["them", "Oh no! **Did** you **lose** it?", "Ah, não! Você perdeu?"], ["me", "No, but when I **turned** around, the cat **was sitting** on it! It **didn't want** to move.", "Não, mas quando me virei, o gato estava sentado em cima! Ele não queria sair."], ["them", "That's Pepper, Mrs Kim's cat. She loves Halloween.", "É a Pepper, a gata da Mrs Kim. Ela adora o Halloween."], ["me", "Then Mrs Kim **came** out and **gave** us extra candy because we **were laughing** so much.", "Aí a Mrs Kim saiu e deu doces extras pra gente porque estávamos rindo muito."], ["them", "What a night! **Were** you tired when you **got** home?", "Que noite! Vocês estavam cansados quando chegaram em casa?"], ["me", "Very! I **fell** asleep while I **was taking** off my costume.", "Muito! Eu dormi enquanto tirava a fantasia."], ["them", "Ha ha! Well, come and visit before you go back to Brazil.", "Ha ha! Bom, venha me visitar antes de voltar para o Brasil."], ["me", "I will. Thanks, Mrs Carter!", "Pode deixar. Obrigada, Mrs Carter!"]], "convQs": [["What is the conversation mainly about?", ["Funny moments from the night before.","Mrs Carter's plans for next Halloween.","Looking for a lost cat on Maple Street."], "gist", "You tell Mrs Carter about the cat and the candy."], ["Why did Mrs Kim give the children extra candy?", ["She enjoyed seeing them having fun.","Pepper ate some of their candy.","She wanted them to take Pepper home."], "inference", "“…because we were laughing so much.”"], ["You lost all your candy on Maple Street.", ["False", "True", "The text doesn't say"], "tfng", "The candy fell, but the cat was sitting on it – you didn't lose it."]], "nuT": ["Past simple: finished actions", "Past continuous: was / were + -ing"], "nuLabel": "Same grammar, a new story", "prodStep": "Your turn: tell a funny story", "prodTitle": ["Tell a short story about a fun night", "Conte uma história curta sobre uma noite divertida"], "prodDone": ["You told a story with the past simple and the past continuous", "Você contou uma história com o past simple e o past continuous"], "prod": [["Say where you went and what you did (past simple)", "Diga aonde você foi e o que fez (past simple)", "Last Saturday, I went to a party and danced a lot."], ["Say what was happening when something surprising happened (while / when)", "Diga o que estava acontecendo quando algo surpreendente aconteceu (while / when)", "While we were dancing, the lights went out."], ["Say how you felt or what happened in the end", "Diga como você se sentiu ou o que aconteceu no final", "We laughed a lot, and I got home at ten."]], "need": [["\\b(went|did|had|was|were|got|saw|made|ate|came|gave|ran|fell|took|felt|\\w+ed)\\b", "the past simple: I went to a party."], ["\\b(was|were)\\s+\\w+ing\\b", "was / were + -ing: While we were dancing, the lights went out."], ["\\b(went|did|had|was|were|got|saw|made|ate|came|gave|ran|fell|took|felt|\\w+ed)\\b", "the past simple: We laughed a lot."]], "checks": [["\\b(did|didn't|did not)\\s+(\\w+\\s+){0,2}(went|saw|had|made|got|came|gave|ate|ran|fell|took|liked|played|danced|watched|wanted|walked|enjoyed|visited|started|stayed|loved|screamed|laughed)\\b", "After did / didn't, use the base verb: Did you go? I didn't see it.", "Depois de did / didn't, use o verbo na forma base: Did you go? I didn't see it (✗ didn't saw)."], ["\\b(was|were)\\s+(go|walk|dance|wait|sit|eat|play|watch|run|take|wear|laugh|scream)\\b", "Add -ing: We were walking (not were walk).", "Acrescente -ing: We were walking (✗ were walk)."], ["\\b(i|he|she|it)\\s+were\\s+\\w+ing\\b", "I / he / she / it → was: I was walking.", "I / he / she / it → was: I was walking (✗ I were)."], ["\\b(we|they|you)\\s+was\\b", "we / you / they → were: We were waiting.", "we / you / they → were: We were waiting (✗ we was)."]], "prac": [["While we ___ at the door, a cat jumped out of a bush.", ["were waiting", "was waiting", "were wait"], "grammar", "we → were + -ing for the action in progress."], ["I ___ my bag, and all my candy fell on the ground.", ["dropped", "was drop", "drop"], "grammar", "A short finished action: past simple."], ["___ you lose your candy?", ["Did", "Were", "Was"], "grammar", "Past simple question: Did + base verb."], ["I fell asleep while I ___ off my costume.", ["was taking", "were taking", "am taking"], "grammar", "I → was + -ing."], ["Which sentence is correct?", ["Mrs Kim didn't see the cat.", "Mrs Kim didn't saw the cat.", "Mrs Kim not saw the cat."], "grammar", "didn't + base verb: didn't see."]], "cans": [["I can tell a story with the past simple: We went to Maple Street.", "Eu sei contar uma história com o past simple: We went to Maple Street."], ["I can say what was happening with was / were + -ing: While we were waiting, a cat jumped out.", "Eu sei dizer o que estava acontecendo com was / were + -ing: While we were waiting, a cat jumped out."], ["I can ask about someone's night: Did you have a good Halloween?", "Eu sei perguntar sobre a noite de alguém: Did you have a good Halloween?"]]};
 /* LUISA-29/30 (29/11) · aula extra work: B1 — entrevista com a Mrs Clarke; artigo 'Your first week in a new job'; 5+5 perguntas */
-INPUT2["work"]={who:"Manager",name:"Mrs Clarke",grN:2,
+INPUT2["work"]={who:"Manager",name:"Mrs Clarke",grN:1,
  conv:[
   ["them","Thanks for coming in. So, tell me a little about yourself.","Obrigada por vir. Então, me fale um pouco sobre você."],
   ["me","Sure. **I've worked** in customer service **for** three years, at a hotel in Recife.","Claro. Trabalho com atendimento ao cliente há três anos, num hotel em Recife."],
@@ -20722,11 +20722,11 @@ INPUT2["work"]={who:"Manager",name:"Mrs Clarke",grN:2,
   ["me","Yes, I **have**. In my last job, I **led** a team of four receptionists.","Sim. No meu último emprego, liderei uma equipe de quatro recepcionistas."],
   ["them","Impressive. What did you study?","Impressionante. O que você estudou?"],
   ["me","I **have a degree** in Tourism. I **graduated** in 2021.","Sou formada em Turismo. Me formei em 2021."],
-  ["them","Perfect. **Could you start** next Monday?","Perfeito. Você poderia começar na próxima segunda?"],
+  ["them","Perfect. Could you start next Monday?","Perfeito. Você poderia começar na próxima segunda?"],
   ["me","Yes, I can. What time should I be here?","Sim, posso. A que horas devo chegar?"],
   ["them","At nine. On your first day, Paula will show you around the office.","Às nove. No seu primeiro dia, a Paula vai te mostrar o escritório."],
-  ["me","Wonderful. **Would you mind sending** me the details by email?","Maravilha. Você se importaria de me mandar os detalhes por e-mail?"],
-  ["them","Not at all. **I'll send** them this afternoon. Welcome to the team!","De jeito nenhum. Mando hoje à tarde. Bem-vindo(a) à equipe!"],
+  ["me","Wonderful. Would you mind sending me the details by email?","Maravilha. Você se importaria de me mandar os detalhes por e-mail?"],
+  ["them","Not at all. I'll send them this afternoon. Welcome to the team!","De jeito nenhum. Mando hoje à tarde. Bem-vindo(a) à equipe!"],
   ["me","Thank you! I'm really looking forward to it.","Obrigado(a)! Estou muito animado(a)."]],
  convQs:[
   ["What happens in this conversation?",["Someone is interviewed and gets the job.","A new employee is shown around the office.","A manager explains a job to a team of receptionists."],"gist","An interview that ends with “Welcome to the team!”"],
@@ -20735,7 +20735,7 @@ INPUT2["work"]={who:"Manager",name:"Mrs Clarke",grN:2,
   ["How does the manager react to the speaker's experience as a leader?",["She's clearly impressed.","She's surprised the team was so small.","She doubts that the speaker led a team."],"feeling","“Impressive.”"],
   ["The speaker will receive the information by email.",["True","False","The text doesn't say"],"tfng","“I'll send them this afternoon.”"]],
  text:{genre:"Advice article",title:"💼 Your first week in a new job",
-  body:"Congratulations – you **have got** the job! The first week can be stressful, but a few simple habits help a lot. Arrive ten minutes early: it shows you care. Learn people's names and write them down if you need to. When you don't understand something, ask. Phrases like '**Could you show me** how this works?' or '**Would you mind explaining** that again?' are polite, and nobody expects you to know everything. Offer help too: '**I'll** take the notes, if you like.' At the end of the week, think about what **you've learned**. Many people who **have started** a new job say the first days felt long – but a month later, they couldn't remember why they **were** so nervous.",
+  body:"Congratulations – you **have got** the job! The first week can be stressful, but a few simple habits help a lot. Arrive ten minutes early: it shows you care. Learn people's names and write them down if you need to. When you don't understand something, ask. Phrases like 'Could you show me how this works?' or 'Would you mind explaining that again?' are polite, and nobody expects you to know everything. Offer help too: 'I'll take the notes, if you like.' At the end of the week, think about what **you've learned**. Many people who **have started** a new job say the first days felt long – but a month later, they couldn't remember why they **were** so nervous.",
   pt:"Parabéns – você conseguiu a vaga! A primeira semana pode ser estressante, mas alguns hábitos simples ajudam muito. Chegue dez minutos antes: isso mostra que você se importa. Aprenda o nome das pessoas e anote se precisar. Quando não entender algo, pergunte. Frases como 'Could you show me how this works?' ou 'Would you mind explaining that again?' são educadas, e ninguém espera que você saiba tudo. Ofereça ajuda também: 'I'll take the notes, if you like.' No fim da semana, pense no que você aprendeu. Muitas pessoas que começaram num emprego novo dizem que os primeiros dias pareceram longos – mas um mês depois não lembravam por que estavam tão nervosas."},
  textQs:[
   ["Who is this article for?",["People starting at a new workplace.","Managers who welcome new workers in their first week.","People preparing for a job interview next week."],"gist","Advice for your first week in a new job."],
@@ -20750,7 +20750,7 @@ INPUT2["work"].l2={ who:"Coworker",
  warm:[
   ["“I ___ in customer service for three years.” (and I still do)",["'ve worked","work","'m working"],"recall","Started in the past and still true → present perfect + for."],
   ["“I've lived here ___ 2020.”",["since","for","from"],"recall","since + a starting point."],
-  ["“Would you mind ___ me the details?”",["sending","to send","send"],"recall","Would you mind + -ing."],
+  ["“I graduated ___ 2021.” (a finished time)",["in","since","for"],"recall","A finished time → past simple + in."],
   ["“Have you ever worked in a team?” — “Yes, I ___.”",["have","did","worked"],"recall","Have you ever…? → Yes, I have."]],
  conv:[
   ["them","Hi, welcome! I'm Paula. **I'll show** you around.","Oi, bem-vindo(a)! Eu sou a Paula. Vou te mostrar o escritório."],
@@ -20775,8 +20775,8 @@ INPUT2["work"].l2={ who:"Coworker",
   ["Why does Paula ask the speaker to keep the kitchen tidy?",["Some coworkers leave it in a mess.","The coffee machine breaks when it's dirty.","Customers sometimes visit the kitchen."],"inference","“People sometimes forget!”"],
   ["Why does the speaker ask Paula to check the first replies?",["They want to avoid mistakes with customers.","They don't know how to send an email.","Paula has to check all the new staff's emails."],"inference","“I want to get them right.”"],
   ["How does Paula feel when the speaker answers the phone?",["Amused and pleasantly surprised.","Annoyed, because it was her call.","Worried – the speaker isn't trained yet."],"feeling","“Ha ha! … you're already working!”"]],
- nuT:["Talking about your experience","Polite requests and offers at work"],
- nuLabel:"Same grammar, first day",
+ nuT:"Polite requests and offers at work",
+ nuLabel:"New grammar, first day",nuEyebrow:["New grammar","Gramática nova"],
  prod:[
   ["Your experience: something you've done for / since…","Sua experiência: algo que você faz há… (for / since)","I've worked as a receptionist for two years."],
   ["A polite request to a coworker (Would you mind + -ing? / Could you…?)","Um pedido educado a um colega (Would you mind + -ing? / Could you…?)","Would you mind showing me the new system?"],
@@ -22209,22 +22209,22 @@ addTopic({m:{id:"office",lv:"A2",trk:"biz",t:"At the office",g:"Routines × righ
  exp:["c|Welcome to the team!|We are happy you are here.|Bem-vindo(a) à equipe!|Welcome to the team! Here's your desk.","c|Let me show you around.|I'll show you the place.|Deixa eu te mostrar o lugar.|Come on, let me show you around the office.","c|Who's in charge of…?|Who is responsible for…?|Quem cuida de…?|Who's in charge of the printer?","c|I'm on a break.|I'm resting for a few minutes.|Estou no intervalo.|Call me later, I'm on a break.","p|log in|to enter a computer system with your password|entrar (no sistema)|I can't log in to my email.","c|It's taking forever!|It's very slow.|Está demorando uma eternidade!|This update is taking forever!"],
  can:"talk about my job and my routine at work, say what I'm working on and ask coworkers for help politely",pic:"🏢💻☕",tone:"sand",rev:["a1-2","a1-5"],tags:"escritório office trabalho work emprego job colega coworker rotina routine primeiro dia first day impressora printer crachá badge could you pedido educado business"});
 WV.office=["🖨️|printer|impressora|a machine that prints documents","👥|coworker|colega de trabalho|a person you work with","🧑‍💼|manager|gerente|the person who leads a team","☕|coffee break|intervalo do café|a short rest at work","📛|badge|crachá|a card with your name and photo","📅|calendar|agenda|where you see your meetings","💻|laptop|notebook|a small computer you can carry","🗂️|file|arquivo, pasta|a document on a computer or on paper","🚪|meeting room|sala de reunião|a room for meetings","🧾|contract|contrato|the document you sign for a job","🕘|shift|turno|the hours you work on a day","🏠|work from home|trabalhar de casa|do your job at home, not at the office"];
-INPUT2["office"]={who:"Coworker",name:"Megan",grN:3,
+INPUT2["office"]={who:"Coworker",name:"Megan",grN:1,
  conv:[
-  ["them","Hi! **Are you** the new designer? I'm Megan. Welcome to the team!","Oi! Você é o(a) novo(a) designer? Eu sou a Megan. Bem-vindo(a) à equipe!"],
+  ["them","Hi! Are you the new designer? I'm Megan. Welcome to the team!","Oi! Você é o(a) novo(a) designer? Eu sou a Megan. Bem-vindo(a) à equipe!"],
   ["me","Thanks! Nice to meet you. It's my first day, so I'm a bit nervous.","Obrigado(a)! Prazer. É meu primeiro dia, então estou um pouco nervoso(a)."],
-  ["them","Don't worry, everyone's really friendly here. So, what **did you do** before?","Não se preocupe, todo mundo aqui é muito simpático. Então, o que você fazia antes?"],
-  ["me","**I worked for a tech company** in São Paulo. I designed apps.","Eu trabalhava numa empresa de tecnologia em São Paulo. Eu criava aplicativos."],
+  ["them","Don't worry, everyone's really friendly here. So, what did you do before?","Não se preocupe, todo mundo aqui é muito simpático. Então, o que você fazia antes?"],
+  ["me","I worked for a tech company in São Paulo. I designed apps.","Eu trabalhava numa empresa de tecnologia em São Paulo. Eu criava aplicativos."],
   ["them","Oh, cool! How long were you there?","Ah, legal! Quanto tempo você ficou lá?"],
-  ["me","**For four years.** I left in May, and then I moved here with my family.","Quatro anos. Saí em maio e depois me mudei para cá com a minha família."],
+  ["me","For four years. I left in May, and then I moved here with my family.","Quatro anos. Saí em maio e depois me mudei para cá com a minha família."],
   ["them","Nice. OK, this is your desk. **We usually start** at nine, but **we finish** at four on Fridays.","Legal. Ok, esta é a sua mesa. A gente geralmente começa às nove, mas às sextas termina às quatro."],
   ["me","Great! And **what are you working on** at the moment?","Ótimo! E no que você está trabalhando no momento?"],
   ["them","**I'm designing** a website for a chain of coffee shops. **It's taking** forever!","Estou criando um site para uma rede de cafeterias. Está demorando uma eternidade!"],
-  ["me","Ha! **Could I** see it later? I love coffee.","Ha! Posso ver depois? Eu adoro café."],
+  ["me","Ha! Could I see it later? I love coffee.","Ha! Posso ver depois? Eu adoro café."],
   ["them","Of course. Oh, and the coffee here is free. The kitchen is next to the meeting room.","Claro. Ah, e o café aqui é de graça. A cozinha fica ao lado da sala de reunião."],
-  ["me","Perfect. **Could you show me** the printer, too? I need to print my contract.","Perfeito. Você poderia me mostrar a impressora também? Preciso imprimir meu contrato."],
+  ["me","Perfect. Could you show me the printer, too? I need to print my contract.","Perfeito. Você poderia me mostrar a impressora também? Preciso imprimir meu contrato."],
   ["them","Sure, it's this way. Careful – it **usually doesn't work** on Mondays!","Claro, é por aqui. Cuidado – ela geralmente não funciona às segundas!"],
-  ["me","Really? **Is there** another one?","Sério? Tem outra?"],
+  ["me","Really? Is there another one?","Sério? Tem outra?"],
   ["them","Yes, on the second floor. Today the IT guy **is fixing** this one, so let's go upstairs.","Tem, no segundo andar. Hoje o rapaz da TI está consertando esta, então vamos subir."],
   ["me","Thanks, Megan. That's really kind of you.","Obrigado(a), Megan. Muita gentileza sua."]],
  convQs:[
@@ -22234,7 +22234,7 @@ INPUT2["office"]={who:"Coworker",name:"Megan",grN:3,
   ["The printer near the desk works well on Mondays.",["False","True","The text doesn't say"],"tfng","“It usually doesn't work on Mondays.”"],
   ["Why do they go to the second floor?",["Someone is repairing the printer near them.","The kitchen is upstairs.","Megan's desk is on the second floor."],"inference","“Today the IT guy is fixing this one, so let's go upstairs.”"]],
  text:{genre:"Email",title:"📧 Welcome to Brightline Design!",
-  body:"Hi and welcome!\n\nHere is some information for your first week. The office **opens** at 8:30 and most people **start** at nine. On Fridays we **finish** at four. This month **we're moving** the meeting room to the second floor, so please check the calendar before you book it.\n\nYour badge **is** at reception. **Could you bring** a photo for it on Monday? Lunch is not included, but there's a microwave in the kitchen and the coffee is free.\n\nIf you have a question, **you can** ask me or your team. **Could you** also **reply** to this email to say you got it?\n\nSee you soon,\nLinda Park\nOffice Manager",
+  body:"Hi and welcome!\n\nHere is some information for your first week. The office **opens** at 8:30 and most people **start** at nine. On Fridays we **finish** at four. This month **we're moving** the meeting room to the second floor, so please check the calendar before you book it.\n\nYour badge **is** at reception. Could you bring a photo for it on Monday? Lunch is not included, but there's a microwave in the kitchen and the coffee is free.\n\nIf you have a question, you can ask me or your team. Could you also reply to this email to say you got it?\n\nSee you soon,\nLinda Park\nOffice Manager",
   pt:"Olá e bem-vindo(a)!\n\nAqui vão algumas informações para a sua primeira semana. O escritório abre às 8h30 e a maioria das pessoas começa às nove. Às sextas terminamos às quatro. Este mês estamos mudando a sala de reunião para o segundo andar, então confira a agenda antes de reservar.\n\nSeu crachá está na recepção. Você poderia trazer uma foto para ele na segunda? O almoço não está incluído, mas há um micro-ondas na cozinha e o café é de graça.\n\nSe tiver alguma dúvida, pode perguntar para mim ou para a sua equipe. Você poderia também responder a este e-mail para dizer que recebeu?\n\nAté logo,\nLinda Park\nGerente do escritório"},
  textQs:[
   ["Why did Linda write this email?",["To give a new worker practical information.","To invite the team to lunch.","To ask for a new meeting room."],"gist","Times, the badge, lunch and the meeting room for the first week."],
@@ -22247,10 +22247,9 @@ INPUT2["office"].l2={ who:"Manager",
  name:"Linda",
  sit:{"t":"Your second week: a job from your manager","en":"It's your second week at Brightline Design. Your manager Linda stops at your desk with a job for you.","pt":"É a sua segunda semana na Brightline Design. Sua gerente Linda passa na sua mesa com um trabalho para você."},
  warm:[
-  ["Every Monday: “The printer usually ___ work.”",["doesn't","isn't","don't"],"recall","A routine → present simple. The printer (it) → doesn't + verb."],
-  ["“___ you show me the printer?” (polite request)",["Could","Do","Are"],"recall","Could you + verb = a polite request."],
-  ["Right now: “Megan ___ a website.”",["is designing","designs","design"],"recall","Happening now → present continuous."],
-  ["“I worked ___ a tech company in São Paulo.”",["for","of","to"],"recall","work for + company."]],
+  ["Every Monday: “The printer usually ___ work.”",["doesn't","isn't","don't"],"recall","A routine → present simple. The printer (it) → doesn't + verb. — Rotina → present simple: doesn't + verbo."],
+  ["Right now: “Megan ___ a website.”",["is designing","designs","design"],"recall","Happening now → present continuous. — Agora → present continuous."],
+  ["“We usually ___ at nine.”",["start","are starting","starts"],"recall","usually = a routine → present simple. — usually = rotina → present simple."]],
  conv:[
   ["them","Morning! How's your second week going?","Bom dia! Como está indo a sua segunda semana?"],
   ["me","Really well, thanks. **I'm working on** the coffee shop website with Megan this week.","Muito bem, obrigado(a). Estou trabalhando no site das cafeterias com a Megan esta semana."],
@@ -22258,9 +22257,9 @@ INPUT2["office"].l2={ who:"Manager",
   ["me","**I usually come** by bus, but this week **I'm cycling**. The weather's lovely!","Normalmente venho de ônibus, mas esta semana estou vindo de bicicleta. O tempo está ótimo!"],
   ["them","Good for you! Listen, **could you help** me with something? A client is visiting on Thursday.","Que bom! Escuta, você poderia me ajudar com uma coisa? Um cliente vem nos visitar na quinta."],
   ["me","Sure. What do you need?","Claro. Do que você precisa?"],
-  ["them","**Can you prepare** three ideas for their new logo? They **work in** fashion.","Você pode preparar três ideias para o logo novo deles? Eles trabalham com moda."],
+  ["them","**Can you prepare** three ideas for their new logo? They work in fashion.","Você pode preparar três ideias para o logo novo deles? Eles trabalham com moda."],
   ["me","No problem. **Could I** ask Megan for some help? Does she know them?","Sem problema. Posso pedir ajuda para a Megan? Ela conhece esse cliente?"],
-  ["them","Yes, she does. She worked with them two years **ago**.","Conhece, sim. Ela trabalhou com eles há dois anos."],
+  ["them","Yes, she does. She worked with them two years ago.","Conhece, sim. Ela trabalhou com eles há dois anos."],
   ["me","Perfect. Oh, and **could I** leave early on Friday? My parents **are visiting** from Brazil.","Perfeito. Ah, e eu poderia sair mais cedo na sexta? Meus pais vão me visitar, vindo do Brasil."],
   ["them","Of course. Remember, **we finish** at four on Fridays anyway!","Claro. Lembra que às sextas a gente termina às quatro de qualquer jeito!"],
   ["me","Oh, right! I forgot. Thanks, Linda.","Ah, é mesmo! Esqueci. Obrigado(a), Linda."],
@@ -22274,11 +22273,11 @@ INPUT2["office"].l2={ who:"Manager",
   ["The speaker always goes to work by bike.",["False","True","The text doesn't say"],"tfng","“I usually come by bus, but this week I'm cycling.”"],
   ["Why is leaving early on Friday not a problem?",["Everyone stops working early on that day.","The client is visiting on Friday.","The speaker's parents work at the office."],"inference","“We finish at four on Fridays anyway!”"],
   ["How does the speaker feel at the end?",["Pleased with what Linda says.","Worried about the client.","Angry with Megan."],"feeling","“That's really nice to hear.”"]],
- nuT:["Routines and right now at work","Polite requests at work: Can you…? Could you…? Could I…?"],
- nuLabel:"Same grammar, new week",
+ nuT:"Polite requests at work: Can you…? Could you…? Could I…?",
+ nuLabel:"New grammar, new week",nuEyebrow:["New grammar","Gramática nova"],
  prod:[
   ["Your routine at work or school (usually + present simple)","Sua rotina no trabalho ou na escola (usually + present simple)","I usually start at nine and have lunch at one."],
-  ["Something you're doing this week (present continuous)","Algo que você está fazendo esta semana (present continuous)","This week I'm working on a new project."],
+  ["Ask your manager for permission (Could I…?)","Peça permissão à gerente (Could I…?)","Could I leave early on Friday?"],
   ["A polite request to a coworker (Could you…? / Could I…?)","Um pedido educado a um colega (Could you…? / Could I…?)","Could you send me the file, please?"]],
  checks:[
   ["\\b(can|could)\\s+(you|i|we|she|he)\\s+to\\b","After can / could, no to: Could you help me?","Depois de can / could, sem to: Could you help me?"],
@@ -22290,9 +22289,9 @@ INPUT2["office"].l2={ who:"Manager",
   ["We usually ___ at four on Fridays.",["finish","are finishing","finishing"],"grammar","usually → present simple."],
   ["___ I leave early on Friday?",["Could","Do","Am"],"grammar","Could I…? = asking for permission."],
   ["Could you ___ me the logos?",["send","to send","sending"],"grammar","could + verb (no to)."],
-  ["She started here two years ___.",["ago","for","since"],"grammar","ago = há (tempo atrás)."]],
+  ["___ you help me with the printer?",["Can","Do","Are"],"grammar","Can you + verb? = asking for help. — Can you…? = pedir ajuda."]],
  cans:[
-  ["I can talk about my usual routine and what I'm doing this week.","Eu sei falar da minha rotina e do que estou fazendo esta semana."],
+  ["I can ask a coworker for help: Could you…? Can you…?","Eu sei pedir ajuda a um colega: Could you…? Can you…?"],
   ["I can ask my manager for permission: Could I leave early?","Eu sei pedir permissão à gerente: Could I leave early?"],
   ["I can say yes to a request at work.","Eu sei aceitar um pedido no trabalho."]]};
 if(typeof GOALTAG!=="undefined")GOALTAG.office="work";
@@ -22343,22 +22342,22 @@ addTopic({m:{id:"persuade",lv:"C1",trk:"biz",t:"Present and persuade",g:"Signpos
  exp:["c|to play devil's advocate|to argue the opposite side to test an idea|bancar o advogado do diabo|Let me play devil's advocate: what if fuel prices fall?","c|the bottom line|the most important fact, often about money|o que importa no fim das contas|The bottom line is that we save money in year two.","c|to meet someone halfway|to accept a compromise|chegar a um meio-termo|If you can't pay the full price, we could meet you halfway.","c|a win-win situation|a result that is good for both sides|uma situação em que todos ganham|Lower costs and happier drivers: it's a win-win situation.","c|to get buy-in|to get people's support for an idea|conseguir a adesão das pessoas|We need buy-in from the drivers before we start.","c|food for thought|an idea worth thinking about|algo para pensar|Your figures have given me food for thought."],
  can:"structure a presentation, make a careful case, handle objections and negotiate a deal persuasively",pic:"🎤📊🤝",tone:"peach",rev:["c1-2","c1-4","c1-5"],tags:"apresentação presentation pitch proposta proposal persuadir persuade negociar negotiate hedging diretoria board objeção objection to sum up resumindo trabalho business"});
 WV.persuade=["🎤|pitch|apresentação de venda / proposta|a short talk to convince people","📊|slide|slide|one page of a presentation","🧪|pilot scheme|projeto-piloto|a small test before a big change","🤝|compromise|meio-termo|an agreement where both sides give something","💸|return on investment|retorno do investimento|the money you get back from what you spend","📈|forecast|previsão|what you expect to happen in the future","🛑|deal-breaker|o que inviabiliza o acordo|a problem that ends a negotiation","🙋|Q&A session|sessão de perguntas|time for the audience to ask questions","🧾|upfront cost|custo inicial|money you pay at the start","⚖️|trade-off|concessão, troca|accepting something bad to get something good","🎯|stakeholder|parte interessada|a person affected by a decision","🗣️|objection|objeção|a reason someone gives for saying no"];
-INPUT2["persuade"]={who:"Director",name:"Catherine",grN:3,
+INPUT2["persuade"]={who:"Director",name:"Catherine",grN:1,
  conv:[
   ["them","Right, you've got fifteen minutes. Convince me.",""],
   ["me","Thank you. **I'd like to begin by outlining** the problem. Last year our vans used almost two hundred thousand litres of diesel, and fuel prices are only heading one way.",""],
   ["them","Up, I assume. Go on.",""],
   ["me","Exactly. **As you can see from** this chart, fuel and repairs now account for nearly a third of our delivery costs. **This brings me to** the proposal: a six-month pilot with three electric vans.",""],
   ["them","Electric vans aren't cheap, though. I've seen the prices.",""],
-  ["me","**I take your point.** The upfront cost is higher. But **it might be worth looking at** the cost over five years rather than one. Charging costs roughly a quarter of what we spend on diesel.",""],
+  ["me","I take your point. The upfront cost is higher. But it might be worth looking at the cost over five years rather than one. Charging costs roughly a quarter of what we spend on diesel.",""],
   ["them","Roughly? I'd want something a little more solid than “roughly” before I sign anything.",""],
-  ["me","Fair enough. **There seem to be** some gaps in the data, admittedly – which is precisely why I'm suggesting a pilot rather than replacing the whole fleet.",""],
+  ["me","Fair enough. There seem to be some gaps in the data, admittedly – which is precisely why I'm suggesting a pilot rather than replacing the whole fleet.",""],
   ["them","Hmm. And the drivers? Some of them have driven the same van for fifteen years. They won't thank us.",""],
-  ["me","Actually, I spoke to six of them last week. Four were keen, and the other two were **somewhat** sceptical but willing to try. **What they're really worried about** is where to charge on long routes.",""],
+  ["me","Actually, I spoke to six of them last week. Four were keen, and the other two were somewhat sceptical but willing to try. What they're really worried about is where to charge on long routes.",""],
   ["them","A fair concern. So what happens if the pilot goes badly?",""],
-  ["me","**Provided that** we **review** the figures every month, we can stop at any point. And **were we to** stop early, we'd only lose the leasing fee for those months.",""],
+  ["me","Provided that we review the figures every month, we can stop at any point. And were we to stop early, we'd only lose the leasing fee for those months.",""],
   ["them","You've clearly done your homework. What exactly would you need from me?",""],
-  ["me","**What we need is** your approval to lease three vans, plus two charging points at the depot. **To sum up**: low risk, lower costs and a cleaner image for the brand.",""],
+  ["me","What we need is your approval to lease three vans, plus two charging points at the depot. **To sum up**: low risk, lower costs and a cleaner image for the brand.",""],
   ["them","I'm not promising anything, but send me the full figures by Friday and I'll take it to the board.",""],
   ["me","That's all I'm asking. **I'd be happy to take** any questions in the meantime.",""]],
  convQs:[
@@ -22369,7 +22368,7 @@ INPUT2["persuade"]={who:"Director",name:"Catherine",grN:3,
   ["“You've clearly done your homework” means…",["You have prepared carefully for this meeting.","You studied at home last night.","You still haven't finished your tasks."],"paraphrase","do your homework (idiom) = prepare well before a meeting or decision."],
   ["How does Catherine's attitude change during the meeting?",["She moves from doubtful to cautiously open.","She becomes angry and ends the meeting early.","She is enthusiastic from the very start."],"feeling","“Convince me” → “A fair concern” → “I'll take it to the board.”"]],
  text:{genre:"Business article",title:"🎤 Why your best idea loses the room",
-  body:"Most proposals fail not because the idea is weak but because the presenter misreads the audience. Decision-makers rarely object to the logic of a plan; **what they object to** is risk – and above all the risk of looking foolish if it goes wrong. It follows that the most persuasive move is often to make the request smaller. A pilot, a trial period or a clear exit point turns “Should we bet on this?” into “Can we afford not to test it?”\n\nTone matters just as much. Presenters who overstate their case – “this will definitely double our profits” – invite scepticism, whereas careful language such as “the early figures **would appear to** suggest” signals that the evidence has been weighed. Paradoxically, admitting a weakness **tends to** make the rest of an argument more believable.\n\nFinally, **what experienced negotiators do** is listen for the real objection behind the stated one. “It's too expensive” **may well** mean “I'm not sure my boss will approve it”. Address that, and the price often stops being the issue."},
+  body:"Most proposals fail not because the idea is weak but because the presenter misreads the audience. Decision-makers rarely object to the logic of a plan; what they object to is risk – and above all the risk of looking foolish if it goes wrong. It follows that the most persuasive move is often to make the request smaller. A pilot, a trial period or a clear exit point turns “Should we bet on this?” into “Can we afford not to test it?”\n\nTone matters just as much. Presenters who overstate their case – “this will definitely double our profits” – invite scepticism, whereas careful language such as “the early figures would appear to suggest” signals that the evidence has been weighed. Paradoxically, admitting a weakness tends to make the rest of an argument more believable.\n\nFinally, what experienced negotiators do is listen for the real objection behind the stated one. “It's too expensive” may well mean “I'm not sure my boss will approve it”. Address that, and the price often stops being the issue."},
  textQs:[
   ["What is the writer's main argument?",["Persuasion depends more on reducing perceived danger than on how good a proposal is.","Good ideas always win if their logic is clear.","Presenters should avoid mentioning costs."],"gist","People object to risk, not to logic."],
   ["Why might a pilot make a director more likely to agree?",["It limits how much they personally stand to lose.","It doubles the company's profits.","It makes the presentation shorter."],"inference","Decision-makers fear “looking foolish if it goes wrong”; a small test reduces that."],
@@ -22383,19 +22382,18 @@ INPUT2["persuade"].l2={ who:"Supplier",
  name:"Daniel",
  sit:{"t":"Six months on: negotiating the van contract","en":"The pilot went well and the board wants more electric vans. You meet Daniel, a sales manager at the leasing company, to negotiate a contract for twenty vans. You want a lower price; he wants a longer contract.","pt":"O piloto deu certo e a diretoria quer mais vans elétricas. Você se reúne com o Daniel, gerente de vendas da empresa de leasing, para negociar um contrato de vinte vans. Você quer um preço menor; ele quer um contrato mais longo."},
  warm:[
-  ["“___ we need is your approval to lease three vans.”",["What","That","Which"],"recall","Cleft sentence for emphasis: What we need is…"],
+  ["“I'd like to begin ___ outlining the problem.”",["by","with","for"],"recall","begin by + -ing."],
   ["“To ___ up, the plan is low-risk.”",["sum","resume","finish"],"recall","To sum up (✗ to resume = to start again)."],
-  ["“It might be worth ___ the drivers first.”",["asking","to ask","ask"],"recall","It might be worth + -ing."],
-  ["“Provided that we ___ the figures every month, we can stop at any point.”",["review","will review","would review"],"recall","provided (that) + present simple, even for the future."]],
+  ["Which phrase moves on to the next point?",["This brings me to the costs.","This takes me for the costs.","This passes me to the costs."],"recall","This brings me to… / Moving on to…"]],
  conv:[
   ["them","Good to see you again. I hear the pilot was a success.",""],
-  ["me","It was, thanks. **The figures would appear to suggest** we've cut fuel costs by almost a third, so the board is keen to go further.",""],
+  ["me","It was, thanks. The figures would appear to suggest we've cut fuel costs by almost a third, so the board is keen to go further.",""],
   ["them","Excellent. So how many vans are we talking about?",""],
   ["me","Twenty, over the next year. That said, **what we need** before we sign **is** a price that makes sense at that scale.",""],
   ["them","Our standard rate for that model is four hundred pounds per van, per month, on a three-year contract.",""],
-  ["me","**I take your point** that it's your standard rate, but **it might be worth looking at** the volume. Twenty vans is **somewhat** more than a standard order.",""],
+  ["me","I take your point that it's your standard rate, but it might be worth looking at the volume. Twenty vans is somewhat more than a standard order.",""],
   ["them","I'd have to run it past my manager. What sort of figure did you have in mind?",""],
-  ["me","Something closer to three hundred and fifty. **There seems to be** quite a lot of competition in this market at the moment.",""],
+  ["me","Something closer to three hundred and fifty. There seems to be quite a lot of competition in this market at the moment.",""],
   ["them","Three-fifty is a big drop. **Were we to** go that low, we'd need something in return.",""],
   ["me","Such as?",""],
   ["them","A longer commitment. Five years instead of three.",""],
@@ -22411,12 +22409,12 @@ INPUT2["persuade"].l2={ who:"Supplier",
   ["“meet us halfway” means…",["accept a compromise between the two positions","come to our office to sign","stop in the middle of the contract"],"vocab","meet someone halfway = each side gives a little."],
   ["Why is the speaker reluctant to commit for five years?",["Conditions in this sector could look very different before it ends.","Five vans would be too few for the company.","The board only approved a three-year pilot."],"inference","“A long time in a market that's changing so fast.”"],
   ["Daniel has already signed a final agreement.",["False","True","The text doesn't say"],"tfng","He will put the offer in writing and send it by Wednesday."]],
- nuT:["Hedging and softening","Persuading and negotiating"],
- nuLabel:"Same grammar, new deal",
+ nuT:"Persuading and negotiating",
+ nuLabel:"New grammar, new deal",nuEyebrow:["New grammar","Gramática nova"],
  prodTitle:["Negotiate the van contract with Daniel", "Negocie o contrato das vans com o Daniel"],prodDone:["You negotiated a contract in English", "Você negociou um contrato em inglês"],
   prod:[
-  ["Make a careful (hedged) claim about results or figures","Faça uma afirmação cuidadosa (hedging) sobre resultados ou números","The early figures would appear to suggest that the electric vans save a lot on fuel."],
-  ["Disagree politely and suggest an alternative (I take your point, but… / It might be worth + -ing)","Discorde com educação e sugira uma alternativa (I take your point, but… / It might be worth + -ing)","I take your point, but it might be worth waiting until the end of the month."],
+  ["Put your main need in focus (What we need is…)","Coloque sua principal necessidade em foco (What we need is…)","What we need before we sign is a fixed price for three years."],
+  ["Explore an offer without promising (Were we to… / Would you be willing to…?)","Explore uma oferta sem prometer (Were we to… / Would you be willing to…?)","Were we to sign for four years, would you be willing to lower the price?"],
   ["Set a condition or make an offer (provided that / as long as / were we to / would you be willing to)","Imponha uma condição ou faça uma oferta (provided that / as long as / were we to / would you be willing to)","Provided that you deliver by June, we'd be happy to sign a longer contract."]],
  checks:[
   ["\\b(provided( that)?|as long as)\\s+(we|you|they|it|he|she|i|the \\w+)\\s+(will|would)\\b","After provided (that) / as long as, use the present: Provided that you deliver…","Depois de provided (that) / as long as, use o presente: Provided that you deliver…"],
@@ -22426,14 +22424,14 @@ INPUT2["persuade"].l2={ who:"Supplier",
   ["\\bto resume\\b","To summarise, say To sum up (to resume = to start again).","Para resumir, diga To sum up (to resume = recomeçar)."],
   ["\\bif we would\\b","Formal hypothesis: Were we to… / If we were to…","Hipótese formal: Were we to… / If we were to…"]],
  prac:[
-  ["The figures would ___ to suggest a saving of 30%.",["appear","appears","appearing"],"grammar","would appear to suggest = a careful, hedged claim."],
+  ["“Should you ___ any more data, just let me know.”",["need","needed","to need"],"grammar","Should you + base verb = If you need… (formal)."],
   ["___ we to sign for five years, would you lower the price?",["Were","Did","Would"],"grammar","Were we to… = If we were to… (formal hypothesis)."],
   ["As long as the price ___ fixed, we'll agree.",["stays","will stay","would stay"],"grammar","as long as + present simple."],
   ["Would you be willing to meet us ___?",["halfway","in the middle way","half"],"phrase","meet someone halfway = reach a compromise."],
   ["___ we really need is a fixed charging price.",["What","That","It"],"grammar","Cleft sentence: What we need is…"]],
  cans:[
   ["I can negotiate a deal: make an offer, ask for something in return and agree on conditions.","Eu sei negociar um acordo: fazer uma oferta, pedir algo em troca e combinar condições."],
-  ["I can hedge claims about results: The figures would appear to suggest…","Eu sei suavizar afirmações sobre resultados: The figures would appear to suggest…"],
+  ["I can put the key point in focus: What we need is…","Eu sei destacar o ponto principal: What we need is…"],
   ["I can use formal conditions: provided that, as long as, were we to, should you…","Eu sei usar condições formais: provided that, as long as, were we to, should you…"]]};
 /* QA-41 parte 10: office e persuade (a Lesson 2 delas só existe a partir daqui) */
 if(INPUT2["office"]&&INPUT2["office"].l2)INPUT2["office"].l2.nuEx={"Routines and right now at work": ["I usually come by bus, but this week I'm cycling.", "I'm working on the coffee shop website with Megan this week.", "We finish at four on Fridays."], "Polite requests at work: Can you…? Could you…? Could I…?": ["Can you prepare three ideas for their new logo?", "Could I leave early on Friday?", "Could you send me the logos by Wednesday evening?"]};
@@ -22441,6 +22439,348 @@ if(INPUT2["persuade"]&&INPUT2["persuade"].l2)INPUT2["persuade"].l2.nuEx={"Hedgin
 if(typeof GOALTAG!=="undefined")GOALTAG.persuade="work exam";
 if(typeof BETA_OK!=="undefined")BETA_OK.push("persuade");
 if(typeof TRACKS!=="undefined"&&TRACKS.biz){TRACKS.biz.d="English for work: your first days at the office, your first job abroad, meetings, phone and video calls, polite emails, getting things done and persuasive presentations.";TRACKS.biz.pt="Inglês para o trabalho: primeiros dias no escritório, primeiro emprego fora, reuniões, ligações e videochamadas, e-mails educados, resolver pendências e apresentações persuasivas."}
+/* TRILHA-WORK (06/12): trilha 💼 Work (#trk-work) — substitui a antiga chave biz (#trk-biz continua abrindo); novos módulos A1 "First day at work" e B2 "Presenting results"; office e persuade ganham Lesson 3 (um ponto de gramática novo por lição) */
+TRACKS.work={ic:"💼",t:"Work",d:"English for work, from your first day to the boardroom: your job, the office, meetings, calls, results, presentations and negotiation.",pt:"Inglês para o trabalho, do primeiro dia à diretoria: seu trabalho, o escritório, reuniões, ligações, resultados, apresentações e negociação.",also:["office","work","meetings","calls","b2-3","persuade"],labs:(TRACKS.biz&&TRACKS.biz.labs)||[]};
+X.forEach(function(m){if(m.trk==="biz"||m.id==="work")m.trk="work"});
+delete TRACKS.biz;Object.defineProperty(TRACKS,"biz",{get:function(){return TRACKS.work},enumerable:false,configurable:true});
+
+/* ---------- A1 · First day at work (3 lessons: a / an + job · there is / are · work times) ---------- */
+addTopic({m:{id:"firstjob",lv:"A1",trk:"work",t:"First day at work",g:"Jobs: I'm a / an… · There is / there are at the office · Work times: I start at nine",v:"Jobs, the office & work times",
+ sit:{t:"Your first day at a new job",who:"Receptionist",en:"It's your first day at a new company in Dublin. You arrive at reception.",pt:"É seu primeiro dia numa empresa nova em Dublin. Você chega na recepção.",
+ turns:[
+  ["Good morning! Can I help you?",["Hi! I'm the new designer.","Hi! I'm new designer.","Hi! I the new designer."],"Profissão com artigo: I'm the new designer / I'm a designer (✗ I'm new designer)."],
+  ["Welcome! Your manager is in a meeting now.",["OK. Is there a place to wait?","OK. Have a place to wait?","OK. There is a place to wait?"],"Para perguntar se existe: Is there…? (✗ Have…?)."],
+  ["Yes, there's a sofa over there. Here's your badge.",["Thanks! Where is the lift?","Thanks! Where the lift is?","Thanks! Where is lift?"],"Pergunta: Where is the…? (is antes da coisa)."],
+  ["The lift is next to the stairs. Have a good first day!",["Thank you! See you later.","Thank you! See you more late.","Thank you! Until after."],"See you later = Até mais."]]},
+ quiz:[["I'm ___ engineer.",["an","a","—"],"Som de vogal (engineer) → an. Em inglês a profissão tem artigo."],
+  ["She's ___ receptionist.",["a","an","—"],"Som de consoante → a: She's a receptionist (✗ She's receptionist)."],
+  ["___ a kitchen on the second floor.",["There's","There are","Have"],"Uma coisa → There's (✗ Have)."],
+  ["___ two meeting rooms.",["There are","There is","Have"],"Duas coisas → There are."],
+  ["___ a printer near my desk?",["Is there","Are there","Have"],"Pergunta sobre uma coisa: Is there…?"],
+  ["I ___ work at nine.",["start","starts","starting"],"I + verbo sem -s: I start."],
+  ["We finish ___ five o'clock.",["at","in","on"],"Horário: at five."],
+  ["What time ___ you start?",["do","are","does"],"Pergunta: What time do you start?"],
+  ["The person at the front desk is the ___.",["receptionist","reception","recepcionist"],"receptionist = a pessoa; reception = o lugar."]],
+ match:[["🧑‍💼","manager"],["🖨️","printer"],["💻","laptop"],["📛","badge"],["☕","coffee machine"],["🛗","lift"],["🪑","desk"],["🧑‍🔧","engineer"]],
+ speed:[["I'm a designer.",1],["I'm designer.",0,"I'm a designer."],["She's an engineer.",1],["She's a engineer.",0,"She's an engineer."],["There are two printers.",1],["Have a kitchen here?",0,"Is there a kitchen here?"],["I start at nine.",1],["I start in nine o'clock.",0,"I start at nine o'clock."]]},
+ build:[["I'm a graphic designer.","soao","Say your job.","Eu sou designer gráfico(a)."],["There's a printer next to the window.","soodddd","Say what there is in the office.","Tem uma impressora ao lado da janela."],["What time do you start?","qqvsv","Ask a coworker about times.","Que horas você começa?"],["We finish at half past five.","svdddd","Say when you finish work.","A gente termina às cinco e meia."]],
+ bk:{g:["I'm ___ engineer.|an|a|—","He's ___ manager.|a|an|—","___ a kitchen on this floor.|There's|There are|Have","___ ten desks in the office.|There are|There is|Have","___ a lift? — No, there isn't.|Is there|Have|There is","I ___ at half past eight.|start|starts|starting","We have lunch ___ one.|at|in|on","What time ___ you finish?|do|are|does","Is there a printer? — Yes, ___.|there is|there's|it is","What do you ___? — I'm a nurse.|do|work|make"],
+  x:["Which sentence is correct?|I'm a designer.|I'm designer.|I'm an designer.","Which sentence is correct?|She's an engineer.|She's a engineer.|She's engineer.","Which sentence is correct?|Is there a printer here?|Have a printer here?|There is a printer here?","Which sentence is correct?|I start at nine.|I start in nine.|I start on nine.","Crachá in English:|badge|batch|card of name","Which question is correct?|What time do you start?|What time you start?|What time are you start?"]},
+ gr:{pts:[{t:"Jobs: I'm a / an…",use:"Say your job with I'm a / an + job. Use an before a vowel sound: an engineer, an IT technician. Ask about a job with What do you do?",pt:"Profissão: I'm a designer · She's an engineer. Em português dizemos “sou designer”, sem artigo. Em inglês o a / an é obrigatório (✗ I'm designer). Antes de som de vogal: an (an engineer, an accountant).",
+  form:[["a + consonant sound","I'm a designer. · He's a manager."],["an + vowel sound","She's an engineer. · I'm an accountant."],["question","What do you do? — I'm a receptionist."],["✗","I'm designer · She's a engineer"]],
+  ex:["I'm a graphic designer.","Mr Byrne is a project manager.","Sara is an engineer."],bad:["I'm designer.","I'm a designer."]},
+  {t:"There is / there are at the office",use:"Say what there is in a place with There's (one) and There are (two or more). Ask with Is there…? or Are there any…?",pt:"Tem (existe) uma cozinha = There's a kitchen. Tem duas salas = There are two rooms. Pergunta: Is there a printer? Em português usamos ter; em inglês, there is / there are (✗ Have a kitchen?).",
+  form:[["one","There's a kitchen on this floor."],["two or more","There are two meeting rooms."],["question","Is there a printer? — Yes, there is. / No, there isn't."],["✗","Have a kitchen here? · There is two rooms."]],
+  ex:["There's a coffee machine in the kitchen.","There are twelve desks in the office.","Is there a lift? — No, there isn't."],bad:["Have a printer here?","Is there a printer here?"]},
+  {t:"Work times: I start at nine",use:"Talk about your work day with I / you / we / they + verb: I start at nine. We finish at five. Use at for clock times. Ask: What time do you start?",pt:"Rotina: I start at nine (eu começo às nove). Com I, you, we, they o verbo não muda. Horário com at: at nine, at half past five. Pergunta: What time do you start? (✗ What time you start?).",
+  form:[["I / you / we / they","I start at nine. · We finish at five."],["at + time","at nine · at half past twelve · at 5:30"],["question","What time do you start? — At eight."],["✗","I start in nine · What time you finish?"]],
+  ex:["I start at half past eight.","We have lunch at one.","What time do you finish?"],bad:["I start in nine o'clock.","I start at nine o'clock."]}],
+  qc:[["I'm ___ engineer.",["an","a","—"]],["___ a kitchen on this floor?",["Is there","Have","There is"]],["We finish ___ five.",["at","in","on"]]]},
+ uses:[[["**a** + job.",["I**'m a** designer.","He**'s a** manager."]],["**an** + vowel sound.",["She**'s an** engineer."]],["**What do you do?**",["What do you do? — I**'m a** receptionist."]]],
+  [["**There's** + one thing.",["**There's** a kitchen on this floor."]],["**There are** + two or more.",["**There are** two meeting rooms."]],["**Is there…?**",["**Is there** a lift? — No, there **isn't**."]]],
+  [["**I / we + verb**.",["I **start** at nine.","We **finish** at five."]],["**at** + time.",["We have lunch **at** one."]],["**What time do you…?**",["What time **do** you **finish**?"]]]],
+ gx:[{tips:["Sou designer = I'm a designer (com a).","Antes de som de vogal: an engineer.","Qual é a sua profissão? = What do you do?"],tl:[["Sou designer.","I'm a designer."],["Ela é engenheira.","She's an engineer."],["O que você faz?","What do you do?"]],note:"Portuguese says sou designer, with no article. English needs a or an before a job: I'm a designer, she's an engineer."},
+  {tips:["Tem (existe) = there is / there are.","Uma coisa: There's… · Várias: There are…","Tem elevador? = Is there a lift?"],tl:[["Tem uma cozinha neste andar.","There's a kitchen on this floor."],["Tem duas salas de reunião.","There are two meeting rooms."],["Tem impressora?","Is there a printer?"]],note:"Portuguese uses ter for things that exist: Tem uma impressora. English uses there is: There's a printer (✗ Have a printer)."},
+  {tips:["Às nove = at nine.","Eu começo = I start (sem -s).","Que horas você termina? = What time do you finish?"],tl:[["Eu começo às nove.","I start at nine."],["A gente almoça à uma.","We have lunch at one."],["Que horas você termina?","What time do you finish?"]],note:"Portuguese says às nove. English uses at for clock times: at nine (✗ in nine). In questions, English needs do: What time do you start?"}],
+ hook:["I'm A designer · She's AN engineer.","THERE'S a kitchen · THERE ARE two rooms · IS THERE…?","I START AT nine · What time DO you finish?"],
+ hlt:[["Sou designer|I'm a designer","é engenheira|is an engineer","O que você faz|What do you do"],["Tem uma cozinha|There's a kitchen","Tem duas salas|There are two rooms","Tem elevador|Is there a lift"],["começo às nove|start at nine","almoça à uma|have lunch at one","Que horas|What time"]],
+ kw:["I'm a,I'm an,a designer,an engineer,What do you do","There's,There are,Is there,Are there any,there isn't","start,finish,at,What time do you,have lunch"],
+ zap:["I'm designer.|I'm a designer.","She's a engineer.|She's an engineer.","Have a printer here?|Is there a printer here?","There is two meeting rooms.|There are two meeting rooms.","I start in nine o'clock.|I start at nine o'clock.","What time you finish?|What time do you finish?","He's a IT technician.|He's an IT technician.","I starts at eight.|I start at eight."],
+ exp:["c|Nice to meet you.|you say this when you meet someone for the first time|Prazer em conhecer você.|Hi, I'm Ana. — Nice to meet you, Ana.","c|Welcome to the team!|people say this to a new colleague|Bem-vindo(a) à equipe!|Welcome to the team! This is your desk.","c|Here's your badge.|you get a card with your name and photo|Aqui está o seu crachá.|Here's your badge. Wear it every day.","c|Have a great first day!|a nice wish for a new colleague|Tenha um ótimo primeiro dia!|Good luck, and have a great first day!","c|See you later.|a friendly goodbye|Até mais.|Thanks, Rosie! See you later.","p|coffee break|a short rest at work|intervalo do café|Let's have a coffee break at eleven."],
+ can:"introduce yourself and your job, say what there is at your office and talk about your work times",pic:"👋💼🏢",tone:"sky",rev:["a1-1","a1-3"],tags:"primeiro dia first day trabalho work emprego job profissão I'm a designer an engineer escritório office there is there are horário start at nine crachá badge recepção reception"});
+WV.firstjob=["🧑‍💼|manager|gerente|the person who leads a team","🛎️|receptionist|recepcionista|the person at the front desk","🎨|designer|designer|a person who makes logos, websites and pictures","🧑‍🔧|engineer|engenheiro(a)|a person who plans and builds machines or systems","💻|IT technician|técnico(a) de TI|a person who helps with computers","🪑|desk|mesa (de trabalho)|the table where you work","🖨️|printer|impressora|a machine that prints documents","☕|coffee machine|máquina de café|it makes coffee","🍽️|kitchen|cozinha|the room where you make coffee and eat","👥|meeting room|sala de reunião|a room for meetings","🛗|lift (UK) / elevator (US)|elevador|it takes you up and down","📛|badge|crachá|a card with your name and photo"];
+INPUT2["firstjob"]={who:"Receptionist",name:"Rosie",grN:1,
+ conv:[
+  ["them","Good morning! Welcome to Green Tech. Are you the new designer?","Bom dia! Bem-vindo(a) à Green Tech. Você é o(a) novo(a) designer?"],
+  ["me","Yes, I am. **I'm a graphic designer.**","Sou, sim. Sou designer gráfico(a)."],
+  ["them","Nice to meet you. I'm Rosie. I'm the receptionist.","Prazer. Eu sou a Rosie. Sou a recepcionista."],
+  ["me","Nice to meet you, Rosie. Who is my manager?","Prazer, Rosie. Quem é o meu gerente?"],
+  ["them","Mr Byrne. **He's a project manager.** He's very nice.","O Sr. Byrne. Ele é gerente de projetos. Ele é muito simpático."],
+  ["me","Great. And who's that woman?","Ótimo. E quem é aquela mulher?"],
+  ["them","That's Sara. **She's an engineer.** She's from Brazil, too!","Aquela é a Sara. Ela é engenheira. Ela também é do Brasil!"],
+  ["me","Really? Cool! And that man?","Sério? Legal! E aquele homem?"],
+  ["them","That's Tom. **He's an IT technician.** He can help with your laptop.","Aquele é o Tom. Ele é técnico de TI. Ele pode ajudar com o seu notebook."],
+  ["me","Perfect. Thank you, Rosie!","Perfeito. Obrigado(a), Rosie!"],
+  ["them","You're welcome. Here's your badge. Have a great first day!","De nada. Aqui está o seu crachá. Tenha um ótimo primeiro dia!"]],
+ convQs:[
+  ["Where are you?",["At your new job.","At a hotel.","At a school."],"gist","It's your first day at Green Tech. — É o seu primeiro dia na Green Tech."],
+  ["What does Sara do?",["She's an engineer.","She's a receptionist.","She's a manager."],"detail","“She's an engineer.” — Ela é engenheira."],
+  ["Tom can help you with your laptop.",["True","False","The text doesn't say"],"tfng","“He can help with your laptop.” — Verdadeiro."],
+  ["Who is your manager?",["Mr Byrne.","Tom.","Rosie."],"detail","“Mr Byrne. He's a project manager.” — O seu gerente é o Sr. Byrne."]]};
+INPUT2["firstjob"].l2={who:"Manager",name:"Mr Byrne",
+ sit:{t:"Mr Byrne shows you the office",en:"Your manager, Mr Byrne, shows you the office.",pt:"Seu gerente, o Sr. Byrne, mostra o escritório para você."},
+ warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
+ warm:[
+  ["“Sara is ___ engineer.”",["an","a","—"],"recall","Som de vogal (engineer) → an."],
+  ["“I'm ___ graphic designer.”",["a","an","—"],"recall","Profissão com a / an: I'm a designer (✗ I'm designer)."],
+  ["“What do you do?” — “___”",["I'm a receptionist.","I'm receptionist.","I do receptionist."],"recall","Responda com I'm a / an + profissão."]],
+ conv:[
+  ["them","Hi! I'm Paul Byrne, your manager. Welcome! Come with me.","Oi! Eu sou o Paul Byrne, o seu gerente. Bem-vindo(a)! Venha comigo."],
+  ["me","Thank you, Mr Byrne.","Obrigado(a), Sr. Byrne."],
+  ["them","This is our office. **There are** twelve desks here. This is your desk.","Este é o nosso escritório. Tem doze mesas aqui. Esta é a sua mesa."],
+  ["me","Great! **Is there** a printer?","Ótimo! Tem impressora?"],
+  ["them","Yes, **there is**. **There's** a printer next to the window.","Tem, sim. Tem uma impressora ao lado da janela."],
+  ["me","And **is there** a kitchen?","E tem cozinha?"],
+  ["them","Yes. **There's** a small kitchen on this floor. **There's** a coffee machine, too.","Tem. Tem uma cozinha pequena neste andar. Tem uma máquina de café também."],
+  ["me","Perfect! **Are there** any meeting rooms?","Perfeito! Tem salas de reunião?"],
+  ["them","**There are** two, on the second floor. But **there isn't** a lift. Sorry!","Tem duas, no segundo andar. Mas não tem elevador. Desculpe!"],
+  ["me","No problem. I like the stairs!","Sem problema. Eu gosto da escada!"]],
+ convQs:[
+  ["What does Mr Byrne show you?",["The office.","The city.","A hotel."],"gist","He shows you the office. — Ele mostra o escritório para você."],
+  ["Where is the printer?",["Next to the window.","In the kitchen.","On the second floor."],"detail","“There's a printer next to the window.” — Ao lado da janela."],
+  ["There is a lift in the building.",["False","True","The text doesn't say"],"tfng","“There isn't a lift.” — Falso: não tem elevador."],
+  ["How many meeting rooms are there?",["Two.","One.","Twelve."],"detail","“There are two, on the second floor.” — Duas."]],
+ nuT:"There is / there are at the office",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"There is / there are at the office":["There are twelve desks here.","There's a printer next to the window.","Is there a kitchen? — Yes, there is."]},
+ prodTitle:["Write about an office","Escreva sobre um escritório"],
+ prod:[
+  ["Something there is at your work or school (There's…)","Algo que tem no seu trabalho ou escola (There's…)","There's a coffee machine in the kitchen."],
+  ["Two or more things (There are…)","Duas ou mais coisas (There are…)","There are ten desks in my office."],
+  ["A question about a new office (Is there…?)","Uma pergunta sobre um escritório novo (Is there…?)","Is there a printer on this floor?"]],
+ need:[["\\bthere('s|\\s+is)\\b","There's…: There's a coffee machine in the kitchen.","There's…: There's a coffee machine in the kitchen."],["\\bthere\\s+are\\b","There are…: There are ten desks in my office.","There are…: There are ten desks in my office."],["\\b(is|are)\\s+there\\b","Is there…?: Is there a printer on this floor?","Is there…?: Is there a printer on this floor?"]],
+ checks:[["\\bthere is\\s+(two|three|four|five|six|seven|eight|nine|ten|\\d+|many|some)\\b","Two or more: There are…","Duas ou mais coisas: There are…"]],
+ prac:[
+  ["___ a kitchen on this floor.",["There's","There are","Have"],"grammar","Uma coisa → There's (✗ Have)."],
+  ["___ two meeting rooms upstairs.",["There are","There is","Has"],"grammar","Duas coisas → There are."],
+  ["___ a printer here? — Yes, there is.",["Is there","Are there","Have"],"grammar","Pergunta sobre uma coisa → Is there…?"],
+  ["Is there a lift? — No, ___.",["there isn't","there aren't","it hasn't"],"grammar","Resposta curta: No, there isn't."],
+  ["Mr Byrne is ___ project manager.",["a","an","—"],"grammar","Revisão: profissão com a / an."]],
+ cans:[["I can say what there is in my office: There's a kitchen.","Eu sei dizer o que tem no meu escritório: There's a kitchen."],["I can ask about a new office: Is there a printer?","Eu sei perguntar sobre um escritório novo: Is there a printer?"],["I can answer: Yes, there is. / No, there isn't.","Eu sei responder: Yes, there is. / No, there isn't."]]};
+INPUT2["firstjob"].l3={who:"Coworker",name:"Sara",
+ sit:{t:"Coffee break: your work day",en:"At the coffee machine, Sara asks about your work day.",pt:"Na máquina de café, a Sara pergunta sobre o seu dia de trabalho."},
+ warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
+ warm:[
+  ["“___ a coffee machine in the kitchen.”",["There's","There are","Have"],"recall","Uma coisa → There's."],
+  ["“___ two meeting rooms on the second floor.”",["There are","There is","Have"],"recall","Duas coisas → There are."],
+  ["“Is there a lift?” — “No, ___.”",["there isn't","there aren't","it isn't"],"recall","Resposta curta: No, there isn't."]],
+ conv:[
+  ["them","Hi! How's your first day?","Oi! Como está o seu primeiro dia?"],
+  ["me","Great, thanks! Everybody is very nice.","Ótimo, obrigado(a)! Todo mundo é muito simpático."],
+  ["them","Good! So, **what time do you start** tomorrow?","Que bom! Então, que horas você começa amanhã?"],
+  ["me","**I start at** half past eight. And you?","Começo às oito e meia. E você?"],
+  ["them","**I start at** nine, but **I come** by bike, so **I arrive at** ten to nine.","Eu começo às nove, mas venho de bicicleta, então chego às dez para as nove."],
+  ["me","Nice! **What time do you have** lunch?","Legal! Que horas vocês almoçam?"],
+  ["them","**We have** lunch **at** one. There's a nice café near here.","A gente almoça à uma. Tem um café legal aqui perto."],
+  ["me","Great. And **what time do we finish**?","Ótimo. E que horas a gente termina?"],
+  ["them","**We finish at** half past five. On Fridays, **we finish at** four!","A gente termina às cinco e meia. Às sextas, a gente termina às quatro!"],
+  ["me","Wow, I love Fridays!","Uau, eu adoro sexta-feira!"]],
+ convQs:[
+  ["What do you and Sara talk about?",["Your work times.","Your families.","A new project."],"gist","You talk about times: start, lunch and finish. — Vocês falam dos horários."],
+  ["What time do you start tomorrow?",["At half past eight.","At nine.","At ten to nine."],"detail","“I start at half past eight.” — Às oito e meia."],
+  ["Sara comes to work by bus.",["False","True","The text doesn't say"],"tfng","“I come by bike.” — Falso: ela vem de bicicleta."],
+  ["Why do you love Fridays?",["You finish work early.","There's a party.","Lunch is free."],"inference","“On Fridays, we finish at four!” — Vocês terminam mais cedo."]],
+ nuT:"Work times: I start at nine",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"Work times: I start at nine":["I start at half past eight.","We have lunch at one.","What time do we finish?"]},
+ prodTitle:["Write about your work day","Escreva sobre o seu dia de trabalho"],
+ prod:[
+  ["What time you start work or school (I start at…)","Que horas você começa o trabalho ou a escola (I start at…)","I start work at eight o'clock."],
+  ["What time you have lunch or finish (at…)","Que horas você almoça ou termina (at…)","I have lunch at half past twelve."],
+  ["A question for a new colleague (What time do you…?)","Uma pergunta para um colega novo (What time do you…?)","What time do you finish on Fridays?"]],
+ need:[["\\bat\\s+(about\\s+)?(\\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|noon|midday)","at + time: I start work at eight o'clock.","at + horário: I start work at eight o'clock."],["\\bat\\s+(about\\s+)?(\\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|noon|midday)","at + time: I have lunch at half past twelve.","at + horário: I have lunch at half past twelve."],["\\bwhat time do\\b","What time do you…?: What time do you finish?","What time do you…?: What time do you finish?"]],
+ checks:[["\\b(in|on)\\s+(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\\s*(o'clock|am|pm|h)\\b","Clock times use at: at nine o'clock.","Horário usa at: at nine o'clock."],["\\bwhat time (you|we|they)\\b","Questions need do: What time do you start?","Perguntas precisam de do: What time do you start?"]],
+ prac:[
+  ["I ___ at half past eight.",["start","starts","starting"],"grammar","I + verbo sem -s."],
+  ["We have lunch ___ one o'clock.",["at","in","on"],"grammar","Horário: at."],
+  ["What time ___ you finish?",["do","are","is"],"grammar","Pergunta: What time do you…?"],
+  ["We ___ at four on Fridays.",["finish","finishes","are finish"],"grammar","We + verbo sem -s."],
+  ["___ a café near the office.",["There's","There are","Have"],"grammar","Revisão: uma coisa → There's."]],
+ cans:[["I can say my work times: I start at nine.","Eu sei dizer meus horários: I start at nine."],["I can ask: What time do you finish?","Eu sei perguntar: What time do you finish?"],["I can use at with times: at half past five.","Eu sei usar at com horários: at half past five."]]};
+
+/* ---------- B2 · Presenting results (2 lessons: describing change · cause and effect) ---------- */
+addTopic({m:{id:"results",lv:"B2",trk:"work",t:"Presenting results",g:"Describing change: rose sharply / a sharp rise · Cause and effect: due to, as a result, which means",v:"Figures, trends & reports",
+ sit:{t:"The quarterly results meeting",who:"Sales director",en:"You work for a Brazilian coffee exporter. At the quarterly meeting, you present the sales results to the sales director.",pt:"Você trabalha numa exportadora brasileira de café. Na reunião trimestral, você apresenta os resultados de vendas ao diretor de vendas.",
+ turns:[
+  ["So, how did sales go this quarter?",["They rose sharply in July and then levelled off.","They raised sharply in July and then levelled off.","They rose sharp in July and then levelled off."],"rise (rose) has no object; raise needs one. Verb + adverb: rose sharply."],
+  ["And Europe?",["There was a slight fall, mainly due to higher shipping costs.","There was a slightly fall, mainly due to higher shipping costs.","There was a slight fall, mainly due higher shipping costs."],"adjective + noun: a slight fall · due to + noun."],
+  ["What about online sales?",["They've doubled since March, which means we need more staff.","They've doubled since March, what means we need more staff.","They've doubled since March, that it means we need more staff."],", which means… = the whole idea before it (✗ what means)."],
+  ["So what do you suggest?",["As a result, I'd suggest hiring two people for the web shop.","As a result, I'd suggest to hire two people for the web shop.","In result, I'd suggest hiring two people for the web shop."],"As a result (✗ in result) · suggest + -ing."]]},
+ quiz:[["Sales ___ by 12% in the second quarter.",["rose","raised","arose"],"rise – rose – risen: no object."],
+  ["There was a ___ increase in online orders.",["sharp","sharply","sharpen"],"adjective + noun: a sharp increase."],
+  ["Prices fell ___ after the new contract.",["slightly","slight","slighter"],"verb + adverb: fell slightly."],
+  ["Costs went up ___ 5%.",["by","in","of"],"go up / rise BY + the size of the change."],
+  ["Exports reached a ___ of 40,000 bags in July.",["peak","top","pick"],"reach a peak = atingir o pico."],
+  ["The delay was ___ to bad weather at the port.",["due","because","caused"],"due to + noun."],
+  ["Demand grew, ___ we hired more staff.",["so","due to","because of"],"so + result."],
+  ["Online sales doubled, ___ means we need a bigger team.",["which","what","that"],", which = the whole idea before it."],
+  ["___ a result, profits went up.",["As","In","For"],"As a result (✗ In result)."]],
+ match:[["📈","a rise"],["📉","a fall"],["🔝","a peak"],["➡️","level off"],["💹","profit"],["🧾","costs"],["📦","exports"],["🗓️","quarter"]],
+ speed:[["Sales rose sharply.",1],["Sales raised sharply.",0,"Sales rose sharply."],["There was a slight fall.",1],["There was a slightly fall.",0,"There was a slight fall."],["Costs went up by 5%.",1],["The delay was due to the strike.",1],["In result, profits fell.",0,"As a result, profits fell."],["Sales doubled, what means more work.",0,"Sales doubled, which means more work."]]},
+ build:[["Sales rose sharply in July.","svddd","Describe a change.","As vendas subiram muito em julho."],["There was a slight fall in Europe.","svoaodd","Describe a small change.","Houve uma pequena queda na Europa."],["The delay was due to bad weather.","osvllao","Give the cause.","O atraso foi por causa do mau tempo."],["Orders doubled, which means more work.","svlvoo","Say what it means.","Os pedidos dobraram, o que significa mais trabalho."]],
+ bk:{g:["Sales ___ by 8% last quarter.|rose|raised|arose","There was a ___ rise in costs.|sharp|sharply|sharpness","Exports fell ___ in August.|slightly|slight|slighter","Prices went up ___ ten per cent.|by|in|of","Sales reached a ___ in July.|peak|pick|top","The fall was ___ to the strike.|due|because|owing","___ a result, we lost two clients.|As|In|For","Orders doubled, ___ means more work.|which|what|that","Sales fell ___ the strong competition.|because of|because|so","We ___ our prices in July.|raised|rose|risen"],
+  x:["Which sentence is correct?|Sales rose sharply.|Sales raised sharply.|Sales rose sharp.","Which sentence is correct?|There was a slight fall.|There was a slightly fall.|There was a slight falling.","Which sentence is correct?|The delay was due to the strike.|The delay was due the strike.|The delay was due of the strike.","Which sentence is correct?|As a result, profits fell.|In result, profits fell.|As result, profits fell.","Which sentence is correct?|Orders doubled, which means more work.|Orders doubled, what means more work.|Orders doubled, that means more work.","The highest point on a chart is the…|peak|pick|top point"]},
+ gr:{pts:[{t:"Describing change: rose sharply / a sharp rise",use:"Describe figures with a verb + adverb (sales rose sharply) or an adjective + noun (a sharp rise in sales). Use by for the size of the change. Rise has no object; raise needs one.",pt:"Dois jeitos: verbo + advérbio (sales rose sharply = as vendas subiram muito) ou adjetivo + substantivo (a sharp rise in sales = uma alta forte nas vendas). Quanto mudou: by (rose by 10%). Rise (subir, sem objeto) × raise (aumentar algo: raise prices).",
+  form:[["verb + adverb","Sales rose sharply. · Costs fell slightly."],["adjective + noun","a sharp rise in sales · a slight fall in costs"],["how much","rose by 12% · fell from 40 to 35 tonnes"],["other verbs","doubled · levelled off · reached a peak"],["✗","sales raised · a slightly fall · rose in 12%"]],
+  ex:["Online sales rose sharply in July.","There was a slight fall in exports to Europe.","Total sales rose by eight per cent."],bad:["Sales raised sharply in July.","Sales rose sharply in July."]},
+  {t:"Cause and effect: due to, as a result, which means",use:"Explain why figures changed and what happens next. Due to / because of + noun give the cause. As a result, so and , which means… give the effect.",pt:"Causa: due to / because of + substantivo (due to the strike = por causa da greve). Efeito: as a result (como resultado), so (então), , which means… (o que significa…). ✗ In result · ✗ due the strike · ✗ what means.",
+  form:[["cause + noun","due to the strike · because of higher costs"],["cause + sentence","because shipping costs went up"],["effect","As a result, profits fell. · …, so we hired two people."],["whole idea","Sales doubled, which means we need more staff."],["✗","In result · due the strike · …, what means…"]],
+  ex:["The delay was due to a strike at the port.","Shipping costs went up. As a result, profits fell slightly.","Online orders doubled, which means we need a bigger team."],bad:["The delay was due the strike.","The delay was due to the strike."]}],
+  qc:[["Sales ___ sharply in July.",["rose","raised","arose"]],["The delay was due ___ a strike.",["to","of","for"]]]},
+ uses:[[["**verb + adverb**",["Sales **rose sharply**.","Costs **fell slightly**."]],["**adjective + noun**",["a **sharp rise** in sales"]],["**rise** (no object) × **raise** (+ object)",["Sales **rose**. · We **raised** our prices."]]],
+  [["**Cause**: due to / because of + noun.",["The fall was **due to** higher costs."]],["**Effect**: As a result / so.",["**As a result**, two buyers left."]],["**…, which means…**",["Orders doubled, **which means** we need more staff."]]]],
+ gx:[{tips:["Subiram muito = rose sharply.","Uma pequena queda = a slight fall.","Aumentamos os preços = we raised our prices (raise + objeto)."],tl:[["As vendas subiram muito.","Sales rose sharply."],["Houve uma pequena queda.","There was a slight fall."],["Subiram 8%.","They rose by 8%."]],note:"Portuguese uses subir for both. English has rise (no object: sales rose) and raise (with an object: we raised prices). For the size of the change, English uses by: rose by 8%."},
+  {tips:["Por causa de = due to / because of + noun.","Como resultado = as a result (✗ in result).","O que significa = which means (✗ what means)."],tl:[["Foi por causa da greve.","It was due to the strike."],["Como resultado, perdemos clientes.","As a result, we lost customers."],["…, o que significa mais trabalho.","…, which means more work."]],note:"Portuguese says o que significa; English uses which, not what, for the whole idea before it: Orders doubled, which means more work."}],
+ hook:["ROSE SHARPLY = A SHARP RISE · sales ROSE, we RAISED prices.","DUE TO + noun · AS A RESULT · …, WHICH MEANS…"],
+ hlt:[["subiram muito|rose sharply","uma pequena queda|a slight fall","subiram 8%|rose by 8%"],["por causa de|due to","Como resultado|As a result","o que significa|which means"]],
+ kw:["rose,fell,sharply,slightly,a sharp rise,a slight fall,doubled,levelled off,peak,by","due to,because of,as a result,so,which means"],
+ zap:["Sales raised sharply.|Sales rose sharply.","There was a slightly fall.|There was a slight fall.","Prices rose in 5%.|Prices rose by 5%.","The delay was due the strike.|The delay was due to the strike.","In result, profits fell.|As a result, profits fell.","Orders doubled, what means more work.|Orders doubled, which means more work.","Sales fell because the competition.|Sales fell because of the competition.","We rose our prices.|We raised our prices."],
+ exp:["c|As you can see on this chart…|you point to a chart|Como você pode ver neste gráfico…|As you can see on this chart, sales rose in July.","p|level off|to stop rising or falling and stay stable|se estabilizar|After the rise, sales levelled off.","p|reach a peak|to get to the highest point|atingir o pico|Exports reached a peak in August.","c|by far|by a big difference|de longe|Japan was our best market by far.","p|keep up|to do things as fast as needed|dar conta|The team can't keep up with the orders.","c|Will do.|OK, I'll do it|Pode deixar.|Send me the costs by Friday. — Will do."],
+ can:"describe figures and trends and explain their causes and effects in a results meeting",pic:"📈📊☕",tone:"lilac",rev:["b2-1","b2-3"],tags:"resultados results gráfico chart vendas sales subir rise cair fall trimestre quarter relatório report due to as a result which means apresentação números figures trabalho business"});
+WV.results=["📈|rise|alta, aumento|when a number goes up","📉|fall|queda|when a number goes down","🔝|peak|pico|the highest point","➡️|level off|se estabilizar|stop going up or down","🗓️|quarter|trimestre|three months of the year","💹|profit|lucro|the money you keep after costs","🧾|costs|custos|the money you spend","📦|exports|exportações|products you sell to other countries","🚢|shipping|frete, transporte|sending products by ship, plane or truck","🛒|web shop|loja virtual|a shop on the internet","📊|chart|gráfico|a picture that shows numbers","🧮|figures|números|numbers in a report"];
+INPUT2["results"]={who:"Sales director",name:"Martin",grN:1,
+ conv:[
+  ["them","Right, let's look at the numbers. How did the third quarter go?","Certo, vamos ver os números. Como foi o terceiro trimestre?"],
+  ["me","Quite well, overall. As you can see on this chart, total sales **rose by** eight per cent.","Bem, no geral. Como você pode ver neste gráfico, as vendas totais subiram oito por cento."],
+  ["them","Eight per cent. Not bad. Which markets did best?","Oito por cento. Nada mal. Quais mercados foram melhor?"],
+  ["me","Japan, by far. Sales there **rose sharply** in July and **reached a peak** of twelve thousand bags in August.","O Japão, de longe. As vendas lá subiram muito em julho e atingiram um pico de doze mil sacas em agosto."],
+  ["them","Impressive. And did they stay at that level?","Impressionante. E ficaram nesse nível?"],
+  ["me","Not quite. They **fell slightly** in September, but then they **levelled off**.","Não exatamente. Caíram um pouco em setembro, mas depois se estabilizaram."],
+  ["them","What about Europe? That's what worries me.","E a Europa? É isso que me preocupa."],
+  ["me","There was **a slight fall** there – about three per cent. Germany was the main problem.","Houve uma pequena queda lá – uns três por cento. A Alemanha foi o principal problema."],
+  ["them","And online? I hear the web shop is busy.","E online? Ouvi dizer que a loja virtual está movimentada."],
+  ["me","It is. Online orders **have doubled** since March. That's **a dramatic increase** for a shop that's only a year old.","Está. Os pedidos online dobraram desde março. É um aumento enorme para uma loja que tem só um ano."],
+  ["them","Good. Send me these charts before the board meeting, would you?","Ótimo. Me mande esses gráficos antes da reunião da diretoria, pode ser?"],
+  ["me","Of course. I'll add a short summary, too.","Claro. Vou acrescentar um resumo curto também."]],
+ convQs:[
+  ["What is the main purpose of the conversation?",["To review how the business did over three months.","To decide which market to leave next year.","To plan the launch of a new web shop."],"gist","The third-quarter results, market by market."],
+  ["What happened to sales in Japan after August?",["They dropped a little and then stayed stable.","They kept rising until the end of September.","They fell sharply and never recovered."],"detail","“They fell slightly in September, but then they levelled off.”"],
+  ["Why does Martin ask about Europe?",["It is the market he is most concerned about.","He wants to open a new office there.","Japan's results depend on it."],"inference","“That's what worries me.”"],
+  ["“A dramatic increase” suggests that the online growth was…",["very large and quite fast.","small but steady.","hard to measure."],"vocab","dramatic = very big and easy to notice."],
+  ["The speaker has already sent the charts to the board.",["False","True","The text doesn't say"],"tfng","Martin asks for them before the board meeting."]]};
+INPUT2["results"].l2={who:"Finance director",name:"Ms Okoye",
+ sit:{t:"Explaining the figures to the board",en:"A week later, you present the same results to the board. This time the finance director, Ms Okoye, wants to know why the figures changed.",pt:"Uma semana depois, você apresenta os mesmos resultados à diretoria. Desta vez, a diretora financeira, a Sra. Okoye, quer saber por que os números mudaram."},
+ warm:[
+  ["“Sales in Japan ___ sharply in July.”",["rose","raised","arose"],"recall","rise – rose – risen: no object (raise needs one: raise prices)."],
+  ["“There was a ___ fall in Europe.”",["slight","slightly","slighter"],"recall","adjective + noun: a slight fall."],
+  ["“Total sales rose ___ eight per cent.”",["by","in","of"],"recall","rise / fall BY + the size of the change."]],
+ conv:[
+  ["them","Thank you. Now, the fall in Europe. What was behind it?","Obrigada. Agora, a queda na Europa. O que causou isso?"],
+  ["me","It was mainly **due to** higher shipping costs. Prices from Santos went up by fifteen per cent in July.","Foi principalmente por causa do frete mais caro. Os preços a partir de Santos subiram quinze por cento em julho."],
+  ["them","So we raised our prices?","Então nós aumentamos nossos preços?"],
+  ["me","We did, slightly. **As a result**, two German buyers moved to a cheaper supplier.","Aumentamos, um pouco. Como resultado, dois compradores alemães mudaram para um fornecedor mais barato."],
+  ["them","I see. And the rise in Japan? Was that luck?","Entendo. E a alta no Japão? Foi sorte?"],
+  ["me","Partly. A big café chain started buying from us in June, **so** orders jumped in July.","Em parte. Uma grande rede de cafeterias começou a comprar da gente em junho, então os pedidos saltaram em julho."],
+  ["them","And the web shop?","E a loja virtual?"],
+  ["me","Orders have doubled **because of** our new social media ads, **which means** the team can't keep up.","Os pedidos dobraram por causa dos nossos anúncios novos nas redes sociais, o que significa que a equipe não está dando conta."],
+  ["them","What are you suggesting, then?","O que você sugere, então?"],
+  ["me","Hiring two more people for the online team. That way, we can answer every customer within a day.","Contratar mais duas pessoas para a equipe online. Assim, conseguimos responder a todos os clientes em um dia."],
+  ["them","Send me a cost estimate by Friday, and we'll vote on it next month.","Me mande uma estimativa de custos até sexta, e votamos no mês que vem."],
+  ["me","Will do. Thank you.","Pode deixar. Obrigado(a)."]],
+ convQs:[
+  ["What does Ms Okoye mainly want to understand?",["The reasons behind the changes in the figures.","How the speaker made the charts.","Which customers pay late."],"gist","“What was behind it?” · “Was that luck?”"],
+  ["Why did two German buyers leave?",["The company had to charge them a little more.","Their coffee arrived late from Santos.","They started selling coffee in Japan."],"inference","Higher shipping costs → slightly higher prices → a cheaper supplier."],
+  ["According to the speaker, the growth in Japan was…",["partly luck and partly a big new customer.","only the result of the social media ads.","the reason the prices in Europe went up."],"detail","“Partly. A big café chain started buying from us…”"],
+  ["“The team can't keep up” means the team…",["has more work than it can handle.","doesn't want to work online.","works faster than the customers."],"vocab","keep up = do things as fast as needed."],
+  ["The board has already approved two new jobs.",["False","True","The text doesn't say"],"tfng","They will vote next month, after the cost estimate."]],
+ nuT:"Cause and effect: due to, as a result, which means",nuLabel:"New grammar, new meeting",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"Cause and effect: due to, as a result, which means":["The fall was mainly due to higher shipping costs.","As a result, two German buyers moved to a cheaper supplier.","Orders have doubled, which means the team can't keep up."]},
+ prodTitle:["Explain your figures to the board","Explique seus números à diretoria"],prodDone:["You explained results and their causes in English","Você explicou resultados e suas causas em inglês"],
+ prod:[
+  ["Give the cause of a change (due to / because of + noun)","Dê a causa de uma mudança (due to / because of + substantivo)","The fall in sales was mainly due to higher shipping costs."],
+  ["Give a result (As a result, … / …, so …)","Dê um resultado (As a result, … / …, so …)","Prices went up. As a result, we lost two customers."],
+  ["Say what a change means (…, which means…)","Diga o que uma mudança significa (…, which means…)","Online orders have doubled, which means we need more staff."]],
+ need:[["\\b(due to|because of|owing to|thanks to|as a result of|caused by)\\b","due to / because of + noun: The fall was due to higher costs."],["\\b(as a result|so|therefore|consequently|that's why)\\b","As a result / so: As a result, we lost two customers."],["\\bwhich means\\b","…, which means…: Orders have doubled, which means we need more staff."]],
+ checks:[["\\bin result\\b","Say As a result (not in result).","Diga As a result (e não in result)."],["\\bdue (?!to\\b)(the|a|an|our|their|higher|lower|bad|good)\\b","due to + noun: due to the strike.","due to + substantivo: due to the strike."],[",\\s*what means\\b","Use which for the whole idea: …, which means…","Use which para a ideia toda: …, which means…"],["\\b(sales|prices|costs|profits|orders|exports) (raised|raises)\\b","Use rise / rose with no object: sales rose.","Use rise / rose sem objeto: sales rose."]],
+ prac:[
+  ["The delay was ___ a strike at the port.",["due to","due","because"],"grammar","due to + noun."],
+  ["Shipping costs went up. ___, profits fell.",["As a result","In result","Because of"],"grammar","As a result (✗ In result)."],
+  ["Orders doubled, ___ means we need more staff.",["which","what","that"],"grammar",", which = the whole idea before it."],
+  ["Sales fell ___ the strong competition.",["because of","because","so"],"grammar","because of + noun · because + sentence."],
+  ["We ___ our prices slightly in July.",["raised","rose","risen"],"grammar","raise + object (our prices). Rise has no object."]],
+ cans:[["I can explain why figures changed: due to, because of.","Eu sei explicar por que os números mudaram: due to, because of."],["I can say what happened next: As a result, …","Eu sei dizer o que aconteceu depois: As a result, …"],["I can link a fact to what it means: …, which means…","Eu sei ligar um fato ao que ele significa: …, which means…"]]};
+
+/* ---------- office (A2) · Lesson 3: work for / in / at + ago (ponto que saiu da Lesson 1) ---------- */
+INPUT2["office"].l3={who:"Client",name:"Sofia",
+ sit:{t:"Thursday: meeting the fashion client",en:"It's Thursday. The client from the fashion company visits Brightline Design. Before the meeting, she chats with you and asks about your job.",pt:"É quinta-feira. A cliente da empresa de moda visita a Brightline Design. Antes da reunião, ela conversa com você e pergunta sobre o seu trabalho."},
+ warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
+ warm:[
+  ["“___ you send me the logos by Wednesday?”",["Could","Do","Are"],"recall","A polite request: Could you + verb? — Pedido educado: Could you + verbo?"],
+  ["“Could I ___ early on Friday?”",["leave","to leave","leaving"],"recall","Could I + verb, no to. — Could I + verbo, sem to."],
+  ["Which question is correct?",["Could you help me with the printer?","You could help me with the printer?","Could you to help me with the printer?"],"recall","The question starts with Could. — A pergunta começa com Could."]],
+ conv:[
+  ["them","Hi! I'm Sofia, from Bloom Fashion. Are you the new designer?","Oi! Eu sou a Sofia, da Bloom Fashion. Você é o(a) novo(a) designer?"],
+  ["me","Yes, I am. Nice to meet you. I made the three logo ideas for you.","Sou, sim. Prazer. Eu fiz as três ideias de logo para vocês."],
+  ["them","Oh, great! So, **what do you do** here, exactly?","Ah, ótimo! Então, o que você faz aqui, exatamente?"],
+  ["me","I'm a graphic designer. **I work in** the digital team, with Megan.","Sou designer gráfico(a). Trabalho na equipe digital, com a Megan."],
+  ["them","And when did you start here?","E quando você começou aqui?"],
+  ["me","**I started** two weeks **ago**! Before that, **I worked for a tech company** in São Paulo.","Comecei há duas semanas! Antes disso, trabalhei numa empresa de tecnologia em São Paulo."],
+  ["them","São Paulo! I love that city. **My sister works at** the airport there.","São Paulo! Adoro essa cidade. Minha irmã trabalha no aeroporto de lá."],
+  ["me","Really? **What does she do**?","Sério? O que ela faz?"],
+  ["them","She's a pilot. She flies to Toronto every month.","Ela é piloto. Ela voa para Toronto todo mês."],
+  ["me","Wow! And you? **Do you work in** marketing?","Uau! E você? Você trabalha no marketing?"],
+  ["them","Yes, I'm the marketing manager. **I joined** Bloom five years **ago**.","Sim, sou a gerente de marketing. Entrei na Bloom há cinco anos."],
+  ["me","Oh, here's Linda. Let's go to the meeting room.","Ah, olha a Linda. Vamos para a sala de reunião."],
+  ["them","Great. I can't wait to see your ideas!","Ótimo. Estou ansiosa para ver as suas ideias!"]],
+ convQs:[
+  ["Who is Sofia?",["A client who works in marketing.","A new designer at Brightline.","Megan's sister from São Paulo."],"gist","She's the marketing manager at Bloom Fashion. — Ela é gerente de marketing da Bloom."],
+  ["When did the speaker start at Brightline?",["Two weeks ago.","Five years ago.","Last month."],"detail","“I started two weeks ago!” — Começou há duas semanas."],
+  ["Why does Sofia say “I love that city”?",["The speaker worked in São Paulo before.","She lives in São Paulo now.","Bloom has an office in São Paulo."],"inference","The speaker worked for a company in São Paulo. — Você trabalhou em São Paulo."],
+  ["Sofia's sister works for Bloom Fashion.",["False","True","The text doesn't say"],"tfng","She's a pilot and works at the airport. — Falso: ela é piloto."],
+  ["How does Sofia feel at the end?",["Excited to see the logos.","Worried about the meeting.","Tired after her flight."],"feeling","“I can't wait to see your ideas!” — Ela está animada."]],
+ nuT:"Talking about your job and your company",nuLabel:"New grammar, new person",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"Talking about your job and your company":["I work in the digital team.","I started two weeks ago.","My sister works at the airport."]},
+ prodTitle:["Talk about your job","Fale do seu trabalho"],
+ prod:[
+  ["Where you work (work for + company / work in + area)","Onde você trabalha (work for + empresa / work in + área)","I work for a small bank. I work in IT."],
+  ["When you started (… ago)","Quando você começou (… ago)","I started this job three years ago."],
+  ["Ask a new colleague about their job","Pergunte a um colega novo sobre o trabalho dele(a)","What do you do? Do you work in sales?"]],
+ need:[["\\bwork(s|ed|ing)?\\s+(for|in|at)\\b","work for / in / at: I work for a small bank.","work for / in / at: I work for a small bank."],["\\bago\\b","… ago: I started this job three years ago.","… ago: I started this job three years ago."],["\\?","a question: What do you do?","uma pergunta: What do you do?"]],
+ checks:[["\\bcompany of (technology|tech|design|marketing|software)\\b","Say a tech company (not a company of technology).","Diga a tech company (e não a company of technology)."],["\\bi have\\s+(\\d+|one|two|three|four|five|six|ten)\\s+(years?|months?|weeks?)\\s+(here|in|at|on)\\b","Use ago: I started here two years ago.","Use ago: I started here two years ago."],["\\bwhat do you work\\b","Ask What do you do? (not What do you work?)","Pergunte What do you do? (e não What do you work?)"]],
+ prac:[
+  ["I ___ for a small design company.",["work","am work","working"],"grammar","work for + company. — work for + empresa."],
+  ["She works ___ marketing.",["in","for","of"],"grammar","work in + area. — work in + área."],
+  ["I started this job six months ___.",["ago","before","since"],"grammar","six months ago = há seis meses."],
+  ["My brother works ___ the airport.",["at","for","of"],"grammar","work at + place. — work at + lugar."],
+  ["“What ___ you do?” — “I'm an engineer.”",["do","are","work"],"grammar","What do you do? = What's your job? — Qual é a sua profissão?"]],
+ cans:[["I can say where I work: I work for…, I work in…","Eu sei dizer onde trabalho: I work for…, I work in…"],["I can say when I started: two weeks ago.","Eu sei dizer quando comecei: two weeks ago."],["I can ask about someone's job: What do you do?","Eu sei perguntar a profissão de alguém: What do you do?"]]};
+
+/* ---------- persuade (C1) · Lesson 3: hedging (ponto que saiu da Lesson 1) ---------- */
+INPUT2["persuade"].l3={who:"Board member",name:"Mr Hale",
+ sit:{t:"A year later: the board asks hard questions",en:"A year after the deal, you present the results of the electric vans to the board. One board member, Mr Hale, is sceptical and challenges your figures.",pt:"Um ano depois do acordo, você apresenta os resultados das vans elétricas à diretoria. Um conselheiro, o Sr. Hale, está cético e questiona seus números."},
+ warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
+ warm:[
+  ["“Provided that the price ___ fixed, we'll sign.”",["is","will be","would be"],"recall","provided (that) + present simple, even for the future."],
+  ["“___ we to sign for five years, would you lower the price?”",["Were","Did","Would"],"recall","Were we to… = If we were to… (a formal hypothesis)."],
+  ["“___ we need before we sign is a fixed price.”",["What","That","It"],"recall","Cleft sentence for focus: What we need is…"]],
+ conv:[
+  ["them","Your report says the vans have saved us a fortune. Frankly, I find that hard to believe.",""],
+  ["me","I take your point. “A fortune” may be overstating it. **The figures would appear to suggest** savings of around twenty-eight per cent on fuel.",""],
+  ["them","Twenty-eight per cent? That seems remarkably high.",""],
+  ["me","It does, admittedly. Diesel prices rose sharply last winter, which **may well** have inflated the difference **to some extent**.",""],
+  ["them","So the savings might disappear if diesel gets cheaper?",""],
+  ["me","Not entirely. **There seems to be** a clear saving on repairs as well. Electric vans have far fewer moving parts.",""],
+  ["them","And the drivers? I heard complaints about charging.",""],
+  ["me","**I'm not entirely convinced** the problem is charging itself. **It seems that** most complaints came from the long routes in the north.",""],
+  ["them","Which is precisely where we deliver most.",""],
+  ["me","Fair point. **It might be worth adding** two rapid chargers on those routes before we expand any further.",""],
+  ["them","More spending, in other words.",""],
+  ["me","**Arguably**, yes – but it **would seem** a relatively small cost compared with what we've saved so far.",""],
+  ["them","Hmm. Send me the route data and I'll take another look before the vote.",""],
+  ["me","Of course. I'll have it with you by Monday.",""]],
+ convQs:[
+  ["What is the speaker's main strategy with Mr Hale?",["Admitting the limits of the data while defending the overall result.","Insisting that the savings are guaranteed for the future.","Avoiding his questions about the drivers."],"gist","The speaker concedes points (“may be overstating it”) but keeps the main case."],
+  ["Why does the speaker mention last winter's diesel prices?",["They partly explain why the saving looks so large.","They prove that diesel will stay expensive.","They show that the drivers used too much fuel."],"inference","Higher diesel prices “may well have inflated the difference”."],
+  ["“Which is precisely where we deliver most” suggests that Mr Hale…",["sees the charging problem as a serious one.","agrees that the complaints were unfair.","wants to stop delivering in the north."],"inference","He points out that the problem routes are the most important ones."],
+  ["In the speaker's last answer, “Arguably”…",["accepts that others could reasonably disagree.","shows that the speaker is annoyed by the question.","means that the board has already agreed."],"vocab","arguably = this can reasonably be argued, but it is open to debate."],
+  ["By the end, Mr Hale has decided to vote for the plan.",["The text doesn't say","True","False"],"tfng","He will look at the data again “before the vote”: no decision yet."]],
+ nuT:"Hedging and softening",nuLabel:"New grammar, new meeting",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"Hedging and softening":["The figures would appear to suggest savings of around twenty-eight per cent.","There seems to be a clear saving on repairs as well.","It might be worth adding two rapid chargers on those routes."]},
+ prodTitle:["Answer a sceptical board member","Responda a um conselheiro cético"],prodDone:["You defended your results carefully in English","Você defendeu seus resultados com cuidado em inglês"],
+ prod:[
+  ["Make a careful claim about a result (would appear to / seems to)","Faça uma afirmação cuidadosa sobre um resultado (would appear to / seems to)","The figures would appear to suggest that sales have risen by about ten per cent."],
+  ["Admit a weakness and soften it (admittedly / to some extent / may well)","Admita um ponto fraco e suavize (admittedly / to some extent / may well)","Admittedly, the hot summer may well have helped to some extent."],
+  ["Disagree politely and suggest a next step (I'm not entirely convinced… / It might be worth + -ing)","Discorde com educação e sugira um próximo passo (I'm not entirely convinced… / It might be worth + -ing)","I'm not entirely convinced, but it might be worth waiting for the full-year figures."]],
+ need:[["\\b(appear|seem|suggest|indicate|tend)\\w*\\b","a hedged claim: The figures would appear to suggest…"],["\\b(admittedly|to some extent|may well|might well|somewhat|slightly|arguably|to a certain extent|partly)\\b","a softener: admittedly / to some extent / may well"],["\\b(take your point|see your point|not entirely convinced|fair point|worth)\\b","I'm not entirely convinced… / It might be worth + -ing"]],
+ checks:[["\\bworth\\s+to\\s+[a-z]+","It might be worth + -ing: It might be worth waiting.","It might be worth + -ing: It might be worth waiting."],["(^|[.!?;]\\s*|\\bbut\\s+)seems? to be\\b","Add a subject: There seems to be…","Falta o sujeito: There seems to be…"],["\\bwould appears\\b","would appear (no -s after would).","would appear (sem -s depois de would)."]],
+ prac:[
+  ["The results would ___ to suggest a clear improvement.",["appear","appears","appearing"],"grammar","would appear to + verb: a careful claim."],
+  ["There ___ to be fewer repairs this year.",["seem","seems","seeming"],"grammar","There seem to be + plural noun (fewer repairs)."],
+  ["It might be worth ___ two more chargers.",["adding","to add","add"],"grammar","worth + -ing."],
+  ["Higher diesel prices may ___ have inflated the difference.",["well","good","much"],"grammar","may well + verb = quite possibly."],
+  ["Which reply is the most tactful?",["I'm not entirely convinced that's the main cause.","You're wrong, and that isn't the main cause.","That obviously isn't the main cause here."],"grammar","Soften disagreement: I'm not entirely convinced…"]],
+ cans:[["I can make careful claims about results: The figures would appear to suggest…","Eu sei fazer afirmações cuidadosas sobre resultados: The figures would appear to suggest…"],["I can admit a weakness without losing my argument.","Eu sei admitir um ponto fraco sem perder o argumento."],["I can disagree tactfully: I'm not entirely convinced… It might be worth…","Eu sei discordar com tato: I'm not entirely convinced… It might be worth…"]]};
+if(typeof GOALTAG!=="undefined"){GOALTAG.firstjob="work";GOALTAG.results="work"}
+if(typeof BETA_OK!=="undefined")BETA_OK.push("firstjob","results");
+if(typeof MESBIZ!=="undefined")MESBIZ.splice(0,MESBIZ.length,"firstjob","office","work","meetings","calls","b2-3","results","persuade");
 /* C1 "Your turn": each answer must use the structure the field asks for (ALU-c1-3-01) */
 (function(){var N={
 "c1-1":{l2:[["\\bwish\\b","I wish + past: I wish I had more time."],["\\bif only\\b","If only + past perfect: If only I'd learnt…"],["\\b(i'd|i would) rather\\b","I'd rather + person + past: I'd rather my neighbours didn't…"]],
@@ -22455,7 +22795,7 @@ if(typeof TRACKS!=="undefined"&&TRACKS.biz){TRACKS.biz.d="English for work: your
 "c1-5":{l2:[["\\bwill keep\\b|\\b('ll|will) (always|keep)\\b|\\b(is|are|'s|'re|am|'m|was|were) (always|constantly|forever) \\w+ing\\b","will keep + -ing / always + -ing: My neighbour will keep parking…"],["\\b(could|should|needn't|need not|might|ought to) have\\b|\\b(could|should|needn't)'ve\\b","could have / should have / needn't have + participle"],["\\bwish\\b[^.]*\\b(would|wouldn't|'d)\\b","I wish you would / wouldn't…"]],
  l3:[["\\b(i can see|i do (think|agree|understand|appreciate|like|see|value)|i appreciate|i understand|thank you|i see)\\b","recognise the good side: I can see the appeal… / I do think…"],["\\b(not sure|i'd have thought|i would have thought|i wonder|not convinced|might|may|perhaps|slightly|a little|a bit)\\b","a softened concern: I'm not sure… / I'd have thought…"],["\\b(was wondering|could you|would you|would it be possible|grateful|might be worth|would you mind)\\b","an alternative and a polite request: It might be worth… I was wondering if you could…"]],
  l4:[["\\b(should have|shouldn't have|should've|if only)\\b","should have / if only + past perfect"],["\\b(could have|could've|will keep|keeps|always|should have|should've)\\b","someone else's part: could have…, will keep + -ing"],["\\b(two minds|rather|not sure|torn|might|haven't decided|undecided|hesitat\\w*|think it over|sleep on it|wondering)\\b","hesitation or a tactful decision: I'm in two minds… / I'd rather not…"]]},
-"persuade":{l2:[["\\b(appear|seem|suggest|tend|arguably|likely|may|might|indicate|could be argued)\\w*\\b","a hedged claim: The figures would appear to suggest…"],["\\b(take your point|see your point|see what you mean|fair point|i appreciate|i understand|i'm not sure|i'm afraid|worth)\\b","I take your point, but… / It might be worth + -ing"],["\\b(provided|providing|as long as|were (we|you|i|they) to|willing|on condition)\\b","provided that / as long as / were we to / would you be willing to"]]}};
+"persuade":{l2:[["\\bwhat (we|i|you|they) (really |most )?(need|want|suggest|propose|'d like|would like)\\b|\\bthe reason\\b","a cleft for focus: What we need is…"],["\\b(were (we|you|i|they) to|willing|should you|if you could)\\b","Were we to… / Would you be willing to…?"],["\\b(provided|providing|as long as|were (we|you|i|they) to|willing|on condition)\\b","provided that / as long as / were we to / would you be willing to"]]}};
 for(var k in N)for(var L in N[k])if(INPUT2[k]&&INPUT2[k][L])INPUT2[k][L].need=N[k][L];var C=INPUT2["c1-3"]&&INPUT2["c1-3"].l2;if(C&&!C.prodTitle){C.prodTitle=["Say it in formal English","Diga em inglês formal"];C.prodIntro=["Use nouns instead of verbs, like the examples. Then press Check.","Use substantivos em vez de verbos, como nos exemplos. Depois aperte Conferir."]}})();
 /* ALU-a1-2-01: Routines keeps only routine expressions; personality goes to People & places, registration words stay in Bank account & address, small talk questions go to Small talk */
 (function(){function mv(from,keys,to){if(!EXP[from])return;EXP[from]=EXP[from].filter(function(x){var k=x.split("|")[1];if(keys.indexOf(k)<0)return true;if(to){EXP[to]=EXP[to]||[];if(!EXP[to].some(function(y){return y.split("|")[1]===k}))EXP[to].push(x)}return false})}
@@ -22567,7 +22907,7 @@ var N={
   ["\\b(i'd like|i would like|could i|can i)\\b","I'd like…: I'd like to change my appointment, please.","I'd like…: I'd like to change my appointment, please."],
   ["\\b(what time|when)\\b","What time…?: What time is the new appointment?","What time…?: What time is the new appointment?"]]},
 "office":{l2:[[FREQ,"usually + present simple: I usually start at nine.","usually + present simple: I usually start at nine."],
-  [ING,"the present continuous: This week I'm working on a new project.","o present continuous: This week I'm working on a new project."],
+  ["\\b(could|can) i\\b","Could I…?: Could I leave early on Friday?","Could I…?: Could I leave early on Friday?"],
   ["\\b(could|can) (you|i)\\b","Could you…? / Could I…?: Could you send me the file, please?","Could you…? / Could I…?: Could you send me the file, please?"]]}
 };
 for(var k in N)for(var L in N[k])if(INPUT2[k]&&INPUT2[k][L])INPUT2[k][L].need=N[k][L]})();
@@ -23021,7 +23361,7 @@ function obToday(){var a=app(),O=S.ob,m=obNext(),g=obGoal(),B=obFirstDone();cur=
     var acc=(S.obAcc||[]).slice(-2);if(acc.length===2&&acc.every(function(x){return x.a>=.9})&&!(S.skip||{})[m.id]&&!passed(m)&&BK[m.id])
       wrap.appendChild(h("section",{class:"card obeasy"},h("p",null,"😎 Your last two lessons looked easy for you. Want to try the short test and skip ",h("b",null,m.t),"?"),h("button",{type:"button",class:"btn ghost",onclick:function(){obSkipTest(m)}},"Take the skip test")))}
   if(O.pil&&O.pil.lisLater)wrap.appendChild(h("section",{class:"card obeasy"},h("p",null,"🎧 Finish your level check: the listening part takes 1 minute."),h("button",{type:"button",class:"btn ghost",onclick:obLisLater},"Do it now")));
-  if(B){var tk=g&&{travel:"trk-travel",live:"trk-living"}[g[0]];
+  if(B){var tk=g&&{travel:"trk-travel",live:"trk-living",work:"trk-work"}[g[0]];
     wrap.appendChild(h("div",{class:"obshort"},h("button",{type:"button",class:"card obsc",onclick:function(){go("arcade")}},h("span",{"aria-hidden":"true"},"🕹️"),h("b",null,"Arcade")),
       g?h("button",{type:"button",class:"card obsc",onclick:function(){if(tk)go(tk);else{S.gf=g[5];save();go("explore")}}},h("span",{"aria-hidden":"true"},g[1]),h("b",null,g[0]==="cam"?"Cambridge":g[2])):null))}
   wrap.appendChild(h("button",{type:"button",class:"link obexp",onclick:function(){go("explore")}},"🧭 Explore everything"));
@@ -25442,7 +25782,7 @@ function lmList(){var cm=obNext(),cl=lmCurLv(),LV=lmLvs(),ci=LV.indexOf(cl),box=
   if(nx.length)box.appendChild(h("div",{class:"lm-lvh lm-off"},h("b",null,"🔒 Next: "+nx.join(" · ")),h("small",null,nn+" modules · after "+cl)));
   return box}
 /* ---- shortcuts under the map ---- */
-function lmShort(v,setV){var g=obGoal(),tk=g&&{travel:"trk-travel",live:"trk-living"}[g[0]];
+function lmShort(v,setV){var g=obGoal(),tk=g&&{travel:"trk-travel",live:"trk-living",work:"trk-work"}[g[0]];
   function b(ic,tx2,fn){return h("button",{type:"button",class:"lm-sc",onclick:fn},h("span",{"aria-hidden":"true"},ic),h("b",null,tx2))}
   return h("div",{class:"lm-short"},b("🕹️","Arcade",function(){go("arcade")}),g?b(g[1],g[0]==="cam"?"Cambridge":g[2],function(){if(tk)go(tk);else go("port")}):null,
     b("🏘️","Village",function(){go("village/"+lmCurLv())}),v==="map"?b("📋","Your path",function(){setV("list")}):b("🗺️","Meseland",function(){setV("map")}))}
@@ -31737,5 +32077,254 @@ if(location.hash.replace("#","").split("/")[0]==="studio")setTimeout(function(){
 }catch(e){if(window.console)console.warn("Writing Studio:",e)}
 })();
 /* ===== /WRITING STUDIO ===== */
+</script>
+<script>
+/* TRILHA-WORK (06/12): slides de gramática (GSL) da trilha 💼 Work — uma história da própria lição + legenda das cores (rosa = verbos da história / o que é rotina; amarelo = a estrutura ensinada) */
+(function(){try{
+var LEG=function(p,y){return '<div class="gsleg"><span><i class="gsdot"></i>'+p+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+y+'</span></div>'};
+GSL["office"]=GSL["office"]||{};
+GSL["office"]["Routines and right now at work"]={
+  story:'Megan <b class="gsr">usually starts</b> at nine. But this week she<b class="gsy">\'s designing</b> a website, and it<b class="gsy">\'s taking</b> forever! The printer <b class="gsr">doesn\'t work</b> on Mondays, so today the IT guy <b class="gsy">is fixing</b> it.',
+  leg:LEG("Pink = routines: present simple","Yellow = now or this week: am / is / are + -ing"),
+  rule:"Routines at work → present simple. Now, today or this week → am / is / are + -ing.",
+  uses:[{n:"Routines → present simple",v:{ic:"🗓️",cap:"usually · every Monday · on Fridays"},u:"Things you do again and again at work.",e:"We [finish] at four on Fridays."},
+    {n:"Now or this week → -ing",v:{ic:"💻",cap:"now · today · **this week**"},u:"Things happening now, or only for a while.",e:"This week I[’m learning] the new software."},
+    {n:"Two questions",v:{ic:"❓",cap:"What do you **do**? · What are you **working on**?"},u:"Your job → present simple. Your task now → -ing.",e:"What [are] you [working] on at the moment?"}],
+  pt:"Eu começo às nove = I start at nine · Esta semana estou aprendendo = This week I'm learning",
+  bad:["Right now I write a report.",'Right now I<b class="gsy">\'m writing</b> a report.'],
+  tip:'For routines, use the present simple. For now or this week, use -ing: I <b class="gsr">usually start</b> at nine, but this week I<b class="gsy">\'m starting</b> at eight.',
+  qs:[["We usually ___ at nine.",["start","are starting","starts"]],
+      ["Today the IT guy ___ the printer.",["is fixing","fixes","fix"]],
+      ["Why is Megan's website “taking forever”?",["The work is going very slowly.","Megan doesn't like the client.","The printer is broken."]]]};
+GSL["office"]["Polite requests at work: Can you…? Could you…? Could I…?"]={
+  story:'Linda <b class="gsr">stops</b> at your desk: “<b class="gsy">Can you prepare</b> three logo ideas?” You <b class="gsr">say</b> yes. Then you <b class="gsr">ask</b>: “<b class="gsy">Could I leave</b> early on Friday?” Linda <b class="gsr">smiles</b>: “Of course.”',
+  leg:LEG("Pink = the verbs in the story","Yellow = polite requests: can / could + verb"),
+  rule:"Could you…? = ask someone. Could I…? = ask permission. No to after could.",
+  uses:[{n:"Ask someone",v:{s:[["Could","k"],["you","n"],["send me…?","v"]]},u:"Could is a little more polite than can.",e:"[Could] you [send] me the logos by Wednesday?"},
+    {n:"Ask permission",v:{s:[["Could","k"],["I","n"],["leave early?","v"]]},u:"Is it OK for me? Use Can I…? or Could I…?",e:"[Could] I [ask] Megan for some help?"},
+    {n:"Start with Could",v:{ic:"❓",cap:"**Could you**…? (✗ You could…?)"},u:"The question starts with Could, not with you.",e:"[Could] you [show] me the printer?"}],
+  pt:"Você poderia me mandar…? = Could you send me…? · Posso sair mais cedo? = Could I leave early?",
+  bad:["Could you to send me the file?",'Could you <b class="gsy">send</b> me the file?'],
+  tip:'After <b class="gsy">can</b> and <b class="gsy">could</b>, use the verb with no to: <b class="gsy">Could you send</b> me the logos?',
+  qs:[["___ you send me the logos, please?",["Could","Do","Are"]],
+      ["Could I ___ early on Friday?",["leave","to leave","leaving"]],
+      ["What does Linda ask you to do?",["Prepare three logo ideas.","Leave early on Friday.","Call the client."]]]};
+GSL["office"]["Talking about your job and your company"]={
+  story:'Sofia <b class="gsr">asks</b> about your job. You <b class="gsr">answer</b>: “I <b class="gsy">work in</b> the digital team. I <b class="gsy">started</b> two weeks <b class="gsy">ago</b>. Before that, I <b class="gsy">worked for</b> a tech company.” Her sister <b class="gsy">works at</b> the airport.',
+  leg:LEG("Pink = the other verbs in the story","Yellow = work for / in / at · started … ago"),
+  rule:"work for + company · work in + area · work at + place · I started … ago.",
+  uses:[{n:"work for + company",v:{ic:"🏢",cap:"a **tech** company (✗ a company of technology)"},u:"The company you work for.",e:"I [work for] a small design company."},
+    {n:"work in / work at",v:{two:[["work in","an area",0],["work at","a place",1]]},u:"in for the area, at for the place.",e:"My sister [works at] the airport."},
+    {n:"When you started → ago",v:{s:[["I started","v"],["two weeks","n"],["ago","k"]]},u:"Past simple + ago for when it began.",e:"I [started] here two weeks [ago]. (✗ I have two weeks here)"}],
+  pt:"Trabalho numa empresa de tecnologia = I work for a tech company · Comecei há duas semanas = I started two weeks ago",
+  bad:["I have two weeks in this company.",'I <b class="gsy">started</b> here two weeks <b class="gsy">ago</b>.'],
+  tip:'Say when you started with <b class="gsy">ago</b>: I <b class="gsy">started</b> two weeks <b class="gsy">ago</b>. Ask about a job with What do you do?',
+  qs:[["I work ___ a small design company.",["for","of","to"]],
+      ["I started this job six months ___.",["ago","before","since"]],
+      ["Where does Sofia's sister work?",["At the airport.","At Bloom Fashion.","At Brightline Design."]]]};
+GSL["work"]=GSL["work"]||{};
+GSL["work"]["Talking about your experience"]={
+  story:'At the interview, you tell Mrs Clarke: “I<b class="gsy">\'ve worked</b> in customer service <b class="gsy">for</b> three years.” In your last job, you <b class="gsr">led</b> a team of four. You <b class="gsr">graduated</b> in 2021.',
+  leg:LEG("Pink = finished, with a past time: past simple","Yellow = from the past up to now: present perfect + for / since"),
+  rule:"Up to now: have + participle + for / since. A finished time: past simple.",
+  uses:[{n:"Up to now",v:{s:[["I've worked","v"],["for","k"],["three years","n"]]},u:"It started in the past and is still true.",e:"I[’ve worked] in customer service [for] three years."},
+    {n:"for or since?",v:{two:[["for","a period",0],["since","a start",1]]},u:"for + how long · since + when it started.",e:"I[’ve been] here [since] 2021."},
+    {n:"Finished → past simple",v:{ic:"🗓️",cap:"in 2021 · in my last job"},u:"A finished time or job: past simple.",e:"I [graduated] in 2021."}],
+  pt:"Trabalho com atendimento há três anos = I've worked in customer service for three years",
+  bad:["I work here since 2020.",'I<b class="gsy">\'ve worked</b> here <b class="gsy">since</b> 2020.'],
+  tip:'For something that started in the past and is still true, use <b class="gsy">have + participle</b> with <b class="gsy">for</b> or <b class="gsy">since</b>: I<b class="gsy">\'ve worked</b> here <b class="gsy">for</b> three years.',
+  qs:[["I ___ in customer service for three years.",["'ve worked","work","'m working"]],
+      ["I've been in this company ___ 2019.",["since","for","from"]],
+      ["Does the speaker still work in customer service?",["Yes, it started in the past and continues.","No, that job finished three years ago.","No, the speaker only studied it."]]]};
+GSL["work"]["Polite requests and offers at work"]={
+  story:'Paula <b class="gsr">shows</b> you the kitchen: “<b class="gsy">Would you mind keeping</b> it tidy?” You <b class="gsr">ask</b>: “<b class="gsy">Is it OK if I put</b> my bag here?” Then the phone <b class="gsr">rings</b>. “<b class="gsy">I\'ll answer</b> it!”',
+  leg:LEG("Pink = the verbs in the story","Yellow = requests, permission and offers"),
+  rule:"Could you…? · Would you mind + -ing? · Is it OK if I…? · I'll…",
+  uses:[{n:"Would you mind + -ing?",v:{s:[["Would you mind","k"],["checking","v"],["my replies?","n"]]},u:"Very polite. After mind, use -ing.",e:"Would you mind [checking] my first replies?"},
+    {n:"Is it OK if I…?",v:{ic:"🙋",cap:"asking permission"},u:"Ask if you can do something.",e:"[Is it OK if I] [put] my bag here?"},
+    {n:"Offers: I'll…",v:{ic:"📞",cap:"decided **now**"},u:"Offer help at the moment you decide.",e:"The phone’s ringing. I[’ll answer] it!"}],
+  pt:"Você se importaria de conferir…? = Would you mind checking…? · Tudo bem se eu…? = Is it OK if I…?",
+  bad:["Would you mind to check my replies?",'Would you mind <b class="gsy">checking</b> my replies?'],
+  tip:'After <b class="gsy">Would you mind</b>, use -ing: Would you mind <b class="gsy">keeping</b> the kitchen tidy?',
+  qs:[["Would you mind ___ my first replies?",["checking","to check","check"]],
+      ["The phone's ringing! I ___ it.",["'ll answer","answer","'m answer"]],
+      ["What does Paula ask you to do?",["Keep the kitchen tidy.","Answer the phone.","Make coffee for everyone."]]]};
+GSL["meetings"]=GSL["meetings"]||{};
+GSL["meetings"]["Opinions and agreeing in meetings"]={
+  story:'Priya <b class="gsr">asks</b>: “What do you think?” You <b class="gsr">answer</b>: “<b class="gsy">I think it\'s</b> a bit early.” Leo <b class="gsy">agrees</b> with you. Later Priya <b class="gsr">says</b> no to more ads, and you <b class="gsr">reply</b>: “<b class="gsy">I see your point, but</b>…”',
+  leg:LEG("Pink = the verbs in the story","Yellow = opinions, agreeing and polite disagreeing"),
+  rule:"I think + subject + verb. Agree is a verb. Polite no: I see your point, but…",
+  uses:[{n:"I think + subject + verb",v:{s:[["I think","k"],["it's","n"],["a bit early","v"]]},u:"Don't forget the subject after I think.",e:"I think [it’s] a bit early. (✗ I think is…)"},
+    {n:"agree is a verb",v:{ic:"🤝",cap:"I **agree** (✗ I'm agree)"},u:"No am, is or are before agree.",e:"He [agrees] with me."},
+    {n:"Disagree politely",v:{ic:"🙂",cap:"I'm not sure… · I see your point, but…"},u:"Show respect, then give your reason.",e:"[I see your point, but] we need more people to know about the app."}],
+  pt:"Eu concordo = I agree · Acho que é cedo = I think it's early",
+  bad:["I'm agree with you.",'I <b class="gsy">agree</b> with you.'],
+  tip:'Agree is already a verb: I <b class="gsy">agree</b>, he <b class="gsy">agrees</b>. Never I\'m agree.',
+  qs:[["I ___ with you about the date.",["agree","am agree","agreeing"]],
+      ["I think ___ a bit early.",["it's","is","it"]],
+      ["Which is a polite way to disagree?",["I see your point, but…","I'm not agree with you.","You're wrong about that."]]]};
+GSL["meetings"]["Suggestions and plans: How about…? Why don't we…? going to"]={
+  story:'Tom <b class="gsr">needs</b> ideas. You <b class="gsr">say</b>: “<b class="gsy">How about cleaning</b> the beach?” It often <b class="gsr">rains</b> in May, so you <b class="gsr">try</b> again: “<b class="gsy">Why don\'t we paint</b> the school?” Then you <b class="gsr">offer</b>: “I<b class="gsy">\'m going to call</b> the head teacher.”',
+  leg:LEG("Pink = the verbs in the story","Yellow = suggestions and plans"),
+  rule:"How about + -ing? · Why don't we + verb? · Plans: be going to + verb.",
+  uses:[{n:"How about + -ing?",v:{s:[["How about","k"],["cleaning","v"],["the beach?","n"]]},u:"After about, use -ing.",e:"How about [moving] the meeting to Friday?"},
+    {n:"Why don't we + verb?",v:{s:[["Why don't we","k"],["paint","v"],["the school?","n"]]},u:"The verb comes with no to.",e:"Why don't we [ask] the team to vote?"},
+    {n:"Plans: going to",v:{ic:"📅",cap:"decided **before** you speak"},u:"Say what you have already decided to do.",e:"I[’m going to call] her tomorrow morning."}],
+  pt:"Que tal limpar…? = How about cleaning…? · Vou ligar = I'm going to call",
+  bad:["How about to clean the beach?",'How about <b class="gsy">cleaning</b> the beach?'],
+  tip:'After <b class="gsy">How about</b>, use -ing. After <b class="gsy">Why don\'t we</b>, use the verb: Why don\'t we <b class="gsy">paint</b> the school?',
+  qs:[["How about ___ sandwiches?",["bringing","to bring","bring"]],
+      ["Why don't we ___ the head teacher?",["call","to call","calling"]],
+      ["Why does Tom have doubts about the beach?",["It often rains in May.","The beach is too far away.","The children can't swim."]]]};
+GSL["calls"]=GSL["calls"]||{};
+GSL["calls"]["Phone and video call language"]={
+  story:'You <b class="gsr">call</b> Oliver: “<b class="gsy">I\'m calling about</b> our order.” His voice <b class="gsr">cuts</b> out: “Sorry, <b class="gsy">you\'re breaking up</b>.” He <b class="gsr">checks</b> the system: “<b class="gsy">Could you hold on</b> a second?” At the end he <b class="gsr">promises</b>: “<b class="gsy">I\'ll call</b> the delivery company today.”',
+  leg:LEG("Pink = the verbs in the story","Yellow = fixed phrases for calls"),
+  rule:"Calls use fixed phrases: I'm calling about… · Could you hold on? · I'll…",
+  uses:[{n:"Why you're calling",v:{s:[["I'm calling","k"],["about","v"],["our order","n"]]},u:"about + noun, or to + verb.",e:"I’m calling [about] the invoice. · I’m calling [to ask] about the invoice."},
+    {n:"Connection problems",v:{two:[["breaking up","voice cuts",0],["on mute","mic off",1]]},u:"Short, fixed phrases. Say them politely.",e:"Sorry, I think [you’re on mute]."},
+    {n:"Promises: I'll…",v:{ic:"🤝",cap:"I'll call you back."},u:"A promise you decide now: will.",e:"I[’ll send] you an email before five."}],
+  pt:"Estou ligando por causa do pedido = I'm calling about the order · Sua voz está cortando = You're breaking up",
+  bad:["I'm calling for talk about the order.",'I<b class="gsy">\'m calling about</b> the order.'],
+  tip:'Give the reason with <b class="gsy">I\'m calling about</b> + noun or <b class="gsy">I\'m calling to</b> + verb, never “calling for talk”.',
+  qs:[["Hi, I'm calling ___ the invoice you sent.",["about","for","of"]],
+      ["Sorry, I can't hear you well. You're ___ up.",["breaking","cutting","falling"]],
+      ["Why does Oliver ask the speaker to hold on?",["He needs a moment to check the system.","He wants to turn his camera back on.","He has to answer another call."]]]};
+GSL["calls"]["Polite questions and news on calls"]={
+  story:'Rachel <b class="gsr">calls</b> about a report: “<b class="gsy">Have</b> you <b class="gsy">finished</b> it <b class="gsy">yet</b>?” A minute later the numbers <b class="gsy">have just arrived</b>. She <b class="gsr">asks</b>: “Could you tell me when <b class="gsy">the report will be</b> ready?”',
+  leg:LEG("Pink = the verbs in the story","Yellow = news (present perfect) and normal word order"),
+  rule:"News: present perfect (yet, just). Could you tell me + subject + verb.",
+  uses:[{n:"Indirect question",v:{s:[["tell me when","k"],["the report","n"],["will be","v"]]},u:"After Could you tell me…, the subject comes before the verb.",e:"Could you tell me when [the report will be] ready?"},
+    {n:"Not yet → present perfect",v:{ic:"⏳",cap:"It **hasn't arrived** yet."},u:"Still waiting for a result: haven’t / hasn’t + participle + yet.",e:"We [haven’t received] the numbers yet."},
+    {n:"just = a moment ago",v:{ic:"📥",cap:"have / has **just** + participle"},u:"Fresh news on a call.",e:"The numbers [have just arrived]."}],
+  pt:"Você pode me dizer quando fica pronto? = Could you tell me when it will be ready? · Ainda não chegou = It hasn't arrived yet",
+  bad:["Could you tell me when will the report be ready?",'Could you tell me when <b class="gsy">the report will be</b> ready?'],
+  tip:'In an indirect question, the subject comes before the verb: Could you tell me when <b class="gsy">it was</b> sent? (✗ when was it sent)',
+  qs:[["Could you tell me when ___ ready?",["the report will be","will the report be","the report will it be"]],
+      ["We ___ the numbers yet.",["haven't received","didn't receive","don't receive"]],
+      ["Why wasn't the report finished?",["The numbers from the farms came in late.","Rachel's boss changed the topic.","The speaker's internet stopped working."]]]};
+GSL["persuade"]=GSL["persuade"]||{};
+GSL["persuade"]["Signposting a presentation"]={
+  story:'You <b class="gsr">face</b> a sceptical director. “<b class="gsy">I\'d like to begin by outlining</b> the problem,” you <b class="gsr">say</b>. You <b class="gsr">point</b> to a chart: “<b class="gsy">As you can see from</b> this chart…” Then: “<b class="gsy">This brings me to</b> the proposal.” You <b class="gsr">finish</b>: “<b class="gsy">To sum up</b>: low risk, lower costs.”',
+  leg:LEG("Pink = the verbs in the story","Yellow = signposts: where you are in the talk"),
+  rule:"Signposts guide the audience: open, move on, show visuals, close.",
+  uses:[{n:"Open",v:{s:[["I'd like to begin","k"],["by","v"],["+ -ing","n"]]},u:"Say how you will start.",e:"I’d like to begin [by outlining] the problem."},
+    {n:"Move on",v:{ic:"➡️",cap:"This brings me to… · Moving on to…"},u:"Mark each new point.",e:"[This brings me to] the proposal: a six-month pilot."},
+    {n:"Close",v:{ic:"🎯",cap:"**To sum up** (✗ to resume)"},u:"Summarise, then invite questions.",e:"[To sum up], the pilot is low-risk. I’d be happy to take any questions."}],
+  bad:["To resume, the plan saves money.",'<b class="gsy">To sum up</b>, the plan saves money.'],
+  tip:'Resumir is a false friend: <b class="gsy">to sum up</b> closes a talk, while to resume means to start again after a pause.',
+  qs:[["I'd like to begin ___ outlining the problem.",["by","with","for"]],
+      ["Which phrase closes a presentation?",["To sum up, …","To resume, …","To begin with, …"]],
+      ["Why does the speaker show a chart?",["To show how much of the cost is fuel and repairs.","To show what the drivers think of the vans.","To compare the prices of two van models."]]]};
+GSL["persuade"]["Persuading and negotiating"]={
+  story:'Daniel <b class="gsr">wants</b> a longer contract. You <b class="gsr">say</b>: “<b class="gsy">What we need is</b> a fair price.” He <b class="gsr">answers</b>: “<b class="gsy">Were we to</b> go that low, we\'d need something in return.” You <b class="gsr">agree</b>, <b class="gsy">provided that</b> the charging price <b class="gsy">is</b> fixed.',
+  leg:LEG("Pink = the verbs in the story","Yellow = conditions, hypotheses and focus"),
+  rule:"provided (that) + present · Were we to… · What we need is…",
+  uses:[{n:"provided (that) + present",v:{s:[["Provided that","k"],["the price","n"],["is fixed","v"]]},u:"A condition. Present simple, even for the future.",e:"[Provided that] the price [is] fixed, we’ll sign."},
+    {n:"Were we to… = If we were to…",v:{ic:"🤔",cap:"formal, cautious, not a promise"},u:"Explore an option without committing to it.",e:"[Were we to] go that low, we’d need something in return."},
+    {n:"Cleft: What we need is…",v:{two:[["We need…","neutral",0],["What we need is…","focus",1]]},u:"Put the key idea at the end, in focus.",e:"[What we need] before we sign [is] a fair price."}],
+  bad:["Provided that we will get approval, we'll start in May.",'Provided that we <b class="gsy">get</b> approval, we\'ll start in May.'],
+  tip:'After <b class="gsy">provided (that)</b> and <b class="gsy">as long as</b>, use the present simple, even about the future: as long as you <b class="gsy">agree</b>.',
+  qs:[["As long as the price ___ fixed, we'll agree.",["stays","will stay","would stay"]],
+      ["___ we to sign for five years, would you lower the price?",["Were","Did","Would"]],
+      ["What does Daniel want in return for a lower price?",["A longer contract.","A faster payment.","Fewer electric vans."]]]};
+GSL["persuade"]["Hedging and softening"]={
+  story:'Mr Hale <b class="gsr">doubts</b> your figures. You <b class="gsr">stay</b> calm: “<b class="gsy">The figures would appear to suggest</b> savings of around 28%.” You <b class="gsr">admit</b> that diesel prices <b class="gsy">may well</b> have inflated the difference. Then: “<b class="gsy">It might be worth</b> adding two chargers.”',
+  leg:LEG("Pink = the verbs in the story","Yellow = hedging: careful, softer claims"),
+  rule:"Sound careful: seem / appear, may well, It might be worth + -ing.",
+  uses:[{n:"seem / appear",v:{s:[["There","n"],["seems to be","k"],["a saving","v"]]},u:"A claim based on evidence, not on certainty.",e:"[There seems to be] a clear saving on repairs."},
+    {n:"Admit, then soften",v:{ic:"⚖️",cap:"admittedly · to some extent · may well"},u:"Admitting a weakness makes the rest more credible.",e:"Diesel prices [may well] have inflated the difference [to some extent]."},
+    {n:"Suggest gently",v:{two:[["You must…","too direct",0],["It might be worth…","tactful",1]]},u:"worth + -ing.",e:"It might be worth [adding] two rapid chargers."}],
+  bad:["Seems to be a problem with the figures.",'<b class="gsy">There seems to be</b> a problem with the figures.'],
+  tip:'English needs a subject: <b class="gsy">There seems to be</b> a problem (Portuguese says “parece haver”). After worth, use -ing: It might be worth <b class="gsy">adding</b>…',
+  qs:[["The results would ___ to suggest a clear improvement.",["appear","appears","appearing"]],
+      ["There ___ to be fewer repairs this year.",["seem","seems","seeming"]],
+      ["Why does the speaker mention diesel prices?",["They may partly explain the big saving.","They show that diesel is cheaper now.","They prove that the vans failed."]]]};
+GSL["firstjob"]={};
+GSL["firstjob"]["Jobs: I'm a / an…"]={
+  story:'You <b class="gsr">arrive</b> at your new job: “Hi! I<b class="gsy">\'m a</b> graphic designer.” Rosie <b class="gsr">smiles</b>. She<b class="gsy">\'s a</b> receptionist. Sara <b class="gsy">is an</b> engineer.',
+  leg:LEG("Pink = the other verbs in the story","Yellow = be + a / an + job"),
+  rule:"Say your job with be + a / an. Use an before a vowel sound: an engineer.",
+  uses:[{n:"a + job",v:{s:[["I'm","k"],["a","v"],["designer","n"]]},u:"Before a consonant sound: a.",e:"I[’m a] graphic designer."},
+    {n:"an + vowel sound",v:{two:[["a","designer",0],["an","engineer",1]]},u:"Sound of a, e, i, o, u → an.",e:"Sara [is an] engineer."},
+    {n:"Ask about a job",v:{ic:"❓",cap:"What do you do?"},u:"Answer with I'm a / an…",e:"What do you do? — I[’m a] receptionist."}],
+  pt:"Sou designer = I'm a designer · Ela é engenheira = She's an engineer",
+  bad:["I'm designer.",'I<b class="gsy">\'m a</b> designer.'],
+  tip:'In Portuguese we say “sou designer”, with no article. In English, use <b class="gsy">a</b> or <b class="gsy">an</b>: I<b class="gsy">\'m a</b> designer.',
+  qs:[["Sara is ___ engineer.",["an","a","—"]],
+      ["“What do you do?” — “___”",["I'm a designer.","I'm designer.","I do designer."]],
+      ["What is your job in the story?",["You're a graphic designer.","You're a receptionist.","You're an engineer."]]],
+  ptx:{rule:"Diga a profissão com be + a / an. Use an antes de som de vogal: an engineer.",n:["a + profissão","an + som de vogal","Perguntar a profissão"],u:["Antes de som de consoante: a.","Som de a, e, i, o, u → an.","Responda com I'm a / an…"],
+    leg:'<div class="gsleg"><span><i class="gsdot"></i>Rosa = os outros verbos da história</span><span><i class="gsdot" style="background:var(--gsy)"></i>Amarelo = be + a / an + profissão</span></div>',
+    tip:'Em português dizemos “sou designer”, sem artigo. Em inglês, use <b class="gsy">a</b> ou <b class="gsy">an</b>: I<b class="gsy">\'m a</b> designer.'}};
+GSL["firstjob"]["There is / there are at the office"]={
+  story:'Mr Byrne <b class="gsr">shows</b> you the office. “<b class="gsy">There are</b> twelve desks here. <b class="gsy">There\'s</b> a printer next to the window.” You <b class="gsr">ask</b>: “<b class="gsy">Is there</b> a lift?” “No, <b class="gsy">there isn\'t</b>.”',
+  leg:LEG("Pink = the verbs in the story","Yellow = there is / there are: it exists"),
+  rule:"There's (one) and There are (two or more) say what is in a place.",
+  uses:[{n:"One thing",v:{ic:"🖨️",cap:"There**'s** a printer."},u:"One thing in a place.",e:"There[’s] a kitchen on this floor."},
+    {n:"Two or more",v:{ic:"🪑 🪑 🪑",cap:"There **are** + plural"},u:"Two or more things.",e:"There [are] two meeting rooms."},
+    {n:"Questions and no",v:{s:[["Is","v"],["there","k"],["a lift?","n"]],note:"⇄ is goes first"},u:"Is there…? Are there any…? No: isn’t / aren’t.",e:"[Is there] a lift? — No, there [isn’t]."}],
+  pt:"Tem uma impressora = There's a printer · Tem elevador? = Is there a lift?",
+  bad:["Have a lift here?",'<b class="gsy">Is there</b> a lift here?'],
+  tip:'To say that something exists, use <b class="gsy">there is / there are</b>, not have: <b class="gsy">There\'s</b> a kitchen on this floor.',
+  qs:[["___ two meeting rooms on the second floor.",["There are","There is","Have"]],
+      ["“___ a printer?” — “Yes, there is.”",["Is there","Have","There is"]],
+      ["Where is the printer?",["Next to the window.","In the kitchen.","On the second floor."]]],
+  ptx:{rule:"There's (uma coisa) e There are (duas ou mais) dizem o que existe num lugar.",n:["Uma coisa","Duas ou mais","Perguntas e negativas"],u:["Uma coisa num lugar.","Duas ou mais coisas.","Is there…? Are there any…? Não: isn't / aren't."],note:[null,null,"is vem primeiro"],
+    leg:'<div class="gsleg"><span><i class="gsdot"></i>Rosa = os verbos da história</span><span><i class="gsdot" style="background:var(--gsy)"></i>Amarelo = there is / there are: existe</span></div>',
+    tip:'Para dizer que algo existe, use <b class="gsy">there is / there are</b>, e não have: <b class="gsy">There\'s</b> a kitchen on this floor.'}};
+GSL["firstjob"]["Work times: I start at nine"]={
+  story:'Sara <b class="gsr">asks</b> you: “What time <b class="gsy">do</b> you <b class="gsy">start</b>?” “I <b class="gsy">start at</b> half past eight.” You <b class="gsy">have</b> lunch <b class="gsy">at</b> one, and you <b class="gsy">finish at</b> half past five.',
+  leg:LEG("Pink = the other verbs in the story","Yellow = your work times: verb + at"),
+  rule:"With I, you, we and they, the verb doesn't change: I start. Use at for clock times.",
+  uses:[{n:"I / you / we / they + verb",v:{s:[["We","n"],["finish","v"],["at five","k"]]},u:"The same verb for I, you, we and they.",e:"We [finish] at half past five."},
+    {n:"at + time",v:{ic:"🕘",cap:"**at** nine · **at** half past eight"},u:"Clock times use at.",e:"We have lunch [at] one."},
+    {n:"Questions with do",v:{s:[["What time","k"],["do","v"],["you start?","n"]]},u:"Put do before you.",e:"What time [do] you [finish]?"}],
+  pt:"Eu começo às nove = I start at nine · Que horas você termina? = What time do you finish?",
+  bad:["I start in nine o'clock.",'I start <b class="gsy">at</b> nine o\'clock.'],
+  tip:'For clock times, use <b class="gsy">at</b>: I start <b class="gsy">at</b> nine. To ask, use do: What time <b class="gsy">do</b> you start?',
+  qs:[["We have lunch ___ one o'clock.",["at","in","on"]],
+      ["What time ___ you finish?",["do","are","is"]],
+      ["What time do you start in the story?",["At half past eight.","At nine.","At one."]]],
+  ptx:{rule:"Com I, you, we e they, o verbo não muda: I start. Use at para horários.",n:["I / you / we / they + verbo","at + horário","Perguntas com do"],u:["O mesmo verbo para I, you, we e they.","Horário usa at.","Coloque do antes de you."],
+    leg:'<div class="gsleg"><span><i class="gsdot"></i>Rosa = os outros verbos da história</span><span><i class="gsdot" style="background:var(--gsy)"></i>Amarelo = seus horários: verbo + at</span></div>',
+    tip:'Para horários, use <b class="gsy">at</b>: I start <b class="gsy">at</b> nine. Para perguntar, use do: What time <b class="gsy">do</b> you start?'}};
+GSL["results"]={};
+GSL["results"]["Describing change: rose sharply / a sharp rise"]={
+  story:'You <b class="gsr">show</b> Martin a chart. Sales in Japan <b class="gsy">rose sharply</b> in July. In Europe there <b class="gsr">was</b> <b class="gsy">a slight fall</b>. Online orders <b class="gsy">doubled</b>: <b class="gsy">a dramatic increase</b>.',
+  leg:LEG("Pink = the other verbs in the story","Yellow = how the figures changed"),
+  rule:"Two ways: rose sharply (verb + adverb) or a sharp rise (adjective + noun).",
+  uses:[{n:"verb + adverb",v:{s:[["Sales","n"],["rose","v"],["sharply","k"]]},u:"How fast or how much the figure moved.",e:"Sales in Japan [fell slightly] in September."},
+    {n:"adjective + noun",v:{ic:"📈",cap:"rose **sharply** = a **sharp** rise"},u:"Same meaning, different structure.",e:"There was [a slight fall] in Europe."},
+    {n:"rise or raise?",v:{two:[["rise","sales rose",0],["raise","raise prices",1]]},u:"Use by for the size of the change.",e:"Total sales [rose by] eight per cent."}],
+  pt:"As vendas subiram muito = Sales rose sharply · uma pequena queda = a slight fall",
+  bad:["Sales raised sharply in July.",'Sales <b class="gsy">rose</b> sharply in July.'],
+  tip:'<b class="gsy">Rise</b> has no object (sales <b class="gsy">rose</b>), but <b class="gsy">raise</b> needs one (we <b class="gsy">raised</b> our prices). Keep the pairs: rose <b class="gsy">sharply</b>, a <b class="gsy">sharp</b> rise.',
+  qs:[["Sales in Japan ___ sharply in July.",["rose","raised","arose"]],
+      ["There was a ___ fall in Europe.",["slight","slightly","slighter"]],
+      ["What happened to online orders?",["They doubled.","They fell slightly.","They levelled off."]]]};
+GSL["results"]["Cause and effect: due to, as a result, which means"]={
+  story:'Ms Okoye <b class="gsr">wants</b> reasons. The fall in Europe <b class="gsr">was</b> <b class="gsy">due to</b> higher shipping costs. We <b class="gsr">raised</b> our prices. <b class="gsy">As a result</b>, two buyers <b class="gsr">left</b>. Online orders <b class="gsr">doubled</b>, <b class="gsy">which means</b> we <b class="gsr">need</b> more staff.',
+  leg:LEG("Pink = the verbs in the story","Yellow = causes and effects"),
+  rule:"Cause: due to + noun. Effect: As a result · so · , which means…",
+  uses:[{n:"Cause + noun",v:{s:[["due to","k"],["+ noun","n"]]},u:"due to / because of + a noun, not a sentence.",e:"The fall was [due to] higher shipping costs."},
+    {n:"Effect",v:{two:[["As a result","new sentence",0],["so","same sentence",1]]},u:"Show what happened next.",e:"[As a result], two German buyers left."},
+    {n:", which means…",v:{ic:"➡️",cap:"which = the whole idea before it"},u:"Add what the fact means.",e:"Orders have doubled, [which means] the team can’t keep up."}],
+  pt:"por causa do frete = due to shipping costs · o que significa = which means",
+  bad:["The fall was due the shipping costs.",'The fall was <b class="gsy">due to</b> the shipping costs.'],
+  tip:'Say <b class="gsy">As a result</b> (✗ in result) and <b class="gsy">due to</b> + noun (✗ due the strike). For the whole idea, use <b class="gsy">, which means</b>.',
+  qs:[["The delay was ___ a strike at the port.",["due to","due","because"]],
+      ["Orders doubled, ___ means we need more staff.",["which","what","that"]],
+      ["Why did two German buyers leave?",["Prices went up.","Their coffee arrived late.","They moved to Japan."]]]};
+/* A1: the explanation also in Portuguese (same shape as GSPTX) */
+["Jobs: I'm a / an…","There is / there are at the office","Work times: I start at nine"].forEach(function(t){var D=GSL.firstjob[t];if(D&&D.ptx&&D.ptx.note==null)D.ptx.note=[null,null,null]});
+/* A1 · First day at work: Portuguese for the lesson questions (PTX_LS) */
+if(typeof PTX_LS!=="undefined"){PTX_LS["firstjob"]={
+ l1:{sit:{t:"Seu primeiro dia num emprego novo"},convQs:[["Onde você está?",["No seu emprego novo.","Num hotel.","Numa escola."],null],["O que a Sara faz?",["Ela é engenheira.","Ela é recepcionista.","Ela é gerente."],null],["O Tom pode ajudar você com o notebook.",["Verdadeiro","Falso","O texto não diz"],null],["Quem é o seu gerente?",["O Sr. Byrne.","O Tom.","A Rosie."],null]]},
+ l2:{sit:{t:"O Sr. Byrne mostra o escritório"},warm:[null,null,["“O que você faz?” — “___”",null,null]],convQs:[["O que o Sr. Byrne mostra para você?",["O escritório.","A cidade.","Um hotel."],null],["Onde fica a impressora?",["Ao lado da janela.","Na cozinha.","No segundo andar."],null],["Tem elevador no prédio.",["Falso","Verdadeiro","O texto não diz"],null],["Quantas salas de reunião tem?",["Duas.","Uma.","Doze."],null]],cans:{0:"Eu sei dizer o que tem no meu escritório: There's a kitchen.",1:"Eu sei perguntar sobre um escritório novo: Is there a printer?",2:"Eu sei responder: Yes, there is. / No, there isn't."}},
+ l3:{sit:{t:"Intervalo do café: o seu dia de trabalho"},convQs:[["Sobre o que você e a Sara conversam?",["Os horários do trabalho.","As famílias de vocês.","Um projeto novo."],null],["Que horas você começa amanhã?",["Às oito e meia.","Às nove.","Às dez para as nove."],null],["A Sara vem para o trabalho de ônibus.",["Falso","Verdadeiro","O texto não diz"],null],["Por que você adora sexta-feira?",["Vocês terminam o trabalho mais cedo.","Tem uma festa.","O almoço é de graça."],null]],cans:{0:"Eu sei dizer meus horários: I start at nine.",1:"Eu sei perguntar: What time do you finish?",2:"Eu sei usar at com horários: at half past five."}}};
+ if(typeof PTXD!=="undefined")PTXD=null;if(typeof PTXD2!=="undefined")PTXD2=null}
+if(typeof LESSON_GAME!=="undefined"){LESSON_GAME.firstjob=["race","tennis"];LESSON_GAME.results=["duel","race"]}
+}catch(e){if(window.console)console.error("Trilha Work:",e)}})();
 </script>
 </body></html>
