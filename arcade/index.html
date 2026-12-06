@@ -31749,19 +31749,25 @@ try{
 var IMG=(typeof TIO_BASE!=="undefined"?TIO_BASE:"/")+"img/lume-";
 window.LUME_IMG=function(k){return IMG+(k||"neutral")+".webp"};
 var css=""+
-".lu-head{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:22px;background:#1f2456;border:2px solid #4cc9f0;border-bottom-width:6px;margin:4px 0 16px}"+
+".lu-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.lu-side,.lu-main{min-width:0}"+
+"@media(max-width:999px){.lu-wrap{display:flex;flex-direction:column;gap:12px}.lu-side{display:contents}.lu-head{order:1}.lu-lab{order:2}.lu-sc{order:3}.lu-main{order:4}.lu-tools{order:5;margin-top:0}.lu-note{order:6;margin:0}}"+
+"@media(min-width:1000px){.lu-wrap{grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:stretch}.lu-side{display:flex;flex-direction:column;gap:12px}.lu-main{display:flex;flex-direction:column;height:calc(100vh - 150px);min-height:480px}.lu-main .lu-chat{flex:1;max-height:none}"+
+" .lu-head{flex-direction:column;align-items:flex-start;text-align:left;margin:0}.lu-head .lu-av{width:96px;height:96px;flex-basis:96px}.lu-head h1{font-size:34px}.lu-left{margin-left:0;text-align:left;display:flex;gap:6px;align-items:baseline}.lu-left b{display:inline;font-size:20px}"+
+" .lu-sc{flex-direction:column;flex-wrap:nowrap;margin:0}.lu-sc button{width:100%}}"+
+".lu-lab{margin:4px 0 0;font:700 13px var(--label,sans-serif);text-transform:uppercase;letter-spacing:.08em;color:#a4adc7}"+
+".lu-head{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:20px;background:#1f2456;border:2px solid #4cc9f0;border-bottom-width:5px;margin:4px 0 0;text-align:left}"+
 ".lu-av{flex:0 0 88px;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 3px #ffd166,0 0 24px rgba(255,209,102,.45);transition:transform .2s}"+
 ".lu-av.talk{transform:scale(1.04)}"+
-".lu-head h1{margin:0;font:800 40px/1 'Bricolage Grotesque',var(--display,sans-serif);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.35)}"+
+".lu-head h1{margin:0;font:800 36px/1 'Bricolage Grotesque',var(--display,sans-serif);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.35)}"+
 ".lu-head h1 em{font-style:normal;color:#4cc9f0;text-shadow:0 0 16px rgba(76,201,240,.6)}"+
 ".lu-head p{margin:6px 0 0;font:600 16px/1.35 var(--body,sans-serif);color:#dfe3ff}"+
 ".lu-left{margin-left:auto;text-align:right;font:700 14px var(--label,sans-serif);color:#a4adc7}.lu-left b{display:block;font-size:22px;color:#fff}"+
-".lu-sc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}"+
+".lu-sc{display:flex;flex-wrap:wrap;gap:8px;margin:0}"+
 ".lu-sc button{min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid #3a4180;background:#171b44;color:#fff;font:700 15px var(--label,sans-serif);cursor:pointer;text-align:left}"+
 ".lu-sc button small{display:block;font:600 12px var(--label,sans-serif);color:#a4adc7}"+
 ".lu-sc button[aria-pressed=true]{border-color:#ffd166;background:#262c6b}"+
-".lu-chat{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:#171b44;border:2px solid #3a4180;min-height:260px;max-height:52vh;overflow-y:auto}"+
-".lu-m{display:flex;gap:10px;align-items:flex-end;max-width:80%}"+
+".lu-chat{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:#171b44;border:2px solid #3a4180;min-height:300px;max-height:60vh;overflow-y:auto}"+
+".lu-m{display:flex;gap:10px;align-items:flex-end;max-width:min(80%,620px)}"+
 ".lu-m img{width:36px;height:36px;border-radius:50%;flex:0 0 36px}"+
 ".lu-m .bb{padding:10px 14px;border-radius:16px;font:500 17px/1.45 var(--body,sans-serif)}"+
 ".lu-m.ai .bb{background:#262c6b;color:#fff;border-bottom-left-radius:4px}"+
@@ -31787,6 +31793,7 @@ var css=""+
 ".lu-ess li.ok::before{content:'✓ ';color:#3ccf9f;font-weight:800}.lu-ess .said{color:#ff9f9f;text-decoration:line-through}.lu-ess .better{color:#3ccf9f;font-weight:700}.lu-ess small{display:block;color:#c3c9e8;font-size:14px}"+
 ".lu-ess h4{margin:14px 0 4px;font:800 15px var(--label,sans-serif);color:#ffd166;text-transform:uppercase;letter-spacing:.06em}"+
 "body[data-page=lume] .repfab{bottom:92px!important}"+
+"@media(max-width:999px){.lu-sc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.lu-sc button{flex:0 0 auto}}"+
 "@media(max-width:760px){.lu-head{flex-wrap:wrap;gap:12px;padding:12px 14px}.lu-av{width:56px;height:56px;flex-basis:56px}.lu-head>div:nth-child(2){flex:1;min-width:0}.lu-head h1{font-size:28px}.lu-head p{font-size:15px}.lu-left{flex-basis:100%;margin-left:0;text-align:left;display:flex;gap:6px;align-items:baseline}.lu-left b{display:inline;font-size:18px}.lu-m{max-width:92%}.lu-sc4{grid-template-columns:repeat(2,minmax(0,1fr))}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -31810,7 +31817,8 @@ function send(txt){txt=(txt||"").trim();if(!txt||L.busy)return;var inp=document.
   if(typeof SB==="undefined"||!SB||!SB.functions){ty&&ty.remove();add("ai","Please log in to talk to me. 🙂");L.busy=false;return}
   SB.functions.invoke("speak-feedback",{body:{kind:"chat",task:L.sc.task,level:L.sc.lv,history:hist,message:txt}}).then(function(r){L.busy=false;ty&&ty.remove();if(av)av.src=LUME_IMG("neutral");var d=r&&r.data;
     if(!d||r.error){add("ai","Sorry, I couldn't answer right now. Please try again in a moment.");return}
-    if(d.limit){add("ai","That's all for today! 🌙 You used your 10 messages. Come back tomorrow and we'll keep talking.");L.left=0;leftTxt();return}
+    if(d.limit){add("ai","That's all for today! 🌙 You used your 10 messages. Come back tomorrow and we'll keep talking.");L.left=0;leftTxt();
+      try{var mm=typeof obNext==="function"?obNext():null;if(mm&&typeof run==="function"){var c=document.querySelector(".lu-chat");c.appendChild(h("button",{type:"button",class:"lu-send",style:"align-self:flex-start;margin-top:6px",onclick:function(){run(mm,"chat")}},"🤖 Keep practising: Real-life chat with the robot"));c.scrollTop=c.scrollHeight}}catch(e){}return}
     if(d.fix)addFix(d.fix);add("ai",d.reply);L.hist.push({who:"ai",text:d.reply});L.left=d.left==null?null:d.left;leftTxt();speak(d.reply)}).catch(function(){L.busy=false;ty&&ty.remove();add("ai","Sorry, I couldn't answer right now.")})}
 function start(sc){L.sc=sc;L.hist=[{who:"ai",text:sc.open}];var c=document.querySelector(".lu-chat");if(c)c.innerHTML="";add("ai",sc.open);speak(sc.open);
   Array.prototype.forEach.call(document.querySelectorAll(".lu-sc button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===sc.k?"true":"false")})}
@@ -31823,14 +31831,17 @@ window.lumePage=function(){var a=app();cur={k:"lume"};document.body.setAttribute
       rec.onend=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️";if(fin.trim())send(fin)};rec.onerror=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️"};
       try{speechSynthesis.cancel()}catch(e){}rec.start();on=true;mic.classList.add("on");mic.textContent="⏹"}catch(e){inp.focus()}}},"🎙️");
   if(!SR)mic.hidden=true;
-  a.appendChild(h("section",{class:"lu-head"},h("img",{class:"lu-av",src:LUME_IMG("neutral"),alt:"Lume, the Talk It Out AI tutor"}),
-    h("div",null,h("h1",null,"Talk to ",h("em",null,"Lume")),h("p",null,"Your AI conversation partner. Practise real situations, out loud.")),h("div",{class:"lu-left"},h("b",null,"10"),"messages a day")));
+  var side=h("aside",{class:"lu-side"}),main=h("section",{class:"lu-main"});
+  side.appendChild(h("div",{class:"lu-head"},h("img",{class:"lu-av",src:LUME_IMG("neutral"),alt:"Lume, the Talk It Out AI tutor"}),
+    h("div",null,h("h1",null,"Talk to ",h("em",null,"Lume")),h("p",null,"Your AI conversation partner.")),h("div",{class:"lu-left"},h("b",null,"10"),"messages a day")));
   var scb=h("div",{class:"lu-sc",role:"group","aria-label":"Choose a situation"});SC.forEach(function(sc){scb.appendChild(h("button",{type:"button","data-k":sc.k,"aria-pressed":"false",onclick:function(){start(sc)}},sc.t,h("small",null,sc.sub)))});
-  a.appendChild(scb);a.appendChild(h("div",{class:"lu-chat","aria-live":"polite"}));
-  a.appendChild(h("div",{class:"lu-in"},mic,inp,h("button",{type:"button",class:"lu-send",onclick:function(){send(inp.value)}},"Send")));
+  side.appendChild(h("p",{class:"lu-lab"},"Choose a situation"));side.appendChild(scb);
   var vb=h("button",{type:"button","aria-pressed":"true",onclick:function(){L.voice=!L.voice;vb.textContent=L.voice?"🔊 Lume's voice: on":"🔇 Lume's voice: off";vb.setAttribute("aria-pressed",L.voice?"true":"false");if(!L.voice)try{speechSynthesis.cancel()}catch(e){}}},"🔊 Lume's voice: on");
-  a.appendChild(h("div",{class:"lu-tools"},vb));
-  a.appendChild(h("p",{class:"lu-note"},"🔒 Lume is the Talk It Out AI tutor, powered by Claude. Your voice is not recorded: only the words are sent. Lume can make mistakes."));
+  side.appendChild(h("div",{class:"lu-tools"},vb));
+  side.appendChild(h("p",{class:"lu-note"},"🔒 Lume is the Talk It Out AI tutor, powered by Claude. Your voice is not recorded: only the words are sent. Lume can make mistakes."));
+  main.appendChild(h("div",{class:"lu-chat","aria-live":"polite"}));
+  main.appendChild(h("div",{class:"lu-in"},mic,inp,h("button",{type:"button",class:"lu-send",onclick:function(){send(inp.value)}},"Send")));
+  a.appendChild(h("div",{class:"lu-wrap"},side,main));
   start(L.sc);window.scrollTo(0,0)};
 (function(){var o=route;route=function(){var k=location.hash.replace("#","").split("/")[0];if(k==="lume"&&typeof S==="object"&&S.name){try{bar()}catch(e){}lumePage();return}return o.apply(this,arguments)}})();
 
