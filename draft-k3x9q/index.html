@@ -31372,7 +31372,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   ".spkfb .said{color:#ff9f9f;text-decoration:line-through}.spkfb .better{color:#3ccf9f;font-weight:700}"+
   ".spkfb small{display:block;color:#c3c9e8;font-size:14px;margin-top:2px}"+
   ".spkfb .tip{margin:8px 0 0;font-size:16px}"+
-  ".obcard.obtest .obtop .label{color:#34408f!important;opacity:1!important}"+
+  ".obcard.obtest .obtop .label{color:#ffd166!important;opacity:1!important}"+
   ".obcard .spktx{background:#fff;color:#1a2050;border-color:#9aa6dc}.obcard .spktx:empty::before{color:#6b7394}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -32607,6 +32607,8 @@ var CSS=".lq{position:fixed;inset:0;z-index:55;overflow:auto;background:#12152e;
  ".lq-fb{margin:0;border-radius:.8em;padding:.5em .75em;font-size:.98em;line-height:1.35}.lq-fb.ok{background:rgba(60,207,159,.13);border:2px solid rgba(60,207,159,.5)}.lq-fb.no{background:rgba(255,122,133,.13);border:2px solid rgba(255,122,133,.5)}.lq-fb .why{display:block;color:#c3c9e8;font-size:.92em;margin-top:.15em}"+
  ".lq-play{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}.lq-play .lq-btn{font-size:1.05em}.lq-wave{display:flex;gap:.18em;align-items:center;height:1.4em}.lq-wave i{width:.22em;height:40%;background:#4cc9f0;border-radius:2px}.lq-wave.on i{animation:lqwave .8s ease-in-out infinite}.lq-wave i:nth-child(2){animation-delay:.1s}.lq-wave i:nth-child(3){animation-delay:.2s}.lq-wave i:nth-child(4){animation-delay:.3s}.lq-wave i:nth-child(5){animation-delay:.4s}"+
  ".lq-cel{display:flex;padding:.6em 0;flex-direction:column;align-items:center;justify-content:center;gap:.45em;text-align:center}.lq-cel h2{margin:0;font:900 clamp(1.7em,6vw,2.4em)/1.1 var(--display,inherit);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.5)}.lq-cel p{margin:0}.lq-cel .big{font-size:2.6em;line-height:1}.lq-cel .sub{color:#c3c9e8}"+
+ ".lq-st:has(.lq-intro){max-width:34em;width:100%;margin:0 auto;padding:1.1em 1.3em 1.2em}.lq-intro h2{font-size:2.2em}.lq-intro .sub{font-size:1.15em;color:#fff;font-weight:700}.lq-tpt{display:block;font-size:.85em;color:#c3c9e8}"+
+ ".lq-tiles{list-style:none;margin:.5em 0 .3em;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;width:100%}.lq-tiles li{display:flex;align-items:center;gap:.6em;text-align:left;background:#12152e;border:2px solid #3b3f8f;border-radius:.9em;padding:.6em .75em}.lq-tiles .ic{font-size:1.6em;line-height:1}.lq-tiles b{display:block;font:800 1em/1.2 var(--label,inherit);color:#ffd166}.lq-go{font-size:1.1em;margin-top:.3em}@media (max-width:480px){.lq-tiles{grid-template-columns:1fr}.lq-tiles li{padding:.45em .7em}}"+
  ".lq-cel .lvl{font:900 3.2em/1 var(--label,inherit);color:#ffd166;text-shadow:0 0 22px rgba(255,209,102,.55)}"+
  ".lq-rules{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.35em;text-align:left;width:min(100%,30em)}.lq-rules li{text-align:left;display:grid;grid-template-columns:1.8em 1fr;gap:.4em;align-items:start;background:rgba(255,255,255,.06);border-radius:.8em;padding:.4em .6em;font-size:.98em}.lq-rules li span:first-child{text-align:center}"+
  ".lq-spk .lq-mic{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}.lq-mbtn{min-height:2.8em;padding:.5em 1.2em;border-radius:999px;border:3px solid #12152e;border-bottom-width:6px;background:#ffd166;color:#12152e;font:800 1.05em var(--label,inherit);cursor:pointer}.lq-mbtn.on{background:#ff8fd6;animation:lqmic 1.2s ease-in-out infinite}"+
@@ -32651,13 +32653,14 @@ window.tioLevelQuest=function(done){css();
       if(left<=0){stopT();onOut()}},100);timer=iv}
   function tBar(){return h("div",{class:"lq-time",role:"progressbar","aria-label":"Time left"},h("i"))}
   function intro(){drawHearts();drawLad();
-    var go1=h("button",{type:"button",class:"lq-btn",onclick:start},"Start the climb →");
-    show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🪜"),h("h2",null,"Level Quest"),h("p",{class:"sub"},"Climb from A1 to C1. About 6 minutes."),
-      h("ul",{class:"lq-rules"},
-        h("li",null,h("span",null,"🏢"),h("span",null,"Each floor is a level. Get 2 of 3 right to climb.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Cada andar é um nível. Acerte 2 de 3 para subir."))),
-        h("li",null,h("span",null,"❤️"),h("span",null,"You have 3 hearts. A wrong answer costs one.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Você tem 3 corações. Cada erro custa um."))),
-        h("li",null,h("span",null,"⏱️"),h("span",null,"Each question has a timer.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Cada pergunta tem um tempo para responder."))),
-        h("li",null,h("span",null,"🗣️"),h("span",null,"Level up! moments: just talk. No timer, no hearts at risk.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Nos momentos de fala, sem tempo e sem perder coração.")))),
+    var go1=h("button",{type:"button",class:"lq-btn lq-go",onclick:start},"Start the climb →");
+    function tile(ic,en,pt){return h("li",null,h("span",{class:"ic","aria-hidden":"true"},ic),h("span",{class:"tx"},h("b",null,en),h("small",{class:"lq-tpt"},pt)))}
+    show(h("div",{class:"lq-cel lq-intro"},h("h2",null,"🪜 Level Quest"),h("p",{class:"sub"},"Climb from A1 to C1."),h("p",{class:"lq-tpt"},"Suba do A1 ao C1. Uns 6 minutos."),
+      h("ul",{class:"lq-tiles"},
+        tile("🏢","2 of 3 to climb","Acerte 2 de 3 por andar"),
+        tile("❤️","3 hearts","Cada erro custa um"),
+        tile("⏱️","Timer","Tempo em cada pergunta"),
+        tile("🗣️","Level up!","Fale sem perder coração")),
       go1));setKeys(function(e){if(e.key==="Enter"){e.preventDefault();start()}});setTimeout(function(){try{go1.focus()}catch(e){}},50)}
   function start(){setKeys(null);G.t0=Date.now();ask()}
   function floorTag(){var L=LQL[G.fl];return h("div",{class:"lq-top"},h("span",{class:"lq-tag"},"Floor "+L+" · "+LQN[L]),h("span",{class:"lq-qn"},"Question "+(G.qi+1)+" of 3"))}
@@ -32942,21 +32945,21 @@ window.obAbout=function(){var T=S.obTmp||(S.obTmp={});if(!T.improve)T.improve=[]
   function sync(){all.forEach(function(x){x[0].setAttribute("aria-pressed",x[1]()?"true":"false")});knowSec.hidden=T.goal==="zero";goBtn.disabled=!T.goal||(T.goal!=="zero"&&!T.know)}
   function pickGoal(g){T.goal=g;T.exam=g==="cam"?(OBEX[0]&&OBEX[0][0])||"c1adv":null;setDoor(g==="travel"||g==="work"||g==="cam"?g:"");sync()}
   var doors=h("div",{class:"ob4doors",role:"group","aria-label":"Your goal"});
-  ["travel","work","cam"].forEach(function(k){var d=G3[k],b=h("button",{type:"button",class:"ob4d",onclick:function(){pickGoal(k)}},h("span",{class:"ic","aria-hidden":"true"},d[0]),h("b",null,d[1]),h("small",null,d[2]));all.push([b,function(){return T.goal===k}]);doors.appendChild(b)});
-  var more=h("div",{class:"ob4chips",role:"group","aria-label":"Other goals"});
-  GM.forEach(function(g){var b=h("button",{type:"button",class:"ob4c",onclick:function(){pickGoal(g[0])}},h("span",{"aria-hidden":"true"},g[1]),g[2]);all.push([b,function(){return T.goal===g[0]}]);more.appendChild(b)});
+  var G6=[["travel","✈️","Travel","Viajar"],["work","💼","Work","Trabalho"],["cam","🎓","Cambridge","Provas B2 / C1"],["live","🏠","Living abroad","Morar fora"],["conf","💬","General English","Inglês do dia a dia"],["zero","🌱","Start from zero","Começar do zero"]];
+  G6.forEach(function(d){var b=h("button",{type:"button",class:"ob4d",onclick:function(){pickGoal(d[0])}},h("span",{class:"ic","aria-hidden":"true"},d[1]),h("b",null,d[2]),h("small",{class:"ob4pt2"},d[3]));all.push([b,function(){return T.goal===d[0]}]);doors.appendChild(b)});
+  var more=null;
   var kn=h("div",{class:"ob4know",role:"group","aria-label":"How much English do you think you know?"});
-  OBSELF.forEach(function(gr){gr[4].forEach(function(o){var b=h("button",{type:"button",class:"ob4k",onclick:function(){T.know=o[0];T.selfLv=o[3];sync()}},h("b",null,o[1]),h("small",{lang:"pt"},o[2]));
+  OBSELF.forEach(function(gr){gr[4].forEach(function(o){var b=h("button",{type:"button",class:"ob4k",onclick:function(){T.know=o[0];T.selfLv=o[3];sync()}},h("b",{class:"ob4pt"},String(o[2]).replace(/^🇧🇷\s*/,"")));
     all.push([b,function(){return T.know===o[0]}]);kn.appendChild(b)})});
   var imp=h("div",{class:"ob4chips",role:"group","aria-label":"What do you want to improve most?"});
   IMP.forEach(function(x){var b=h("button",{type:"button",class:"ob4c",onclick:function(){var i=T.improve.indexOf(x[0]);if(i<0)T.improve.push(x[0]);else T.improve.splice(i,1);sync()}},h("span",{"aria-hidden":"true"},x[1]),x[2]);
     all.push([b,function(){return T.improve.indexOf(x[0])>=0}]);imp.appendChild(b)});
-  knowSec=h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"How much English do you think you know?",h("small",{lang:"pt"},"🇧🇷 Quanto inglês você acha que sabe?")),kn);
+  knowSec=h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"Quanto inglês você acha que sabe?"),kn);
   function next(){if(goBtn.disabled)return;if(T.goal==="zero"){T.know="none";T.selfLv="A1"}
     if(T.goal==="zero"||T.know==="none")return obWeek(function(){obFinish("A1",null)},obAbout);obIntro()}
   obFrame(1,3,hi("Welcome, {n}!"),"🇧🇷 Conte um pouco sobre você.",
     h("div",{class:"ob4"},
-      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What's your goal?",h("small",{lang:"pt"},"🇧🇷 Qual é o seu objetivo?")),doors,more),
+      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What's your goal?",h("small",{lang:"pt"},"🇧🇷 Qual é o seu objetivo?")),doors),
       knowSec,
       h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What do you want to improve most?",h("small",{lang:"pt"},"🇧🇷 O que você mais quer melhorar? Escolha quantos quiser.")),imp),
       goBtn),null);
@@ -33022,5 +33025,53 @@ var ores=obResult;obResult=function(){var r=ores.apply(this,arguments);
     [].forEach.call(R.querySelectorAll("details .hint"),function(x){if(/Too easy\?/.test(x.textContent))x.remove()})}catch(e){console.error(e)}return r};
 }catch(e){if(window.console)console.error("Primeira visita:",e)}
 })();
+</script>
+<script>
+/* ===== ENTRADA ESCURA (06/12, manual design.md: só tema escuro) — cadastro, perfil, onboarding e testes no visual do site; Lume no lugar do robô no cadastro ===== */
+(function(){try{
+var P='body[data-page="ob"],body[data-page="welcome"],body[data-page="account"]';
+function q(sfx){return P.split(",").map(function(x){return x+" "+sfx}).join(",")}
+var css=P+"{background:#12152e!important}"+
+ q("#app")+"{color:#eef1ff;--bg:#12152e;--surface:#1f2456;--ink:#eef1ff;--muted:#b9bde6;--line:#3b3f8f;--brand:#ffd166;--on-brand:#12152e}"+
+ q(".card")+","+q(".card.authB")+","+q(".card.obcard")+"{background:#1f2456!important;color:#eef1ff!important;border:2px solid #3b3f8f!important;border-bottom:5px solid #ffd166!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important}"+
+ q(".card h1")+","+q(".card h2")+"{color:#ffd166!important;font-family:'Bricolage Grotesque',var(--display,inherit)}"+
+ q(".card .lead")+","+q("[lang=pt]")+","+q(".lsn-pt")+"{color:#c9d1ff!important}"+
+ q(".hint")+","+q("small")+","+q(".obstep")+"{color:#b9bde6!important}"+
+ q(".obopt")+","+q(".opt")+","+q(".ob4d")+","+q(".ob4c")+","+q(".ob4k")+"{background:#12152e!important;color:#eef1ff!important;border:2px solid #3b3f8f!important}"+
+ q(".obopt:hover")+","+q(".opt:hover")+","+q(".ob4d:hover")+","+q(".ob4c:hover")+","+q(".ob4k:hover")+"{border-color:#4fd8ff!important}"+
+ q(".opt.on")+","+q(".opt[aria-checked=true]")+","+q(".ob4d[aria-pressed=true]")+","+q(".ob4c[aria-pressed=true]")+","+q(".ob4k[aria-pressed=true]")+"{background:#ffd166!important;color:#12152e!important;border-color:#ffd166!important}"+
+ q(".ob4d[aria-pressed=true] small")+","+q(".ob4k[aria-pressed=true] *")+","+q(".opt.on *")+"{color:#12152e!important}"+
+ q(".ob4d small")+"{color:#b9bde6!important}"+
+ q(".ob4q")+"{color:#fff!important}"+q(".ob4q small")+"{color:#c9d1ff!important}"+
+ q(".inp")+","+q("input")+","+q("select")+","+q("textarea")+"{background:#12152e!important;color:#fff!important;border:2px solid #3b3f8f!important}"+
+ q(".card.authB .btn:not(.ghost)")+","+q(".btn:not(.ghost):not(.link)")+"{background:#ffd166!important;color:#12152e!important;border-color:#c8962c!important}"+
+ q(".card.authB .btn.acctg")+"{background:#fff!important;color:#17213b!important;border:2px solid #fff!important}"+
+ q(".btn.ghost")+"{background:transparent!important;color:#eef1ff!important;border:2px solid #eef1ff!important}"+
+ q(".link")+","+q("a")+"{color:#4fd8ff!important}"+
+ q(".flab .lab")+"{background:#2b3270!important;color:#eef1ff!important;border-color:#3b3f8f!important}"+
+ q(".obtop .label")+"{color:#ffd166!important;opacity:1!important}"+
+ q(".obcard .spktx")+"{background:#12152e!important;color:#fff!important;border-color:#3b3f8f!important}"+
+ q(".obcard .spktx:empty::before")+"{color:#8f97c9!important}"+
+ q(".prog")+","+q(".obprog")+"{background:#2b3270!important}"+
+ q(".dlg")+","+q(".bub")+"{color:#eef1ff}"+
+ q(".acctmsg.bad")+"{color:#ffb4a8!important;background:#3a1a24!important;border-color:#a34!important}"+
+ q(".acctmsg.ok")+"{color:#9ff0c4!important;background:#123a2a!important;border-color:#2a7!important}"+
+ ".authbot.lumebot{display:flex;justify-content:center}.authbot.lumebot img{width:96px;height:96px;border-radius:50%;border:4px solid #ffd166;box-shadow:0 0 30px #ffd16655;object-fit:cover}"+
+ ".ob4doors{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (max-width:420px){.ob4doors{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"+
+ ".ob4d{min-height:96px;align-content:center}"+
+ q(".obpth")+","+q(".acctor")+","+q(".lead")+","+q(".card.authB .obpth")+","+q(".card.authB .acctor")+","+q(".card.authB .hint")+","+q(".card.authB p")+"{color:#c9d1ff!important}"+q(".authlogo b")+"{color:#fff!important}"+
+ q(".card.authB .inp")+","+q(".card .inp")+"{background:#12152e!important;color:#fff!important;border:2px solid #3b3f8f!important}"+
+ ".authbot.lumebot{background:none!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important}"+
+ q(".ob4t .obopt.ob4feat")+"{background:linear-gradient(160deg,#2b2a5e,#1f2456)!important;border:2px solid #ffd166!important;box-shadow:0 0 24px #ffd16633!important}"+
+ q(".ob4feat *")+"{color:#eef1ff!important}"+q(".ob4feat .ob4badge")+"{color:#12152e!important;background:#ffd166!important}"+
+ q(".ob4pt")+"{color:#eef1ff;font-weight:700;font-size:16px}"+q(".ob4pt2")+"{display:block;font-size:14px;color:#b9bde6}"+
+ q(".ob4d[aria-pressed=true] .ob4pt2")+","+q(".ob4k[aria-pressed=true] .ob4pt")+"{color:#12152e!important}"+
+ q(".opt.sel")+"{background:#ffd166!important;color:#12152e!important;border-color:#ffd166!important}"+q(".opt.sel *")+"{color:#12152e!important}"+
+ q(".ob4ms b")+"{color:#ffd166!important;text-shadow:0 0 24px #ffd16655}"+q(".ob4ms small")+"{color:#c9d1ff!important}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+if(typeof authBot==="function"&&typeof LUME_IMG==="function"){authBot=function(){var b=h("div",{class:"authbot lumebot","aria-hidden":"true"},h("img",{src:LUME_IMG("neutral"),alt:""}));
+  return h("div",{class:"authtop"},h("div",{class:"authlogo"},h("span",{class:"mark","aria-hidden":"true"},h("i"),h("i")),h("b",null,"Talk It Out")),b)}}
+if(typeof acctPage==="function"&&typeof LUME_IMG==="function"){var ap=acctPage;acctPage=function(){var r=ap.apply(this,arguments);try{document.querySelectorAll("#app .acctbot").forEach(function(x){x.innerHTML="";x.classList.add("authbot","lumebot");x.appendChild(h("img",{src:LUME_IMG("neutral"),alt:""}))})}catch(e){}return r}}
+}catch(e){if(window.console)console.warn("Entrada escura:",e)}})();
 </script>
 </body></html>
