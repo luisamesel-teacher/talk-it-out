@@ -33066,6 +33066,7 @@ var css=P+"{background:#12152e!important}"+
  ".authbot.lumebot{display:flex;justify-content:center}.authbot.lumebot img{width:96px;height:96px;border-radius:50%;border:4px solid #ffd166;box-shadow:0 0 30px #ffd16655;object-fit:cover}"+
  ".ob4doors{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (max-width:420px){.ob4doors{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"+
  ".ob4d{min-height:96px;align-content:center}"+
+ "@media (min-width:900px){.lq{top:71px!important}}"+
  q(".obpth")+","+q(".acctor")+","+q(".lead")+","+q(".card.authB .obpth")+","+q(".card.authB .acctor")+","+q(".card.authB .hint")+","+q(".card.authB p")+"{color:#c9d1ff!important}"+q(".authlogo b")+"{color:#fff!important}"+
  q(".card.authB .inp")+","+q(".card .inp")+"{background:#12152e!important;color:#fff!important;border:2px solid #3b3f8f!important}"+
  ".authbot.lumebot{background:none!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important}"+
@@ -33079,6 +33080,9 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
 if(typeof authBot==="function"&&typeof LUME_IMG==="function"){authBot=function(){var b=h("div",{class:"authbot lumebot","aria-hidden":"true"},h("img",{src:LUME_IMG("neutral"),alt:""}));
   return h("div",{class:"authtop"},h("div",{class:"authlogo"},h("span",{class:"mark","aria-hidden":"true"},h("i"),h("i")),h("b",null,"Talk It Out")),b)}}
 if(typeof acctPage==="function"&&typeof LUME_IMG==="function"){var ap=acctPage;acctPage=function(){var r=ap.apply(this,arguments);try{document.querySelectorAll("#app .acctbot").forEach(function(x){x.innerHTML="";x.classList.add("authbot","lumebot");x.appendChild(h("img",{src:LUME_IMG("neutral"),alt:""}))})}catch(e){}return r}}
+/* Level Quest no computador: a faixa do site fica visível em cima */
+try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&n.classList&&n.classList.contains("lq")&&window.innerWidth>=900){var bar=document.getElementById("bar");if(bar){var r=bar.getBoundingClientRect();n.style.top=Math.max(0,Math.round(r.bottom))+"px"}}})})}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener("hashchange",function(){if(!/quest/.test(location.hash))document.querySelectorAll("body > .lq, .lq").forEach(function(x){if(window.innerWidth>=900)x.remove()})})}catch(e){}
 }catch(e){if(window.console)console.warn("Entrada escura:",e)}})();
 </script>
 </body></html>
