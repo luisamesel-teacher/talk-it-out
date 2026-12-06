@@ -28102,11 +28102,11 @@ var PASS_ON=false;
    sign-in look chosen by Luisa (LOGIN-B), no coins / shop on top. 17) Onboarding counter counts only the steps the student gets; skipping the listening says so.
    19) Games: one difficulty picker (the start window); the top one shows once the game started. 29) Onboarding, test and result bilingual (EN big, PT small);
    "Start from zero" goes straight to A1 Lesson 1 (with its verb-to-be warm-up); the result = the level + one plain sentence + the button. ---------- */
-var NAV_LVTX={A1:["You're A1: you can say who you are and talk about simple everyday things.","Você é A1: consegue se apresentar e falar de coisas simples do dia a dia."],
-  A2:["You're A2: you can talk about your day and your past.","Você é A2: consegue falar do seu dia e do seu passado."],
-  B1:["You're B1: you can handle travel, work and everyday conversations.","Você é B1: dá conta de viagens, trabalho e conversas do dia a dia."],
-  B2:["You're B2: you can discuss ideas and give your opinion with confidence.","Você é B2: discute ideias e dá a sua opinião com segurança."],
-  C1:["You're C1: you use English with ease, even in complex situations.","Você é C1: usa o inglês com facilidade, até em situações complexas."]};
+var NAV_LVTX={A1:["You can say who you are and talk about simple everyday things.","Você consegue se apresentar e falar de coisas simples do dia a dia."],
+  A2:["You can talk about your day and your past.","Você consegue falar do seu dia e do seu passado."],
+  B1:["You can handle travel, work and everyday conversations.","Você dá conta de viagens, trabalho e conversas do dia a dia."],
+  B2:["You can discuss ideas and give your opinion with confidence.","Você discute ideias e dá a sua opinião com segurança."],
+  C1:["You use English with ease, even in complex situations.","Você usa o inglês com facilidade, até em situações complexas."]};
 function navIntroOn(){try{return !window.NINTH&&!window.ONLY_GAMES&&!S.name&&!(typeof SBU!=="undefined"&&SBU)&&!sessionStorage.getItem("tioIntro")}catch(e){return false}}
 function navIntro(){var a=app();cur={k:"intro"};document.body.setAttribute("data-page","intro");
   function go2(mode){try{sessionStorage.setItem("tioIntro","1")}catch(e){}try{history.replaceState(null,"","#account")}catch(e){}cur=null;bar();acctPage(mode)}
@@ -33015,7 +33015,10 @@ var ofin=obFinish;obFinish=function(start,pil){var T=S.obTmp||{},Q=window.LVRQ,k
 
 /* ---------- 4 · the result ---------- */
 var MS={travel:{A1:"First trip",A2:"Easy traveller",B1:"Confident traveller",B2:"Independent traveller",C1:"Expert traveller"},
-  work:{A1:"First day at work",A2:"Team member",B1:"Confident professional",B2:"Fluent professional",C1:"Expert professional"}};
+  work:{A1:"First day at work",A2:"Team member",B1:"Confident professional",B2:"Fluent professional",C1:"Expert professional"},
+  conf:{A1:"First steps",A2:"Everyday talker",B1:"Confident speaker",B2:"Fluent speaker",C1:"Expert speaker"},
+  live:{A1:"New arrival",A2:"Settling in",B1:"Local life",B2:"At home abroad",C1:"Like a local"},
+  zero:{A1:"First steps",A2:"Everyday talker",B1:"Confident speaker",B2:"Fluent speaker",C1:"Expert speaker"}};
 var ores=obResult;obResult=function(){var r=ores.apply(this,arguments);
   try{var O=S.ob||{},L=O.start||"A1",R=document.querySelector("#app .obres");if(!R)return r;
     var h1=R.querySelector("h1");if(h1){h1.textContent=hi("Your starting point, {n}");R.insertBefore(h("div",{class:"wbot ob4lume","aria-hidden":"true"},h("img",{src:lume("neutral"),alt:""})),h1)}
