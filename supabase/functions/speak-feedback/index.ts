@@ -47,10 +47,11 @@ Feedback style: warm, specific and short; strengths first; correct only CLEAR er
 const SPEAK = `${STYLE}
 You receive a transcript of what a student said out loud (automatic speech recognition: ignore punctuation, capital letters and words that look like recognition mistakes).
 Estimate the CEFR level shown by THIS answer only (A1, A2, B1, B2 or C1): range, accuracy, fluency (length, linking words), task completion.
-The transcript comes from automatic speech recognition and has NO punctuation: never judge punctuation, and treat any word that sounds like the right one (e.g. "spare of attention" for "attention span", "scroll" for "scrolling" at the end of a sentence) as a recognition mistake, NOT the student's error; never list it as a fix.
-Judge the level mainly by RANGE and what the student attempts (opinions with reasons, linking, conditionals, idioms, used to + -ing…), not by one or two small slips. The answer is only 15–25 seconds long: when you are between two levels, choose the higher one. The student may invent facts; never comment on content or truth.
+The transcript has NO punctuation: never judge punctuation or capital letters.
+Judge the level mainly by RANGE and what the student attempts (opinions with reasons, linking, conditionals, idioms, used to + -ing…), not by one small slip. The student may invent facts; never comment on content or truth.
+In placement mode, also write "check": ONE short multiple-choice question that tests the grammar or word order behind your most serious fix, in a NEW sentence (not the student's), with "___" for the gap and 3 options of similar length; exactly one correct; the correct option first. If there is no clear grammar error, "check" is null.
 Answer ONLY with JSON:
-{"cefr":"B1","strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step"}
+{"cefr":"B1","strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step","check":{"q":"She ___ here since 2020.","o":["has lived","lives","is living"]}}
 At most 2 strengths and 2 fixes.`;
 
 const ESSAY = `${STYLE}
@@ -156,7 +157,7 @@ Deno.serve(async (req) => {
     const fb = await ask(system, content, maxTokens);
     const left = teacher ? null : LIMITS[kind] - used;
     if (kind === "speak") {
-      return json({ cefr: fb.cefr, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "", left }, 200, h);
+      return json({ cefr: fb.cefr, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "", check: b.mode === "placement" && fb.check && typeof fb.check.q === "string" && Array.isArray(fb.check.o) && fb.check.o.length === 3 ? { q: fb.check.q.slice(0, 200), o: fb.check.o.map((x: unknown) => String(x).slice(0, 60)) } : null, left }, 200, h);
     }
     if (kind === "essay") {
       return json({ scores: fb.scores || {}, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 5), upgrade: (fb.upgrade || []).slice(0, 3), next: fb.next || "", left }, 200, h);
