@@ -32512,14 +32512,18 @@ if(typeof LESSON_GAME!=="undefined"){LESSON_GAME.firstjob=["race","tennis"];LESS
    window.tioLevelQuest(cb): at the end calls cb({start, level, pil}) (pil = the obTest shape: v=2, items, gr, ls, w, sp…); "✕" → cb(null). Without cb (#quest) it calls obFinish(start, pil),
    so obResult shows the level and "Things you'll learn soon". Route #quest starts it (testing / promo video). */
 (function(){try{
-var LQL=["A1","A2","B1","B2","C1"],LQN={A1:"Starter",A2:"Elementary",B1:"Intermediate",B2:"Upper-intermediate",C1:"Advanced"};
+var LQL=["A1","A2","B1","B2","C1"],LQN={A1:"Starter",A2:"Explorer",B1:"Confident",B2:"Fluent",C1:"Expert"};
+function lqCam(){try{return (S.obTmp&&S.obTmp.goal==="cam")||(S.ob&&S.ob.goal==="cam")}catch(e){return false}}
+function LN(L){return lqCam()?L+" · "+LQN[L]:"Floor "+(LQL.indexOf(L)+1)+" · "+LQN[L]}
+function LS(L){return lqCam()?L:"Floor "+(LQL.indexOf(L)+1)}
 /* new multiple-choice items (A1–A2): the right option first; shuffled on screen */
 var LQ_MC={
  A1:[["I ___ 25 years old.",["am","have","has"]],
-     ["“Thank you so much!” “___”",["You're welcome.","Of nothing.","For nothing."]],
+     ["Where ___ you from?",["are","is","do"]],
      ["She ___ two brothers and a sister.",["has","have","is"]],
      ["My brother ___ like football.",["doesn't","don't","isn't"]]],
- A2:[["I ___ to London two years ago.",["went","have gone","go"]],
+ A2:[["“Thank you so much!” Which reply is NOT natural?",["For nothing.","No problem!","You're welcome."]],
+     ["I ___ to London two years ago.",["went","have gone","go"]],
      ["I'm ___ in this film. Let's watch something else.",["not interested","not interesting","no interested"]],
      ["There isn't ___ milk in the fridge.",["any","some","many"]],
      ["My grandma is ___ person in my family.",["the funniest","the most funny","the more funny"]]]};
@@ -32609,6 +32613,10 @@ var CSS=".lq{position:fixed;inset:0;z-index:55;overflow:auto;background:#12152e;
  ".lq-cel{display:flex;padding:.6em 0;flex-direction:column;align-items:center;justify-content:center;gap:.45em;text-align:center}.lq-cel h2{margin:0;font:900 clamp(1.7em,6vw,2.4em)/1.1 var(--display,inherit);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.5)}.lq-cel p{margin:0}.lq-cel .big{font-size:2.6em;line-height:1}.lq-cel .sub{color:#c3c9e8}"+
  ".lq-st:has(.lq-intro){max-width:34em;width:100%;margin:0 auto;padding:1.1em 1.3em 1.2em}.lq-intro h2{font-size:2.2em}.lq-intro .sub{font-size:1.15em;color:#fff;font-weight:700}.lq-tpt{display:block;font-size:.85em;color:#c3c9e8}"+
  ".lq-tiles{list-style:none;margin:.5em 0 .3em;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em;width:100%}.lq-tiles li{display:flex;align-items:center;gap:.6em;text-align:left;background:#12152e;border:2px solid #3b3f8f;border-radius:.9em;padding:.6em .75em}.lq-tiles .ic{font-size:1.6em;line-height:1}.lq-tiles b{display:block;font:800 1em/1.2 var(--label,inherit);color:#ffd166}.lq-go{font-size:1.1em;margin-top:.3em}@media (max-width:480px){.lq-tiles{grid-template-columns:1fr}.lq-tiles li{padding:.45em .7em}}"+
+ ".lq-st.lq-win{animation:lqwin .6s ease}@keyframes lqwin{0%{box-shadow:0 0 0 rgba(60,207,159,0)}35%{box-shadow:0 0 46px rgba(60,207,159,.75);border-color:#3ccf9f}100%{box-shadow:0 0 26px rgba(76,201,240,.12)}}"+
+ ".lq-spark{position:absolute;z-index:5;pointer-events:none;font-size:1.1em;transform:translate(-50%,-50%);animation:lqspark .75s ease-out forwards}@keyframes lqspark{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2)}}"+
+ ".lq-plus{position:absolute;z-index:6;pointer-events:none;transform:translateX(-50%);font:900 1.4em var(--label,inherit);color:#3ccf9f;text-shadow:0 0 14px rgba(60,207,159,.7);animation:lqplus 1s ease-out forwards}@keyframes lqplus{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}25%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}"+
+ ".lq-lad li.pulse{animation:lqpulse .55s ease}@keyframes lqpulse{40%{transform:scale(1.12);box-shadow:0 0 26px rgba(255,209,102,.9)}}"+
  ".lq-cel .lvl{font:900 3.2em/1 var(--label,inherit);color:#ffd166;text-shadow:0 0 22px rgba(255,209,102,.55)}"+
  ".lq-rules{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.35em;text-align:left;width:min(100%,30em)}.lq-rules li{text-align:left;display:grid;grid-template-columns:1.8em 1fr;gap:.4em;align-items:start;background:rgba(255,255,255,.06);border-radius:.8em;padding:.4em .6em;font-size:.98em}.lq-rules li span:first-child{text-align:center}"+
  ".lq-spk .lq-mic{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}.lq-mbtn{min-height:2.8em;padding:.5em 1.2em;border-radius:999px;border:3px solid #12152e;border-bottom-width:6px;background:#ffd166;color:#12152e;font:800 1.05em var(--label,inherit);cursor:pointer}.lq-mbtn.on{background:#ff8fd6;animation:lqmic 1.2s ease-in-out infinite}"+
@@ -32643,7 +32651,7 @@ window.tioLevelQuest=function(done){css();
   function drawLad(){lad.innerHTML="";LQL.forEach(function(L,i){var f=G.fr[i],d=h("span",{class:"dots","aria-hidden":"true"});
       for(var j=0;j<3;j++)d.appendChild(h("i",{class:f.r[j]===true?"ok":f.r[j]===false?"no":""}));
       var cl=i===G.fl&&!G.end?"now":f.c>=2?"done":"";
-      lad.appendChild(h("li",{class:cl,"aria-current":cl==="now"?"step":null},h("b",null,(f.c>=2?"✓ ":"")+L),h("span",{class:"nm"},LQN[L]),d))})}
+      lad.appendChild(h("li",{class:cl,"aria-current":cl==="now"?"step":null},h("b",null,(f.c>=2?"✓ ":"")+(lqCam()?L:String(i+1))),h("span",{class:"nm"},LQN[L]),d))})}
   function confetti(){var C=["#ffd166","#3ccf9f","#4cc9f0","#ff8fd6","#9d93ff"];for(var i=0;i<22;i++){var s=h("i",{class:"lq-conf","aria-hidden":"true",style:"left:"+Math.round(Math.random()*96)+"%;animation-delay:"+(Math.random()*.5).toFixed(2)+"s;color:"+C[i%5]},i%3?"✦":"★");stage.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2300)}}
   function setKeys(f){if(keyh)window.removeEventListener("keydown",keyh);keyh=f;if(f)window.addEventListener("keydown",f)}
   function show(){stage.innerHTML="";stage.scrollTop=0;for(var i=0;i<arguments.length;i++)if(arguments[i])stage.appendChild(arguments[i])}
@@ -32663,7 +32671,7 @@ window.tioLevelQuest=function(done){css();
         tile("🗣️","Level up!","Fale sem perder coração")),
       go1));setKeys(function(e){if(e.key==="Enter"){e.preventDefault();start()}});setTimeout(function(){try{go1.focus()}catch(e){}},50)}
   function start(){setKeys(null);G.t0=Date.now();ask()}
-  function floorTag(){var L=LQL[G.fl];return h("div",{class:"lq-top"},h("span",{class:"lq-tag"},"Floor "+L+" · "+LQN[L]),h("span",{class:"lq-qn"},"Question "+(G.qi+1)+" of 3"))}
+  function floorTag(){var L=LQL[G.fl];return h("div",{class:"lq-top"},h("span",{class:"lq-tag"},LN(L)),h("span",{class:"lq-qn"},"Question "+(G.qi+1)+" of 3"))}
   function qEl(s){var p=h("p",{class:"lq-q"}),parts=String(s).split("___");parts.forEach(function(x,i){p.appendChild(document.createTextNode(x));if(i<parts.length-1)p.appendChild(h("span",{class:"gap"},"_____"))});return p}
   /* records an answer, updates hearts and ladder; then next() */
   function answer(it,r){if(busy)return;busy=true;stopT();setKeys(null);var f=G.fr[G.fl];f.n++;f.r.push(!!r.ok);if(r.ok)f.c++;
@@ -32674,7 +32682,14 @@ window.tioLevelQuest=function(done){css();
     if(G.hearts<=0){G.end="hearts";return over()}
     if(f.n-f.c>=2){G.end="floor";return over()}
     if(G.qi>=3){return cleared()}ask()}
-  function after(ok,fbEl){stage.appendChild(fbEl);if(ok){setTimeout(next,1000);return}
+  /* right answer: sparkles + "+1 ✓" + glow + soft chime */
+  var AC=null;function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;[880,1320,1760].forEach(function(fq,i){var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=fq;g.gain.setValueAtTime(0,t+i*.06);g.gain.linearRampToValueAtTime(.12,t+i*.06+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.06+.35);o.connect(g);g.connect(AC.destination);o.start(t+i*.06);o.stop(t+i*.06+.4)})}catch(e){}}
+  function fxOK(){var st=stage.closest(".lq-st")||stage;st.classList.remove("lq-win");void st.offsetWidth;st.classList.add("lq-win");
+    var sel=stage.querySelector(".lq-op.ok")||stage.querySelector(".lq-inp.ok")||stage,r=sel.getBoundingClientRect(),R=st.getBoundingClientRect(),cx=r.left-R.left+r.width/2,cy=r.top-R.top+r.height/2;
+    var C=["#ffd166","#3ccf9f","#4cc9f0","#ff8fd6"];for(var i=0;i<14;i++){var a=i/14*Math.PI*2,d=50+Math.random()*50,p=h("i",{class:"lq-spark","aria-hidden":"true",style:"left:"+cx+"px;top:"+cy+"px;color:"+C[i%4]+";--dx:"+Math.round(Math.cos(a)*d)+"px;--dy:"+Math.round(Math.sin(a)*d)+"px"},i%2?"✦":"★");st.appendChild(p);setTimeout(function(x){return function(){x.remove()}}(p),800)}
+    var pl=h("span",{class:"lq-plus","aria-hidden":"true",style:"left:"+cx+"px;top:"+(cy-10)+"px"},"✓ +1");st.appendChild(pl);setTimeout(function(){pl.remove()},1000);
+    var now=lad.querySelector("li.now");if(now){now.classList.remove("pulse");void now.offsetWidth;now.classList.add("pulse")}chime()}
+  function after(ok,fbEl){stage.appendChild(fbEl);if(ok){try{fxOK()}catch(e){}setTimeout(next,1000);return}
     var nb=h("button",{type:"button",class:"lq-btn",onclick:next},"Next →");stage.appendChild(h("div",{class:"lq-row end"},nb));
     setKeys(function(e){if(e.key==="Enter"){e.preventDefault();next()}});setTimeout(function(){try{nb.focus()}catch(e){}},30)}
   function ask(){if(!alive())return;var it=plan[G.fl][G.qi];window.tioLevelQuest.cur=it;busy=false;drawLad();
@@ -32721,12 +32736,12 @@ window.tioLevelQuest=function(done){css();
   /* floor cleared: party, then a "Level up!" speaking moment (A2, B1, B2) or the next floor */
   function cleared(){var L=LQL[G.fl];stopT();
     if(G.fl>=4){G.end="top";G.fl=5;drawLad();confetti();
-      show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🏆"),h("h2",null,"You reached the top!"),h("p",{class:"sub"},"C1 cleared. That's the highest floor."),h("button",{type:"button",class:"lq-btn",onclick:finish},"See my level →")));
+      show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🏆"),h("h2",null,"You reached the top!"),h("p",{class:"sub"},(lqCam()?"C1":"Floor 5")+" cleared. That's the highest floor."),h("button",{type:"button",class:"lq-btn",onclick:finish},"See my level →")));
       setKeys(function(e){if(e.key==="Enter"){e.preventDefault();finish()}});return}
     var N=LQL[G.fl+1],bonus=N==="B1"||N==="B2",sp=LQ_SPK[L],low=L==="A1"||L==="A2";
     confetti();var go1=h("button",{type:"button",class:"lq-btn",onclick:cont},sp?"Level up! →":"Climb to "+N+" →");
-    show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🎉"),h("h2",null,L+" cleared!"),h("p",{class:"sub"},"Next floor: "+N+" · "+LQN[N]+(bonus?" · +1 ❤️ bonus":"")),
-      low?h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Andar "+L+" concluído! Próximo andar: "+N+"."):null,
+    show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🎉"),h("h2",null,LS(L)+" cleared!"),h("p",{class:"sub"},"Next: "+LN(N)+(bonus?" · +1 ❤️ bonus":"")),
+      low?h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Andar "+(LQL.indexOf(L)+1)+" concluído! Próximo: andar "+(LQL.indexOf(N)+1)+"."):null,
       sp?h("p",null,"🗣️ First, a quick speaking moment. No hearts at risk."):null,go1));
     setKeys(function(e){if(e.key==="Enter"){e.preventDefault();cont()}});setTimeout(function(){try{go1.focus()}catch(e){}},50);
     function cont(){setKeys(null);if(sp)speak(sp,climb);else climb()}
@@ -32766,7 +32781,7 @@ window.tioLevelQuest=function(done){css();
   function over(){stopT();var top=-1;G.fr.forEach(function(f,i){if(f.c>=2)top=i});drawLad();
     var L=top<0?"A1":LQL[top];
     show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},G.end==="hearts"?"💔":"🧗"),h("h2",null,G.end==="hearts"?"Out of hearts!":"Great climb!"),
-      h("p",{class:"sub"},top<0?"This is a good place to start.":"You cleared floor "+L+"."),
+      h("p",{class:"sub"},top<0?"This is a good place to start.":"You cleared "+LN(L)+"."),
       G.fl<2?h("span",{class:"lq-pt",lang:"pt"},G.end==="hearts"?"🇧🇷 Acabaram os corações. Tudo bem: agora sabemos por onde começar.":"🇧🇷 Ótima subida! Agora sabemos por onde começar."):null,
       h("button",{type:"button",class:"lq-btn",onclick:finish},"See my level →")));
     setKeys(function(e){if(e.key==="Enter"){e.preventDefault();finish()}})}
