@@ -30971,7 +30971,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   ".b15-sw:not(:disabled):hover::after,.b15-sw:not(:disabled):focus-visible::after{content:'Swap';position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:#ffd166;color:#12152e;font:700 13px var(--label,inherit);white-space:nowrap;z-index:5}"+
   ".b15-meta{gap:4px;font-weight:600}.b15-meta .b9-coin{font-size:15px!important;color:#fff!important}.b15-swl{color:#a4adc7}";
   var st=document.createElement("style");st.id="layoutA";st.textContent=css;document.head.appendChild(st);
-  var ITEMS=[["home","🏠","Today"],["map","🗺️","Meseland"],["arcade","🕹️","Arcade"],["library","📚","Library"],["mistakes","📒","My mistakes"],["achievements","🏅","Medals"],["account","👤","My account"]];
+  var ITEMS=[["home","🏠","Today"],["map","🗺️","Meseland"],["lume","💬","Talk to Lume"],["arcade","🕹️","Arcade"],["library","📚","Library"],["mistakes","📒","My mistakes"],["achievements","🏅","Medals"],["account","👤","My account"]];
   function build(){
     var w=document.querySelector(".wrap");if(!w||document.getElementById("sidenav"))return;
     var n=document.createElement("nav");n.id="sidenav";n.setAttribute("aria-label","Main menu");
@@ -31748,5 +31748,124 @@ if(location.hash.replace("#","").split("/")[0]==="studio")setTimeout(function(){
 }catch(e){if(window.console)console.warn("Writing Studio:",e)}
 })();
 /* ===== /WRITING STUDIO ===== */
+</script>
+<script>
+/* ===== LUME (06/12): the Talk It Out AI tutor. Talk to Lume (#lume): role-play conversations by voice or text, 10 messages a day in the beta;
+   "Lume's feedback" in the Writing Studio (1 essay correction a day). Server: Supabase function speak-feedback (kind chat / essay). Powered by Claude. ===== */
+(function(){
+try{
+var IMG=(typeof TIO_BASE!=="undefined"?TIO_BASE:"/")+"img/lume-";
+window.LUME_IMG=function(k){return IMG+(k||"neutral")+".webp"};
+var css=""+
+".lu-head{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:22px;background:#1f2456;border:2px solid #4cc9f0;border-bottom-width:6px;margin:4px 0 16px}"+
+".lu-av{flex:0 0 88px;width:88px;height:88px;border-radius:50%;box-shadow:0 0 0 3px #ffd166,0 0 24px rgba(255,209,102,.45);transition:transform .2s}"+
+".lu-av.talk{transform:scale(1.04)}"+
+".lu-head h1{margin:0;font:800 40px/1 'Bricolage Grotesque',var(--display,sans-serif);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.35)}"+
+".lu-head h1 em{font-style:normal;color:#4cc9f0;text-shadow:0 0 16px rgba(76,201,240,.6)}"+
+".lu-head p{margin:6px 0 0;font:600 16px/1.35 var(--body,sans-serif);color:#dfe3ff}"+
+".lu-left{margin-left:auto;text-align:right;font:700 14px var(--label,sans-serif);color:#a4adc7}.lu-left b{display:block;font-size:22px;color:#fff}"+
+".lu-sc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}"+
+".lu-sc button{min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid #3a4180;background:#171b44;color:#fff;font:700 15px var(--label,sans-serif);cursor:pointer;text-align:left}"+
+".lu-sc button small{display:block;font:600 12px var(--label,sans-serif);color:#a4adc7}"+
+".lu-sc button[aria-pressed=true]{border-color:#ffd166;background:#262c6b}"+
+".lu-chat{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:#171b44;border:2px solid #3a4180;min-height:260px;max-height:52vh;overflow-y:auto}"+
+".lu-m{display:flex;gap:10px;align-items:flex-end;max-width:80%}"+
+".lu-m img{width:36px;height:36px;border-radius:50%;flex:0 0 36px}"+
+".lu-m .bb{padding:10px 14px;border-radius:16px;font:500 17px/1.45 var(--body,sans-serif)}"+
+".lu-m.ai .bb{background:#262c6b;color:#fff;border-bottom-left-radius:4px}"+
+".lu-m.me{align-self:flex-end;flex-direction:row-reverse}.lu-m.me .bb{background:#ffd166;color:#12152e;border-bottom-right-radius:4px;font-weight:600}"+
+".lu-fix{align-self:flex-end;max-width:80%;padding:8px 12px;border-radius:12px;border:1px dashed #3ccf9f;background:#12152e;font:500 15px/1.4 var(--body,sans-serif);color:#fff}"+
+".lu-fix .said{color:#ff9f9f;text-decoration:line-through}.lu-fix .better{color:#3ccf9f;font-weight:700}.lu-fix small{display:block;color:#c3c9e8;font-size:14px}"+
+".lu-typing{color:#a4adc7;font-style:italic}"+
+".lu-in{display:flex;gap:8px;margin-top:12px;align-items:stretch}"+
+".lu-in input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid #3a4180;background:#12152e;color:#fff;font:500 17px var(--body,sans-serif)}"+
+".lu-mic,.lu-send{flex:0 0 auto;min-width:52px;min-height:52px;border-radius:14px;border:3px solid #12152e;border-bottom-width:5px;font:800 17px var(--label,sans-serif);cursor:pointer}"+
+".lu-mic{background:#ff8fd6;color:#12152e}.lu-mic.on{animation:spkp 1.2s ease-in-out infinite}"+
+".lu-send{background:#ffd166;color:#12152e;padding:0 18px}"+
+".lu-note{margin:10px 0 0;font:500 14px var(--body,sans-serif);color:#a4adc7}"+
+".lu-tools{display:flex;gap:8px;align-items:center;margin-top:8px}.lu-tools button{min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid #3a4180;background:transparent;color:#fff;font:700 14px var(--label,sans-serif);cursor:pointer}"+
+/* essay feedback in the Writing Studio */
+".lu-ess{margin-top:16px;padding:16px 18px;border-radius:18px;background:#1f2456;border:2px solid #4cc9f0;border-bottom-width:5px;color:#fff}"+
+".lu-ess-h{display:flex;align-items:center;gap:12px}.lu-ess-h img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px #ffd166}"+
+".lu-ess-h b{font:800 20px var(--display,sans-serif);color:#ffd166}.lu-ess-h small{display:block;font:600 14px var(--label,sans-serif);color:#a4adc7}"+
+".lu-ess .go{margin-left:auto;min-height:48px;padding:8px 18px;border-radius:999px;border:3px solid #12152e;border-bottom-width:5px;background:#ffd166;color:#12152e;font:800 16px var(--label,sans-serif);cursor:pointer}"+
+".lu-sc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}"+
+".lu-sc4 div{padding:10px;border-radius:12px;background:#12152e;border:1px solid #3a4180;text-align:center;font:700 13px var(--label,sans-serif);color:#c3c9e8}.lu-sc4 b{display:block;font:800 26px var(--display,sans-serif);color:#3ccf9f}"+
+".lu-ess ul{margin:8px 0;padding:0;list-style:none;display:grid;gap:8px}.lu-ess li{padding:8px 12px;border-radius:12px;background:#12152e;border:1px solid #3a4180;font:500 16px/1.4 var(--body,sans-serif)}"+
+".lu-ess li.ok::before{content:'✓ ';color:#3ccf9f;font-weight:800}.lu-ess .said{color:#ff9f9f;text-decoration:line-through}.lu-ess .better{color:#3ccf9f;font-weight:700}.lu-ess small{display:block;color:#c3c9e8;font-size:14px}"+
+".lu-ess h4{margin:14px 0 4px;font:800 15px var(--label,sans-serif);color:#ffd166;text-transform:uppercase;letter-spacing:.06em}"+
+"body[data-page=lume] .repfab{bottom:92px!important}"+
+"@media(max-width:760px){.lu-head{flex-wrap:wrap;gap:12px;padding:12px 14px}.lu-av{width:56px;height:56px;flex-basis:56px}.lu-head>div:nth-child(2){flex:1;min-width:0}.lu-head h1{font-size:28px}.lu-head p{font-size:15px}.lu-left{flex-basis:100%;margin-left:0;text-align:left;display:flex;gap:6px;align-items:baseline}.lu-left b{display:inline;font-size:18px}.lu-m{max-width:92%}.lu-sc4{grid-template-columns:repeat(2,minmax(0,1fr))}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+var SC=[
+ {k:"week",t:"Your week",sub:"General · any level",lv:"",task:"A friendly chat about the student's week: what they did and what they are planning.",open:"Hi! I'm Lume. 😊 How was your week so far? Tell me one good thing that happened."},
+ {k:"colleague",t:"A new colleague",sub:"Work · B1",lv:"B1",task:"Small talk at the coffee machine on Monday morning. Lume is a friendly colleague from Marketing meeting the student, who is new at the company.",open:"Morning! I don't think we've met. I'm Lume, from Marketing. Are you new here?"},
+ {k:"interview",t:"Job interview",sub:"Work · B2",lv:"B2",task:"A job interview for a position the student chooses. Lume is the interviewer: polite, professional, asks one question at a time (experience, strengths, a challenge they solved, why this company).",open:"Good morning, and thanks for coming in. To start, could you tell me a little about yourself and the role you're applying for?"},
+ {k:"hotel",t:"Hotel check-in",sub:"Travel · A1",lv:"A1",task:"Checking in at a hotel. Lume is the receptionist. Use very simple English (A1), short sentences.",open:"Good evening! Welcome to the Harbour Hotel. Do you have a reservation?"},
+ {k:"meeting",t:"Disagree politely",sub:"Work · C1",lv:"C1",task:"A team meeting. Lume proposes moving the whole team to a four-day week; the student practises disagreeing tactfully and suggesting an alternative.",open:"So, that's my proposal: four longer days and Fridays off for everyone. What do you think?"}];
+var L={sc:SC[0],hist:[],left:null,voice:true,busy:false};
+function speak(t){if(!L.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
+  var vs=speechSynthesis.getVoices().filter(function(v){return /^en(-|_)(US|GB)/i.test(v.lang)}),f=vs.filter(function(v){return /female|samantha|jenny|aria|google us english|zira|libby|sonia/i.test(v.name)})[0]||vs[0];if(f)u.voice=f;
+  var av=document.querySelector(".lu-av");if(av){u.onstart=function(){av.src=LUME_IMG("talk");av.classList.add("talk")};u.onend=function(){av.src=LUME_IMG("neutral");av.classList.remove("talk")}}
+  speechSynthesis.speak(u)}catch(e){}}
+function add(who,text){var c=document.querySelector(".lu-chat");if(!c)return;var m=h("div",{class:"lu-m "+who},who==="ai"?h("img",{src:LUME_IMG("neutral"),alt:""}):null,h("div",{class:"bb"},text));c.appendChild(m);c.scrollTop=c.scrollHeight;return m}
+function addFix(f){var c=document.querySelector(".lu-chat");if(!c||!f)return;c.appendChild(h("div",{class:"lu-fix"},"💡 ",h("span",{class:"said"},f.said)," → ",h("span",{class:"better"},f.better),f.why?h("small",null,f.why):null));c.scrollTop=c.scrollHeight}
+function leftTxt(){var e=document.querySelector(".lu-left");if(e)e.innerHTML=L.left==null?"<b>∞</b>teacher mode":"<b>"+L.left+"</b>messages left today"}
+function send(txt){txt=(txt||"").trim();if(!txt||L.busy)return;var inp=document.querySelector(".lu-in input");if(inp)inp.value="";
+  add("me",txt);var hist=L.hist.slice(-10);L.hist.push({who:"me",text:txt});L.busy=true;var ty=add("ai","…");if(ty)ty.querySelector(".bb").classList.add("lu-typing");
+  var av=document.querySelector(".lu-av");if(av)av.src=LUME_IMG("listen");
+  if(typeof SB==="undefined"||!SB||!SB.functions){ty&&ty.remove();add("ai","Please log in to talk to me. 🙂");L.busy=false;return}
+  SB.functions.invoke("speak-feedback",{body:{kind:"chat",task:L.sc.task,level:L.sc.lv,history:hist,message:txt}}).then(function(r){L.busy=false;ty&&ty.remove();if(av)av.src=LUME_IMG("neutral");var d=r&&r.data;
+    if(!d||r.error){add("ai","Sorry, I couldn't answer right now. Please try again in a moment.");return}
+    if(d.limit){add("ai","That's all for today! 🌙 You used your 10 messages. Come back tomorrow and we'll keep talking.");L.left=0;leftTxt();return}
+    if(d.fix)addFix(d.fix);add("ai",d.reply);L.hist.push({who:"ai",text:d.reply});L.left=d.left==null?null:d.left;leftTxt();speak(d.reply)}).catch(function(){L.busy=false;ty&&ty.remove();add("ai","Sorry, I couldn't answer right now.")})}
+function start(sc){L.sc=sc;L.hist=[{who:"ai",text:sc.open}];var c=document.querySelector(".lu-chat");if(c)c.innerHTML="";add("ai",sc.open);speak(sc.open);
+  Array.prototype.forEach.call(document.querySelectorAll(".lu-sc button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===sc.k?"true":"false")})}
+window.lumePage=function(){var a=app();cur={k:"lume"};document.body.setAttribute("data-page","lume");
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,on=false;
+  var inp=h("input",{type:"text",placeholder:"Type or tap 🎙️ and speak…","aria-label":"Your message",onkeydown:function(e){if(e.key==="Enter"){e.preventDefault();send(inp.value)}}});
+  var mic=h("button",{type:"button",class:"lu-mic","aria-label":"Speak",onclick:function(){if(!SR){inp.focus();return}
+    if(on){try{rec.stop()}catch(e){}return}try{rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;var fin="";
+      rec.onresult=function(e){var t="",i;for(i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;inp.value=t;fin=t};
+      rec.onend=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️";if(fin.trim())send(fin)};rec.onerror=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️"};
+      try{speechSynthesis.cancel()}catch(e){}rec.start();on=true;mic.classList.add("on");mic.textContent="⏹"}catch(e){inp.focus()}}},"🎙️");
+  if(!SR)mic.hidden=true;
+  a.appendChild(h("section",{class:"lu-head"},h("img",{class:"lu-av",src:LUME_IMG("neutral"),alt:"Lume, the Talk It Out AI tutor"}),
+    h("div",null,h("h1",null,"Talk to ",h("em",null,"Lume")),h("p",null,"Your AI conversation partner. Practise real situations, out loud.")),h("div",{class:"lu-left"},h("b",null,"10"),"messages a day")));
+  var scb=h("div",{class:"lu-sc",role:"group","aria-label":"Choose a situation"});SC.forEach(function(sc){scb.appendChild(h("button",{type:"button","data-k":sc.k,"aria-pressed":"false",onclick:function(){start(sc)}},sc.t,h("small",null,sc.sub)))});
+  a.appendChild(scb);a.appendChild(h("div",{class:"lu-chat","aria-live":"polite"}));
+  a.appendChild(h("div",{class:"lu-in"},mic,inp,h("button",{type:"button",class:"lu-send",onclick:function(){send(inp.value)}},"Send")));
+  var vb=h("button",{type:"button","aria-pressed":"true",onclick:function(){L.voice=!L.voice;vb.textContent=L.voice?"🔊 Lume's voice: on":"🔇 Lume's voice: off";vb.setAttribute("aria-pressed",L.voice?"true":"false");if(!L.voice)try{speechSynthesis.cancel()}catch(e){}}},"🔊 Lume's voice: on");
+  a.appendChild(h("div",{class:"lu-tools"},vb));
+  a.appendChild(h("p",{class:"lu-note"},"🔒 Lume is the Talk It Out AI tutor, powered by Claude. Your voice is not recorded: only the words are sent. Lume can make mistakes."));
+  start(L.sc);window.scrollTo(0,0)};
+(function(){var o=route;route=function(){var k=location.hash.replace("#","").split("/")[0];if(k==="lume"&&typeof S==="object"&&S.name){try{bar()}catch(e){}lumePage();return}return o.apply(this,arguments)}})();
+
+/* Writing Studio · Lume's feedback on the whole essay (step "Revise") */
+function essayTxt(){var d=S.studio||{},t=d.txt||{},ks=["intro","b1","b2","b3","concl"];return ks.map(function(k){return (t[k]||"").trim()}).filter(Boolean).join("\n\n")}
+function essBox(){var box=h("section",{class:"lu-ess"}),out=h("div"),btn=h("button",{type:"button",class:"go",onclick:run},"✨ Get Lume's feedback");
+  box.appendChild(h("div",{class:"lu-ess-h"},h("img",{src:LUME_IMG("listen"),alt:""}),h("div",null,h("b",null,"Lume's feedback"),h("small",null,"Your essay marked like the exam · 1 a day")),btn));box.appendChild(out);
+  function run(){var e=essayTxt(),n=e.split(/\s+/).filter(Boolean).length;if(n<60){out.innerHTML="";out.appendChild(h("p",null,"Write at least 60 words first. 🙂"));return}
+    var q=document.querySelector("#app .ws-sh-t");btn.disabled=true;btn.textContent="Lume is reading…";out.innerHTML="";
+    SB.functions.invoke("speak-feedback",{body:{kind:"essay",essay:e,task:q?q.textContent:"",level:((S.studio||{}).lv||"C1").toLowerCase()}}).then(function(r){btn.disabled=false;btn.textContent="✨ Get Lume's feedback";var d=r&&r.data;
+      if(!d||r.error){out.appendChild(h("p",null,"Sorry, Lume couldn't read your essay right now. Try again in a moment."));return}
+      if(d.limit){out.appendChild(h("p",null,"🌙 You've used today's correction. Come back tomorrow, or keep improving with the checklist above."));return}
+      if(d.tooShort){out.appendChild(h("p",null,"Write at least 60 words first."));return}
+      var s=d.scores||{},g=h("div",{class:"lu-sc4"});[["content","Content"],["communicative","Communicative"],["organisation","Organisation"],["language","Language"]].forEach(function(x){g.appendChild(h("div",null,h("b",null,(s[x[0]]!=null?s[x[0]]:"–")+"/5"),x[1]))});out.appendChild(g);
+      if((d.strengths||[]).length){out.appendChild(h("h4",null,"What works"));var u=h("ul");d.strengths.forEach(function(x){u.appendChild(h("li",{class:"ok"},x))});out.appendChild(u)}
+      if((d.fix||[]).length){out.appendChild(h("h4",null,"Fix these"));var u2=h("ul");d.fix.forEach(function(f){u2.appendChild(h("li",null,h("span",{class:"said"},f.said)," → ",h("span",{class:"better"},f.better),f.why?h("small",null,f.why):null))});out.appendChild(u2)}
+      if((d.upgrade||[]).length){out.appendChild(h("h4",null,"Upgrade your words (find them yourself!)"));var u3=h("ul");d.upgrade.forEach(function(x){u3.appendChild(h("li",null,h("b",null,"“"+x.word+"” → "),x.hint))});out.appendChild(u3)}
+      if(d.next)out.appendChild(h("p",null,"👉 "+d.next));
+      try{S.studio=S.studio||{};S.studio.lumeFb={d:Date.now(),fb:d};save()}catch(e){}}).catch(function(){btn.disabled=false;btn.textContent="✨ Get Lume's feedback";out.appendChild(h("p",null,"Sorry, try again in a moment."))})}
+  return box}
+var mo=new MutationObserver(function(){var c=document.querySelector("#app .ws-crit");if(c&&!document.querySelector("#app .lu-ess")){var p=c.parentNode;p.insertBefore(essBox(),c.nextSibling)}});
+function go(){var a=document.getElementById("app");if(a)mo.observe(a,{childList:true,subtree:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+
+/* the speaking card (placement test) is signed by Lume */
+(function(){if(typeof tioSpeakCard!=="function")return;var o=tioSpeakCard;tioSpeakCard=function(sp){var c=o(sp);try{var h3=c&&c.querySelector("h3");if(h3){h3.insertBefore(h("img",{src:LUME_IMG("talk"),alt:"",style:"width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-right:8px;box-shadow:0 0 0 2px #ffd166"}),h3.firstChild);h3.childNodes[1].textContent="Lume's feedback on your speaking"}}catch(e){}return c}})();
+}catch(e){if(window.console)console.warn("Lume:",e)}
+})();
 </script>
 </body></html>
