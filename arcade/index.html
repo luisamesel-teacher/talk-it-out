@@ -33067,6 +33067,7 @@ var css=P+"{background:#12152e!important}"+
  ".ob4doors{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (max-width:420px){.ob4doors{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"+
  ".ob4d{min-height:96px;align-content:center}"+
  "@media (min-width:900px){.lq{top:71px!important}}"+
+ "body:has(.lq) #bar button,body:has(.lq) #bar a,body:has(.lq) .repfab{visibility:hidden!important;pointer-events:none!important}body:has(.lq) #bar .brand{visibility:visible!important}"+
  q(".obpth")+","+q(".acctor")+","+q(".lead")+","+q(".card.authB .obpth")+","+q(".card.authB .acctor")+","+q(".card.authB .hint")+","+q(".card.authB p")+"{color:#c9d1ff!important}"+q(".authlogo b")+"{color:#fff!important}"+
  q(".card.authB .inp")+","+q(".card .inp")+"{background:#12152e!important;color:#fff!important;border:2px solid #3b3f8f!important}"+
  ".authbot.lumebot{background:none!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important}"+
@@ -33084,5 +33085,41 @@ if(typeof acctPage==="function"&&typeof LUME_IMG==="function"){var ap=acctPage;a
 try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&n.classList&&n.classList.contains("lq")&&window.innerWidth>=900){var bar=document.getElementById("bar");if(bar){var r=bar.getBoundingClientRect();n.style.top=Math.max(0,Math.round(r.bottom))+"px"}}})})}).observe(document.body,{childList:true,subtree:true});
   window.addEventListener("hashchange",function(){if(!/quest/.test(location.hash))document.querySelectorAll("body > .lq, .lq").forEach(function(x){if(window.innerWidth>=900)x.remove()})})}catch(e){}
 }catch(e){if(window.console)console.warn("Entrada escura:",e)}})();
+</script>
+<script>
+/* ===== YOUR SKILLS (06/12, Luisa): cartão visível no resultado do teste — uma linha por habilidade, 5 quadradinhos (um por andar/nível), palavras sempre positivas; ⭐ no que o aluno quer melhorar ===== */
+(function(){try{
+if(window.NINTH||window.ONLY_GAMES||typeof obResult!=="function")return;
+var L5=["A1","A2","B1","B2","C1"];
+var st=document.createElement("style");st.textContent=
+ ".ysk{width:100%;text-align:left;background:#12152e;border:2px solid #3b3f8f;border-radius:16px;padding:12px 14px;display:grid;gap:8px}"+
+ ".ysk h3{margin:0;font:800 18px/1.2 'Bricolage Grotesque',var(--display,inherit);color:#ffd166}"+
+ ".ysk-r{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);align-items:center;gap:10px;min-height:32px}"+
+ ".ysk-n{font-weight:700;font-size:16px;color:#eef1ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+ ".ysk-b{display:flex;gap:4px}.ysk-b i{width:16px;height:16px;border-radius:4px;background:#2b3270}.ysk-b i.on{background:#4fd8ff;box-shadow:0 0 8px #4fd8ff66}"+
+ ".ysk-w{font-size:14px;font-weight:700;color:#c9d1ff}.ysk-w.st{color:#6fe3a5}.ysk-w.nx{color:#ffd166}"+
+ ".ysk-note{margin:2px 0 0;font-size:14px;color:#c9d1ff}.ysk-note b{color:#ffd166}"+
+ "@media (max-width:420px){.ysk-r{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.ysk-w{grid-column:1/-1}}";
+document.head.appendChild(st);
+function idx(l){return L5.indexOf(String(l||"").replace(/[+-].*$/,"").toUpperCase())}
+var or=obResult;obResult=function(){var r=or.apply(this,arguments);try{
+  var R=document.querySelector("#app .obres");if(!R||R.querySelector(".ysk"))return r;
+  var O=S.ob||{},P=O.pil||{},base=idx(O.start);if(base<0)base=0;
+  var W=P.w||{},sp=P.sp||{},imp=(O.improve||(S.obTmp&&S.obTmp.improve)||[]);
+  var rows=[["read","📖","Reading",P.rd&&P.rd.lv],["listen","🎧","Listening",P.ls&&P.ls.lv],["gram","🧩","Grammar",P.gram||(P.gr&&P.gr.lv)],["write","✍️","Writing",W.n?W.lv:null],["speak","🗣️","Speaking",sp.cefr||(P.quest&&P.quest.speak)||null]];
+  var have=rows.filter(function(x){return idx(x[3])>=0});if(have.length<2)return r;
+  var low=null;have.forEach(function(x){if(!low||idx(x[3])<idx(low[3]))low=x});
+  var box=h("div",{class:"ysk"},h("h3",null,"Your skills"));
+  have.forEach(function(x){var k=idx(x[3]),b=h("span",{class:"ysk-b","aria-hidden":"true"});for(var i=0;i<5;i++)b.appendChild(h("i",{class:i<=k?"on":""}));
+    var w=k>base?["Strong","st"]:(x===low&&k<base)?["Next step","nx"]:k<base?["Getting there",""]:["On track",""];
+    var star=imp.indexOf(x[0])>=0;
+    box.appendChild(h("div",{class:"ysk-r"},h("span",{class:"ysk-n"},x[1]+" "+x[2]+(star?" ⭐":"")),b,h("span",{class:"ysk-w "+w[1]},w[0])))});
+  var stars=have.filter(function(x){return imp.indexOf(x[0])>=0});
+  if(stars.length)box.appendChild(h("p",{class:"ysk-note"},"⭐ Your path has extra "+stars.map(function(x){return x[2].toLowerCase()}).join(" and ")+" practice."));
+  var g=idx(P.gram||(P.gr&&P.gr.lv)),s=idx(sp.cefr);
+  if(s>=0&&g>=0&&g-s>=2)box.appendChild(h("p",{class:"ysk-note"},h("b",null,"You know it — speaking it is the next step.")));
+  var anchor=R.querySelector(".b9-lts")||R.querySelector("details");if(anchor)R.insertBefore(box,anchor);else R.appendChild(box);
+}catch(e){if(window.console)console.warn("Your skills:",e)}return r};
+}catch(e){if(window.console)console.warn("Your skills:",e)}})();
 </script>
 </body></html>
