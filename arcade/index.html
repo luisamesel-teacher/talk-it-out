@@ -30793,23 +30793,27 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   " body:not(.tio-focus) #sidenav{display:flex;flex-direction:column;gap:4px;grid-column:1;grid-row:2 / span 3;position:sticky;top:96px;padding-top:8px}"+
   " #sidenav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border-radius:12px;color:var(--text,#fff);text-decoration:none;font:600 16px var(--label,inherit);border:2px solid transparent}"+
   " body:not(.tio-focus) #app .lvl::before{display:none}"+
+  " #app .arcmods{align-items:stretch}"+
+  " html body .repfab{top:auto!important;bottom:16px!important;right:16px!important;left:auto!important;transform:none!important;width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:50%!important;font-size:0!important;line-height:40px;text-align:center}"+
+  " html body .repfab::before{content:'🐞';font-size:20px}"+
   " body:not(.tio-focus) #app .arcgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}"+
   " #sidenav a span{width:24px;text-align:center;font-size:19px}"+
   " #sidenav a:hover{background:#1f2456}"+
   " #sidenav a:focus-visible{outline:3px solid #ffd166;outline-offset:2px}"+
   " #sidenav a[aria-current=page]{background:#1f2456;border-color:#ffd166;color:#ffd166}"+
-  " #sidenav .sntag{margin-top:20px;padding:16px;border-radius:16px;background:#1f2456;border:2px solid #3a4180}"+
-  " #sidenav .sntag b{display:block;font:800 20px/1.2 var(--display,inherit);color:#ffd166}"+
-  " #sidenav .sntag small{display:block;margin-top:6px;font:500 14px/1.35 var(--body,inherit);color:var(--text,#fff)}"+
+  " #sidenav .sntag{margin:0 0 18px;padding:4px 4px 16px 14px;border-bottom:2px solid #3a4180}"+
+  " #sidenav .sntag b{display:block;font:800 22px/1.15 'Bricolage Grotesque',var(--display,sans-serif);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.35)}"+
+  " #sidenav .sntag b em{font-style:normal;color:#4cc9f0;text-shadow:0 0 16px rgba(76,201,240,.6)}"+
   /* Today page: 2 columns */
   " body:not(.tio-focus) #app>.b14-home{max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:24px;align-items:start}"+
   " body:not(.tio-focus) #app>.b14-home>*{grid-column:1;margin-top:0}"+
   " body:not(.tio-focus) #app>.b14-home>.mh-head{grid-column:1 / -1}"+
-  " body:not(.tio-focus) #app>.b14-home>.h4play,body:not(.tio-focus) #app>.b14-home>.mh3-more{grid-column:2}"+
-  " body:not(.tio-focus) #app>.b14-home>.h4play{grid-row:2}"+
-  " body:not(.tio-focus) #app>.b14-home>.mh3-more{grid-row:4}"+
+  " body:not(.tio-focus) #app>.b14-home>.hcol2{grid-column:2;grid-row:2 / span 3}"+
+  " #app .hcol2{display:flex;flex-direction:column;gap:16px;align-items:stretch}"+
+  " #app .hcol2>*{margin:0!important}"+
+  " #app .hcol2>.mh3-more{align-self:flex-start}"+
   " body:not(.tio-focus) #app>.b14-home>*+*{margin-bottom:16px}"+
-  " body:not(.tio-focus) #app>.b14-home>.wkcard{grid-column:2;grid-row:3}"+
+
   "}"+
   /* big monitors (34\"): everything a bit larger so the page fills the screen */
   "@media (min-width:2200px){html body:not(.tio-focus) .wrap{zoom:1.3}}"+
@@ -30831,7 +30835,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     var w=document.querySelector(".wrap");if(!w||document.getElementById("sidenav"))return;
     var n=document.createElement("nav");n.id="sidenav";n.setAttribute("aria-label","Main menu");
     ITEMS.forEach(function(it){var a=document.createElement("a");a.href="#"+it[0];a.dataset.k=it[0];a.innerHTML="<span aria-hidden=\"true\">"+it[1]+"</span>"+it[2];n.appendChild(a)});
-    var t=document.createElement("div");t.className="sntag";t.innerHTML="<b>Real situations.<br>Real English.</b><small>Short lessons, games and speaking practice.</small>";n.appendChild(t);
+    var t=document.createElement("div");t.className="sntag";t.innerHTML="<b>Real situations.<br><em>Real English.</em></b>";n.insertBefore(t,n.firstChild);
     var app=document.getElementById("app");w.insertBefore(n,app);
   }
   /* Weekly goal card (06/12 rules): any N days in the week count; today is marked when the student opens the site */
@@ -30846,7 +30850,8 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     var c2=document.createElement("section");c2.className="wkcard";
     c2.innerHTML="<h3>🗓️ This week</h3><p>"+(won?"Goal reached! 🎉":n+" of "+g+" days")+"</p>";c2.appendChild(row);
     var sm=document.createElement("small");sm.textContent="Your goal: "+g+" days a week, any days you like.";c2.appendChild(sm);return c2}
-  function wkPlace(){try{var hm=document.querySelector("#app>.b14-home");if(!hm||hm.querySelector(".wkcard"))return;var c=wkCard(),pl=hm.querySelector(".h4play");if(pl&&pl.nextSibling)hm.insertBefore(c,pl.nextSibling);else hm.appendChild(c)}catch(e){}}
+  function wkPlace(){try{var hm=document.querySelector("#app>.b14-home");if(!hm||hm.querySelector(".hcol2"))return;var col=document.createElement("div");col.className="hcol2";var pl=hm.querySelector(".h4play"),mo=hm.querySelector(".mh3-more");
+    if(pl)hm.insertBefore(col,pl);else hm.appendChild(col);if(pl)col.appendChild(pl);col.appendChild(wkCard());if(mo)col.appendChild(mo)}catch(e){}}
   function focusNow(){var pg=document.body.getAttribute("data-page")||"",app=document.getElementById("app");
     if(pg==="game"||pg==="ob"||pg==="welcome"||pg==="intro"||pg==="loading")return true;
     return !!(app&&app.querySelector(".lsn-card,.b19-wui,.d1tour"))}
