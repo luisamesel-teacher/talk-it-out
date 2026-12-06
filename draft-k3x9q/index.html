@@ -31378,11 +31378,12 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
 
   var TASK="Tell me about your favourite place to eat. Where is it? What do you usually order? Why do you like it?";
   function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
-  function ask(text,mode,level){
+  /* 06/12: optional 4th argument = the task the student answered (Level Quest prompts); default = the test's task */
+  function ask(text,mode,level,task){
     return new Promise(function(res){
       if(typeof SB==="undefined"||!SB||!SB.functions){res(null);return}
       var done=false,t=setTimeout(function(){if(!done){done=true;res(null)}},20000);
-      SB.functions.invoke("speak-feedback",{body:{transcript:text,task:TASK,mode:mode||"placement",level:level||""}}).then(function(r){if(done)return;done=true;clearTimeout(t);res(r&&r.data&&!r.error?r.data:null)}).catch(function(){if(!done){done=true;clearTimeout(t);res(null)}})})}
+      SB.functions.invoke("speak-feedback",{body:{transcript:text,task:task||TASK,mode:mode||"placement",level:level||""}}).then(function(r){if(done)return;done=true;clearTimeout(t);res(r&&r.data&&!r.error?r.data:null)}).catch(function(){if(!done){done=true;clearTimeout(t);res(null)}})})}
   window.tioSpeakAsk=ask;
 
   window.tioSpeak=function(n,tot,cb){
@@ -32499,6 +32500,315 @@ if(typeof LESSON_GAME!=="undefined"){LESSON_GAME.firstjob=["race","tennis"];LESS
 }catch(e){if(window.console)console.error("Trilha Work:",e)}})();
 </script>
 <script>
+/* ===== LEVEL QUEST (06/12) =====
+   The placement test as a game (design: claude/primeira-visita.md, "Level Quest"). A ladder in the look of the Arcade's "The Price":
+   five floors A1 → A2 → B1 → B2 → C1, three questions on each floor, 3 ❤️ (+1 on reaching B1, +1 on reaching B2).
+   A1–A2: quick multiple choice (English + 🇧🇷 instruction). B1+: one multiple choice, one written word (first letter given), one short audio
+   (speechSynthesis, en-GB / en-US; the text is shown only after answering). B2/C1 audio checks nuance (annoyance, regret, hints…).
+   Timer: 25 s (written word 30 s, audio 30 s from the end of the audio); time out = wrong. A wrong answer costs a heart.
+   LEVEL RULE: a floor is passed with 2 of 3 right. Two misses on one floor, or no hearts left, end the climb.
+   Level = the highest floor passed (none → A1). "Level up!" speaking moments (A2→B1 15 s, B1→B2 20 s, B2→C1 25 s; no timer, no heart lost;
+   "Can't talk now?" → write instead): Lume's CEFR is only a hint. It never raises the level; it lowers it by one only when it is 2+ levels below.
+   window.tioLevelQuest(cb): at the end calls cb({start, level, pil}) (pil = the obTest shape: v=2, items, gr, ls, w, sp…); "✕" → cb(null). Without cb (#quest) it calls obFinish(start, pil),
+   so obResult shows the level and "Things you'll learn soon". Route #quest starts it (testing / promo video). */
+(function(){try{
+var LQL=["A1","A2","B1","B2","C1"],LQN={A1:"Starter",A2:"Elementary",B1:"Intermediate",B2:"Upper-intermediate",C1:"Advanced"};
+/* new multiple-choice items (A1–A2): the right option first; shuffled on screen */
+var LQ_MC={
+ A1:[["I ___ 25 years old.",["am","have","has"]],
+     ["“Thank you so much!” “___”",["You're welcome.","Of nothing.","For nothing."]],
+     ["She ___ two brothers and a sister.",["has","have","is"]],
+     ["My brother ___ like football.",["doesn't","don't","isn't"]]],
+ A2:[["I ___ to London two years ago.",["went","have gone","go"]],
+     ["I'm ___ in this film. Let's watch something else.",["not interested","not interesting","no interested"]],
+     ["There isn't ___ milk in the fridge.",["any","some","many"]],
+     ["My grandma is ___ person in my family.",["the funniest","the most funny","the more funny"]]]};
+/* one written word: [sentence, answer, other accepted spellings]; the first letter is shown */
+var LQ_GAP={
+ B1:[["This is the best pizza I have ___ eaten.","ever"],["If you ___ hurry, you'll miss the bus.","don't",["dont"]],
+     ["How long does it ___ to get to the airport?","take"],["I'm not very good ___ maths.","at"]],
+ B2:[["I wish I ___ more time to travel.","had"],["If I had known, I would ___ called you.","have"],
+     ["Despite ___ tired, she finished the race.","being"],["The meeting was put ___ until next week.","off"]],
+ C1:[["Not ___ did he forget my birthday, but he also forgot our anniversary.","only"],["Had I ___ about the strike, I would have taken the train.","known"],
+     ["It's high time we ___ a decision.","made"],["By no ___ should you leave the door unlocked.","means"]]};
+/* short audio: t = what is heard (shown only after answering), v = accent, q = question, o = options (right first) */
+var LQ_LIS={
+ B1:[{v:"GB",t:"Hi, it's Paula. The restaurant is full tonight, so I've booked a table for tomorrow at eight instead. Can you bring the cake?",q:"When is the dinner now?",o:["Tomorrow at eight","Tonight at eight","Tomorrow at seven"]},
+     {v:"US",t:"Attention, passengers. The train to Boston will leave from platform four. We're sorry for the delay of about fifteen minutes.",q:"How late is the train?",o:["About fifteen minutes","About fifty minutes","About four minutes"]},
+     {v:"GB",t:"Hello, this is a message for Mr Silva. Your glasses are ready. We close early on Saturday, at one o'clock, but we're open again on Monday.",q:"When can Mr Silva collect his glasses?",o:["Saturday before one, or Monday","Saturday afternoon, or Sunday","Only next week, from Monday"]},
+     {v:"US",t:"Hey, it's Mike. I'm going to be a little late. There's a lot of traffic on the bridge, so start without me. I'll be there in about half an hour.",q:"What does Mike want his friends to do?",o:["Start eating without him","Wait for him to arrive","Meet him on the bridge"]}],
+ B2:[{v:"GB",t:"Oh, brilliant. The printer's jammed again. That's the third time this morning, and of course nobody's bothered to call the technician.",q:"How does the speaker feel?",o:["Annoyed","Delighted","Relieved"]},
+     {v:"US",t:"I really should have taken that job in Lisbon. I said no because I was scared, and now I think about it every single day.",q:"How does the speaker feel about the job?",o:["She regrets saying no","She's glad she said no","She's proud of her choice"]},
+     {v:"GB",t:"Well, I suppose we could go to the beach on Sunday, if you really want to. It's just that the forecast isn't great, and I'd sort of hoped for a quiet day at home.",q:"What does the speaker really want?",o:["To stay at home on Sunday","To go to the beach on Sunday","To check the forecast again"]},
+     {v:"US",t:"You're telling me Jake actually finished the report on time? Wow. I'll believe it when I see it.",q:"What does the speaker think?",o:["He doubts it's true","He's sure it's true","He helped with the report"]}],
+ C1:[{v:"GB",t:"I'm not saying the new manager is bad at her job. It's just that things ran a lot more smoothly before she arrived.",q:"What is the speaker suggesting?",o:["The new manager is causing problems","The new manager is doing very well","Things were difficult before she came"]},
+     {v:"US",t:"The hotel was fine, I guess. The room was clean enough, and the view was, well, a view of the car park. Still, for that price, I wasn't expecting miracles.",q:"How does the speaker feel about the hotel?",o:["Not impressed, but not angry","Delighted with the lovely view","Furious about the high price"]},
+     {v:"GB",t:"Of course, you're welcome to bring the whole family. I'll just have to find another twelve chairs from somewhere, won't I?",q:"What is the speaker hinting at?",o:["Too many people are coming","She has lots of spare chairs","She wants more guests to come"]},
+     {v:"US",t:"Honestly, I'd have been happy to help if anyone had asked me. But apparently, my opinion doesn't count for much around here.",q:"How does the speaker feel?",o:["Hurt at being left out","Glad not to be involved","Proud of the team's work"]}]};
+/* "Things you'll learn soon": topics of the new items (the reused bank items use B9_TM). n = 0 → only the module is shown */
+var LQ_TM={"I ___ 25 years old.":["Verb to be: I am 25","a1-1",0],"She ___ two brothers and a sister.":["he / she + has","a1-2",0],"My brother ___ like football.":["Negatives: doesn't / don't","a1-2",0],
+ "I ___ to London two years ago.":["Past simple + ago","a2-1",0],"There isn't ___ milk in the fridge.":["some / any","a1-4",0],"My grandma is ___ person in my family.":["Superlatives: the funniest","a2-4",0],
+ "This is the best pizza I have ___ eaten.":["Present perfect + ever","a2-5",0],"If you ___ hurry, you'll miss the bus.":["First conditional","b1-2",0],
+ "I wish I ___ more time to travel.":["I wish + past simple","c1-1",0],"If I had known, I would ___ called you.":["Third conditional","b2-2",0],"The meeting was put ___ until next week.":["Phrasal verbs: put off","b1-6",0],
+ "Not ___ did he forget my birthday, but he also forgot our anniversary.":["Inversion: Not only did…","c1-2",0],"Had I ___ about the strike, I would have taken the train.":["Inversion: Had I known…","c1-2",0],
+ "By no ___ should you leave the door unlocked.":["Inversion: By no means…","c1-2",0]};
+/* "Level up!" speaking moments: after clearing the floor `af` */
+var LQ_SPK={A2:{lv:"A2",sec:15,q:"What did you do yesterday?",tip:"Speak for about 15 seconds. Simple English is fine!",pt:"🇧🇷 O que você fez ontem? Fale uns 15 segundos. Inglês simples já basta!"},
+ B1:{lv:"B1",sec:20,q:"Tell me about a day out you'll never forget. Where did you go, and what happened?",tip:"Speak for about 20 seconds."},
+ B2:{lv:"B2",sec:25,q:"Some people say we spend too much time on our phones. Do you agree? Why, or why not?",tip:"Speak for about 25 seconds. Give a reason or an example."}};
+var LQ_T={mc:25,gap:30,lis:30};
+function lqQ(id){var p=String(id).split("-");if(p[0]!=="lq")return null;var k=p[1],lv=p[2],i=(+p[3])-1;
+  if(k==="mc"){var m=(LQ_MC[lv]||[])[i];return m||null}
+  if(k==="gap"){var g=(LQ_GAP[lv]||[])[i];return g?[g[0],[g[1]]]:null}
+  if(k==="lis"){var l=(LQ_LIS[lv]||[])[i];return l?[l.q,l.o]:null}return null}
+window.lqQ=lqQ;
+/* the admin detail (obAdminDetail) and the mistakes list find the quest items too */
+if(typeof obQ==="function"){var oq=obQ;obQ=function(id){return /^lq-/.test(String(id))?lqQ(id):oq.apply(this,arguments)}}
+function pick1(a){return a[Math.floor(Math.random()*a.length)]}
+function lqPlan(){return LQL.map(function(L){var bank=(typeof OBBANK!=="undefined"&&OBBANK.gram&&OBBANK.gram[L])||[],
+    mcs=bank.map(function(q,i){return {k:"gram",id:"gram-"+L+"-"+(i+1),q:q[0],o:q[1]}});
+  if(L==="A1"||L==="A2"){(LQ_MC[L]||[]).forEach(function(q,i){mcs.push({k:"gram",id:"lq-mc-"+L+"-"+(i+1),q:q[0],o:q[1]})});return shuffle(mcs).slice(0,3)}
+  var gi=Math.floor(Math.random()*LQ_GAP[L].length),g=LQ_GAP[L][gi],li=Math.floor(Math.random()*LQ_LIS[L].length),l=LQ_LIS[L][li];
+  return [pick1(mcs),{k:"gap",id:"lq-gap-"+L+"-"+(gi+1),q:g[0],ans:[g[1]].concat(g[2]||[])},{k:"lis",id:"lq-lis-"+L+"-"+(li+1),q:l.q,o:l.o,t:l.t,v:l.v}]})}
+/* voice: en-GB or en-US, the best voice of that accent (voices() is sorted best first) */
+function lqSay(text,acc,end){var fired=false,fb=setTimeout(fin,Math.max(2500,text.split(/\s+/).length*420+1200));
+  function fin(){if(fired)return;fired=true;clearTimeout(fb);if(end)end()}
+  if(!canSpeak()){fin();return false}
+  try{speechSynthesis.cancel();var vs=voices(),want=acc==="US"?/en[-_]US/i:/en[-_]GB/i,v=vs.filter(function(x){return want.test(x.lang)})[0]||vs[0],u=new SpeechSynthesisUtterance(text);
+    u.lang=v?v.lang:(acc==="US"?"en-US":"en-GB");if(v)u.voice=v;u.rate=.92*((typeof S==="object"&&S&&S.rate)||1);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return true}catch(e){fin();return false}}
+function norm(s){return String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z']/g,"")}
+function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
+function lvI(x){return LQL.indexOf(x)}
+var CSS=".lq{position:fixed;inset:0;z-index:55;overflow:auto;background:#12152e;background-image:radial-gradient(circle at 18% 0,#2a2f6b 0,transparent 55%),radial-gradient(circle at 92% 100%,#2a1f56 0,transparent 50%);color:#fff;font:500 clamp(16px,calc(5px + 1.6vmin),30px)/1.4 var(--body,'Source Sans 3',system-ui,sans-serif);text-align:left;-webkit-user-select:none;user-select:none}"+
+ ".lq *{box-sizing:border-box}.lq-in{max-width:min(64em,100%);min-height:100%;margin:0 auto;padding:.7em .9em 1em;display:flex;flex-direction:column;justify-content:center;gap:.6em}"+
+ ".lq-hud{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}.lq-brand{font:900 .8em/1 var(--label,Inter,system-ui,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#ffd166;text-shadow:0 0 12px rgba(255,209,102,.45);margin-right:auto}"+
+ ".lq-hearts{position:relative;display:flex;gap:.15em;padding:.25em .6em;border-radius:999px;background:#1f2456;border:2px solid #3b3f8f;font-size:1.05em;line-height:1.2}.lq-hearts.hit{animation:lqshake .45s ease;border-color:#ff7a85}.lq-hearts.gain{animation:lqpop .5s ease;border-color:#3ccf9f}"+
+ ".lq-fly{position:absolute;left:50%;top:-.2em;transform:translateX(-50%);font:800 .85em var(--label,inherit);white-space:nowrap;pointer-events:none;animation:lqfly 1.3s ease-out forwards}.lq-fly.p{color:#3ccf9f}.lq-fly.m{color:#ff7a85}"+
+ ".lq-x{min-width:2.2em;min-height:2.2em;border-radius:999px;border:2px solid #3b3f8f;background:transparent;color:#c3c9e8;font:800 .9em var(--label,inherit);cursor:pointer}"+
+ ".lq-main{display:flex;flex-direction:column;gap:.6em}"+
+ ".lq-lad{order:-1;list-style:none;margin:0;padding:.35em;display:grid;grid-template-columns:repeat(5,1fr);gap:.3em;background:#1f2456;border:2px solid #3b3f8f;border-radius:1em}"+
+ ".lq-lad li{display:grid;justify-items:center;gap:.15em;padding:.3em .2em;border-radius:.65em;color:#a4adc7;font:800 .95em/1.1 var(--label,inherit)}.lq-lad li .nm{display:none}"+
+ ".lq-lad .dots{display:flex;gap:.2em}.lq-lad .dots i{width:.5em;height:.5em;border-radius:50%;background:rgba(255,255,255,.18)}.lq-lad .dots i.ok{background:#3ccf9f}.lq-lad .dots i.no{background:#ff7a85}"+
+ ".lq-lad li.done{color:#3ccf9f}.lq-lad li.now{background:#ffd166;color:#12152e;box-shadow:0 0 14px rgba(255,209,102,.55)}.lq-lad li.now .dots i{background:rgba(18,21,46,.25)}.lq-lad li.now .dots i.ok{background:#127a5a}.lq-lad li.now .dots i.no{background:#b3263a}"+
+ ".lq-st{flex:0 0 auto;display:flex;flex-direction:column;gap:.55em;background:#1f2456;border:2px solid #4cc9f0;border-bottom-width:6px;border-radius:1.2em;padding:.9em 1em;position:relative;overflow:hidden;box-shadow:0 0 26px rgba(76,201,240,.12)}"+
+ ".lq-top{display:flex;justify-content:space-between;align-items:center;gap:.5em;flex-wrap:wrap}.lq-tag{font:800 .72em/1.2 var(--label,inherit);letter-spacing:.06em;text-transform:uppercase;color:#12152e;background:#9d93ff;border-radius:999px;padding:.3em .7em}"+
+ ".lq-qn{font:800 .8em var(--label,inherit);color:#ffd166}"+
+ ".lq-time{height:.45em;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.lq-time i{display:block;height:100%;width:100%;background:#3ccf9f;border-radius:999px;transition:width .1s linear}.lq-time.low i{background:#ffd166}"+
+ ".lq-q{margin:.1em 0 0;font:700 1.3em/1.35 var(--body,inherit);color:#fff}.lq-q .gap{color:#ffd166;letter-spacing:.04em;white-space:nowrap}.lq-ins{margin:0;font-size:.95em;color:#c3c9e8}.lq-pt{display:block;margin:0;font-size:.88em;color:#c3c9e8!important}"+
+ ".lq-ops{display:grid;grid-template-columns:1fr;gap:.45em}.lq-op{display:flex;align-items:center;gap:.6em;text-align:left;cursor:pointer;min-height:2.8em;font:700 1.05em/1.25 var(--body,inherit);color:#fff;background:#12152e;border:2px solid #3b3f8f;border-radius:.85em;padding:.45em .7em;transition:border-color .15s,background .15s,transform .1s}"+
+ ".lq-op:hover:not(:disabled){border-color:#ffd166}.lq-op:active:not(:disabled){transform:scale(.98)}.lq-op .k{flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font:800 .8em var(--label,inherit);background:rgba(255,209,102,.18);color:#ffd166}"+
+ ".lq-op:disabled{cursor:default}.lq-op.ok{background:rgba(60,207,159,.22);border-color:#3ccf9f}.lq-op.ok .k{background:#3ccf9f;color:#12152e}.lq-op.no{background:rgba(255,122,133,.2);border-color:#ff7a85}.lq-op.no .k{background:#ff7a85;color:#12152e}.lq-op.dim{opacity:.55}"+
+ ".lq-row{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}.lq-row.end{justify-content:flex-end}"+
+ ".lq-inp{flex:1 1 9em;min-width:0;min-height:2.6em;padding:.4em .7em;border-radius:.8em;border:2px solid #3b3f8f;background:#12152e;color:#fff;font:700 1.15em var(--body,inherit);-webkit-user-select:text;user-select:text}.lq-inp:focus{outline:none;border-color:#ffd166}"+
+ ".lq-inp.ok{border-color:#3ccf9f}.lq-inp.no{border-color:#ff7a85}"+
+ ".lq-btn{font:800 1em var(--label,inherit);cursor:pointer;border:0;border-radius:999px;padding:.6em 1.2em;min-height:2.6em;background:#ffd166;color:#12152e;box-shadow:0 4px 0 #b98c1f}.lq-btn:disabled{opacity:.45;cursor:default}"+
+ ".lq-btn.gh{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}.lq-link{background:none;border:0;color:#ffd166;font:700 .92em var(--label,inherit);cursor:pointer;padding:.4em .2em;min-height:2.4em;text-decoration:underline}"+
+ ".lq-btn:focus-visible,.lq-op:focus-visible,.lq-link:focus-visible,.lq-x:focus-visible{outline:3px solid #fff;outline-offset:2px}"+
+ ".lq-fb{margin:0;border-radius:.8em;padding:.5em .75em;font-size:.98em;line-height:1.35}.lq-fb.ok{background:rgba(60,207,159,.13);border:2px solid rgba(60,207,159,.5)}.lq-fb.no{background:rgba(255,122,133,.13);border:2px solid rgba(255,122,133,.5)}.lq-fb .why{display:block;color:#c3c9e8;font-size:.92em;margin-top:.15em}"+
+ ".lq-play{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}.lq-play .lq-btn{font-size:1.05em}.lq-wave{display:flex;gap:.18em;align-items:center;height:1.4em}.lq-wave i{width:.22em;height:40%;background:#4cc9f0;border-radius:2px}.lq-wave.on i{animation:lqwave .8s ease-in-out infinite}.lq-wave i:nth-child(2){animation-delay:.1s}.lq-wave i:nth-child(3){animation-delay:.2s}.lq-wave i:nth-child(4){animation-delay:.3s}.lq-wave i:nth-child(5){animation-delay:.4s}"+
+ ".lq-cel{display:flex;padding:.6em 0;flex-direction:column;align-items:center;justify-content:center;gap:.45em;text-align:center}.lq-cel h2{margin:0;font:900 clamp(1.7em,6vw,2.4em)/1.1 var(--display,inherit);color:#ffd166;text-shadow:0 0 18px rgba(255,209,102,.5)}.lq-cel p{margin:0}.lq-cel .big{font-size:2.6em;line-height:1}.lq-cel .sub{color:#c3c9e8}"+
+ ".lq-cel .lvl{font:900 3.2em/1 var(--label,inherit);color:#ffd166;text-shadow:0 0 22px rgba(255,209,102,.55)}"+
+ ".lq-rules{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.35em;text-align:left;width:min(100%,30em)}.lq-rules li{text-align:left;display:grid;grid-template-columns:1.8em 1fr;gap:.4em;align-items:start;background:rgba(255,255,255,.06);border-radius:.8em;padding:.4em .6em;font-size:.98em}.lq-rules li span:first-child{text-align:center}"+
+ ".lq-spk .lq-mic{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}.lq-mbtn{min-height:2.8em;padding:.5em 1.2em;border-radius:999px;border:3px solid #12152e;border-bottom-width:6px;background:#ffd166;color:#12152e;font:800 1.05em var(--label,inherit);cursor:pointer}.lq-mbtn.on{background:#ff8fd6;animation:lqmic 1.2s ease-in-out infinite}"+
+ ".lq-sec{font:800 1.5em var(--display,inherit);color:#ffd166;min-width:2.4em}.lq-tx{min-height:3.6em;max-height:7em;overflow:auto;padding:.5em .7em;border-radius:.8em;border:2px solid #3b3f8f;background:#12152e;color:#fff;font:500 1em/1.4 var(--body,inherit);width:100%;resize:none;-webkit-user-select:text;user-select:text}.lq-tx:empty::before{content:attr(data-ph);color:#a4adc7}"+
+ ".lq-priv{margin:0;font-size:.85em;color:#c3c9e8}.lq-badge{display:inline-block;padding:.2em .7em;border-radius:999px;background:#3ccf9f;color:#06311f;font:800 .78em var(--label,inherit);letter-spacing:.04em;text-transform:uppercase}"+
+ ".lq-conf{position:absolute;top:-1em;font-size:1.2em;pointer-events:none;animation:lqconf 1.6s ease-in forwards}"+
+ "@keyframes lqconf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(22em) rotate(540deg)}}"+
+ "@keyframes lqshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes lqpop{40%{transform:scale(1.12)}}"+
+ "@keyframes lqfly{0%{opacity:0;transform:translate(-50%,6px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-2.4em)}}@keyframes lqwave{50%{height:100%}}@keyframes lqmic{50%{box-shadow:0 0 0 .5em rgba(255,143,214,.2)}}"+
+ "@media (min-width:860px){.lq-main{flex-direction:row;align-items:flex-start}.lq-st{order:1;flex:1 1 auto}.lq-lad{order:2;flex:0 0 14em;grid-template-columns:1fr;align-content:start;display:flex;flex-direction:column-reverse;gap:.3em;padding:.5em;align-self:flex-start}"+
+ " .lq-lad li{display:flex;justify-content:space-between;align-items:center;padding:.45em .7em}.lq-lad li .nm{display:block;white-space:nowrap;font:600 .72em var(--label,inherit);opacity:.8;margin-right:auto;margin-left:.6em}.lq-ops.two{grid-template-columns:1fr 1fr}}"+
+ "@media (max-height:700px) and (min-width:860px){.lq-in{padding-top:.45em;gap:.45em}.lq-st{padding:.7em .9em;gap:.45em}.lq-q{font-size:1.2em}}"+
+ "@media (prefers-reduced-motion:reduce){.lq *{animation:none!important;transition:none!important}}";
+function css(){if(document.getElementById("lqcss"))return;var s=document.createElement("style");s.id="lqcss";s.textContent=CSS;document.head.appendChild(s)}
+
+window.tioLevelQuest=function(done){css();
+  var a=app();cur={k:"ob"};obEnter=null;document.body.setAttribute("data-page","ob");
+  var plan=lqPlan(),G={fl:0,qi:0,hearts:3,items:[],fr:[],spk:[],pend:[],t0:Date.now(),tm:{lis:0,gap:0,prod:0},end:""},myTok=tok,iv=null,busy=false;
+  LQL.forEach(function(){G.fr.push({c:0,n:0,r:[]})});
+  var hearts=h("div",{class:"lq-hearts",role:"img"}),lad=h("ol",{class:"lq-lad","aria-label":"Level ladder"}),
+    stage=h("div",{class:"lq-st obq",role:"region","aria-live":"polite"}),
+    xb=h("button",{type:"button",class:"lq-x","aria-label":"Leave the quest",title:"Leave",onclick:quit},"✕"),
+    root=h("div",{class:"lq",role:"dialog","aria-modal":"true","aria-label":"Level Quest"},h("div",{class:"lq-in"},
+      h("div",{class:"lq-hud"},h("span",{class:"lq-brand"},"🪜 Level Quest"),hearts,xb),h("div",{class:"lq-main"},stage,lad)));
+  a.appendChild(root);window.tioLevelQuest.G=G;
+  function alive(){return root.isConnected&&tok===myTok}
+  function stopT(){if(iv){clearInterval(iv);if(timer===iv)timer=null;iv=null}}
+  function quit(){if(!window.confirm("Leave the Level Quest? Your answers won't be saved."))return;stopT();setKeys(null);try{speechSynthesis.cancel()}catch(e){}if(typeof done==="function")done(null);else go("home")}
+  function drawHearts(fx){hearts.innerHTML="";for(var i=0;i<G.hearts;i++)hearts.appendChild(h("span",{"aria-hidden":"true"},"❤️"));if(!G.hearts)hearts.appendChild(h("span",{"aria-hidden":"true"},"🖤"));
+    hearts.setAttribute("aria-label",G.hearts+(G.hearts===1?" heart":" hearts"));
+    if(fx){hearts.classList.remove("hit","gain");void hearts.offsetWidth;hearts.classList.add(fx>0?"gain":"hit");hearts.appendChild(h("span",{class:"lq-fly "+(fx>0?"p":"m"),"aria-hidden":"true"},(fx>0?"+1":"−1")+" ❤️"));setTimeout(function(){hearts.classList.remove("hit","gain")},700)}}
+  function drawLad(){lad.innerHTML="";LQL.forEach(function(L,i){var f=G.fr[i],d=h("span",{class:"dots","aria-hidden":"true"});
+      for(var j=0;j<3;j++)d.appendChild(h("i",{class:f.r[j]===true?"ok":f.r[j]===false?"no":""}));
+      var cl=i===G.fl&&!G.end?"now":f.c>=2?"done":"";
+      lad.appendChild(h("li",{class:cl,"aria-current":cl==="now"?"step":null},h("b",null,(f.c>=2?"✓ ":"")+L),h("span",{class:"nm"},LQN[L]),d))})}
+  function confetti(){var C=["#ffd166","#3ccf9f","#4cc9f0","#ff8fd6","#9d93ff"];for(var i=0;i<22;i++){var s=h("i",{class:"lq-conf","aria-hidden":"true",style:"left:"+Math.round(Math.random()*96)+"%;animation-delay:"+(Math.random()*.5).toFixed(2)+"s;color:"+C[i%5]},i%3?"✦":"★");stage.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),2300)}}
+  function setKeys(f){if(keyh)window.removeEventListener("keydown",keyh);keyh=f;if(f)window.addEventListener("keydown",f)}
+  function show(){stage.innerHTML="";stage.scrollTop=0;for(var i=0;i<arguments.length;i++)if(arguments[i])stage.appendChild(arguments[i])}
+  /* timer: runs only while the page is visible */
+  function runT(sec,bar,onOut){stopT();var left=sec*1000,last=Date.now();bar.firstChild.style.width="100%";
+    iv=setInterval(function(){if(!alive()){stopT();return}var n=Date.now(),d=n-last;last=n;if(document.hidden)return;left-=d;var p=Math.max(0,left/(sec*1000));bar.firstChild.style.width=(p*100)+"%";bar.classList.toggle("low",p<.3);
+      if(left<=0){stopT();onOut()}},100);timer=iv}
+  function tBar(){return h("div",{class:"lq-time",role:"progressbar","aria-label":"Time left"},h("i"))}
+  function intro(){drawHearts();drawLad();
+    var go1=h("button",{type:"button",class:"lq-btn",onclick:start},"Start the climb →");
+    show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🪜"),h("h2",null,"Level Quest"),h("p",{class:"sub"},"Climb from A1 to C1. About 6 minutes."),
+      h("ul",{class:"lq-rules"},
+        h("li",null,h("span",null,"🏢"),h("span",null,"Each floor is a level. Get 2 of 3 right to climb.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Cada andar é um nível. Acerte 2 de 3 para subir."))),
+        h("li",null,h("span",null,"❤️"),h("span",null,"You have 3 hearts. A wrong answer costs one.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Você tem 3 corações. Cada erro custa um."))),
+        h("li",null,h("span",null,"⏱️"),h("span",null,"Each question has a timer.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Cada pergunta tem um tempo para responder."))),
+        h("li",null,h("span",null,"🗣️"),h("span",null,"Level up! moments: just talk. No timer, no hearts at risk.",h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Nos momentos de fala, sem tempo e sem perder coração.")))),
+      go1));setKeys(function(e){if(e.key==="Enter"){e.preventDefault();start()}});setTimeout(function(){try{go1.focus()}catch(e){}},50)}
+  function start(){setKeys(null);G.t0=Date.now();ask()}
+  function floorTag(){var L=LQL[G.fl];return h("div",{class:"lq-top"},h("span",{class:"lq-tag"},"Floor "+L+" · "+LQN[L]),h("span",{class:"lq-qn"},"Question "+(G.qi+1)+" of 3"))}
+  function qEl(s){var p=h("p",{class:"lq-q"}),parts=String(s).split("___");parts.forEach(function(x,i){p.appendChild(document.createTextNode(x));if(i<parts.length-1)p.appendChild(h("span",{class:"gap"},"_____"))});return p}
+  /* records an answer, updates hearts and ladder; then next() */
+  function answer(it,r){if(busy)return;busy=true;stopT();setKeys(null);var f=G.fr[G.fl];f.n++;f.r.push(!!r.ok);if(r.ok)f.c++;
+    G.items.push({k:it.k,lv:LQL[G.fl],id:it.id,a:r.a,ok:!!r.ok,t:r.t,out:r.out||undefined,src:"quest"});
+    if(it.k!=="gram")G.tm[it.k]+=Math.min(300,r.t);
+    if(!r.ok){G.hearts--;drawHearts(-1)}drawLad();return r.ok}
+  function next(){busy=false;if(!alive())return;var f=G.fr[G.fl];G.qi++;
+    if(G.hearts<=0){G.end="hearts";return over()}
+    if(f.n-f.c>=2){G.end="floor";return over()}
+    if(G.qi>=3){return cleared()}ask()}
+  function after(ok,fbEl){stage.appendChild(fbEl);if(ok){setTimeout(next,1000);return}
+    var nb=h("button",{type:"button",class:"lq-btn",onclick:next},"Next →");stage.appendChild(h("div",{class:"lq-row end"},nb));
+    setKeys(function(e){if(e.key==="Enter"){e.preventDefault();next()}});setTimeout(function(){try{nb.focus()}catch(e){}},30)}
+  function ask(){if(!alive())return;var it=plan[G.fl][G.qi];window.tioLevelQuest.cur=it;busy=false;drawLad();
+    if(it.k==="gap")return askGap(it);if(it.k==="lis")return askLis(it);askMC(it)}
+  function opts(it,onPick){var box=h("div",{class:"lq-ops",role:"group","aria-label":"Answers"}),btns=[],o=shuffle(it.o);
+    if(o.every(function(x){return x.length<=22}))box.classList.add("two");
+    o.forEach(function(x,i){var b=h("button",{type:"button",class:"lq-op"},h("span",{class:"k","aria-hidden":"true"},"ABC"[i]),h("span",null,x));b.onclick=function(){onPick(x,b)};btns.push(b);box.appendChild(b)});
+    return {box:box,btns:btns,o:o}}
+  function mark(P,it,chosen){P.btns.forEach(function(b,i){b.disabled=true;var x=P.o[i];if(x===it.o[0])b.classList.add("ok");else if(x===chosen)b.classList.add("no");else b.classList.add("dim")})}
+  function askMC(it){var L=LQL[G.fl],low=L==="A1"||L==="A2",t0=Date.now(),bar=tBar(),P;
+    function pick(x){var ok=x===it.o[0];if(busy)return;answer(it,{a:x,ok:ok,t:Math.round((Date.now()-t0)/100)/10});mark(P,it,x);
+      after(ok,h("p",{class:"lq-fb "+(ok?"ok":"no")},ok?"✓ Nice! "+cheer():"✗ The answer: ",ok?null:h("b",null,it.o[0])))}
+    P=opts(it,pick);
+    show(floorTag(),bar,qEl(it.q),h("p",{class:"lq-ins"},"Choose the best answer."),low?h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Escolha a melhor resposta para completar a frase."):null,P.box);
+    setKeys(function(e){var i="123".indexOf(e.key);if(i<0)i="abc".indexOf((e.key||"").toLowerCase());if(i>=0&&P.btns[i]&&!busy){e.preventDefault();pick(P.o[i])}});
+    runT(LQ_T.mc,bar,function(){answer(it,{a:"",ok:false,t:LQ_T.mc,out:1});mark(P,it,null);after(false,h("p",{class:"lq-fb no"},"⏱️ Time's up! The answer: ",h("b",null,it.o[0])))})}
+  function askGap(it){var t0=Date.now(),bar=tBar(),first=it.ans[0].charAt(0),
+      inp=h("input",{type:"text",class:"lq-inp obta",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",maxlength:"24","aria-label":"Your word, starting with "+first,placeholder:first+"…"}),
+      ck=h("button",{type:"button",class:"lq-btn",onclick:check},"Check ✓");
+    function check(){if(busy)return;var v=norm(inp.value);if(!v){inp.focus();return}
+      var ok=it.ans.some(function(x){return norm(x)===v||norm(x)===norm(first+v)});answer(it,{a:inp.value.trim(),ok:ok,t:Math.round((Date.now()-t0)/100)/10});inp.disabled=true;ck.disabled=true;inp.classList.add(ok?"ok":"no");
+      after(ok,h("p",{class:"lq-fb "+(ok?"ok":"no")},ok?"✓ Correct! "+cheer():"✗ The answer: ",ok?null:h("b",null,it.ans[0])))}
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});
+    var q=h("p",{class:"lq-q"}),parts=it.q.split("___");q.appendChild(document.createTextNode(parts[0]));q.appendChild(h("span",{class:"gap"},first+"_____"));q.appendChild(document.createTextNode(parts[1]||""));
+    show(floorTag(),bar,q,h("p",{class:"lq-ins"},"Write ONE word. It starts with “"+first+"”."),h("div",{class:"lq-row"},inp,ck));
+    setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},60);
+    runT(LQ_T.gap,bar,function(){answer(it,{a:inp.value.trim(),ok:false,t:LQ_T.gap,out:1});inp.disabled=true;ck.disabled=true;inp.classList.add("no");
+      after(false,h("p",{class:"lq-fb no"},"⏱️ Time's up! The answer: ",h("b",null,it.ans[0])))})}
+  function askLis(it){var t0=0,bar=tBar(),plays=0,can=canSpeak(),started=false,P,
+      wave=h("span",{class:"lq-wave","aria-hidden":"true"},h("i"),h("i"),h("i"),h("i"),h("i")),
+      pb=h("button",{type:"button",class:"lq-btn",onclick:play},"🔊 Listen"),note=h("p",{class:"lq-ins"},"Listen, then answer. You can listen twice.");
+    function go2(){if(started)return;started=true;t0=Date.now();P.btns.forEach(function(b){b.disabled=false});
+      runT(LQ_T.lis,bar,function(){answer(it,{a:"",ok:false,t:LQ_T.lis,out:1});mark(P,it,null);done2(false)})}
+    function play(){if(plays>=2||busy)return;plays++;pb.disabled=true;wave.classList.add("on");
+      lqSay(it.t,it.v,function(){wave.classList.remove("on");if(!alive())return;pb.disabled=plays>=2||busy;pb.textContent=plays>=2?"🔊 Played twice":"🔊 Listen again";go2()})}
+    function done2(ok){after(ok,h("p",{class:"lq-fb "+(ok?"ok":"no")},ok?"✓ Well heard! ":"✗ The answer: ",ok?null:h("b",null,it.o[0]),h("span",{class:"why"},"You heard: “"+it.t+"”")))}
+    function pick(x){if(busy||!started)return;var ok=x===it.o[0];answer(it,{a:x,ok:ok,t:Math.round((Date.now()-t0)/100)/10});mark(P,it,x);pb.disabled=true;try{speechSynthesis.cancel()}catch(e){}done2(ok)}
+    P=opts(it,pick);P.btns.forEach(function(b){b.disabled=true});
+    if(!can){show(floorTag(),bar,h("p",{class:"lq-ins"},"Your browser can't play the audio, so read the message instead."),h("p",{class:"lq-q",style:"font-size:1em;font-weight:600"},"“"+it.t+"”"),h("p",{class:"lq-q"},it.q),P.box);go2()}
+    else show(floorTag(),bar,h("div",{class:"lq-play"},pb,wave),note,h("p",{class:"lq-q"},it.q),P.box);
+    setKeys(function(e){if(!started){if(e.key==="Enter"||e.key===" "){if(document.activeElement===pb)return;e.preventDefault();play()}return}var i="123".indexOf(e.key);if(i<0)i="abc".indexOf((e.key||"").toLowerCase());if(i>=0&&P.btns[i]){e.preventDefault();pick(P.o[i])}});
+    if(can)setTimeout(function(){try{pb.focus({preventScroll:true})}catch(e){}},60)}
+  var CH=["Keep climbing!","Great!","Spot on!","You've got it!","Brilliant!"];function cheer(){return pick1(CH)}
+  /* floor cleared: party, then a "Level up!" speaking moment (A2, B1, B2) or the next floor */
+  function cleared(){var L=LQL[G.fl];stopT();
+    if(G.fl>=4){G.end="top";G.fl=5;drawLad();confetti();
+      show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🏆"),h("h2",null,"You reached the top!"),h("p",{class:"sub"},"C1 cleared. That's the highest floor."),h("button",{type:"button",class:"lq-btn",onclick:finish},"See my level →")));
+      setKeys(function(e){if(e.key==="Enter"){e.preventDefault();finish()}});return}
+    var N=LQL[G.fl+1],bonus=N==="B1"||N==="B2",sp=LQ_SPK[L],low=L==="A1"||L==="A2";
+    confetti();var go1=h("button",{type:"button",class:"lq-btn",onclick:cont},sp?"Level up! →":"Climb to "+N+" →");
+    show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🎉"),h("h2",null,L+" cleared!"),h("p",{class:"sub"},"Next floor: "+N+" · "+LQN[N]+(bonus?" · +1 ❤️ bonus":"")),
+      low?h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Andar "+L+" concluído! Próximo andar: "+N+"."):null,
+      sp?h("p",null,"🗣️ First, a quick speaking moment. No hearts at risk."):null,go1));
+    setKeys(function(e){if(e.key==="Enter"){e.preventDefault();cont()}});setTimeout(function(){try{go1.focus()}catch(e){}},50);
+    function cont(){setKeys(null);if(sp)speak(sp,climb);else climb()}
+    function climb(){if(!alive())return;G.fl++;G.qi=0;if(N==="B1"||N==="B2"){G.hearts++;drawHearts(1)}ask()}}
+  /* "Level up!": speak (browser speech-to-text) or write; the text goes to Lume (speak-feedback) in the background */
+  function speak(sp,cb){stopT();var R0=SR(),txt="",rec=null,on=false,left=sp.sec,civ=null,typed=!R0,t0=Date.now(),
+      tx=h("div",{class:"lq-tx","aria-live":"polite","data-ph":"Your words will appear here as you speak."}),
+      ta=h("textarea",{class:"lq-tx obta",rows:"3",placeholder:"Write 2 or 3 sentences in English.","aria-label":sp.q}),
+      sec=h("span",{class:"lq-sec","aria-hidden":"true"},"0:"+(sp.sec<10?"0":"")+sp.sec),fb=h("p",{class:"lq-ins",role:"status"}),
+      mb=h("button",{type:"button",class:"lq-mbtn",onclick:toggle},"🎙️ Start speaking"),
+      nx=h("button",{type:"button",class:"lq-btn",onclick:fin},"Done →"),
+      sw=h("button",{type:"button",class:"lq-link",onclick:toWrite},"⌨️ Can't talk now? Write instead"),
+      sk=h("button",{type:"button",class:"lq-link",onclick:function(){stopRec();G.spk.push({lv:sp.lv,q:sp.q,txt:"",skip:1});cb()}},"Skip this one"),
+      mic=h("div",{class:"lq-mic"},mb,sec),box=h("div",{class:"lq-spk",style:"display:flex;flex-direction:column;gap:.55em"});
+    function showSec(){sec.textContent="0:"+(left<10?"0":"")+left}
+    function stopRec(){on=false;mb.classList.remove("on");mb.textContent="🎙️ Speak again";clearInterval(civ);try{rec&&rec.stop()}catch(e){}}
+    function toggle(){if(on){stopRec();return}txt="";tx.textContent="";left=sp.sec;showSec();
+      try{rec=new R0();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
+        rec.onresult=function(e){var f="",i;for(i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+" ";txt=f.trim();tx.textContent=txt};
+        rec.onerror=function(e){if(e&&e.error==="not-allowed")fb.textContent="🎙️ The microphone is blocked. Allow it in the browser, or write instead.";stopRec()};
+        rec.onend=function(){if(on){try{rec.start()}catch(e){}}};
+        rec.start();on=true;mb.classList.add("on");mb.textContent="⏹ Stop";fb.textContent="";
+        civ=setInterval(function(){if(!alive()){stopRec();return}left--;showSec();if(left<=0)stopRec()},1000)}catch(e){fb.textContent="Your browser can't listen here. Write instead.";toWrite()}}
+    function toWrite(){stopRec();typed=true;mic.remove();tx.remove();sw.remove();if(!ta.isConnected)box.insertBefore(ta,fb);fb.textContent="";setTimeout(function(){try{ta.focus()}catch(e){}},30)}
+    function fin(){if(on)stopRec();var t=(typed?ta.value:txt).trim();
+      if(t.split(/\s+/).filter(Boolean).length<3){fb.textContent=typed?"Write 2 or 3 sentences, or tap “Skip this one”.":"Tap 🎙️ and speak for a few seconds, or write instead.";return}
+      G.tm.prod+=Math.min(300,(Date.now()-t0)/1000);var rec1={lv:sp.lv,q:sp.q,txt:t,typed:typed};G.spk.push(rec1);
+      if(typeof window.tioSpeakAsk==="function")G.pend.push(window.tioSpeakAsk(t,"placement",sp.lv,sp.q).then(function(d){if(d){rec1.cefr=d.cefr||"";rec1.strengths=d.strengths||[];rec1.fix=d.fix||[];rec1.tip=d.tip||""}},function(){}));
+      setKeys(null);cb()}
+    box.appendChild(h("div",{class:"lq-top"},h("span",{class:"lq-badge"},"⬆️ Level up!"),h("span",{class:"lq-qn"},"No timer · no hearts at risk")));
+    box.appendChild(h("p",{class:"lq-q"},sp.q));box.appendChild(h("p",{class:"lq-ins"},R0?sp.tip:"Your browser can't listen here, so write what you would say."));
+    if(sp.pt)box.appendChild(h("span",{class:"lq-pt",lang:"pt"},sp.pt));
+    if(R0){box.appendChild(mic);box.appendChild(tx)}box.appendChild(fb);if(!R0)box.insertBefore(ta,fb);
+    box.appendChild(h("p",{class:"lq-priv"},"🔒 Your voice is not recorded or stored. Only the words go to Lume, your AI tutor."));
+    box.appendChild(h("div",{class:"lq-row",style:"justify-content:space-between"},h("span",null,R0?sw:null,sk),nx));
+    show(box);setKeys(null)}
+  function over(){stopT();var top=-1;G.fr.forEach(function(f,i){if(f.c>=2)top=i});drawLad();
+    var L=top<0?"A1":LQL[top];
+    show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},G.end==="hearts"?"💔":"🧗"),h("h2",null,G.end==="hearts"?"Out of hearts!":"Great climb!"),
+      h("p",{class:"sub"},top<0?"This is a good place to start.":"You cleared floor "+L+"."),
+      G.fl<2?h("span",{class:"lq-pt",lang:"pt"},G.end==="hearts"?"🇧🇷 Acabaram os corações. Tudo bem: agora sabemos por onde começar.":"🇧🇷 Ótima subida! Agora sabemos por onde começar."):null,
+      h("button",{type:"button",class:"lq-btn",onclick:finish},"See my level →")));
+    setKeys(function(e){if(e.key==="Enter"){e.preventDefault();finish()}})}
+  var fired=false,once=false;
+  function finish(){if(fired)return;fired=true;setKeys(null);stopT();
+    if(G.pend.length){show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"⏳"),h("h2",null,"Lume is checking your speaking…"),h("p",{class:"sub"},"Just a few seconds.")));
+      var t=setTimeout(res,21000);Promise.all(G.pend).then(function(){clearTimeout(t);res()},function(){clearTimeout(t);res()})}else res();
+    function res(){if(once||!alive())return;once=true;result()}}
+  function result(){var top=-1;G.fr.forEach(function(f,i){if(f.c>=2)top=i});var lv=Math.max(0,top),
+      sps=G.spk.filter(function(x){return x.txt}),cs=sps.map(function(x){return lvI(String(x.cefr||"").toUpperCase().slice(0,2))}).filter(function(i){return i>=0}),
+      spMax=cs.length?Math.max.apply(null,cs):-1,low=spMax>=0&&lv-spMax>=2,start=LQL[low?lv-1:lv],
+      gi=G.items.filter(function(x){return x.k==="gram"||x.k==="gap"}),li=G.items.filter(function(x){return x.k==="lis"}),
+      gr=gi.length?{lv:obLvFrom(gi,1,1)||"A1",c:gi.filter(function(x){return x.ok}).length,n:gi.length,g:0}:null,
+      ls=li.length?{lv:obLvFrom(li,1,1)||LQL[Math.max(0,lv)],c:li.filter(function(x){return x.ok}).length,n:li.length,g:0}:null,
+      w=obWrite(sps.filter(function(x){return x.typed}).map(function(x){return x.txt})),
+      best=sps.filter(function(x){return x.cefr}).slice(-1)[0]||sps.slice(-1)[0];
+    var pil={v:2,short:1,comp:ls?ls.lv:LQL[lv],gram:gr?gr.lv:LQL[lv],prod:spMax>=0?LQL[spMax]:(w.n?w.lv:""),me:sps.map(function(x){return x.txt}),
+      raw:[0,ls?ls.c:0,gr?gr.c:0,w.n],tm:{read:0,lis:G.tm.lis,gap:G.tm.gap,prod:G.tm.prod},total:Math.round((Date.now()-G.t0)/1000),lisLater:false,
+      sp:best?{txt:best.txt,typed:!!best.typed,cefr:best.cefr||"",strengths:best.strengths||[],fix:best.fix||[],tip:best.tip||""}:undefined,spk:G.spk,
+      items:G.items,rd:null,ls:ls,gr:gr,w:w,base:LQL[lv],
+      quest:{top:top<0?"":LQL[top],end:G.end,hearts:G.hearts,floors:G.fr.map(function(f,i){return {lv:LQL[i],c:f.c,n:f.n}}),spHint:spMax>=0?LQL[spMax]:"",lowered:low?1:undefined}};
+    /* with a callback (test-choice screen): cb({start, level, pil}); without one (#quest): obFinish, like obTest */
+    if(typeof done==="function")done({start:start,level:start,pil:pil});else obFinish(start,pil)}
+  intro()};
+
+/* the result page: Level Quest rows in "Details"; "Things you'll learn soon" also from quest items */
+if(typeof obResult==="function"){var orq=obResult;obResult=function(){var r=orq.apply(this,arguments);
+  try{var P=S.ob&&S.ob.pil,Q=P&&P.quest;if(Q&&typeof Q==="object"){var box=document.querySelector("#app .obres .obpils");if(box){
+    var row=function(ic,lab,lv,sub){var k=lvI(lv);return h("div",{class:"obpil"},h("span",null,ic+" "+lab),h("div",{class:"obbar"},h("i",{style:"width:"+(k<0?0:Math.round((k+1)/5*100))+"%"})),h("b",null,k<0?"–":lv),sub?h("small",{class:"obpsub"},sub):null)};
+    var xy=function(s){return s?s.c+" of "+s.n+" correct":null};
+    box.innerHTML="";[row("🪜","Level Quest · highest floor",Q.top,Q.floors.filter(function(f){return f.n}).length+" floors climbed"),row("✏️","Grammar and vocabulary",P.gr&&P.gr.lv,xy(P.gr)),
+      row("🎧","Listening",P.ls&&P.ls.lv,xy(P.ls)),row("🗣️","Speaking",Q.spHint,Q.spHint?"Lume's view":(P.spk||[]).some(function(x){return x.txt})?"Lume couldn't check it this time":"Not done")].forEach(function(x){box.appendChild(x)})}}}catch(e){console.error(e)}return r}}
+if(typeof b9LtsBuild==="function"){var olb=b9LtsBuild;b9LtsBuild=function(){var O=S.ob||{},P=O.pil||{};if(!P.quest||typeof P.quest!=="object"||window.LVRQ)return olb.apply(this,arguments);
+  try{var key=String(O.d||"x");if(S.lts&&S.lts.k===key)return;var out=[],seen={},TM=typeof B9_TM!=="undefined"?B9_TM:{};
+    (P.items||[]).forEach(function(it){if(!it||it.ok||(it.k!=="gram"&&it.k!=="gap"))return;var q=/^lq-/.test(it.id)?lqQ(it.id):obQ(it.id);if(!q)return;
+      var T=TM[q[0]]||LQ_TM[q[0]];if(!T||seen[T[0]])return;seen[T[0]]=1;var m=mod(T[1]);if(!m)return;out.push({q:q[0],top:T[0],m:T[1],n:T[2]});
+      try{S.err=(S.err||[]).filter(function(e){return e.q!==q[0]});S.err.unshift({m:T[1],k:"place",src:"test",q:q[0],got:it.a||"—",right:q[1][0],why:T[0],n:T[2],d:Date.now()});if(S.err.length>60)S.err.length=60}catch(e){}});
+    var ord=M.concat(X);out.sort(function(a,b){return ord.indexOf(mod(a.m))-ord.indexOf(mod(b.m))||a.n-b.n});S.lts={k:key,day:today(),it:out.slice(0,6)};save()}catch(e){console.error(e)}}}
+/* #quest: start the game (testing / promo video). A student who already has a level keeps goal, exam and minutes */
+(function(){var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
+  if(k==="quest"&&typeof S==="object"&&S&&!window.NINTH){cur=null;try{bar()}catch(e){}if(!S.obTmp&&S.ob)S.obTmp={goal:S.ob.goal,exam:S.ob.exam,mins:S.ob.mins,know:S.ob.know,selfLv:S.ob.selfLv};window.tioLevelQuest();return}
+  return rt.apply(this,arguments)}
+  /* the first route() ran before this block: open #quest now */
+  setTimeout(function(){if(/^#quest(\/|$)/.test(location.hash))route()},0)})();
+}catch(e){if(window.console)console.error("Level Quest:",e)}})();
 /* ===== PRIMEIRA VISITA (06/12) =====
    Fase 4 · the first visit (design approved by Luisa: claude/primeira-visita.md).
    1) navIntro = the new landing page: "Real situations. / Real English.", video card (#tio-promo, poster until a video exists:
