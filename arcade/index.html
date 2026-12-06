@@ -33256,4 +33256,18 @@ window.tioSpCheck=function(start,sp,render,cls,cb){
   window.dmLumeOK=function(){try{var L=S.lumeDay;if(!L||L.d!==today())L=S.lumeDay={d:today(),n:0};L.n++;save();if(L.n>=3&&window.dmHitS)dmHitS()}catch(e){}};
 })();
 </script>
+<script>/* === PORTÃO DE LOGIN (06/12) ===
+   The old gate sat deep in the route chain, so pages added later (Home, Meseland, lessons, Lume…) opened
+   without login when a name was saved on the device (e.g. after "Sign out"). Now the gate is the outermost
+   check: without a session only the landing page (first visit) and the account page open. */
+(function(){if(window.NINTH||(typeof ONLY_LV!=="undefined"&&ONLY_LV)||window.ONLY_GAMES)return;
+  var ready=false;function tok(){try{return !!localStorage.getItem("sb-uivbhwjklvevaglpiwui-auth-token")}catch(e){return false}}
+  var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
+    if((typeof SBU!=="undefined"&&SBU)||k==="account"||/access_token=|type=recovery|error_description=/.test(location.hash))return rt.apply(this,arguments);
+    if((k===""||k==="home")&&typeof navIntroOn==="function"&&navIntroOn())return rt.apply(this,arguments);
+    if(tok()&&!ready){var a=app();a.appendChild(h("p",{class:"hint",style:"text-align:center;margin:40px 0"},"Loading your account…"));
+      sbLoad(function(sb){if(!sb){ready=true;route();return}sb.auth.getSession().then(function(r){SBU=r&&r.data&&r.data.session&&r.data.session.user||null;ready=true;route()},function(){ready=true;route()})});return}
+    cur=null;bar();acctPage(S.name?"in":"up")};
+})();
+</script>
 </body></html>
