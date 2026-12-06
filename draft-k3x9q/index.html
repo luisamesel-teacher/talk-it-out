@@ -32159,7 +32159,13 @@ var SC=[
  {k:"hotel",t:"Hotel check-in",sub:"Travel · A1",lv:"A1",task:"Checking in at a hotel. Lume is the receptionist. Use very simple English (A1), short sentences.",open:"Good evening! Welcome to the Harbour Hotel. Do you have a reservation?"},
  {k:"meeting",t:"Disagree politely",sub:"Work · C1",lv:"C1",task:"A team meeting. Lume proposes moving the whole team to a four-day week; the student practises disagreeing tactfully and suggesting an alternative.",open:"So, that's my proposal: four longer days and Fridays off for everyone. What do you think?"}];
 var L={sc:SC[0],hist:[],left:null,voice:true,busy:false};
-function speak(t){if(!L.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
+var LUA=null;function luStop(){try{if(LUA){LUA.pause();LUA=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function speak(t){if(!L.voice)return;luStop();var av=document.querySelector(".lu-av");
+  function on(){if(av){av.src=LUME_IMG("talk");av.classList.add("talk")}}function off(){if(av){av.src=LUME_IMG("neutral");av.classList.remove("talk")}}
+  if(typeof SB!=="undefined"&&SB&&SB.functions){SB.functions.invoke("speak-feedback",{body:{kind:"tts",text:String(t).slice(0,500)}}).then(function(r){var d=r&&r.data;
+    if(d&&d.audio&&L.voice){var a=new Audio("data:audio/mp3;base64,"+d.audio);LUA=a;a.onplay=on;a.onended=off;a.onpause=off;a.play().catch(function(){off()})}else speakB(t)}).catch(function(){speakB(t)});return}
+  speakB(t)}
+function speakB(t){if(!L.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
   var vs=speechSynthesis.getVoices().filter(function(v){return /^en(-|_)(US|GB)/i.test(v.lang)}),f=vs.filter(function(v){return /female|samantha|jenny|aria|google us english|zira|libby|sonia/i.test(v.name)})[0]||vs[0];if(f)u.voice=f;
   var av=document.querySelector(".lu-av");if(av){u.onstart=function(){av.src=LUME_IMG("talk");av.classList.add("talk")};u.onend=function(){av.src=LUME_IMG("neutral");av.classList.remove("talk")}}
   speechSynthesis.speak(u)}catch(e){}}
@@ -32200,7 +32206,7 @@ window.lumePage=function(){var a=app();cur={k:"lume"};document.body.setAttribute
     if(on){try{rec.stop()}catch(e){}return}try{rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;var fin="";
       rec.onresult=function(e){var t="",i;for(i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;inp.value=t;fin=t};
       rec.onend=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️";if(fin.trim())send(fin)};rec.onerror=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️"};
-      try{speechSynthesis.cancel()}catch(e){}rec.start();on=true;mic.classList.add("on");mic.textContent="⏹"}catch(e){inp.focus()}}},"🎙️");
+      luStop();rec.start();on=true;mic.classList.add("on");mic.textContent="⏹"}catch(e){inp.focus()}}},"🎙️");
   if(!SR)mic.hidden=true;
   var side=h("aside",{class:"lu-side"}),main=h("section",{class:"lu-main"});
   side.appendChild(h("div",{class:"lu-head"},h("img",{class:"lu-av",src:LUME_IMG("neutral"),alt:"Lume, the Talk It Out AI tutor"}),
@@ -32208,7 +32214,7 @@ window.lumePage=function(){var a=app();cur={k:"lume"};document.body.setAttribute
   var scb=h("div",{class:"lu-sc",role:"group","aria-label":"Choose a situation"});SC.forEach(function(sc){scb.appendChild(h("button",{type:"button","data-k":sc.k,"aria-pressed":"false",onclick:function(){start(sc)}},sc.t,h("small",null,sc.sub)))});
   scb.appendChild(h("button",{type:"button",class:"lu-own","data-k":"own","aria-pressed":"false",onclick:ownForm},"＋ My own situation",h("small",null,"Tell Lume where you are")));
   side.appendChild(h("p",{class:"lu-lab"},"Choose a situation"));side.appendChild(scb);
-  var vb=h("button",{type:"button","aria-pressed":"true",onclick:function(){L.voice=!L.voice;vb.textContent=L.voice?"🔊 Lume's voice: on":"🔇 Lume's voice: off";vb.setAttribute("aria-pressed",L.voice?"true":"false");if(!L.voice)try{speechSynthesis.cancel()}catch(e){}}},"🔊 Lume's voice: on");
+  var vb=h("button",{type:"button","aria-pressed":"true",onclick:function(){L.voice=!L.voice;vb.textContent=L.voice?"🔊 Lume's voice: on":"🔇 Lume's voice: off";vb.setAttribute("aria-pressed",L.voice?"true":"false");if(!L.voice)luStop()}},"🔊 Lume's voice: on");
   side.appendChild(h("div",{class:"lu-tools"},vb));
   side.appendChild(h("p",{class:"lu-note"},"🔒 Lume is the Talk It Out AI tutor, powered by Claude. Your voice is not recorded: only the words are sent. Lume can make mistakes."));
   main.appendChild(h("div",{class:"lu-chat","aria-live":"polite"}));
