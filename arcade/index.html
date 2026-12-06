@@ -30986,6 +30986,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   function wkPlace(){try{var hm=document.querySelector("#app>.b14-home");if(!hm||hm.querySelector(".hcol2"))return;var col=document.createElement("div");col.className="hcol2";var pl=hm.querySelector(".h4play"),mo=hm.querySelector(".mh3-more");
     if(pl)hm.insertBefore(col,pl);else hm.appendChild(col);if(pl)col.appendChild(pl);col.appendChild(wkCard());if(mo)col.appendChild(mo)}catch(e){}}
   function focusNow(){var pg=document.body.getAttribute("data-page")||"",app=document.getElementById("app");
+    try{if(typeof S!=="object"||!S||!S.name)return true}catch(e){return true}
     if(pg==="game"||pg==="ob"||pg==="welcome"||pg==="intro"||pg==="loading")return true;
     return !!(app&&app.querySelector(".lsn-card,.b19-wui,.d1tour"))}
   function sync(){build();wkMark();wkPlace();var k=(location.hash.replace("#","").split("/")[0])||"home",pg=document.body.getAttribute("data-page");
