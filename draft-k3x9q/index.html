@@ -31410,8 +31410,8 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
       ask(t,"placement").then(function(d){cb({txt:t,typed:!R0,cefr:d&&d.cefr||"",strengths:d&&d.strengths||[],fix:d&&d.fix||[],tip:d&&d.tip||""})})}
     obTFrame(n,tot,"🗣️ Speaking",h("div",{class:"obq spk"},
       h("p",{class:"q"},TASK),
-      h("p",{class:"hint"},R0?"Speak for about 20 seconds. Simple English is fine!":"Your browser can't listen here, so type what you would say."),
-      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale uns 20 segundos sobre o seu lugar favorito para comer: onde fica, o que você costuma pedir e por que gosta. Inglês simples já basta!"),
+      h("p",{class:"hint"},R0?"Speak for about 20 seconds. Simple English is fine! You can make things up.":"Your browser can't listen here, so type what you would say."),
+      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale uns 20 segundos sobre o seu lugar favorito para comer: onde fica, o que você costuma pedir e por que gosta. Pode inventar: queremos ouvir você falar."),
       h("div",{class:"spkmic"},btn,time),tx,
       h("p",{class:"spkpriv"},"🔒 Your voice is not recorded or stored. Only the words go to the AI for feedback."),
       fb,
@@ -32513,7 +32513,7 @@ if(typeof LESSON_GAME!=="undefined"){LESSON_GAME.firstjob=["race","tennis"];LESS
    so obResult shows the level and "Things you'll learn soon". Route #quest starts it (testing / promo video). */
 (function(){try{
 var LQL=["A1","A2","B1","B2","C1"],LQN={A1:"Starter",A2:"Explorer",B1:"Confident",B2:"Fluent",C1:"Expert"};
-function lqCam(){try{return (S.obTmp&&S.obTmp.goal==="cam")||(S.ob&&S.ob.goal==="cam")}catch(e){return false}}
+function lqCam(){return false}
 function LN(L){return lqCam()?L+" · "+LQN[L]:"Floor "+(LQL.indexOf(L)+1)+" · "+LQN[L]}
 function LS(L){return lqCam()?L:"Floor "+(LQL.indexOf(L)+1)}
 /* new multiple-choice items (A1–A2): the right option first; shuffled on screen */
@@ -32557,9 +32557,9 @@ var LQ_TM={"I ___ 25 years old.":["Verb to be: I am 25","a1-1",0],"She ___ two b
  "Not ___ did he forget my birthday, but he also forgot our anniversary.":["Inversion: Not only did…","c1-2",0],"Had I ___ about the strike, I would have taken the train.":["Inversion: Had I known…","c1-2",0],
  "By no ___ should you leave the door unlocked.":["Inversion: By no means…","c1-2",0]};
 /* "Level up!" speaking moments: after clearing the floor `af` */
-var LQ_SPK={A2:{lv:"A2",sec:15,q:"What did you do yesterday?",tip:"Speak for about 15 seconds. Simple English is fine!",pt:"🇧🇷 O que você fez ontem? Fale uns 15 segundos. Inglês simples já basta!"},
- B1:{lv:"B1",sec:20,q:"Tell me about a day out you'll never forget. Where did you go, and what happened?",tip:"Speak for about 20 seconds."},
- B2:{lv:"B2",sec:25,q:"Some people say we spend too much time on our phones. Do you agree? Why, or why not?",tip:"Speak for about 25 seconds. Give a reason or an example."}};
+var LQ_SPK={A2:{lv:"A2",sec:20,q:"What did you do yesterday?",tip:"Speak for about 20 seconds. Simple English is fine! You can make things up.",pt:"🇧🇷 O que você fez ontem? Fale uns 20 segundos. Pode inventar: queremos ouvir você falar, não saber da sua vida."},
+ B1:{lv:"B1",sec:20,q:"Tell me about a day out you'll never forget. Where did you go, and what happened?",tip:"Speak for about 20 seconds. You can make things up: we want to hear you speak."},
+ B2:{lv:"B2",sec:25,q:"Some people say we spend too much time on our phones. Do you agree? Why, or why not?",tip:"Speak for about 25 seconds. Give a reason or an example. You can make things up."}};
 var LQ_T={mc:25,gap:30,lis:30};
 function lqQ(id){var p=String(id).split("-");if(p[0]!=="lq")return null;var k=p[1],lv=p[2],i=(+p[3])-1;
   if(k==="mc"){var m=(LQ_MC[lv]||[])[i];return m||null}
@@ -32580,6 +32580,12 @@ function lqSay(text,acc,end){var fired=false,fb=setTimeout(fin,Math.max(2500,tex
   if(!canSpeak()){fin();return false}
   try{speechSynthesis.cancel();var vs=voices(),want=acc==="US"?/en[-_]US/i:/en[-_]GB/i,v=vs.filter(function(x){return want.test(x.lang)})[0]||vs[0],u=new SpeechSynthesisUtterance(text);
     u.lang=v?v.lang:(acc==="US"?"en-US":"en-GB");if(v)u.voice=v;u.rate=.92*((typeof S==="object"&&S&&S.rate)||1);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);return true}catch(e){fin();return false}}
+var EXP={"don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","haven't":"have not","hasn't":"has not","wasn't":"was not","weren't":"were not","wouldn't":"would not","shouldn't":"should not","couldn't":"could not"};
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function gram(x,y){var a=x.length<y.length?x:y,b=x.length<y.length?y:x;return b===a+"s"||b===a+"d"||b===a+"ed"||b===a+"es"}
+function gapEq(ans,typed,first){var t=String(typed||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z' ]/g,"").replace(/\s+/g," ").trim(),a=String(ans).toLowerCase().replace(/[’‘`]/g,"'").trim();
+  var forms=[a,a.replace(/'/g,"")];if(EXP[a])forms.push(EXP[a]);if(a==="cannot")forms.push("can not");
+  var cands=[t,first+t,(first+" "+t).trim()];for(var i=0;i<cands.length;i++)for(var j=0;j<forms.length;j++){if(cands[i]===forms[j])return true;if(forms[j].length>=5&&lev(cands[i],forms[j])<=1&&!gram(cands[i],forms[j]))return true}return false}
 function norm(s){return String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z']/g,"")}
 function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
 function lvI(x){return LQL.indexOf(x)}
@@ -32617,6 +32623,7 @@ var CSS=".lq{position:fixed;inset:0;z-index:55;overflow:auto;background:#12152e;
  ".lq-spark{position:absolute;z-index:5;pointer-events:none;font-size:1.1em;transform:translate(-50%,-50%);animation:lqspark .75s ease-out forwards}@keyframes lqspark{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2)}}"+
  ".lq-plus{position:absolute;z-index:6;pointer-events:none;transform:translateX(-50%);font:900 1.4em var(--label,inherit);color:#3ccf9f;text-shadow:0 0 14px rgba(60,207,159,.7);animation:lqplus 1s ease-out forwards}@keyframes lqplus{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}25%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}"+
  ".lq-lad li.pulse{animation:lqpulse .55s ease}@keyframes lqpulse{40%{transform:scale(1.12);box-shadow:0 0 26px rgba(255,209,102,.9)}}"+
+ ".lq-lisban{display:grid;gap:.15em;padding:.6em .8em;border-radius:.9em;background:rgba(76,201,240,.12);border:2px solid #4cc9f0}.lq-lisban b{color:#4cc9f0;font:900 1.15em/1.2 var(--label,inherit)}.lq-pbig{font-size:1.15em!important;padding:.7em 1.6em!important}.lq-dim{opacity:.35}"+
  ".lq-cel .lvl{font:900 3.2em/1 var(--label,inherit);color:#ffd166;text-shadow:0 0 22px rgba(255,209,102,.55)}"+
  ".lq-rules{list-style:none;margin:.2em 0;padding:0;display:grid;gap:.35em;text-align:left;width:min(100%,30em)}.lq-rules li{text-align:left;display:grid;grid-template-columns:1.8em 1fr;gap:.4em;align-items:start;background:rgba(255,255,255,.06);border-radius:.8em;padding:.4em .6em;font-size:.98em}.lq-rules li span:first-child{text-align:center}"+
  ".lq-spk .lq-mic{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}.lq-mbtn{min-height:2.8em;padding:.5em 1.2em;border-radius:999px;border:3px solid #12152e;border-bottom-width:6px;background:#ffd166;color:#12152e;font:800 1.05em var(--label,inherit);cursor:pointer}.lq-mbtn.on{background:#ff8fd6;animation:lqmic 1.2s ease-in-out infinite}"+
@@ -32710,7 +32717,7 @@ window.tioLevelQuest=function(done){css();
       inp=h("input",{type:"text",class:"lq-inp obta",autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",maxlength:"24","aria-label":"Your word, starting with "+first,placeholder:first+"…"}),
       ck=h("button",{type:"button",class:"lq-btn",onclick:check},"Check ✓");
     function check(){if(busy)return;var v=norm(inp.value);if(!v){inp.focus();return}
-      var ok=it.ans.some(function(x){return norm(x)===v||norm(x)===norm(first+v)});answer(it,{a:inp.value.trim(),ok:ok,t:Math.round((Date.now()-t0)/100)/10});inp.disabled=true;ck.disabled=true;inp.classList.add(ok?"ok":"no");
+      var ok=it.ans.some(function(x){return gapEq(x,inp.value,first)});answer(it,{a:inp.value.trim(),ok:ok,t:Math.round((Date.now()-t0)/100)/10});inp.disabled=true;ck.disabled=true;inp.classList.add(ok?"ok":"no");
       after(ok,h("p",{class:"lq-fb "+(ok?"ok":"no")},ok?"✓ Correct! "+cheer():"✗ The answer: ",ok?null:h("b",null,it.ans[0])))}
     inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});
     var q=h("p",{class:"lq-q"}),parts=it.q.split("___");q.appendChild(document.createTextNode(parts[0]));q.appendChild(h("span",{class:"gap"},first+"_____"));q.appendChild(document.createTextNode(parts[1]||""));
@@ -32720,8 +32727,8 @@ window.tioLevelQuest=function(done){css();
       after(false,h("p",{class:"lq-fb no"},"⏱️ Time's up! The answer: ",h("b",null,it.ans[0])))})}
   function askLis(it){var t0=0,bar=tBar(),plays=0,can=canSpeak(),started=false,P,
       wave=h("span",{class:"lq-wave","aria-hidden":"true"},h("i"),h("i"),h("i"),h("i"),h("i")),
-      pb=h("button",{type:"button",class:"lq-btn",onclick:play},"🔊 Listen"),note=h("p",{class:"lq-ins"},"Listen, then answer. You can listen twice.");
-    function go2(){if(started)return;started=true;t0=Date.now();P.btns.forEach(function(b){b.disabled=false});
+      pb=h("button",{type:"button",class:"lq-btn lq-pbig",onclick:play},"🔊 Listen"),note=h("p",{class:"lq-ins"},"Listen, then answer. You can listen twice."),qx=h("p",{class:"lq-q lq-dim"},it.q);
+    function go2(){if(started)return;started=true;t0=Date.now();try{qx.classList.remove("lq-dim")}catch(e){}P.btns.forEach(function(b){b.disabled=false});
       runT(LQ_T.lis,bar,function(){answer(it,{a:"",ok:false,t:LQ_T.lis,out:1});mark(P,it,null);done2(false)})}
     function play(){if(plays>=2||busy)return;plays++;pb.disabled=true;wave.classList.add("on");
       lqSay(it.t,it.v,function(){wave.classList.remove("on");if(!alive())return;pb.disabled=plays>=2||busy;pb.textContent=plays>=2?"🔊 Played twice":"🔊 Listen again";go2()})}
@@ -32729,7 +32736,7 @@ window.tioLevelQuest=function(done){css();
     function pick(x){if(busy||!started)return;var ok=x===it.o[0];answer(it,{a:x,ok:ok,t:Math.round((Date.now()-t0)/100)/10});mark(P,it,x);pb.disabled=true;try{speechSynthesis.cancel()}catch(e){}done2(ok)}
     P=opts(it,pick);P.btns.forEach(function(b){b.disabled=true});
     if(!can){show(floorTag(),bar,h("p",{class:"lq-ins"},"Your browser can't play the audio, so read the message instead."),h("p",{class:"lq-q",style:"font-size:1em;font-weight:600"},"“"+it.t+"”"),h("p",{class:"lq-q"},it.q),P.box);go2()}
-    else show(floorTag(),bar,h("div",{class:"lq-play"},pb,wave),note,h("p",{class:"lq-q"},it.q),P.box);
+    else show(floorTag(),bar,h("div",{class:"lq-lisban"},h("b",null,"🎧 Listening time"),h("span",null,"First press Listen. The question is about what you hear."),h("small",{class:"lq-pt"},"🇧🇷 Primeiro ouça. A pergunta é sobre o áudio.")),h("div",{class:"lq-play"},pb,wave),note,qx,P.box);
     setKeys(function(e){if(!started){if(e.key==="Enter"||e.key===" "){if(document.activeElement===pb)return;e.preventDefault();play()}return}var i="123".indexOf(e.key);if(i<0)i="abc".indexOf((e.key||"").toLowerCase());if(i>=0&&P.btns[i]){e.preventDefault();pick(P.o[i])}});
     if(can)setTimeout(function(){try{pb.focus({preventScroll:true})}catch(e){}},60)}
   var CH=["Keep climbing!","Great!","Spot on!","You've got it!","Brilliant!"];function cheer(){return pick1(CH)}
@@ -32792,7 +32799,7 @@ window.tioLevelQuest=function(done){css();
     function res(){if(once||!alive())return;once=true;result()}}
   function result(){var top=-1;G.fr.forEach(function(f,i){if(f.c>=2)top=i});var lv=Math.max(0,top),
       sps=G.spk.filter(function(x){return x.txt}),cs=sps.map(function(x){return lvI(String(x.cefr||"").toUpperCase().slice(0,2))}).filter(function(i){return i>=0}),
-      spMax=cs.length?Math.max.apply(null,cs):-1,low=spMax>=0&&lv-spMax>=2,start=LQL[low?lv-1:lv],
+      spMax=cs.length?Math.max.apply(null,cs):-1,low=false,start=LQL[low?lv-1:lv],
       gi=G.items.filter(function(x){return x.k==="gram"||x.k==="gap"}),li=G.items.filter(function(x){return x.k==="lis"}),
       gr=gi.length?{lv:obLvFrom(gi,1,1)||"A1",c:gi.filter(function(x){return x.ok}).length,n:gi.length,g:0}:null,
       ls=li.length?{lv:obLvFrom(li,1,1)||LQL[Math.max(0,lv)],c:li.filter(function(x){return x.ok}).length,n:li.length,g:0}:null,
@@ -33191,6 +33198,11 @@ document.addEventListener("click",function(ev){try{if(ev.target.closest&&ev.targ
 try{var st2=document.createElement("style");st2.textContent="@media (min-width:1180px){html body.lsn-on .wrap{display:block!important;max-width:1180px!important}html body.lsn-on #sidenav{display:none!important}html body.lsn-on .wrap>#app{max-width:none}}@media (min-width:1180px){body[data-page=myacct] #app{margin-left:auto!important;margin-right:auto!important;justify-self:center;width:100%}}";document.head.appendChild(st2)}catch(x){}
 /* modo foco: se a tela da lição muda por dentro (passo a passo), o menu lateral continua escondido */
 try{var app0=document.getElementById("app");if(app0)new MutationObserver(function(){try{var on=!!app0.querySelector(".lsn-card,.b19-wui,.d1tour");if(on&&!document.body.classList.contains("tio-focus"))document.body.classList.add("tio-focus")}catch(x){}}).observe(app0,{childList:true,subtree:true})}catch(x){}
+/* nova tela da lição: nenhuma alternativa parece marcada só porque o mouse ficou parado em cima dela (efeito de passar o mouse só depois que ele se mexe) */
+try{var stn=document.createElement("style");stn.textContent="body.tio-nohov #app .opt,body.tio-nohov #app .obopt,body.tio-nohov .lq-op{pointer-events:none}";document.head.appendChild(stn);
+  var appN=document.getElementById("app");if(appN)new MutationObserver(function(){document.body.classList.add("tio-nohov")}).observe(appN,{childList:true});
+  document.addEventListener("mousemove",function(){if(document.body.classList.contains("tio-nohov"))document.body.classList.remove("tio-nohov")},{passive:true});
+  document.addEventListener("keydown",function(){document.body.classList.remove("tio-nohov")});document.addEventListener("touchstart",function(){document.body.classList.remove("tio-nohov")},{passive:true})}catch(x){}
 }catch(e){if(window.console)console.warn("Navegação:",e)}})();
 </script>
 <script>

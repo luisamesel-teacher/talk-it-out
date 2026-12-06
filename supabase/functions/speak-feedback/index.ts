@@ -47,6 +47,8 @@ Feedback style: warm, specific and short; strengths first; correct only CLEAR er
 const SPEAK = `${STYLE}
 You receive a transcript of what a student said out loud (automatic speech recognition: ignore punctuation, capital letters and words that look like recognition mistakes).
 Estimate the CEFR level shown by THIS answer only (A1, A2, B1, B2 or C1): range, accuracy, fluency (length, linking words), task completion.
+The transcript comes from automatic speech recognition and has NO punctuation: never judge punctuation, and treat any word that sounds like the right one (e.g. "spare of attention" for "attention span", "scroll" for "scrolling" at the end of a sentence) as a recognition mistake, NOT the student's error; never list it as a fix.
+Judge the level mainly by RANGE and what the student attempts (opinions with reasons, linking, conditionals, idioms, used to + -ing…), not by one or two small slips. The answer is only 15–25 seconds long: when you are between two levels, choose the higher one. The student may invent facts; never comment on content or truth.
 Answer ONLY with JSON:
 {"cefr":"B1","strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step"}
 At most 2 strengths and 2 fixes.`;
