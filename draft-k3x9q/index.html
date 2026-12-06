@@ -14623,9 +14623,9 @@ function village(){var a=app();cur={k:"village"};document.body.setAttribute("dat
     e.preventDefault();path=[];holdStop();var d=dirFrom(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}
     hold={d:d,sx:e.clientX,sy:e.clientY,tap:tapTarget(e),k:0,t:setTimeout(function(){if(!hold)return;hold.tap=null;if(hold.d){step(hold.d[0],hold.d[1]);hold.k++}hold.i=setInterval(function(){if(!cv.isConnected)return holdStop();if(hold&&hold.d){step(hold.d[0],hold.d[1]);hold.k++}},150)},300)}});
   cv.addEventListener("pointermove",function(e){if(hold&&e.pointerType!=="mouse"){var d=dirFrom(e);if(d)hold.d=d}});
-  /* a SWIPE (finger moved ≥30 px, like on the Meseland map) walks straight that way until the path ends */
+  /* a SWIPE (finger moved ≥30 px) = ONE step that way (Luisa 06/12) */
   cv.addEventListener("pointerup",function(e){if(hold&&e.pointerType!=="mouse"){var dx=e.clientX-hold.sx,dy=e.clientY-hold.sy,t=hold.tap,quick=!!hold.tap||hold.k<3;holdStop();
-      if(quick&&Math.max(Math.abs(dx),Math.abs(dy))>=30){var sd=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1],x=me.x,y=me.y,n=0;var DR=VIL_B.map(function(b){var d=door(b);return d.x+","+d.y});while(n<40&&!blocked(x+sd[0],y+sd[1])){x+=sd[0];y+=sd[1];n++;if(DR.indexOf(x+","+y)>=0)break}if(n)walkTo(x,y);return}
+      if(quick&&Math.max(Math.abs(dx),Math.abs(dy))>=30){var sd=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1];step(sd[0],sd[1]);return}
       if(t){walkTo(t.x,t.y);return}return}holdStop()});
   ["pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,holdStop)});
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;(function loop(t){if(!cv.isConnected)return;draw(reduce?0:t||0);requestAnimationFrame(loop)})();pop.hidden=true;check();window.scrollTo(0,0);live=true}
