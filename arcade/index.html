@@ -3170,7 +3170,7 @@ var T={en:{
  score:"Score", lives:"Lives", gameOver:"Game over", newBest:"New best level!",
  cert:"Certificate", certD:"You passed the final test. Your certificate is ready.", certNo:"Pass the final test to get your module certificate.", seeCert:"See your certificate",
  nameLbl:"Your name on the certificate", yourName:"Your name", certHint:"Take a screenshot to save or share your certificate.", before:"Before you start", guide:"Grammar guide", guideD:"Read this before the activities.", how:"How it works", exs:"Examples", mist:"Common mistake", tips:"How to avoid common mistakes", tl:"Translanguaging", qc:"Quick check", toActs:"Go to the activities", read:"Read",
- chat:"Real-life chat", chatD:"Choose the best reply in a real conversation.",
+ chat:"Conversation drill", chatD:"Choose the best reply in a real conversation.",
  quiz:"Quiz", quizD:"Short questions with an explanation for each.",
  build:"Sentence builder", buildD:"Build the sentence for the situation. The colours show who, verb, adjective and adverb.",
  match:"Memory match", matchD:"Find each picture and its word.",
@@ -3206,7 +3206,7 @@ var T={en:{
  zap:"Bug zapper", zapD:"Toque nas frases com erro. Mais rápido = mais pontos.", story:"Write the story", storyD:"Olhe as imagens e conte a história. Você recebe o tempo verbal e os verbos; as palavras são suas.", race:"Sentence race", raceD:"Entre na faixa com a próxima palavra. Vença o carro do robô.", lab:"Robot sentence lab", labD:"Monte a sua frase: escolha uma palavra para cada caixa colorida e confira. Cada linha certa dá vida a uma parte do robô.",
  certD:"Você passou na prova final. O seu certificado está pronto.", certNo:"Passe na prova final para receber o certificado do módulo.", seeCert:"Ver o certificado",
  nameLbl:"Seu nome no certificado", yourName:"Your name", certHint:"Tire um print para guardar ou compartilhar o seu certificado.", before:"Antes de começar", guide:"Grammar guide", guideD:"Leia antes das atividades.", how:"Como funciona", exs:"Exemplos", mist:"Erro comum", tips:"Como evitar os erros mais comuns", tl:"Translanguaging", qc:"Quick check", toActs:"Ir para as atividades", read:"Lido",
- chat:"Real-life chat", chatD:"Escolha a melhor resposta em uma conversa real.",
+ chat:"Conversation drill", chatD:"Escolha a melhor resposta em uma conversa real.",
  quiz:"Quiz", quizD:"Perguntas curtas, cada uma com explicação.",
  build:"Sentence builder", buildD:"Monte a frase para a situação. As cores mostram quem, verbo, adjetivo e advérbio.",
  match:"Memory match", matchD:"Encontre cada imagem e a palavra dela.",
@@ -3463,7 +3463,7 @@ function modulePage(m,part){
   if(["a2-1","a2-5","b1-1","b1-4","halloween"].indexOf(m.id)>=0&&betaPage("verbs"))a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){go("verbs")}},h("span",{class:"label"},"🔤 "+t("verbs")),h("h3",null,"go · went · gone"),h("p",null,t("verbsD"))));
   }
   if(part===4){
-  a.appendChild(h("p",{class:"label",style:"margin-top:18px"},"🗣️ "+tx("Talk to the robot","Converse com o robô")));
+  a.appendChild(h("p",{class:"label",style:"margin-top:18px"},"🗣️ "+tx("Conversation drill","Treino de conversa")));
   a.appendChild(h("div",{class:"grid"},["chat"].map(card)));
   a.appendChild(h("p",{class:"label",style:"margin-top:18px"},"🧰 Expressions you can use"));
   if(EXP[m.id])a.appendChild(h("button",{class:"card guide notch ty-study",onclick:function(){expr(m)}},
@@ -31825,7 +31825,7 @@ function send(txt){txt=(txt||"").trim();if(!txt||L.busy)return;var inp=document.
   SB.functions.invoke("speak-feedback",{body:{kind:"chat",task:L.sc.task,level:L.sc.lv,history:hist,message:txt}}).then(function(r){L.busy=false;ty&&ty.remove();if(av)av.src=LUME_IMG("neutral");var d=r&&r.data;
     if(!d||r.error){add("ai","Sorry, I couldn't answer right now. Please try again in a moment.");return}
     if(d.limit){add("ai","That's all for today! 🌙 You used your 10 messages. Come back tomorrow and we'll keep talking.");L.left=0;leftTxt();
-      try{var mm=typeof obNext==="function"?obNext():null;if(mm&&typeof run==="function"){var c=document.querySelector(".lu-chat");c.appendChild(h("button",{type:"button",class:"lu-send",style:"align-self:flex-start;margin-top:6px",onclick:function(){run(mm,"chat")}},"🤖 Keep practising: Real-life chat with the robot"));c.scrollTop=c.scrollHeight}}catch(e){}return}
+      try{var mm=typeof obNext==="function"?obNext():null;if(mm&&typeof run==="function"){var c=document.querySelector(".lu-chat");c.appendChild(h("button",{type:"button",class:"lu-send",style:"align-self:flex-start;margin-top:6px",onclick:function(){run(mm,"chat")}},"🤖 Keep practising: Conversation drill"));c.scrollTop=c.scrollHeight}}catch(e){}return}
     if(d.fix)addFix(d.fix);add("ai",d.reply);L.hist.push({who:"ai",text:d.reply});L.left=d.left==null?null:d.left;leftTxt();speak(d.reply)}).catch(function(){L.busy=false;ty&&ty.remove();add("ai","Sorry, I couldn't answer right now.")})}
 function start(sc){L.sc=sc;L.hist=[{who:"ai",text:sc.open}];var c=document.querySelector(".lu-chat");if(c)c.innerHTML="";add("ai",sc.open);speak(sc.open);
   Array.prototype.forEach.call(document.querySelectorAll(".lu-sc button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===sc.k?"true":"false")})}
