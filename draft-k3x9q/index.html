@@ -33003,8 +33003,11 @@ obIntro=function(){var T=S.obTmp||(S.obTmp={}),cam=T.goal==="cam",LQ=typeof wind
   if(LQ)list.push(["quest","🎮","Level Quest","About 6 minutes. Climb 5 floors with 3 hearts.","🇧🇷 Um jogo: suba os andares"]);
   list.push(["full","🎯","Full diagnostic","About 10 minutes. The most precise.","🇧🇷 Diagnóstico completo, uns 10 minutos"]);
   var ch=obOpts(list,function(v){if(v==="quest")return quest();obTest(v==="full")});ch.classList.add("ob4t");
-  [].forEach.call(ch.children,function(b,i){var k=list[i][0];if(k==="quest"){b.classList.add("ob4feat");b.appendChild(h("span",{class:"ob4badge"},"⭐ New game"))}
-    if(k==="full"&&cam)b.appendChild(h("span",{class:"ob4badge cam"},"BEST FOR CAMBRIDGE"))});
+  [].forEach.call(ch.children,function(b,i){var k=list[i][0];
+    /* Luisa 06/12: Level Quest is the recommended test for everyone; Full diagnostic is recommended only for international exams */
+    if(k==="quest"&&!cam){b.classList.add("ob4feat");b.appendChild(h("span",{class:"ob4badge"},"⭐ Recommended"))}
+    if(k==="full"&&cam){b.classList.add("ob4feat");b.appendChild(h("span",{class:"ob4badge"},"⭐ Recommended for exams"))}});
+  if(cam&&list.length>1&&list[1][0]==="full"&&list[0][0]==="quest"){ch.insertBefore(ch.children[1],ch.children[0]);list.reverse()}
   var lv=h("div",{class:"ob4chips",hidden:true,role:"group","aria-label":"Choose your level"});
   OBLV.forEach(function(L){lv.appendChild(h("button",{type:"button",class:"ob4c",onclick:function(){T.selfLv=L;fin(L)}},L))});
   function fin(L){obWeek(function(){obFinish(L,null)},obIntro)}
