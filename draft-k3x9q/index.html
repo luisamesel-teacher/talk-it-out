@@ -31384,7 +31384,7 @@ var css=""+
 "#app .ws button:focus-visible,#app .ws textarea:focus-visible,#app .ws input:focus-visible{outline:3px solid var(--wsY);outline-offset:2px}"+
 "#app .ws-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:4px 0 16px}"+
 "#app .ws-top .ws-k{display:block;font:700 13px/1 var(--label,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#4cc9f0;margin-bottom:6px}"+
-"#app .ws-top h1{margin:0;font:800 34px/1.05 var(--display,sans-serif);color:var(--wsY);text-shadow:0 0 22px rgba(255,209,102,.3)}"+
+"#app .ws-top h1{margin:0;font:800 44px/1.02 'Bricolage Grotesque',var(--display,sans-serif);color:var(--wsY);text-shadow:0 0 18px rgba(255,209,102,.35);letter-spacing:-.01em}.ws-top h1 em{font-style:normal;color:#4cc9f0;text-shadow:0 0 16px rgba(76,201,240,.6)}.ws-hero{padding-left:16px;border-left:4px solid #4cc9f0}.ws-tag{margin:8px 0 0;font:600 17px/1.35 var(--body,sans-serif);color:#dfe3ff}"+
 "#app .ws-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}"+
 "#app .ws-seg{display:inline-flex;background:#12152e;border:2px solid var(--wsL);border-radius:999px;padding:3px}"+
 "#app .ws-seg button{border:0;background:transparent;color:var(--wsM);font-weight:700;font-size:15px;min-height:38px;padding:6px 14px;border-radius:999px}"+
@@ -31563,7 +31563,7 @@ function draw(root,first){var d=st(),L=WS_LV[d.lv],ss=steps(d);if(d.step>=ss.len
  var lvSeg=h("div",{class:"ws-seg",role:"group","aria-label":"Exam level"},["B2","C1"].map(function(k){return h("button",{type:"button","aria-pressed":d.lv===k?"true":"false",onclick:function(){if(d.lv===k)return;var was=ss[d.step];d.lv=k;var n=steps(d);d.step=Math.max(0,n.indexOf(was));if(d.step<0)d.step=0;sv();shown={};draw()}},WS_LV[k].name)}));
  var nb=h("button",{type:"button",class:"ws-link"+(confirmNew?" warn":""),onclick:function(){if(!confirmNew){confirmNew=true;draw();return}
    S.studio={lv:d.lv,p:d.p};st();confirmNew=false;shown={};save();draw();toast("New essay. Good luck!")}},confirmNew?"Sure? Delete this draft":"↺ New essay");
- root.appendChild(h("div",{class:"ws-top"},h("div",null,h("span",{class:"ws-k"},"✍️ Cambridge writing"),h("h1",null,"Writing Studio")),h("div",{class:"ws-tools"},lvSeg,nb)));
+ root.appendChild(h("div",{class:"ws-top"},h("div",{class:"ws-hero"},h("span",{class:"ws-k"},"✍️ Cambridge writing · "+(d.lv==="b2"?"B2 First":"C1 Advanced")+" · Part 1"),h("h1",null,"Writing ",h("em",null,"Studio")),h("p",{class:"ws-tag"},"Plan it. Write it. Watch your essay take shape.")),h("div",{class:"ws-tools"},lvSeg,nb)));
  /* stepper */
  var ol=h("ol",{class:"ws-steps","aria-label":"Steps"});
  ss.forEach(function(k,i){var done=i<d.step||(WS_LV[d.lv].parts.indexOf(k)>=0&&wc(d.txt[k])>=8);
