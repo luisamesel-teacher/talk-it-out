@@ -14574,7 +14574,7 @@ function vilActs(b){var nx=vilNext();
   return []}
 function village(){var a=app();cur={k:"village"};document.body.setAttribute("data-page","village");
   var T=16,W=20,H=13,cv=h("canvas",{width:"1280",height:"832",class:"vil-cv",role:"img","aria-label":"Village map. Use the arrow keys, the buttons or tap a building."}),g=cv.getContext("2d");g.scale(4,4);g.imageSmoothingEnabled=false;
-  var pop=h("div",{class:"vil-pop","aria-live":"polite"}),hud=h("div",{class:"vil-hud"},"Tap where you want to go · hold to keep walking");
+  var pop=h("div",{class:"vil-pop","aria-live":"polite"}),hud=h("div",{class:"vil-hud"},"Tap or swipe to walk · hold to keep walking");
   var stage=h("div",{class:"vil-stage"},cv,hud);
   var quick=h("div",{class:"vil-quick",role:"group","aria-label":"Go straight to a building"});
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"🏘️ Meseland"),h("h1",null,"The Village"),h("p",{class:"hint"},"Walk to a house to open that part of the course. Or tap a name below.")));
@@ -14620,9 +14620,12 @@ function village(){var a=app();cur={k:"village"};document.body.setAttribute("dat
   function tapTarget(e){var r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);var hit=VIL_B.filter(function(b){return x>=b.x-1&&x<b.x+4&&y>=b.y-1&&y<b.y+3})[0];return hit?door(hit):{x:x,y:y}}
   cv.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"){var t=tapTarget(e);walkTo(t.x,t.y);return}
     e.preventDefault();path=[];holdStop();var d=dirFrom(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}
-    hold={d:d,tap:tapTarget(e),t:setTimeout(function(){if(!hold)return;hold.tap=null;if(hold.d)step(hold.d[0],hold.d[1]);hold.i=setInterval(function(){if(!cv.isConnected)return holdStop();if(hold&&hold.d)step(hold.d[0],hold.d[1])},150)},280)}});
+    hold={d:d,sx:e.clientX,sy:e.clientY,tap:tapTarget(e),k:0,t:setTimeout(function(){if(!hold)return;hold.tap=null;if(hold.d){step(hold.d[0],hold.d[1]);hold.k++}hold.i=setInterval(function(){if(!cv.isConnected)return holdStop();if(hold&&hold.d){step(hold.d[0],hold.d[1]);hold.k++}},150)},300)}});
   cv.addEventListener("pointermove",function(e){if(hold&&e.pointerType!=="mouse"){var d=dirFrom(e);if(d)hold.d=d}});
-  cv.addEventListener("pointerup",function(e){if(hold&&hold.tap&&e.pointerType!=="mouse"){var t=hold.tap;holdStop();walkTo(t.x,t.y);return}holdStop()});
+  /* a SWIPE (finger moved ≥30 px, like on the Meseland map) walks straight that way until the path ends */
+  cv.addEventListener("pointerup",function(e){if(hold&&e.pointerType!=="mouse"){var dx=e.clientX-hold.sx,dy=e.clientY-hold.sy,t=hold.tap,quick=!!hold.tap||hold.k<3;holdStop();
+      if(quick&&Math.max(Math.abs(dx),Math.abs(dy))>=30){var sd=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1],x=me.x,y=me.y,n=0;var DR=VIL_B.map(function(b){var d=door(b);return d.x+","+d.y});while(n<40&&!blocked(x+sd[0],y+sd[1])){x+=sd[0];y+=sd[1];n++;if(DR.indexOf(x+","+y)>=0)break}if(n)walkTo(x,y);return}
+      if(t){walkTo(t.x,t.y);return}return}holdStop()});
   ["pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,holdStop)});
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;(function loop(t){if(!cv.isConnected)return;draw(reduce?0:t||0);requestAnimationFrame(loop)})();pop.hidden=true;check();window.scrollTo(0,0);live=true}
 /* LUISA-41: village hidden until Luisa approves a new version */window.VILLAGE_ON=false;(function(){var r2=route;route=function(){var kp=location.hash.replace("#","").split("/");if(kp[0]==="village"&&window.VILLAGE_ON&&S.name&&!window.NINTH&&!window.ONLY_GAMES){bar();village();return}return r2.apply(this,arguments)}})();
