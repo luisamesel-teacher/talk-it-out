@@ -33102,7 +33102,9 @@ var st=document.createElement("style");st.textContent=
  ".ysk-b{display:flex;gap:4px}.ysk-b i{width:16px;height:16px;border-radius:4px;background:#2b3270}.ysk-b i.on{background:#4fd8ff;box-shadow:0 0 8px #4fd8ff66}"+
  ".ysk-w{font-size:14px;font-weight:700;color:#c9d1ff}.ysk-w.st{color:#6fe3a5}.ysk-w.nx{color:#ffd166}"+
  ".ysk-note{margin:2px 0 0;font-size:14px;color:#c9d1ff}.ysk-note b{color:#ffd166}"+
- "@media (max-width:420px){.ysk-r{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.ysk-w{grid-column:1/-1}}";
+ "@media (max-width:420px){.ysk-r{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.ysk-w{grid-column:1/-1}}"+
+ ".ysk-L,.ysk-R{display:grid;gap:10px;justify-items:center;min-width:0}.ysk-R{justify-items:stretch}.ysk-R .card{margin:0!important}"+
+ "@media (min-width:1000px){body[data-page=ob] .card.obres.ysk-2c{max-width:1080px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start;text-align:center}.ysk-2c .ysk-L{position:sticky;top:12px;padding-top:8px}}";
 document.head.appendChild(st);
 function idx(l){return L5.indexOf(String(l||"").replace(/[+-].*$/,"").toUpperCase())}
 var or=obResult;obResult=function(){var r=or.apply(this,arguments);try{
@@ -33122,6 +33124,10 @@ var or=obResult;obResult=function(){var r=or.apply(this,arguments);try{
   var g=idx(P.gram||(P.gr&&P.gr.lv)),s=idx(sp.cefr);
   if(s>=0&&g>=0&&g-s>=2)box.appendChild(h("p",{class:"ysk-note"},h("b",null,"You know it — speaking it is the next step.")));
   var anchor=R.querySelector(".b9-lts")||R.querySelector("details");if(anchor)R.insertBefore(box,anchor);else R.appendChild(box);
+  /* desktop: two columns so the result fits the screen (left = starting point; right = skills, what's next, details) */
+  if(!R.querySelector(".ysk-L")){var Lc=h("div",{class:"ysk-L"}),Rc=h("div",{class:"ysk-R"});
+    [].slice.call(R.children).forEach(function(c){if(c.matches(".ysk,.b9-lts,details,.spkcard,.lu-spk")||/speaking/i.test((c.querySelector&&c.querySelector("h3")||{}).textContent||""))Rc.appendChild(c);else Lc.appendChild(c)});
+    R.appendChild(Lc);R.appendChild(Rc);R.classList.add("ysk-2c")}
 }catch(e){if(window.console)console.warn("Your skills:",e)}return r};
 }catch(e){if(window.console)console.warn("Your skills:",e)}})();
 </script>
