@@ -23315,6 +23315,9 @@ function gsMore(m,p){var id=m.base?m.base.id:m.id,G=GR[id],ix=G?G.pts.indexOf(p)
     box.appendChild(h("div",{class:"gsmb"},h("b",null,"Português × English"),gxWhyEl(gxWhy(id,ix,x),m.lv),pr,x.note?h("p",{class:"gspt",lang:"pt"},sents(supStr(x.note,m)).filter(function(z){return z.trim()}).map(function(z){return h("span",{class:"tipl"},z)})):null))}
   if(x&&x.tips&&x.tips.length)box.appendChild(h("div",{class:"gsmb"},h("b",null,"💡 Tips"),h("ul",null,x.tips.map(function(t){return h("li",null,sents(supStr(t,m)).filter(function(z){return z.trim()}).map(function(z){return h("span",{class:"tipl"},z)}))}))));
   try{var nt=lsNotes(m,p);if(nt&&[].concat(nt).length)box.appendChild(h("div",{class:"gsmb"},nt))}catch(e){}
+  /* 06/12 (item 30): the "PT × EN" label only when the box really has the Portuguese contrast; otherwise it is "💡 Tips" */
+  var hasPT=m.lv!=="C1"&&(!!p.pt||!!(x&&x.tl&&x.tl.length));
+  if(box.children.length&&!hasPT)return h("details",{class:"gsmore"},h("summary",null,h("span",{class:"gsmore-pill"},"💡 Tips"),sf.length?" Short forms and tips":" Tips"),box);
   return box.children.length?h("details",{class:"gsmore"},h("summary",null,h("span",{class:"gsmore-pill"},"🇧🇷 PT × EN"),gxWhy(id,ix,x)?(/^A/.test(m.lv||"")?" Por que o brasileiro erra isso + dicas":tx(" Why Brazilians make this mistake + tips"," Por que o brasileiro erra isso + dicas")):tx(" Portuguese, short forms and tips"," Português, formas curtas e dicas")),box):null}
 /* GSL-A1 */
 /* LUISA-GSA1 (01/12): 4-slide decks for every A1 core grammar point (a1-2 … a1-5) + uses cards for a1-1 Verb to be */
