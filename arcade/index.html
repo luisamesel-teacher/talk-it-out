@@ -30525,7 +30525,7 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
   function eStep(b,avoid){var P=exPool(b).filter(function(x){return (avoid||[]).indexOf(x.e)<0});if(!P.length)return avoid&&avoid.length?null:{k:"e",m:b.id,e:null};
     var i=Math.abs(((S.dmN||0)*7+today())%P.length);return {k:"e",m:b.id,e:P[i].e}}
   function build(){var c=dmCur();if(!c)return null;var b=bOf(c.m);if(!b)return null;
-    var it=[c],g=gStep(b,c);if(g)it.push(g);it.push(eStep(b));
+    var it=[c],g=gStep(b,c);if(g)it.push(g);it.push(window.dmSpk&&window.dmSpk()?{k:"s",m:b.id}:eStep(b));
     c.t=lLabel(c);S.dmN=(S.dmN||0)+1;S.dm={v:1,id:S.dmN,d0:today(),it:it,ok:{},r:0};save();return S.dm}
   function dmGet(){if(!on())return null;var D=S.dm;
     if(window.GHOST)return D&&D.v===1?D:null;
@@ -30547,6 +30547,7 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
   function dmN(D){D=D||S.dm;if(!D)return 0;return D.it.filter(function(s,i){return !!D.ok[i]}).length}
   function dmFirst(D){D=D||S.dm;if(!D)return -1;for(var i=0;i<D.it.length;i++)if(!D.ok[i])return i;return -1}
   function hitG(k){var D=S.dm;if(!D||D.v!==1||window.GHOST)return;D.it.forEach(function(s,i){if(s.k==="g"&&s.g===k&&!D.ok[i]){D.ok[i]=1;window.DMJUST=i}});save();dmTick(true)}
+  function hitS(){var D=S.dm;if(!D||D.v!==1||window.GHOST)return;D.it.forEach(function(s,i){if(s.k==="s"&&!D.ok[i]){D.ok[i]=1;window.DMJUST=i}});save();dmTick(true)}window.dmHitS=hitS;
   function hitE(){var D=S.dm;if(!D||D.v!==1||window.GHOST)return;D.it.forEach(function(s,i){if(s.k==="e"&&!D.ok[i]){D.ok[i]=1;window.DMJUST=i}});save();dmTick(true)}
   /* open a step (never a chooser) */
   function openL(s){var b=bOf(s.m);if(!b){go("home");return}
@@ -30559,15 +30560,16 @@ function b13Kick(I){try{var G=typeof dpOn==="function"&&dpOn()?dpGet():null;if(!
     var played=false;try{played=mhPlayed(b,s.g)}catch(e){}
     S.pick=S.pick||{};if(!S.pick[key])S.pick[key]=1;S.gplayK=S.gplayK||{};S.gplayK[key]=1;save();window.FROMA="mission";if(played)GP.quick=key;GAMES[s.g](b)}
   function openE(s){window.DMEX=s.e||null;go("myex")}
-  function openStep(s){if(!s)return;if(s.k==="l")openL(s);else if(s.k==="g")openG(s);else openE(s)}
+  function openStep(s){if(!s)return;if(s.k==="l")openL(s);else if(s.k==="g")openG(s);else if(s.k==="s")go("lume");else openE(s)}
   window.dmOpen=function(i){var D=dmGet();if(!D)return;if(i==null)i=dmFirst(D);if(i<0)return;openStep(D.it[i])};
-  function label(s){if(s.k==="l")return s.t||lLabel(s);if(s.k==="g")return [GICONS[s.g]||"🎮",t(s.g)];
+  function label(s){if(s.k==="s")return ["🗣️","Chat with Lume ("+Math.min(3,window.dmLumeN?dmLumeN():0)+"/3 messages)"];if(s.k==="l")return s.t||lLabel(s);if(s.k==="g")return [GICONS[s.g]||"🎮",t(s.g)];
     return ["✨",s.e?"Expression: “"+s.e+"”":"Review an expression · My expressions"]}
-  function mins(s){return s.k==="l"?MIN[s.b]||5:s.k==="g"?3:2}
+  function mins(s){return s.k==="s"?4:s.k==="l"?MIN[s.b]||5:s.k==="g"?3:2}
   /* swap: one a week */
   function swLeft(){return !(S.dmSw&&S.dmSw.w===wk())}
   function swFor(D,i){var s=D.it[i],b=bOf(s.m);if(!b||D.ok[i])return null;
     if(s.k==="g"){if(s.d1&&!(S.d1&&S.d1.done))return null;var avoid=D.it.filter(function(x){return x.k==="g"}).map(function(x){return x.g});var l=D.it.filter(function(x){return x.k==="l"})[0]||{};var g=gStep(b,{b:l.b,n:l.n},avoid);return g}
+    if(s.k==="s"){var e2=eStep(b);return e2&&e2.e?e2:null}
     if(s.k==="e"){var e=eStep(b,[s.e]);return e&&e.e?e:null}
     var c=dmCur();if(!c||(c.m===s.m&&c.n===s.n&&c.b===s.b))return null;c.t=lLabel(c);return c}
   function swap(i,card){var D=dmGet();if(!D||!swLeft())return;var ns=swFor(D,i);if(!ns)return;D.it[i]=ns;delete D.ok[i];S.dmSw={w:wk()};save();dmTick(true);
@@ -32177,7 +32179,7 @@ function send(txt){txt=(txt||"").trim();if(!txt||L.busy)return;var inp=document.
     if(!d||r.error){add("ai","Sorry, I couldn't answer right now. Please try again in a moment.");return}
     if(d.limit){add("ai","That's all for today! 🌙 You used your 10 messages. Come back tomorrow and we'll keep talking.");L.left=0;leftTxt();
       try{var mm=typeof obNext==="function"?obNext():null;if(mm&&typeof run==="function"){var c=document.querySelector(".lu-chat");c.appendChild(h("button",{type:"button",class:"lu-send",style:"align-self:flex-start;margin-top:6px",onclick:function(){run(mm,"chat")}},"🤖 Keep practising: Conversation drill"));c.scrollTop=c.scrollHeight}}catch(e){}return}
-    if(d.fix)addFix(d.fix);add("ai",d.reply);L.hist.push({who:"ai",text:d.reply});L.left=d.left==null?null:d.left;leftTxt();speak(d.reply)}).catch(function(){L.busy=false;ty&&ty.remove();add("ai","Sorry, I couldn't answer right now.")})}
+    if(d.fix)addFix(d.fix);add("ai",d.reply);L.hist.push({who:"ai",text:d.reply});L.left=d.left==null?null:d.left;leftTxt();speak(d.reply);try{window.dmLumeOK&&dmLumeOK()}catch(e){}}).catch(function(){L.busy=false;ty&&ty.remove();add("ai","Sorry, I couldn't answer right now.")})}
 function start(sc){L.sc=sc;L.hist=[{who:"ai",text:sc.open}];var c=document.querySelector(".lu-chat");if(c)c.innerHTML="";add("ai",sc.open);speak(sc.open);
   Array.prototype.forEach.call(document.querySelectorAll(".lu-sc button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===sc.k?"true":"false")})}
 var PLACES=[["💼","at work"],["✈️","on a trip"],["🍽️","at a restaurant or shop"],["🩺","at the doctor's"],["📞","on the phone"],["🏠","at home or with neighbours"]];
@@ -33238,6 +33240,20 @@ window.tioSpCheck=function(start,sp,render,cls,cb){
       var hn=c.querySelector(":scope > .hint");if(hn&&/Finish one round/.test(hn.textContent))hn.textContent="Win or lose, one round finishes the lesson."}}catch(e){}return r}}
   if(typeof lsFoot==="function"){var ft=lsFoot;lsFoot=function(){var el=ft.apply(this,arguments);try{var s=LS&&LS.steps[LS.i];if(s&&s.k==="game"){var hn=el.querySelector(".lsn-foot .hint");if(hn)hn.replaceWith(h("span",null))}}catch(e){}return el}}
   if(typeof lsGo==="function"&&typeof LSG0==="function"){var g=lsGo;lsGo=function(j){try{if(LS&&LS.sh&&!LS.pick&&!LS.alone&&!LS.sk1&&j===LS.i-1&&j>=0&&lsBlkOf(LS.steps[j])!==lsBlkOf(LS.steps[LS.i])){LSG0(j);return}}catch(e){}return g.apply(this,arguments)}}
+})();
+</script>
+<script>/* === REFORÇO DE SPEAKING (06/12, aprovado pela Luisa) ===
+   When the level check shows speaking below the starting level, or the student chose "Speaking" in
+   "What do you want to improve most?", today's mission swaps the expression step for "Chat with Lume
+   (3 messages)" every other day; everyone else gets it once a week. Friendly wording, never "weak". */
+(function(){
+  var LV=["A1","A2","B1","B2","C1","C2"];
+  function weak(){try{var O=S.ob||{},P=O.pil||{},a=LV.indexOf(String(O.start||"").slice(0,2)),sp=P.sp&&P.sp.cefr||P.quest&&P.quest.spHint||"",b=LV.indexOf(String(sp).toUpperCase().slice(0,2));return a>=0&&b>=0&&b<a}catch(e){return false}}
+  function wants(){try{return ((S.ob||{}).improve||[]).indexOf("speak")>=0}catch(e){return false}}
+  window.dmSpkWeak=weak;
+  window.dmSpk=function(){try{if(typeof SB==="undefined"||!SB||!SB.functions||!S.name)return false;var w=weak()||wants();return w?today()%2===0:today()%7===0}catch(e){return false}};
+  window.dmLumeN=function(){var L=S.lumeDay;return L&&L.d===today()?L.n:0};
+  window.dmLumeOK=function(){try{var L=S.lumeDay;if(!L||L.d!==today())L=S.lumeDay={d:today(),n:0};L.n++;save();if(L.n>=3&&window.dmHitS)dmHitS()}catch(e){}};
 })();
 </script>
 </body></html>
