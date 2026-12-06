@@ -1,7 +1,11 @@
-// Talk It Out · speak-feedback (Supabase Edge Function)
-// The page sends what the student said (text from the browser's speech recognition).
+// Talk It Out · AI functions (Supabase Edge Function "speak-feedback")
+// kind = "speak" (20 s speaking check) · "essay" (Writing Studio correction) · "chat" (conversation turn)
 // The API key stays here, on the server (secret ANTHROPIC_API_KEY). Audio is never sent or stored.
+// Daily limits per student (beta), counted in public.ai_usage via public.ai_use(); the teacher has no limit.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+
+const LIMITS: Record<string, number> = { speak: 3, essay: 1, chat: 10 };
+const MODEL = "claude-haiku-5-5";
 
 const ALLOWED = [
   "https://talk-it-out.pages.dev",
@@ -24,16 +28,47 @@ function json(body: unknown, status: number, h: Record<string, string>) {
   return new Response(JSON.stringify(body), { status, headers: { ...h, "Content-Type": "application/json" } });
 }
 
-const SYSTEM = `You are the speaking coach of Talk It Out, an online English course for Brazilian adults created by the teacher Luisa Mesel.
-You receive a transcript of what a student said out loud (from automatic speech recognition: ignore punctuation, capital letters and words that look like recognition mistakes).
-Your feedback style:
-- Warm, specific and short. Strengths come first.
-- Correct only CLEAR errors that matter for communication or are classic Brazilian mistakes (e.g. "I have 30 years", "people is", missing subject "is good", "make a question"). Never more than 2 corrections.
-- Every correction shows the student's words, the better version and a one-line reason with a complete example.
-- Never invent things the student did not say.
-Estimate the CEFR level shown by THIS answer only (A1, A2, B1, B2 or C1), considering range, accuracy, fluency (length, linking words) and task completion.
-Answer ONLY with JSON, no other text:
-{"cefr":"B1","strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step"}`;
+const STYLE = `You work for Talk It Out, an online English course for Brazilian adults created by the teacher Luisa Mesel.
+Feedback style: warm, specific and short; strengths first; correct only CLEAR errors (wrong in context, or classic Brazilian mistakes such as "I have 30 years", "people is", missing subject "is good", "make a question", "since 3 years"). Never correct choices that are acceptable in the context. Every correction shows the student's words, a better version and a one-line reason with a complete example. Never invent things the student did not write or say.`;
+
+const SPEAK = `${STYLE}
+You receive a transcript of what a student said out loud (automatic speech recognition: ignore punctuation, capital letters and words that look like recognition mistakes).
+Estimate the CEFR level shown by THIS answer only (A1, A2, B1, B2 or C1): range, accuracy, fluency (length, linking words), task completion.
+Answer ONLY with JSON:
+{"cefr":"B1","strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step"}
+At most 2 strengths and 2 fixes.`;
+
+const ESSAY = `${STYLE}
+You are an experienced Cambridge examiner. You receive a Part 1 essay (B2 First or C1 Advanced) and its task.
+Assess it with the four official criteria (Content, Communicative Achievement, Organisation, Language), each 0–5, using the public Cambridge assessment scales for that exam.
+Then give: up to 2 strengths, up to 5 clear corrections, and up to 3 "upgrade" hints: point to a simple or repeated word (good, big, thing, very, important…) and ask the student to find a more precise word themselves — do NOT give the synonym.
+Answer ONLY with JSON:
+{"scores":{"content":4,"communicative":3,"organisation":4,"language":3},"strengths":["..."],"fix":[{"said":"...","better":"...","why":"..."}],"upgrade":[{"word":"good","hint":"Find a more precise adjective for a benefit (it starts with 'b')."}],"next":"one short next step"}`;
+
+const CHAT = `${STYLE}
+You are the friendly AI conversation partner of Talk It Out. You role-play the situation given below so the student can practise speaking.
+Rules: stay in the situation; keep YOUR replies short (1–3 sentences, max 40 words) and at the student's level; always end with a question or a prompt that keeps the conversation going; be natural, never robotic; family friendly.
+If the student's last message has a clear error, add ONE gentle correction; otherwise "fix" is null.
+Answer ONLY with JSON:
+{"reply":"your next line in the conversation","fix":{"said":"...","better":"...","why":"..."}}`;
+
+async function ask(system: string, content: string, maxTokens: number) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "x-api-key": Deno.env.get("ANTHROPIC_API_KEY")!,
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, thinking: { type: "disabled" }, system, messages: [{ role: "user", content }] }),
+  });
+  if (!r.ok) throw new Error("ai " + r.status + " " + (await r.text()).slice(0, 200));
+  const out = await r.json();
+  const text = (out.content || []).map((c: { text?: string }) => c.text || "").join("");
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error("format " + text.slice(0, 200));
+  return JSON.parse(m[0]);
+}
 
 Deno.serve(async (req) => {
   const h = cors(req.headers.get("origin"));
@@ -41,41 +76,65 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method" }, 405, h);
   try {
     const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_ANON_KEY") || "";
-    const sb = createClient(Deno.env.get("SUPABASE_URL")!, key);
-    const { data } = await sb.auth.getUser(token);
-    if (!data || !data.user) return json({ error: "login" }, 401, h);
+    const url = Deno.env.get("SUPABASE_URL")!;
+    const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data } = await admin.auth.getUser(token);
+    const user = data && data.user;
+    if (!user) return json({ error: "login" }, 401, h);
 
     const b = await req.json().catch(() => ({}));
-    const said = String(b.transcript || "").slice(0, 1500).trim();
-    const task = String(b.task || "").slice(0, 300);
-    const level = String(b.level || "").slice(0, 4);
-    const mode = b.mode === "placement" ? "placement test" : "lesson practice";
-    if (said.split(/\s+/).filter(Boolean).length < 3) return json({ tooShort: true }, 200, h);
+    const kind = b.kind === "essay" ? "essay" : b.kind === "chat" ? "chat" : "speak";
 
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": Deno.env.get("ANTHROPIC_API_KEY")!,
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "claude-haiku-5-5",
-        max_tokens: 1500,
-        thinking: { type: "disabled" },
-        system: SYSTEM,
-        messages: [{ role: "user", content: `Mode: ${mode}\nTask: ${task}\nLevel of the lesson: ${level || "unknown"}\nStudent said: """${said}"""` }],
-      }),
-    });
-    if (!r.ok) return json({ error: "ai", status: r.status, raw: (await r.text()).slice(0, 300) }, 502, h);
-    const out = await r.json();
-    const text = (out.content || []).map((c: { text?: string }) => c.text || "").join("");
-    const m = text.match(/\{[\s\S]*\}/);
-    if (!m) return json({ error: "format", raw: JSON.stringify(out).slice(0, 400) }, 502, h);
-    let fb;
-    try { fb = JSON.parse(m[0]); } catch (_p) { return json({ error: "parse", raw: text.slice(0, 600) }, 502, h); }
-    return json({ cefr: fb.cefr, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "" }, 200, h);
+    // the teacher has no daily limit
+    let teacher = false;
+    try {
+      const asUser = createClient(url, Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+        global: { headers: { Authorization: "Bearer " + token } },
+      });
+      const r = await asUser.rpc("is_admin");
+      teacher = r.data === true;
+    } catch (_e) { teacher = false; }
+
+    // validate the input BEFORE counting a use
+    const task = String(b.task || "").slice(0, 1200);
+    const level = String(b.level || "").slice(0, 8);
+    let content = "", system = "", maxTokens = 800;
+    if (kind === "speak") {
+      const said = String(b.transcript || "").slice(0, 1500).trim();
+      if (said.split(/\s+/).filter(Boolean).length < 3) return json({ tooShort: true }, 200, h);
+      system = SPEAK;
+      content = `Mode: ${b.mode === "placement" ? "placement test" : "lesson practice"}\nTask: ${task}\nLevel of the lesson: ${level || "unknown"}\nStudent said: """${said}"""`;
+    } else if (kind === "essay") {
+      const essay = String(b.essay || "").slice(0, 4000).trim();
+      if (essay.split(/\s+/).filter(Boolean).length < 60) return json({ tooShort: true }, 200, h);
+      system = ESSAY; maxTokens = 1500;
+      content = `Exam: ${level === "b2" ? "B2 First" : "C1 Advanced"}\nTask: ${task}\nEssay:\n"""${essay}"""`;
+    } else {
+      const hist = Array.isArray(b.history) ? b.history.slice(-10) : [];
+      const last = String(b.message || "").slice(0, 600).trim();
+      if (!last) return json({ tooShort: true }, 200, h);
+      system = CHAT;
+      const lines = hist.map((m: { who?: string; text?: string }) => (m.who === "ai" ? "Partner: " : "Student: ") + String(m.text || "").slice(0, 400)).join("\n");
+      content = `Situation: ${task || "A friendly chat about the student's week."}\nStudent level: ${level || "unknown"}\nConversation so far:\n${lines}\nStudent: ${last}`;
+    }
+
+    let used = 0;
+    if (!teacher) {
+      const u = await admin.rpc("ai_use", { target: user.id, what: kind, lim: LIMITS[kind] });
+      if (u.error) return json({ error: "usage", msg: u.error.message }, 500, h);
+      used = u.data as number;
+      if (used < 0) return json({ limit: true, kind, max: LIMITS[kind] }, 200, h);
+    }
+
+    const fb = await ask(system, content, maxTokens);
+    const left = teacher ? null : LIMITS[kind] - used;
+    if (kind === "speak") {
+      return json({ cefr: fb.cefr, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "", left }, 200, h);
+    }
+    if (kind === "essay") {
+      return json({ scores: fb.scores || {}, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 5), upgrade: (fb.upgrade || []).slice(0, 3), next: fb.next || "", left }, 200, h);
+    }
+    return json({ reply: String(fb.reply || ""), fix: fb.fix && fb.fix.said ? fb.fix : null, left }, 200, h);
   } catch (e) {
     return json({ error: "server", msg: String(e).slice(0, 300) }, 500, h);
   }
