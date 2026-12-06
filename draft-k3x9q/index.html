@@ -3386,7 +3386,7 @@ function home(){
   function lab(ic,name,sub,k){if(!betaPage(k))return null;sub=sub||LABD[k];return h("button",{class:"card",onclick:function(){go(k)}},h("span",{class:"em","aria-hidden":"true"},ic),h("span",null,name,sub?h("small",null,sub):null))}
   a.appendChild(h("div",{class:"labs"},
     lab("🕹️","Arcade","All the games","arcade"),lab("🔁",t("rev"),nd?nd+" "+t("revDue"):"","review"),lab("🔢",t("num"),"","numbers"),lab("🖼️",t("words"),"","words"),lab("🧱",t("gym"),"","sentences"),lab("🎬",t("cultT"),"","culture"),
-    lab("🔊",t("spell"),"","spelling"),lab("✉️",t("mail"),"","emails"),lab("📝","Essay lab","","essays"),lab("🔤",t("verbs"),"","verbs"),
+    lab("🔊",t("spell"),"","spelling"),lab("✉️",t("mail"),"","emails"),lab("📝","Essay lab","","essays"),lab("✍️","Writing Studio","Cambridge essays, live preview","studio"),lab("🔤",t("verbs"),"","verbs"),
     lab("📓",t("nb"),ne?ne+" "+t("nbCount"):"","mistakes")));
   var stars=0,tests=0;M.concat(X).forEach(function(m){stars+=modStars(m);if(passed(m))tests++});
   if(stars||tests||ne||Object.keys(S.srs||{}).length)a.appendChild(progressCard());
@@ -9543,7 +9543,7 @@ var STAGS={
 "transport":"transporte meios de transporte by on in ônibus carro trem quanto tempo demora",
 "doctor":"médico saúde sintomas doença corpo dor have hurt feel"};
 var SGTAGS={tennis:"tênis perguntas",duel:"robô chefe batalha perguntas",zap:"erros corrigir frases insetos",race:"corrida carro montar frase ordem das palavras",penalty:"futebol pênalti gol",sort:"cestas classes de palavras substantivo verbo adjetivo",pool:"sinuca bilhar classes de palavras",hoops:"basquete cesta",tubes:"tubos agrupar",genius:"memória sequência genius",commas:"vírgulas pontuação",movie:"filmes cinema adivinhar vocabulário",doll:"boneca roupas vestir cores",darts:"dardos alvo montar frase",cross:"atravessar a rua carros preposições portas",bridgecar:"ponte carros verbos preposições regência listen to depend on",lab:"robô montar frases laboratório",lift:"vocabulário formal registro elevador",kwt:"cambridge part 4 key word transformation reescrever",inv:"inversão formal had i known never have i"};
-var SPAGES=[["verbs","🔤","Irregular verbs","verbos irregulares passado particípio lista"],["culture","🌎","Culture","cultura países costumes"],["numbers","🔢","Numbers, times and prices","números horas preços datas dinheiro"],["words","🖼️","Picture words","vocabulário palavras figuras imagens"],["spelling","🔊","Listen and write","ditado escutar ouvir escrever ortografia spelling"],["sentences","🧱","Sentence gym","escrever frases corrigir ortografia gramática"],["emails","✉️","Emails","email e-mail escrever mensagens formal informal"],["essays","📝","Essay lab","essay redação opinião writing linkers conectivos cambridge"],["mistakes","🩹","My mistakes","meus erros revisar"],["review","🔁","Expressions review","revisar expressões revisão"],["arcade","🕹️","Arcade: all the games","jogos todos os jogos arcade"],["avatars","🙂","Avatars","avatar moedas coins"],["start","🧭","Level check","teste de nivelamento nível placement"]];
+var SPAGES=[["verbs","🔤","Irregular verbs","verbos irregulares passado particípio lista"],["culture","🌎","Culture","cultura países costumes"],["numbers","🔢","Numbers, times and prices","números horas preços datas dinheiro"],["words","🖼️","Picture words","vocabulário palavras figuras imagens"],["spelling","🔊","Listen and write","ditado escutar ouvir escrever ortografia spelling"],["sentences","🧱","Sentence gym","escrever frases corrigir ortografia gramática"],["emails","✉️","Emails","email e-mail escrever mensagens formal informal"],["essays","📝","Essay lab","essay redação opinião writing linkers conectivos cambridge"],["studio","✍️","Writing Studio","writing studio essay redação cambridge first advanced b2 c1 escrever parágrafo"],["mistakes","🩹","My mistakes","meus erros revisar"],["review","🔁","Expressions review","revisar expressões revisão"],["arcade","🕹️","Arcade: all the games","jogos todos os jogos arcade"],["avatars","🙂","Avatars","avatar moedas coins"],["start","🧭","Level check","teste de nivelamento nível placement"]];
 function sNorm(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim()}
 var SIDX=null;
 function sIndex(){if(SIDX)return SIDX;var out=[];
@@ -25471,7 +25471,7 @@ function lmFavs(){return Object.keys((S.fav||{}).x||{}).map(exFind).filter(Boole
 /* ---- Library ---- */
 function lmLibrary(){var a=app();cur={k:"library"};document.body.setAttribute("data-page","library");
   a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"📚 Library"),h("h1",null,"Your expressions"),h("p",{class:"hint"},"Expressions from the modules you have reached. Tap ♡ to save one.")));
-  a.appendChild(h("div",{class:"lm-lbtop"},h("button",{type:"button",class:"lm-sc",onclick:function(){go("words")}},h("span",{"aria-hidden":"true"},"🖼️"),h("b",null,"Word lab")))/* LUISA-NAV item 10: one "✨ My expressions" button (the new game, added by LUISA-MISSION) */);
+  a.appendChild(h("div",{class:"lm-lbtop"},h("button",{type:"button",class:"lm-sc",onclick:function(){go("words")}},h("span",{"aria-hidden":"true"},"🖼️"),h("b",null,"Word lab")),h("button",{type:"button",class:"lm-sc",onclick:function(){go("studio")}},h("span",{"aria-hidden":"true"},"✍️"),h("b",null,"Writing Studio")))/* LUISA-NAV item 10: one "✨ My expressions" button (the new game, added by LUISA-MISSION) */);
   var q=h("input",{class:"inp lm-q",type:"search",placeholder:"Search an expression","aria-label":"Search an expression"}),f="all",chips=h("div",{class:"lm-chips",role:"group","aria-label":"Filter"}),box=h("div",{class:"lm-drw"});
   [["all","All"],["c","Everyday phrases"],["i","Idioms"],["p","Phrasal verbs"]].forEach(function(x){chips.appendChild(h("button",{type:"button",class:"lm-chip"+(x[0]===f?" on":""),"aria-pressed":x[0]===f?"true":"false",onclick:function(ev){f=x[0];[].forEach.call(chips.children,function(c){c.classList.remove("on");c.setAttribute("aria-pressed","false")});ev.currentTarget.classList.add("on");ev.currentTarget.setAttribute("aria-pressed","true");draw()}},x[1]))});
   a.appendChild(q);a.appendChild(chips);a.appendChild(box);
@@ -31006,5 +31006,659 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
   }catch(e){}
 })();
+</script>
+<script>
+/* ===== WRITING STUDIO (06/12): Cambridge essay, step by step, with a live answer-sheet preview. Route #studio. Spec decided by Luisa on 04/12. Draft saved in S.studio. ===== */
+(function(){
+try{
+var WS_LV={B2:{name:"B2 First",min:140,max:190,parts:["intro","b1","b2","b3","concl"],tgt:{intro:[25,35],b1:[30,40],b2:[30,40],b3:[30,40],concl:[20,30]},lk:4},
+           C1:{name:"C1 Advanced",min:220,max:260,parts:["intro","b1","b2","concl"],tgt:{intro:[40,50],b1:[65,85],b2:[65,85],concl:[40,50]},lk:5}};
+var WS_PART={intro:"Introduction",b1:"Body paragraph 1",b2:"Body paragraph 2",b3:"Body paragraph 3",concl:"Conclusion"};
+var WS_SHORT={task:"Task",plan:"Plan",intro:"Introduction",b1:"Body 1",b2:"Body 2",b3:"Body 3",concl:"Conclusion",rev:"Revise"};
+var WS_TITLE={task:"Read the task",plan:"Plan your essay",intro:"Write the introduction",b1:"Body paragraph 1",b2:"Body paragraph 2",b3:"Body paragraph 3",concl:"Write the conclusion",rev:"Reread and revise"};
+
+/* ---------- the two tasks (official Cambridge format per level) ---------- */
+var WS_P=[
+{id:"work",icon:"💼",name:"Office or home?",
+ c1:{set:"Your class has attended a panel discussion on where people should do their jobs. You have made the notes below.",
+  q:"Where should companies ask their employees to work?",nh:"Factors companies should consider",
+  task:"Write an essay discussing two of the factors in your notes. You should explain which factor is more important for companies to consider, giving reasons in support of your answer.",
+  ops:["“People get far more done at home.”","“Working alone all day can be really lonely.”","“New staff learn so much faster in the office.”"],
+  cmp:"is more important than",
+  para:"“People get far more done at home.” → Many employees are more productive at home.",
+  planEx:"Team spirit → people trust each other → a new employee asks the person at the next desk.",
+  pts:[
+   {n:"productivity",k:/productiv|get (far |much )?more done|efficien|concentrat/i,be:"is",
+    ts1:"To begin with, productivity is an obvious concern for any company.",
+    ts2:"However, productivity is, in my view, the more important factor.",
+    con:"Admittedly, some people find it hard to stay focused at home.",
+    why:"Without a daily commute or constant interruptions, many employees find it easier to concentrate on demanding tasks.",
+    eg:"A case in point is a software developer who can write code for hours at home without being called into unnecessary meetings.",
+    close:"Ultimately, a company that ignores this risks wasting both time and talent.",
+    rs:"a business cannot survive if the work does not get done",idea:"Fewer interruptions at home"},
+   {n:"staff well-being",k:/well-?being|health|stress|lonel|isolat|tired|exhaust/i,be:"is",
+    ts1:"To begin with, companies need to think about the well-being of their staff.",
+    ts2:"However, the well-being of staff is, in my view, the more important factor.",
+    con:"Admittedly, working from home saves employees both time and money.",
+    why:"Spending the whole day alone can leave people feeling isolated, while a long commute can be equally exhausting.",
+    eg:"For instance, an employee who spends two hours a day on crowded trains may arrive at work already tired and stressed.",
+    close:"In short, tired and lonely employees rarely do their best work for long.",
+    rs:"healthy, motivated staff are the foundation of any successful company",idea:"Loneliness at home, long commutes"},
+   {n:"team spirit",k:/team|colleague|together|trust|belong/i,be:"is",
+    ts1:"To begin with, team spirit is something companies cannot afford to ignore.",
+    ts2:"However, team spirit is, in my view, the more important factor.",
+    con:"Admittedly, video calls allow colleagues to stay in touch wherever they are.",
+    why:"When people share an office, they solve problems together and build trust far more naturally.",
+    eg:"A case in point is a new employee, who learns much faster by simply asking the person at the next desk.",
+    close:"Without this sense of belonging, even the most talented team can fall apart.",
+    rs:"a team whose members trust each other can overcome almost any challenge",idea:"New staff learn from colleagues"}],
+  intro:function(A,B){return ["In recent years, more and more people have started working from home, at least part of the week.","As a result, many companies are now unsure where their employees should be based.","This essay will consider "+A.n+" and "+B.n+", and argue that "+B.n+" should be the deciding factor."]},
+  concl:function(A,B){return ["On balance, both "+A.n+" and "+B.n+" matter when companies decide where people should work.","However, I would argue that "+B.n+" "+B.be+" the more important of the two, because "+B.rs+".","Companies that remember this are likely to get the best out of their staff."]}},
+ b2:{set:"In your English class you have been talking about work. Now your English teacher has asked you to write an essay.",
+  st:"Working from home is better than working in an office.",q:"Do you agree?",
+  task:"Write an essay using all the notes and giving reasons for your point of view.",
+  opEx:"In my opinion, working from home is better for most people.",
+  planEx:"Time and money → no commute → my cousin saves two hours a day.",
+  notes:[
+   {n:"time and money",k:/time|money|commut|transport|travel|cost|save/i,
+    ts:"Firstly, working from home saves both time and money.",
+    why:"People do not have to spend hours on buses or trains, and they spend less on transport and lunch.",
+    eg:"For example, my cousin saves around two hours every day.",idea:"No commute"},
+   {n:"working with colleagues",k:/colleague|team|together|co-?worker|alone|lonel/i,
+    ts:"On the other hand, it is harder to work with colleagues from home.",
+    why:"Video calls are useful, but they are not the same as talking face to face.",
+    eg:"As a result, new employees may feel alone.",idea:"Video calls are not the same"}],
+  own:["concentration","health","the environment"],
+  ownM:{n:"concentration",ts:"Finally, another important point is concentration.",
+    why:"There is less noise at home and there are fewer interruptions.",
+    eg:"For instance, writing a report is much quicker without colleagues chatting nearby.",idea:"Less noise"},
+  intro:["Nowadays, many people can choose whether to work from home or in an office.","In my opinion, working from home is better for most people, although it is not perfect."],
+  concl:["In conclusion, I believe that working from home is the better option, as long as companies find ways to keep their teams connected."]}},
+{id:"learn",icon:"🎓",name:"Learning for life",
+ c1:{set:"Your class has attended a panel discussion on how governments can encourage adults to keep learning new skills. You have made the notes below.",
+  q:"How can governments encourage adults to keep learning new skills?",nh:"Methods governments could use",
+  task:"Write an essay discussing two of the methods in your notes. You should explain which method would be more effective, giving reasons in support of your answer.",
+  ops:["“Online courses are great, but most people never finish them.”","“Adults with jobs and children simply don't have the time.”","“Learning shouldn't depend on how much you earn.”"],
+  cmp:"would work better than",
+  para:"“Adults with jobs and children simply don't have the time.” → Lack of time is a major obstacle for working parents.",
+  planEx:"Financial support → courses are expensive → a factory worker retrains as an electrician.",
+  pts:[
+   {n:"free online courses",k:/online|internet|digital|app/i,be:"are",
+    ts1:"To begin with, free online courses are an obvious way to help adults learn.",
+    ts2:"However, free online courses are, in my view, the more effective method.",
+    con:"Admittedly, many people who sign up for online courses never finish them.",
+    why:"Courses on the internet can be taken at any time and from anywhere, so they fit around work and family life.",
+    eg:"For instance, a nurse working night shifts could study data skills on her phone during a quiet hour.",
+    close:"In this way, learning becomes part of everyday life rather than a luxury.",
+    rs:"they reach the greatest number of people at the lowest cost",idea:"Study any time, anywhere"},
+   {n:"paid time off for study",k:/time off|paid time|hours|leave|time/i,be:"is",
+    ts1:"To begin with, governments could encourage employers to offer paid time off for study.",
+    ts2:"However, paid time off for study is, in my view, the more effective method.",
+    con:"Admittedly, some smaller businesses may struggle to let staff leave during working hours.",
+    why:"Lack of time is the main reason adults give for not learning, so protected study hours remove the biggest obstacle.",
+    eg:"A case in point is an office worker who could attend a weekly afternoon class without losing part of her salary.",
+    close:"As a result, studying would no longer feel like a second job.",
+    rs:"without time, even free courses remain out of reach",idea:"No time is the main problem"},
+   {n:"financial support",k:/financ|money|grant|fund|cost|afford|expensive|pay/i,be:"is",
+    ts1:"To begin with, financial support is an important way to encourage adults to keep learning.",
+    ts2:"However, financial support is, in my view, the more effective method.",
+    con:"Admittedly, giving money to learners is expensive for governments.",
+    why:"Many training courses are costly, and people on low incomes are often the ones who need new skills the most.",
+    eg:"For instance, a factory worker whose job is being automated may need a grant to retrain as an electrician.",
+    close:"Without such help, learning would remain a privilege of those who can already afford it.",
+    rs:"cost should never decide who gets a second chance",idea:"Courses are expensive"}],
+  intro:function(A,B){return ["Most people agree that learning should not stop when we leave school or university.","However, finding the time and money to study as an adult can be difficult.","This essay will consider "+A.n+" and "+B.n+", and argue that "+B.n+" would be the more effective way for governments to help."]},
+  concl:function(A,B){return ["On balance, both "+A.n+" and "+B.n+" could encourage more adults to keep learning.","However, I would argue that "+B.n+" "+B.be+" the more effective of the two, because "+B.rs+".","If governments invest in this, the whole economy is likely to benefit."]}},
+ b2:{set:"In your English class you have been talking about education. Now your English teacher has asked you to write an essay.",
+  st:"Adults should keep studying all their lives.",q:"Do you agree?",
+  task:"Write an essay using all the notes and giving reasons for your point of view.",
+  opEx:"In my opinion, adults should keep learning all their lives.",
+  planEx:"Jobs and careers → work is changing fast → new software skills mean better jobs.",
+  notes:[
+   {n:"jobs and careers",k:/job|career|work|employ|skill/i,
+    ts:"Firstly, the world of work is changing fast.",
+    why:"Many jobs now need digital skills that did not exist twenty years ago.",
+    eg:"For example, people who learn to use new software can get better jobs.",idea:"Work is changing fast"},
+   {n:"time and money",k:/time|money|cost|expensive|afford|free|busy|hours/i,
+    ts:"On the other hand, studying as an adult is not easy.",
+    why:"Many people work long hours and have children, and some courses are expensive.",
+    eg:"However, there are many free courses online today.",idea:"Busy lives, but free courses exist"}],
+  own:["keeping the brain active","meeting new people","confidence"],
+  ownM:{n:"keeping the brain active",ts:"Finally, another important point is keeping the brain active.",
+    why:"Learning something new is like exercise for the mind.",
+    eg:"For example, studying a language can help older people stay sharp.",idea:"Exercise for the mind"},
+  intro:["Many people stop studying when they finish school or university.","In my opinion, however, adults should keep learning throughout their lives, for several reasons."],
+  concl:["In conclusion, I strongly believe that adults should keep studying, even if they can only find a few hours a week."]}}];
+
+/* ---------- mini-lessons: [rule EN, rule PT, complete example] ---------- */
+var WS_L={
+C1:{
+ task:{h:["Read the task like an examiner.","Leia a tarefa como um examinador."],l:[
+  ["Find the question. Your whole essay answers it.","Ache a pergunta. O texto inteiro responde a ela.","{Q}"],
+  ["Choose two of the three points. Only two.","Escolha dois dos três pontos. Só dois.","I will write about {A} and {B}."],
+  ["Decide which point matters more. That is your opinion.","Decida qual ponto pesa mais. Essa é a sua opinião.","{Bc} {CMP} {A}."],
+  ["Use the opinions as ideas, in your own words.","Use as opiniões como ideias, com as suas palavras.","{PARA}"]]},
+ plan:{h:["Plan first. Then the writing is fast.","Planeje primeiro. Depois, escrever é rápido."],l:[
+  ["One paragraph, one point.","Um parágrafo, um ponto.","Body paragraph 1 is only about {A}."],
+  ["The point that matters more goes second.","O ponto que pesa mais vai no segundo parágrafo.","Body paragraph 2 is about {B}, your winner."],
+  ["Note one reason and one example for each point.","Anote um motivo e um exemplo para cada ponto.","{PLANEX}"],
+  ["A C1 essay has four paragraphs.","Um essay C1 tem quatro parágrafos.","Introduction → {A} → {B} → Conclusion"]]},
+ intro:{h:["Short and clear. Three sentences.","Curta e clara. Três frases."],l:[
+  ["Start with the topic in general words.","Comece com o tema, em termos gerais.","{I0}"],
+  ["Paraphrase the question. Never copy it.","Parafraseie a pergunta. Nunca copie.","{I1}"],
+  ["End with your plan and your opinion.","Termine com o seu plano e a sua opinião.","{I2}"]]},
+ b1:{h:["Topic sentence → reason → example.","Frase-tópico → motivo → exemplo."],l:[
+  ["Open with a topic sentence. It names the point.","Abra com uma frase-tópico. Ela diz qual é o ponto.","{TS}"],
+  ["Explain why it matters.","Explique por que isso importa.","{WHY}"],
+  ["Make it real with an example.","Torne a ideia concreta com um exemplo.","{EG}"],
+  ["Close with a result.","Feche com uma consequência.","{CLOSE}"]]},
+ b2:{h:["Your strongest point. Admit the other side, then win.","Seu ponto mais forte. Admita o outro lado e depois vença."],l:[
+  ["Change direction in your topic sentence.","Mude de direção na frase-tópico.","{TS}"],
+  ["Admit the other side. It sounds mature.","Admita o outro lado. Isso soa maduro.","{CON}"],
+  ["Then come back to your point.","Depois, volte para o seu ponto.","{BACK}"],
+  ["Prove it with an example.","Prove com um exemplo.","{EG}"]]},
+ concl:{h:["Answer the question. No new ideas.","Responda à pergunta. Nada de ideias novas."],l:[
+  ["Signal the end with one linker.","Sinalize o fim com um conectivo.","{C0}"],
+  ["Say which point matters more, and why.","Diga qual ponto pesa mais e por quê.","{C1}"],
+  ["Finish with a final thought.","Termine com uma reflexão final.","{C2}"]]},
+ rev:{h:["Read it like an examiner. Four marks, four checks.","Releia como um examinador. Quatro notas, quatro checagens."],l:[
+  ["Swap simple words for precise ones.","Troque palavras simples por palavras precisas.","It is very important. → It is crucial."],
+  ["Write full forms, never contractions.","Escreva formas completas, nunca contrações.","It's hard to focus. → It is hard to focus."],
+  ["Vary your linkers.","Varie os conectivos.","Also… Also… → What is more… In addition…"]]}},
+B2:{
+ task:{h:["Read the task like an examiner.","Leia a tarefa como um examinador."],l:[
+  ["Find the question. Your whole essay answers it.","Ache a pergunta. O texto inteiro responde a ela.","{Q}"],
+  ["Write about all three notes.","Escreva sobre as três notas.","{N1} → {N2} → your own idea"],
+  ["Note 3 is your own idea. Pick one you can explain.","A nota 3 é sua. Escolha uma que você consiga explicar.","My own idea is {OWN}."],
+  ["Give a clear opinion.","Dê uma opinião clara.","{OPEX}"]]},
+ plan:{h:["Plan first. Then the writing is fast.","Planeje primeiro. Depois, escrever é rápido."],l:[
+  ["One paragraph for each note.","Um parágrafo para cada nota.","Body paragraph 1 is only about {N1}."],
+  ["Note one reason and one example for each.","Anote um motivo e um exemplo para cada uma.","{PLANEX}"],
+  ["A B2 essay has five short paragraphs.","Um essay B2 tem cinco parágrafos curtos.","Introduction → {N1} → {N2} → {OWN} → Conclusion"]]},
+ intro:{h:["Two sentences are enough.","Duas frases bastam."],l:[
+  ["Start with the topic.","Comece com o tema.","{I0}"],
+  ["Give your opinion.","Dê a sua opinião.","{I1}"]]},
+ b1:{h:["Topic sentence → reason → example.","Frase-tópico → motivo → exemplo."],l:[
+  ["Start with a linker and the topic.","Comece com um conectivo e o tema.","{TS}"],
+  ["Give a reason.","Dê um motivo.","{WHY}"],
+  ["Add an example.","Acrescente um exemplo.","{EG}"]]},
+ b2:{h:["Show the other side. Examiners love balance.","Mostre o outro lado. O examinador adora equilíbrio."],l:[
+  ["Use a contrast linker in the topic sentence.","Use um conectivo de contraste na frase-tópico.","{TS}"],
+  ["Give a reason.","Dê um motivo.","{WHY}"],
+  ["Add an example or a result.","Acrescente um exemplo ou uma consequência.","{EG}"]]},
+ b3:{h:["Your own idea. Same recipe.","A sua ideia. Mesma receita."],l:[
+  ["Say it is the last point.","Diga que é o último ponto.","{TS}"],
+  ["Give a reason.","Dê um motivo.","{WHY}"],
+  ["Add an example.","Acrescente um exemplo.","{EG}"]]},
+ concl:{h:["Say your opinion again, in new words.","Repita a sua opinião com outras palavras."],l:[
+  ["Start with a linker and your opinion.","Comece com um conectivo e a sua opinião.","{C0}"],
+  ["Do not copy your introduction.","Não copie a sua introdução.","is better for most people → is the better option"]]},
+ rev:{h:["Read it like an examiner. Four marks, four checks.","Releia como um examinador. Quatro notas, quatro checagens."],l:[
+  ["Swap simple words for better ones.","Troque palavras simples por palavras melhores.","It is very good. → It is excellent."],
+  ["Write full forms, never contractions.","Escreva formas completas, nunca contrações.","It's hard. → It is hard."],
+  ["Vary your linkers.","Varie os conectivos.","Also… Also… → In addition… What is more…"]]}}};
+
+/* ---------- phrase banks per step and level ([label, phrases]); "@TS" = this paragraph's topic sentence ---------- */
+var WS_B={
+C1:{intro:[["Open the topic",["In recent years,","It is often argued that","There is no doubt that","Opinions are divided on whether"]],["Say your plan",["This essay will consider","and argue that","In my view,"]]],
+ b1:[["Topic sentence",["@TS","To begin with,","First and foremost,"]],["Reason",["This is largely because","The main reason is that","As a result,"]],["Example",["For instance,","A case in point is","such as"]],["Add",["What is more,","Furthermore,","In addition,"]]],
+ b2:[["Topic sentence",["@TS","Turning to","However,"]],["Other side",["Admittedly,","It is true that","While it may be true that"]],["Then win",["Nevertheless,","Even so,","That said,"]],["Example",["For instance,","A case in point is"]]],
+ concl:[["Signal the end",["On balance,","All things considered,","To sum up,"]],["Weigh the points",["However, I would argue that","is the more important of the two","far outweighs"]],["Final thought",["For these reasons,","Ultimately,"]]],
+ rev:[["Upgrade your words",[["a lot of","a great deal of"],["very important","crucial"],["good","beneficial"],["bad","harmful"],["big","significant"],["shows","demonstrates"],["help","enable"],["I think","I would argue"]]]]},
+B2:{intro:[["Open the topic",["Nowadays,","Many people believe that","These days,"]],["Give your opinion",["In my opinion,","I believe that","I agree that","I do not agree that"]]],
+ b1:[["Topic sentence",["@TS","Firstly,","First of all,"]],["Reason",["This is because","because","so"]],["Example",["For example,","For instance,","such as"]]],
+ b2:[["Topic sentence",["@TS","Secondly,","Another point is that"]],["Contrast",["However,","On the other hand,","Although"]],["Add",["In addition,","Also,","As a result,"]]],
+ b3:[["Topic sentence",["@TS","Finally,","Another reason is that"]],["Example",["For example,","For instance,"]],["Add",["What is more,","As a result,"]]],
+ concl:[["Signal the end",["In conclusion,","To sum up,","All in all,"]],["Your opinion again",["I strongly believe that","For all these reasons,","as long as"]]],
+ rev:[["Upgrade your words",[["very good","excellent"],["very bad","terrible"],["very big","huge"],["good","useful"],["I think","I believe"],["also","in addition"]]]]}};
+
+var WS_LINK=["to begin with","first of all","firstly","first and foremost","secondly","finally","moreover","furthermore","in addition","what is more","however","nevertheless","on the other hand","although","even so","that said","whereas","while","admittedly","for instance","for example","a case in point","such as","as a result","therefore","consequently","this is because","because","in conclusion","to sum up","on balance","all things considered","ultimately","in short","all in all","as long as","also","turning to"];
+var WS_INF={C1:["thing","things","stuff","kids","guys","gonna","wanna","okay","ok","awesome","cool"],B2:["stuff","guys","gonna","wanna","awesome"]};
+var WS_STOP="their there which would could should about these those other being where while people because however";
+
+/* ---------- state ---------- */
+function st(){var d=S.studio;if(!d||typeof d!=="object"){d=S.studio={}}
+ if(!WS_LV[d.lv])d.lv="C1";if(!(d.p>=0&&d.p<WS_P.length))d.p=0;if(!(d.step>=0))d.step=0;
+ if(!Array.isArray(d.pick)||d.pick.length!==2)d.pick=[0,2];if(d.top!==0&&d.top!==1)d.top=1;
+ d.ideas=d.ideas||{};d.txt=d.txt||{};d.chk=d.chk||{};if(d.own==null)d.own="";if(d.op==null)d.op="";return d}
+function steps(d){return ["task","plan"].concat(WS_LV[d.lv].parts,["rev"])}
+function P(d){return WS_P[d.p]}
+function AB(d){var pts=P(d).c1.pts,a=pts[d.pick[0]],b=pts[d.pick[1]];return d.top===0?[b,a,d.pick[1],d.pick[0]]:[a,b,d.pick[0],d.pick[1]]}
+function ownName(d){return (d.own||"").trim()||P(d).b2.own[0]}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function lcf(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function wc(s){var m=String(s||"").trim().match(/[A-Za-zÀ-ÿ0-9’'-]+/g);return m?m.length:0}
+function clean(s){return String(s||"").replace(/\s*\n+\s*/g," ").trim()}
+var svT=0;function sv(){clearTimeout(svT);svT=setTimeout(function(){svT=0;try{save()}catch(e){}},350)}
+window.addEventListener("pagehide",function(){if(svT){clearTimeout(svT);svT=0;try{save()}catch(e){}}});
+function title(d){return d.lv==="C1"?P(d).c1.q:"“"+P(d).b2.st+"” "+P(d).b2.q}
+
+/* the point each body paragraph is about */
+function partInfo(d,part){var p=P(d);
+ if(d.lv==="C1"){var ab=AB(d);if(part==="b1")return {pt:ab[0],ts:ab[0].ts1,ix:ab[2]};if(part==="b2")return {pt:ab[1],ts:ab[1].ts2,ix:ab[3]};return null}
+ if(part==="b1")return {pt:p.b2.notes[0],ts:p.b2.notes[0].ts,ix:0};if(part==="b2")return {pt:p.b2.notes[1],ts:p.b2.notes[1].ts,ix:1};
+ if(part==="b3"){var on=ownName(d),m=p.b2.ownM,same=on.toLowerCase()===m.n.toLowerCase();return {pt:same?m:{n:on,ts:"Finally, another important point is "+on+".",why:m.why,eg:m.eg},ts:same?m.ts:"Finally, another important point is "+on+".",ix:2,own:1}}
+ return null}
+function model(d,part){var p=P(d);
+ if(d.lv==="C1"){var ab=AB(d),A=ab[0],B=ab[1];
+  if(part==="intro")return p.c1.intro(A,B).join(" ");if(part==="concl")return p.c1.concl(A,B).join(" ");
+  if(part==="b1")return [A.ts1,A.why,A.eg,A.close].join(" ");if(part==="b2")return [B.ts2,B.con,"Nevertheless, "+lcf(B.why),B.eg,B.close].join(" ");return ""}
+ if(part==="intro")return p.b2.intro.join(" ");if(part==="concl")return p.b2.concl.join(" ");
+ var n=part==="b3"?p.b2.ownM:p.b2.notes[part==="b1"?0:1];return [n.ts,n.why,n.eg].join(" ")}
+function fill(d,s,part){var p=P(d),out=String(s);
+ if(d.lv==="C1"){var ab=AB(d),A=ab[0],B=ab[1],I=p.c1.intro(A,B),C=p.c1.concl(A,B);
+  out=out.replace(/\{Q\}/g,p.c1.q).replace(/\{Bc\}/g,cap(B.n)).replace(/\{A\}/g,A.n).replace(/\{B\}/g,B.n).replace(/\{CMP\}/g,p.c1.cmp).replace(/\{PARA\}/g,p.c1.para).replace(/\{PLANEX\}/g,p.c1.planEx)
+   .replace(/\{I(\d)\}/g,function(_,i){return I[+i]||""}).replace(/\{C(\d)\}/g,function(_,i){return C[+i]||""})}
+ else{out=out.replace(/\{Q\}/g,title(d)).replace(/\{N1\}/g,p.b2.notes[0].n).replace(/\{N2\}/g,p.b2.notes[1].n).replace(/\{OWN\}/g,ownName(d)).replace(/\{OPEX\}/g,p.b2.opEx).replace(/\{PLANEX\}/g,p.b2.planEx)
+   .replace(/\{I(\d)\}/g,function(_,i){return p.b2.intro[+i]||""}).replace(/\{C(\d)\}/g,function(_,i){return p.b2.concl[+i]||""})}
+ var inf=partInfo(d,part);if(inf){var q=inf.pt;out=out.replace(/\{TS\}/g,inf.ts).replace(/\{WHY\}/g,q.why||"").replace(/\{EG\}/g,q.eg||"").replace(/\{CLOSE\}/g,q.close||"").replace(/\{CON\}/g,q.con||"").replace(/\{BACK\}/g,"Nevertheless, "+lcf(q.why||""))}
+ return out}
+
+/* ---------- automatic checks ---------- */
+function essayText(d){return WS_LV[d.lv].parts.map(function(k){return clean(d.txt[k])}).filter(Boolean).join("\n\n")}
+function total(d){return WS_LV[d.lv].parts.reduce(function(n,k){return n+wc(d.txt[k])},0)}
+function linkersIn(t){var low=" "+t.toLowerCase().replace(/[^a-z' ]+/g," ").replace(/\s+/g," ")+" ",f=[];WS_LINK.forEach(function(l){if(low.indexOf(" "+l+" ")>=0&&f.indexOf(l)<0)f.push(l)});return f}
+function contractions(t){var m=t.match(/\b[A-Za-z]+(n['’]t|['’](re|ve|ll|m|d))\b|\b(it|that|there|what|he|she|let|who|here|where)['’]s\b/gi);return m||[]}
+function informal(d,t){var w=t.toLowerCase().match(/[a-z]+/g)||[],f=[];WS_INF[d.lv].forEach(function(x){if(w.indexOf(x)>=0)f.push(x)});return f}
+function repeated(t,skip){var c={},best=["",0];(t.toLowerCase().match(/[a-z]{5,}/g)||[]).forEach(function(w){if(WS_STOP.indexOf(w)>=0||(skip&&skip.indexOf(w)>=0))return;c[w]=(c[w]||0)+1;if(c[w]>best[1])best=[w,c[w]]});return best}
+function checks(d){var L=WS_LV[d.lv],t=essayText(d),n=total(d),p=P(d),R=[],ok;
+ var minP=d.lv==="C1"?15:10,miss=L.parts.filter(function(k){return wc(d.txt[k])<minP});
+ var ans=/\b(I (strongly )?(believe|think|feel|agree|disagree)|in my (opinion|view)|I would argue|from my point of view|it seems (clear|to me))\b/i;
+ var cont=[];
+ if(d.lv==="C1"){var ab=AB(d),b1=clean(d.txt.b1),b2=clean(d.txt.b2),k1=ab[0].k.test(b1),k2=ab[1].k.test(b2);
+  cont.push({a:1,ok:k1&&k2,t:"Two points from the notes",d:k1&&k2?"Body 1 is about "+ab[0].n+". Body 2 is about "+ab[1].n+".":"Make body 1 about "+ab[0].n+" and body 2 about "+ab[1].n+"."});
+  var cc=/more (important|significant|effective|crucial|useful)|outweigh|matters? (the )?most|should come first|the deciding factor|priorit/i.test(clean(d.txt.concl));
+  cont.push({a:1,ok:cc,t:"Says which point matters more",d:cc?"Your conclusion answers the question.":"In the conclusion, say which point is more important."})}
+ else{var nn=p.b2.notes,k1b=nn[0].k.test(clean(d.txt.b1)),k2b=nn[1].k.test(clean(d.txt.b2)),k3b=wc(d.txt.b3)>=minP;
+  cont.push({a:1,ok:k1b&&k2b&&k3b,t:"All three notes",d:k1b&&k2b&&k3b?"Notes 1, 2 and your own idea are all there.":"Write one paragraph for each note: "+[!k1b?nn[0].n:"",!k2b?nn[1].n:"",!k3b?"your own idea":""].filter(Boolean).join(", ")+"."});
+  var oa=ans.test(t);cont.push({a:1,ok:oa,t:"A clear opinion",d:oa?"The reader knows what you think.":"Add a sentence like “In my opinion, …”."})}
+ var inR=n>=L.min&&n<=L.max;cont.push({a:1,ok:inR,t:"Word count",d:n+" words. The target is "+L.min+"–"+L.max+"."});
+ R.push(["Content","🎯",cont]);
+ var ct=contractions(t),inf=informal(d,t);
+ R.push(["Communicative Achievement","🗣️",[
+  {a:1,ok:!ct.length,t:"No contractions",d:ct.length?"Write in full: "+ct.slice(0,3).join(", ")+".":"Full forms only. Good."},
+  {a:1,ok:!inf.length,t:"No informal words",d:inf.length?"Replace: "+inf.join(", ")+".":"The tone is right for an essay."},
+  {a:0,k:"tone",t:"It sounds right for a teacher to read",d:"Neutral or formal, polite and clear."}]]);
+ var lk=linkersIn(t);
+ R.push(["Organisation","🧱",[
+  {a:1,ok:!miss.length,t:"All paragraphs written",d:miss.length?"Still short: "+miss.map(function(k){return WS_SHORT[k]}).join(", ")+".":L.parts.length+" paragraphs. Clear layout."},
+  {a:1,ok:lk.length>=L.lk,t:"Linkers",d:lk.length+" different linkers. Aim for "+L.lk+" or more."},
+  {a:0,k:"ts",t:"Each body paragraph starts with a topic sentence",d:"The first sentence names the point."}]]);
+ var skip=(title(d)+" "+(d.lv==="C1"?p.c1.pts.map(function(q){return q.n}).join(" "):p.b2.notes.map(function(q){return q.n}).join(" ")+" "+ownName(d))).toLowerCase();var rp=repeated(t,skip);
+ R.push(["Language","✨",[
+  {a:1,ok:rp[1]<=4,t:"Varied vocabulary",d:rp[1]>4?"“"+rp[0]+"” appears "+rp[1]+" times. Try a synonym.":"No word is overused."},
+  {a:0,k:"verbs",t:"I checked my verbs",d:"Tenses, and -s with he, she and it."},
+  {a:0,k:"spell",t:"I checked my spelling",d:"Read it slowly, one word at a time."}]]);
+ return R}
+
+/* ---------- CSS ---------- */
+var css=""+
+"#app .ws{--wsY:#ffd166;--wsC:#1f2456;--wsL:#3a4180;--wsM:#c3c9e8;font-family:var(--body,'Source Sans 3',sans-serif);color:#fff;max-width:none;margin:0 auto}"+
+"#app .ws *{box-sizing:border-box}"+
+"#app .ws button{font-family:var(--label,'Inter',sans-serif);cursor:pointer}"+
+"#app .ws button:focus-visible,#app .ws textarea:focus-visible,#app .ws input:focus-visible{outline:3px solid var(--wsY);outline-offset:2px}"+
+"#app .ws-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:4px 0 16px}"+
+"#app .ws-top .ws-k{display:block;font:700 13px/1 var(--label,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#4cc9f0;margin-bottom:6px}"+
+"#app .ws-top h1{margin:0;font:800 34px/1.05 var(--display,sans-serif);color:var(--wsY);text-shadow:0 0 22px rgba(255,209,102,.3)}"+
+"#app .ws-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}"+
+"#app .ws-seg{display:inline-flex;background:#12152e;border:2px solid var(--wsL);border-radius:999px;padding:3px}"+
+"#app .ws-seg button{border:0;background:transparent;color:var(--wsM);font-weight:700;font-size:15px;min-height:38px;padding:6px 14px;border-radius:999px}"+
+"#app .ws-seg button[aria-pressed=true]{background:#2c3378;color:#fff;box-shadow:inset 0 0 0 2px #4cc9f0}"+
+"#app .ws-link{background:transparent;border:2px solid var(--wsL);color:#fff;border-radius:999px;font-weight:700;font-size:15px;min-height:44px;padding:6px 14px}"+
+"#app .ws-link:hover{border-color:var(--wsY)}#app .ws-link.warn{border-color:#ff9f43;color:#ffd7ad}"+
+/* stepper */
+"#app .ws-steps{display:flex;gap:6px;list-style:none;margin:0 0 16px;padding:0;overflow-x:auto;scrollbar-width:none}"+
+"#app .ws-steps::-webkit-scrollbar{display:none}"+
+"#app .ws-steps li{flex:1 1 0;min-width:0}"+
+"#app .ws-steps button{width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--wsL);background:#171b44;color:var(--wsM);font-weight:600;font-size:14px;white-space:nowrap;text-align:left}"+
+"#app .ws-steps button i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#2a3070;color:#fff;font-size:13px;font-weight:800}"+
+"#app .ws-steps button.done i{background:#17805f}"+
+"#app .ws-steps button.on{border-color:var(--wsY);color:#fff;background:#22285e}"+
+"#app .ws-steps button.on i{background:var(--wsY);color:#12152e}"+
+"#app .ws-steps button span{overflow:hidden;text-overflow:ellipsis}"+
+/* grid */
+"#app .ws-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}"+
+"#app .ws-tabs{display:flex;margin:0 0 12px}"+
+"#app .ws-tabs .ws-seg{width:100%}#app .ws-tabs .ws-seg button{flex:1}"+
+"#app .ws-grid[data-view=write] .ws-right{display:none}#app .ws-grid[data-view=prev] .ws-left{display:none}"+
+"@media (min-width:1180px){#app .ws-tabs{display:none}#app .ws-grid{grid-template-columns:minmax(0,1.05fr) minmax(400px,.95fr);align-items:start}"+
+" #app .ws-grid[data-view] .ws-left,#app .ws-grid[data-view] .ws-right{display:block}"+
+" #app .ws-right{position:sticky;top:88px}}"+
+/* step card */
+"#app .ws-card{background:var(--wsC);border:2px solid var(--wsL);border-bottom-width:5px;border-radius:18px;padding:20px 22px}"+
+"#app .ws-card+.ws-card{margin-top:16px}"+
+"#app .ws-kick{font:700 14px/1 var(--label,sans-serif);color:#4cc9f0;margin:0 0 6px}"+
+"#app .ws-card h2{margin:0 0 4px;font:800 26px/1.15 var(--display,sans-serif);color:var(--wsY)}"+
+"#app .ws-sub{margin:0;font-size:16px;color:var(--wsM)}"+
+"#app .ws-q{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#12152e;font-size:16px;color:#e6e9ff;border-left:4px solid #4cc9f0}"+
+/* lesson */
+"#app .ws-les{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#171b44;border:2px solid var(--wsL)}"+
+"#app .ws-les-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}"+
+"#app .ws-les-h b{font:800 18px/1.3 var(--display,sans-serif);color:#fff}"+
+"#app .ws-br{flex:0 0 auto;min-height:36px;padding:4px 10px;border-radius:999px;border:2px solid var(--wsL);background:#12152e;color:#fff;font-size:14px;font-weight:700}"+
+"#app .ws-les ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}"+
+"#app .ws-les li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;max-width:64ch}"+
+"#app .ws-les li>i{grid-row:1 / span 2;font-style:normal;width:26px;height:26px;border-radius:50%;background:#2a3070;color:var(--wsY);font:800 14px/26px var(--label,sans-serif);text-align:center}"+
+"#app .ws-les li b{font-weight:700;font-size:16px;line-height:1.4;color:#fff}"+
+"#app .ws-les li span{font-size:16px;line-height:1.45;color:#a8f0d4;font-style:italic}"+
+/* writing box */
+"#app .ws-wr{margin-top:16px}"+
+"#app .ws-wr-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}"+
+"#app .ws-wr-h label{font:700 16px var(--label,sans-serif);color:#fff}"+
+"#app .ws-pc{font:600 14px var(--label,sans-serif);color:var(--wsM);white-space:nowrap}"+
+"#app .ws-pc b{color:#fff}#app .ws-pc.ok b{color:#3ccf9f}#app .ws-pc.over b{color:#ff9f43}"+
+"#app .ws textarea{display:block;width:100%;min-height:150px;resize:vertical;padding:12px 14px;border-radius:12px;border:2px solid var(--wsL);background:#12152e;color:#fff;font:400 17px/1.55 var(--body,sans-serif)}"+
+"#app .ws textarea:focus{border-color:var(--wsY);outline:none;box-shadow:0 0 0 3px rgba(255,209,102,.25)}"+
+"#app .ws textarea::placeholder{color:#8f97c2}"+
+"#app .ws-plan{margin:10px 0 0;font-size:15px;color:var(--wsM)}#app .ws-plan b{color:#fff}"+
+/* bank */
+"#app .ws-bank{margin-top:14px;display:grid;gap:10px}"+
+"#app .ws-bank h3{margin:0 0 6px;font:700 13px/1 var(--label,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--wsM)}"+
+"#app .ws-chips{display:flex;flex-wrap:wrap;gap:6px}"+
+"#app .ws-chip{min-height:40px;padding:5px 12px;border-radius:10px;border:2px solid var(--wsL);background:#12152e;color:#fff;font-size:16px;font-weight:600;text-align:left;transition:transform .12s,border-color .12s}"+
+"#app .ws-chip:hover{border-color:var(--wsY);transform:translateY(-1px)}"+
+"#app .ws-chip.ts{border-color:#4cc9f0;background:#14284a;font-weight:600;max-width:100%}"+
+"#app .ws-chip.ts::before{content:'✨ ';}"+
+"#app .ws-chip small{color:#8f97c2;font-weight:600;font-size:14px}"+
+"#app .ws-chip.pop{animation:wsPop .35s ease}"+
+"@keyframes wsPop{0%{transform:scale(1)}40%{transform:scale(1.08);border-color:#3ccf9f}100%{transform:scale(1)}}"+
+/* model */
+"#app .ws-mod{margin-top:14px}"+
+"#app .ws-mbox{margin-top:10px;padding:14px 16px;border-radius:14px;background:#12152e;border:2px dashed #4cc9f0;font-size:16px;line-height:1.55;color:#e6e9ff;animation:wsIn .35s ease both}"+
+"#app .ws-mbox mark{padding:0;margin:0;border-radius:0;background:none;color:var(--wsY);font-weight:700}"+
+"#app .ws-mbox small{display:block;margin-top:8px;font-size:14px;color:var(--wsM)}"+
+/* nav */
+"#app .ws-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}"+
+"#app .ws-go{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #b8860b;border-bottom-width:5px;background:var(--wsY);color:#12152e;font-weight:800;font-size:17px}"+
+"#app .ws-go:hover{filter:brightness(1.05)}"+
+/* task choice */
+"#app .ws-tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}"+
+"#app .ws-tk button{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--wsL);background:#171b44;color:#fff;font-size:16px;font-weight:700;text-align:left}"+
+"#app .ws-tk button em{font-style:normal;font-size:24px}"+
+"#app .ws-tk button[aria-pressed=true]{border-color:var(--wsY);background:#22285e;box-shadow:0 0 0 3px rgba(255,209,102,.2)}"+
+"#app .ws-exam{margin-top:14px;padding:16px 18px;border-radius:14px;background:#fbf8f1;color:#1d2340;font-size:16px;line-height:1.5}"+
+"#app .ws-exam p{margin:0 0 10px}"+
+"#app .ws-exam .ws-eq{font:800 19px/1.3 var(--display,sans-serif);color:#1d2340;margin:4px 0 10px}"+
+"#app .ws-exam .ws-en{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0 0 10px;padding:10px 12px;border:2px solid #d9d2c0;border-radius:10px}"+
+"#app .ws-exam .ws-en b{font-family:var(--label,sans-serif);font-size:14px;color:#5b6280;grid-column:1 / -1}"+
+"#app .ws-exam .ws-en span{font-weight:700}"+
+"#app .ws-exam .ws-ops{margin:0 0 10px;padding:0;list-style:none;font-style:italic;color:#3b4263}"+
+"#app .ws-exam .ws-wl{font-weight:700}"+
+/* plan */
+"#app .ws-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}"+
+"#app .ws-pt{position:relative;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border-radius:14px;border:2px solid var(--wsL);background:#171b44;color:#fff;font-size:16px;font-weight:700;text-align:left}"+
+"#app .ws-pt i{font-style:normal;flex:0 0 24px;height:24px;border-radius:6px;border:2px solid #8f97c2;display:inline-flex;align-items:center;justify-content:center;font-size:14px}"+
+"#app .ws-pt[aria-pressed=true]{border-color:var(--wsY);background:#22285e}"+
+"#app .ws-pt[aria-pressed=true] i{background:var(--wsY);border-color:var(--wsY);color:#12152e}"+
+"#app .ws-lab{display:block;margin:16px 0 6px;font:700 16px var(--label,sans-serif);color:#fff}"+
+"#app .ws-pills{display:flex;flex-wrap:wrap;gap:8px}"+
+"#app .ws-pill{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--wsL);background:#171b44;color:#fff;font-size:16px;font-weight:700}"+
+"#app .ws-pill[aria-pressed=true]{border-color:var(--wsY);background:#22285e;color:var(--wsY)}"+
+"#app .ws-idea{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);align-items:center;gap:8px 12px;margin-top:8px}"+
+"#app .ws-idea b{font-size:16px}"+
+"#app .ws input[type=text]{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--wsL);background:#12152e;color:#fff;font:400 16px var(--body,sans-serif)}"+
+"#app .ws input[type=text]:focus{border-color:var(--wsY);outline:none}"+
+"#app .ws-out{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center}"+
+"#app .ws-out li{padding:6px 12px;border-radius:10px;background:#12152e;border:2px solid var(--wsL);font-size:15px;font-weight:600}"+
+"#app .ws-out li.w{border-color:var(--wsY);color:var(--wsY)}"+
+"#app .ws-out .ar{border:0;background:none;padding:0;color:#8f97c2}"+
+/* revise */
+"#app .ws-crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}"+
+"#app .ws-cr{padding:12px 14px;border-radius:14px;background:#171b44;border:2px solid var(--wsL)}"+
+"#app .ws-cr h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font:800 16px/1.2 var(--display,sans-serif);color:#fff}"+
+"#app .ws-cr h3 small{font:700 14px var(--label,sans-serif);color:var(--wsM)}"+
+"#app .ws-ck{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;align-items:start;padding:4px 0;font-size:15px;line-height:1.35}"+
+"#app .ws-ck i{font-style:normal;width:22px;height:22px;margin-top:1px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:#2a3070;color:#c3c9e8}"+
+"#app .ws-ck.ok i{background:#17805f;color:#fff}"+
+"#app .ws-ck.no i{background:#5a3a1a;color:#ffbf80}"+
+"#app .ws-ck b{display:block;font-weight:700;font-size:16px;color:#fff}#app .ws-ck span{color:var(--wsM);font-size:14px}"+
+"#app .ws-ck button{all:unset;cursor:pointer;display:contents}"+
+"#app .ws-ck label{display:contents;cursor:pointer}#app .ws-ck input{position:absolute;opacity:0;width:1px;height:1px}"+
+"#app .ws-ck input:focus-visible+i{outline:3px solid var(--wsY);outline-offset:2px}"+
+"#app .ws-score{display:flex;align-items:center;gap:12px;margin-top:12px;font:700 16px var(--label,sans-serif)}"+
+"#app .ws-score b{font:800 28px/1 var(--display,sans-serif);color:var(--wsY)}"+
+"#app .ws-ed{display:grid;gap:12px;margin-top:14px}#app .ws-ed textarea{min-height:110px}"+
+"#app .ws-ed label{display:block;margin-bottom:4px;font:700 14px var(--label,sans-serif);color:var(--wsM);text-transform:uppercase;letter-spacing:.06em}"+
+/* ===== the live answer sheet ===== */
+"#app .ws-sheet{position:relative;background:#fbf8f1;color:#1d2340;border-radius:16px;box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 110px)}"+
+"#app .ws-sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:#1f3a8a;color:#fff;font:700 14px var(--label,sans-serif)}"+
+"#app .ws-sh-top span{opacity:.9;font-weight:600}"+
+"#app .ws-sh-body{padding:18px 24px 8px;overflow-y:auto;flex:1 1 auto;scroll-behavior:smooth}"+
+"#app .ws-sh-q{margin:0 0 4px;font:700 13px/1 var(--label,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#5b6280}"+
+"#app .ws-sh-t{margin:0 0 14px;font:800 21px/1.25 var(--display,sans-serif);color:#1d2340}"+
+"#app .ws-pp{position:relative;margin:0 -10px 12px;padding:6px 10px;border-radius:8px;font-size:16px;line-height:1.6;transition:background .3s,box-shadow .3s;cursor:pointer}"+
+"#app .ws-pp:hover{background:rgba(31,58,138,.05)}"+
+"#app .ws-pp.cur{background:rgba(255,209,102,.32);box-shadow:inset 4px 0 0 #d69e00}"+
+"#app .ws-pp.in{animation:wsIn .6s cubic-bezier(.2,.8,.2,1) both}"+
+"@keyframes wsIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}"+
+"#app .ws-pp .tg{display:block;margin-bottom:2px;font:700 12px/1.2 var(--label,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#6b7290}"+
+"#app .ws-pp.cur .tg{color:#8a5a00}"+
+"#app .ws-gh{display:grid;gap:7px;padding:4px 0}"+
+"#app .ws-gh i{display:block;height:9px;border-radius:5px;background:#e8e2d3}"+
+
+"#app .ws-pp.cur .ws-gh i{background:#f1dca0}"+
+"#app .ws-pp .nt{display:block;font-size:14px;font-style:italic;color:#5b6280;margin-top:2px}"+
+"#app .ws-caret{display:inline-block;width:2px;height:1.15em;margin-left:2px;vertical-align:-3px;background:#1f3a8a;animation:wsBl 1s steps(1) infinite}"+
+"@keyframes wsBl{50%{opacity:0}}"+
+"#app .ws-sh-ft{padding:12px 64px 14px 22px;border-top:2px solid #ebe5d6;background:#f5f0e4}"+
+"#app .ws-wc{display:flex;align-items:baseline;justify-content:space-between;gap:12px}"+
+"#app .ws-wc b{font:800 26px/1 var(--display,sans-serif);color:#1d2340}"+
+"#app .ws-wc b small{font:700 15px var(--label,sans-serif);color:#5b6280;margin-left:6px}"+
+"#app .ws-wc>span{font:700 14px var(--label,sans-serif);color:#3b4263}"+
+"#app .ws-wc>span.ok{color:#0f6b4e}#app .ws-wc>span.over{color:#a14d00}"+
+"#app .ws-bar{position:relative;height:12px;margin:8px 0 10px;border-radius:999px;background:#e5dfd0;overflow:hidden}"+
+"#app .ws-bar .zn{position:absolute;top:0;bottom:0;background:rgba(23,128,95,.22);border-left:2px solid rgba(23,128,95,.6);border-right:2px solid rgba(23,128,95,.6)}"+
+"#app .ws-bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#2f6fd6;transition:width .4s cubic-bezier(.2,.8,.2,1),background .3s}"+
+"#app .ws-bar .fl.ok{background:#17805f}#app .ws-bar .fl.over{background:#e07b00}"+
+"#app .ws-done{display:flex;flex-wrap:wrap;gap:6px}"+
+"#app .ws-done span{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1.5px solid #d9d2c0;font:700 13px/1.4 var(--label,sans-serif);color:#5b6280}"+
+"#app .ws-done span.ok{border-color:#17805f;color:#0f6b4e;background:#e3f3ec}"+
+"#app .ws-done span.cur{border-color:#d69e00;color:#7a5000;background:#fff2cc}"+
+"#app .ws-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:999px;background:#17805f;color:#fff;font:700 16px var(--label,sans-serif);box-shadow:0 10px 30px rgba(0,0,0,.4);animation:wsIn .3s ease both}"+
+/* phone */
+"@media (max-width:640px){#app .ws-top h1{font-size:28px}#app .ws-card{padding:16px 14px}#app .ws-card h2{font-size:22px}"+
+" #app .ws-steps li{flex:0 0 auto}#app .ws-steps button:not(.on) span{display:none}#app .ws-steps button{padding:6px 8px}"+
+" #app .ws-pts{grid-template-columns:minmax(0,1fr)}#app .ws-crit{grid-template-columns:minmax(0,1fr)}#app .ws-tk{grid-template-columns:minmax(0,1fr)}"+
+" #app .ws-idea{grid-template-columns:minmax(0,1fr)}#app .ws-sh-body{padding:16px 16px 6px}#app .ws-sh-top,#app .ws-sh-ft{padding-left:16px;padding-right:16px}"+
+" #app .ws-sheet{max-height:none}#app .ws-nav .ws-go{flex:1}}"+
+"@media (min-width:1180px) and (max-width:1500px){#app .ws-steps button{font-size:13px;padding:6px 8px;gap:6px}}"+
+"#app .ws-les [lang=pt]{font-style:normal;font-weight:700;color:#fff;opacity:1}"+"#app .ws-gh i.b{width:92%}#app .ws-gh i.c{width:64%}"+"@media (min-width:2200px){#app .ws-sheet{max-height:calc(100vh / 1.3 - 120px)}#app .ws-right{top:70px}}"+"@media (min-width:3000px){#app .ws-sheet{max-height:calc(100vh / 1.5 - 110px)}}"+"@media (prefers-reduced-motion:reduce){#app .ws *{animation:none!important;transition:none!important}}";
+var stEl=document.createElement("style");stEl.id="wsCss";stEl.textContent=css;document.head.appendChild(stEl);
+
+/* ---------- rendering ---------- */
+var shown={},view="write",showM=false,lastTa=null,confirmNew=false;
+function toast(msg){var o=document.querySelector(".ws-toast");if(o)o.remove();var t=h("div",{class:"ws-toast",role:"status"},msg);document.body.appendChild(t);setTimeout(function(){if(t.parentNode)t.remove()},1800)}
+
+function studio(){var d=st(),a=app();cur={k:"studio"};document.body.setAttribute("data-page","studio");shown={};showM=false;confirmNew=false;
+ var root=h("div",{class:"ws"});a.appendChild(root);draw(root,true)}
+window.studio=studio;
+
+function draw(root,first){var d=st(),L=WS_LV[d.lv],ss=steps(d);if(d.step>=ss.length)d.step=ss.length-1;
+ root=root||document.querySelector("#app .ws");if(!root)return;root.innerHTML="";
+ var lvSeg=h("div",{class:"ws-seg",role:"group","aria-label":"Exam level"},["B2","C1"].map(function(k){return h("button",{type:"button","aria-pressed":d.lv===k?"true":"false",onclick:function(){if(d.lv===k)return;var was=ss[d.step];d.lv=k;var n=steps(d);d.step=Math.max(0,n.indexOf(was));if(d.step<0)d.step=0;sv();shown={};draw()}},WS_LV[k].name)}));
+ var nb=h("button",{type:"button",class:"ws-link"+(confirmNew?" warn":""),onclick:function(){if(!confirmNew){confirmNew=true;draw();return}
+   S.studio={lv:d.lv,p:d.p};st();confirmNew=false;shown={};save();draw();toast("New essay. Good luck!")}},confirmNew?"Sure? Delete this draft":"↺ New essay");
+ root.appendChild(h("div",{class:"ws-top"},h("div",null,h("span",{class:"ws-k"},"✍️ Cambridge writing"),h("h1",null,"Writing Studio")),h("div",{class:"ws-tools"},lvSeg,nb)));
+ /* stepper */
+ var ol=h("ol",{class:"ws-steps","aria-label":"Steps"});
+ ss.forEach(function(k,i){var done=i<d.step||(WS_LV[d.lv].parts.indexOf(k)>=0&&wc(d.txt[k])>=8);
+  ol.appendChild(h("li",null,h("button",{type:"button",class:(i===d.step?"on":"")+(done&&i!==d.step?" done":""),"aria-current":i===d.step?"step":null,"aria-label":"Step "+(i+1)+": "+WS_SHORT[k],onclick:function(){goStep(i)}},h("i",{"aria-hidden":"true"},done&&i!==d.step?"✓":String(i+1)),h("span",null,WS_SHORT[k]))))});
+ root.appendChild(ol);
+ var tabs=h("div",{class:"ws-tabs"},h("div",{class:"ws-seg",role:"group","aria-label":"Show"},
+  h("button",{type:"button","aria-pressed":view==="write"?"true":"false",onclick:function(){view="write";draw()}},"✍️ Write"),
+  h("button",{type:"button","aria-pressed":view==="prev"?"true":"false",onclick:function(){view="prev";draw();setTimeout(function(){var c=document.querySelector("#app .ws-pp.cur");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center"})},50)}},"📄 Preview (",h("span",{class:"ws-tabn"},String(total(d))),")")));
+ root.appendChild(tabs);
+ var grid=h("div",{class:"ws-grid","data-view":view});root.appendChild(grid);
+ var left=h("div",{class:"ws-left"}),right=h("div",{class:"ws-right"});grid.appendChild(left);grid.appendChild(right);
+ left.appendChild(stepCard(d,ss[d.step]));
+ right.appendChild(sheet(d));
+ paint(first);
+ var on=document.querySelector("#app .ws-steps .on");if(on&&on.scrollIntoView&&window.innerWidth<1180){try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
+}
+function goStep(i){var d=st();d.step=i;showM=false;sv();draw();var t=document.querySelector("#app .ws-steps");if(t&&window.innerWidth<1180){var y=t.getBoundingClientRect().top+window.scrollY-80;if(window.scrollY>y)window.scrollTo(0,y)}}
+
+function lesson(d,k){var Lx=WS_L[d.lv][k];if(!Lx)return null;var pt=!!d.pt;
+ var ol=h("ol",null);Lx.l.forEach(function(r,i){var ex=fill(d,r[2],k);ol.appendChild(h("li",null,h("i",{"aria-hidden":"true"},String(i+1)),h("b",pt?{lang:"pt"}:null,pt?r[1]:r[0]),ex?h("span",{lang:"en"},ex):null))});
+ return h("div",{class:"ws-les"},h("div",{class:"ws-les-h"},h("b",pt?{lang:"pt"}:null,pt?Lx.h[1]:Lx.h[0]),
+  h("button",{type:"button",class:"ws-br","aria-pressed":pt?"true":"false",onclick:function(){d.pt=!d.pt;sv();var o=document.querySelector("#app .ws-les");if(o)o.replaceWith(lesson(d,k))}},pt?"🇬🇧 English":"🇧🇷 Português")),ol)}
+
+function nav(d,k){var ss=steps(d),i=ss.indexOf(k),nx=ss[i+1];
+ var main=k==="rev"?h("button",{type:"button",class:"ws-go",onclick:function(){var t=title(d)+"\n\n"+essayText(d);
+   try{navigator.clipboard.writeText(t).then(function(){toast("✓ Essay copied")},function(){toast("Select the text in the preview to copy it")})}catch(e){toast("Select the text in the preview to copy it")}}},"📋 Copy my essay")
+  :h("button",{type:"button",class:"ws-go",onclick:function(){goStep(i+1)}},"Next: "+WS_SHORT[nx]+" →");
+ return h("div",{class:"ws-nav"},i>0?h("button",{type:"button",class:"ws-link",onclick:function(){goStep(i-1)}},"← Back"):h("span"),main)}
+
+function stepCard(d,k){var ss=steps(d),i=ss.indexOf(k),p=P(d),c=h("section",{class:"ws-card","aria-labelledby":"wsH"});
+ c.appendChild(h("p",{class:"ws-kick"},"Step "+(i+1)+" of "+ss.length));
+ c.appendChild(h("h2",{id:"wsH"},WS_TITLE[k]));
+ var inf=partInfo(d,k);
+ if(k==="task"){c.appendChild(h("p",{class:"ws-sub"},"Choose a task. Then read it like an examiner."));
+  c.appendChild(h("div",{class:"ws-tk",role:"group","aria-label":"Task"},WS_P.map(function(x,j){return h("button",{type:"button","aria-pressed":d.p===j?"true":"false",onclick:function(){if(d.p===j)return;d.p=j;sv();shown={};draw()}},h("em",{"aria-hidden":"true"},x.icon),x.name)})));
+  c.appendChild(examBox(d))}
+ else if(k==="plan"){c.appendChild(lesson(d,k));c.appendChild(planBox(d))}
+ else if(inf)c.appendChild(h("p",{class:"ws-sub"},"About ",h("b",{style:"color:#fff"},inf.pt.n),"."));
+ else if(k!=="rev")c.appendChild(h("p",{class:"ws-q"},"❓ "+title(d)));
+ if(k!=="plan")c.appendChild(lesson(d,k));
+ if(WS_LV[d.lv].parts.indexOf(k)>=0){
+  var tg=WS_LV[d.lv].tgt[k],idea=inf?(inf.own?(d.ideas.own||""):(d.ideas[(d.lv==="C1"?"c":"b")+inf.ix]||"")):"";
+  var ta=h("textarea",{id:"wsTa",rows:"6",spellcheck:"true",lang:"en","aria-describedby":"wsPc",placeholder:fill(d,WS_L[d.lv][k].l[0][2],k).split(" ").slice(0,6).join(" ")+"…"});ta.value=d.txt[k]||"";
+  ta.addEventListener("input",function(){d.txt[k]=ta.value;sv();live(k)});
+  ta.addEventListener("focus",function(){lastTa=ta;mark(k)});ta.addEventListener("keyup",function(){lastTa=ta});ta.addEventListener("click",function(){lastTa=ta});
+  lastTa=ta;
+  var w=h("div",{class:"ws-wr"},h("div",{class:"ws-wr-h"},h("label",{for:"wsTa"},"✍️ Your "+WS_PART[k].toLowerCase()),h("span",{class:"ws-pc",id:"wsPc","aria-live":"polite"})),ta,
+   idea?h("p",{class:"ws-plan"},"📌 Your plan: ",h("b",null,idea)):null);
+  c.appendChild(w);c.appendChild(bank(d,k,function(){return ta}));
+  c.appendChild(modelBox(d,k));
+  setTimeout(function(){pc(d,k)},0)}
+ if(k==="rev")c.appendChild(reviseBox(d));
+ c.appendChild(nav(d,k));return c}
+
+function examBox(d){var p=P(d),lv=d.lv;
+ if(lv==="C1"){var x=p.c1,en=h("div",{class:"ws-en"},h("b",null,x.nh+":"));x.pts.forEach(function(q,i){en.appendChild(h("span",null,String(i+1)+"."));en.appendChild(h("span",null,q.n))});
+  return h("div",{class:"ws-exam"},h("p",null,x.set),h("p",{class:"ws-eq"},x.q),en,h("p",{style:"margin:0 0 4px;font-weight:700"},"Some opinions expressed in the discussion:"),h("ul",{class:"ws-ops"},x.ops.map(function(o){return h("li",null,o)})),
+   h("p",null,x.task+" You may, if you wish, make use of the opinions expressed in the discussion, but you should use your own words as far as possible."),h("p",{class:"ws-wl",style:"margin:0"},"Write your essay in 220–260 words in an appropriate style."))}
+ var y=p.b2,en2=h("div",{class:"ws-en"},h("b",null,"Write about:"));y.notes.forEach(function(q,i){en2.appendChild(h("span",null,String(i+1)+"."));en2.appendChild(h("span",null,q.n))});en2.appendChild(h("span",null,"3."));en2.appendChild(h("span",null,"……………… (your own idea)"));
+ return h("div",{class:"ws-exam"},h("p",null,y.set),h("p",null,y.task),h("p",{class:"ws-eq"},"“"+y.st+"” "+y.q),en2,h("p",{class:"ws-wl",style:"margin:0"},"Write your essay in 140–190 words in an appropriate style."))}
+
+function planBox(d){var p=P(d),w=h("div");
+ if(d.lv==="C1"){var pts=p.c1.pts;
+  w.appendChild(h("span",{class:"ws-lab",id:"wsPk"},"1. Choose two points"));
+  w.appendChild(h("div",{class:"ws-pts",role:"group","aria-labelledby":"wsPk"},pts.map(function(q,i){var on=d.pick.indexOf(i)>=0;
+   return h("button",{type:"button",class:"ws-pt","aria-pressed":on?"true":"false",onclick:function(){if(on)return;var keepTop=d.pick[d.top];d.pick=[d.pick[1],i];d.top=d.pick.indexOf(keepTop)>=0?d.pick.indexOf(keepTop):1;sv();shown={};draw()}},h("i",{"aria-hidden":"true"},on?"✓":""),cap(q.n))})));
+  w.appendChild(h("span",{class:"ws-lab",id:"wsTp"},"2. Which one matters more?"));
+  w.appendChild(h("div",{class:"ws-pills",role:"group","aria-labelledby":"wsTp"},[0,1].map(function(j){var q=pts[d.pick[j]];return h("button",{type:"button",class:"ws-pill","aria-pressed":d.top===j?"true":"false",onclick:function(){d.top=j;sv();shown={};draw()}},(d.top===j?"🏆 ":"")+cap(q.n))})));
+  w.appendChild(h("span",{class:"ws-lab"},"3. One reason or example for each"));
+  var ab=AB(d);[[ab[0],ab[2]],[ab[1],ab[3]]].forEach(function(r){var key="c"+r[1],inp=h("input",{type:"text",value:d.ideas[key]||"",placeholder:"e.g. "+r[0].idea,"aria-label":"Idea for "+r[0].n});
+   inp.addEventListener("input",function(){d.ideas[key]=inp.value;sv();live(null)});w.appendChild(h("div",{class:"ws-idea"},h("b",null,cap(r[0].n)),inp))});
+  w.appendChild(outline(["Introduction",cap(ab[0].n),cap(ab[1].n),"Conclusion"],2))}
+ else{var b=p.b2;
+  w.appendChild(h("span",{class:"ws-lab",id:"wsOp"},"1. Your opinion"));
+  w.appendChild(h("div",{class:"ws-pills",role:"group","aria-labelledby":"wsOp"},["I agree","I partly agree","I disagree"].map(function(o){return h("button",{type:"button",class:"ws-pill","aria-pressed":d.op===o?"true":"false",onclick:function(){d.op=o;sv();draw()}},o)})));
+  w.appendChild(h("span",{class:"ws-lab",id:"wsOw"},"2. Your own idea (note 3)"));
+  var own=h("input",{type:"text",value:d.own||"",placeholder:"e.g. "+b.own[0],"aria-labelledby":"wsOw"});own.addEventListener("input",function(){d.own=own.value;sv();live(null)});own.addEventListener("change",function(){draw()});
+  w.appendChild(own);
+  w.appendChild(h("div",{class:"ws-pills",style:"margin-top:8px"},b.own.map(function(o){return h("button",{type:"button",class:"ws-chip",onclick:function(){d.own=o;sv();draw()}},o)})));
+  w.appendChild(h("span",{class:"ws-lab"},"3. One reason or example for each note"));
+  b.notes.concat([{n:ownName(d),idea:b.ownM.idea,own:1}]).forEach(function(q,i){var key=q.own?"own":"b"+i,inp=h("input",{type:"text",value:d.ideas[key]||"",placeholder:"e.g. "+q.idea,"aria-label":"Idea for "+q.n});
+   inp.addEventListener("input",function(){d.ideas[key]=inp.value;sv();live(null)});w.appendChild(h("div",{class:"ws-idea"},h("b",null,cap(q.n)),inp))});
+  w.appendChild(outline(["Introduction",cap(b.notes[0].n),cap(b.notes[1].n),cap(ownName(d)),"Conclusion"],-1))}
+ return w}
+function outline(items,win){var ol=h("ol",{class:"ws-out","aria-label":"Paragraph plan"});items.forEach(function(x,i){if(i)ol.appendChild(h("li",{class:"ar","aria-hidden":"true"},"→"));ol.appendChild(h("li",{class:i===win?"w":""},(i===win?"🏆 ":"")+x))});
+ return h("div",null,h("span",{class:"ws-lab"},"Your paragraph plan"),ol)}
+
+function insertAt(ta,ph){var v=ta.value,s=ta.selectionStart!=null?ta.selectionStart:v.length,e=ta.selectionEnd!=null?ta.selectionEnd:s;
+ var before=v.slice(0,s),after=v.slice(e),tb=before.replace(/\s+$/,""),startS=!tb||/[.!?]["”]?$/.test(tb);
+ var txt=startS?cap(ph):(/^I\b/.test(ph)?ph:lcf(ph));
+ var pre=before&&!/\s$/.test(before)?" ":"",post=after&&/^\S/.test(after)?" ":(after?"":" ");
+ if(/[.!?]$/.test(ph))post=after?" ":" ";
+ ta.value=before+pre+txt+post+after;var pos=(before+pre+txt+post).length;ta.focus();try{ta.setSelectionRange(pos,pos)}catch(x){}
+ ta.dispatchEvent(new Event("input",{bubbles:true}))}
+function bank(d,k,getTa){var B=WS_B[d.lv][k];if(!B)return null;var w=h("div",{class:"ws-bank","aria-label":"Phrase bank"});var inf=partInfo(d,k);
+ B.forEach(function(g){var row=h("div",{class:"ws-chips"});g[1].forEach(function(ph){var up=Array.isArray(ph),lab,val,ts=false;
+   if(ph==="@TS"){if(!inf)return;val=lab=inf.ts;ts=true}else if(up){lab=null;val=ph[1]}else{lab=val=ph}
+   var b=h("button",{type:"button",class:"ws-chip"+(ts?" ts":""),title:ts?"Insert this topic sentence":"Insert at the cursor",onclick:function(){var ta=getTa();if(!ta)return;insertAt(ta,val);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}},
+    up?[h("small",null,ph[0]+" → "),ph[1]]:lab);row.appendChild(b)});
+  w.appendChild(h("div",null,h("h3",null,g[0]),row))});
+ return h("div",null,h("p",{class:"ws-sub",style:"margin-top:14px"},"👆 Tap a phrase to add it where your cursor is."),w)}
+function hiLink(text,box){var re=new RegExp("\\b("+WS_LINK.slice().sort(function(a,b){return b.length-a.length}).map(function(x){return x.replace(/ /g,"\\s")}).join("|")+")\\b","gi"),last=0,m;
+ while((m=re.exec(text))){box.appendChild(document.createTextNode(text.slice(last,m.index)));box.appendChild(h("mark",null,m[0]));last=m.index+m[0].length}box.appendChild(document.createTextNode(text.slice(last)))}
+function modelBox(d,k){var w=h("div",{class:"ws-mod"}),btn=h("button",{type:"button",class:"ws-link","aria-expanded":showM?"true":"false",onclick:function(){showM=!showM;w.replaceWith(modelBox(d,k))}},showM?"🙈 Hide the model":"👀 See a model");w.appendChild(btn);
+ if(showM){var box=h("div",{class:"ws-mbox"});hiLink(model(d,k),box);box.appendChild(h("small",null,"Linkers are in yellow. Use the model as a guide, then write your own version."));w.appendChild(box)}
+ return w}
+
+function reviseBox(d){var w=h("div"),R=checks(d),okN=0,allN=0,grid=h("div",{class:"ws-crit"});
+ R.forEach(function(cr){var n=0,box=h("div",{class:"ws-cr"}),hd=h("h3",null,h("span",null,cr[1]+" "+cr[0]));box.appendChild(hd);
+  cr[2].forEach(function(c){var ok=c.a?c.ok:!!d.chk[c.k];if(ok){n++;okN++}allN++;
+   if(c.a)box.appendChild(h("div",{class:"ws-ck "+(ok?"ok":"no")},h("i",{"aria-hidden":"true"},ok?"✓":"!"),h("div",null,h("b",null,c.t),h("span",null,c.d))));
+   else{var cb=h("input",{type:"checkbox"});cb.checked=ok;cb.addEventListener("change",function(){d.chk[c.k]=cb.checked;sv();var o=document.querySelector("#app .ws-rv");if(o)o.replaceWith(reviseBox(d));var f=document.querySelector("#app .ws-rv input[data-k="+c.k+"]");if(f)f.focus()});cb.setAttribute("data-k",c.k);
+    box.appendChild(h("div",{class:"ws-ck "+(ok?"ok":"")},h("label",null,cb,h("i",{"aria-hidden":"true"},ok?"✓":"○"),h("div",null,h("b",null,c.t),h("span",null,c.d)))))}});
+  hd.appendChild(h("small",null,n+"/"+cr[2].length));grid.appendChild(box)});
+ w.className="ws-rv";
+ w.appendChild(h("div",{class:"ws-score"},h("b",null,okN+"/"+allN),h("span",null,okN===allN?"Excellent! Ready for the examiner. 🎉":"checks done. Fix the rest below.")));
+ w.appendChild(grid);
+ w.appendChild(h("span",{class:"ws-lab"},"Edit your essay"));
+ var ed=h("div",{class:"ws-ed"});WS_LV[d.lv].parts.forEach(function(k){var id="wsE"+k,ta=h("textarea",{id:id,rows:"4",lang:"en",spellcheck:"true"});ta.value=d.txt[k]||"";
+  ta.addEventListener("focus",function(){lastTa=ta;mark(k)});ta.addEventListener("click",function(){lastTa=ta});ta.addEventListener("keyup",function(){lastTa=ta});
+  ta.addEventListener("input",function(){d.txt[k]=ta.value;sv();live(k)});
+  ta.addEventListener("change",function(){var o=document.querySelector("#app .ws-rv"),act=document.activeElement&&document.activeElement.id;if(!o)return;var n=reviseBox(d);o.replaceWith(n)});
+  ed.appendChild(h("div",null,h("label",{for:id},WS_PART[k]),ta))});
+ w.appendChild(ed);
+ w.appendChild(bank(d,"rev",function(){return lastTa&&document.body.contains(lastTa)?lastTa:document.querySelector("#app .ws-ed textarea")}));
+ return w}
+
+/* ---------- the sheet ---------- */
+function sheet(d){var L=WS_LV[d.lv],sh=h("aside",{class:"ws-sheet","aria-label":"Live preview of your essay"});
+ sh.appendChild(h("div",{class:"ws-sh-top"},h("span",null,L.name+" · Writing"),h("span",null,"Candidate: "+(S.name||"You"))));
+ var body=h("div",{class:"ws-sh-body"});sh.appendChild(body);
+ body.appendChild(h("p",{class:"ws-sh-q"},"Question 1 · Essay"));
+ body.appendChild(h("h2",{class:"ws-sh-t"},title(d)));
+ L.parts.forEach(function(k){var pp=h("div",{class:"ws-pp","data-k":k,role:"button",tabindex:"0",title:"Open this step",onclick:function(){goStep(steps(d).indexOf(k))},onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();goStep(steps(d).indexOf(k))}}});body.appendChild(pp)});
+ var ft=h("div",{class:"ws-sh-ft"},h("div",{class:"ws-wc"},h("b",{class:"ws-n"},"0",h("small",null,"words")),h("span",{class:"ws-st"})),
+  h("div",{class:"ws-bar",role:"img"},h("i",{class:"zn"}),h("i",{class:"fl"})),h("div",{class:"ws-done"}));
+ sh.appendChild(ft);return sh}
+function paraNote(d,k){var inf=partInfo(d,k);if(!inf)return "";var key=inf.own?"own":(d.lv==="C1"?"c":"b")+inf.ix;return cap(inf.pt.n)+((d.ideas[key]||"").trim()?" → "+d.ideas[key].trim():"")}
+function paint(first){var d=st();var ss=steps(d),curK=ss[d.step],L=WS_LV[d.lv],sh=document.querySelector("#app .ws-sheet");if(!sh)return;var delay=0;
+ L.parts.forEach(function(k){var pp=sh.querySelector('.ws-pp[data-k="'+k+'"]');if(!pp)return;var t=clean(d.txt[k]),isCur=k===curK;
+  pp.classList.toggle("cur",isCur);pp.innerHTML="";
+  if(t){pp.appendChild(document.createTextNode(t));if(isCur)pp.appendChild(h("span",{class:"ws-caret","aria-hidden":"true"}));
+   if(!shown[k]){shown[k]=1;pp.classList.remove("in");void pp.offsetWidth;pp.style.animationDelay=(first?delay:0)+"ms";pp.classList.add("in");delay+=140}}
+  else{shown[k]=0;pp.classList.remove("in");pp.appendChild(h("span",{class:"tg"},WS_PART[k]));var nt=paraNote(d,k);if(nt)pp.appendChild(h("span",{class:"nt"},nt));
+   pp.appendChild(h("span",{class:"ws-gh","aria-hidden":"true"},h("i",{class:"a"}),h("i",{class:"b"}),h("i",{class:"c"})));if(isCur)pp.querySelector(".tg").appendChild(h("span",{class:"ws-caret","aria-hidden":"true"}))}});
+ counts(d,curK);
+ var c=sh.querySelector(".ws-pp.cur");if(c){var body=sh.querySelector(".ws-sh-body");var top=c.offsetTop-body.offsetTop-40;if(top<body.scrollTop||c.offsetTop+c.offsetHeight-body.offsetTop>body.scrollTop+body.clientHeight)body.scrollTop=Math.max(0,top)}}
+function counts(d,curK){var L=WS_LV[d.lv],sh=document.querySelector("#app .ws-sheet");if(!sh)return;var n=total(d),max=L.max*1.15;
+ var nEl=sh.querySelector(".ws-n");nEl.firstChild.nodeValue=String(n);
+ var stt=n<L.min?"":n<=L.max?"ok":"over",s=sh.querySelector(".ws-st");s.className="ws-st "+stt;s.textContent=n<L.min?(L.min-n)+" to go":n<=L.max?"✓ In range":(n-L.max)+" too many";var sm=sh.querySelector(".ws-n small");if(sm)sm.textContent="of "+L.min+"–"+L.max+" words";
+ var z=sh.querySelector(".zn");z.style.left=(L.min/max*100)+"%";z.style.width=((L.max-L.min)/max*100)+"%";
+ var f=sh.querySelector(".fl");f.style.width=Math.min(100,n/max*100)+"%";f.className="fl "+stt;
+ var bar=sh.querySelector(".ws-bar");bar.setAttribute("aria-label",n+" words. Target "+L.min+" to "+L.max+".");
+ var dn=sh.querySelector(".ws-done");dn.innerHTML="";L.parts.forEach(function(k){var w=wc(d.txt[k]),tg=L.tgt[k],ok=w>=tg[0]-5;dn.appendChild(h("span",{class:(ok?"ok":"")+(k===curK?" cur":"")},(ok?"✓ ":"")+WS_SHORT[k]))});
+ var tn=document.querySelector("#app .ws-tabn");if(tn)tn.textContent=String(n)}
+function pc(d,k){var el=document.getElementById("wsPc");if(!el)return;var tg=WS_LV[d.lv].tgt[k],n=wc(d.txt[k]);el.className="ws-pc"+(n>=tg[0]&&n<=tg[1]?" ok":n>tg[1]?" over":"");el.innerHTML="";el.appendChild(h("b",null,String(n)));el.appendChild(document.createTextNode(" / "+tg[0]+"–"+tg[1]+" words"))}
+function mark(k){var sh=document.querySelector("#app .ws-sheet");if(!sh)return;[].forEach.call(sh.querySelectorAll(".ws-pp"),function(p){var on=p.getAttribute("data-k")===k;p.classList.toggle("cur",on);var c=p.querySelector(".ws-caret");if(c&&!on)c.remove();if(on&&!c&&p.firstChild&&p.firstChild.nodeType===3)p.appendChild(h("span",{class:"ws-caret","aria-hidden":"true"}))})}
+function live(k){var d=st(),ss=steps(d),curK=k||ss[d.step],sh=document.querySelector("#app .ws-sheet");if(!sh)return;
+ if(k){var pp=sh.querySelector('.ws-pp[data-k="'+k+'"]'),t=clean(d.txt[k]);
+  if(pp){[].forEach.call(sh.querySelectorAll(".ws-pp"),function(p){if(p!==pp){p.classList.remove("cur");var c=p.querySelector(".ws-caret");if(c&&p.firstChild&&p.firstChild.nodeType===3)c.remove()}});
+   pp.classList.add("cur");
+   if(t&&pp.firstChild&&pp.firstChild.nodeType===3){pp.firstChild.nodeValue=t;if(!pp.querySelector(".ws-caret"))pp.appendChild(h("span",{class:"ws-caret","aria-hidden":"true"}))}
+   else{var save0=d.step;var idx=ss.indexOf(k);if(idx>=0&&ss[d.step]!==k){d.step=idx}paint(false);d.step=save0;if(ss[d.step]!==k)mark(k)}
+   var body=sh.querySelector(".ws-sh-body");if(body&&pp.offsetTop+pp.offsetHeight-body.offsetTop>body.scrollTop+body.clientHeight)body.scrollTop=pp.offsetTop+pp.offsetHeight-body.offsetTop-body.clientHeight+24}
+  pc(d,k);counts(d,k);
+  var sb=document.querySelectorAll("#app .ws-steps button");var si=ss.indexOf(k);if(sb[si]&&si!==d.step){var dn=wc(d.txt[k])>=8;sb[si].classList.toggle("done",dn);sb[si].firstChild.textContent=dn?"✓":String(si+1)}}
+ else paint(false)}
+
+/* ---------- route + entry points ---------- */
+var r0=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
+ if(k==="studio"&&S.name&&!window.NINTH&&!window.ONLY_GAMES){try{bar()}catch(e){}document.body.setAttribute("data-tone","");studio();return}
+ return r0.apply(this,arguments)};
+/* Essay lab: a banner that opens the Studio */
+if(typeof essay==="function"){var e0=essay;essay=function(){var r=e0.apply(this,arguments);try{var hd=document.querySelector("#app .mhead");if(hd&&!document.querySelector("#app .ws-ban")){
+  var b=h("button",{type:"button",class:"card guide notch ty-study ws-ban",style:"display:flex;align-items:center;gap:14px;text-align:left;width:100%;margin:0 0 14px",onclick:function(){go("studio")}},
+   h("span",{"aria-hidden":"true",style:"font-size:30px"},"✍️"),h("span",{style:"display:flex;flex-direction:column;gap:2px"},h("b",{style:"font:800 19px var(--display,sans-serif);color:#ffd166"},"New: Writing Studio"),h("span",{style:"font-size:16px"},"Write a Cambridge essay step by step. Watch it grow on the answer sheet.")));
+  hd.parentNode.insertBefore(b,hd.nextSibling)}}catch(x){}return r}}
+if(location.hash.replace("#","").split("/")[0]==="studio")setTimeout(function(){try{route()}catch(e){}},0);
+}catch(e){if(window.console)console.warn("Writing Studio:",e)}
+})();
+/* ===== /WRITING STUDIO ===== */
 </script>
 </body></html>
