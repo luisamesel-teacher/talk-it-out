@@ -32683,7 +32683,7 @@ window.tioLevelQuest=function(done){css();
   function intro(){drawHearts();drawLad();
     var go1=h("button",{type:"button",class:"lq-btn lq-go",onclick:start},"Start the climb →");
     function tile(ic,en,pt){return h("li",null,h("span",{class:"ic","aria-hidden":"true"},ic),h("span",{class:"tx"},h("b",null,en),h("small",{class:"lq-tpt"},pt)))}
-    show(h("div",{class:"lq-cel lq-intro"},h("h2",null,"🪜 Level Quest"),h("p",{class:"sub"},"Climb from A1 to C1."),h("p",{class:"lq-tpt"},"Suba do A1 ao C1. Uns 6 minutos."),
+    show(h("div",{class:"lq-cel lq-intro"},h("h2",null,"🪜 Level Quest"),h("p",{class:"sub"},"Climb 5 floors, from Starter to Expert."),h("p",{class:"lq-tpt"},"Suba 5 andares. Uns 6 minutos."),
       h("ul",{class:"lq-tiles"},
         tile("🏢","2 of 3 to climb","Acerte 2 de 3 por andar"),
         tile("❤️","3 hearts","Cada erro custa um"),
@@ -32759,7 +32759,7 @@ window.tioLevelQuest=function(done){css();
       show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🏆"),h("h2",null,"You reached the top!"),h("p",{class:"sub"},(lqCam()?"C1":"Floor 5")+" cleared. That's the highest floor."),h("button",{type:"button",class:"lq-btn",onclick:finish},"See my level →")));
       setKeys(function(e){if(e.key==="Enter"){e.preventDefault();finish()}});return}
     var N=LQL[G.fl+1],bonus=N==="B1"||N==="B2",sp=LQ_SPK[L],low=L==="A1"||L==="A2";
-    confetti();var go1=h("button",{type:"button",class:"lq-btn",onclick:cont},sp?"Level up! →":"Climb to "+N+" →");
+    confetti();var go1=h("button",{type:"button",class:"lq-btn",onclick:cont},sp?"Level up! →":"Climb to "+LS(N)+" →");
     show(h("div",{class:"lq-cel"},h("p",{class:"big","aria-hidden":"true"},"🎉"),h("h2",null,LS(L)+" cleared!"),h("p",{class:"sub"},"Next: "+LN(N)+(bonus?" · +1 ❤️ bonus":"")),
       low?h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Andar "+(LQL.indexOf(L)+1)+" concluído! Próximo: andar "+(LQL.indexOf(N)+1)+"."):null,
       sp?h("p",null,"🗣️ First, a quick speaking moment. No hearts at risk."):null,go1));
