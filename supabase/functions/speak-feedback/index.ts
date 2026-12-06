@@ -4,7 +4,20 @@
 // Daily limits per student (beta), counted in public.ai_usage via public.ai_use(); the teacher has no limit.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const LIMITS: Record<string, number> = { speak: 3, essay: 1, chat: 10 };
+const LIMITS: Record<string, number> = { speak: 3, essay: 1, chat: 10, tts: 40 };
+// Lume's voice (Google Chirp 3 HD, secret GOOGLE_TTS_KEY). Students always get LUME_VOICE; the teacher can try any Chirp voice.
+const LUME_VOICE = "en-US-Chirp3-HD-Aoede";
+async function tts(text: string, voice: string) {
+  const lang = voice.split("-").slice(0, 2).join("-");
+  const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize?key=" + Deno.env.get("GOOGLE_TTS_KEY"), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ input: { text }, voice: { languageCode: lang, name: voice }, audioConfig: { audioEncoding: "MP3" } }),
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error("tts " + r.status + " " + JSON.stringify(j).slice(0, 200));
+  return j.audioContent as string;
+}
 const MODEL = "claude-haiku-5-5";
 
 const ALLOWED = [
@@ -83,7 +96,7 @@ Deno.serve(async (req) => {
     if (!user) return json({ error: "login" }, 401, h);
 
     const b = await req.json().catch(() => ({}));
-    const kind = b.kind === "essay" ? "essay" : b.kind === "chat" ? "chat" : "speak";
+    const kind = b.kind === "essay" ? "essay" : b.kind === "chat" ? "chat" : b.kind === "tts" ? "tts" : "speak";
 
     // the teacher has no daily limit
     let teacher = false;
@@ -99,6 +112,18 @@ Deno.serve(async (req) => {
     const task = String(b.task || "").slice(0, 1200);
     const level = String(b.level || "").slice(0, 8);
     let content = "", system = "", maxTokens = 800;
+    if (kind === "tts") {
+      const text = String(b.text || "").slice(0, 500).trim();
+      if (!text) return json({ tooShort: true }, 200, h);
+      const want = String(b.voice || "");
+      const voice = teacher && /^en-(US|GB|AU|IN)-Chirp3-HD-[A-Za-z]+$/.test(want) ? want : LUME_VOICE;
+      if (!teacher) {
+        const u = await admin.rpc("ai_use", { target: user.id, what: "tts", lim: LIMITS.tts });
+        if (u.error) return json({ error: "usage", msg: u.error.message }, 500, h);
+        if ((u.data as number) < 0) return json({ limit: true, kind, max: LIMITS.tts }, 200, h);
+      }
+      return json({ audio: await tts(text, voice), voice }, 200, h);
+    }
     if (kind === "speak") {
       const said = String(b.transcript || "").slice(0, 1500).trim();
       if (said.split(/\s+/).filter(Boolean).length < 3) return json({ tooShort: true }, 200, h);
