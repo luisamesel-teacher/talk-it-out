@@ -5157,7 +5157,7 @@ function timeline(spec){
 }
 
 /* ---------- expressions: chunks, idioms, phrasal verbs + spaced review ---------- */
-function today(){return Math.floor(Date.now()/864e5)}
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)/* 06/12: LOCAL day (Brasília midnight), not UTC — mission and streak use the same day */}
 function exList(id){return (EXP[id]||[]).map(function(x){var a=x.split("|");return {k:a[0],e:a[1],m:a[2],pt:a[3],x:a[4]}})}
 function exFind(e){for(var id in EXP){var l=exList(id);for(var i=0;i<l.length;i++)if(l[i].e===e)return l[i]}return null}
 function dueList(){var d=today(),out=[];for(var e in S.srs)if(S.srs[e].d<=d&&exFind(e))out.push(e);return out}
@@ -14386,10 +14386,20 @@ function skCredit(td){var y=day(1),y2=day(2),mon=skMon(td),sm=S.sk||(S.sk={w:1,d
   if(!S.name)return;
   if(back)skToast("Welcome back!","Good to see you again. Today: +"+coins+" 🪙 · +"+xp+" XP · Tomorrow: +"+skNext()+" 🪙");
   else skToast("Day "+S.streak+" in a row!",(coins?"+"+coins+" 🪙 · ":"")+"+"+xp+" XP"+(shield?" · 🛡️ your free shield saved your 🔥 this month":"")+" · Come back tomorrow for +"+skNext()+" 🪙: every day in a row is worth more!")}
+/* 06/12: wait for the cloud copy before counting the day (another device showed old streak) — see touchStreak wrapper below */
 /* a day counts when you study OR play 5 matches (Luisa, 27/11) */
 touchStreak=function(kind){var td=day();if(S.last===td)return;
   if(kind==="game"){S.gday=S.gday&&S.gday.d===td?S.gday:{d:td,n:0};S.gday.n++;if(S.gday.n<5)return}
   skCredit(td)};
+(function(){var ts0=touchStreak;touchStreak=function(){var a=arguments;try{if(typeof window.b13Wait==="function"&&window.b13Wait()){var t0=Date.now(),iv=setInterval(function(){if(window.b13Wait()&&Date.now()-t0<8000)return;clearInterval(iv);ts0.apply(null,a);try{bar()}catch(e){}},150);return}}catch(e){}return ts0.apply(this,a)}})();
+(function(){var b0=bar;bar=function(){var r=b0.apply(this,arguments);try{var on=window.TIO_TEACHER&&tvOn(),el=document.getElementById("tvband");if(on&&!el){document.body.appendChild(h("div",{id:"tvband",role:"status"},"👀 Teacher view · all content ",h("button",{type:"button",onclick:function(){tvSet(0);var x=document.getElementById("tvband");if(x)x.remove();go("home")}},"Exit")))}else if(!on&&el)el.remove()}catch(e){}return r}})();
+(function(){try{var st=document.createElement("style");st.textContent=".skp-chest:focus-visible{outline:3px solid #ffd166;outline-offset:3px}#tvband{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:12px;background:#1f2456;border:2px solid #ffd166;color:#eef1f8;font:700 14px/1.2 inherit}#tvband button{min-height:36px;padding:0 14px;border-radius:10px;border:0;background:#ffd166;color:#12152e;font:800 14px inherit;cursor:pointer}";document.head.appendChild(st)}catch(e){}})();
+/* 06/12 (Beto's tip): no copy / paste / right-click / selection / drag in tests (level test and module Final tests). A screenshot can't be blocked in a browser: PrintScreen only empties the clipboard. */
+(function(){var c0=checkpoint;checkpoint=function(){window.CPON=1;return c0.apply(this,arguments)};window.addEventListener("hashchange",function(){window.CPON=0});
+  function inTest(){try{return document.body.getAttribute("data-page")==="ob"&&!!document.querySelector("#app .obq, #app .opts, #app .obta")||!!window.CPON}catch(e){return false}}
+  ["copy","cut","paste","contextmenu","dragstart","drop"].forEach(function(ev){document.addEventListener(ev,function(e){if(inTest()){e.preventDefault();if(ev==="paste"||ev==="drop")try{obToast("✍️ In the test, please type your own answer.")}catch(x){}}},true)});
+  document.addEventListener("selectstart",function(e){if(inTest()&&!(e.target&&e.target.closest&&e.target.closest("textarea,input")))e.preventDefault()},true);
+  document.addEventListener("keyup",function(e){if(e.key==="PrintScreen"&&inTest())try{navigator.clipboard.writeText("")}catch(x){}},true)})();
 /* level up: checked every time the top bar is drawn */
 (function(){var b0=bar;bar=function(){var r=b0.apply(this,arguments);if(window.NINTH||!S.name||document.body.classList.contains("lsn-on"))return r;var p=pLv();
   if(S.plv==null)S.plv=p.lv;else if(p.lv>S.plv){S.plv=p.lv;save();
@@ -14415,7 +14425,11 @@ function skRow(){var sm=S.sk||{w:1,d:0},d=S.last===day()?(sm.d||1):0,w=sm.w||1,r
 (function(){var hm=home;home=function(){var r=hm.apply(this,arguments);if(window.NINTH||!S.name)return r;var q=document.querySelector("#app .homequick");if(q&&!document.querySelector("#app .skcard"))q.parentNode.insertBefore(skRow(),q.nextSibling);return r}})();
 
 /* Luisa (29/11): presentes de login saem da home. No 1º acesso do dia abre um pop-up com o baú do dia (abre quando o dia conta: estudar ou 5 partidas); quando o dia conta, o baú abre no pop-up (tocar para abrir) em vez do aviso no rodapé. Na home fica só um 🔥 pequeno, que abre o pop-up. */
+/* 06/12 one pop-up at a time (framework: cognitive load): the daily chest waits while another dialog/tour is open, a lesson or game is running */
+function popBusy(){try{if(document.body.classList.contains("lsn-on")||document.body.getAttribute("data-page")==="game"||document.body.getAttribute("data-page")==="loading")return true;
+  return !!document.querySelector(".d1tour,#misparty,.gov,.srov,#repbox,.mi-pop,.b20-pop,[role=dialog][aria-modal=true]:not(.skp-card)")}catch(e){return false}}
 function skPop(open,title,body){if(window.NINTH||document.querySelector(".skpop"))return;
+  if(popBusy()){var a0=arguments;if(!window.skPopW){window.skPopW=setInterval(function(){if(popBusy())return;clearInterval(window.skPopW);window.skPopW=0;skPop.apply(null,a0)},700)}return}
  var sm=S.sk||{w:1,d:0},done=S.last===day(),d=done?(sm.d||1):Math.min((sm.d||0)+1,7),w=sm.w||1,val=done?skVal(w,d):skNext(),row=h("div",{class:"skchests"});
  for(var i=1;i<=7;i++)row.appendChild(h("span",{class:"skc"+(i<d||(done&&i===d&&!open)?" got":i===d?" now":"")},h("b",null,i<d||(done&&i===d&&!open)?"✓":"🎁"),h("small",null,"+"+skVal(w,i))));
  var msg=h("p",{class:"skp-msg"}),big=h("button",{type:"button",class:"skp-chest"+(open?" shake":""),"aria-label":open?"Open today's chest":"Today's chest"},open?"🎁":done?"✅":"🔒"),
@@ -14432,7 +14446,7 @@ function skPop(open,title,body){if(window.NINTH||document.querySelector(".skpop"
  skCredit=function(td){window.skPopNow=1;try{return c0(td)}finally{window.skPopNow=0}}})();
 /* Luisa (29/11): o 🔥 sai do meio da home e fica no alto, à esquerda do cronômetro da aula (⏱) */
 skRow=function(){return h("span",{class:"skcard",hidden:true})};
-function skMini(){var done=S.last===day();return h("button",{type:"button",class:"skmini",onclick:function(){skPop(false)}},"🔥 "+Math.max(S.streak||0,1)+((S.streak||0)>1?" days in a row":" day")+(done?" · ✓":skNext()?" · 🎁 +"+skNext():""))}
+function skMini(){if(typeof window.b13Wait==="function"&&window.b13Wait())return h("span",{class:"skmini","aria-label":"Loading"},"🔥 …");var done=S.last===day();return h("button",{type:"button",class:"skmini",onclick:function(){skPop(false)}},"🔥 "+Math.max(S.streak||0,1)+((S.streak||0)>1?" days in a row":" day")+(done?" · ✓":skNext()?" · 🎁 +"+skNext():""))}
 (function(){var b0=bar;bar=function(){var r=b0.apply(this,arguments);try{var B=document.getElementById("bar");if(B&&!window.NINTH&&!window.ONLY_GAMES&&S.name){var sub=B.querySelector(".barsub");if(!sub){sub=h("div",{class:"barsub"});B.appendChild(sub)}sub.innerHTML="";sub.appendChild(skMini());var ch=B.querySelector(".sesschip");if(ch)sub.appendChild(ch)}}catch(e){}return r}})();
 (function(){var sc=window.sessChip;if(typeof sc!=="function")return;window.sessChip=function(){var r=sc.apply(this,arguments);var B=document.getElementById("bar"),sub=B&&B.querySelector(".barsub"),ch=B&&B.querySelector(".sesschip");if(sub&&ch&&ch.parentNode!==sub)sub.appendChild(ch);return r}})();
 (function(){var hm=home;home=function(){var r=hm.apply(this,arguments);if(window.NINTH||window.ONLY_GAMES||!S.name)return r;var td=day();
@@ -22836,16 +22850,17 @@ function obPassage(sk,R,n0,tot,later,done){var B=R.bank||OBBANK,pre=B===OBSHORT?
       done:function(r){var it=obLog(sk,lv,pre+sk+"-"+lv+"-"+(qi+1),r);R.items.push(it);res.push(it);R.tm[sk]+=Math.min(300,r.t);qi++;ask()}})})()}
 function obTest(long){var LONG=!!long,NG=LONG?OBNG:3,MN=LONG?2:1,GUP=LONG?2:1,SF=obSelfStart(S.obTmp&&S.obTmp.know),L0=SF.c,GU={};GU[SF.g]=SF.gi||0;
     R={items:[],cl:L0,gl:SF.g,gs:0,used:[],gUsed:GU,bank:LONG?OBBANK:OBSHORT,lisSkip:false,prod:["",""],tm:{read:0,lis:0,gap:0,prod:0},t0:Date.now(),L0:L0},plan=LONG?["read","lis","read","lis"]:["read","lis"],pi=0,gi=0;
-  function tot(){return plan.filter(function(s){return !(R.lisSkip&&s==="lis")}).length*2+NG+1}
+  function tot(){return Math.max(plan.filter(function(s){return !(R.lisSkip&&s==="lis")}).length*2+NG+1,R.items.length+2)}
   function nNow(){return R.items.length+1}
   function skipLis(){R.lisSkip=true;R.items=R.items.filter(function(x){return x.k!=="lis"});R.used=R.used.filter(function(u){return u.indexOf("lis")!==0});R.tm.lis=0;pi++;comp()}
   function comp(){while(pi<plan.length&&R.lisSkip&&plan[pi]==="lis")pi++;if(pi>=plan.length)return gram();
     var sk=plan[pi];obPassage(sk,R,nNow,tot,sk==="lis"?h("button",{type:"button",class:"link oblater",onclick:skipLis},"🔇 Can't listen now? Do this part later"):null,function(){pi++;comp()})}
-  function gram(){if(gi>=NG)return prod();var lv=R.gl,u=R.gUsed;
+  function gram(){if(gi>=NG){/* 06/12 (Beto: B1 with 1 mistake): the short test keeps probing UP while the student is right at a new top level (max 6 grammar items) */
+      if(LONG||gi>=6||!R.lastOk||OBLV.indexOf(R.gl)<=(R.maxT==null?-1:R.maxT))return prod()}var lv=R.gl,u=R.gUsed;
     if((u[lv]||0)>=OBBANK.gram[lv].length){var k=OBLV.indexOf(lv);lv=OBLV.filter(function(x){return (u[x]||0)<OBBANK.gram[x].length}).sort(function(a,b){return Math.abs(OBLV.indexOf(a)-k)-Math.abs(OBLV.indexOf(b)-k)})[0]}
     var i=u[lv]||0,q=OBBANK.gram[lv][i];u[lv]=i+1;
     obAsk({n:nNow(),tot:tot(),label:"✏️ Grammar and vocabulary"+(R.lisSkip?" · 🔇 listening later":""),q:q[0],opts:q[1],hint:"Choose the best answer to complete the sentence.",
-      done:function(r){var it=obLog("gram",lv,"gram-"+lv+"-"+(i+1),r),k=OBLV.indexOf(lv);R.items.push(it);R.tm.gap+=Math.min(300,r.t);gi++;
+      done:function(r){var it=obLog("gram",lv,"gram-"+lv+"-"+(i+1),r),k=OBLV.indexOf(lv);R.items.push(it);R.lastOk=!!r.ok;R.maxT=Math.max(R.maxT==null?-1:R.maxT,k);R.tm.gap+=Math.min(300,r.t);gi++;
         if(r.ok){R.gs++;if(R.gs>=GUP){R.gl=OBLV[Math.min(4,k+1)];R.gs=0}else R.gl=lv}else{R.gl=OBLV[Math.max(0,k-1)];R.gs=0}gram()}})}
   function prod(){var t0=Date.now(),F=[],fb=h("p",{class:"hint obfb"}),
       warn=h("p",{class:"obwarn",hidden:true},"🇧🇷 Parece que você escreveu em português. Please answer in English: simple English is fine! Or tap \"Skip\".");
@@ -23004,6 +23019,8 @@ function sbPush(){if(!SB||!SBU||sbBusy)return;S._t=S._t||Date.now();SB.from("pro
 var sbPulledUid=null;
 function sbPull(announce){if(!SB||!SBU)return;if(sbPulledUid===SBU.id){authDbg("pull-skip");return}sbPulledUid=SBU.id;sbBusy=true;
   SB.from("progress").select("data,updated_at").eq("user_id",SBU.id).maybeSingle().then(function(r){sbBusy=false;var row=r&&r.data;
+    /* 06/12 Reset student: the teacher's reset leaves {resetAt} in the cloud → this device forgets its copy and starts again from sign-up (same account) */
+    if(row&&row.data&&row.data.resetAt&&(S.resetSeen||0)<row.data.resetAt){var th0=S.theme;for(var kr in S)delete S[kr];S.theme=th0;S.resetSeen=row.data.resetAt;S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();try{bar()}catch(e){}route();return}
     function sc(o){o=o||{};return (o.xp||0)+Object.keys(o.stars||{}).length*50+Object.keys(o.lsn||{}).length*50+Object.keys(o.cp||{}).length*100}
     if(row&&row.data&&(announce?sc(row.data)>=sc(S):(row.data._t||0)>(S._t||0))){var keep=S.theme,kOb=S.ob,kTmp=S.obTmp,kBy=S.birthYear,kPol=S.policyOk,kPv=S.policyV;for(var k in S)if(!(k in row.data))delete S[k];for(var k2 in row.data)S[k2]=row.data[k2];if(!S.theme)S.theme=keep;if(!S.ob&&kOb)S.ob=kOb;if(kTmp)S.obTmp=kTmp;if(!S.birthYear&&kBy)S.birthYear=kBy;if(!S.policyOk&&kPol){S.policyOk=kPol;S.policyV=kPv}
       try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{applyTheme()}catch(e){}bar();if(announce)obToast("☁️ Welcome back! Your progress is loaded.");var pg=document.body.getAttribute("data-page");if(!document.body.classList.contains("lsn-on")&&((pg!=="ob"&&pg!=="welcome")||(pg==="welcome"&&row.data.name)||(pg==="ob"&&row.data.ob)))route()}
@@ -23065,7 +23082,7 @@ function adWhen(ts){if(!ts)return "—";var d=(Date.now()-new Date(ts).getTime()
 function adSum(D){D=D||{};var L=D.lsn||{},lf=Object.keys(L).filter(function(k){return L[k]&&L[k].fin}),cp=D.cp||{},pass=Object.keys(cp).filter(function(k){return cp[k]>=.7}),hw=D.hws||{},err=D.err||[],byM={};
   err.forEach(function(e){var m=e.m||"?";byM[m]=(byM[m]||0)+1});var top=Object.keys(byM).sort(function(a,b){return byM[b]-byM[a]}).slice(0,3);
   return {name:D.name||"—",goal:D.ob&&D.ob.goal||"",start:D.ob&&D.ob.start||"",pil:D.ob&&D.ob.pil||null,mins7:adMin(adDays(D.tlog,7)),minsT:adMin(Object.keys(D.tlog||{}).reduce(function(a,k){return a+D.tlog[k]},0)),lessons:lf.length,lf:lf,passed:pass.length,pass:pass,cp:cp,hwDone:hw.done||0,hwOn:hw.onTime||0,errN:err.length,top:top.map(function(m){var md=mod(m);return (md?md.t:m)+" ("+byM[m]+")"}),streak:D.streak||0,xp:D.xp||0,seen:D.seen||null,err:err,tlog:D.tlog||{},skip:Object.keys(D.skip||{}),me:D.ob&&D.ob.pil&&D.ob.pil.me||[]}}
-function adminPage(){var a=app();cur={k:"admin"};document.body.setAttribute("data-page","account");
+function adminPage(){var a=app();cur={k:"admin"};document.body.setAttribute("data-page","admin")/* 06/12: teacher panel in the dark theme (was the light sign-in look: dark text on dark cards) */;
   var box=h("div",{class:"admin"},h("p",{class:"hint"},"Loading…"));a.appendChild(h("div",{class:"mhead"},h("span",{class:"label"},"🛠️ Teacher"),h("h1",null,"Students"),h("p",{class:"hint"},"Only you can see this page."))),a.appendChild(box);
   sbLoad(function(sb){if(!sb){box.innerHTML="";box.appendChild(h("p",null,"No connection right now. Try again later."));return}
     sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(!u){box.innerHTML="";box.appendChild(h("p",null,"Sign in with your teacher e-mail first. ",h("button",{type:"button",class:"btn",onclick:function(){go("account")}},"Sign in")));return}
@@ -25107,7 +25124,10 @@ var GSLEG_PT='<div class="gsleg"><span><i class="gsdot"></i>O que aconteceu de v
    a list view ("Your path"), one village per island with houses filtered by what is open, bonus stages after a module, a daily quick review, favourite expressions (♥) and a game mode with them.
    Explore no longer opens the whole catalogue (the old page stays at #catalogue for the teacher). Fun lessons are bought with coins in the Shop; essentials never cost coins. ---------- */
 var LM_FUNIDS=["halloween","christmas","fifteen"];
-function lmOn(){return !!(typeof S!=="undefined"&&S&&S.ob&&S.name&&!window.NINTH&&!window.ONLY_GAMES)}
+/* 06/12 teacher view: "All content" stays on in every screen until the teacher turns it off (remembered on this device) */
+function tvOn(){try{return localStorage.getItem("tio-tview")==="1"}catch(e){return false}}
+function tvSet(v){try{if(v)localStorage.setItem("tio-tview","1");else localStorage.removeItem("tio-tview")}catch(e){}}
+function lmOn(){return !!(typeof S!=="undefined"&&S&&S.ob&&S.name&&!window.NINTH&&!window.ONLY_GAMES)&&!(window.TIO_TEACHER&&tvOn())}
 /* Home B: after the first finished lesson (or a module already passed or skipped) */
 function lmB(){return obFirstDone()||obPath().some(obDone)}
 function lmTeacher(){return !!window.TIO_TEACHER}
@@ -25355,7 +25375,7 @@ function lmAdm(){if(window.LM_ADM||typeof SB==="undefined"||!SB||!SBU)return;win
 (function(){var rt=route;route=function(){var kp=location.hash.replace("#","").split("/"),k=kp[0];
   if(lmOn()){lmAdm();
     if(k==="explore"){cur=null;bar();document.body.setAttribute("data-tone","");lmExplore();return}
-    if(k==="catalogue"){cur=null;bar();document.body.setAttribute("data-tone","");home();return}
+    if(k==="catalogue"){tvSet(1);cur=null;bar();document.body.setAttribute("data-tone","");home();return}
     if(k==="village"){cur=null;bar();document.body.setAttribute("data-tone","");lmVillage(kp[1]);return}
     if(k==="library"){cur=null;bar();document.body.setAttribute("data-tone","");lmLibrary();return}
     if(k==="port"){cur=null;bar();document.body.setAttribute("data-tone","");lmPort();return}
@@ -25868,8 +25888,11 @@ var GHOST=null;
   var lt=lmTeacher;lmTeacher=function(){return GHOST?false:lt.apply(this,arguments)};
   if(window.fetch){var f0=window.fetch;window.fetch=function(u,o){try{var url=typeof u==="string"?u:(u&&u.url)||"",m=String((o&&o.method)||(u&&u.method)||"GET").toUpperCase();if(GHOST&&m!=="GET"&&m!=="HEAD"&&/\/rest\/v1\/progress/.test(url))return Promise.resolve(new Response("[]",{status:201,headers:{"Content-Type":"application/json"}}))}catch(e){}return f0.apply(this,arguments)}}
   var ap=adminPage;adminPage=function(){if(GHOST)ghostEnd(true);return ap.apply(this,arguments)};
-  var ao=adminOne;adminOne=function(s){var r=ao.apply(this,arguments);var hd=document.querySelector("#app .mhead");if(hd)hd.appendChild(h("p",null,ghostBtn(s)));return r};
-  var st=document.createElement("style");st.textContent="#ghostbar{position:fixed;top:0;left:0;right:0;z-index:9999;height:36px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;background:#5b3fd1;color:#fff;font:600 14px/1.2 var(--body,system-ui);box-shadow:0 2px 10px rgba(0,0,0,.3)}#ghostbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#ghostbar button{flex:none;border:2px solid #fff;background:#fff;color:#3a2499;border-radius:999px;padding:3px 14px;font:800 13px/1.2 var(--body,system-ui);cursor:pointer}body.ghost-on{padding-top:36px}.adrw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}.adgh{border:1px solid transparent;background:#5b3fd1;color:#fff;border-radius:12px;padding:6px 12px;font:700 13px/1.2 inherit;cursor:pointer;white-space:nowrap}.adgh:hover{background:#4a2fc0}@media(max-width:640px){.adrw{grid-template-columns:minmax(0,1fr)}.adgh{justify-self:end;padding:5px 12px}}";document.head.appendChild(st)})();
+  var ao=adminOne;adminOne=function(s){var r=ao.apply(this,arguments);var hd=document.querySelector("#app .mhead");if(hd)hd.appendChild(h("p",{class:"adbtns"},ghostBtn(s),resetBtn(s)));return r};
+  var st=document.createElement("style");st.textContent="#ghostbar{position:fixed;top:0;left:0;right:0;z-index:9999;height:36px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;background:#5b3fd1;color:#fff;font:600 14px/1.2 var(--body,system-ui);box-shadow:0 2px 10px rgba(0,0,0,.3)}#ghostbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#ghostbar button{flex:none;border:2px solid #fff;background:#fff;color:#3a2499;border-radius:999px;padding:3px 14px;font:800 13px/1.2 var(--body,system-ui);cursor:pointer}body.ghost-on{padding-top:36px}.adrw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}.adgh{border:1px solid transparent;background:#5b3fd1;color:#fff;border-radius:12px;padding:6px 12px;font:700 13px/1.2 inherit;cursor:pointer;white-space:nowrap}.adgh:hover{background:#4a2fc0}.adbtns{display:flex;gap:8px;flex-wrap:wrap}.adgh.adrs{background:transparent;border:2px solid #ff877d;color:#ff877d}.adgh.adrs:hover{background:#44201f}@media(max-width:640px){.adrw{grid-template-columns:minmax(0,1fr)}.adgh{justify-self:end;padding:5px 12px}}";document.head.appendChild(st)})();
+/* 06/12 ↺ Reset student (teacher only): 2 clicks; needs the SQL function public.reset_student(target uuid) in Supabase (see claude/qualidade/registro.md) */
+function resetBtn(s){var uid=(s&&s.raw&&s.raw.user_id)||(s&&s.user_id)||(s&&s.id),armed=false,b=h("button",{type:"button",class:"adgh adrs",title:"Erase this student's progress and sign-up answers. Same account; they start again at sign-up.",onclick:function(){if(!uid||!SB)return;if(!armed){armed=true;b.textContent="⚠️ Click again to erase";setTimeout(function(){if(armed){armed=false;b.textContent="↺ Reset student"}},5000);return}armed=false;b.disabled=true;b.textContent="…";
+  SB.rpc("reset_student",{target:uid}).then(function(r){b.disabled=false;b.textContent=r&&r.error?"Not set up yet: run the SQL in Supabase":"✓ Reset done"})}},"↺ Reset student");return b}
 function ghostBtn(s){return h("button",{type:"button",class:"adgh",title:"Open the site as "+(s.name||s.email)+" sees it. Read-only: nothing is saved.",onclick:function(){ghostStart(s)}},"👻 View as student")}
 function ghostQuiet(){window.skPending=null;window.skPopNow=0;[].forEach.call(document.querySelectorAll(".skpop,.obtoast,.sktoast,.toast"),function(e){e.remove()})}
 function ghostStart(s){if(GHOST)ghostEnd(true);ghostQuiet();var D=(s&&s.raw&&s.raw.data)||{},C=JSON.parse(JSON.stringify(D)),N=JSON.parse(JSON.stringify(S_DEF));
@@ -29079,7 +29102,7 @@ try{var st=document.createElement("style");st.id="hub3css";st.textContent=
 ".mh3-s small{font:600 11.5px/1.2 var(--label,inherit);color:var(--muted);white-space:nowrap}"+
 ".mh3-s.cur{background:#ffd166;border-color:#ffd166;color:#1a1530}.mh3-s.cur small{color:#3d3350}"+
 ".mh3-s.done{border-color:#3ccf9f}.mh3-s.done b{color:#3ccf9f}"+
-".mh3-s.lock{opacity:.5;border-style:dashed}"+
+".mh3-s.lock{border-style:dashed}/* 06/12: no stacked opacity (contrast was ~2:1); locked = dashed + muted text */"+
 ".mh3-s.sel{box-shadow:0 0 0 3px rgba(255,209,102,.45)}.mh3-s:focus-visible{outline:3px solid #ffd166;outline-offset:2px}"+
 ".mh3-d{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:15px;line-height:1.35}.mh3-d>span{flex:1 1 200px;min-width:0}.mh3-d b{color:#ffd166}"+
 ".mh3-d .btn{min-height:40px;padding:6px 14px;font-size:15px;flex:none}"+
@@ -29093,9 +29116,9 @@ try{var st=document.createElement("style");st.id="hub3css";st.textContent=
 ".mh3-s{flex-direction:column;justify-content:flex-start!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important;gap:4px!important;white-space:normal!important;box-shadow:none!important}"+
 ".mh3-pill{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;padding:4px 4px;border-radius:12px;border:2px solid var(--line,#3b3f8f);white-space:nowrap;font:800 14px/1.1 var(--label,var(--body,system-ui))}"+
 ".mh3-pill i{font-style:normal;font-size:12px}.mh3-pill i.lk{font-size:11px}"+
-".mh3-s.cur .mh3-pill{background:#ffd166;border-color:#ffd166;color:#1a1530}.mh3-s.done .mh3-pill{border-color:#3ccf9f;color:#3ccf9f}.mh3-s.lock .mh3-pill{opacity:.5;border-style:dashed}"+
+".mh3-s.cur .mh3-pill{background:#ffd166;border-color:#ffd166;color:#1a1530}.mh3-s.done .mh3-pill{border-color:#3ccf9f;color:#3ccf9f}.mh3-s.lock .mh3-pill{border-style:dashed;color:#a4adc7}"+
 ".mh3-s.sel:not(.cur) .mh3-pill{box-shadow:0 0 0 3px rgba(255,209,102,.5)}"+
-".mh3-cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;font:600 12px/1.25 var(--label,inherit)!important;color:var(--muted);white-space:normal!important}.mh3-s.lock .mh3-cap{opacity:.7}.mh3-s.cur .mh3-cap{color:#ffd166!important}"+
+".mh3-cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;font:600 12px/1.25 var(--label,inherit)!important;color:var(--muted);white-space:normal!important}.mh3-s.lock .mh3-cap{color:#a4adc7}.mh3-s.cur .mh3-cap{color:#ffd166!important}"+
 "@media(max-width:400px){.mh3-pill{font-size:12.5px;min-height:38px;padding:3px 2px}.mh3-cap{font-size:11.5px!important}}"+
 /* the Arcade pin (LUISA-FB0212) sat on top of module 1 on the phone map: it moves to the beach, between the stops */".lm .lm-pin.fbarc{left:62%!important;top:80%!important}@media(max-width:699px){.lm .lm-pin.fbarc{left:44%!important;top:84%!important}}"+
 "@media(min-width:700px){.mh.mh3{max-width:760px}.mh3-pill{font-size:15px}}"+
