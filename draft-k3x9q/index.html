@@ -33188,7 +33188,9 @@ document.addEventListener("click",function(ev){try{var b=ev.target.closest&&ev.t
   if(OK.test(prev)){ev.preventDefault();ev.stopPropagation();go(prev)}}catch(x){}},true);
 /* menu lateral: o "← Back to module" de páginas abertas pelo menu não aponta para um módulo antigo */
 document.addEventListener("click",function(ev){try{if(ev.target.closest&&ev.target.closest("#sidenav"))window.FROMM=null}catch(x){}},true);
-try{var st2=document.createElement("style");st2.textContent="@media (min-width:1180px){body[data-page=myacct] #app{margin-left:auto!important;margin-right:auto!important;justify-self:center;width:100%}}";document.head.appendChild(st2)}catch(x){}
+try{var st2=document.createElement("style");st2.textContent="@media (min-width:1180px){html body.lsn-on .wrap{display:block!important;max-width:1180px!important}html body.lsn-on #sidenav{display:none!important}html body.lsn-on .wrap>#app{max-width:none}}@media (min-width:1180px){body[data-page=myacct] #app{margin-left:auto!important;margin-right:auto!important;justify-self:center;width:100%}}";document.head.appendChild(st2)}catch(x){}
+/* modo foco: se a tela da lição muda por dentro (passo a passo), o menu lateral continua escondido */
+try{var app0=document.getElementById("app");if(app0)new MutationObserver(function(){try{var on=!!app0.querySelector(".lsn-card,.b19-wui,.d1tour");if(on&&!document.body.classList.contains("tio-focus"))document.body.classList.add("tio-focus")}catch(x){}}).observe(app0,{childList:true,subtree:true})}catch(x){}
 }catch(e){if(window.console)console.warn("Navegação:",e)}})();
 </script>
 <script>
