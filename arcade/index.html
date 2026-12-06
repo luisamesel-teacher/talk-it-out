@@ -31075,6 +31075,11 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     var ul=h("ul");(sp.strengths||[]).forEach(function(x){ul.appendChild(h("li",{class:"ok"},x))});
     (sp.fix||[]).forEach(function(f){ul.appendChild(h("li",null,h("span",{class:"said"},f.said)," → ",h("span",{class:"better"},f.better),f.why?h("small",null,f.why):null))});
     box.appendChild(ul);if(sp.tip)box.appendChild(h("p",{class:"tip"},"💡 "+sp.tip));return box};
+  /* #speak: try the speaking check on its own (no test), shows the AI card at the end */
+  window.tioSpeakTry=function(){tioSpeak(1,1,function(sp){var a=app();cur={k:"speak"};document.body.setAttribute("data-page","ob");
+    var c=tioSpeakCard(sp)||h("p",null,"No answer this time.");
+    a.appendChild(h("section",{class:"card welcome obcard obtest"},h("h2",null,"Your speaking check"),c,h("div",{class:"rowend"},h("button",{type:"button",class:"btn ghost",onclick:function(){tioSpeakTry()}},"↺ Try again"),h("button",{type:"button",class:"btn",onclick:function(){go("home")}},"Home →"))))})};
+  (function(){var o=route;route=function(){if(location.hash.replace("#","").split("/")[0]==="speak"&&typeof S==="object"&&S.name){try{bar()}catch(e){}tioSpeakTry();return}return o.apply(this,arguments)}})();
   (function(){if(typeof obResult!=="function")return;var o=obResult;obResult=function(){var r=o.apply(this,arguments);
     try{var P=S.ob&&S.ob.pil,c=P&&tioSpeakCard(P.sp),bt=Array.prototype.filter.call(document.querySelectorAll("#app button"),function(b){return /today's lesson/i.test(b.textContent)})[0],at=bt?(bt.parentNode.classList.contains("rowend")?bt.parentNode:bt):document.querySelector("#app .obcrit");if(c&&at)at.parentNode.insertBefore(c,at)}catch(e){}return r}})();
   }catch(e){}
