@@ -120,7 +120,8 @@ Deno.serve(async (req) => {
     const level = String(b.level || "").slice(0, 8);
     let content = "", system = "", maxTokens = 800;
     if (kind === "tts") {
-      const text = String(b.text || "").slice(0, 500).trim();
+      // 07/12: never read emojis or flags aloud ("smile", "flag: Brazil")
+      const text = String(b.text || "").replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200d\ufe0f\u20e3]/gu, "").replace(/\s{2,}/g, " ").slice(0, 500).trim();
       if (!text) return json({ tooShort: true }, 200, h);
       const want = String(b.voice || "");
       const voice = teacher && /^en-(US|GB|AU|IN)-Chirp3-HD-[A-Za-z]+$/.test(want) ? want : LUME_VOICE;

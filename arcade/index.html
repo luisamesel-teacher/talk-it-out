@@ -4194,7 +4194,7 @@ function duel(m){
     if(hp<=0){ui.panel.innerHTML="";ui.talk("SYSTEM… FAILURE…");setTimeout(function(){if(my===tok)arcadeEnd(m,"duel",true,name+" "+t("beaten"),lvl)},1700);return}
     if(hearts<=0){arcadeEnd(m,"duel",false,name+": HP "+hp+" / "+max,lvl);return}
     qn++;var power=lvl>=2&&qn%3===0;pic.classList.toggle("charge",power);if(power)ui.talk("⚡ POWER ATTACK! Less time, double damage!");
-    askPanel(ui.panel,qs[qi++%qs.length],Math.max(4,12-lvl*1.6)*(power?.7:1),function(good){pic.classList.remove("charge");
+    askPanel(ui.panel,qs[qi++%qs.length],(Math.max(8,16-lvl*1.5)+Math.max(0,(String((qs[(qi-1)%qs.length]||{}).q||"").split(/\s+/).length-8)*0.35))*(power?.75:1),function(good){pic.classList.remove("charge");
       if(good){hp--;ui.talk(pick(HIT));fx(pic,"hit")}
       else{hearts-=power?2:1;if(hearts<0)hearts=0;if(hp<max){hp++;ui.talk(t("repair"))}else ui.talk(pick(OUCH));fx(box,"atk")}
       score();next();});
@@ -32187,7 +32187,7 @@ function speak(t){if(!L.voice)return;luStop();var av=document.querySelector(".lu
   if(typeof SB!=="undefined"&&SB&&SB.functions){SB.functions.invoke("speak-feedback",{body:{kind:"tts",text:String(t).slice(0,500)}}).then(function(r){var d=r&&r.data;
     if(d&&d.audio&&L.voice){var a=new Audio("data:audio/mp3;base64,"+d.audio);LUA=a;a.onplay=on;a.onended=off;a.onpause=off;a.play().catch(function(){off()})}else speakB(t)}).catch(function(){speakB(t)});return}
   speakB(t)}
-function speakB(t){if(!L.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
+function speakB(t){t=String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u200d\ufe0f\u20e3]/gu,"").replace(/\s{2,}/g," ");if(!L.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.98;
   var vs=speechSynthesis.getVoices().filter(function(v){return /^en(-|_)(US|GB)/i.test(v.lang)}),f=vs.filter(function(v){return /female|samantha|jenny|aria|google us english|zira|libby|sonia/i.test(v.name)})[0]||vs[0];if(f)u.voice=f;
   var av=document.querySelector(".lu-av");if(av){u.onstart=function(){av.src=LUME_IMG("talk");av.classList.add("talk")};u.onend=function(){av.src=LUME_IMG("neutral");av.classList.remove("talk")}}
   speechSynthesis.speak(u)}catch(e){}}
@@ -33572,6 +33572,15 @@ window.tioSpAdmin=function(sp,all){if(!sp||!sp.txt)return null;var sc=sp.score,L
     var ch=document.querySelector(".wkcard .wkchest");if(ch&&!ch.dataset.b){var w=W(),bb=10*goal();ch.dataset.b=1;ch.textContent=(w.met?"✅":"🎁")+" +"+bb;ch.title=w.met?"Goal bonus received: +"+bb+" coins":"Goal bonus: +"+bb+" coins when you reach your weekly goal"}}catch(e){}}
   var mo=new MutationObserver(function(){if(mo.t)return;mo.t=setTimeout(function(){mo.t=0;fix()},60)});mo.observe(document.body,{childList:true,subtree:true});fix();
   var st=document.createElement("style");st.textContent=".wkchest{white-space:nowrap;font-size:15px}";document.head.appendChild(st);
+})();
+</script>
+<script>/* === JOGO DA LIÇÃO SÓ COM O QUE JÁ FOI VISTO + BEAT THE BOSS MAIS LENTO (07/12, Luisa) ===
+   In a lesson's game, the questions come only from this lesson and the earlier ones (no module filler: phrasal verbs or grammar of later lessons, e.g. defining relatives before they are taught); the boss cycles them if there are few.
+   Beat the boss: more time per question at every level (it was still too fast on Easy) + extra reading time for long sentences. */
+(function(){if(typeof qFresh!=="function"||typeof alsnPool!=="function")return;
+  var qf=qFresh;qFresh=function(m,k,list){try{var n=(typeof LG!=="undefined"&&LG&&m&&LG.id===m.id&&window.FROMA==="lgback")?(LG.n||1):alsnN(m);if(n&&["tennis","duel","penalty","hoops"].indexOf(k)>=0){var P=[],seen={};
+      for(var i=1;i<=n;i++)alsnPool(m.id,i).q.forEach(function(s){var it=bkItem(s);if(!it||!it.q)return;var kq=qKey(it);if(!seen[kq]){seen[kq]=1;P.push(it)}});
+      if(P.length>=4){var cur=P.filter(function(x,j){return j<1e9});return shuffle(cur)}}}catch(e){}return qf.apply(this,arguments)};
 })();
 </script>
 </body></html>
