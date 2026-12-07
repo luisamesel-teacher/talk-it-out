@@ -33398,7 +33398,7 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
     document.body.classList.toggle("tio-out",!signed&&(pg==="intro"||pg==="account"||pg==="welcome"));
     if(barEl){var old=barEl.querySelector(".tio-auth");if(pg!=="intro"||signed){if(old)old.remove()}else if(!old){
       var box=h("div",{class:"tio-auth"},h("button",{type:"button",class:"tio-in",onclick:function(){toAcct("in")}},"Sign in"),h("button",{type:"button",class:"tio-up",onclick:function(){toAcct("up")}},"Create account"));
-      var right=barEl.querySelector(".langbtn,.pillbtn");if(right&&right.parentNode)right.parentNode.insertBefore(box,right);else barEl.appendChild(box)}}
+      var right=[].filter.call(barEl.children,function(c){return c.matches(".langbtn,.pillbtn")&&getComputedStyle(c).display!=="none"})[0];if(right)barEl.insertBefore(box,right);else barEl.appendChild(box)}}
     if(pg==="account"&&!signed){var app0=document.getElementById("app");if(app0&&!app0.querySelector(".tio-backintro")){
       /* reuse the page's own "← Back" (it led nowhere useful when signed out) as "← Home page" */
       var ob=[].filter.call(app0.querySelectorAll("button"),function(x){return /^\s*←\s*Back\s*$/.test(x.textContent)})[0];
@@ -33470,7 +33470,7 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
 (function(){if(window.NINTH||window.ONLY_GAMES)return;
   var o1=lsSave;lsSave=function(){var r=o1.apply(this,arguments);try{if(LS&&!LS.rv&&LS.steps[LS.i]&&LS.steps[LS.i].k==="end"&&!LS._hwE){LS._hwE=1;var x=sessGet();if(x&&hwPending().length<HW_MAX){var L=endLesson(false,x);if(L&&L.hw)setTimeout(function(){try{obToast("📚 Your practice for next time is ready!")}catch(e){}},900)}}}catch(e){}return r};
   function waiting(){var now=Date.now();return hwPending().filter(function(w){return now-w.created>=2*3600000&&w.tasks.some(function(t){return t.best==null&&!(t.unlock&&t.unlock>today())})})}
-  function ask(go2){var W=waiting(),d=today();if(!W.length||S.hwAskDay===d||document.querySelector(".tio-gup"))return false;S.hwAskDay=d;save();
+  function ask(go2){var W=waiting(),d=today();if(!W.length||S.hwAskDay===d||document.querySelector(".tio-gup,.skpop,.d1tour,[role=dialog]"))return false;S.hwAskDay=d;save();
     var w=W[0],n=w.tasks.filter(function(t){return t.best==null}).length,bg=h("div",{class:"tio-gup",role:"dialog","aria-modal":"true","aria-labelledby":"tio-hw-t"});
     function close(){bg.remove()}
     var card=h("div",{class:"tio-gup-c"},h("div",{class:"tio-gup-ic","aria-hidden":"true"},"📚"),
@@ -33478,7 +33478,7 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
       h("p",null,n+(n===1?" short task":" short tasks")+" · about "+(n*3+1)+" min"),
       h("p",{class:"tio-gup-pt",lang:"pt"},"🇧🇷 Revise o que você estudou antes da lição nova."),
       h("button",{type:"button",class:"btn",onclick:function(){close();go("homework")}},"Do it now"),
-      h("button",{type:"button",class:"link tio-gup-no",onclick:function(){close();go2()}},"Later · start the lesson"));
+      h("button",{type:"button",class:"link tio-gup-no",onclick:function(){close();go2()}},"Later"));
     bg.appendChild(card);document.body.appendChild(bg);setTimeout(function(){var x=card.querySelector(".btn");if(x)x.focus()},50);return true}
   var busy=0;function wrap(fn,isNew){return function(){var self=this,args=arguments;if(busy)return fn.apply(self,args);
     try{if(isNew.apply(null,args)&&ask(function(){busy=1;try{fn.apply(self,args)}finally{busy=0}}))return}catch(e){}
