@@ -33913,4 +33913,54 @@ function gtagLesson(m,l){if(!l)return null;for(var n=1,N=lsCount(m.id);n<=N;n++)
   document.head.appendChild(st)})();
 </script>
 <script>/* etiquetas: cada pergunta vai para a lição que ensina o ponto dela (ver QL) */try{QL.rehome()}catch(e){console.error(e)}</script>
+<script>/* === BETA (07/12, Luisa): the mission is sent by WhatsApp; the site only measures.
+   Student side: S.ev keeps WHEN things happen (lessons, games, Lume, homework) — the old data has counts, not dates.
+   Teacher side: a "🧪 Beta" card on #admin — beta start date + who is in the beta (saved in the teacher's own progress),
+   and per student: level test · 1st lesson in 48 h · game · Lume · homework · 2nd lesson on another day · back in week 2. */
+(function(){
+  function sigs(){var L=S.lsn||{},g=S.gplay||{},lu=S.lumeDay||{};
+    return {L:Object.keys(L).filter(function(k){return L[k]&&L[k].fin}).length,
+      G:Object.keys(g).sort().map(function(k){return k+"="+g[k]}).join("|"),
+      U:lu.n?(lu.d+":"+lu.n):"",H:(S.hws&&S.hws.done)||0,T:S.ob&&S.ob.pil?1:0}}
+  function track(){try{if(!S||!S.name||window.NINTH||window.TIO_TEACHER)return;var c=sigs(),e=S.ev;
+    if(!e||!e.c){S.ev={c:c,L:[],G:[],U:[],H:[],T:0};return}
+    var now=Date.now();function push(k){e[k]=(e[k]||[]).concat([now]).slice(-30)}
+    if(c.L>e.c.L)push("L");if(c.G&&c.G!==e.c.G)push("G");if(c.U&&c.U!==e.c.U)push("U");if(c.H>e.c.H)push("H");if(c.T&&!e.c.T)e.T=now;
+    e.c=c}catch(x){}}
+  if(typeof save==="function"){var s0=save;save=function(){track();return s0.apply(this,arguments)}}
+
+  /* ---------- teacher panel ---------- */
+  function dOf(k){var p=String(k).split("-");return new Date(+p[0],+p[1]-1,+p[2]).getTime()}
+  function cfg(){S.tBeta=S.tBeta||{start:"",who:{}};return S.tBeta}
+  function startTs(){var s=cfg().start;if(!s)return 0;var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]).getTime()}
+  function dayKey(ts){var d=new Date(ts);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function betaRow(s,t0){var D=(s.raw&&s.raw.data)||{},e=D.ev||{},H=36e5,now=Date.now(),after=function(a){return (a||[]).filter(function(x){return x>=t0})};
+    var L=after(e.L),G=after(e.G),U=after(e.U),Hw=after(e.H),days={};L.forEach(function(x){days[dayKey(x)]=1});
+    var test=!!(D.ob&&D.ob.pil),l1=L[0],l48=l1?(l1<=t0+48*H?"✓":"✓ late"):(now<t0+48*H?"…":"✗");
+    var w2=Object.keys(D.tlog||{}).some(function(k){var x=dOf(k);return x>=t0+7*864e5&&x<t0+14*864e5}),w2t=w2?"✓":(now<t0+14*864e5?"…":"✗");
+    var items=[test,!!l1,G.length>0,U.length>0,Hw.length>0,Object.keys(days).length>1],n=items.filter(Boolean).length;
+    var yes=function(b){return b?"✓":"–"};
+    return h("div",{class:"btrow"},h("span",{class:"adn"},h("b",null,s.name),h("small",null,s.email)),
+      h("span",null,yes(test)),h("span",null,l48),h("span",null,yes(items[2])),h("span",null,yes(items[3])),h("span",null,yes(items[4])),h("span",null,yes(items[5])),h("span",null,w2t),h("span",null,h("b",null,n+"/6")))}
+  function betaCard(R){var c=cfg(),card=h("section",{class:"card adcard btcard"}),body=h("div");
+    function draw(){body.innerHTML="";var t0=startTs(),inB=R.filter(function(s){return c.who[s.email]});
+      var inp=h("input",{class:"inp",type:"date",value:c.start||"","aria-label":"Beta start date",onchange:function(){c.start=inp.value;save();draw()}});
+      body.appendChild(h("p",{class:"btset"},h("span",null,"Start"),inp));
+      body.appendChild(h("p",{class:"hint"},"Tap the students in the beta:"));
+      body.appendChild(h("div",{class:"btchips"},R.map(function(s){var on=!!c.who[s.email];return h("button",{type:"button",class:"btchip"+(on?" on":""),"aria-pressed":on?"true":"false",onclick:function(){if(on)delete c.who[s.email];else c.who[s.email]=1;save();draw()}},s.name)})));
+      if(!t0||!inB.length){body.appendChild(h("p",{class:"hint"},"Choose the start date and the students to see the mission."));return}
+      body.appendChild(h("div",{class:"btrow bthead"},["Student","Test","Lesson 48 h","Game","Lume","Homework","2nd lesson","Week 2","Mission"].map(function(x){return h("small",null,x)})));
+      inB.forEach(function(s){body.appendChild(betaRow(s,t0))});
+      var a48=inB.filter(function(s){var e=((s.raw&&s.raw.data)||{}).ev||{};return (e.L||[]).some(function(x){return x>=t0&&x<=t0+48*36e5})}).length;
+      body.appendChild(h("p",{class:"hint"},"1st lesson in 48 h: "+a48+" of "+inB.length+". Lessons, games and Lume count from the start date. “…” = still waiting."))}
+    card.appendChild(h("h3",null,"🧪 Beta"));card.appendChild(body);draw();return card}
+  if(typeof adminList==="function"){var al=adminList;adminList=function(box,rows){var r=al.apply(this,arguments);try{
+    var R=rows.map(function(x){var s=adSum(x.data);s.email=x.email||"";s.raw=x;return s}).filter(function(s){return s.email});
+    box.insertBefore(betaCard(R),box.firstChild)}catch(x){console.log("[beta]",x)}return r}}
+  var st=document.createElement("style");st.textContent=".btcard h3{margin:0 0 8px}.btset{display:flex;align-items:center;gap:8px}.btset .inp{max-width:180px}"+
+    ".btchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.btchip{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;cursor:pointer}.btchip.on{border-color:#f5c542;background:rgba(245,197,66,.15)}"+
+    ".btrow{display:grid;grid-template-columns:minmax(150px,2fr) repeat(8,minmax(56px,1fr));gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}.btrow .adn{text-align:left;display:flex;flex-direction:column}.bthead small{opacity:.75}"+
+    "@media(max-width:700px){.btcard{overflow-x:auto}.btrow{min-width:640px}}";document.head.appendChild(st);
+})();
+</script>
 </body></html>
