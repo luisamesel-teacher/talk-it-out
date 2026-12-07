@@ -25,3 +25,5 @@ begin
   return cur + 1;
 end $$;
 revoke all on function public.ai_use(uuid, text, int) from public, anon, authenticated;
+-- 06/12: the server (service_role) must be able to call it, or every student gets a 500 from speak-feedback
+grant execute on function public.ai_use(uuid, text, int) to service_role;
