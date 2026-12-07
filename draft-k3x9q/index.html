@@ -33265,7 +33265,8 @@ window.tioSpCheck=function(start,sp,render,cls,cb){
   var ok=c&&typeof c.q==="string"&&/___/.test(c.q)&&Array.isArray(c.o)&&c.o.length===3&&c.o.every(function(x){return typeof x==="string"&&x.trim()});
   var cx=sp&&sp.score?(+sp.score.complex||0):0,gap=a-b;
   /* 07/12 (Luisa, Cambridge-like): ask only when speaking is 2+ below, or 1 below with a REPEATED basic error; good complex forms (3+ of 4) cancel it */
-  if(a<1||b<0||!ok||cx>=3||!(gap>=2||(gap===1&&sp.rep))){cb(false);return}
+  /* 07/12 (Luisa): the question is what calibrates nerves vs. a real gap, so it is asked whenever speaking is below the rest and Lume found an error; a wrong answer lowers 1 level, except 1 level below with good complex forms (3+ of 4) */
+  if(a<1||b<0||!ok||gap<1){cb(false);return}var soft=gap===1&&cx>=3;
   var right=c.o[0],o=c.o.slice().sort(function(){return Math.random()-.5}),done=false,
     fb=h("p",{class:"hint",role:"status"}),box=h("div",{class:"obq",style:"display:flex;flex-direction:column;gap:12px"});
   box.appendChild(h("p",{class:"q"},"One more quick question about something you said."));
@@ -33273,7 +33274,7 @@ window.tioSpCheck=function(start,sp,render,cls,cb){
   var row=h("div",{class:cls==="lq-op"?"lq-ops":"opts",role:"group","aria-label":"Answers"});
   o.forEach(function(x){var bt=h("button",{type:"button",class:cls},x);bt.onclick=function(){if(done)return;done=true;
     Array.prototype.forEach.call(row.children,function(y){y.disabled=true;if(y.textContent===right)y.classList.add("ok");else if(y===bt)y.classList.add("no")});
-    try{sp.chk={q:c.q,a:x,right:right,ok:x===right}}catch(e){}fb.textContent=x===right?"✓ Nice! You know it.":"✗ The answer: "+right;setTimeout(function(){cb(x!==right)},1300)};row.appendChild(bt)});
+    try{sp.chk={q:c.q,a:x,right:right,ok:x===right}}catch(e){}fb.textContent=x===right?"✓ Nice! You know it.":"✗ The answer: "+right;setTimeout(function(){cb(x!==right&&!soft)},1300)};row.appendChild(bt)});
   box.appendChild(row);box.appendChild(fb);render(box)};
 </script>
 <script>/* === JOGO DA LIÇÃO (06/12) ===
