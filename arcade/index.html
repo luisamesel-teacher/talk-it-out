@@ -23199,7 +23199,8 @@ var OBSELF=[["beg","🌱","I'm a beginner","🇧🇷 Sou iniciante",[
    ["stories","I can travel and tell stories, with effort","🇧🇷 Viajo e conto histórias, com esforço","A2+",{c:"A2",g:"A2",gi:3}]]],
  ["conf","😎","I'm confident in most situations","🇧🇷 Me viro bem na maioria das situações",[
    ["topics","I discuss many topics, with some mistakes","🇧🇷 Converso sobre muitos assuntos, com alguns erros","B1+",{c:"B1",g:"B1",gi:3}],
-   ["fluent","I'm comfortable in almost any situation","🇧🇷 Fico à vontade em quase qualquer situação","B2+",{c:"B2",g:"B2",gi:3}]]]];
+   ["fluent","I'm comfortable in almost any situation","🇧🇷 Fico à vontade em quase qualquer situação","B2+",{c:"B2",g:"B2",gi:3}],
+   ["block","I understand and read well, but I freeze when I speak","🇧🇷 Entendo e leio bem, mas travo na hora de falar","B1",{c:"B1",g:"B1",gi:0}]]]];
 function obSelfOpt(k){var r=null;OBSELF.forEach(function(g){g[4].forEach(function(o){if(o[0]===k)r=o})});return r}
 /* older answers: "some" (A little) → A2, "ok" (I can get by) → B1 */
 function obSelfStart(k){var o=obSelfOpt(k);return (o&&o[4])||(k==="ok"?{c:"B1",g:"B1",gi:0}:{c:"A2",g:"A2",gi:0})}
@@ -32998,7 +32999,7 @@ window.obAbout=function(){var T=S.obTmp||(S.obTmp={});if(!T.improve)T.improve=[]
   G6.forEach(function(d){var b=h("button",{type:"button",class:"ob4d",onclick:function(){pickGoal(d[0])}},h("span",{class:"ic","aria-hidden":"true"},d[1]),h("b",null,d[2]),h("small",{class:"ob4pt2"},d[3]));all.push([b,function(){return T.goal===d[0]}]);doors.appendChild(b)});
   var more=null;
   var kn=h("div",{class:"ob4know",role:"group","aria-label":"How much English do you think you know?"});
-  OBSELF.forEach(function(gr){gr[4].forEach(function(o){var b=h("button",{type:"button",class:"ob4k",onclick:function(){T.know=o[0];T.selfLv=o[3];sync()}},h("b",{class:"ob4pt"},String(o[2]).replace(/^🇧🇷\s*/,"")));
+  OBSELF.forEach(function(gr){gr[4].forEach(function(o){var b=h("button",{type:"button",class:"ob4k",onclick:function(){T.know=o[0];T.selfLv=o[3];if(o[0]==="block"&&T.improve.indexOf("speak")<0)T.improve.push("speak");sync()}},h("b",{class:"ob4pt"},String(o[2]).replace(/^🇧🇷\s*/,"")));
     all.push([b,function(){return T.know===o[0]}]);kn.appendChild(b)})});
   var imp=h("div",{class:"ob4chips",role:"group","aria-label":"What do you want to improve most?"});
   IMP.forEach(function(x){var b=h("button",{type:"button",class:"ob4c",onclick:function(){var i=T.improve.indexOf(x[0]);if(i<0)T.improve.push(x[0]);else T.improve.splice(i,1);sync()}},h("span",{"aria-hidden":"true"},x[1]),x[2]);
@@ -33008,7 +33009,7 @@ window.obAbout=function(){var T=S.obTmp||(S.obTmp={});if(!T.improve)T.improve=[]
     if(T.goal==="zero"||T.know==="none")return obWeek(function(){obFinish("A1",null)},obAbout);obIntro()}
   obFrame(1,3,hi("Welcome, {n}!"),"🇧🇷 Conte um pouco sobre você.",
     h("div",{class:"ob4"},
-      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What's your goal?",h("small",{lang:"pt"},"🇧🇷 Qual é o seu objetivo?")),doors),
+      h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What's your main goal? Choose one for now.",h("small",{lang:"pt"},"🇧🇷 Qual é o seu objetivo principal? Escolha um por enquanto.")),doors),
       knowSec,
       h("div",{class:"ob4sec"},h("p",{class:"ob4q"},"What do you want to improve most?",h("small",{lang:"pt"},"🇧🇷 O que você mais quer melhorar? Escolha quantos quiser.")),imp),
       goBtn),null);
