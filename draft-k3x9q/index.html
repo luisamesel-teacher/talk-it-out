@@ -33388,6 +33388,8 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
   function toAcct(mode){try{sessionStorage.setItem("tioIntro","1")}catch(e){}try{history.replaceState(null,"","#account")}catch(e){}cur=null;bar();acctPage(mode)}
   function toIntro(){try{sessionStorage.removeItem("tioIntro")}catch(e){}try{history.replaceState(null,"","#home")}catch(e){}cur=null;bar();navIntro();window.scrollTo(0,0)}
   function decorate(){var pg=document.body.getAttribute("data-page"),signed=typeof SBU!=="undefined"&&SBU,barEl=document.getElementById("bar");
+    /* signed out: a clean top bar (brand + Sign in / Create account), no student stats, shop or profile, no side menu */
+    document.body.classList.toggle("tio-out",!signed&&(pg==="intro"||pg==="account"||pg==="welcome"));
     if(barEl){var old=barEl.querySelector(".tio-auth");if(pg!=="intro"||signed){if(old)old.remove()}else if(!old){
       var box=h("div",{class:"tio-auth"},h("button",{type:"button",class:"tio-in",onclick:function(){toAcct("in")}},"Sign in"),h("button",{type:"button",class:"tio-up",onclick:function(){toAcct("up")}},"Create account"));
       var right=barEl.querySelector(".langbtn,.pillbtn");if(right&&right.parentNode)right.parentNode.insertBefore(box,right);else barEl.appendChild(box)}}
@@ -33407,6 +33409,7 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
     ".tio-auth button{min-height:44px;padding:8px 16px;border-radius:999px;font:700 15px var(--label,system-ui);cursor:pointer}"+
     ".tio-in{background:transparent;color:#eef1ff;border:2px solid #4b50a8}.tio-up{background:#ffd166;color:#14183a;border:2px solid #ffd166;border-bottom-width:4px;border-bottom-color:#c99a2e}"+
     ".tio-backintro-own{}.tio-backintro:not(.tio-backintro-own){display:inline-block;margin:8px 0 12px;min-height:44px;padding:8px 16px;border-radius:999px;background:transparent;color:#eef1ff;border:2px solid #4b50a8;font:700 15px var(--label,system-ui);cursor:pointer}"+
+    "body.tio-out #bar :is(.homeic,.statgroup,.barright,.barsub){display:none!important}body.tio-out #sidenav{display:none!important}body.tio-out #navrow{display:none!important}body.tio-out .wrap{display:block!important}"+
     "@media(max-width:600px){.tio-auth{margin-right:6px;gap:6px}.tio-auth .tio-up{display:none}.tio-auth button{padding:6px 12px;font-size:14px}}";document.head.appendChild(st);
 })();
 </script>
