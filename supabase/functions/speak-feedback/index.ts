@@ -41,12 +41,14 @@ function json(body: unknown, status: number, h: Record<string, string>) {
   return new Response(JSON.stringify(body), { status, headers: { ...h, "Content-Type": "application/json" } });
 }
 
+const nz = (x: unknown) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
 const STYLE = `You work for Talk It Out, an online English course for Brazilian adults created by the teacher Luisa Mesel.
 Feedback style: warm, specific and short; strengths first; correct only CLEAR errors (wrong in context, or classic Brazilian mistakes such as "I have 30 years", "people is", missing subject "is good", "make a question", "since 3 years"). Never correct choices that are acceptable in the context. Every correction shows the student's words, a better version and a one-line reason with a complete example. Never invent things the student did not write or say.
 Keep the reason SIMPLE. When the mistake comes from Portuguese, explain it by comparing the two languages in one short line, e.g. double negatives: "In Portuguese we say não quero nada (two negatives). In English, use only ONE negative: I don't want anything or I want nothing."`;
 
 const SPEAK = `${STYLE}
-You receive a transcript of what a student said out loud (automatic speech recognition: ignore punctuation, capital letters and words that look like recognition mistakes).
+You receive a transcript of what a student said out loud (automatic speech recognition: ignore punctuation, capital letters and words that look like recognition mistakes). If a phrase makes no sense but sounds like a correct phrase (e.g. "how shorts" for "house chores"), assume the recognition misheard it and do NOT correct it. Never write a fix whose "better" is the same as "said".
 Estimate the CEFR level shown by THIS answer only (A1, A2, B1, B2 or C1): range, accuracy, fluency (length, linking words), task completion.
 The transcript has NO punctuation: never judge punctuation or capital letters.
 Judge the level mainly by RANGE and what the student attempts (opinions with reasons, linking, conditionals, idioms, used to + -ing…), not by one small slip. The student may invent facts; never comment on content or truth.
@@ -164,12 +166,12 @@ Deno.serve(async (req) => {
     const left = teacher ? null : LIMITS[kind] - used;
     if (kind === "speak") {
       const sc = fb.score && typeof fb.score === "object" ? { simple: +fb.score.simple || 0, complex: +fb.score.complex || 0, slips: +fb.score.slips || 0, total: +fb.score.total || 0 } : null;
-      return json({ cefr: fb.cefr, score: sc, basic: Array.isArray(fb.basic) ? fb.basic.slice(0, 6) : [], slips: Array.isArray(fb.slips) ? fb.slips.slice(0, 6).map((x: unknown) => String(x).slice(0, 80)) : [], complex: Array.isArray(fb.complex) ? fb.complex.slice(0, 6).map((x: unknown) => String(x).slice(0, 100)) : [], rep: fb.rep === true, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "", check: b.mode === "placement" && fb.check && typeof fb.check.q === "string" && Array.isArray(fb.check.o) && fb.check.o.length === 3 ? { q: fb.check.q.slice(0, 200), o: fb.check.o.map((x: unknown) => String(x).slice(0, 60)) } : null, left }, 200, h);
+      return json({ cefr: fb.cefr, score: sc, basic: Array.isArray(fb.basic) ? fb.basic.slice(0, 6) : [], slips: Array.isArray(fb.slips) ? fb.slips.slice(0, 6).map((x: unknown) => String(x).slice(0, 80)) : [], complex: Array.isArray(fb.complex) ? fb.complex.slice(0, 6).map((x: unknown) => String(x).slice(0, 100)) : [], rep: fb.rep === true, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).filter((x: { said?: string; better?: string }) => x && nz(x.said) !== nz(x.better)).slice(0, 2), tip: fb.tip || "", check: b.mode === "placement" && fb.check && typeof fb.check.q === "string" && Array.isArray(fb.check.o) && fb.check.o.length === 3 ? { q: fb.check.q.slice(0, 200), o: fb.check.o.map((x: unknown) => String(x).slice(0, 60)) } : null, left }, 200, h);
     }
     if (kind === "essay") {
       return json({ scores: fb.scores || {}, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 5), upgrade: (fb.upgrade || []).slice(0, 3), next: fb.next || "", left }, 200, h);
     }
-    return json({ reply: String(fb.reply || ""), fix: fb.fix && fb.fix.said ? fb.fix : null, left }, 200, h);
+    return json({ reply: String(fb.reply || ""), fix: fb.fix && fb.fix.said && nz(fb.fix.said) !== nz(fb.fix.better) ? fb.fix : null, left }, 200, h);
   } catch (e) {
     return json({ error: "server", msg: String(e).slice(0, 300) }, 500, h);
   }
