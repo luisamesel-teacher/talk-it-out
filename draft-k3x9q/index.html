@@ -33291,6 +33291,8 @@ window.tioSpCheck=function(start,sp,render,cls,cb){
   var rt=route;route=function(){var k=location.hash.replace("#","").split("/")[0];
     if((typeof SBU!=="undefined"&&SBU)||k==="account"||/access_token=|type=recovery|error_description=/.test(location.hash))return rt.apply(this,arguments);
     if((k===""||k==="home")&&typeof navIntroOn==="function"&&navIntroOn())return rt.apply(this,arguments);
+    /* 06/12 (Luisa): signed-out visitors can always get back to the landing page (with the video), even with a name saved on the device */
+    if((k===""||k==="home")&&typeof navIntro==="function"){var noI=false;try{noI=!!sessionStorage.getItem("tioIntro")}catch(e){}if(!noI){cur=null;bar();navIntro();return}}
     if(tok()&&!ready){var a=app();a.appendChild(h("p",{class:"hint",style:"text-align:center;margin:40px 0"},"Loading your account…"));
       sbLoad(function(sb){if(!sb){ready=true;route();return}sb.auth.getSession().then(function(r){SBU=r&&r.data&&r.data.session&&r.data.session.user||null;ready=true;route()},function(){ready=true;route()})});return}
     cur=null;bar();acctPage(S.name?"in":"up")};
@@ -33378,4 +33380,34 @@ try{Object.keys(BDE).forEach(function(k){BDE[k]=String(BDE[k]).replace(/(\S+?)\(
 <style id="tio-by-luisa">/* === BY LUISA MESEL (06/12, Luisa) === author tag next to the brand on the public pages (landing, sign-up, sign-in): small blue label, upright letters */
 body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b::after{content:"by Luisa Mesel";display:inline-block;vertical-align:baseline;margin-left:7px;padding:0 6px;border-radius:4px;background:#4fd8ff;color:#0b1a33;font:700 10px/1.6 var(--label,system-ui);font-style:normal;letter-spacing:.03em;white-space:nowrap;position:relative;top:-1px}
 </style>
+<script>/* === ENTRADA: LOGIN NO TOPO E VOLTA PARA A PÁGINA INICIAL (06/12, Luisa) ===
+   The landing page had so much on it that "Sign in / Create account" was hard to find, and from the sign-in page there
+   was no way back to the landing page (and its video). Now: "Sign in" + "Create account" always in the top bar of the
+   landing page, and "← Home page" on the sign-in / sign-up page when signed out. */
+(function(){
+  function toAcct(mode){try{sessionStorage.setItem("tioIntro","1")}catch(e){}try{history.replaceState(null,"","#account")}catch(e){}cur=null;bar();acctPage(mode)}
+  function toIntro(){try{sessionStorage.removeItem("tioIntro")}catch(e){}try{history.replaceState(null,"","#home")}catch(e){}cur=null;bar();navIntro();window.scrollTo(0,0)}
+  function decorate(){var pg=document.body.getAttribute("data-page"),signed=typeof SBU!=="undefined"&&SBU,barEl=document.getElementById("bar");
+    if(barEl){var old=barEl.querySelector(".tio-auth");if(pg!=="intro"||signed){if(old)old.remove()}else if(!old){
+      var box=h("div",{class:"tio-auth"},h("button",{type:"button",class:"tio-in",onclick:function(){toAcct("in")}},"Sign in"),h("button",{type:"button",class:"tio-up",onclick:function(){toAcct("up")}},"Create account"));
+      var right=barEl.querySelector(".langbtn,.pillbtn");if(right&&right.parentNode)right.parentNode.insertBefore(box,right);else barEl.appendChild(box)}}
+    if(pg==="account"&&!signed){var app0=document.getElementById("app");if(app0&&!app0.querySelector(".tio-backintro")){
+      /* reuse the page's own "← Back" (it led nowhere useful when signed out) as "← Home page" */
+      var ob=[].filter.call(app0.querySelectorAll("button"),function(x){return /^\s*←\s*Back\s*$/.test(x.textContent)})[0];
+      if(ob){var nb=ob.cloneNode(false);nb.textContent="← Home page";nb.classList.add("tio-backintro-own");nb.onclick=toIntro;nb.classList.add("tio-backintro");ob.replaceWith(nb)}
+      else app0.insertBefore(h("button",{type:"button",class:"tio-backintro",onclick:toIntro},"← Home page"),app0.firstChild)}}}
+  try{var ob0=bar;bar=function(){var r=ob0.apply(this,arguments);setTimeout(function(){try{decorate()}catch(e){}},0);return r}}catch(e){}
+  try{var ni0=navIntro;navIntro=function(){var r=ni0.apply(this,arguments);setTimeout(function(){try{decorate()}catch(e){}},0);return r}}catch(e){}
+  var mo=new MutationObserver(function(){try{decorate()}catch(e){}});
+  function start(){mo.observe(document.body,{attributes:true,attributeFilter:["data-page"],childList:true,subtree:false});
+    /* the first screen is drawn before this script loads: redo it once so signed-out visitors land on the landing page */
+    try{var k0=location.hash.replace("#","");if(!(typeof SBU!=="undefined"&&SBU)&&(k0===""||k0==="home")&&document.body.getAttribute("data-page")==="account"&&!sessionStorage.getItem("tioIntro"))setTimeout(function(){route()},0)}catch(e){}var a=document.getElementById("app");if(a)mo.observe(a,{childList:true});try{decorate()}catch(e){}}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+  var st=document.createElement("style");st.textContent=".tio-auth{display:flex;gap:8px;align-items:center;margin-left:auto;margin-right:10px}"+
+    ".tio-auth button{min-height:44px;padding:8px 16px;border-radius:999px;font:700 15px var(--label,system-ui);cursor:pointer}"+
+    ".tio-in{background:transparent;color:#eef1ff;border:2px solid #4b50a8}.tio-up{background:#ffd166;color:#14183a;border:2px solid #ffd166;border-bottom-width:4px;border-bottom-color:#c99a2e}"+
+    ".tio-backintro-own{}.tio-backintro:not(.tio-backintro-own){display:inline-block;margin:8px 0 12px;min-height:44px;padding:8px 16px;border-radius:999px;background:transparent;color:#eef1ff;border:2px solid #4b50a8;font:700 15px var(--label,system-ui);cursor:pointer}"+
+    "@media(max-width:600px){.tio-auth{margin-right:6px;gap:6px}.tio-auth .tio-up{display:none}.tio-auth button{padding:6px 12px;font-size:14px}}";document.head.appendChild(st);
+})();
+</script>
 </body></html>
