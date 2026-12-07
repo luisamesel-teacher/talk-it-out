@@ -23420,7 +23420,7 @@ var sbPulledUid=null;
 function sbPull(announce){if(!SB||!SBU)return;if(sbPulledUid===SBU.id){authDbg("pull-skip");return}sbPulledUid=SBU.id;sbBusy=true;
   SB.from("progress").select("data,updated_at").eq("user_id",SBU.id).maybeSingle().then(function(r){sbBusy=false;var row=r&&r.data;if(row&&row.data)row.data=idMigO(row.data);
     /* 06/12 Reset student: the teacher's reset leaves {resetAt} in the cloud → this device forgets its copy and starts again from sign-up (same account) */
-    if(row&&row.data&&row.data.resetAt&&(S.resetSeen||0)<row.data.resetAt){var th0=S.theme;for(var kr in S)delete S[kr];S.theme=th0;S.idv=IDMIGS.length+1;S.resetSeen=row.data.resetAt;S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();try{bar()}catch(e){}route();return}
+    if(row&&row.data&&row.data.resetAt&&(S.resetSeen||0)<row.data.resetAt){var KP={};["theme","name","birthYear","policyOk","policyV","minor","guardianOk"].forEach(function(x){if(S[x]!=null)KP[x]=S[x]});for(var kr in S)delete S[kr];Object.assign(S,KP);try{window.tioFillDef&&tioFillDef()}catch(e){}S.idv=IDMIGS.length+1;S.resetSeen=row.data.resetAt;S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sbPush();try{bar()}catch(e){}route();return}
     function sc(o){o=o||{};return (o.xp||0)+Object.keys(o.stars||{}).length*50+Object.keys(o.lsn||{}).length*50+Object.keys(o.cp||{}).length*100}
     if(row&&row.data&&(announce?sc(row.data)>=sc(S):(row.data._t||0)>(S._t||0))){var keep=S.theme,kOb=S.ob,kTmp=S.obTmp,kBy=S.birthYear,kPol=S.policyOk,kPv=S.policyV;for(var k in S)if(!(k in row.data))delete S[k];for(var k2 in row.data)S[k2]=row.data[k2];if(!S.theme)S.theme=keep;if(!S.ob&&kOb)S.ob=kOb;if(kTmp)S.obTmp=kTmp;if(!S.birthYear&&kBy)S.birthYear=kBy;if(!S.policyOk&&kPol){S.policyOk=kPol;S.policyV=kPv}
       try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{applyTheme()}catch(e){}bar();if(announce)obToast("☁️ Welcome back! Your progress is loaded.");var pg=document.body.getAttribute("data-page");if(!document.body.classList.contains("lsn-on")&&((pg!=="ob"&&pg!=="welcome")||(pg==="welcome"&&row.data.name)||(pg==="ob"&&row.data.ob)))route()}
@@ -31405,7 +31405,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
       SB.functions.invoke("speak-feedback",{body:{transcript:text,task:task||TASK,mode:mode||"placement",level:level||""}}).then(function(r){if(done)return;done=true;clearTimeout(t);res(r&&r.data&&!r.error?r.data:null)}).catch(function(){if(!done){done=true;clearTimeout(t);res(null)}})})}
   window.tioSpeakAsk=ask;
 
-  window.tioSpeak=function(n,tot,cb){
+  window.tioSpeak=function(n,tot,cb){window.__spPrev=[];
     var R0=SR(),txt="",rec=null,on=false,left=20,iv=null,
       tx=h("div",{class:"spktx","aria-live":"polite","data-ph":R0?"Your words will appear here as you speak.":"Type here what you would say (2 or 3 sentences)."}),
       time=h("span",{class:"spktime","aria-hidden":"true"},"0:20"),
@@ -31416,7 +31416,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     function show(){time.textContent="0:"+(left<10?"0":"")+left}
     var tries=0;function stop(){on=false;btn.classList.remove("on");btn.textContent="🎙️ Speak again";clearInterval(iv);try{rec&&rec.stop()}catch(e){}if(tries>=3){btn.hidden=true;fb.innerHTML="That's your answer.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Pronto: esta é a sua resposta.</small>"}else if(txt){if(3-tries===1){fb.innerHTML="Happy with it? If not, you can speak again ONE last time.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Se quiser, pode gravar de novo só mais uma vez: a última é a que vale.</small>";btn.textContent="🎙️ Speak again (last try)"}else fb.textContent="Happy with it? If not, tap “Speak again” ("+(3-tries)+" tries left)."}}
     function toggle(){if(on){stop();return}
-      txt="";tx.textContent="";left=20;show();tries++;if(tries===3)setTimeout(function(){fb.innerHTML="🔴 Last try: this one counts.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Última tentativa: esta é a que vale.</small>"},0);
+      if(txt){(window.__spPrev=window.__spPrev||[]).push(txt)}txt="";tx.textContent="";left=20;show();tries++;if(tries===3)setTimeout(function(){fb.innerHTML="🔴 Last try: this one counts.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Última tentativa: esta é a que vale.</small>"},0);
       try{rec=new R0();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
         rec.onresult=function(e){var f="",i;for(i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+" ";txt=f.trim();tx.textContent=txt};
         rec.onerror=function(e){if(e&&e.error==="not-allowed"){fb.textContent="🎙️ The microphone is blocked. Allow it in the browser, or tap \"Skip\".";}stop()};
@@ -31426,7 +31426,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     function finish(){if(on)stop();var t=(R0?txt:tx.textContent||"").trim();
       if(t.split(/\s+/).filter(Boolean).length<3){fb.textContent=R0?"Tap 🎙️ and speak for a few seconds, or tap \"Skip\".":"Write 2 or 3 sentences, or tap \"Skip\".";return}
       nx.disabled=true;nx.textContent="Listening to your answer…";
-      ask(t,"placement").then(function(d){cb({txt:t,typed:!R0,score:d&&d.score||null,basic:d&&d.basic||[],slips:d&&d.slips||[],complex:d&&d.complex||[],rep:!!(d&&d.rep),cefr:d&&d.cefr||"",strengths:d&&d.strengths||[],fix:d&&d.fix||[],tip:d&&d.tip||"",check:d&&d.check||null})})}
+      ask(t,"placement").then(function(d){var pv=(window.__spPrev||[]).slice(0,2);window.__spPrev=[];cb({txt:t,prev:pv,typed:!R0,score:d&&d.score||null,basic:d&&d.basic||[],slips:d&&d.slips||[],complex:d&&d.complex||[],rep:!!(d&&d.rep),cefr:d&&d.cefr||"",strengths:d&&d.strengths||[],fix:d&&d.fix||[],tip:d&&d.tip||"",check:d&&d.check||null})})}
     obTFrame(n,tot,"🗣️ Speaking",h("div",{class:"obq spk"},
       h("p",{class:"q"},TASK),
       h("p",{class:"hint"},R0?"Speak for about 20 seconds. Simple English is fine! You can make things up.":"Your browser can't listen here, so type what you would say."),
@@ -32679,6 +32679,12 @@ window.tioLevelQuest=function(done){css();
     root=h("div",{class:"lq",role:"dialog","aria-modal":"true","aria-label":"Level Quest"},h("div",{class:"lq-in"},
       h("div",{class:"lq-hud"},h("span",{class:"lq-brand"},"🪜 Level Quest"),hearts,xb),h("div",{class:"lq-main"},stage,lad)));
   a.appendChild(root);window.tioLevelQuest.G=G;
+  /* 07/12 (Luisa): Pause. The whole screen is covered ("Take a breath"), so nothing can be looked up behind it; on Resume an open question is swapped for a NEW one of the same level (no penalty) */
+  (function(){var hud=root.querySelector(".lq-hud");if(!hud)return;var pb=h("button",{type:"button",class:"lq-x lq-pause","aria-label":"Pause",title:"Pause"},"❚❚");hud.insertBefore(pb,xb);
+    pb.onclick=function(){if(root.querySelector(".lq-pov"))return;var q=!busy&&!!stage.querySelector(".lq-q")&&!stage.querySelector(".lq-spk,.lq-cel");if(q){stopT();setKeys(null)}
+      var ov=h("div",{class:"lq-pov",role:"dialog","aria-modal":"true","aria-label":"Paused"},h("div",{class:"lq-pin"},h("p",{class:"big","aria-hidden":"true"},"🌿"),h("h2",null,"Take a breath"),h("p",{class:"sub"},"The quest is paused."),h("span",{class:"lq-pt",lang:"pt"},"🇧🇷 Respire. Quando voltar, vem uma pergunta nova."),
+        h("button",{type:"button",class:"lq-btn",onclick:function(){ov.remove();if(!q||!alive())return;try{var used={};plan[G.fl].forEach(function(x){used[x.id]=1});(G.seenIds||[]).forEach(function(i){used[i]=1});var cur=plan[G.fl][G.qi],np=lqPlan()[G.fl].filter(function(x){return !used[x.id]&&x.k===cur.k})[0]||lqPlan()[G.fl].filter(function(x){return !used[x.id]})[0];if(np)plan[G.fl][G.qi]=np}catch(e){}ask()}},"▶ Resume")));
+      root.appendChild(ov);setTimeout(function(){var b=ov.querySelector(".lq-btn");if(b)b.focus()},50)}})();
   function alive(){return root.isConnected&&tok===myTok}
   function stopT(){if(iv){clearInterval(iv);if(timer===iv)timer=null;iv=null}}
   function quit(){if(!window.confirm("Leave the Level Quest? Your answers won't be saved."))return;stopT();setKeys(null);try{speechSynthesis.cancel()}catch(e){}if(typeof done==="function")done(null);else go("home")}
@@ -32784,7 +32790,7 @@ window.tioLevelQuest=function(done){css();
     function cont(){setKeys(null);if(sp)speak(sp,climb);else climb()}
     function climb(){if(!alive())return;G.fl++;G.qi=0;if(N==="B1"||N==="B2"){G.hearts++;drawHearts(1)}ask()}}
   /* "Level up!": speak (browser speech-to-text) or write; the text goes to Lume (speak-feedback) in the background */
-  function speak(sp,cb){stopT();var R0=SR(),txt="",rec=null,on=false,left=sp.sec,civ=null,typed=!R0,t0=Date.now(),
+  function speak(sp,cb){window.__spPrev=[];stopT();var R0=SR(),txt="",rec=null,on=false,left=sp.sec,civ=null,typed=!R0,t0=Date.now(),
       tx=h("div",{class:"lq-tx","aria-live":"polite","data-ph":"Your words will appear here as you speak."}),
       ta=h("textarea",{class:"lq-tx obta",rows:"3",placeholder:"Write 2 or 3 sentences in English.","aria-label":sp.q}),
       sec=h("span",{class:"lq-sec","aria-hidden":"true"},"0:"+(sp.sec<10?"0":"")+sp.sec),fb=h("p",{class:"lq-ins",role:"status"}),
@@ -32795,7 +32801,7 @@ window.tioLevelQuest=function(done){css();
       mic=h("div",{class:"lq-mic"},mb,sec),box=h("div",{class:"lq-spk",style:"display:flex;flex-direction:column;gap:.55em"});
     function showSec(){sec.textContent="0:"+(left<10?"0":"")+left}
     var tries=0;function stopRec(){on=false;mb.classList.remove("on");mb.textContent="🎙️ Speak again";clearInterval(civ);try{rec&&rec.stop()}catch(e){}if(tries>=3){mb.disabled=true;mb.textContent="✓ Recorded";fb.innerHTML="That's your answer. Tap “Done →”.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Pronto! Toque em Done.</small>"}else if(txt){if(3-tries===1){fb.innerHTML="Happy with it? If not, you can speak again ONE last time.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Se quiser, pode gravar de novo só mais uma vez: a última é a que vale.</small>";mb.textContent="🎙️ Speak again (last try)"}else fb.textContent="Happy with it? If not, tap “Speak again” ("+(3-tries)+" tries left)."}}
-    function toggle(){if(on){stopRec();return}if(tries>=3)return;tries++;txt="";tx.textContent="";left=sp.sec;showSec();if(tries===3)setTimeout(function(){fb.innerHTML="🔴 Last try: this one counts.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Última tentativa: esta é a que vale.</small>"},0);
+    function toggle(){if(on){stopRec();return}if(tries>=3)return;tries++;if(txt){(window.__spPrev=window.__spPrev||[]).push(txt)}txt="";tx.textContent="";left=sp.sec;showSec();if(tries===3)setTimeout(function(){fb.innerHTML="🔴 Last try: this one counts.<small lang=\"pt\" style=\"display:block;margin-top:4px;opacity:.85\">🇧🇷 Última tentativa: esta é a que vale.</small>"},0);
       try{rec=new R0();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
         rec.onresult=function(e){var f="",i;for(i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+" ";txt=f.trim();tx.textContent=txt};
         rec.onerror=function(e){if(e&&e.error==="not-allowed")fb.textContent="🎙️ The microphone is blocked. Allow it in the browser, or write instead.";stopRec()};
@@ -32805,7 +32811,7 @@ window.tioLevelQuest=function(done){css();
     function toWrite(){stopRec();typed=true;mic.remove();tx.remove();sw.remove();if(!ta.isConnected)box.insertBefore(ta,fb);fb.textContent="";setTimeout(function(){try{ta.focus()}catch(e){}},30)}
     function fin(){if(on)stopRec();var t=(typed?ta.value:txt).trim();
       if(t.split(/\s+/).filter(Boolean).length<3){fb.textContent=typed?"Write 2 or 3 sentences, or tap “Skip this one”.":"Tap 🎙️ and speak for a few seconds, or write instead.";return}
-      G.tm.prod+=Math.min(300,(Date.now()-t0)/1000);var rec1={lv:sp.lv,q:sp.q,txt:t,typed:typed};G.spk.push(rec1);
+      G.tm.prod+=Math.min(300,(Date.now()-t0)/1000);var rec1={lv:sp.lv,q:sp.q,txt:t,typed:typed,prev:(window.__spPrev||[]).slice(0,2)};window.__spPrev=[];G.spk.push(rec1);
       if(typeof window.tioSpeakAsk==="function")G.pend.push(window.tioSpeakAsk(t,"placement",sp.lv,sp.q).then(function(d){if(d){rec1.score=d.score||null;rec1.basic=d.basic||[];rec1.slips=d.slips||[];rec1.complex=d.complex||[];rec1.rep=!!d.rep;rec1.cefr=d.cefr||"";rec1.strengths=d.strengths||[];rec1.fix=d.fix||[];rec1.tip=d.tip||"";rec1.check=d.check||null}},function(){}));
       setKeys(null);cb()}
     box.appendChild(h("div",{class:"lq-top"},h("span",{class:"lq-badge"},"⬆️ Level up!"),h("span",{class:"lq-qn"},"No timer · no hearts at risk")));
@@ -32839,7 +32845,7 @@ window.tioLevelQuest=function(done){css();
       best=sps.filter(function(x){return x.cefr}).slice(-1)[0]||sps.slice(-1)[0];
     var pil={v:2,short:1,comp:ls?ls.lv:LQL[lv],gram:gr?gr.lv:LQL[lv],prod:spMax>=0?LQL[spMax]:(w.n?w.lv:""),me:sps.map(function(x){return x.txt}),
       raw:[0,ls?ls.c:0,gr?gr.c:0,w.n],tm:{read:0,lis:G.tm.lis,gap:G.tm.gap,prod:G.tm.prod},total:Math.round((Date.now()-G.t0)/1000),lisLater:false,
-      sp:best?{txt:best.txt,typed:!!best.typed,score:best.score||null,basic:best.basic||[],slips:best.slips||[],complex:best.complex||[],rep:!!best.rep,chk:best.chk||null,cefr:best.cefr||"",strengths:best.strengths||[],fix:best.fix||[],tip:best.tip||"",check:best.check||null}:undefined,spk:G.spk,
+      sp:best?{txt:best.txt,prev:best.prev||[],typed:!!best.typed,score:best.score||null,basic:best.basic||[],slips:best.slips||[],complex:best.complex||[],rep:!!best.rep,chk:best.chk||null,cefr:best.cefr||"",strengths:best.strengths||[],fix:best.fix||[],tip:best.tip||"",check:best.check||null}:undefined,spk:G.spk,
       items:G.items,rd:null,ls:ls,gr:gr,w:w,base:LQL[lv],
       quest:{top:top<0?"":LQL[top],end:G.end,hearts:G.hearts,floors:G.fr.map(function(f,i){return {lv:LQL[i],c:f.c,n:f.n}}),spHint:spMax>=0?LQL[spMax]:"",lowered:low?1:undefined}};
     /* with a callback (test-choice screen): cb({start, level, pil}); without one (#quest): obFinish, like obTest */
@@ -33501,7 +33507,7 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
 (function(){if(typeof sbPush!=="function")return;var o=sbPush;
   sbPush=function(){if(!SB||!SBU||sbBusy)return;var me=SBU.id;
     SB.from("progress").select("rst:data->resetAt").eq("user_id",me).maybeSingle().then(function(r){var rst=r&&r.data&&+r.data.rst;
-      if(rst&&(S.resetSeen||0)<rst&&SBU&&SBU.id===me){var th0=S.theme;for(var k in S)delete S[k];S.theme=th0;S.idv=IDMIGS.length+1;S.resetSeen=rst;S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}o();try{bar()}catch(e){}try{history.replaceState(null,"","#home")}catch(e){}route();return}
+      if(rst&&(S.resetSeen||0)<rst&&SBU&&SBU.id===me){var KP={};["theme","name","birthYear","policyOk","policyV","minor","guardianOk"].forEach(function(x){if(S[x]!=null)KP[x]=S[x]});for(var k in S)delete S[k];Object.assign(S,KP);try{window.tioFillDef&&tioFillDef()}catch(e){}S.idv=IDMIGS.length+1;S.resetSeen=rst;S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}o();try{bar()}catch(e){}try{history.replaceState(null,"","#home")}catch(e){}route();return}
       o()},function(){o()})};
   /* also check when the student comes back to the tab */
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&typeof SBU!=="undefined"&&SBU)try{sbPush()}catch(e){}});
@@ -33517,6 +33523,7 @@ window.tioSpAdmin=function(sp,all){if(!sp||!sp.txt)return null;var sc=sp.score,L
   if(sp.slips&&sp.slips.length)box.appendChild(h("small",null,"Slips: "+sp.slips.join(" · ")));
   if(sp.complex&&sp.complex.length)box.appendChild(h("small",null,"Complex forms: "+sp.complex.join(" · ")));
   if(sp.fix&&sp.fix.length)box.appendChild(h("div",null,h("small",null,"Lume's corrections"),h("ul",null,sp.fix.map(function(x){return li("“"+x.said+"” → “"+x.better+"”")}))));
+  if(sp.prev&&sp.prev.length)box.appendChild(h("div",null,h("small",null,"Earlier tries (not analysed)"),h("ul",null,sp.prev.map(function(t){return li("“"+t+"”")}))));
   if(sp.chk)box.appendChild(h("small",null,"Confirmation question: "+sp.chk.q+" · answered “"+sp.chk.a+"” "+(sp.chk.ok?"✓":"✗ (right: "+sp.chk.right+")")));
   if(all&&all.length>1)box.appendChild(h("small",null,"Other speaking moments: "+all.filter(function(x){return x!==sp&&x.txt}).map(function(x){return (x.lv||"")+" "+(x.cefr||"")+(x.score?" "+x.score.total+"/10":"")}).join(" · ")));
   return box};
@@ -33527,6 +33534,44 @@ window.tioSpAdmin=function(sp,all){if(!sp||!sp.txt)return null;var sc=sp.score,L
   if(typeof route==="function"){var r0=route;route=function(){fill();return r0.apply(this,arguments)}}
   if(typeof save==="function"){var s0=save;save=function(){fill();return s0.apply(this,arguments)}}
   try{fill();if(document.getElementById("app")&&!document.querySelector("#app").children.length)route()}catch(e){}
+})();
+</script>
+<style>/* LQ pause (07/12) */.lq-pov{position:fixed;inset:0;z-index:9500;background:#0b0f2a;display:flex;align-items:center;justify-content:center;padding:16px}.lq-pin{display:grid;gap:10px;text-align:center;justify-items:center;max-width:360px}.lq-pin .big{font-size:56px;margin:0}.lq-pin h2{margin:0;font-size:28px}.lq-pin .sub{margin:0;font-size:17px;color:#c3c9e8}.lq-pause{margin-right:6px;font-size:14px;letter-spacing:-2px}</style>
+<script>/* === META SEMANAL NO BAÚ E NO 🔥 (07/12, regras da Luisa de 06/12) ===
+   · a chest every day the student comes in (just coming in counts);
+   · the day the weekly goal is reached: chest + goal bonus (bigger for bigger goals: 10 🪙 × days of the goal);
+   · days beyond the goal: normal chest; first week (joined mid-week): goal proportional to the days left;
+   · 🔥 = study days while the student keeps the weekly goal; it goes back to 0 only when a week ends without the goal, with no "you lost your streak" message;
+   · the chest grows with the day of the week (5, 10, 15…) and +5 for every week in a row with the goal met. */
+(function(){if(window.NINTH||window.ONLY_GAMES||typeof skVal!=="function")return;
+  function mon(d){d=new Date(d||Date.now());d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+  function wk(d){var m=mon(d);return m.getFullYear()+"-"+(m.getMonth()+1)+"-"+m.getDate()}
+  function weeksBetween(a,b){var A=a.split("-"),B=b.split("-");return Math.round((new Date(+B[0],B[1]-1,+B[2])-new Date(+A[0],A[1]-1,+A[2]))/6048e5)}
+  function goal(){return Math.max(1,Math.min(7,+((S.ob&&S.ob.days)||(S.place&&S.place.days)||3)||3))}
+  function W(){var k=wk(),w=S.wg;
+    if(!w){var left=7-((new Date().getDay()+6)%7);w=S.wg={wk:k,n:0,run:0,g:Math.min(goal(),left),met:0}}
+    else if(w.wk!==k){var gap=weeksBetween(w.wk,k);if(w.met&&gap===1)w.run=(w.run||0)+1;else{w.run=0;S.streak=0;w.back=1}w.wk=k;w.n=0;w.g=goal();w.met=0}
+    return w}
+  window.tioWk=W;
+  skCredit=function(td){window.skPopNow=1;try{var w=W(),back=!!w.back;w.back=0;w.n++;S.streak=(S.streak||0)+1;S.last=td;S.bestStreak=Math.max(S.bestStreak||0,S.streak);
+      S.sk={w:(w.run||0)+1,d:Math.min(w.n,7),mon:td.slice(0,td.lastIndexOf("-")),shield:""};
+      var coins=skVal(S.sk.w,S.sk.d),xp=10+Math.min(5*(w.n-1),25),bonus=0;
+      if(!w.met&&w.n>=w.g){w.met=1;bonus=10*goal()}
+      S.coins+=coins+bonus;S.xp=(S.xp||0)+xp;if(!S.name)return;
+      if(bonus)skToast("Day "+w.n+" · weekly goal reached! 🎉","Chest +"+coins+" 🪙 · Goal bonus +"+bonus+" 🪙 · +"+xp+" XP");
+      else if(back)skToast("Welcome back!","Good to see you again. Today: +"+coins+" 🪙 · +"+xp+" XP · This week: "+w.n+" of "+w.g+" days");
+      else skToast("Day "+w.n+" of your week",(w.met?"Goal already reached ✓ · ":"Goal: "+w.n+" of "+w.g+" days · ")+"+"+coins+" 🪙 · +"+xp+" XP")}finally{window.skPopNow=0}};
+  skNext=function(){var w=W(),t=new Date();t.setDate(t.getDate()+1);if(t.getDay()===1)return skVal((w.met?(w.run||0)+1:0)+1,1);return skVal((w.run||0)+1,Math.min(w.n+1,7))};
+  /* just coming in counts: count the day once the cloud copy is in */
+  function enter(){try{if(S&&S.name&&S.ob&&typeof SBU!=="undefined"&&SBU&&S.last!==day())touchStreak()}catch(e){}}
+  setTimeout(enter,2500);document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(enter,800)});
+  /* wording: "study days", never "in a row" */
+  try{MEDALS.forEach(function(m){var x=/^(\d+) days in a row$/.exec(m[2]);if(x){m[2]=x[1]+" study days";m[3]="Study on "+x[1]+" days while keeping your weekly goal."}})}catch(e){}
+  function fix(){try{[].forEach.call(document.querySelectorAll(".skmini,.skp-card .label,.plvpills span,.sktx b,.skcard b"),function(el){var n=el.firstChild;if(n&&n.nodeType===3&&/ days in a row/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/ days in a row/," study days")});
+    [].forEach.call(document.querySelectorAll(".skp-card h2"),function(el){if(/^Day \d+$/.test(el.textContent)){var w=S.wg;if(w)el.textContent="Day "+w.n+" of your week"}});
+    var ch=document.querySelector(".wkcard .wkchest");if(ch&&!ch.dataset.b){var w=W(),bb=10*goal();ch.dataset.b=1;ch.textContent=(w.met?"✅":"🎁")+" +"+bb;ch.title=w.met?"Goal bonus received: +"+bb+" coins":"Goal bonus: +"+bb+" coins when you reach your weekly goal"}}catch(e){}}
+  var mo=new MutationObserver(function(){if(mo.t)return;mo.t=setTimeout(function(){mo.t=0;fix()},60)});mo.observe(document.body,{childList:true,subtree:true});fix();
+  var st=document.createElement("style");st.textContent=".wkchest{white-space:nowrap;font-size:15px}";document.head.appendChild(st);
 })();
 </script>
 </body></html>
