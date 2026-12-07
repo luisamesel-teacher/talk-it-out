@@ -27684,7 +27684,21 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
   if(on&&S.ob){var chips=h("div",{class:"mya-chips",role:"group","aria-label":"Daily time"}),tmsg=h("small",{class:"hint","aria-live":"polite"});
     function dt(){chips.innerHTML="";OBT.forEach(function(o){var onC=+S.ob.mins===o[0];chips.appendChild(h("button",{type:"button",class:"pillbtn"+(onC?" on":""),"aria-pressed":onC?"true":"false",onclick:function(){S.ob.mins=o[0];save();dt();tmsg.textContent="✓ Saved: "+o[1]+" a day. "+o[2]+"."}},o[1]))})}
     dt();var cm=OBT.filter(function(o){return o[0]===+S.ob.mins})[0];tmsg.textContent=cm?cm[2]+".":"";
-    L.appendChild(sec("⏱️ Daily time",[h("p",{class:"hint"},"How long do you study a day? 🇧🇷 Quanto tempo por dia?"),chips,tmsg]))}
+    /* 06/12 (Luisa): the WEEKLY GOAL (days × minutes) is changed here, and a new goal starts next week (rule of the weekly goal) */
+    var wg=h("div",{class:"tio-wg"});(function draw(){wg.innerHTML="";var cur=(S.ob.days||3)+(+S.ob.days===1?" day":" days")+" a week · "+(S.ob.mins||15)+" min a day",nx=S.ob.nextGoal;
+      wg.appendChild(h("p",null,h("b",null,"Now: "),cur));
+      if(nx)wg.appendChild(h("p",{class:"hint"},"From next Monday ("+nx.from.split("-").reverse().slice(0,2).join("/")+"): "+nx.days+(nx.days===1?" day":" days")+" · "+nx.mins+" min. ",h("button",{type:"button",class:"link",onclick:function(){delete S.ob.nextGoal;save();draw()}},"Keep my current goal")));
+      var ed=h("div",{class:"tio-wged",hidden:true}),dd=+(nx&&nx.days||S.ob.days||3),mm=+(nx&&nx.mins||S.ob.mins||15),dR=h("div",{class:"mya-chips",role:"group","aria-label":"Days a week"}),mR=h("div",{class:"mya-chips",role:"group","aria-label":"Minutes a day"});
+      function chips(){dR.innerHTML="";mR.innerHTML="";[1,2,3,4,5,6,7].forEach(function(n){dR.appendChild(h("button",{type:"button",class:"pillbtn"+(n===dd?" on":""),"aria-pressed":n===dd?"true":"false",onclick:function(){dd=n;chips()}},n+(n===1?" day":" days")))});
+        OBT.forEach(function(o){mR.appendChild(h("button",{type:"button",class:"pillbtn"+(o[0]===mm?" on":""),"aria-pressed":o[0]===mm?"true":"false",onclick:function(){mm=o[0];chips()}},o[1]))})}
+      chips();
+      ed.appendChild(h("p",{class:"hint"},"How many days a week? 🇧🇷 Quantos dias por semana?"));ed.appendChild(dR);ed.appendChild(h("p",{class:"hint"},"How long each day? 🇧🇷 Quanto tempo por dia?"));ed.appendChild(mR);
+      ed.appendChild(h("button",{type:"button",class:"btn",onclick:function(){var d=new Date(),wd=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-wd+7);
+        var key=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");
+        if(dd===+S.ob.days&&mm===+S.ob.mins)delete S.ob.nextGoal;else S.ob.nextGoal={days:dd,mins:mm,from:key};save();draw()}},"Save · starts next week"));
+      ed.appendChild(h("small",{class:"hint"},"🇧🇷 A meta nova começa na próxima segunda-feira. Esta semana continua com a meta atual."));
+      wg.appendChild(h("button",{type:"button",class:"btn ghost",onclick:function(){ed.hidden=!ed.hidden}},"✏️ Change my goal"));wg.appendChild(ed)})();
+    L.appendChild(sec("🗓️ Weekly goal",[h("p",{class:"hint"},"Your study days and time. 🇧🇷 Seus dias e tempo de estudo."),wg]))}
   if(on){var rp=remPanel(true);rp.classList.add("mya-s");var h3=rp.querySelector("h3");if(h3)h3.replaceWith(h("h2",null,"📅 Study reminder"));remMore(rp);R.appendChild(rp)}
   if(on)L.appendChild(lvSec());
   /* password */
@@ -28472,7 +28486,7 @@ var PTX_MYEX={
 var PTX_ACCOUNT={
 "My account":"Minha conta","🎯 Today's mission":"🎯 Missão de hoje","✨ Play My expressions":"✨ Jogar Minhas expressões",
 "📊 My progress":"📊 Meu progresso","Level":"Nível","Lessons done":"Aulas feitas","Day streak":"Dias seguidos","Coins":"Moedas",
-"⏱️ Daily time":"⏱️ Tempo por dia","Daily time":"Tempo por dia","How long do you study a day?":"Quanto tempo você estuda por dia?","✓ Saved: {t} a day. {d}.":"✓ Salvo: {t} por dia. {d}.",
+"⏱️ Daily time":"⏱️ Tempo por dia","Daily time":"Tempo por dia","🗓️ Weekly goal":"🗓️ Meta da semana","Weekly goal":"Meta da semana","✏️ Change my goal":"✏️ Mudar minha meta","Save · starts next week":"Salvar · vale na próxima semana","How long do you study a day?":"Quanto tempo você estuda por dia?","✓ Saved: {t} a day. {d}.":"✓ Salvo: {t} por dia. {d}.",
 "5 minutes":"5 minutos","15 minutes":"15 minutos","30 minutes":"30 minutos",
 "A few screens a day: the conversation, step by step":"Algumas telas por dia: a conversa, passo a passo","A short lesson a day: the situation and the conversation":"Uma aula curta por dia: a situação e a conversa","The full lesson + a game":"A aula completa + um jogo",
 "📅 Study reminder":"📅 Lembrete de estudo","📅 Want a study reminder?":"📅 Quer um lembrete de estudo?","Choose when you'll study. Your phone's calendar will remind you.":"Escolha quando você vai estudar. O calendário do celular vai te lembrar.",
@@ -30295,15 +30309,15 @@ function lsDone(){return Object.keys(S.lsn||{}).filter(function(k){return S.lsn[
 var VAL={
   save:function(){return "Save your progress"},
   prog:function(){var n=lsDone();return "📘 "+n+(n===1?" lesson":" lessons")},
-  time:function(){var o=(typeof OBT!=="undefined"?OBT:[]).filter(function(o){return S.ob&&o[0]===+S.ob.mins})[0];return o?o[0]+" min a day":""},
+  time:function(){return S.ob?(S.ob.days||3)+" days · "+(S.ob.mins||15)+" min"+(S.ob.nextGoal?" · new goal next week":""):""},
   rem:function(){try{return S.remUid?remCfg().t:"Off"}catch(e){return ""}},
   lv:function(){var R=S.lvReq,l=lvNow();return R&&R.st==="wait"?"⏳ "+R.from+" → "+R.to:l},
   set:function(){try{return themeNow()==="light"?"☀️ Light":"🌙 Dark"}catch(e){return ""}},
   stuff:function(){var P=0;try{P=window.hwPending?hwPending().length:0}catch(e){}return P?"📋 "+P+" homework":"Homework, goals…"},
   pw:function(){var u=SBU||{};return u.email||""}};
-var ROWS=[["save","☁️","Sign in"],["prog","📊","Progress"],["time","⏱️","Daily time"],["rem","⏰","Reminder"],["lv","📈","Change my level"],["set","⚙️","Settings"],["stuff","🧭","My stuff"],["pw","🔑","Password"]];
+var ROWS=[["save","☁️","Sign in"],["prog","📊","Progress"],["time","🗓️","Weekly goal"],["rem","⏰","Reminder"],["lv","📈","Change my level"],["set","⚙️","Settings"],["stuff","🧭","My stuff"],["pw","🔑","Password"]];
 function kind(s){var t=((s.querySelector("h2,h3")||{}).textContent||"");
-  if(/Today's plan|Done for today|Today's mission/.test(t))return "plan";if(/My progress/.test(t))return "prog";if(/Daily time/.test(t))return "time";if(/reminder/i.test(t))return "rem";
+  if(/Today's plan|Done for today|Today's mission/.test(t))return "plan";if(/My progress/.test(t))return "prog";if(/Daily time|Weekly goal/.test(t))return "time";if(/reminder/i.test(t))return "rem";
   if(s.classList.contains("mya-lv")||/change my level/i.test(t))return "lv";if(/My stuff/.test(t))return "stuff";if(/Settings/.test(t))return "set";if(/password/i.test(t))return "pw";
   if(/Save your progress/.test(t))return "save";if(s.querySelector(".mya-out")||/^\W*More\b/.test(t))return "more";return null}
 function planLine(){var G=null,n,T,nx,done;try{G=b9G()}catch(e){}
@@ -33404,5 +33418,10 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
     "body.tio-out #bar :is(.homeic,.statgroup,.barright,.barsub){display:none!important}body.tio-out #sidenav{display:none!important}body.tio-out #navrow{display:none!important}body.tio-out .wrap{display:block!important}"+
     "@media(max-width:600px){.tio-auth{margin-right:6px;gap:6px}.tio-auth .tio-up{display:none}.tio-auth button{padding:6px 12px;font-size:14px}}";document.head.appendChild(st);
 })();
+</script>
+<script>/* === META NOVA NA SEMANA SEGUINTE (06/12) === a goal changed in My account starts on the next Monday */
+(function(){function ap(){try{var n=S&&S.ob&&S.ob.nextGoal;if(!n)return;var d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  if(k>=n.from){S.ob.days=n.days;S.ob.mins=n.mins;if(S.place)S.place.days=n.days;delete S.ob.nextGoal;save()}}catch(e){}}
+  ap();setInterval(ap,10*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)ap()})})();
 </script>
 </body></html>
