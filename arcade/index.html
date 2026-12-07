@@ -4194,7 +4194,7 @@ function duel(m){
     if(hp<=0){ui.panel.innerHTML="";ui.talk("SYSTEM… FAILURE…");setTimeout(function(){if(my===tok)arcadeEnd(m,"duel",true,name+" "+t("beaten"),lvl)},1700);return}
     if(hearts<=0){arcadeEnd(m,"duel",false,name+": HP "+hp+" / "+max,lvl);return}
     qn++;var power=lvl>=2&&qn%3===0;pic.classList.toggle("charge",power);if(power)ui.talk("⚡ POWER ATTACK! Less time, double damage!");
-    askPanel(ui.panel,qs[qi++%qs.length],(Math.max(8,16-lvl*1.5)+Math.max(0,(String((qs[(qi-1)%qs.length]||{}).q||"").split(/\s+/).length-8)*0.35))*(power?.75:1),function(good){pic.classList.remove("charge");
+    askPanel(ui.panel,qs[qi++%qs.length],(Math.max(8,16.5-lvl*1.5)+Math.max(0,(String((qs[(qi-1)%qs.length]||{}).q||"").split(/\s+/).length-8)*0.35))*(power?.75:1),function(good){pic.classList.remove("charge");
       if(good){hp--;ui.talk(pick(HIT));fx(pic,"hit")}
       else{hearts-=power?2:1;if(hearts<0)hearts=0;if(hp<max){hp++;ui.talk(t("repair"))}else ui.talk(pick(OUCH));fx(box,"atk")}
       score();next();});
@@ -32202,6 +32202,8 @@ function send(txt){txt=(txt||"").trim();if(!txt||L.busy)return;var inp=document.
     if(!d||r.error){add("ai","Sorry, I couldn't answer right now. Please try again in a moment.");return}
     if(d.limit){add("ai","That's all for today! 🌙 You used your 10 messages. Come back tomorrow and we'll keep talking.");L.left=0;leftTxt();
       try{var mm=typeof obNext==="function"?obNext():null;if(mm&&typeof run==="function"){var c=document.querySelector(".lu-chat");c.appendChild(h("button",{type:"button",class:"lu-send",style:"align-self:flex-start;margin-top:6px",onclick:function(){run(mm,"chat")}},"🤖 Keep practising: Conversation drill"));c.scrollTop=c.scrollHeight}}catch(e){}return}
+    /* 07/12: a correction must be about THIS message (Lume once corrected an earlier one) */
+    if(d.fix&&d.fix.said){var nz=function(x){return String(x||"").toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean)},sw=nz(d.fix.said),tw=nz(txt),hit=sw.filter(function(w){return tw.indexOf(w)>=0}).length;if(!sw.length||hit/sw.length<0.7)d.fix=null}
     if(d.fix)addFix(d.fix);add("ai",d.reply);L.hist.push({who:"ai",text:d.reply});L.left=d.left==null?null:d.left;leftTxt();speak(d.reply);try{window.dmLumeOK&&dmLumeOK()}catch(e){}}).catch(function(){L.busy=false;ty&&ty.remove();add("ai","Sorry, I couldn't answer right now.")})}
 function start(sc){L.sc=sc;L.hist=[{who:"ai",text:sc.open}];var c=document.querySelector(".lu-chat");if(c)c.innerHTML="";add("ai",sc.open);speak(sc.open);
   Array.prototype.forEach.call(document.querySelectorAll(".lu-sc button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===sc.k?"true":"false")})}
@@ -32225,9 +32227,11 @@ window.lumePage=function(){var a=app();cur={k:"lume"};document.body.setAttribute
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,on=false;
   var inp=h("input",{type:"text",placeholder:"Type or tap 🎙️ and speak…","aria-label":"Your message",onkeydown:function(e){if(e.key==="Enter"){e.preventDefault();send(inp.value)}}});
   var mic=h("button",{type:"button",class:"lu-mic","aria-label":"Speak",onclick:function(){if(!SR){inp.focus();return}
-    if(on){try{rec.stop()}catch(e){}return}try{rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=false;var fin="";
-      rec.onresult=function(e){var t="",i;for(i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;inp.value=t;fin=t};
-      rec.onend=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️";if(fin.trim())send(fin)};rec.onerror=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️"};
+    if(on){try{rec.stop()}catch(e){}return}try{rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.continuous=true;var fin="",sil=null;
+      /* 07/12 (Luisa): a short pause to breathe or think no longer ends the recording: it stops on ⏹ or after 4 s of silence */
+      function quiet(ms){clearTimeout(sil);sil=setTimeout(function(){try{rec.stop()}catch(e){}},ms)}quiet(9000);
+      rec.onresult=function(e){var t="",i;for(i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";t=t.replace(/\s+/g," ").trim();inp.value=t;fin=t;quiet(4000)};
+      rec.onend=function(){clearTimeout(sil);on=false;mic.classList.remove("on");mic.textContent="🎙️";if(fin.trim())send(fin)};rec.onerror=function(){on=false;mic.classList.remove("on");mic.textContent="🎙️"};
       luStop();rec.start();on=true;mic.classList.add("on");mic.textContent="⏹"}catch(e){inp.focus()}}},"🎙️");
   if(!SR)mic.hidden=true;
   var side=h("aside",{class:"lu-side"}),main=h("section",{class:"lu-main"});
@@ -33578,9 +33582,29 @@ window.tioSpAdmin=function(sp,all){if(!sp||!sp.txt)return null;var sc=sp.score,L
    In a lesson's game, the questions come only from this lesson and the earlier ones (no module filler: phrasal verbs or grammar of later lessons, e.g. defining relatives before they are taught); the boss cycles them if there are few.
    Beat the boss: more time per question at every level (it was still too fast on Easy) + extra reading time for long sentences. */
 (function(){if(typeof qFresh!=="function"||typeof alsnPool!=="function")return;
-  var qf=qFresh;qFresh=function(m,k,list){try{var n=(typeof LG!=="undefined"&&LG&&m&&LG.id===m.id&&window.FROMA==="lgback")?(LG.n||1):alsnN(m);if(n&&["tennis","duel","penalty","hoops"].indexOf(k)>=0){var P=[],seen={};
-      for(var i=1;i<=n;i++)alsnPool(m.id,i).q.forEach(function(s){var it=bkItem(s);if(!it||!it.q)return;var kq=qKey(it);if(!seen[kq]){seen[kq]=1;P.push(it)}});
-      if(P.length>=4){var cur=P.filter(function(x,j){return j<1e9});return shuffle(cur)}}}catch(e){}return qf.apply(this,arguments)};
+  var qf=qFresh;qFresh=function(m,k,list){try{if(m&&m.id&&typeof INPUT2!=="undefined"&&INPUT2[m.id]&&["tennis","duel","penalty","hoops"].indexOf(k)>=0){
+      /* 07/12 (Luisa): only what the student has studied: lessons already completed (or, inside a lesson, this lesson and the earlier ones) + items the student has already met in this module's games */
+      var inL=typeof LG!=="undefined"&&LG&&LG.id===m.id&&window.FROMA==="lgback",N=0,lsn=[];try{N=lsCount(m.id)}catch(e){}
+      for(var i=1;i<=N;i++){if(inL?i<=(LG.n||1):lsFinN(m.id,i))lsn.push(i)}
+      var P=[],seen={},add=function(it){if(!it||!it.q)return;var kq=qKey(it);if(!seen[kq]){seen[kq]=1;P.push(it)}};
+      lsn.forEach(function(i){alsnPool(m.id,i).q.forEach(function(s){add(bkItem(s))})});
+      var met={};Object.keys(S.qSeen||{}).forEach(function(key){if(key.indexOf(m.id+":")===0)(S.qSeen[key]||[]).forEach(function(q){met[q]=1})});
+      (list||[]).forEach(function(it){if(it&&met[qKey(it)])add(it)});
+      if(P.length>=4)return shuffle(P)}}catch(e){}return qf.apply(this,arguments)};
+})();
+</script>
+<script>/* === PERGUNTA NUNCA ANTES DA FALA QUE A RESPONDE, TAMBÉM PELA EXPLICAÇÃO (07/12) ===
+   b2-1: "Niemeyer stopped working when he was 80" appeared with the dialogue cut before "He kept working after 100": the explanation had no quotes, so it was not used.
+   Now the explanation's own words (numbers and words of 4+ letters that are rare in the dialogue) also point to the line that answers; the question moves to that line or later. */
+(function(){if(typeof lsAnchors!=="function")return;var a0=lsAnchors;
+  var STOP={this:1,that:1,with:1,they:1,their:1,there:1,have:1,from:1,what:1,when:1,were:1,will:1,would:1,about:1,because:1,which:1,who:1,them:1,then:1,than:1,just:1,very:1,says:1,said:1,also:1,does:1,doesn:1,didn:1,isn:1,text:1};
+  function words(x){return lsPlain(String(x||"")).toLowerCase().replace(/⟦[^⟧]*⟧/g," ").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(function(w){return (w.length>=4||/^\d+$/.test(w))&&!STOP[w]})}
+  lsAnchors=function(D,key){var A=a0.apply(this,arguments),C=D.conv||[],N=C.length,fix=(LSCUTS&&LSCUTS[key])||[];if(!N)return A;
+    var L=C.map(function(c){return " "+words(c[1]).join(" ")+" "});
+    return A.map(function(at,qi){var q=(D.convQs||[])[qi];if(!q||fix[qi]!=null||q[2]==="gist")return at;
+      var W=words(q[3]).filter(function(w){return words(q[0]).indexOf(w)<0||/^\d+$/.test(w)}),best=0,bi=-1;
+      for(var i=0;i<N;i++){var sc=0;W.forEach(function(w){var st=" "+w.slice(0,Math.max(4,w.length-2));if(L[i].indexOf(st)<0)return;var df=0;for(var k=0;k<N;k++)if(L[k].indexOf(st)>=0)df++;sc+=(/^\d+$/.test(w)?2:1)/df});if(sc>best){best=sc;bi=i}}
+      return best>=1.5&&bi>at?bi:at})};
 })();
 </script>
 </body></html>
