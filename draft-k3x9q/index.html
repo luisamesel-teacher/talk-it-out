@@ -33498,4 +33498,14 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
 })();
 </script>
 <script>setTimeout(function(){document.documentElement.classList.remove("tio-boot")},120)</script>
+<script>/* === RESET VENCE O APARELHO ABERTO (06/12) === if the teacher resets a student while the student has the site open, the open device used to push its old copy back. Now every push first checks the cloud: a newer resetAt wins, the device forgets its copy and starts again from sign-up. */
+(function(){if(typeof sbPush!=="function")return;var o=sbPush;
+  sbPush=function(){if(!SB||!SBU||sbBusy)return;var me=SBU.id;
+    SB.from("progress").select("rst:data->resetAt").eq("user_id",me).maybeSingle().then(function(r){var rst=r&&r.data&&+r.data.rst;
+      if(rst&&(S.resetSeen||0)<rst&&SBU&&SBU.id===me){var th0=S.theme;for(var k in S)delete S[k];S.theme=th0;S.idv=IDMIGS.length+1;S.resetSeen=rst;S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}o();try{bar()}catch(e){}try{history.replaceState(null,"","#home")}catch(e){}route();return}
+      o()},function(){o()})};
+  /* also check when the student comes back to the tab */
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&typeof SBU!=="undefined"&&SBU)try{sbPush()}catch(e){}});
+})();
+</script>
 </body></html>
