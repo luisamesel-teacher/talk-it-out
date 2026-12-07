@@ -49,9 +49,13 @@ You receive a transcript of what a student said out loud (automatic speech recog
 Estimate the CEFR level shown by THIS answer only (A1, A2, B1, B2 or C1): range, accuracy, fluency (length, linking words), task completion.
 The transcript has NO punctuation: never judge punctuation or capital letters.
 Judge the level mainly by RANGE and what the student attempts (opinions with reasons, linking, conditionals, idioms, used to + -ing…), not by one small slip. The student may invent facts; never comment on content or truth.
-In placement mode, also write "check": ONE short multiple-choice question that tests the grammar or word order behind your most serious fix, in a NEW sentence (not the student's), with "___" for the gap and 3 options of similar length; exactly one correct; the correct option first. If there is no clear grammar error, "check" is null.
+Also score the answer like a Cambridge speaking examiner: control of simple forms and attempts at complex forms count more than small slips; errors in basic structures count more than slips; a single error costs little, the same error repeated costs more.
+"score": {"simple": 0-5 = control of simple forms (verb tense, subject-verb agreement, question form, word order); "complex": 0-4 = attempts at complex forms (although/despite, conditionals, relative clauses, passives, past modals, verb patterns, used to…), counting attempts even with a small error inside; "slips": 1 if there are at most 2 small slips (articles, prepositions, some/any, plurals), else 0; "total": the sum, 0-10}.
+"basic": the errors in basic structures, each {"said":"...","type":"tense|agreement|question form|word order|other","n":times it happened}. "slips": short list of the small slips. "complex": short labels of the complex forms the student used, with their words (e.g. "third conditional: if I had known"). "rep": true if the same basic error happens 2 or more times, else false.
+"cefr" must agree with this picture of the answer.
+In placement mode, also write "check": ONE short multiple-choice question that tests the grammar or word order behind your most serious BASIC error (a repeated one first; a slip only if there is no basic error), in a NEW sentence (not the student's), with "___" for the gap and 3 options of similar length; exactly one correct; the correct option first. If there is no clear grammar error, "check" is null.
 Answer ONLY with JSON:
-{"cefr":"B1","strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step","check":{"q":"She ___ here since 2020.","o":["has lived","lives","is living"]}}
+{"cefr":"B1","score":{"simple":4,"complex":2,"slips":1,"total":7},"basic":[{"said":"yesterday I go","type":"tense","n":1}],"slips":["some dinner"],"complex":["relative clause: the place where I…"],"rep":false,"strengths":["short point","short point"],"fix":[{"said":"...","better":"...","why":"..."}],"tip":"one short next step","check":{"q":"She ___ here since 2020.","o":["has lived","lives","is living"]}}
 At most 2 strengths and 2 fixes.`;
 
 const ESSAY = `${STYLE}
@@ -154,10 +158,11 @@ Deno.serve(async (req) => {
       if (used < 0) return json({ limit: true, kind, max: LIMITS[kind] }, 200, h);
     }
 
-    const fb = await ask(system, content, maxTokens);
+    const fb = await ask(system, content, kind === "speak" ? 1100 : maxTokens);
     const left = teacher ? null : LIMITS[kind] - used;
     if (kind === "speak") {
-      return json({ cefr: fb.cefr, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "", check: b.mode === "placement" && fb.check && typeof fb.check.q === "string" && Array.isArray(fb.check.o) && fb.check.o.length === 3 ? { q: fb.check.q.slice(0, 200), o: fb.check.o.map((x: unknown) => String(x).slice(0, 60)) } : null, left }, 200, h);
+      const sc = fb.score && typeof fb.score === "object" ? { simple: +fb.score.simple || 0, complex: +fb.score.complex || 0, slips: +fb.score.slips || 0, total: +fb.score.total || 0 } : null;
+      return json({ cefr: fb.cefr, score: sc, basic: Array.isArray(fb.basic) ? fb.basic.slice(0, 6) : [], slips: Array.isArray(fb.slips) ? fb.slips.slice(0, 6).map((x: unknown) => String(x).slice(0, 80)) : [], complex: Array.isArray(fb.complex) ? fb.complex.slice(0, 6).map((x: unknown) => String(x).slice(0, 100)) : [], rep: fb.rep === true, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 2), tip: fb.tip || "", check: b.mode === "placement" && fb.check && typeof fb.check.q === "string" && Array.isArray(fb.check.o) && fb.check.o.length === 3 ? { q: fb.check.q.slice(0, 200), o: fb.check.o.map((x: unknown) => String(x).slice(0, 60)) } : null, left }, 200, h);
     }
     if (kind === "essay") {
       return json({ scores: fb.scores || {}, strengths: (fb.strengths || []).slice(0, 2), fix: (fb.fix || []).slice(0, 5), upgrade: (fb.upgrade || []).slice(0, 3), next: fb.next || "", left }, 200, h);

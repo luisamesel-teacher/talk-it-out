@@ -23504,7 +23504,7 @@ function adminOne(s){var a=app();cur={k:"admin"};document.body.setAttribute("dat
   var bars=h("div",{class:"adbars"}),now=new Date(),mx=1,vals=[];for(var i=13;i>=0;i--){var d=new Date(now);d.setDate(d.getDate()-i);var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),v=adMin(s.tlog[k]);vals.push([d,v]);mx=Math.max(mx,v)}
   vals.forEach(function(x){bars.appendChild(h("span",{title:x[0].toLocaleDateString()+": "+x[1]+" min"},h("i",{style:"height:"+Math.max(2,Math.round(x[1]/mx*60))+"px"}),h("small",null,String(x[0].getDate()))))});
   a.appendChild(h("section",{class:"card adcard"},h("h3",null,"⏱ Study time · last 14 days · total "+s.minsT+" min"),bars));
-  if(s.pil)a.appendChild(h("section",{class:"card adcard"},h("h3",null,"📊 Level check"),h("p",null,"Start "+(s.start||"–")+" · Understanding "+s.pil.comp+" · Grammar "+s.pil.gram+" · Writing "+(s.pil.prod||"–")+(s.pil.total?" · "+Math.round(s.pil.total/60)+" min":"")),obAdminDetail(s.pil),s.me.filter(Boolean).length?h("div",{class:"adme"},s.me.filter(Boolean).map(function(t){return h("blockquote",null,t)})):null));
+  if(s.pil)a.appendChild(h("section",{class:"card adcard"},h("h3",null,"📊 Level check"),h("p",null,"Start "+(s.start||"–")+" · Understanding "+s.pil.comp+" · Grammar "+s.pil.gram+" · Writing "+(s.pil.prod||"–")+(s.pil.total?" · "+Math.round(s.pil.total/60)+" min":"")),obAdminDetail(s.pil),(window.tioSpAdmin&&s.pil?tioSpAdmin(s.pil.sp,s.pil.spk):null),s.me.filter(Boolean).length?h("div",{class:"adme"},s.me.filter(Boolean).map(function(t){return h("blockquote",null,t)})):null));
   a.appendChild(h("section",{class:"card adcard"},h("h3",null,"📚 Lessons and tests"),h("p",null,"Lessons finished: "+(s.lf.map(function(k){var id=k.split("#")[0],md=mod(id);return (md?md.t:id)+(k.indexOf("#")>0?" (Lesson "+k.split("#")[1]+")":"")}).join(", ")||"—")),
     h("p",null,"Final tests: "+(Object.keys(s.cp).map(function(k){var md=mod(k);return (md?md.t:k)+" "+Math.round(s.cp[k]*100)+"%"}).join(" · ")||"—")),s.skip.length?h("p",null,"Skipped (Too easy): "+s.skip.map(function(k){var md=mod(k);return md?md.t:k}).join(", ")):null,h("p",null,"Homework done: "+s.hwDone+" (on time: "+s.hwOn+")")));
   var el=h("div",{class:"aderr"});s.err.slice(0,15).forEach(function(e){var md=mod(e.m);el.appendChild(h("div",null,h("small",null,(md?md.t:e.m)+" · "+(typeof errTest==="function"&&errTest(e)?"📝 from the level test":(e.k||""))+" · "+(e.d?new Date(e.d).toLocaleDateString():"")),h("p",null,String(e.q||"")),h("p",null,h("s",null,String(e.got||"")),"  →  ",h("b",null,String(e.right||"")))))});
@@ -31426,11 +31426,11 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
     function finish(){if(on)stop();var t=(R0?txt:tx.textContent||"").trim();
       if(t.split(/\s+/).filter(Boolean).length<3){fb.textContent=R0?"Tap 🎙️ and speak for a few seconds, or tap \"Skip\".":"Write 2 or 3 sentences, or tap \"Skip\".";return}
       nx.disabled=true;nx.textContent="Listening to your answer…";
-      ask(t,"placement").then(function(d){cb({txt:t,typed:!R0,cefr:d&&d.cefr||"",strengths:d&&d.strengths||[],fix:d&&d.fix||[],tip:d&&d.tip||"",check:d&&d.check||null})})}
+      ask(t,"placement").then(function(d){cb({txt:t,typed:!R0,score:d&&d.score||null,basic:d&&d.basic||[],slips:d&&d.slips||[],complex:d&&d.complex||[],rep:!!(d&&d.rep),cefr:d&&d.cefr||"",strengths:d&&d.strengths||[],fix:d&&d.fix||[],tip:d&&d.tip||"",check:d&&d.check||null})})}
     obTFrame(n,tot,"🗣️ Speaking",h("div",{class:"obq spk"},
       h("p",{class:"q"},TASK),
       h("p",{class:"hint"},R0?"Speak for about 20 seconds. Simple English is fine! You can make things up.":"Your browser can't listen here, so type what you would say."),
-      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale uns 20 segundos sobre o seu lugar favorito para comer: onde fica, o que você costuma pedir e por que gosta. Pode inventar: queremos ouvir você falar."),
+      h("small",{class:"hint lsn-pt"},"🇧🇷 Fale uns 20 segundos respondendo à pergunta. Pode inventar: queremos ouvir você falar."),
       h("div",{class:"spkmic"},btn,time),tx,
       h("p",{class:"spkpriv"},"🔒 Your voice is not recorded or stored. Only the words go to the AI for feedback."),
       fb,
@@ -32806,7 +32806,7 @@ window.tioLevelQuest=function(done){css();
     function fin(){if(on)stopRec();var t=(typed?ta.value:txt).trim();
       if(t.split(/\s+/).filter(Boolean).length<3){fb.textContent=typed?"Write 2 or 3 sentences, or tap “Skip this one”.":"Tap 🎙️ and speak for a few seconds, or write instead.";return}
       G.tm.prod+=Math.min(300,(Date.now()-t0)/1000);var rec1={lv:sp.lv,q:sp.q,txt:t,typed:typed};G.spk.push(rec1);
-      if(typeof window.tioSpeakAsk==="function")G.pend.push(window.tioSpeakAsk(t,"placement",sp.lv,sp.q).then(function(d){if(d){rec1.cefr=d.cefr||"";rec1.strengths=d.strengths||[];rec1.fix=d.fix||[];rec1.tip=d.tip||"";rec1.check=d.check||null}},function(){}));
+      if(typeof window.tioSpeakAsk==="function")G.pend.push(window.tioSpeakAsk(t,"placement",sp.lv,sp.q).then(function(d){if(d){rec1.score=d.score||null;rec1.basic=d.basic||[];rec1.slips=d.slips||[];rec1.complex=d.complex||[];rec1.rep=!!d.rep;rec1.cefr=d.cefr||"";rec1.strengths=d.strengths||[];rec1.fix=d.fix||[];rec1.tip=d.tip||"";rec1.check=d.check||null}},function(){}));
       setKeys(null);cb()}
     box.appendChild(h("div",{class:"lq-top"},h("span",{class:"lq-badge"},"⬆️ Level up!"),h("span",{class:"lq-qn"},"No timer · no hearts at risk")));
     box.appendChild(h("p",{class:"lq-q"},sp.q));box.appendChild(h("p",{class:"lq-ins"},R0?sp.tip:"Your browser can't listen here, so write what you would say."));
@@ -32839,7 +32839,7 @@ window.tioLevelQuest=function(done){css();
       best=sps.filter(function(x){return x.cefr}).slice(-1)[0]||sps.slice(-1)[0];
     var pil={v:2,short:1,comp:ls?ls.lv:LQL[lv],gram:gr?gr.lv:LQL[lv],prod:spMax>=0?LQL[spMax]:(w.n?w.lv:""),me:sps.map(function(x){return x.txt}),
       raw:[0,ls?ls.c:0,gr?gr.c:0,w.n],tm:{read:0,lis:G.tm.lis,gap:G.tm.gap,prod:G.tm.prod},total:Math.round((Date.now()-G.t0)/1000),lisLater:false,
-      sp:best?{txt:best.txt,typed:!!best.typed,cefr:best.cefr||"",strengths:best.strengths||[],fix:best.fix||[],tip:best.tip||"",check:best.check||null}:undefined,spk:G.spk,
+      sp:best?{txt:best.txt,typed:!!best.typed,score:best.score||null,basic:best.basic||[],slips:best.slips||[],complex:best.complex||[],rep:!!best.rep,chk:best.chk||null,cefr:best.cefr||"",strengths:best.strengths||[],fix:best.fix||[],tip:best.tip||"",check:best.check||null}:undefined,spk:G.spk,
       items:G.items,rd:null,ls:ls,gr:gr,w:w,base:LQL[lv],
       quest:{top:top<0?"":LQL[top],end:G.end,hearts:G.hearts,floors:G.fr.map(function(f,i){return {lv:LQL[i],c:f.c,n:f.n}}),spHint:spMax>=0?LQL[spMax]:"",lowered:low?1:undefined}};
     /* with a callback (test-choice screen): cb({start, level, pil}); without one (#quest): obFinish, like obTest */
@@ -33255,7 +33255,9 @@ X.forEach(function(m){var I=INPUT2[m.id];if(!I)return;for(var n=2;n<8;n++){var L
 window.tioSpCheck=function(start,sp,render,cls,cb){
   var LV=["A1","A2","B1","B2","C1","C2"],a=LV.indexOf(String(start||"").toUpperCase().slice(0,2)),b=LV.indexOf(String(sp&&sp.cefr||"").toUpperCase().slice(0,2)),c=sp&&sp.check;
   var ok=c&&typeof c.q==="string"&&/___/.test(c.q)&&Array.isArray(c.o)&&c.o.length===3&&c.o.every(function(x){return typeof x==="string"&&x.trim()});
-  if(a<1||b<0||a-b<2||!ok){cb(false);return}
+  var cx=sp&&sp.score?(+sp.score.complex||0):0,gap=a-b;
+  /* 07/12 (Luisa, Cambridge-like): ask only when speaking is 2+ below, or 1 below with a REPEATED basic error; good complex forms (3+ of 4) cancel it */
+  if(a<1||b<0||!ok||cx>=3||!(gap>=2||(gap===1&&sp.rep))){cb(false);return}
   var right=c.o[0],o=c.o.slice().sort(function(){return Math.random()-.5}),done=false,
     fb=h("p",{class:"hint",role:"status"}),box=h("div",{class:"obq",style:"display:flex;flex-direction:column;gap:12px"});
   box.appendChild(h("p",{class:"q"},"One more quick question about something you said."));
@@ -33263,7 +33265,7 @@ window.tioSpCheck=function(start,sp,render,cls,cb){
   var row=h("div",{class:cls==="lq-op"?"lq-ops":"opts",role:"group","aria-label":"Answers"});
   o.forEach(function(x){var bt=h("button",{type:"button",class:cls},x);bt.onclick=function(){if(done)return;done=true;
     Array.prototype.forEach.call(row.children,function(y){y.disabled=true;if(y.textContent===right)y.classList.add("ok");else if(y===bt)y.classList.add("no")});
-    fb.textContent=x===right?"✓ Nice! You know it.":"✗ The answer: "+right;setTimeout(function(){cb(x!==right)},1300)};row.appendChild(bt)});
+    try{sp.chk={q:c.q,a:x,right:right,ok:x===right}}catch(e){}fb.textContent=x===right?"✓ Nice! You know it.":"✗ The answer: "+right;setTimeout(function(){cb(x!==right)},1300)};row.appendChild(bt)});
   box.appendChild(row);box.appendChild(fb);render(box)};
 </script>
 <script>/* === JOGO DA LIÇÃO (06/12) ===
@@ -33503,5 +33505,19 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
   /* also check when the student comes back to the tab */
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&typeof SBU!=="undefined"&&SBU)try{sbPush()}catch(e){}});
 })();
+</script>
+<script>/* === FALA NO PAINEL DA PROFESSORA (07/12) === the teacher sees Lume's analysis of the placement speaking: score 0–10 (simple forms / complex forms / slips), basic errors, slips, complex forms, Lume's corrections and the confirmation question */
+window.tioSpAdmin=function(sp,all){if(!sp||!sp.txt)return null;var sc=sp.score,L=[];
+  function li(t){return h("li",null,t)}
+  var box=h("div",{class:"adsp",style:"border:1px solid #3a4580;border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:6px"});
+  box.appendChild(h("b",null,"🗣️ Speaking (Lume) · "+(sp.cefr||"–")+(sc?" · "+sc.total+"/10":"")));
+  if(sc)box.appendChild(h("small",null,"Simple forms "+sc.simple+"/5 · Complex forms "+sc.complex+"/4 · Slips "+sc.slips+"/1"+(sp.rep?" · ⚠️ repeated basic error":"")));
+  if(sp.basic&&sp.basic.length)box.appendChild(h("div",null,h("small",null,"Basic errors"),h("ul",null,sp.basic.map(function(e){return li("“"+(e.said||"")+"” · "+(e.type||"")+(e.n>1?" ×"+e.n:""))}))));
+  if(sp.slips&&sp.slips.length)box.appendChild(h("small",null,"Slips: "+sp.slips.join(" · ")));
+  if(sp.complex&&sp.complex.length)box.appendChild(h("small",null,"Complex forms: "+sp.complex.join(" · ")));
+  if(sp.fix&&sp.fix.length)box.appendChild(h("div",null,h("small",null,"Lume's corrections"),h("ul",null,sp.fix.map(function(x){return li("“"+x.said+"” → “"+x.better+"”")}))));
+  if(sp.chk)box.appendChild(h("small",null,"Confirmation question: "+sp.chk.q+" · answered “"+sp.chk.a+"” "+(sp.chk.ok?"✓":"✗ (right: "+sp.chk.right+")")));
+  if(all&&all.length>1)box.appendChild(h("small",null,"Other speaking moments: "+all.filter(function(x){return x!==sp&&x.txt}).map(function(x){return (x.lv||"")+" "+(x.cefr||"")+(x.score?" "+x.score.total+"/10":"")}).join(" · ")));
+  return box};
 </script>
 </body></html>
