@@ -34071,13 +34071,15 @@ function gOrder(J,G,f){var id=J.id,out=[],A,B,d={};function put(x){var c=PS.code
   if(J.cur&&G.length>1){A=PS.fresh(id,G[G.length-1],f);B=PS.fresh(id,[].concat.apply([],G.slice(0,-1)),f);while(A.length||B.length){if(A.length)put(A.shift());if(A.length)put(A.shift());if(B.length)put(B.shift())}return out}
   /* several lessons: one of each in turn, unseen first */
   var X=G.map(function(g){var R=PS.fresh(id,g,f);return {n:R.slice(0,R.nNew),o:R.slice(R.nNew)}});["n","o"].forEach(function(k){var go=true;while(go){go=false;X.forEach(function(x){if(x[k].length){go=true;put(x[k].shift())}})}});return out}
-function zapPairs(m){try{var J=gLes(m);if(!J)return null;var K=zapPairs.K;if(!K){K=zapPairs.K={};ZOK.split(" ").forEach(function(c){K[c]=2});ZALT.split(" ").forEach(function(c){K[c]=3})}
+/* a lesson with few sentences of its own is completed with the earlier ones */
+function gMore(J){var n=J.L[J.L.length-1],L=[];for(var i=1;i<=n;i++)L.push(i);return {id:J.id,cur:n,L:L,more:1}}
+function zapPairs(m,J){try{J=J||gLes(m);if(!J)return null;var K=zapPairs.K;if(!K){K=zapPairs.K={};ZOK.split(" ").forEach(function(c){K[c]=2});ZALT.split(" ").forEach(function(c){K[c]=3})}
   var G=J.L.map(function(n){var P=alsnPool(J.id,n),o=P.z.map(function(s){var p=s.split("|");return {bad:p[0],fix:p[1]}});P.q.forEach(function(s){var a=s.split("|"),i=K[PS.hash(a[0]+"|"+a[1])];if(!i||!a[i])return;var fl=function(w){return a[0].replace("___",w).replace(/ ('(?:m|s|re|ve|d|ll)\b)/g,"$1")};o.push({bad:fl(a[i]),fix:fl(a[1])})});return o});
   if(J.all){var h0={};G.forEach(function(g){g.forEach(function(x){h0[x.fix]=1})});G.push((ZAPX[J.id]||[]).map(function(s){var p=s.split("|");return {bad:p[0],fix:p[1]}}).filter(function(x){return !h0[x.fix]}))}
-  var L=gOrder(J,G,function(x){return x.fix}).filter(function(x){return x.bad&&x.fix&&x.bad!==x.fix});return L.length>=8?L:null}catch(e){console.error(e);return null}}
-function racePick(m){try{var J=gLes(m);if(!J)return null;var b=mod(J.id),all=(b.build||[]).concat(b.raceX||[]).filter(function(s){return BD[s]});
+  var L=gOrder(J,G,function(x){return x.fix}).filter(function(x){return x.bad&&x.fix&&x.bad!==x.fix});return L.length>=8?L:J.more||J.L.length>1||J.L[0]===1?null:zapPairs(m,gMore(J))}catch(e){console.error(e);return null}}
+function racePick(m,J){try{J=J||gLes(m);if(!J)return null;var b=mod(J.id),all=(b.build||[]).concat(b.raceX||[]).filter(function(s){return BD[s]});
   var G=J.L.map(function(n){var O=QL.own(J.id,n);return alsnPool(J.id,n).b.concat(all.filter(function(s){var l=QL.lab(s);return l&&O[l]}))});if(J.all)G.push(all);
-  var L=gOrder(J,G,String).filter(function(s){return BD[s]});if(L.length<3)return null;L=L.slice(0,3);L.forEach(function(s){PS.mark(J.id,s)});return shuffle(L)}catch(e){console.error(e);return null}}
+  var L=gOrder(J,G,String).filter(function(s){return BD[s]});if(L.length<3)return J.more||J.L.length>1||J.L[0]===1?null:racePick(m,gMore(J));L=L.slice(0,3);L.forEach(function(s){PS.mark(J.id,s)});return shuffle(L)}catch(e){console.error(e);return null}}
 (function(){function gapF(a){return String(a[0]).replace("___",a[1])}window.gapF=gapF;
   var qf=qFresh;qFresh=function(m,k,list){try{var J=["tennis","duel","penalty","hoops"].indexOf(k)>=0?gLes(m):null;if(J){var fx=function(it){return it.fix&&it.q.indexOf("___")>=0?it.fix:it.q+" "+it.ans},G=J.L.map(function(n){return alsnPool(J.id,n).q.map(bkItem)});if(J.all)G.push(list||[]);
       var L=gOrder(J,G,fx);if(L.length>=4)return L}}catch(e){console.error(e)}return qf.apply(this,arguments)};
