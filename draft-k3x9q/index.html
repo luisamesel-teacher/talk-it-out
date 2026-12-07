@@ -33528,4 +33528,12 @@ window.tioSpAdmin=function(sp,all){if(!sp||!sp.txt)return null;var sc=sp.score,L
   if(all&&all.length>1)box.appendChild(h("small",null,"Other speaking moments: "+all.filter(function(x){return x!==sp&&x.txt}).map(function(x){return (x.lv||"")+" "+(x.cefr||"")+(x.score?" "+x.score.total+"/10":"")}).join(" · ")));
   return box};
 </script>
+<script>/* === PADRÕES DO PROGRESSO (07/12) === BUG: after "Reset student" the device wiped S and kept only the theme, so cp/stars/lv… were missing and Today, Meseland and the Arcade drew nothing (passed() read S.cp of undefined). Now any missing default is filled back before every route and every save. */
+(function(){function fill(){try{if(typeof S_DEF==="undefined")return;for(var k in S_DEF){if(S[k]==null)S[k]=JSON.parse(JSON.stringify(S_DEF[k]))}}catch(e){}}
+  window.tioFillDef=fill;fill();
+  if(typeof route==="function"){var r0=route;route=function(){fill();return r0.apply(this,arguments)}}
+  if(typeof save==="function"){var s0=save;save=function(){fill();return s0.apply(this,arguments)}}
+  try{fill();if(document.getElementById("app")&&!document.querySelector("#app").children.length)route()}catch(e){}
+})();
+</script>
 </body></html>
