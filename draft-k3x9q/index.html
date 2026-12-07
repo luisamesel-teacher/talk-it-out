@@ -22965,7 +22965,7 @@ var OBG=[
  ["conf","💬","Speak with confidence","Destravar e ganhar confiança","Everyday English, step by step from your level","talk"],
  ["zero","🌱","Start from zero","Começar do zero","I don't know any English yet","talk"]];
 var OBEX=[["c1adv","C1 Advanced","All four papers: Reading and Use of English, Writing, Listening and Speaking"]];
-var OBT=[[5,"5 minutes","A few screens a day: the conversation, step by step","5 minutos"],[15,"15 minutes","A short lesson a day: the situation and the conversation","15 minutos"],[30,"30 minutes","The full lesson + a game","30 minutos"]];
+var OBT=[[15,"15 minutes","A short lesson a day: the situation and the conversation","15 minutos"],[30,"30 minutes","The full lesson + a game","30 minutos"],[45,"45 minutes","The full lesson + extra practice in the Arcade","45 minutos"],[60,"1 hour","The full lesson + Arcade + a chat with Lume","1 hora"]];
 var OBLV=["A1","A2","B1","B2","C1"];
 /* LUISA-ONB2 (30/11): adaptive level check. Item bank A1–C1 (correct option first in the data; options are shuffled on screen).
    Comprehension: one staircase across reading + listening texts (R, L, R, L): both answers right → next text one level up; any wrong → one level down.
@@ -27693,9 +27693,9 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
     function dt(){chips.innerHTML="";OBT.forEach(function(o){var onC=+S.ob.mins===o[0];chips.appendChild(h("button",{type:"button",class:"pillbtn"+(onC?" on":""),"aria-pressed":onC?"true":"false",onclick:function(){S.ob.mins=o[0];save();dt();tmsg.textContent="✓ Saved: "+o[1]+" a day. "+o[2]+"."}},o[1]))})}
     dt();var cm=OBT.filter(function(o){return o[0]===+S.ob.mins})[0];tmsg.textContent=cm?cm[2]+".":"";
     /* 06/12 (Luisa): the WEEKLY GOAL (days × minutes) is changed here, and a new goal starts next week (rule of the weekly goal) */
-    var wg=h("div",{class:"tio-wg"});(function draw(){wg.innerHTML="";var cur=(S.ob.days||3)+(+S.ob.days===1?" day":" days")+" a week · "+(S.ob.mins||15)+" min a day",nx=S.ob.nextGoal;
+    var wg=h("div",{class:"tio-wg"});function wgSub(){try{var it=wg.closest(".b10-it"),v=it&&it.querySelector(".b10-v");if(v)v.textContent=(S.ob.days||3)+" days · "+(S.ob.mins||15)+" min"+(S.ob.nextGoal?" · new goal next week":"")}catch(e){}}(function draw(){wg.innerHTML="";var cur=(S.ob.days||3)+(+S.ob.days===1?" day":" days")+" a week · "+(S.ob.mins||15)+" min a day",nx=S.ob.nextGoal;
       wg.appendChild(h("p",null,h("b",null,"Now: "),cur));
-      if(nx)wg.appendChild(h("p",{class:"hint"},"From next Monday ("+nx.from.split("-").reverse().slice(0,2).join("/")+"): "+nx.days+(nx.days===1?" day":" days")+" · "+nx.mins+" min. ",h("button",{type:"button",class:"link",onclick:function(){delete S.ob.nextGoal;save();draw()}},"Keep my current goal")));
+      if(nx)wg.appendChild(h("p",{class:"hint"},"From next Monday ("+nx.from.split("-").reverse().slice(0,2).join("/")+"): "+nx.days+(nx.days===1?" day":" days")+" · "+nx.mins+" min. ",h("button",{type:"button",class:"link",onclick:function(){delete S.ob.nextGoal;save();draw();wgSub()}},"Keep my current goal")));
       var ed=h("div",{class:"tio-wged",hidden:true}),dd=+(nx&&nx.days||S.ob.days||3),mm=+(nx&&nx.mins||S.ob.mins||15),dR=h("div",{class:"mya-chips",role:"group","aria-label":"Days a week"}),mR=h("div",{class:"mya-chips",role:"group","aria-label":"Minutes a day"});
       function chips(){dR.innerHTML="";mR.innerHTML="";[1,2,3,4,5,6,7].forEach(function(n){dR.appendChild(h("button",{type:"button",class:"pillbtn"+(n===dd?" on":""),"aria-pressed":n===dd?"true":"false",onclick:function(){dd=n;chips()}},n+(n===1?" day":" days")))});
         OBT.forEach(function(o){mR.appendChild(h("button",{type:"button",class:"pillbtn"+(o[0]===mm?" on":""),"aria-pressed":o[0]===mm?"true":"false",onclick:function(){mm=o[0];chips()}},o[1]))})}
@@ -27703,7 +27703,7 @@ function myAcct(){var a=app(),u=SBU||{},on=misOn();cur={k:"account"};document.bo
       ed.appendChild(h("p",{class:"hint"},"How many days a week? 🇧🇷 Quantos dias por semana?"));ed.appendChild(dR);ed.appendChild(h("p",{class:"hint"},"How long each day? 🇧🇷 Quanto tempo por dia?"));ed.appendChild(mR);
       ed.appendChild(h("button",{type:"button",class:"btn",onclick:function(){var d=new Date(),wd=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-wd+7);
         var key=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");
-        if(dd===+S.ob.days&&mm===+S.ob.mins)delete S.ob.nextGoal;else S.ob.nextGoal={days:dd,mins:mm,from:key};save();draw()}},"Save · starts next week"));
+        if(dd===+S.ob.days&&mm===+S.ob.mins)delete S.ob.nextGoal;else S.ob.nextGoal={days:dd,mins:mm,from:key};save();draw();wgSub()}},"Save · starts next week"));
       ed.appendChild(h("small",{class:"hint"},"🇧🇷 A meta nova começa na próxima segunda-feira. Esta semana continua com a meta atual."));
       wg.appendChild(h("button",{type:"button",class:"btn ghost",onclick:function(){ed.hidden=!ed.hidden}},"✏️ Change my goal"));wg.appendChild(ed)})();
     L.appendChild(sec("🗓️ Weekly goal",[h("p",{class:"hint"},"Your study days and time. 🇧🇷 Seus dias e tempo de estudo."),wg]))}
@@ -33431,5 +33431,47 @@ body:is([data-page=intro],[data-page=welcome],[data-page=account]) #bar .brand b
 (function(){function ap(){try{var n=S&&S.ob&&S.ob.nextGoal;if(!n)return;var d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   if(k>=n.from){S.ob.days=n.days;S.ob.mins=n.mins;if(S.place)S.place.days=n.days;delete S.ob.nextGoal;save()}}catch(e){}}
   ap();setInterval(ap,10*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)ap()})})();
+</script>
+<script>/* === LIÇÃO CONTA PARA O HOMEWORK + META MAIOR (06/12) === 1) a finished lesson (or its core part) counts as studied, so "End lesson" gives homework; 2) minutes are 15/30/45/60 (old 5 → 15); 3) above the weekly goal 2 weeks in a row → pop-up suggesting a bigger goal (starts next Monday) */
+(function(){
+  function note(){try{if(!LS||LS.rv||LS._hwN)return;var b=LS.m.base||LS.m;LS._hwN=1;sessNote("act",{m:b.id,k:"quiz",pct:LS.tot?LS.ok/LS.tot:1})}catch(e){}}
+  var o1=lsSave;lsSave=function(){var r=o1.apply(this,arguments);try{if(LS&&LS.steps[LS.i]&&LS.steps[LS.i].k==="end")note()}catch(e){}return r};
+  var o2=lsBlkDone;lsBlkDone=function(a){var r=o2.apply(this,arguments);if(a==="core")note();return r};
+  function fix(){try{if(S.ob&&+S.ob.mins<15){S.ob.mins=15;save()}if(S.ob&&S.ob.nextGoal&&+S.ob.nextGoal.mins<15){S.ob.nextGoal.mins=15;save()}if(S.obTmp&&+S.obTmp.mins<15)S.obTmp.mins=15}catch(e){}}
+  fix();
+  function k2(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function k10(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function mon(off){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+7*(off||0));return d}
+  function week(off){var m=mon(off),min=0,days=0;for(var i=0;i<7;i++){var d=new Date(m);d.setDate(m.getDate()+i);var s=(S.tlog||{})[k2(d)]||0;min+=s/60;if(s>=300)days++}return {min:min,days:days,from:k10(m)}}
+  function check(){try{if(!S||!S.name||!S.ob||window.NINTH||window.ONLY_GAMES||!signed2())return;if(S.ob.nextGoal)return;
+    if(document.body.classList.contains("lsn-on")||document.querySelector(".tio-gup"))return;
+    var hs=(location.hash||"#home").replace("#","");if(hs&&hs!=="home"&&hs!=="today")return;
+    if(document.querySelector(".skpop,.d1tour,[role=dialog]:not(.tio-gup),.mispage")){setTimeout(check,4000);return}
+    var D=+S.ob.days||3,Mi=+S.ob.mins||15,a=week(-1),b=week(-2);
+    if(S.gupAsk&&b.from<S.gupAsk)return;
+    function beat(w){return w.days>=D&&w.min>D*Mi}
+    if(!beat(a)||!beat(b))return;
+    var nd=D,nm=Mi,steps=OBT.map(function(o){return o[0]}),nxM=steps.filter(function(x){return x>Mi})[0],avg=(a.min+b.min)/Math.max(1,a.days+b.days);
+    if((a.days+b.days)/2>=D+1&&D<7)nd=D+1;else if(nxM&&avg>=Mi)nm=nxM;else if(D<7)nd=D+1;else return;
+    S.gupAsk=k10(mon(0));save();show(nd,nm)}catch(e){}}
+  function signed2(){return typeof SBU!=="undefined"&&!!SBU}
+  function lab(d,m){return d+(d===1?" day":" days")+" · "+(m===60?"1 hour":m+" min")+" a day"}
+  function show(nd,nm){var bg=h("div",{class:"tio-gup",role:"dialog","aria-modal":"true","aria-labelledby":"tio-gup-t"});
+    function close(){bg.remove()}
+    var card=h("div",{class:"tio-gup-c"},h("div",{class:"tio-gup-ic","aria-hidden":"true"},"🚀"),
+      h("h2",{id:"tio-gup-t"},"Above your goal 2 weeks in a row!"),
+      h("p",null,"New goal: ",h("b",null,lab(nd,nm)),"?"),
+      h("p",{class:"tio-gup-pt",lang:"pt"},"🇧🇷 Quer aumentar sua meta? Vale a partir de segunda."),
+      h("button",{type:"button",class:"btn",onclick:function(){S.ob.nextGoal={days:nd,mins:nm,from:k10(mon(1))};save();close();try{obToast("✓ New goal from Monday: "+lab(nd,nm))}catch(e){}}},"Yes, raise my goal"),
+      h("button",{type:"button",class:"link tio-gup-no",onclick:close},"Not now"));
+    bg.appendChild(card);bg.addEventListener("click",function(e){if(e.target===bg)close()});document.addEventListener("keydown",function k(e){if(e.key==="Escape"){close();document.removeEventListener("keydown",k)}});
+    document.body.appendChild(bg);setTimeout(function(){var x=card.querySelector(".btn");if(x)x.focus()},50)}
+  var st=document.createElement("style");st.textContent=".tio-gup{position:fixed;inset:0;z-index:9000;background:rgba(5,8,25,.72);display:flex;align-items:center;justify-content:center;padding:16px}"+
+    ".tio-gup-c{background:#1b2150;border:2px solid #ffd166;border-bottom-width:6px;border-radius:20px;padding:24px;max-width:360px;width:100%;text-align:center;display:grid;gap:8px;color:var(--ink,#fff)}"+
+    ".tio-gup-ic{font-size:40px;line-height:1}.tio-gup-c h2{margin:0;font-size:22px;line-height:1.2}.tio-gup-c p{margin:0;font-size:16px}.tio-gup-pt{font-size:14px!important;color:var(--muted,#aab)}"+
+    ".tio-gup-c .btn{margin-top:8px;justify-self:center}.tio-gup-no{justify-self:center;min-height:44px}";document.head.appendChild(st);
+  window.tioGoalUpCheck=check;
+  setTimeout(check,3500);window.addEventListener("hashchange",function(){setTimeout(check,1500)});
+})();
 </script>
 </body></html>
