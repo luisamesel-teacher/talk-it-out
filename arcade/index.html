@@ -31395,7 +31395,7 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
   ".obcard .spktx{background:#fff;color:#1a2050;border-color:#9aa6dc}.obcard .spktx:empty::before{color:#6b7394}";
   var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
-  var TASK="Tell me about your favourite place to eat. Where is it? What do you usually order? Why do you like it?";
+  var TASK=["Tell me about your favourite place to eat. Where is it? What do you usually order? Why do you like it?","Tell me about your last weekend. Where did you go, who were you with, and what did you do?","Describe your home town. What is it like, and what can visitors do there?","Tell me about a hobby you enjoy. When did you start, and why do you like it?"][Math.floor(Math.random()*4)];
   function SR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
   /* 06/12: optional 4th argument = the task the student answered (Level Quest prompts); default = the test's task */
   function ask(text,mode,level,task){
@@ -31414,9 +31414,9 @@ function b16PathTap(m,items,x,det,c,open,cp){try{if(window.NINTH)return false;va
       nx=h("button",{type:"button",class:"btn obnext",onclick:finish},"See my result →");
     if(!R0){tx.setAttribute("contenteditable","true");tx.setAttribute("role","textbox");btn.hidden=true;time.hidden=true}
     function show(){time.textContent="0:"+(left<10?"0":"")+left}
-    var tries=0;function stop(){on=false;btn.classList.remove("on");btn.textContent="🎙️ Speak again";clearInterval(iv);try{rec&&rec.stop()}catch(e){}if(tries>=3){btn.hidden=true;fb.textContent=""}else if(txt)fb.textContent="Happy with it? If not, tap “Speak again” ("+(3-tries)+(3-tries>1?" tries":" try")+" left)."}
+    var tries=0;function stop(){on=false;btn.classList.remove("on");btn.textContent="🎙️ Speak again";clearInterval(iv);try{rec&&rec.stop()}catch(e){}if(tries>=3){btn.hidden=true;fb.textContent=""}else if(txt){if(3-tries===1){fb.textContent="Happy with it? If not, you can speak again ONE last time. 🇧🇷 Se quiser, pode gravar de novo só mais uma vez: a última é a que vale.";btn.textContent="🎙️ Speak again (last try)"}else fb.textContent="Happy with it? If not, tap “Speak again” ("+(3-tries)+" tries left)."}}
     function toggle(){if(on){stop();return}
-      txt="";tx.textContent="";left=20;show();tries++;
+      txt="";tx.textContent="";left=20;show();tries++;if(tries===3)setTimeout(function(){fb.textContent="🔴 Last try: this one counts. 🇧🇷 Última tentativa: esta é a que vale."},0);
       try{rec=new R0();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
         rec.onresult=function(e){var f="",i;for(i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+" ";txt=f.trim();tx.textContent=txt};
         rec.onerror=function(e){if(e&&e.error==="not-allowed"){fb.textContent="🎙️ The microphone is blocked. Allow it in the browser, or tap \"Skip\".";}stop()};
@@ -32582,7 +32582,11 @@ var LQ_TM={"I ___ 25 years old.":["Verb to be: I am 25","a1-1",0],"She ___ two b
 var LQ_SPK={A2:{lv:"A2",sec:20,q:"What did you do yesterday?",tip:"Speak for about 20 seconds. Simple English is fine! You can make things up.",pt:"🇧🇷 O que você fez ontem? Fale uns 20 segundos. Pode inventar: queremos ouvir você falar, não saber da sua vida."},
  B1:{lv:"B1",sec:20,q:"Tell me about a day out you'll never forget. Where did you go, and what happened?",tip:"Speak for about 20 seconds. You can make things up: we want to hear you speak."},
  B2:{lv:"B2",sec:25,q:"Some people say we spend too much time on our phones. Do you agree? Why, or why not?",tip:"Speak for about 25 seconds. Give a reason or an example. You can make things up."}};
-var LQ_T={mc:25,gap:30,lis:30};
+var LQ_T={mc:25,gap:30,lis:30}; /* 06/12 (Luisa): the speaking moments vary: each level has a small bank, one picked at random per quest */
+  (function(){var BK={A2:[["What did you do yesterday?","🇧🇷 O que você fez ontem?"],["What do you usually do at the weekend?","🇧🇷 O que você costuma fazer no fim de semana?"],["Tell me about your home. Where is it, and what do you like about it?","🇧🇷 Fale da sua casa. Onde fica e do que você gosta nela?"],["What do you usually eat in a normal day?","🇧🇷 O que você costuma comer num dia normal?"]],
+    B1:["Tell me about a day out you'll never forget. Where did you go, and what happened?","Tell me about a trip you'd like to take. Where would you go, and why?","Describe a person who has helped you. What did they do?","Tell me about a problem you solved recently. What happened?"],
+    B2:["Some people say we spend too much time on our phones. Do you agree? Why, or why not?","Is it better to live in a big city or a small town? Why?","Should everyone learn a second language at school? Why, or why not?","Is working from home a good idea? Give a reason or an example."]};
+    Object.keys(BK).forEach(function(L){var o=LQ_SPK[L];if(!o)return;var b=BK[L],p=b[Math.floor(Math.random()*b.length)];if(L==="A2"){o.q=p[0];o.pt=p[1]+" Fale uns 20 segundos. Pode inventar: queremos ouvir você falar, não saber da sua vida."}else o.q=p})})();
 function lqQ(id){var p=String(id).split("-");if(p[0]!=="lq")return null;var k=p[1],lv=p[2],i=(+p[3])-1;
   if(k==="mc"){var m=(LQ_MC[lv]||[])[i];return m||null}
   if(k==="gap"){var g=(LQ_GAP[lv]||[])[i];return g?[g[0],[g[1]]]:null}
@@ -32790,8 +32794,8 @@ window.tioLevelQuest=function(done){css();
       sk=h("button",{type:"button",class:"lq-link",onclick:function(){stopRec();G.spk.push({lv:sp.lv,q:sp.q,txt:"",skip:1});cb()}},"Skip this one"),
       mic=h("div",{class:"lq-mic"},mb,sec),box=h("div",{class:"lq-spk",style:"display:flex;flex-direction:column;gap:.55em"});
     function showSec(){sec.textContent="0:"+(left<10?"0":"")+left}
-    var tries=0;function stopRec(){on=false;mb.classList.remove("on");mb.textContent="🎙️ Speak again";clearInterval(civ);try{rec&&rec.stop()}catch(e){}if(tries>=3){mb.disabled=true;fb.textContent=""}else if(txt)fb.textContent="Happy with it? If not, tap “Speak again” ("+(3-tries)+(3-tries>1?" tries":" try")+" left)."}
-    function toggle(){if(on){stopRec();return}if(tries>=3)return;tries++;txt="";tx.textContent="";left=sp.sec;showSec();
+    var tries=0;function stopRec(){on=false;mb.classList.remove("on");mb.textContent="🎙️ Speak again";clearInterval(civ);try{rec&&rec.stop()}catch(e){}if(tries>=3){mb.disabled=true;fb.textContent=""}else if(txt){if(3-tries===1){fb.textContent="Happy with it? If not, you can speak again ONE last time. 🇧🇷 Se quiser, pode gravar de novo só mais uma vez: a última é a que vale.";mb.textContent="🎙️ Speak again (last try)"}else fb.textContent="Happy with it? If not, tap “Speak again” ("+(3-tries)+" tries left)."}}
+    function toggle(){if(on){stopRec();return}if(tries>=3)return;tries++;txt="";tx.textContent="";left=sp.sec;showSec();if(tries===3)setTimeout(function(){fb.textContent="🔴 Last try: this one counts. 🇧🇷 Última tentativa: esta é a que vale."},0);
       try{rec=new R0();rec.lang="en-US";rec.continuous=true;rec.interimResults=true;
         rec.onresult=function(e){var f="",i;for(i=0;i<e.results.length;i++)f+=e.results[i][0].transcript+" ";txt=f.trim();tx.textContent=txt};
         rec.onerror=function(e){if(e&&e.error==="not-allowed")fb.textContent="🎙️ The microphone is blocked. Allow it in the browser, or write instead.";stopRec()};
