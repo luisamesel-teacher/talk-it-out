@@ -16,10 +16,10 @@
  GRSET(id,R,{use:"You know who, which, that and where from A2. Now there are two new steps. Use whose for possession, and put extra information between commas. After a comma, use who, which or where, never that.",
   pt:"Você já conhece who, which, that e where do A2. Agora são dois passos novos: whose para posse (cujo) e a informação extra entre vírgulas (como a explicativa do português). Depois da vírgula, use who, which ou where, nunca that.",
   form:[["whose","the man whose car was stolen, a friend whose son plays in a band"],["extra information","My sister, who lives in Lisbon, is a nurse."],["things and places","My phone, which is new, is slow. Lisbon, where she lives, is beautiful."],["no commas","You need the information to know which one: the sister who lives in Lisbon."],["review: drop it","The film (that) I saw was great."]]});
- GRSET(id,"Linkers",{t:C,use:"Use these words when the second idea is different or surprising. Although and whereas go with a subject and a verb. Despite and in spite of go with a noun or -ing. However starts a new sentence.",
-  pt:"Use estas palavras quando a segunda ideia é diferente ou surpreende. Although (embora) e whereas (enquanto, já) pedem sujeito e verbo. Despite e in spite of (apesar de) pedem substantivo ou -ing. However (no entanto) começa uma frase nova.",
-  form:[["although + sentence","Although it was late, we continued."],["despite + noun or -ing","Despite the rain, we went out. In spite of being tired, she helped us."],["However, + new sentence","It was late. However, we continued."],["whereas + sentence","My street is quiet, whereas yours is busy."]],
-  ex:["Although it was raining, we went for a walk.","In spite of the traffic, we arrived on time.","The plan was good. However, it was too expensive.","I love the city, whereas my brother prefers the country."],
+ GRSET(id,"Linkers",{t:C,use:"Use these words when the second idea is different or surprising. Although and even though go with a subject and a verb, and even though is stronger. Despite and in spite of go with a noun or -ing. However starts a new sentence.",
+  pt:"Use estas palavras quando a segunda ideia é diferente ou surpreende. Although (embora) e even though (mesmo, embora) pedem sujeito e verbo, e even though é mais forte. Despite e in spite of (apesar de) pedem substantivo ou -ing. However (no entanto) começa uma frase nova.",
+  form:[["although + sentence","Although it was late, we continued."],["even though + sentence","I went to work even though I was ill."],["despite + noun or -ing","Despite the rain, we went out. In spite of being tired, she helped us."],["However, + new sentence","It was late. However, we continued."]],
+  ex:["Although it was raining, we went for a walk.","In spite of the traffic, we arrived on time.","The plan was good. However, it was too expensive.","She still runs every morning, even though she is eighty."],
   bad:["Despite of the rain, we went out.","Despite the rain, we went out."]});
  GRSET(id,"Purpose and contrast: to, so that, despite",{t:P,use:"Say why you do something. Use to + verb, or so that + subject + can or could. In order to is more formal, and so as not to is the negative.",
   pt:"Para dizer por que você faz algo, use to + verbo (nunca for to) ou so that + sujeito + can ou could (para que). In order to é mais formal, e so as not to é a forma negativa (para não).",
@@ -31,9 +31,9 @@
   USES[id][d]=[["After **Could you tell me** or **Do you know**, put the **subject before the verb**.",["Do you know where **the station is**?","Could you tell me what time **it opens**?"]],["No question word? Use **if** or **whether**.",["Do you know **if** it's open?","I'm not sure **whether** there's a bus."]]];
   GX[id][d]={tips:["Find the subject first, and then add the verb: where + the station + is.","Do, does and did disappear: What does it cost? → Do you know what it costs?","If and whether mean the same here."],tl:[["Você sabe onde fica o banheiro?","Do you know where the toilet is?"],["Queria saber se tem desconto.","I'd like to know if there's a discount."]],note:"In Portuguese, both orders are fine: “onde fica a estação” and “onde a estação fica”. In an English indirect question, only one is right: where the station is."};
   HLT[id][d]=["onde fica o banheiro|where the toilet is","se|if"];
-  USES[id][c]=[["**Although** and **whereas** go with a **subject and a verb**.",["**Although it was** late, we went out.","I'm tall, **whereas my sister is** short."]],["**Despite** and **in spite of** go with a **noun** or **-ing**.",["**Despite the rain**, we went out.","**In spite of feeling** tired, I went out."]],["**However** starts a **new sentence**, with a comma.",["It was late. **However**, we went out."]]];
-  GX[id][c]={tips:["Look at the next words. A subject and a verb? Use although. Only a noun or -ing? Use despite.","Use although or but, never both in the same sentence.","Despite has no of, but in spite of has."],tl:[["Embora estivesse tarde, continuamos.","Although it was late, we continued."],["Apesar da chuva, fomos ao parque.","Despite the rain, we went to the park."],["Eu sou alto, já a minha irmã é baixa.","I'm tall, whereas my sister is short."]],note:"“Embora” needs a special verb form in Portuguese: embora estivesse. After although, the verb is normal: although it was late. “Apesar de” has de, but despite has no of."};
-  HOOK[id][c]="ALTHOUGH + sentence. DESPITE + noun, with no OF.";KW[id][c]="although,however,despite,in spite of,whereas";HLT[id][c]=["Embora estivesse|Although it was","Apesar da chuva|Despite the rain","já|whereas"];
+  USES[id][c]=[["**Although** and **even though** go with a **subject and a verb**. Even though is stronger.",["**Although it was** late, we went out.","I went to work **even though I was** ill."]],["**Despite** and **in spite of** go with a **noun** or **-ing**.",["**Despite the rain**, we went out.","**In spite of feeling** tired, I went out."]],["**However** starts a **new sentence**, with a comma.",["It was late. **However**, we went out."]]];
+  GX[id][c]={tips:["Look at the next words. A subject and a verb? Use although. Only a noun or -ing? Use despite.","Use although or but, never both in the same sentence.","Despite has no of, but in spite of has."],tl:[["Embora estivesse tarde, continuamos.","Although it was late, we continued."],["Apesar da chuva, fomos ao parque.","Despite the rain, we went to the park."],["Fui trabalhar mesmo estando doente.","I went to work even though I was ill."]],note:"“Embora” needs a special verb form in Portuguese: embora estivesse. After although, the verb is normal: although it was late. “Apesar de” has de, but despite has no of."};
+  HOOK[id][c]="ALTHOUGH + sentence. DESPITE + noun, with no OF.";KW[id][c]="although,even though,however,despite,in spite of";HLT[id][c]=["Embora estivesse|Although it was","Apesar da chuva|Despite the rain","mesmo estando|even though I was"];
   USES[id][p]=[["Use **to + verb** to say why.",["I went out **to buy** bread.","She called **to say** thank you."]],["Use **so that + subject + can** or **could**.",["Write it down **so that you can** remember.","She spoke slowly **so that we could** understand."]],["**In order to** is more formal. **So as not to** is the negative.",["We met **in order to** discuss the plan.","I whispered **so as not to** wake him."]]];
   GX[id][p]={tips:["Para + verb is to + verb. Never for to.","Use for with a noun: I went out for bread.","So that always needs a subject: so that I can, so that we could."],tl:[["Fui à padaria para comprar pão.","I went to the bakery to buy bread."],["Anote para que você possa lembrar.","Write it down so that you can remember."],["Saímos cedo para não perder o trem.","We left early so as not to miss the train."]],note:"Portuguese uses para before a verb and before a noun. English uses to before a verb (to buy bread) and for before a noun (for bread)."};
   HOOK[id][p]="TO + verb. SO THAT + subject + can or could.";KW[id][p]="to,in order to,so that,so as not to,can,could";HLT[id][p]=["para comprar|to buy","para que você possa|so that you can","para não perder|so as not to miss"];
@@ -66,7 +66,7 @@
  I.brk=[0,4,8];
  I.convQs=[
   ["What is the conversation about?",["The good and bad sides of working from home.","A new rule about working from home at Leo's job.","A plan to find a new job with more free time."],"gist","You like it, and Leo isn't sure. You both give reasons. ⟦Você gosta, o Leo não tem certeza, e os dois dão motivos.⟧"],
-  ["What do you think about your days at home?",["They're good, but you want company.","They're great, and you want more.","They're fine, but a bit too quiet."],"inference","You enjoy the quiet mornings, but you miss your colleagues. ⟦Você gosta do silêncio, mas sente falta dos colegas.⟧"],
+  ["What do you think about your days at home?",["They're good, but you want company.","They're great, and you want more.","They're fine, but the work is boring."],"inference","You enjoy the quiet mornings, but you miss your colleagues. ⟦Você gosta do silêncio, mas sente falta dos colegas.⟧"],
   ["Leo's company has a rule against working from home.",["The text doesn't say","True","False"],"tfng","Leo only talks about his boss. Nobody mentions a company rule. ⟦O Leo só fala do chefe. Ninguém fala de uma regra da empresa.⟧"],
   ["What does Leo like most about your routine?",["He could stay in bed longer.","He could eat better at lunch.","He could send fewer emails."],"inference","You save an hour a day, and he only thinks about sleep. ⟦Você economiza uma hora por dia, e ele só pensa em dormir.⟧"]];
  I.ans=[-1,3,7,10];
@@ -211,7 +211,7 @@
   prac:[
    ["Could you tell me where the changing room ___?",["is","is it","does it"],"grammar","The subject is the changing room, and the verb comes after it. ⟦O sujeito é the changing room, e o verbo vem depois.⟧"],
    ["Do you know what time the gym ___?",["closes","does close","close"],"grammar","There is no does, so the -s goes on the verb. ⟦Não há does, então o -s vai no verbo.⟧"],
-   ["I'd like to know ___ I need a swimming cap.",["if","that","do"],"grammar","The answer is yes or no, so use if. ⟦A resposta é sim ou não, então use if.⟧"],
+   ["I'd like to know ___ I need a swimming cap.",["if","what","do"],"grammar","The answer is yes or no, so use if. ⟦A resposta é sim ou não, então use if.⟧"],
    ["Can you tell me when ___?",["the course started","did the course start","started the course"],"grammar","With no did, the verb shows the past: started. ⟦Sem did, o verbo mostra o passado: started.⟧"],
    ["Which question is right?",["Do you know who the teacher is?","Do you know who is it the teacher?","Do you know who does the teacher is?"],"grammar","Put the subject before the verb: the teacher is. ⟦O sujeito vem antes do verbo: the teacher is.⟧"],
    ["Excuse me. Where ___?",["is the pool","the pool is","does the pool is"],"grammar","This is a direct question, so is comes before the subject. ⟦Esta pergunta é direta, então is vem antes do sujeito.⟧"],
@@ -229,20 +229,20 @@
   pt:"Você sabe onde fica? = Do you know where it is?",
   bad:["Could you tell me where is the entrance?","Could you tell me where the entrance "+y("is")+"?"],
   tip:'In Portuguese, “onde é a entrada” works in both questions. In English, the order changes: Where '+y("is the entrance")+'? Do you know where '+y("the entrance is")+'?',
-  qs:[["Could you tell me what ___?",["this word means","does this word mean","means this word"]],["Do you know ___ the shop sells towels?",["if","that","does"]],["How does Amy recognise you in the story?",["By something you're wearing.","By the sound of your voice.","By the book you're carrying."]]]});
+  qs:[["Could you tell me what ___?",["this word means","does this word mean","means this word"]],["Do you know ___ the shop sells towels?",["if","what","does"]],["How does Amy recognise you in the story?",["By something you're wearing.","By the sound of your voice.","By the book you're carrying."]]]});
 
  /* ---------- Lesson 4 · should we move?: contrast ---------- */
  Object.assign(G[C],{
-  story:'You and Theo '+r("are comparing")+' two areas. Riverside '+r("is")+' quiet, '+y("whereas")+' Oak Hill never '+r("sleeps")+'. '+y("Although")+' the kitchen '+r("is")+' tiny, the living room '+r("is")+' huge. You '+r("love")+' the flat, '+y("despite")+' the stairs.',
+  story:'You and Theo '+r("are comparing")+' two areas. You '+r("like")+' Oak Hill, '+y("even though")+' it never '+r("sleeps")+'. In Riverside, '+y("although")+' the kitchen '+r("is")+' tiny, the living room '+r("is")+' huge. You '+r("love")+' the flat, '+y("despite")+' the stairs.',
   leg:leg("Pink = the verbs in the story","Yellow = the words of contrast"),
-  vis:vis("although and whereas with a sentence, despite with a noun or -ing",[["+ sentence","although, whereas","although it is tiny"],["+ noun, -ing","despite, in spite of","despite the stairs"],["+ new sentence","However,","However, it is far."]]),
-  rule:"Although and whereas take a subject and a verb. Despite and in spite of take a noun or ‑ing.",
-  uses:[{n:"although, however",v:{two:[["although","**Although** it’s far, I like it.",1],["however","It’s far. **However**, I like it.",0]]},u:"Although joins two ideas. However starts a new sentence, with a comma.",e:"**Although** the kitchen [is] tiny, I love the flat."},
+  vis:vis("although and even though with a sentence, despite with a noun or -ing",[["🍳","although","it is tiny"],["🚌","even though","it is far"],["🪜","despite","the stairs"]]),
+  rule:"Although and even though take a subject and a verb. Despite and in spite of take a noun or ‑ing.",
+  uses:[{n:"although, even though",v:{two:[["surprising","**although** it’s far",0],["very surprising","**even though** it’s far",1]]},u:"Use a subject and a verb next. Even though is stronger.",e:"I like the flat, **even though** it [is] far."},
    {n:"despite, in spite of",v:{two:[["noun","**despite** the stairs",1],["-ing","**despite** having no lift",1]]},u:"Use a noun or -ing next, not a subject and a verb.",e:"**Despite** [having] no lift, it’s a great flat."},
-   {n:"whereas",v:{two:[["Riverside","🐦 quiet",0],["Oak Hill","🎉 never sleeps",0]]},u:"Compare two people, places or things that are different.",e:"My street [is] quiet, **whereas** yours [is] busy."}],
+   {n:"however",v:{two:[["one sentence","**Although** it’s far, I like it.",0],["two sentences","It’s far. **However**, I like it.",1]]},u:"However starts a new sentence, with a comma. It’s more formal.",e:"The flat [is] great. **However**, it [is] far."}],
   form:[y("Although")+" it was late, we continued.","although + subject + verb",y("Despite")+" the rain, we went out.","despite + noun or -ing"],
   ex:["The plan was good. "+y("However")+", it was too expensive.",y("In spite of")+" the traffic, we arrived on time."],
-  pt:"Embora = although · Apesar de = despite, in spite of · Enquanto, já = whereas",
+  pt:"Embora chova = although it rains · Mesmo estando doente = even though I was ill · Apesar da chuva = despite the rain",
   bad:["Despite of the stairs, I loved the flat.",y("Despite")+" the stairs, I loved the flat."],
   tip:'“Apesar de” has de. In English, '+y("in spite of")+' has of, but '+y("despite")+' doesn\'t: '+y("in spite of")+' the rain, '+y("despite")+' the rain.',
   qs:[["___ it was cold, the beach was full.",["Although","Despite","However,"]],["She finished the race ___ the pain in her foot.",["despite","although","despite of"]],["In the story, what is the problem with the new flat?",["There are too many stairs.","The living room is too small.","The area is too noisy at night."]]]});
@@ -253,7 +253,7 @@
   warm:[
    ["___ she was tired, she helped me with the boxes.",["Although","Despite","However,"],"recall","A subject and a verb come next, so use although. ⟦Depois vem sujeito e verbo, então use although.⟧"],
    ["They went swimming ___ the cold water.",["in spite of","although","in spite"],"recall","The cold water is a noun, so use in spite of. ⟦The cold water é um substantivo, então use in spite of.⟧"],
-   ["I'm always early, ___ my brother is always late.",["whereas","despite","in spite of"],"recall","Whereas compares two different people. ⟦Whereas compara duas pessoas diferentes.⟧"],
+   ["I laughed at his joke, ___ I didn't understand it.",["even though","despite","in spite of"],"recall","A subject and a verb come next, so use even though. ⟦Depois vem sujeito e verbo, então use even though.⟧"],
    ["Despite ___ no experience, Rita got the job.",["having","she had","to have"],"recall","After despite, the verb takes -ing. ⟦Depois de despite, o verbo leva -ing.⟧"]],
   conv:[
    ["them","Guess what? I tried working from home for a month, like you suggested.","Adivinha? Testei trabalhar de casa por um mês, como você sugeriu."],
@@ -288,7 +288,7 @@
    ["\\bso (that )?(i|you|he|she|it|we|they|my|our|the|nobody|everyone|everybody)\\b","Use so that and a subject: so that I can sleep better.","Use so that e um sujeito: so that I can sleep better."],
    ["\\b(in order (not )?to|so as (not )?to)\\b","Use in order to or so as not to: I'd like to leave at four in order to catch my train.","Use in order to ou so as not to: I'd like to leave at four in order to catch my train."]],
   checks:[
-   ["\\bfor to\\s+\\w+|\\bfor (study|learn|buy|get|see|meet|practise|work|relax|travel|speak|understand|help|find|save|sleep|have|be)\\b(?!\\s+(permits?|experience|visas?|reasons|purposes))","To say why, use to + verb: I went out to buy bread.","Para dizer por quê, use to + verbo: I went out to buy bread."],
+   ["\\bfor to\\s+\\w+|\\bfor (study|learn|buy|get|see|meet|practise|relax|speak|understand|find|save|have|be)\\b(?!\\s+(permits?|experience|visas?|reasons|purposes))","To say why, use to + verb: I went out to buy bread.","Para dizer por quê, use to + verbo: I went out to buy bread."],
    ["\\bso that to\\b|\\bso that (not )?(can|could)\\b","So that needs a subject: so that I can.","So that precisa de sujeito: so that I can."],
    ["\\bin order (?!to\\b|not to\\b|that\\b)\\w+","Say in order to and the verb: in order to save time.","Diga in order to e o verbo: in order to save time."],
    ["\\bfor (that )?(i|you|he|she|it|we|they) (can|could)\\b","Para que eu possa is so that I can.","Para que eu possa = so that I can."]],
@@ -318,6 +318,10 @@
   bad:["I went out for buy bread.","I went out "+y("to")+" buy bread."],
   tip:'Portuguese uses para before verbs and nouns. English uses '+y("to")+' before a verb and '+y("for")+' before a noun: I went out '+y("to")+' buy bread. I went out '+y("for")+' bread.',
   qs:[["I need my glasses ___ the menu.",["to read","for read","for to read"]],["Dad whispered so that we ___ hear him.",["couldn't","not could","don't could"]],["Why does Leo go to the office on Fridays in the story?",["To eat with his colleagues.","To get away from the noise.","To buy bread at the bakery."]]]});
+
+ /* “I'd like to know that…” is possible English, so that can't be a wrong option */
+ var KN=function(L){for(var i=0;i<(L||[]).length;i++){var x=L[i];if(typeof x==="string")L[i]=x.replace(/^(I'd like to know ___ [^|]*\|(?:if|whether)\|)that\|/,"$1what|");else if(/^I'd like to know ___/.test(x[0]))x[1]=x[1].map(function(o){return o==="that"?"what":o})}};
+ [LSN1,LSN2,LSN3].concat(Object.keys(LSNX).map(function(n){return LSNX[n]})).forEach(function(S){if(S[id])KN(S[id].q)});Object.keys(BK[id]).forEach(function(k){KN(BK[id][k])});KN(m.quiz);KN(XQ[id]);
 
  /* ---------- lesson games ---------- */
  LESSON_GAME[id]=["penalty","hoops","darts","race","cross"];

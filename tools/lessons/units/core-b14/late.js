@@ -85,7 +85,7 @@
  /* ---------- Lesson 1: only the passive ---------- */
  I.grN=1;
  I.conv=[
-  ["them","You look excited. What are you reading?","Que cara boa! O que você está lendo?"],
+  ["them","You look excited. What are you reading?","Que animação! O que você está lendo?"],
   ["me","A great news story. A Roman coin **was found** in a field near Bristol last weekend.","Uma notícia ótima. Uma moeda romana foi encontrada num campo perto de Bristol no fim de semana passado."],
   ["them","Really? Who found it?","Sério? Quem encontrou?"],
   ["me","A sixteen-year-old boy called Jake. It was only his second day with a metal detector!","Um garoto de dezesseis anos chamado Jake. Era só o segundo dia dele com um detector de metais!"],
@@ -111,7 +111,7 @@
   ["What kind of story is this?",["Good news about a lucky find.","Advice for people who collect coins.","A report about a problem at a museum."],"gist","It tells how a teenager found a Roman coin."],
   ["Visitors can see the coin in the museum this week.",["False","True","The text doesn't say"],"tfng","The coin is being cleaned now, and the exhibition is in January."],
   ["Why does Jake talk about the bottle tops?",["His first finds weren't worth anything.","He wants people to keep the fields clean.","The museum asked him to collect them."],"inference","He laughs because he went from ten bottle tops to a Roman coin."],
-  ["What does the teacher think of Jake?",["He's always wanted to learn more.","He's the best student in her class.","He needs to listen more at school."],"inference","A student who asks a lot of questions is curious."]];
+  ["What does the teacher think of Jake?",["He always wants to learn more.","He's the best student in her class.","He needs to listen more at school."],"inference","A student who asks a lot of questions is curious."]];
  m.build=["The article was written by a student.","The video has been shared online.","When was this castle built?","The garden is watered twice a week."];
  [["When was this castle built?","qvssv|Ask the guide about the history.|Quando este castelo foi construído?","❓📅 ⏪ 👇🏰🔨"],["The garden is watered twice a week.","ssvvddd|Explain why the flowers are beautiful.|O jardim é regado duas vezes por semana.","🌷🏡 💧 2️⃣/📅"]].forEach(function(x){BD[x[0]]=x[1];if(typeof BDE!=="undefined")BDE[x[0]]=x[2]});
 
@@ -233,7 +233,7 @@
  var OUT=["He told me he will be late.","I had cut my hair at the hairdresser's.","Two bikes stole from the garage."],ok=function(x){return OUT.indexOf(x.split("|")[0])<0};
  [1,2,3,4].forEach(function(n){var L=LSNX[n]&&LSNX[n][ID];if(L)L.z=L.z.filter(ok)});ZAPX[ID]=ZAPX[ID].filter(ok);
  /* a second option was also possible */
- var FIX={"They said they ___ give me a voucher.":"would|would to|were","She said I ___ get a seat on the next flight.":"would|would to|was","\"We'll come later.\" → They said they ___ come later.":"would|would to|were","\"I'll call you.\" → She said she ___ call me.":"would|would to|was","\"I will help.\" → He said he ___ help.":"would|would to|was","They told us they ___ waiting.":"were|was|be","The book was written ___ a famous author.":"by|of|from","English ___ spoken in many countries.":"is|are|has"},fx=function(x){var q=String(x).split("|")[0];return FIX[q]?q+"|"+FIX[q]:x};
+ var FIX={"They said they ___ give me a voucher.":"would|would to|were","She said I ___ get a seat on the next flight.":"would|would to|was","\"We'll come later.\" → They said they ___ come later.":"would|would to|were","\"I'll call you.\" → She said she ___ call me.":"would|would to|was","\"I will help.\" → He said he ___ help.":"would|would to|was","They told us they ___ waiting.":"were|was|be","The book was written ___ a famous author.":"by|of|from","English ___ spoken in many countries.":"is|are|has","Where ___ Coldplay formed? — In London.":"was|did|has"},fx=function(x){var q=String(x).split("|")[0];return FIX[q]?q+"|"+FIX[q]:x};
  [1,2,3,4].forEach(function(n){var L=LSNX[n]&&LSNX[n][ID];if(L)L.q=L.q.map(fx)});Object.keys(BK[ID]).forEach(function(k){BK[ID][k]=BK[ID][k].map(fx)});
  m.quiz.forEach(function(q){if(q[0]==="The windows must ___ every week.")q[1]=["be cleaned","cleaned","be cleaning"]});
  /* the level test says in which lesson the point is */

@@ -58,14 +58,14 @@
   vis:vis("Sure: it will be expensive. Possible: it might take a long time.",[["sure","will","It <b class=\"gsy\">will be</b> expensive."],["possible","might · may · could","It <b class=\"gsy\">might take</b> a long time."]]),
   rule:"Use will when you're sure. Use might, may or could when it's only possible. The next verb has no to.",
   ex:['They<b class="gsy">’ll probably do</b> experiments.','They <b class="gsy">may grow</b> vegetables on board.'],
-  qs:[["It ___ a very long time to get there.",["might take","might takes","might to take"]],["Nothing is certain, but the hotel ___ a swimming pool.",["may have","will has","may to have"]],["How sure are you that people will live on Mars?",["You're sure, but not about when.","You think it's impossible.","You're sure it will happen soon."]]]});
+  qs:[["It ___ a very long time to get there.",["might take","might takes","might to take"]],["Nothing is certain, but the hotel ___ a swimming pool.",["may have","will has","may to have"]],["Do you think people will live on Mars?",["Yes, but maybe not soon.","No, it isn't possible.","Yes, in a year or two."]]]});
  GRSET(id,P,{use:"Use will when you are sure about the future. Use might, may or could when it's only possible. After all of them, use the verb without to. Add probably or definitely to say how sure you are.",
   form:[["sure","It won't be cheap."],["almost sure","We'll probably go to the beach."],["possible","It might rain. They may come. It could be late."],["possibly not","He might not come. She may not know."],["no to and no -s","It might take a long time."]]});
  GX[id][0].tips[2]="Probably goes after will and before won't: We'll probably go. We probably won't go.";
 
  /* ---------- Lesson 2 · the night sky: guesses about now ---------- */
  Object.assign(I.l2,{
-  sit:{t:"A light in the night sky",en:"You and your friend Zoe are in the garden at night. A bright light is moving across the sky.",pt:"Você e sua amiga Zoe estão no quintal à noite. Uma luz forte está se movendo no céu."},
+  sit:{t:"A light in the night sky",en:"You and your friend Zoe are in the garden at night. A bright light is moving across the sky.",pt:"Você e sua amiga Zoe estão no quintal à noite. Uma luz forte está se movendo no céu.",pic:"🌌💡👽"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
   warm:[
    ["I haven't decided about Sunday. I ___ visit my aunt.",["might","will definitely","am"],"recall","You haven't decided, so it's only possible: I might visit."],
@@ -110,7 +110,7 @@
   prac:[
    ["Listen to that music! The neighbours ___ a party.",["must be having","must having","must to have"],"grammar","It's happening now, so use must be and -ing."],
    ["Your soup ___ cold already! I made it two minutes ago.",["can't be","must be","can't to be"],"grammar","Two minutes is very short, so you're almost sure it isn't cold."],
-   ["I don't know whose coat this is. It ___ Carla's.",["might be","must be","can't be"],"grammar","You don't know, so it's only possible: it might be Carla's."],
+   ["I'm not sure whose coat this is. It ___ Carla's. She has one like it.",["might be","must be","can't be"],"grammar","You aren't sure, so it's only possible: it might be Carla's."],
    ["You've just worked for twelve hours. You ___ exhausted!",["must be","must","can't be"],"grammar","You have a good reason to be almost sure, so use must be."],
    ["The shop's number is busy. They ___ to another customer.",["could be talking","could talking","could to talk"],"grammar","It's possible, and it's happening now: they could be talking."],
    ["The sign at the zoo says visitors ___ feed the monkeys.",["mustn't","mustn't be","can't be"],"grammar","A sign gives a rule, so use mustn't and the verb. Can't be is for guesses."],
@@ -150,16 +150,16 @@
  /* UK × US: the spelling note was tied to the old title */
  if(typeof USUK!=="undefined"&&USUK[id])USUK[id].forEach(function(n){if(/comparing planets/.test(n.pt.source))n.pt=/^be likely to/i});
  Object.assign(I.l3,{
-  sit:{t:"A science club presentation",en:"You and Theo are preparing a talk for the science club. The question is: where will the first space base be, on the Moon or on Mars?",pt:"Você e o Theo estão preparando uma apresentação para o clube de ciências. A pergunta é: onde vai ser a primeira base espacial, na Lua ou em Marte?"},
+  sit:{t:"A science club presentation",en:"You and Theo are preparing a talk for the science club. The question is: where will the first space base be, on the Moon or on Mars?",pt:"Você e o Theo estão preparando uma apresentação para o clube de ciências. A pergunta é: onde vai ser a primeira base espacial, na Lua ou em Marte?",pic:"🌙🔴📊"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
   warm:[
    ["That ___ be Paulo's sister. He only has brothers.",["can't","must","might"],"recall","He has no sisters, so you're almost sure it isn't true."],
    ["Your hands are like ice! You ___ cold.",["must be","must","can't be"],"recall","You have a good reason, so you're almost sure: you must be cold."],
    ["Dad isn't answering his phone. He might ___.",["be driving","driving","to drive"],"recall","For something happening now, use might be and -ing."],
-   ["I'm not sure where the keys are. They ___ in my bag.",["could be","must be","can't be"],"recall","You aren't sure, so it's only possible: they could be there."]],
+   ["The keys ___ in my bag, but I'm not sure at all.",["could be","must be","can't be"],"recall","You aren't sure, so it's only possible: they could be there."]],
   conv:[
    ["them","So, for our talk: where **is** the first space base **likely to be**?","Então, para a nossa apresentação: onde é mais provável que fique a primeira base espacial?"],
-   ["me","On the Moon, I think. It's much closer, so it**'s likely to be** cheaper.","Na Lua, eu acho. Ela é muito mais perto, então deve ser mais barato."],
+   ["me","On the Moon, I think. It's much closer, so it**'s likely to be** cheaper.","Na Lua, eu acho. Ela fica muito mais perto, então deve ser mais barato."],
    ["them","But Mars is about twice as big as the Moon. There's a lot more space!","Mas Marte tem mais ou menos o dobro do tamanho da Lua. Tem muito mais espaço!"],
    ["me","And it's seven months away! People **are unlikely to choose** that first.","E fica a sete meses de viagem! É pouco provável que as pessoas escolham isso primeiro."],
    ["them","Good point. What about Venus?","Bem lembrado. E Vênus?"],
@@ -247,10 +247,13 @@
   qs:[["I'm tired. I'd rather ___ a taxi.",["take","to take","taking"]],["We'd rather have a small garden ___ no garden.",["than","that","to"]],["Which job do you choose at the end?",["Putting away the chairs.","Washing all the cups.","Cooking for the club."]]]};
 
  /* ---------- checks of the guide, lesson game, texts about the module ---------- */
- GR[id].qc=[["We ___ find water, but we're not sure.",["might","will","are going"]],["It might ___ very cold tonight.",["be","to be","being"]],["He's been running for an hour. He ___ be exhausted.",["must","can't","mustn't"]],["That ___ be Maria. She's on holiday in Spain.",["can't","mustn't","must"]],["Prices are likely ___ go up.",["to","—","for"]],["The boss is ill, so she's ___ to come today.",["unlikely","likely","impossible"]],["I'd rather ___ my own lunch to work.",["bring","to bring","bringing"]],["They'd rather rent a flat ___ buy one.",["than","that","to"]]];
+ GR[id].qc=[["We ___ find water, but we're not sure.",["might","will","are going"],"You aren't sure, so it's only possible: we might find."],["It might ___ very cold tonight.",["be","to be","being"],"After might, use the verb with no to."],["He's been running for an hour. He ___ be exhausted.",["must","can't","mustn't"],"You have a good reason, so you're almost sure: he must be."],["That ___ be Maria. She's on holiday in Spain.",["can't","mustn't","must"],"She's in Spain, so you're almost sure it isn't her. Mustn't is for rules."],["Prices are likely ___ go up.",["to","—","for"],"After likely, use to and the verb: likely to go up."],["The boss is ill, so she's ___ to come today.",["unlikely","likely","impossible"],"She probably won't come, so she's unlikely to come."],["I'd rather ___ my own lunch to work.",["bring","to bring","bringing"],"After I'd rather, use the verb with no to."],["They'd rather rent a flat ___ buy one.",["than","that","to"],"Compare two choices with than."]];
  LESSON_GAME[id][3]="race";
  CAN[id]="make predictions with will, might, may and could, and talk about space travel";
  if(typeof STAGS!=="undefined"&&STAGS[id])STAGS[id]="espaço planetas universo astronauta previsões futuro will might may could talvez provável likely unlikely dedução palpite must be can't be preferir prefiro preferia would rather i'd rather than";
+ /* "I'm not sure. He must be in the library" is possible */
+ [1,2,3,4].forEach(function(n){var S=LSNX[n]&&LSNX[n][id];if(S&&S.q)S.q=S.q.map(tom)});Object.keys(BK[id]||{}).forEach(function(k){BK[id][k]=BK[id][k].map(tom)});
+ function tom(x){return typeof x==="string"&&x.indexOf("I'm not sure where Tom is. He ___ be in the library.|might|")===0?"I'm not sure where Tom is. He ___ be in the library.|might|can|must to":x}
  /* bug zapper: sentences whose "wrong" version some people do say (must not as a guess, can be) leave the games */
  var OUT=/^(That mustn't be Mars\. It's blue|It mustn't be a star\. Stars don't move|It can be a plane, I'm not sure)\./;
  [1,2,3,4].forEach(function(n){var S=LSNX[n]&&LSNX[n][id];if(S&&S.z)S.z=S.z.filter(function(x){return !OUT.test(x)})});

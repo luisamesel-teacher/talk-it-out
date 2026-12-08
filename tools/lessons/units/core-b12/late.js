@@ -5,7 +5,7 @@
   leg=function(a,b){return '<div class="gsleg"><span><i class="gsdot"></i>'+a+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+b+'</span></div>'},
   vis=function(al,L){return '<div class="gsvis" role="img" aria-label="'+al+'">'+L.map(function(x){return '<span style="color:var(--muted)">'+x[0]+'</span><b class="gsy">'+x[1]+'</b><span>'+x[2]+'</span>'}).join("")+'</div>'};
  m.g="Conditionals · time clauses · I wish";
- m.sit.t="Tips from a neighbour";m.sit.who="Neighbour";
+ m.sit.t="Tips from a neighbour";m.sit.pic="🚌🏷️☂️";m.sit.who="Neighbour";
  m.sit.en="You've just moved to a new city. On the stairs, you meet your neighbour Nora. She explains how things work here.";
  m.sit.pt="Você acabou de se mudar para uma cidade nova. Na escada, você encontra a sua vizinha Nora. Ela explica como as coisas funcionam por aqui.";
  CAN[ID]="explain how things work in a place";if(typeof PTX_CAN!=="undefined")PTX_CAN[ID]="Eu consigo explicar como as coisas funcionam num lugar.";
@@ -70,7 +70,7 @@
   ex:["What "+Y("happens if")+" I "+Y("press")+" this button?","My phone "+Y("gets")+" hot "+Y("when")+" I "+Y("play")+" games."],
   pt:"Se você aquece gelo, ele derrete = If you heat ice, it melts · Quando chove = When it rains",
   bad:["When rains, the traffic stops.","When "+Y("it rains")+", the traffic stops."],
-  tip:"In Portuguese, chove has no subject. In English, every verb needs one: When "+Y("it rains")+", the traffic stops.",
+  tip:"In Portuguese, chove has no subject. English needs it here: When "+Y("it rains")+", the traffic stops.",
   qs:[["If you ___ at the market early, the food is expensive.",["arrive","will arrive","arrives"]],["When my neighbour ___ his umbrella, I take mine too.",["takes","take","will take"]],["Why did the buses go past?",["You only smiled.","It was after four.","They were full."]]]};
  Object.assign(G[C1],{
   story:'You '+R("have")+' a job offer in Dublin, but you '+R("haven't decided")+' yet. “'+Y("If")+' I '+Y("accept")+' it, I'+Y("'ll have to")+' move next month. '+Y("If")+' I '+Y("go")+', my brother '+Y("will live")+' in my flat.”',
@@ -121,12 +121,12 @@
   uses:[
    {n:"A different present",v:{t:{now:150,im:[[150,"more time"]],tx:[[62,40,"real: no time","cu-tr"]]}},u:"The verb is in the past, but you mean now.",e:"I [wish] I [had] more time."},
    {n:"Can → could",v:{two:[["real","I can’t stay.",0],["wish","I wish I **could** stay.",1]]},u:"Use could for things you aren’t able to do.",e:"I [wish] I [could stay] longer."},
-   {n:"Be → were",v:{two:[["careful English","I wish it **were** Friday.",1],["in conversation","I wish it **was** Friday.",1]]},u:"Were is right for everybody. Many people also say was.",e:"I [wish] the weekend [were] longer."}],
+   {n:"Be → were",v:{two:[["careful English","I wish it **were** Friday.",1],["in conversation","I wish it **was** Friday.",1]]},u:"Use were with every person. Many people also say was.",e:"I [wish] the weekend [were] longer."}],
   form:["I "+Y("wish"),"your feeling now","person + "+Y("past"),"the situation you imagine"],
   ex:["She "+Y("wishes")+" she "+Y("had")+" a sister.","I "+Y("wish")+" we "+Y("didn't live")+" so far away."],
   pt:"Queria ter mais tempo = I wish I had more time · Queria que ele tocasse violão = I wish he played the guitar",
   bad:["I wish I have more time.","I wish I "+Y("had")+" more time."],
-  tip:"Say the real situation first: I don't have time. Then change it: I wish I "+Y("had")+" time. Don't say I wish to have.",
+  tip:"Say the real situation first: I don't have time. Then change it: I wish I "+Y("had")+" time. Don't forget the person after wish.",
   qs:[["I wish my neighbour ___ the drums at night.",["didn't play","doesn't play","don't play"]],["I wish I ___ a quieter flat.",["had","have","will have"]],["“I wish he played the guitar.” Does he play the guitar?",["No, he doesn't.","Yes, he does.","Yes, but not well."]]]};
 
  /* ---------- Lesson 1 (new): tips for a new city, zero conditional ---------- */
@@ -184,7 +184,7 @@
 
  /* ---------- Lesson 3: Sara and the car, second conditional only ---------- */
  Object.assign(I.l3,{
-  sit:{t:"A coworker asks for advice",en:"Your coworker Sara can't decide if she should buy a car. You talk, and then you write her a message with your advice.",pt:"Sua colega Sara não consegue decidir se compra um carro. Vocês conversam, e depois você escreve uma mensagem com o seu conselho."},
+  sit:{t:"A coworker asks for advice",en:"Your coworker Sara can't decide if she should buy a car. You talk, and then you write her a message with your advice.",pt:"Sua colega Sara não consegue decidir se compra um carro. Vocês conversam, e depois você escreve uma mensagem com o seu conselho.",pic:"🚗🚲🤔"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
   warm:[
    ["If you ___ to the top floor, you'll see the sea.",["go","will go","went"],"recall","After if, use the present, even for the future."],
@@ -241,7 +241,7 @@
 
  /* ---------- Lesson 4: camping with Max, time clauses only ---------- */
  Object.assign(I.l4,{
-  sit:{t:"Planning a camping weekend",en:"You and your friend Max are planning a camping trip this weekend. You've got a car, and Max has got two tents.",pt:"Você e seu amigo Max estão planejando acampar neste fim de semana. Você tem carro, e o Max tem duas barracas."},
+  sit:{t:"Planning a camping weekend",en:"You and your friend Max are planning a camping trip this weekend. You've got a car, and Max has got two tents.",pt:"Você e seu amigo Max estão planejando acampar neste fim de semana. Você tem carro, e o Max tem duas barracas.",pic:"⛺🗺️🔥"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 3","Aquecimento: você relembrou a Lesson 3"],
   warm:[
    ["If I ___ near my office, I'd walk there every day.",["lived","live","would live"],"recall","It's an imaginary situation, so use if + past."],

@@ -1,7 +1,7 @@
 /* b1-3 · Lesson 4 (I'd rather… than, the "Would you rather…?" night at the science club) */
 LSNEW["b1-3"]={
 4:{who:"Friend",name:"Zoe",
- sit:{t:"“Would you rather…?” night",en:"It's games night at the science club. Your friend Zoe is asking the questions, and you have to choose.",pt:"É noite de jogos no clube de ciências. Sua amiga Zoe faz as perguntas, e você tem que escolher."},
+ sit:{t:"“Would you rather…?” night",en:"It's games night at the science club. Your friend Zoe is asking the questions, and you have to choose.",pt:"É noite de jogos no clube de ciências. Sua amiga Zoe faz as perguntas, e você tem que escolher.",pic:"🎲🌙🐟"},
  warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 3","Aquecimento: você relembrou a Lesson 3"],
  warm:[
   ["Wear good shoes. We're likely ___ a lot.",["to walk","walk","walking"],"recall","After likely, use to and the verb: likely to walk."],

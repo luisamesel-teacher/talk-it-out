@@ -1,5 +1,5 @@
 LSNEW["b1-4"]={3:{who:"Coworker",name:"Nadia",
- sit:{t:"What did I miss?",en:"Your colleague Nadia was at the dentist and missed this morning's team meeting. You tell her what your manager, Ruth, said.",pt:"A sua colega Nadia estava no dentista e perdeu a reunião da equipe hoje de manhã. Você conta a ela o que a Ruth, a gerente, disse."},
+ sit:{t:"What did I miss?",pic:"🏢📦🎤",en:"Your colleague Nadia was at the dentist and missed this morning's team meeting. You tell her what your manager, Ruth, said.",pt:"A sua colega Nadia estava no dentista e perdeu a reunião da equipe hoje de manhã. Você conta a ela o que a Ruth, a gerente, disse."},
  warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
  warm:[
   ["I was tired because I ___ well the night before.",["hadn't slept","hadn't sleep","didn't slept"],"recall","The bad night came first. Use hadn't + participle: hadn't slept."],
@@ -44,7 +44,7 @@ LSNEW["b1-4"]={3:{who:"Coworker",name:"Nadia",
   ["\\basked to (me|him|her|us|them)\\b","Don't use to after asked: She asked me a question.","Não use to depois de asked: She asked me a question."],
   ["\\basked\\b[^.?!]*\\b(if|where|what|when|why|how)\\b[^.?!]*\\b(do|does|did) (you|i|he|she|they|we)\\b","Don't use do or did in a reported question: She asked me where I lived.","Não use do nem did na pergunta relatada: She asked me where I lived."],
   ["\\b(told|asked) \\w+ to don't\\b","For the negative, use not to: He told me not to worry.","Na negativa, use not to: He told me not to worry."],
-  ["\\bwould (to )?(\\w+ed|went|came|did|had been)\\b|\\b(would|could) to\\b","After would and could, use the base verb: She said she would call.","Depois de would e could, use o verbo na forma base: She said she would call."]],
+  ["\\bwould (to )?((?!need\\b|feed\\b|succeed\\b|proceed\\b)\\w+ed|went|came|did|had been)\\b|\\b(would|could) to\\b","After would and could, use the base verb: She said she would call.","Depois de would e could, use o verbo na forma base: She said she would call."]],
  prac:[
   ["On Monday, Tom said he ___ ill, but then I saw him at the beach!",["was","is being","were"],"grammar","His words were “I'm ill.” The verb goes one step back: was."],
   ["My sister ___ me the shop was closed, but it was open.",["told","said","spoke"],"grammar","There is a person after the verb, so use told: told me."],

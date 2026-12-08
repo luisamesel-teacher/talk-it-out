@@ -71,7 +71,7 @@
   rule:"Is it still true now? Use the present perfect. Is it finished? Use the past simple.",
   uses:[
    {n:"Still true now",v:{t:{sp:[[90,230,"still true","y"]],d:[[90,"start","o",72]]}},u:"It started in the past and continues. Use the present perfect.",e:"We[’ve lived] in this house **since** 1981."},
-   {n:"For or since?",v:{two:[["a period","**for** forty years",1],["the start","**since** 1985",1]]},u:"For tells how long. Since tells when it started.",e:"We[’ve had] him **for** about forty years."},
+   {n:"For or since?",v:{two:[["a period","**for** forty years",1],["the start","**since** 1985",1]]},u:"For tells how long. Since tells when it started.",e:"I[’ve had] him **for** about forty years."},
    {alt:1,n:"Finished",v:{t:{sp:[[40,150,"thirty years","g"]],tx:[[195,30,"over","cu-tm"]]}},u:"It’s over, or you say when. Use the past simple.",e:"I [taught] maths for thirty years. I [retired] in 2005."}],
   form:['She '+R("moved")+' here in 1981.',"finished: past simple",'She'+Y("'s lived")+' here since 1981.',"still true: present perfect"],
   ex:['I'+Y("'ve had")+' this watch '+Y("since")+' my birthday.','He'+Y("'s been")+' a chef '+Y("for")+' two years.'],
@@ -148,7 +148,7 @@
    ["them","In 1981. We**'ve lived** in this house **since** then.","Em 1981. Moramos nesta casa desde então."],
    ["me","That's more than forty years! **Have** you always **liked** it here?","São mais de quarenta anos! Você sempre gostou daqui?"],
    ["them","Always! I**'ve** never **wanted** to live anywhere else.","Sempre! Nunca quis morar em outro lugar."],
-   ["me","And who's this woman in front of the board? She looks very serious!","E quem é esta mulher na lousa? Parece muito séria!"],
+   ["me","And who's this woman in front of the board? She looks very serious!","E quem é esta mulher em frente à lousa? Parece muito séria!"],
    ["them","That's me! I **taught** maths **for** thirty years. I **retired** in 2005.","Sou eu! Dei aula de matemática por trinta anos. Eu me aposentei em 2005."],
    ["me","Maths? I didn't know that! I**'ve been** terrible at maths **since** primary school.","Matemática? Eu não sabia! Sou péssimo(a) em matemática desde o ensino fundamental."],
    ["them","Oh, I know! Your mum used to call me every night for help with your homework.","Ah, eu sei! Sua mãe me ligava toda noite pedindo ajuda com a sua lição de casa."],
@@ -176,8 +176,8 @@
    ["\\b(have|has|haven't|hasn't|\\w+'ve|\\w+'s)\\b.*\\b(for|since)\\b","Use have or has + participle with for or since: I've known Paula since 2012.","Use have ou has + particípio com for ou since: I've known Paula since 2012."],
    ["^(?!.*\\b(have|has|i've|we've|they've)\\s+(never |always )?(\\w+ed|been|had|known|gone|done|met)\\b).*\\b(\\w+ed|didn't|was|were|had|went|got|met|left|took|made|did|bought|sold|saw|won|lost|came|became|began|taught|spent|had|ate|found|gave|built|ran|swam|rode|drove|flew|slept|wrote|read|sang|grew|fell|broke|kept|wore|felt|said|told|put|thought|brought|caught|paid|sent|stood|sat|knew|spoke|drew|hurt|cut|held|heard|led|fed|won)\\b","Use the past simple for something finished: We lived in this flat for two years.","Use o past simple para algo que já terminou: We lived in this flat for two years."]],
   checks:[
-   ["\\b(i|we|they|you|my \\w+)\\s+(live|work|know|have|study|play|love|like)\\b(?!\\s+(been|had|known|lived|worked|always|never|loved|liked|studied|played|\\w+ed))[^.!?]*\\b(since|for (\\w+ )?(years|months|weeks|\\w+ years|\\w+ months))\\b","With for or since until now, use the present perfect: I've lived here for five years.","Com for ou since até agora, use o present perfect: I've lived here for five years."],
-   ["\\b(he|she|it|my \\w+)\\s+(lives|works|knows|has|studies|plays|loves|likes)\\b(?!\\s+(been|had|known|always|never|\\w+ed))[^.!?]*\\b(since|for (\\w+ )?(years|months|weeks))\\b","With for or since until now, use the present perfect: She's lived here for five years.","Com for ou since até agora, use o present perfect: She's lived here for five years."],
+   ["\\b(i|we|they|you|my \\w+)\\s+(live|work|know|have|study|play|love|like)\\b(?!\\s+(been|had|known|always|never|taught|done|made|kept|worn|owned|seen|met|driven|ridden|written|read|run|felt|spent|gone|got|taken|sung|slept|not|also|only|just|really|\\w+ed)\\b)[^.!?]*\\b(since|for (\\w+ )?(years|months|weeks|\\w+ years|\\w+ months))\\b","With for or since until now, use the present perfect: I've lived here for five years.","Com for ou since até agora, use o present perfect: I've lived here for five years."],
+   ["\\b(he|she|it|my \\w+)\\s+(lives|works|knows|has|studies|plays|loves|likes)\\b(?!\\s+(been|had|known|always|never|taught|done|made|kept|worn|owned|seen|met|driven|ridden|written|read|run|felt|spent|gone|got|taken|sung|slept|not|also|only|just|really|\\w+ed)\\b)[^.!?]*\\b(since|for (\\w+ )?(years|months|weeks))\\b","With for or since until now, use the present perfect: She's lived here for five years.","Com for ou since até agora, use o present perfect: She's lived here for five years."],
    ["\\bsince (a|an|one|two|three|four|five|six|seven|eight|nine|ten|many|some|\\d{1,2}) (years?|months?|weeks?|days?)\\b(?! ago)","Use for with a period: for two years. Use since with the start: since 2023.","Use for com um período: for two years. Use since com o começo: since 2023."],
    ["\\bfor (19|20)\\d\\d\\b","Use since with the start: since 2012.","Use since com o começo: since 2012."],
    ["\\b(have|has|i've|we've|they've)\\s+(\\w+ed|been|gone|done|made|had|bought|seen|met)\\b(?:(?!\\bsince\\b)[^.])*\\b(in (19|20)\\d\\d|last (week|month|year|summer)|yesterday|\\w+ (years|months|days) ago)\\b","With a finished time, use the past simple: I moved in 2023.","Com tempo terminado, use o past simple: I moved in 2023."]],
@@ -234,11 +234,11 @@
    ["\\b(have|has|haven't|hasn't|\\w+'ve|\\w+'s)\\s+(\\w+\\s+)?been\\s+(\\w+ly\\s+)?\\w+ing\\b","Use have been + -ing, with for or since: I've been working as a nurse for three years.","Use have been + -ing, com for ou since: I've been working as a nurse for three years."],
    ["\\b(have|has)\\s+(you|everyone|everybody|we|they)\\b.*\\bbeen\\s+(\\w+ing|up to)\\b","Ask with have you been + -ing: What have you been doing?","Pergunte com have you been + -ing: What have you been doing?"]],
   checks:[
-   ["\\b(i'm|i am|you're|you are|we're|we are|they're|they are|he's|he is|she's|she is)\\s+(?!been\\b)\\w+ing\\b[^.]*\\b(since|for (\\w+ )?(years|months|weeks|days))\\b","It started in the past, so use have been + -ing: I've been studying since March.","Começou no passado, então use have been + -ing: I've been studying since March."],
+   ["\\b(i'm|i am|you're|you are|we're|we are|they're|they are|he's|he is|she's|she is)\\s+(?!been\\b)\\w+ing\\b(?:(?!\\bbeen\\b|'ve\\b|\\bhave\\b|\\bhas\\b)[^.])*\\b(since|for (\\w+ )?(years|months|weeks|days))\\b","It started in the past, so use have been + -ing: I've been studying since March.","Começou no passado, então use have been + -ing: I've been studying since March."],
    ["\\b(have|has|i've|we've|they've|you've|he's|she's)\\s+being\\b","Write been, not being: I've been working.","Escreva been, e não being: I've been working."],
    ["\\b(have|has|i've|we've|they've|you've|he's|she's)\\s+been\\s+(work|study|live|learn|teach|play|run|travel|wait|plan|think|do|try|look|save)\\b","After been, use the verb with -ing: I've been working.","Depois de been, use o verbo com -ing: I've been working."],
    ["\\bbeen\\s+(knowing|liking|wanting|believing|understanding|owning)\\b","These verbs don't take -ing here: I've known her for years.","Esses verbos não vão com -ing aqui: I've known her for years."],
-   ["\\bwhat you have been\\b[^.]*\\?","In a question, have comes before you: What have you been doing?","Na pergunta, have vem antes de you: What have you been doing?"],
+   ["(?:^|[.!?,]\\s*)(?:so,? |and )?what you have been\\b[^.]*\\?","In a question, have comes before you: What have you been doing?","Na pergunta, have vem antes de you: What have you been doing?"],
    ["\\bsince (a|an|one|two|three|four|five|six|seven|eight|nine|ten|many|some|\\d{1,2}) (years?|months?|weeks?|days?)\\b(?! ago)","Use for with a period: for two years. Use since with the start: since 2023.","Use for com um período: for two years. Use since com o começo: since 2023."]],
   prac:[
    ["I ___ for my keys since eight o'clock, and I still can't find them.",["'ve been looking","'m looking","looked"],"grammar","It started at eight and it's still going on, so use have been + -ing. ⟦Começou às oito e continua.⟧"],
@@ -265,6 +265,9 @@
  /* possible English on their own ("I'm living here for three years" = my plan), or a second answer in the gap */
  var OUT=["I'm living here for three years.","I am studying English for three years.","How long are you waiting?","We hadn't time to say goodbye.","She ___ to work. She stayed at home.","My grandma ___ to the same song all morning."],ok=function(x){return OUT.indexOf(x.split("|")[0])<0};
  [1,2,3].forEach(function(n){var L=LSNX[n]&&LSNX[n][ID];if(L){L.z=L.z.filter(ok);if(n>1)L.q=L.q.filter(ok)}});ZAPX[ID]=ZAPX[ID].filter(ok);
+ /* "didn't see you for ages" and (US) "a lot changed since" are possible; the place in the list stays */
+ var FIX={"I ___ you for ages!|haven't seen":"|don't see|haven't see","A lot ___ since we last met.|has changed":"|have changed|is change"},fx=function(x){if(typeof x!=="string")return x;var k=x.split("|").slice(0,2).join("|");return FIX[k]?k+FIX[k]:x};
+ [1,2,3].forEach(function(n){var L=LSNX[n]&&LSNX[n][ID];if(L)L.q=L.q.map(fx)});Object.keys(BK[ID]||{}).forEach(function(k){BK[ID][k]=BK[ID][k].map(fx)});
  /* used to is now the point of Lesson 1: its old sentences come from Lessons 2 and 3 (added at the end, because the catch-up test uses fixed positions) */
  [2,3].forEach(function(n){["q","z","b"].forEach(function(k){var L=LSNX[n][ID],T=LSN1[ID];L[k]=L[k].filter(function(x){if(QL.lab(x)!=="usedto")return true;if(T[k].indexOf(x)<0)T[k].push(x);return false})})});
  /* good module sentences that also belong to the lesson of their point */

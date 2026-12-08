@@ -96,7 +96,7 @@
    {n:"Two places",v:{two:[["at the end","turn down **the heating**",0],["in the middle","turn **the heating** down",0]]},u:"With many phrasal verbs, the noun can go in both places.",e:"I can [drop] **the keys** [off] tonight."},
    {n:"It, them, him, her",v:{s:[["turn","v"],["it","k"],["down","v"]],note:"✗ turn down it"},u:"A pronoun always goes in the middle.",e:"The old food? [Throw] **it** [away]."},
    {alt:1,n:"Never separate",v:{s:[["look after","v"],["her","k"]],note:"✗ look her after"},u:"Some never separate: look after, get on, run into.",e:"Pepper is sweet. I love [looking after] **her**."}],
-  qs:[["The music is too loud. Please ___.",["turn it down","turn down it","turn it under"]],["Who ___ your dog when you travel?",["looks after","looks for after","looks"]],["Why will you write things down for Mrs Kelly?",["To help her remember.","To thank her.","To teach her English."]]]});
+  qs:[["The music is too loud. Please ___.",["turn it down","turn down it","turn it under"]],["Who ___ your dog when you travel?",["looks after","looks behind","cares"]],["Why will you write things down for Mrs Kelly?",["To help her remember.","To thank her.","To teach her English."]]]});
  Object.assign(G[PP],{
   story:'You '+R("got")+' dressed '+Y("in a hurry")+', but the bus '+R("left")+' '+Y("on time")+'. You '+R("went")+' '+Y("on foot")+' and '+R("got")+' to the meeting just '+Y("in time")+'. You '+R("had")+' two different shoes on. “I '+R("did")+' it '+Y("on purpose")+'!”',
   vis:'<div class="gsvis" role="img" aria-label="At first, at last. By mistake, by chance. In a hurry, in the end. On foot, on purpose.">'+[["⏳","at","at first, at last, at least"],["😬","by","by mistake, by chance"],["🏃","in","in a hurry, in the end"],["👣","on","on foot, on purpose"]].map(function(x){return '<span style="color:var(--muted)">'+x[0]+'</span><b class="gsy">'+x[1]+'</b><span>'+x[2]+'</span>'}).join("")+'</div>',
@@ -212,9 +212,9 @@
    ["\\bthank(s| you)?\\b[^.!?]*\\bfor\\s+(\\w+ly\\s+|not\\s+|always\\s+)?\\w+ing\\b","Use for + -ing: Thank you for helping me.","Use for + -ing: Thank you for helping me."]],
   checks:[
    ["\\bdepend(s|ed|ing)?\\s+(of|from)\\b","Say depend on.","Diga depend on."],
-   ["\\bwait(s|ed|ing)?\\s+(the|my|a|an|your|him|her|you|us|them|this|some)\\b","Say wait for: I'm waiting for my laptop.","Diga wait for: I'm waiting for my laptop."],
+   ["\\bwait(s|ed|ing)?\\s+(the|my|a|an|your|him|her|you|us|them|this|some)\\b(?! (long|few|minute|moment|second|hour|day|week|month|year|time))","Say wait for: I'm waiting for my laptop.","Diga wait for: I'm waiting for my laptop."],
    ["\\blooking\\s+(the|my|a|an|your|some)\\b","Say look for: I'm looking for the kitchen.","Diga look for: I'm looking for the kitchen."],
-   ["\\bthank(s| you)?\\s+to\\s+\\w+|\\bfor\\s+(help|be|come|give|teach|explain|show|invite|make|send|answer)\\s+(me|us|to|my|the|so|with|at)\\b","After for, use -ing: Thank you for helping me.","Depois de for, use -ing: Thank you for helping me."],
+   ["\\bthank(s| you)?\\s+to\\s+(?!you|the\\b|my\\b|all\\b|every)\\w+|\\bfor\\s+(help|be|come|give|teach|explain|show|invite|make|send|answer)\\s+(me|us|to|my|the|so|with|at)\\b","After for, use -ing: Thank you for helping me.","Depois de for, use -ing: Thank you for helping me."],
    ["\\bdiscuss(es|ed|ing)?\\s+about\\b|\\bexplain(ed|s|ing)?\\s+(me|him|her|us|them)\\b","Discuss takes no preposition, and explain takes to: explain it to me.","Discuss não leva preposição, e explain leva to: explain it to me."]],
   prac:[
    ["The price of the trip ___ the month.",["depends on","depends of","depends from"],"grammar","Depend always takes on. ⟦Depender de = depend on.⟧"],
@@ -232,7 +232,7 @@
  Object.assign(I.l3,{
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
   warm:[
-   ["This guitar ___ my teacher.",["belongs to","belongs","belongs of"],"recall","Belong takes to. ⟦Pertencer a = belong to.⟧"],
+   ["My uncle ___ the radio every morning.",["listens to","listens","listens at"],"recall","Listen takes to. ⟦Ouvir algo = listen to something.⟧"],
    ["Thanks for ___ me your notes.",["sending","send","to send"],"recall","After the preposition for, use -ing. ⟦Depois da preposição for, use -ing.⟧"],
    ["Let's ___ the menu before the party.",["discuss","discuss about","talk"],"recall","Discuss goes straight to the object. ⟦Discuss não leva preposição.⟧"],
    ["What are they laughing ___?",["at","of","to"],"recall","You laugh at something funny. ⟦Rir de algo = laugh at something.⟧"]],
@@ -244,7 +244,7 @@
    ["them","Lovely. And what does she eat?","Ótimo. E o que ela come?"],
    ["me","One small bowl in the morning. Please **throw away** the old food first.","Uma tigelinha de manhã. Por favor, jogue fora a comida velha antes."],
    ["them","No problem. Does she ever go out?","Sem problema. Ela costuma sair?"],
-   ["me","No! Last month she **ran away** for two days. We **looked for** her everywhere.","Não! Mês passado ela fugiu por dois dias. Procuramos por ela em todo lugar."],
+   ["me","No! Last month she **ran away** for two days. We looked for her everywhere.","Não! Mês passado ela fugiu por dois dias. Procuramos por ela em todo lugar."],
    ["them","Two days? So the hungry cat in my kitchen was Pepper! I gave her fish.","Dois dias? Então a gata faminta na minha cozinha era a Pepper! Dei peixe para ela."],
    ["me","Ha ha! So that's why she **came back** so happy!","Haha! Então é por isso que ela voltou tão feliz!"],
    ["them","Now, the heating. It **comes on** at six, doesn't it?","Agora, o aquecimento. Ele liga às seis, né?"],
@@ -271,7 +271,7 @@
    [I.l3.need[2][0],"Put it or them in the middle: turn it down.","Ponha it ou them no meio: turn it down."]],
   checks:[I.l3.checks[0],
    ["\\blook(s|ed|ing)?\\s+(him|her|it|them|my \\w+|the \\w+)\\s+after\\b","Look after never separates: look after her.","Look after nunca se separa: look after her."],
-   ["\\bthank(s| you)?\\s+to\\s+\\w+|\\bfor\\s+(look|help|take|come)\\s+(after|me|care|to)\\b","After for, use -ing: Thank you for looking after my cat.","Depois de for, use -ing: Thank you for looking after my cat."]],
+   ["\\bthank(s| you)?\\s+to\\s+(?!you|the\\b|my\\b|all\\b|every)\\w+|\\bfor\\s+(look|help|take|come)\\s+(after|me|care|to)\\b","After for, use -ing: Thank you for looking after my cat.","Depois de for, use -ing: Thank you for looking after my cat."]],
   prac:[
    ["These jeans are too small. I'm going to ___ to the shop.",["take them back","take back them","take them behind"],"grammar","Them goes in the middle: take them back. ⟦Them fica no meio: take them back.⟧"],
    ["I can't read in this light. Could you ___ the lamp?",["turn on","turn in","open"],"grammar","You turn on a lamp. You open a door. ⟦Acender ou ligar = turn on.⟧"],
