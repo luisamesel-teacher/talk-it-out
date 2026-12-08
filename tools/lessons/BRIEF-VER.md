@@ -24,6 +24,8 @@ V("travel","a2-5",3,{who:"Friend",name:"Tom",
 ```
 B1 and above: no `pt`. The strings are normal JS; escape quotes.
 
+Also check and override when they still tell the general story: `gs.tip`, `gs.leg`, `gs.vnow`, `nuX` ("Useful expressions" card) and the examples inside `need` hints. A `rep` pair must not contain emojis: give the full `vis` instead. Models: `units/zv-travel-a2b/late.js`, `units/zv-travel-b1/late.js` (read one lesson, not the file).
+
 ## Quality
 - A real situation of that goal, with a reason to talk and a small twist. People talking, not a drill. The point ≥ 5 times in **bold**, and only the point in bold. Short lines: A1 ≤ 12 words, A2 ≤ 14, B1 ≤ 18, B2 ≤ 22. British English. "me" = the student: no name, no gender ("Obrigado(a)"), except A1/a2-1 work: Ana is fine only if the general lesson uses her.
 - ONE right answer, first in the array. Put every wrong option in the gap: if it is possible English (US too), change it. Same size and form; the right one is not usually the longest. Questions: inference, paraphrase, true/false/not given ("True","False","The text doesn't say"), at most one detail; never word matching.

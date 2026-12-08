@@ -28,3 +28,6 @@ Outros: `slides.js` (altura de cada slide de gramática), `pool.js` (frases por 
 
 ## Conferir o caminho
 `node tools/lessons/path.js [NOME] [shots]` (uns 2 a 4 minutos): ordem de cada objetivo e nível, aluno que termina lição por lição do A1 ao C1, progresso antigo, curso e Arcade, celular e notebook. Tem que dar 0 problems.
+
+## Versões por objetivo (08/12, Luisa)
+Mesmo ponto e mesma ordem para todos; o contexto da lição principal muda com o interesse. `V("travel","a2-1",2,{…})` numa unidade `zv-<objetivo>-…` (regras em `BRIEF-VER.md`); `VMAP` em `zzz-end` aproveita uma aula por interesse com o mesmo ponto. Conferir: `node tools/lessons/ver.js NOME travel "a2-1,a2-2"` (lista também as lições sem versão). Viagem: A1 a B2 completas. Trabalho: primeiras lições de cada nível.

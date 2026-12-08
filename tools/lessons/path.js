@@ -6,7 +6,7 @@ const G=[['travel'],['live'],['work'],['cam'],['cam','lab'],['conf'],['zero'],['
  const p=await b.newPage({viewport:{width:v[0],height:v[1]}}),er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|Failed to load/.test(m.text()))er.push(m.text().slice(0,200))});
  await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+path.join(B,d,'index.html'),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);await p.evaluate(()=>{/* pretend to be signed in; nothing leaves the page */SBU={id:'test',email:'test@example.com'};sbPulledUid='test';S.birthYear=1990;S.policyOk=1;S.policyV='9999';S.name='Ana';S.gap={};S.remind={};S.wkSeen=1});const seen=[];let print=d!=='arcade'&&vn==='phone';
  if(print){const r=await p.evaluate(()=>{const W=[],fut=[],all=new Set();Object.keys(XPOS).forEach(lv=>Object.keys(XPOS[lv]).forEach(g=>xList(lv,g).forEach(([id])=>all.add(id))));
-   X.forEach(m=>{if(!lmFun(m)&&!all.has(m.id))W.push(m.id+' is not in XPOS')});
+   X.forEach(m=>{if(!lmFun(m)&&!all.has(m.id)&&GOALTAG[m.id]!=='fun')W.push(m.id+' is not in XPOS')});
    const miss=[...all].filter(id=>!X.some(m=>m.id===id));
    X.forEach(m=>{const c=xCore(m.id);if(c==null)return;for(let n=1;n<=lsCount(m.id);n++)Object.keys(QL.own(m.id,n)).forEach(l=>{const f=QL.from(l);if(f&&!QLD.u.includes(l)&&f.p>c*10+9)fut.push(m.id+'#'+n+' teaches "'+l+'", the core path only in '+f.id+'#'+f.n)})});return {W,miss,fut}});
   W.push(...r.W);console.log('in XPOS, not written yet ('+r.miss.length+'): '+r.miss.join(' '));console.log('extras that teach a point before the core path ('+r.fut.length+'):'+r.fut.map(x=>'\n   '+x).join(''))}

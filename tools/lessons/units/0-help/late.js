@@ -25,5 +25,5 @@ function VEND(){var P=function(o,k){return o[k]||(o[k]={})},y=function(s){return
 function VMAP(g,id,n,x,k,o){var I=INPUT2[x],D=k>1?I["l"+k]:I,m=mod(x),t=QL.titles(x,k)[0],d=(GSL[x]||{})[t]||{},R={who:D.who,name:D.name,conv:D.conv,brk:D.brk,ans:D.ans,convQs:D.convQs,sit:k>1?D.sit:{t:m.sit.t,who:m.sit.who,en:m.sit.en,pt:m.sit.pt,pic:m.sit.pic}};
   if(n>1&&k>1)["prodStep","prodTitle","prodIntro","prodDone","prodUnit","prod","need","checks","prac","cans"].forEach(function(f){if(D[f])R[f]=D[f]});
   if(n===1){if(k===1&&D.text){R.text=D.text;R.textQs=D.textQs}R.exp=(EXP[x]||[]).slice(0,6)}
-  R.gs={fmt:0,story:d.story,vis:d.vis||null,aria:d.aria,tl:d.tl||null,vrows:d.vrows||null,vnow:d.vnow,leg:d.leg,ex:d.ex,bad:d.bad,qs:d.qs};Object.keys(R.gs).forEach(function(f){if(R.gs[f]===undefined)delete R.gs[f]});
+  R.gs={fmt:0,story:d.story,vis:d.vis||null,aria:d.aria,tl:d.tl||null,vrows:d.vrows||null,vnow:d.vnow||null,leg:d.leg,tip:d.tip,ex:d.ex,bad:d.bad,qs:d.qs};Object.keys(R.gs).forEach(function(f){if(R.gs[f]===undefined)delete R.gs[f]});
   var L=(PTX_LS[x]||{})["l"+k];if(L)R.pt=L;V(g,id,n,Object.assign(R,o||{}))}
