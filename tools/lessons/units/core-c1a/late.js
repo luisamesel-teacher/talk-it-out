@@ -68,7 +68,7 @@
     {n:"Old habits: used to, would",v:{t:{now:250,sp:[[24,180,"used to · would","y"]],tx:[[102,76,"over now","cu-tm"]]}},u:"Used to is for habits and states. Would is only for repeated actions.",e:"You [would spend] every break practising."},
     {n:"Normal now: be used to, get used to",v:{two:[["be used to","it's **normal** for me"],["get used to","it's **becoming** normal",1]]},u:"After be used to or get used to, use a noun or -ing.",e:"I never [got used to sitting] still all day."}],
    tip:"Look at the word before used. After "+Y("be")+" or "+Y("get")+", use -ing: I'm "+Y("used to living")+" here. With no be or get, use the verb: I "+Y("used to live")+" here.",
-   qs:[["At first Sophie hated the noise, but she's ___ it now.",["got used to","used to","getting use to"]],["Her old boss ___ send her emails at midnight.",["would","was used to","got used to"]],["“I'm not used to shouting over music any more.” This means that…",["it feels strange to me now.","I shouted every day at school.","I have never had to shout."]]]});
+   qs:[["At first Sophie hated the noise, but she has ___ it now.",["got used to","used to","get used to"]],["Her old boss ___ send her emails at midnight.",["would","was used to","got used to"]],["“I'm not used to shouting over music any more.” This means that…",["it feels strange to me now.","I shouted every day at school.","I have never had to shout."]]]});
   par(id,0,{uses:[["**Used to + verb** is for a past habit or state that is **not true now**.",["I **used to** have long hair.","We **used to** live in Recife."]],["**Would + verb** is for a **repeated** past action, never for states.",["Every summer, we **would** go to the beach.","✗ I would have long hair."]],["**Be used to** means be familiar with. **Get used to** means become familiar with. Use a **noun** or **-ing** after them.",["I'm **used to waking** up early.","I'm still **getting used to** the cold."]],["**No longer** means not any more. It goes before the main verb.",["She **no longer** works here."]]]});
   GX[id][0].tl=GX[id][0].tl.filter(function(r){return !/ages since/.test(r[1])});HLT[id][0]=["costumava|used to","acostumada|used to","Não moro mais|no longer"];KW[id][0]="used to,would,be used to,get used to,no longer";
   GRSET(id,HB,{bad:["I'm used to wake up at six.","I'm used to waking up at six."]});
@@ -99,10 +99,10 @@
     ["them","Ha! You sound just like your mother.",""]],
    brk:[0,5,9],
    convQs:[
-    ["What are you and Paul mainly doing?",["Sorting his things and remembering the past.","Choosing which of his old things he can sell.","Arguing about what should be thrown away."],"gist","You go through the boxes together, and each one brings back a memory."],
-    ["How does Paul feel about the guitar?",["Sorry that he gave it up.","Keen to have it repaired.","Glad to get rid of it."],"feeling","“If only I'd kept practising” is a regret. He stopped, and he is sorry about it."],
-    ["Why isn't Paul going to start playing again?",["There is something he'd enjoy more.","He feels that he is too old to learn.","He has very little free time these days."],"inference","He'd rather spend his mornings in the garden."],
-    ["When you say “I wish you wouldn't worry so much”, you are…",["teasing Paul about a habit of his.","telling Paul about a regret of yours.","agreeing that he has good reasons."],"vocab","Wish + would is for other people's habits. Here it's friendly, and Paul laughs."]],
+    ["What are you and Ted mainly doing?",["Sorting his things and remembering the past.","Choosing which of his old things he can sell.","Arguing about what should be thrown away."],"gist","You go through the boxes together, and each one brings back a memory."],
+    ["How does Ted feel about the guitar?",["Sorry that he gave it up.","Keen to have it repaired.","Glad to get rid of it."],"feeling","“If only I'd kept practising” is a regret. He stopped, and he is sorry about it."],
+    ["Why isn't Ted going to start playing again?",["There is something he'd enjoy more.","He feels that he is too old to learn.","He has very little free time these days."],"inference","He'd rather spend his mornings in the garden."],
+    ["When you say “I wish you wouldn't worry so much”, you are…",["teasing Ted about a habit of his.","telling Ted about a regret of yours.","agreeing that he has good reasons."],"vocab","Wish + would is for other people's habits. Here it's friendly, and Ted laughs."]],
    ans:[-1,4,6,11],
    nuT:WS,nuEx:{},
    prodStep:"Your turn: wishes and preferences",prodTitle:["Say what you wish and what you'd prefer","Diga o que você queria e o que preferia"],prodIntro:["Think of your real life: your home, your past, the people around you. Write three sentences.","Pense na sua vida real: a casa, o passado, as pessoas à sua volta. Escreva três frases."],prodDone:["Real task: three honest sentences about you","Tarefa real: três frases sinceras sobre você"],prodUnit:["sentences","frases"],
@@ -134,7 +134,7 @@
 
   /* Lesson 3 · the magazine: It's years since…, the third time… */
   Object.assign(I.l3,N,{
-   sit:{t:"A magazine competition: “My town, then and now”",en:"The local magazine is running a writing competition. You talk to the editor, Ruth, and then write sentences for your article about how your town has changed.",pt:"A revista do bairro está com um concurso de textos. Você conversa com a editora, Ruth, e depois escreve frases para o seu artigo sobre como a sua cidade mudou.",pic:"📰🏘️🚲"},
+   sit:{t:"A magazine competition: “My town, then and now”",en:"The local magazine is running a writing competition. You talk to the editor, Harriet, and then write sentences for your article about how your town has changed.",pt:"A revista do bairro está com um concurso de textos. Você conversa com a editora, Harriet, e depois escreve frases para o seu artigo sobre como a sua cidade mudou.",pic:"📰🏘️🚲"},
    warmDone:W(2),
    warm:[
     ["I'd rather you ___ my laptop while I'm out.",["didn't use","don't use","not to use"],"recall","After I'd rather + another person, use the past."],
@@ -158,10 +158,10 @@
     ["me","Then I'd better get started. You'll have my first paragraph by Friday.",""]],
    brk:[0,5,10],
    convQs:[
-    ["What is Ruth mainly doing?",["Helping you to write something people will enjoy.","Checking that your facts about the town are right.","Explaining why the high street has changed so much."],"gist","She tells you how to start, what to avoid and how to finish."],
+    ["What is Harriet mainly doing?",["Helping you to write something people will enjoy.","Checking that your facts about the town are right.","Explaining why the high street has changed so much."],"gist","She tells you how to start, what to avoid and how to finish."],
     ["What makes your idea different from the others?",["It starts from a personal memory.","It covers a longer period of time.","It gives more precise information."],"inference","Everybody else sends dates. Nobody else has mentioned a grandfather."],
     ["How do you feel about the changes in your town?",["You miss some things and welcome others.","You see them as a loss from start to finish.","You much prefer the town as it is today."],"feeling","You miss the bakeries, but you think the cycle lanes are an improvement."],
-    ["What does Ruth suggest about the deadline?",["It won't be changed again.","It might be changed again.","It has never been changed."],"inference","They moved it a week ago, and this time it's final."]],
+    ["What does Harriet suggest about the deadline?",["It won't be changed again.","It might be changed again.","It has never been changed."],"inference","They moved it a week ago, and this time it's final."]],
    ans:[-1,4,9,12],
    nuT:PP,nuEx:{},
    model:"My town, then and now\n\nHaving grown up in this town, I know its high street by heart. When I was a child, it used to be a maze of tiny shops, each with its own smell and sound. On Saturday mornings my grandfather would take me from the baker's to the hardware store, and he would stop to chat with every shopkeeper on the way. We never got home before lunch.\n\nIt's years since I last saw most of those shops. Today the same street is lined with coffee chains. In fact, that's the third café that has opened there this year, and it's months since I saw anyone carrying a loaf of bread. Walking past, I sometimes find it hard to recognise the place.\n\nAnd yet it would be unfair to say that everything has changed for the worse. The new cycle lanes have made the centre quieter and safer. In May, my mother tried them, and it was the first time she had been on a bike in thirty years. She hasn't stopped since.\n\nSo is my town better or worse than it was? Perhaps the honest answer is that it is simply different, and that the real challenge is to hold on to what made it special.",
@@ -184,7 +184,7 @@
   delete I.l3.nuX;
   I.l3.nuEx[PP]=["It's years since I wrote anything creative.","That's the third café that's opened this year.","It was the first time she'd been on a bike in thirty years!"];
   Object.assign(G[PP],{
-   story:'You '+R("want")+' to enter a competition, but '+Y("it's years since")+' you '+Y("wrote")+' anything. You '+R("tell")+' Ruth about your grandfather, and she '+R("smiles")+': “'+Y("It's the first time")+' anyone '+Y("has mentioned")+' a grandfather!” Then you '+R("describe")+' the new cafés: “'+Y("That's the third")+' one that'+Y("'s opened")+' this year!”',
+   story:'You '+R("want")+' to enter a competition, but '+Y("it's years since")+' you '+Y("wrote")+' anything. You '+R("tell")+' Harriet about your grandfather, and she '+R("smiles")+': “'+Y("It's the first time")+' anyone '+Y("has mentioned")+' a grandfather!” Then you '+R("describe")+' the new cafés: “'+Y("That's the third")+' one that'+Y("'s opened")+' this year!”',
    leg:leg("Pink = the other verbs in the story","Yellow = since…, the first…, the third…"),
    vis:grid("It is years since plus past simple. That is the third time plus present perfect. It was the first time plus had and participle.",[["how long ago",Y("It's years since")+" I "+Y("wrote")+" anything."],["so far",Y("That's the third")+" that"+Y("'s opened")+"."],["in a story",Y("It was the first time")+" she"+Y("'d been")+" on a bike."]]),
    rule:"These patterns choose the tense: since + past simple, the third time + present perfect.",
@@ -232,6 +232,7 @@
    ["Why does David mention his daughter?",["To show what his old job cost him.","To explain why he moved house.","To prove that children grow up fast."],"inference","He worked so much that she hardly knew him. That was the price of the money."],
    ["How does David feel about your plan to call tomorrow?",["He'd like you to act sooner.","He thinks you need more time.","He's afraid you'll say no."],"feeling","If you had called this morning, you would be celebrating by now, so he gives you his phone."]];
   I.ans=[-1,3,6,11];
+  I.text.body=I.text.body.replace("**had had** as many options as we do, they **would** probably **feel** just as lost.","**had grown up** with as many options as we have, they **would** probably **feel** just as lost today.");
   I.textQs.forEach(function(q){if(/fears? regret|parallel life/.test(q[0]))q[3]="If we could see that other life clearly, we would have noticed its problems too."});
   m.sit.pt="Você tem duas propostas de emprego e conversa com um mentor sobre a decisão.";m.sit.pic="🔀💼🌊";
   m.sit.turns=[
@@ -321,7 +322,7 @@
     {n:"After a negative word",v:{s:[["Never","k"],["have","v"],["I","n"],["felt…","n"]],note:"Rarely · Not only · Hardly · Little"},u:"First the negative word, then the same order as a question.",e:"[Rarely have I seen] people so supportive."},
     {n:"No auxiliary? Add do",v:{two:[["We came back.","Not only **did** we **come** back, …",1],["People say it.","Rarely **do** people **say** it.",0]]},u:"With the present or past simple, add do, does or did.",e:"[Not only did we come] back, but we helped others."}],
    tip:"When a negative word starts the sentence, use the order of a question: "+Y("Never have I")+" felt so torn. It isn't a question, so there is no question mark.",
-   qs:[["“___ we carried on, we'd have been caught in the storm.”",["Had","If","Have"]],["“Rarely ___ people so supportive,” says Jess.",["have I seen","I have seen","I saw"]],["“Should I try again, they'll pay for the trip.” This means…",["If I try again, they'll pay.","I ought to try it again.","They should pay for the trip."]]]});
+   qs:[["“___ we carried on, we'd have been caught in the storm.”",["Had","Should","Have"]],["“Rarely ___ people so supportive,” says Jess.",["have I seen","I have seen","I saw"]],["“Should I try again, they'll pay for the trip.” This means…",["If I try again, they'll pay.","I ought to try it again.","They should pay for the trip."]]]});
   GRSET(id,IV,{form:[["Had + subject","Had I known, I would have come. (If I had known)"],["Should + subject","Should you need help, call me. (If you need)"],["Were + subject","Were I you, I'd apologise. (If I were you)"],["Never / Rarely","Never have I seen such chaos. · Rarely do people complain."],["Not only","Not only does she sing, but she also dances."],["No sooner… than","No sooner had I arrived than it started to rain."],["Hardly… when","Hardly had we stopped when the sky turned black."],["Little / Under no circumstances","Little did they know… · Under no circumstances should you open it."]]});
 
   /* Lesson 3 · the call from Lisbon: conditional linkers */
@@ -330,7 +331,7 @@
    warmDone:W(2),
    warm:[
     ["___ I you, I'd read the contract again.",["Were","If","Am"],"recall","Were I you means If I were you. When were comes first, if disappears."],
-    ["Rarely ___ a whole weekend without emails.",["do I have","I have","have I"],"recall","With the present simple, add do after rarely: Rarely do I have…"],
+    ["Rarely ___ a whole weekend without emails.",["do I have","I have","I do have"],"recall","With the present simple, add do after rarely: Rarely do I have…"],
     ["___ you change your mind, the offer is still open.",["Should","Would","Did"],"recall","Should you change means If you change. It's formal and polite."],
     ["Little ___ that her first email would change her life.",["did she know","she knew","she did know"],"recall","Little is at the start, so use did + subject + verb."]],
    conv:[
@@ -440,7 +441,7 @@
     {n:"Adjectives",v:{s:[["-al","k"],["-ive","k"],["-ous","k"],["-ful","k"],["-able","k"]]},u:"Before a noun or after be, you often need an adjective.",e:"I am working on my [organisational] skills."},
     {n:"The opposite",v:{s:[["un-","k"],["in-","k"],["im-","k"],["ir-","k"],["dis-","k"]]},u:"Is the meaning negative? Add a prefix.",e:"I'm a bit [disorganised] sometimes."}],
    ex:["Her "+Y("contribution")+" was invaluable.","That is highly "+Y("unlikely")+"."],
-   qs:[["My main ___ is a genuine curiosity about other cultures. (MOTIVATE)",["motivation","motivating","motivated"]],["I'm working on my ___ skills. (ORGANISE)",["organisational","organisationally","organisation's"]],["There were several ___ to the plan. (OBJECT)",["objections","objectives","objection"]]]});
+   qs:[["My main ___ is a genuine curiosity about other cultures. (MOTIVATE)",["motivation","motivating","motivated"]],["I'm working on my ___ skills. (ORGANISE)",["organisational","organisationally","organisation's"]],["There were several ___ to the plan. (OBJECT)",["objections","objected","objection"]]]});
   expr(id,["p|work on|to try to improve something|trabalhar em, melhorar|I'm working on my pronunciation.","c|stay calm under pressure|not to get nervous in difficult moments|manter a calma sob pressão|Good nurses stay calm under pressure.","c|you tell me!|I don't know, and you should know the answer|você é que me diz!|Why is the kitchen wet? You tell me!","c|far from perfect|with several problems|longe de ser perfeito|My first draft was far from perfect."],["a sense of achievement","meet the requirements","draw up","roll up your sleeves"]);
 
   /* Lesson 2 · the summary for the council: nouns */
@@ -548,8 +549,8 @@
     ["\\brecommend\\w* (you |us |people |everyone |them )?to (go|take|do|repeat|join|visit|try|attend)\\b","After recommend, use -ing: I recommend taking part.","Depois de recommend, use -ing: I recommend taking part."]],
    prac:[
     ["The campaign aims to ___ awareness of hearing problems.",["raise","rise","lift"],"grammar","The verb that goes with awareness is raise. Rise never has an object."],
-    ["We were an hour late because of the ___ traffic.",["heavy","strong","fat"],"grammar","Traffic and rain are heavy in English. Coffee and wind are strong."],
-    ["Every new teacher has to ___ the same challenges.",["face","do","pass"],"grammar","The verb that goes with challenge is face."],
+    ["We were an hour late because of the ___ traffic.",["heavy","strong","hard"],"grammar","Traffic and rain are heavy in English. Coffee and wind are strong."],
+    ["Every new teacher has to ___ the same challenges.",["face","catch","put"],"grammar","The verb that goes with challenge is face."],
     ["If you can't ___ the deadline, let me know by Monday.",["meet","attend","arrive"],"grammar","Cumprir o prazo is meet the deadline."],
     ["It's ___ unlikely that the shop will still be open.",["highly","strongly","heavily"],"grammar","The adverb that goes with unlikely is highly. You strongly recommend something."],
     ["The ___ of local businesses made the event possible.",["support","supported","supportive"],"grammar","After the and before of, you need a noun: the support of."],
@@ -571,6 +572,8 @@
 
  /* ---------- games: wrong options that could also be right (text before | new wrong options), bug zapper sentences that are possible English, colours of old pieces ---------- */
  var FX={
+  "___ we carried on, we'd have been caught in the storm.":"Should|Have","I'd rather you ___ throw anything away.":"don't|won't","We can't ___ out the possibility of a strike.":"leave|cross","In ___, I should have stayed in finance.":"backsight|hindside",
+  "There were several ___ to the plan.":"objection|objected","There were several ___ to the new rule. (OBJECT)":"objection|objected","The ___ of new bins led to easier separation.":"introduce|introduced","I helped to ___ awareness of healthy eating.":"rise|lift","We need to ___ awareness of plastic waste.":"rise|lift","She works hard to ___ every deadline.":"fulfil|arrive",
   "I ___ like coffee, but now I love it.":"wasn't used to|didn't used","Did you ___ to like maths at school?":"using|be used","Which bus ___ to take to school when you lived here?":"you used|were you used",
   "If only I ___ practising the guitar at university.":"have kept|would keep","It's high time I ___ a new job.":"will find|finding","I wish my brother ___ leaving his socks on the floor!":"will stop|has stopped",
   "That's the third time this month I ___ late.":"am|had been","That's the fifth email she ___ today!":"sends|had sent","It's the first time I ___ a competition.":"enter|had entered","It's two years since I last ___ my cousin.":"have seen|see",
@@ -582,7 +585,7 @@
   "There was a significant reduction ___ waste.":"at|on",
   "It was a ___ success.":"heavy|tall","The event ___ a lot of attention.":"called|paid","I ___ recommend the week to everyone.":"heavily|deeply","We need to ___ up a plan for the interview.":"do|get","The council ___ a survey of residents.":"did out|turned out"},
   W2={"Which sentence is right?|That's the third time I've seen this film.":"That's the third time I see this film.|That's the third time I had seen this film."},
-  fx=function(x){if(typeof x!=="string")return x;var p=x.split("|");if(W2[p[0]+"|"+p[1]])return p[0]+"|"+p[1]+"|"+W2[p[0]+"|"+p[1]];return FX[p[0]]?p[0]+"|"+p[1]+"|"+FX[p[0]]:x},
+  fx=function(x){if(typeof x!=="string")return x;x=x.replace(/^Ruth asks:/,"Harriet asks:");var p=x.split("|");if(W2[p[0]+"|"+p[1]])return p[0]+"|"+p[1]+"|"+W2[p[0]+"|"+p[1]];return FX[p[0]]?p[0]+"|"+p[1]+"|"+FX[p[0]]:x},
   all=function(L){if(L)for(var i=0;i<L.length;i++)L[i]=fx(L[i])},
   OUT=["I didn't used to drink coffee.","It's high time we start the project.","There would be a cinema here.","My grandfather would live in this street.","If I took that job, I would be rich now.","The increase of recycling was surprising.","The project failed due to a lack in funding.","There was an increase of prices.","The trip was very educative.","It was very uncourteous.","Studying abroad improves your curriculum.","She is doing higher education in Lisbon.","I had a cultural shock in my first month.","There is space for improvement.","Researchers made a study on sleep.","We passed a real challenge with the wind.","The traffic was very strong."],
   OUTB=["Had we carried on, we'd have died."],
@@ -595,6 +598,11 @@
   m.speed=m.speed.filter(function(x){return OUT.indexOf(x[0])<0})});
  mod("c1-3").speed.push(["He gave a convince answer.",0,"He gave a convincing answer."]);
  Object.keys(TAG).forEach(function(s){if(BD[s])BD[s]=TAG[s]+BD[s].slice(BD[s].indexOf("|"))});
+ INPUT2["c1-1"].l2.name="Uncle Ted";INPUT2["c1-1"].l3.name="Harriet";
+ INPUT2["c1-1"].l2.need[1][0]+="|\\b(if only|wish)\\b[^.]*\\bcould(n't)?( have|'ve)\\b";
+ /* recommend you to book is in the dictionaries: only recommend to + verb is wrong */
+ INPUT2["c1-3"].l3.checks.forEach(function(c){if(/^.brecommend/.test(c[0]))c[0]="\\brecommend\\w* to (go|take|do|repeat|join|visit|try|attend)\\b"});
+ GX["c1-3"][2].tips[2]="In essays, examiners look for precise vocabulary, so a natural collocation is better than a rare word in the wrong place.";
  /* "Your turn": the general checker refused "There has been a rise in prices", which is right */
  var pc0=lsProdCheck;lsProdCheck=function(x,hi){return pc0.call(this,String(x||"").replace(/\b(there) (have|has)((?:n't| not| never| always| already| recently)? been)\b/gi,"$1 was"),hi)};
 })();

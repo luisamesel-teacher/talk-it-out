@@ -103,6 +103,12 @@ h1{color:var(--yel);font-size:clamp(30px,6vw,46px);text-shadow:0 0 14px rgba(255
 @media (max-width:560px){.bk{font-size:15px;line-height:1.1;padding:12px 2px 10px;hyphens:none}.bk small{display:none}.word{font-size:27px;padding:10px 14px;max-width:94%}.word small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* 08/12: no celular a lista do resultado cabe na largura e as cestas ficam na primeira tela */
+.list{grid-template-columns:minmax(0,1fr)}.list span{min-width:0;overflow-wrap:anywhere}
+@media (max-width:560px){.list div{grid-template-columns:minmax(0,1fr);gap:2px}.list b{white-space:normal}
+ .jogo h2{font-size:20px}.jogo .spread{gap:8px}.jogo .spread h2{flex:1 0 100%}.jogo .hud{gap:8px;margin:8px 0}.jogo .hud div{padding:6px 10px}.jogo .hud .label{font-size:12px;letter-spacing:.04em}.jogo .hud b{font-size:18px;white-space:nowrap}.jogo .frase{font-size:18px;padding:8px 12px}}
+@media (max-height:800px){.jogo .hud{margin:8px 0}.jogo .hud div{display:flex;justify-content:space-between;align-items:center;padding:4px 14px}.jogo .hud b{font-size:20px}.jogo .frase{padding:8px 16px}}
+
 /* B7: root + suffix → word */
 .sfx{white-space:normal}.sfx-r,.sfx-pre{font-weight:700}.sfx-d{color:#ff8a80;text-decoration-thickness:2px}.sfx-s{color:#9d93ff;font-weight:800}
 .sfx-w{font-weight:800}.sfx-a{background:#f2c14e;color:#12152e;border-radius:4px;padding:0 2px}.sfx-w .sfx-pre{background:#9d93ff;color:#12152e;border-radius:4px;padding:0 2px;font-weight:800}
@@ -364,7 +370,7 @@ function ajudaBox(){
 }
 
 function start(){
-  stop();app.innerHTML="";
+  stop();app.innerHTML="";app.classList.remove("jogo");
   var lv=h("div",{class:"lv"});
   function drawLv(){lv.innerHTML="";SPEEDS.forEach(function(s,i){lv.appendChild(h("button",{class:i===speed?"on":null,on:{click:function(){speed=i;drawLv()}}},s[0]))})}
   drawLv();
@@ -404,7 +410,7 @@ function start(){
 }
 
 function play(){
-  stop();app.innerHTML="";
+  stop();app.innerHTML="";app.classList.add("jogo");
   G={list:shuffle(V.map(function(x){return x[1]})),i:0,ok:0,lives:3,col:1,cur:null,last:0,miss:[],good:[],over:false,toast:null,t0:performance.now()};
   var frase=h("p",{class:"frase"}),field=h("div",{class:"field"}),bas=h("div",{class:"baskets"}),say=h("p",{class:"say",role:"status"});
   var hud=h("div",{class:"hud"});
@@ -419,11 +425,14 @@ function play(){
       h("button",{class:"btn small pausebtn",on:{click:function(){if(PA.pause)PA.pause()}}},"⏸ Pause"),
       h("button",{class:"btn ghost small",on:{click:function(){stop();start()}}},"← Quit"))));
   app.appendChild(hud);app.appendChild(clock);if(PHASE===3)app.appendChild(frase);app.appendChild(field);app.appendChild(bas);app.appendChild(ctl);app.appendChild(say);
+  /* o campo ocupa o que sobra da tela: cestas e setas sempre à vista */
+  function fit(){if(!document.contains(field)){window.removeEventListener("resize",fit);return}var top=field.getBoundingClientRect().top+window.scrollY,rest=bas.offsetHeight+ctl.offsetHeight+22;field.style.height=Math.max(170,Math.min(520,window.innerHeight-top-rest))+"px"}
+  window.addEventListener("resize",fit);
   function drawHud(){hud.innerHTML="";
     hud.appendChild(h("div",null,h("span",{class:"label"},"Sorted"),h("b",null,G.ok+" / "+G.list.length)));
     hud.appendChild(h("div",null,h("span",{class:"label"},WORD.charAt(0).toUpperCase()+WORD.slice(1)),h("b",null,Math.min(G.i,G.list.length)+" / "+G.list.length)));
     hud.appendChild(h("div",null,h("span",{class:"label"},"Hearts"),h("b",null,"❤️".repeat(G.lives)+"🖤".repeat(3-G.lives))))}
-  drawHud();
+  drawHud();if(PHASE===3)frase.innerHTML="&nbsp;";window.scrollTo(0,0);fit();
   function toast(txt,sub,cls){if(G.toast&&G.toast.parentNode)G.toast.remove();G.toast=h("div",{class:"toast "+cls},txt,h("small",null,sub));field.appendChild(G.toast);var t=G.toast;setTimeout(function(){if(t.parentNode)t.remove()},1800)}
   function spawn(now){
     if(G.i>=G.list.length){end(true);return}
@@ -482,7 +491,7 @@ function end(win){
   if(rec)try{localStorage.setItem("wf-best-"+PHASE+"-"+speed,String(Math.round(el)))}catch(e){}
   setTimeout(function(){
     var miss=G.miss.length,stars=!win?0:miss===0?3:miss===1?2:1;
-    app.innerHTML="";
+    app.innerHTML="";app.classList.remove("jogo");
     var c=h("div",{class:"card"},h("span",{class:"label"},win?"You did it!":"Game over"),
       h("h1",null,win?"🏆 All "+WORD+"s sorted!":"💔 No hearts left"),
       h("div",{class:"stars","aria-label":stars+" stars"},"⭐".repeat(stars)+"☆".repeat(3-stars)),

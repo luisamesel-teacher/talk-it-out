@@ -1,7 +1,7 @@
 /* Fun modules (08/12): Halloween, Christmas and 15 anos, one point per lesson */
 var XF={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<b class="gsr">'+s+'</b>'},
  leg:function(a,b){return '<div class="gsleg"><span><i class="gsdot"></i>'+a+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+b+'</span></div>'},
- past:"\\b(\\w+ed|was|were|did|didn't|went|said|told|met|saw|had|got|gave|took|came|became|began|sat|spoke|thought|found|left|made|knew|fell|felt|ran|ate|drank|bought|brought|paid|heard|lost|broke|wrote|put|sent|sang|stood|held|kept|won|drove|forgot|understood|hit|cut|caught|rang|flew|threw|woke|hid|wore|slept|rode|swam|stole|bit)\\b",
+ past:"\\b(\\w+ed|was|were|did|didn't|went|said|told|met|saw|had|got|gave|took|came|became|began|sat|spoke|thought|found|left|made|knew|fell|felt|ran|ate|drank|bought|brought|paid|heard|lost|broke|wrote|put|sent|sang|stood|held|kept|won|drove|forgot|understood|hit|cut|caught|rang|flew|threw|woke|hid|wore|slept|rode|swam|stole|bit|blew|shook|shut|hurt|lit|froze|read|let|grew|built|spent|set|stuck|taught|drew|chose|rose|sank|lay|burnt)\\b",
  /* par = [uses,gx,hook,kw,hlt] of each point, in the order of GR */
  par:function(id,P){[USES,GX,HOOK,KW,HLT].forEach(function(o,k){o[id]=P.map(function(p){return p[k]})})},
  out:function(id,re){var f=function(a){if(a)for(var i=a.length-1;i>=0;i--)if(re.test(typeof a[i]==="string"?a[i]:JSON.stringify(a[i])))a.splice(i,1)},m=mod(id);
@@ -34,7 +34,7 @@ var XF={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["What did you do the night before?",["You worked on the costumes.","You went to a costume party.","You bought clothes in a shop."],"paraphrase","You made the costumes, and you finished at ten o'clock."],
   ["Mrs Carter knows you from last year.",["False","True","The text doesn't say"],"tfng","She didn't see you last year, and she asks if you are from around here."],
   ["Why did the boy get chocolate from Mr Lopez?",["Mr Lopez wanted to say sorry.","The boy's costume was the best.","The boy said “Trick or treat!”."],"inference","The boy ran home because of the mask, and Mr Lopez felt terrible."]];
- I.text.body="Dear diary, tonight I **went** trick-or-treating for the first time! I **was** a bit nervous, but it **was** so much fun. The streets **were** full of witches, ghosts and superheroes. On Maple Street it **started** to rain, so we **ran** under a big tree and **laughed** a lot. One woman **had** a giant pumpkin costume. She **gave** us apples, not candy, and the kids **weren't** happy! We **got** home at nine. I **ate** my last chocolate, and then my phone **rang**. It **was** my mum in Brazil: “So, **did** you **like** Halloween?” Of course I **did**!";
+ I.text.body="Dear diary, tonight I **went** trick-or-treating for the first time! I **was** a bit nervous, but it **was** so much fun. The streets **were** full of witches, ghosts and superheroes. On Maple Street it **started** to rain, so we **ran** under a big tree and **laughed** a lot. One woman **had** a giant pumpkin costume. She **gave** us apples, not candy, and the kids **weren't** happy! We **got** home at ten. I **ate** my last chocolate, and then my phone **rang**. It **was** my mum in Brazil: “So, **did** you **like** Halloween?” Of course I **did**!";
  I.text.pt="Querido diário, hoje à noite eu saí pedindo doces pela primeira vez! Fiquei com um friozinho na barriga, mas foi muito divertido. As ruas estavam cheias de bruxas, fantasmas e super-heróis. Na Maple Street começou a chover, então corremos para baixo de uma árvore grande e rimos muito. Uma mulher tinha uma fantasia de abóbora gigante. Ela nos deu maçãs, e não doces, e as crianças não ficaram felizes! Chegamos em casa às nove. Comi o meu último chocolate, e aí o meu celular tocou. Era a minha mãe, do Brasil: “E aí, gostou do Halloween?” Claro que gostei!";
  I.textQs=[
   ["What is the diary about?",["A new experience in another country.","A Halloween party at a school in Brazil.","A rainy night when the writer got lost."],"gist","It's the writer's first trick-or-treating, far from home."],
@@ -81,9 +81,9 @@ var XF={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   need:[["\\b(was|were|wasn't|weren't)\\s+(\\w+\\s+){0,3}\\w+ing\\b","Use was or were + -ing: We were telling stories.","Use was ou were + -ing: We were telling stories."],
    [XF.past,"Use the past simple: A big bird flew over our heads!","Use o past simple: A big bird flew over our heads!"],
    ["\\b(was|were|wasn't|weren't)\\s+(\\w+\\s+){0,3}\\w+ing\\b","Use was or were + -ing: My cousin was hiding.","Use was ou were + -ing: My cousin was hiding."]],
-  checks:[["\\b(did|didn't|did not)\\s+(\\w+\\s+){0,2}(went|saw|had|made|got|came|gave|ate|ran|fell|took|liked|played|danced|watched|wanted|walked|enjoyed|visited|started|stayed|loved|screamed|laughed)\\b","After did or didn't, use the base verb: I didn't see it.","Depois de did ou didn't, use o verbo na forma base: I didn't see it."],
+  checks:[["\\b(did|didn't|did not)\\s+((i|you|he|she|it|we|they|(the|my|your|our)\\s+\\w+)\\s+)?(went|saw|had|made|got|came|gave|ate|ran|fell|took|liked|played|danced|watched|wanted|walked|enjoyed|visited|started|stayed|loved|screamed|laughed)\\b","After did or didn't, use the base verb: I didn't see it.","Depois de did ou didn't, use o verbo na forma base: I didn't see it."],
    ["\\b(was|were)\\s+(go|walk|dance|wait|sit|eat|play|watch|run|take|wear|laugh|scream|tell|talk|sleep|hide|cook|drive|listen|look)\\b","After was or were, add -ing: We were walking.","Depois de was ou were, use -ing: We were walking."],
-   ["\\b(i|he|she|it)\\s+were\\s+\\w+ing\\b","With I, he, she and it, use was: I was walking.","Com I, he, she e it, use was: I was walking."],
+   ["(?<!and )\\b(i|he|she|it)\\s+were\\s+\\w+ing\\b","With I, he, she and it, use was: I was walking.","Com I, he, she e it, use was: I was walking."],
    ["\\b(we|they|you)\\s+was\\b","With we, you and they, use were: We were waiting.","Com we, you e they, use were: We were waiting."],
    ["\\b(i|he|she|we|they)\\s+(going|walking|dancing|waiting|sitting|eating|playing|watching|running|wearing|laughing|telling|talking|sleeping|hiding|cooking|driving|listening|looking)\\b","Don't forget was or were: We were walking.","Não esqueça was ou were: We were walking."]],
   prac:[
@@ -310,7 +310,7 @@ var XF={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.match=[["🎄","Christmas tree"],["🎁","present"],["🎅","Santa Claus"],["⭐","star"],["🦌","reindeer"],["🕯️","candle"],["☕","mug"],["💌","card"]];
  m.build=["We are going to visit my grandparents.","What are you going to cook for dinner?","I'm going to learn a carol.","Who is going to wash the dishes?"];
  ["I will send you a Christmas card.","Santa Claus brings presents for the children."].forEach(function(s){if(m.raceX.indexOf(s)<0)m.raceX.push(s)});
- m.quiz.push(["My cousins ___ sleep at our house. The beds are ready.",["are going to","is going to","going to"],"It's a plan for my cousins, so use are going to."],["What time ___ open the presents?",["are we going to","we are going to","do we going to"],"In a question, are comes before we."],["I can't find my glasses. — Wait, ___ help you.",["I'll","I","I'm"],"It's an offer, so use I'll."],["Your secret is safe. I ___ tell anyone.",["won't","don't will","willn't"],"It's a promise. The negative of will is won't."]);
+ m.quiz.push(["My cousins ___ sleep at our house. The beds are ready.",["are going to","is going to","going to"],"It's a plan for my cousins, so use are going to."],["What time ___ open the presents?",["are we going to","we are going to","do we going to"],"In a question, are comes before we."],["The tree is falling! — Don't worry, ___ hold it.",["I'll","I","I'm"],"It's an offer, so use I'll."],["Your secret is safe. I ___ tell anyone.",["won't","don't will","willn't"],"It's a promise. The negative of will is won't."]);
  m.sit.turns[0][2]="It's a plan that you already have, so use I'm going to + verb.";m.sit.turns[2][0]="Christmas on the beach! By the way, do you have your Secret Santa gift?";m.sit.turns[2][2]="You decide now, so use I'll + verb.";
  m.sit.turns[1][1]=["No, it's summer! We often go to the beach.","No, it's summer! We often goes to the beach.","No, is summer! We often go to the beach."];m.sit.turns[1][2]="Use go with we, and don't forget it: it's summer.";
  CAN[id]="talk about my Christmas plans, and offer to help with a gift or a party";PTX_CAN[id]="Eu consigo falar dos meus planos de Natal e oferecer ajuda com um presente ou uma festa.";
@@ -339,7 +339,8 @@ var XF={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
 /* ---------- Sweet 16 × quinceañera × 15 anos (B1): 1 both · 2 less, fewer, not as … as. Whereas only starts at B2 ---------- */
 (function(){
  var id="fifteen",m=mod(id),I=INPUT2[id],A="Both: the two together",Q="Less, fewer, not as … as: comparing two places",W="While: a difference in one sentence",y=XF.y,r=XF.r,leg=XF.leg;
- XF.out(id,/whereas/);
+ XF.out(id,/whereas|^We can choose either date|^Either Friday and/);
+ m.sit.turns[1][2]="Turning 15 is the subject, so use -ing. Then say more important than.";m.sit.turns[3][0]="My sister's Sweet 16 was just a party with friends. Is a festa de 15 anos very different?";
  m.g="Both · less, fewer, not as … as";m.sit.pic="👗🎂💃";
  GRSET(id,"More, less, as … as",{t:Q,use:"Use not as + adjective + as to say that one place is smaller, cheaper or worse than another. Less is the opposite of more. Use less with adjectives and uncountable nouns, and fewer with plural nouns.",pt:"Not as + adjetivo + as = não tão … quanto. Less = menos, com adjetivo (less expensive) e com substantivo incontável (less space). Fewer = menos, com substantivo no plural (fewer guests).",
   form:[["not as + adjective + as","The pizzeria isn't as big as the party room."],["less + adjective","The party room is less expensive."],["less + uncountable noun","There's less space at the pizzeria."],["fewer + plural noun","I had fewer guests last year."],["✗","less guests, fewer formal, as big than"]],ex:["The party room is less expensive.","Last year I had fewer guests.","It isn't as easy as it looks."],bad:["I had less guests last year.","I had fewer guests last year."]});
@@ -364,7 +365,7 @@ var XF={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["them","No. My parents said, “A party or a year in Brazil. We can't pay for **both**!”","Não. Os meus pais disseram: “Uma festa ou um ano no Brasil. Não podemos pagar os dois!”"],
   ["me","And you chose Brazil! Are you sorry now?","E você escolheu o Brasil! Está arrependida agora?"],
   ["them","Not at all. But when I see these photos, I want **both**!","Nem um pouco. Mas, quando vejo estas fotos, quero os dois!"],
-  ["me","Then let's talk to your host family. **Both of us** can ask them tonight!","Então vamos falar com a família que hospeda você. Nós dois podemos pedir hoje à noite!"]];
+  ["me","Then let's talk to your host family. **Both of us** can ask them tonight!","Então vamos falar com a família que hospeda você. Nós dois(duas) podemos pedir hoje à noite!"]];
  I.brk=[0,4,8,11];I.ans=[-1,1,7,12];
  I.convQs=[
   ["What is the conversation mainly about?",["Big birthday parties in different countries.","Photos of a family wedding in Mexico.","A trip that Emily wants to cancel."],"gist","You compare parties in Brazil and Mexico, and then talk about Emily's sixteenth birthday."],

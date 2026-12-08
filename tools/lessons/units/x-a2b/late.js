@@ -29,22 +29,22 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["them","No problem. There's your lunch for tomorrow!","Sem problema. O seu almoço de amanhã está garantido!"]];
  I.brk=[0,5,8];I.ans=[-1,3,7,11];
  I.convQs=[
-  ["What are you and Jess talking about?",["The food you want tonight.","A problem with your food.","A table for next weekend."],"gist","You order drinks, main dishes and nachos."],
-  ["Why does Jess go away and come back later?",["You need time to choose.","The kitchen isn't open yet.","One of your friends is late."],"inference","“We're still deciding” means that you need a few more minutes."],
-  ["Who is the vegetarian?",["A friend at your table.","The server called Jess.","The person who orders."],"inference","You order the pasta for your friend and the steak for you."],
+  ["What are you and Kayla talking about?",["The food you want tonight.","A problem with your food.","A table for next weekend."],"gist","You order drinks, main dishes and nachos."],
+  ["Why does Kayla go away and come back later?",["You need time to choose.","The kitchen isn't open yet.","One of your friends is late."],"inference","“We're still deciding” means that you need a few more minutes."],
+  ["Who is the vegetarian?",["A friend at your table.","The server called Kayla.","The person who orders."],"inference","You order the pasta for your friend and the steak for you."],
   ["Why do you ask for a box?",["There is too much food for four.","The nachos are for another table.","You want to eat outside."],"inference","One plate of nachos is for six people, so you take the rest home."]];
- I.text.body="We went to Rosie's on our first night in LA, and we loved it. The server, Jess, was friendly and patient. First we asked, “**Could we have** some tap water?” It was free! Then I ordered an entrée salad, and a giant plate arrived. In the US, the entrée is the main dish, not the starter! My friend said, “**I'll have** the steak, medium-rare,” and it was perfect. At the end we asked, “**Can we get** a box, please?” A lot of people take the rest home. Be careful with the check. Tax isn't in the menu prices, and people usually leave a tip of about 20%. We only made one mistake. We ate too much! Next time, **I'd like** to try the burger.";
- I.text.pt="Fomos ao Rosie's na nossa primeira noite em LA e adoramos. A garçonete, a Jess, foi simpática e paciente. Primeiro perguntamos: “Pode trazer água da torneira?” Era de graça! Depois eu pedi uma “entrée salad”, e chegou um prato gigante. Nos EUA, entrée é o prato principal, e não a entrada! Um amigo meu disse: “Vou querer o bife, ao ponto para mal passado”, e estava perfeito. No final perguntamos: “Pode trazer uma embalagem para viagem, por favor?” Muita gente leva o resto para casa. Cuidado com a conta. O imposto não está nos preços do cardápio, e as pessoas costumam deixar uma gorjeta de uns 20%. Só cometemos um erro. Comemos demais! Na próxima vez, eu quero provar o hambúrguer.";
+ I.text.body="We went to Rosie's on our first night in LA, and we loved it. The server, Kayla, was friendly and patient. First we asked, “**Could we have** some tap water?” It was free! Then I ordered an entrée salad, and a giant plate arrived. In the US, the entrée is the main dish, not the starter! My friend said, “**I'll have** the steak, medium-rare,” and it was perfect. At the end we asked, “**Can we get** a box, please?” A lot of people take the rest home. Be careful with the check. Tax isn't in the menu prices, and people usually leave a tip of about 20%. We only made one mistake. We ate too much! Next time, **I'd like** to try the burger.";
+ I.text.pt="Fomos ao Rosie's na nossa primeira noite em LA e adoramos. A garçonete, a Kayla, foi simpática e paciente. Primeiro perguntamos: “Pode trazer água da torneira?” Era de graça! Depois eu pedi uma “entrée salad”, e chegou um prato gigante. Nos EUA, entrée é o prato principal, e não a entrada! Um amigo meu disse: “Vou querer o bife, ao ponto para mal passado”, e estava perfeito. No final perguntamos: “Pode trazer uma embalagem para viagem, por favor?” Muita gente leva o resto para casa. Cuidado com a conta. O imposto não está nos preços do cardápio, e as pessoas costumam deixar uma gorjeta de uns 20%. Só cometemos um erro. Comemos demais! Na próxima vez, eu quero provar o hambúrguer.";
  I.textQs=[
   ["What is this text?",["A visitor's opinion of a restaurant.","A server's advice to new cooks.","A complaint about a bad dinner."],"gist","A tourist tells other people about a good dinner at Rosie's."],
   ["In the US, an “entrée” is…",["the main part of the meal.","a small dish before the meal.","something sweet after the meal."],"vocab","Be careful! In Brazil, entrada is the first dish. In the US, the entrée is the main dish."],
   ["What was the surprise with the salad?",["The size.","The price.","The taste."],"inference","A giant plate arrived, because the entrée is the main dish."],
   ["At Rosie's, you pay more than the price on the menu.",["True","False","The text doesn't say"],"tfng","You also pay tax, and people usually leave a tip."]];
- I.l2={who:"Server",name:"Jess",
+ I.l2={who:"Server",name:"Kayla",
   sit:{t:"A problem with the soup",en:"Your mom is visiting you in Los Angeles, and today is her birthday. You are having dinner at Rosie's, and the server asks about the food.",pt:"A sua mãe está visitando você em Los Angeles, e hoje é o aniversário dela. Vocês estão jantando no Rosie's, e a garçonete pergunta sobre a comida.",pic:"🍲🧂🎂"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
   warm:[
-   ["Good evening! ___ have the chicken, please.",["I'll","I'm","I do"],"recall","To order your food, say I'll have…"],
+   ["Good evening! ___ have the chicken, please.",["I'll","I'm","I'll to"],"recall","To order your food, say I'll have…"],
    ["___ we have a table outside, please?",["Could","Are","Would"],"recall","To ask politely, use Could we have…?"],
    ["I'd ___ a glass of orange juice, please.",["like","likes","liking"],"recall","I'd like is always the same: I'd like a glass of juice."],
    ["Would you like ___ the dessert menu?",["to see","see","seeing"],"recall","After would like, use to + verb: to see."]],
@@ -60,13 +60,13 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["them","Great! And is the music OK for you?","Que bom! E a música, está boa para vocês?"],
    ["me","Well, it's **too** loud. My mom can't hear my jokes!","Bom, está alta demais. A minha mãe não consegue ouvir as minhas piadas!"],
    ["them","Maybe she's **very** lucky! Now, here's a surprise from the chef.","Talvez ela tenha muita sorte! Agora, uma surpresa do chef."],
-   ["me","A birthday cake! Wow, it's **absolutely** huge! Thank you, Jess!","Um bolo de aniversário! Uau, é simplesmente enorme! Obrigado(a), Jess!"]],
+   ["me","A birthday cake! Wow, it's **absolutely** huge! Thank you, Kayla!","Um bolo de aniversário! Uau, é simplesmente enorme! Obrigado(a), Kayla!"]],
   brk:[0,4,8],ans:[-1,3,7,10],
   convQs:[
-   ["What happens at the birthday dinner?",["The server solves a problem.","The family leaves very early.","The server forgets the cake."],"gist","Jess brings a better soup, and then a surprise from the chef."],
+   ["What happens at the birthday dinner?",["The server solves a problem.","The family leaves very early.","The server forgets the cake."],"gist","Kayla brings a better soup, and then a surprise from the chef."],
    ["What does your mom need?",["A warmer soup with less salt.","A bigger soup with more salt.","A steak and some cold water."],"paraphrase","The first soup is a bit cold, and it's too salty."],
    ["How does your mom probably feel about the second soup?",["She likes it.","It's too hot for her.","It isn't a big change."],"inference","It's very hot, and the taste is absolutely perfect."],
-   ["Why does Jess say “Maybe she's very lucky”?",["She's joking about your jokes.","She loves this kind of music.","She thinks the dinner is cheap."],"inference","Your mom can't hear your jokes. Jess says that this is maybe a good thing!"]],
+   ["Why does Kayla say “Maybe she's very lucky”?",["She's joking about your jokes.","She loves this kind of music.","She thinks the dinner is cheap."],"inference","Your mom can't hear your jokes. Kayla says that this is maybe a good thing!"]],
   nuT:Q,nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],nuEx:{},
   nuX:[{ey:["Useful expressions","Expressões úteis"],t:"Useful expressions: a problem with your food",use:"Start with sorry or excuse me. Then say the problem and ask for help.",pt:"Comece com sorry ou excuse me. Depois diga o problema e peça ajuda.",
    form:[["The problem","Excuse me, there's a problem with my soup."],["The wrong dish","Sorry, I didn't order this."],["Hot food","Could you heat it up, please?"],["Another one","Could I have another one, please?"]],
@@ -83,14 +83,14 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   checks:[["\\bvery\\s+(perfect|delicious|amazing|terrible|huge|tiny|fantastic|freezing|enormous|awful|wonderful|excellent|horrible)\\b","Strong adjectives take absolutely or really: absolutely delicious.","Adjetivo forte pede absolutely ou really: absolutely delicious."],
    ["\\babsolutely\\s+(good|bad|big|small|cold|hot|nice|cheap|expensive|old|new|tasty|salty|sweet|noisy|loud|quiet|friendly|comfortable|tired|hungry)\\b","Good and cold are normal adjectives, so use very: very good.","Good e cold são adjetivos normais, então use very: very good."],
    ["\\b(too|very) much (expensive|cheap|big|small|hot|cold|salty|sweet|spicy|loud|noisy|slow|long|dry|hard|full|good|bad|nice|friendly|tasty)\\b","Say too or very and the adjective, with no much: too salty.","Diga too ou very e o adjetivo, sem much: too salty."],
-   ["\\b(food|soup|cake|place|service|music|restaurant|waiter|coffee|pizza) (absolutely|very|too|a bit)\\s+\\w+","Don't forget is or was: The soup was very good.","Não esqueça is ou was: The soup was very good."]],
+   ["(?<!\\b(like|liked|love|loved|enjoyed|find|found|thought)\\s+(the|their|this|that)\\s+(\\w+\\s+)?)\\b(food|soup|cake|place|service|music|restaurant|waiter|coffee|pizza) (absolutely|very|too|a bit)\\s+\\w+","Don't forget is or was: The soup was very good.","Não esqueça is ou was: The soup was very good."]],
   prac:[
    ["Try this ice cream! It's ___ amazing!",["absolutely","very much","too much"],"grammar","Amazing is a strong adjective, so use absolutely."],
    ["I can't eat this curry. It's ___ spicy for me.",["too","too much","absolutely"],"grammar","It's more spicy than you want. It's a problem, so use too."],
    ["The waiter was ___ nice to our children.",["very","absolutely","a lot"],"grammar","Nice is a normal adjective, so use very."],
    ["Sorry, but my coffee is ___ cold.",["a bit","a lot","much"],"grammar","A bit makes the problem sound smaller and more polite."],
    ["The portions are ___ enormous. One plate is for three people!",["absolutely","a bit","very much"],"grammar","Enormous is a strong adjective. It means very, very big."],
-   ["We can't order dessert. We don't have ___ money.",["enough","too much","a few"],"grammar","You need more money for dessert, so you don't have enough."],
+   ["We can't order dessert. We don't have ___ money.",["enough","many","a few"],"grammar","You need more money for dessert, so you don't have enough."],
    ["This café is ___ than the place in the hotel.",["cheaper","more cheap","cheap"],"grammar","Cheap is a short adjective, so it takes -er: cheaper."]],
   cans:[["I can say I love the food: The cake is absolutely delicious!","Eu sei dizer que adorei a comida: The cake is absolutely delicious!"],["I can say what is wrong with a dish: It's too salty.","Eu sei dizer o que há de errado com um prato: It's too salty."],["I can complain politely: I'm sorry, but my soup is a bit cold.","Eu sei reclamar com educação: I'm sorry, but my soup is a bit cold."]]};
  I.l2.nuEx[Q]=["My steak is absolutely delicious!","The soup is too salty for her.","It's a bit cold.","She's really hungry!"];
@@ -127,7 +127,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    leg:leg("Rosa = os outros verbos da história","Amarelo = pedir com educação"),
    tip:'Em português, “Eu quero uma limonada” é normal num restaurante. Em inglês, I want soa grosseiro com o garçom. Diga '+y("I'd like")+' ou '+y("I'll have")+'.'}};
  GSL[id][Q]={
-  story:'It '+r("is")+' your mom\'s birthday. Your steak '+r("is")+' '+y("absolutely")+' delicious, but her soup '+r("is")+' '+y("a bit")+' cold and '+y("too")+' salty. Jess '+r("brings")+' another soup. It '+r("is")+' '+y("very")+' hot. Then a cake '+r("arrives")+', and it '+r("is")+' '+y("absolutely")+' huge!',
+  story:'It '+r("is")+' your mom\'s birthday. Your steak '+r("is")+' '+y("absolutely")+' delicious, but her soup '+r("is")+' '+y("a bit")+' cold and '+y("too")+' salty. Kayla '+r("brings")+' another soup. It '+r("is")+' '+y("very")+' hot. Then a cake '+r("arrives")+', and it '+r("is")+' '+y("absolutely")+' huge!',
   leg:leg("Pink = the verbs in the story","Yellow = how strong the adjective is"),
   rule:"Use very with normal adjectives and absolutely with strong ones. Use too for a problem.",
   uses:[{n:"Normal or strong?",v:{two:[["very","good, hot, big",1],["absolutely","delicious, huge",1]]},u:"Strong adjectives already mean very good or very big.",e:"My steak is [absolutely] delicious!"},
@@ -147,7 +147,8 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.sit.turns[0]=["Hi guys! Are you ready to order?",["Sorry, could we have a few more minutes?","Sorry, could we to have a few more minutes?","Sorry, could us have a few more minutes?"],"Ask for time with Could we have…?"];
  m.sit.turns[2]=["Okay! What can I get you?",["I'll have the steak, medium-rare, please.","I'll to have the steak, medium-rare, please.","I have like the steak, medium-rare, please."],"To order your food, say I'll have…"];
  m.build=["We'd like to order now, please.","Could we have a few more minutes?","I'll have the steak and a salad.","Can I get a box for this?","Could we get the check, please?","I'd like to book a table for four."];
- XA.out(id,["You want to order a burger:","Can I ___ a box for this?","How do you say $1,300?","In the US, an entrée is…","The main dish in a US menu","Steak with no pink at all is…","More soda, no extra cost:","Water with bubbles is…","___ a vegetarian option?|Is there|Are there|There is","___ any nuts in this salad?","A table for three ___","You need more time to choose.","You want the rest of your food at home:","The cake was very delicious.","My steak was too wonderful.","The cake was ___ delicious!","Can I get a ___ water?","On the phone, you want a table:"]);
+ XA.out(id,["You want to order a burger:","Can I ___ a box for this?","How do you say $1,300?","In the US, an entrée is…","The main dish in a US menu","Steak with no pink at all is…","More soda, no extra cost:","Water with bubbles is…","___ a vegetarian option?|Is there|Are there|There is","___ any nuts in this salad?","A table for three ___","You need more time to choose.","You want the rest of your food at home:","The cake was very delicious.","My steak was too wonderful.","The cake was ___ delicious!","Can I get a ___ water?","On the phone, you want a table:","The dinner was ___ wonderful! Thank you, Jess."]);
+ EXP[id]=EXP[id].map(function(x){return x.replace("Sou alérgico a","Sou alérgico(a) a")});
  m.quiz=m.quiz.filter(function(q){return !/^(A table for four|Can I ___ to the manager|___ a vegetarian|In the US, the entr|You pay for|How much do people|Host: |Water with gas|In the UK|Burger \$|I can't eat this soup)/.test(q[0])});
  m.quiz=[["___ the mushroom soup, please.",["I'll have","I'm have","I have to"],"To order your food, say I'll have…"],["Could we ___ some ice, please?",["have","to have","having"],"After could we, use the verb with no to."],["What ___ to drink?",["would you like","you would like","do you would like"],"In a question, would comes before you."],["We'd like ___ a table for tonight.",["to book","book","booking"],"After we'd like, use to + verb."],["Can I ___ a glass of water for my son?",["get","to get","getting"],"After can I, use the verb with no to."],["This lemonade is ___ perfect on a hot day!",["absolutely","very much","too much"],"Perfect is a strong adjective, so use absolutely."],["My burger is ___ big. I can't finish it!",["too","too much","absolutely"],"It's a problem, so use too."]].concat(m.quiz,[["In the US, the entrée is…",["the main dish","the starter","the dessert"],"Be careful! In Brazil, entrada is the starter."],["You pay for everyone. You say…",["It's on me.","It's for me.","I'm on it."],"It's on me means that you pay for all the food."],["Water with gas is…",["sparkling water","tap water","still water"],"Sparkling water has gas."]]);
  m.speed=[["I'd like order now, please.",0,"I'd like to order now, please."],["Is there a vegetarian option?",1],["Could we to have the check?",0,"Could we have the check?"],["We're still deciding.",1],["The soup is too much salty.",0,"The soup is too salty."],["Keep the change.",1],["What you would like to eat?",0,"What would you like to eat?"],["It's on me.",1]];
@@ -155,9 +156,9 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  CAN[id]="order politely in a restaurant, describe the food and solve a problem with a dish";PTX_CAN[id]="Eu consigo pedir com educação num restaurante, descrever a comida e resolver um problema com um prato.";
  PTX_LS[id]={
   l1:{sit:{t:"Jantar em Los Angeles"},convQs:[
-   ["Sobre o que você e a Jess estão conversando?",["A comida que vocês querem hoje à noite.","Um problema com a comida.","Uma mesa para o próximo fim de semana."],"Vocês pedem as bebidas, os pratos principais e os nachos."],
-   ["Por que a Jess sai e volta mais tarde?",["Vocês precisam de tempo para escolher.","A cozinha ainda não abriu.","Um dos seus amigos está atrasado."],"“We're still deciding” quer dizer que vocês precisam de mais uns minutos."],
-   ["Quem é vegetariano?",["Uma pessoa amiga que está na sua mesa.","A garçonete chamada Jess.","A pessoa que faz o pedido."],"Você pede a massa para a sua amiga e o bife para você."],
+   ["Sobre o que você e a Kayla estão conversando?",["A comida que vocês querem hoje à noite.","Um problema com a comida.","Uma mesa para o próximo fim de semana."],"Vocês pedem as bebidas, os pratos principais e os nachos."],
+   ["Por que a Kayla sai e volta mais tarde?",["Vocês precisam de tempo para escolher.","A cozinha ainda não abriu.","Um dos seus amigos está atrasado."],"“We're still deciding” quer dizer que vocês precisam de mais uns minutos."],
+   ["Quem é vegetariano?",["Uma pessoa amiga que está na sua mesa.","A garçonete chamada Kayla.","A pessoa que faz o pedido."],"Você pede a massa para a sua amiga e o bife para você."],
    ["Por que você pede uma embalagem?",["Tem comida demais para quatro pessoas.","Os nachos são para outra mesa.","Você quer comer lá fora."],"Um prato de nachos dá para seis pessoas, então vocês levam o resto para casa."]],
    textQs:[
    ["O que é este texto?",["A opinião de um visitante sobre um restaurante.","Conselhos de uma garçonete para cozinheiros novos.","Uma reclamação sobre um jantar ruim."],"Um turista conta a outras pessoas sobre um bom jantar no Rosie's."],
@@ -168,10 +169,10 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    nuX:[{t:"Expressões úteis: um problema com a comida",use:"Comece com sorry ou excuse me. Depois diga o problema e peça ajuda.",form:["O problema","O prato errado","Comida quente","Outro prato"]}],
    warm:[[null,null,"Para pedir a comida, diga I'll have…"],[null,null,"Para pedir com educação, use Could we have…?"],[null,null,"I'd like não muda: I'd like a glass of juice."],[null,null,"Depois de would like, use to + verbo: to see."]],
    convQs:[
-   ["O que acontece no jantar de aniversário?",["A garçonete resolve um problema.","A família vai embora muito cedo.","A garçonete esquece o bolo."],"A Jess traz uma sopa melhor e depois uma surpresa do chef."],
+   ["O que acontece no jantar de aniversário?",["A garçonete resolve um problema.","A família vai embora muito cedo.","A garçonete esquece o bolo."],"A Kayla traz uma sopa melhor e depois uma surpresa do chef."],
    ["Do que a sua mãe precisa?",["De uma sopa mais quente e com menos sal.","De uma sopa maior e com mais sal.","De um bife e água gelada."],"A primeira sopa está um pouco fria e salgada demais."],
    ["O que a sua mãe provavelmente acha da segunda sopa?",["Ela gosta.","Está quente demais para ela.","Não muda muita coisa."],"Está bem quente, e o sabor está perfeito."],
-   ["Por que a Jess diz “Maybe she's very lucky”?",["Ela está brincando sobre as suas piadas.","Ela adora esse tipo de música.","Ela acha que o jantar é barato."],"A sua mãe não consegue ouvir as suas piadas. A Jess diz que talvez isso seja bom!"]],
+   ["Por que a Kayla diz “Maybe she's very lucky”?",["Ela está brincando sobre as suas piadas.","Ela adora esse tipo de música.","Ela acha que o jantar é barato."],"A sua mãe não consegue ouvir as suas piadas. A Kayla diz que talvez isso seja bom!"]],
    prac:[[null,null,"Amazing é um adjetivo forte, então use absolutely."],[null,null,"Está mais apimentado do que você quer. É um problema, então use too."],[null,null,"Nice é um adjetivo normal, então use very."],[null,null,"A bit faz o problema parecer menor e deixa a frase mais educada."],[null,null,"Enormous é um adjetivo forte. Quer dizer muito, muito grande."],[null,null,"Falta dinheiro para a sobremesa, então vocês não têm o suficiente: enough."],[null,null,"Cheap é um adjetivo curto, então leva -er: cheaper."]]}};
  LESSON_GAME[id]=["race","penalty"];
 })();
@@ -210,7 +211,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["You can talk to a pharmacist…",["without an appointment.","only with insurance.","only in the morning."],"paraphrase","In Ireland, you don't need an appointment to talk to a pharmacist."],
   ["The writer paid a lot of money for the doctor.",["False","True","The text doesn't say"],"tfng","The insurance paid for everything."]];
  I.l2={who:"Doctor",name:"Dr Morgan",
-  sit:{t:"Back at the doctor's",en:"Three days later, you are back at Dr Morgan's. Your stomach is fine, but you fell on a walk near the sea.",pt:"Três dias depois, você está de volta ao consultório da Dr Morgan. A barriga está ótima, mas você caiu numa caminhada perto do mar.",pic:"🦶🧊✈️"},
+  sit:{t:"Back at the doctor's",en:"Three days later, you are back at Dr Morgan's. Your stomach is fine, but you fell on a walk near the sea.",pt:"Três dias depois, você está de volta ao consultório da Dra. Morgan. A barriga está ótima, mas você caiu numa caminhada perto do mar.",pic:"🦶🧊✈️"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
   warm:[
    ["My shoulders ___ after a day at the computer.",["hurt","hurts","hurting"],"recall","Shoulders is plural, so use hurt with no -s."],
@@ -219,7 +220,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["Where ___ it hurt?",["does","is","do"],"recall","Hurt is a verb. With it, the question takes does."]],
   conv:[
    ["them","Hello again! How's your stomach?","Olá de novo! Como está a barriga?"],
-   ["me","Fine, thanks! But I fell on some wet rocks, and my foot hurts.","Ótima, obrigado(a)! Mas caí numas pedras, e o meu pé dói."],
+   ["me","Fine, thanks! But I fell on some wet rocks, and my foot hurts.","Ótima, obrigado(a)! Mas caí numas pedras molhadas, e o meu pé está doendo."],
    ["them","Oh no! Let me have a look. Can you walk on it?","Ah, não! Deixe eu dar uma olhada. Você consegue pisar?"],
    ["me","A little. **Should** I **go** to the hospital?","Um pouco. Eu devo ir ao hospital?"],
    ["them","No, it isn't broken. But you **should rest** it for a few days.","Não, não está quebrado. Mas você deveria repousar por alguns dias."],
@@ -312,7 +313,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  GXWHY[id]=[{x:["I'm with a headache","I feel me sick"],pt:["[Estou com] dor de cabeça.","[Me sinto] mal."],en:["I [have] a headache.","I [feel] sick."],tip:"Sintoma usa have. Feel vem sem me."},
   {x:["You should to rest","Do I should go?"],pt:["Você [deveria descansar].","[Devo ir]?"],en:["You [should rest].","[Should] I [go]?"],tip:"Depois de should, o verbo vem sem to. Na pergunta, should vem primeiro."},
   {x:["I have a fever since Monday"],pt:["[Estou com] febre [há] três dias."],en:["I['ve had] a fever [for] three days."],tip:"Um problema que começou antes e continua usa have had, com for ou since."}];
- WV[id]=["🤢|stomach ache|dor de barriga|a pain in your stomach","🤕|headache|dor de cabeça|a pain in your head","🌡️|fever|febre|your body is too hot because you are ill","🤧|cold|resfriado|an illness with a runny nose","😷|cough|tosse|air comes out of your mouth with a noise","😵‍💫|dizzy|tonto|you feel that the room is moving","🦵|knee|joelho|the middle part of your leg","🦶|foot|pé|the part of the body inside your shoe (plural: feet)","💪|shoulder|ombro|the part of the body at the top of your arm","👂|earache|dor de ouvido|a pain in your ear","🧊|ice|gelo|very cold water that is hard","📋|prescription|receita médica|the doctor's paper for your medicine","📅|appointment|consulta, hora marcada|a time to see the doctor"];
+ WV[id]=["🤢|stomach ache|dor de barriga|a pain in your stomach","🤕|headache|dor de cabeça|a pain in your head","🌡️|fever|febre|your body is too hot because you are ill","🤧|cold|resfriado|an illness with a runny nose","😷|cough|tosse|air comes out of your mouth with a noise","😵‍💫|dizzy|tonto(a)|you feel that the room is moving","🦵|knee|joelho|the middle part of your leg","🦶|foot|pé|the part of the body inside your shoe (plural: feet)","💪|shoulder|ombro|the part of the body at the top of your arm","👂|earache|dor de ouvido|a pain in your ear","🧊|ice|gelo|very cold water that is hard","📋|prescription|receita médica|the doctor's paper for your medicine","📅|appointment|consulta, hora marcada|a time to see the doctor"];
  EXP[id]=["c|How long have you had it?|The doctor asks when the problem started.|Há quanto tempo você está com isso?|You have a bad cough. How long have you had it?","c|What a relief!|You say this when you stop worrying.|Que alívio!|It isn't broken. What a relief!","c|Get well soon!|You say this to a person who is ill.|Melhoras!|I heard you have a cold. Get well soon!"].concat(EXP[id]);
  m.match=[["🦷","tooth"],["👂","ear"],["🦵","leg"],["🦶","foot"],["🌡️","thermometer"],["📋","prescription"],["🤕","headache"],["🧊","ice"]];
  m.sit.turns=[["Good afternoon. What seems to be the problem?",["I've got a fever and my stomach hurts.","I'm with fever and my stomach hurt me.","I have fever and my stomach is hurts."],"To talk about symptoms, say I've got a fever and My stomach hurts."],
@@ -323,6 +324,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.quiz=[["My back ___ when I sit for a long time.",["hurts","hurt me","is hurt"],"My back is one thing, so use hurts."],["I've got ___ headache.",["a","an","—"],"Use a with headache, cold, cough and fever."],["Do you feel ___ today?",["better","more good","weller"],"Use feel and an adjective. The comparative of well is better."],["My son ___ a sore throat and a runny nose.",["has","is with","have"],"In English you have a symptom."],["My ears ___ when the plane goes down.",["hurt","hurts","hurting"],"Ears is plural, so use hurt with no -s."],["I feel ___. I need to sit down.",["sick","sickness","a sick"],"After feel, use an adjective: sick, dizzy, tired."],["You ___ stay in bed today. You have a fever.",["should","should to","shoulds"],"After should, use the verb with no to."],["The paper the doctor gives you to buy medicine is a ___.",["prescription","recipe","receipt"],"A recipe is for cooking. A receipt is from a shop."]];
  m.speed=[["I have a pain of head.",0,"I have a headache."],["My legs hurt.",1],["I'm feeling dizzy.",1],["I am with a cold.",0,"I have a cold."],["She has a sore throat.",1],["My throat hurt me now.",0,"My throat hurts now."],["You should to see a doctor.",0,"You should see a doctor."],["I need to make an appointment.",1]];
  XA.out(id,["My head ___.|","My ear ___.|","My back ___.|","My feet ___ after the walk.","I have a sore throath."]);
+ BD["I'm allergic to bees."]=BD["I'm allergic to bees."].replace("alérgico a","alérgico(a) a");
  /* Portuguese that was missing */
  [["He has a food allergy.","Ele tem alergia alimentar."],["My little brother has a cold.","O meu irmãozinho está resfriado."],["Every spring I sneeze because I have hay fever.","Toda primavera eu espirro porque tenho rinite alérgica."],["You must see a doctor.","Você precisa ir ao médico."],["She has a high temperature.","Ela está com febre alta."],["I think I have the flu.","Acho que estou com gripe."],["I ate too much and now I have a stomachache.","Comi demais e agora estou com dor de barriga."]].forEach(function(x){var p=BD[x[0]]&&BD[x[0]].split("|");if(p&&!p[2]){p[2]=x[1];BD[x[0]]=p.join("|")}});
  ["You should stay in bed today."].forEach(function(s){if(m.raceX.indexOf(s)<0)m.raceX.push(s)});
@@ -332,7 +334,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["O que acontece na consulta?",["Você descobre por que está passando mal.","Você recebe comprimidos fortes.","Você marca uma nova consulta."],"A médica faz perguntas e descobre o motivo: comida demais."],
    ["A dor começou hoje de manhã.",["Falso","Verdadeiro","O texto não diz"],"Você já estava com a dor há dois dias antes da consulta."],
    ["Por que você diz “Ouch!”?",["A médica toca no lugar que dói.","A médica diz que você está com febre.","As suas costas doem quando você se senta."],"A médica toca no seu lado esquerdo, e dói bem ali."],
-   ["O que a Dr Morgan provavelmente pensa?",["Você comeu demais.","Você trabalha demais.","Você dormiu demais."],"Ela ouve sobre o peixe com batata frita e o sorvete e diz que não é grave."]],
+   ["O que a Dra. Morgan provavelmente pensa?",["Você comeu demais.","Você trabalha demais.","Você dormiu demais."],"Ela ouve sobre o peixe com batata frita e o sorvete e diz que não é grave."]],
    textQs:[
    ["Qual é o assunto principal do texto?",["Dicas para quem fica doente numa viagem.","As melhores praias e os melhores cafés de Dublin.","Problemas com uma empresa de seguro-saúde."],"A pessoa ficou doente numa viagem e dá algumas dicas."],
    ["Por que a pessoa diz “don't wait”?",["Esperar foi uma má ideia.","O médico se atrasou.","A farmácia estava fechada."],"A pessoa esperou e se sentiu pior a cada dia."],
@@ -341,7 +343,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   l2:{sit:{t:"De volta à médica"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Should: os conselhos da médica",prodStep:"Sua vez: conselhos para uma pessoa amiga",
    warm:[[null,null,"Shoulders é plural, então use hurt, sem -s."],[null,null,"Em inglês, você “tem” um resfriado: has a cold. Não diga is with."],[null,null,"Use feel e um adjetivo, sem me: I feel dizzy."],[null,null,"Hurt é um verbo. Com it, a pergunta leva does."]],
    convQs:[
-   ["O que a Dr Morgan faz nesta conversa?",["Ela diz como você pode melhorar.","Ela manda você para o hospital.","Ela ajuda você a reservar um voo novo."],"Ela examina o seu pé e dá conselhos para os próximos dias."],
+   ["O que a Dra. Morgan faz nesta conversa?",["Ela diz como você pode melhorar.","Ela manda você para o hospital.","Ela ajuda você a reservar um voo novo."],"Ela examina o seu pé e dá conselhos para os próximos dias."],
    ["O problema é muito sério?",["Você só precisa de repouso.","Você precisa de uma operação.","Você não consegue andar nada."],"O pé não está quebrado, e você consegue andar um pouco."],
    ["Por que você provavelmente caiu?",["Você estava com os sapatos errados.","Você estava com cansaço naquele dia.","Você desceu correndo até o mar."],"Você foi caminhar em pedras molhadas com sapatos de festa."],
    ["O que você acha bom na cadeira de rodas?",["Você passa mais rápido pelo aeroporto.","Você pode levar a cadeira para casa.","Você ganha um assento melhor no avião."],"Com a cadeira de rodas, você não precisa esperar nas filas."]],
@@ -372,7 +374,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  I.brk=[0,4,8];I.ans=[-1,3,6,10];
  I.convQs=[
   ["Why do you go to the pharmacy?",["To get medicine for two people.","To get medicine only for your son.","To leave a prescription there."],"gist","You want something for your headache and something for your son."],
-  ["How do you explain your symptoms?",["It's because of the weather.","It's because of the food.","It's because of the flight."],"inference","You say “It's the cold weather!”"],
+  ["Why are you ill, in your opinion?",["It's winter here.","You ate bad food.","You had a long flight."],"inference","You say “It's the cold weather!”"],
   ["You need to see a doctor before you buy the tablets.",["False","True","The text doesn't say"],"tfng","You don't need a prescription, so you can buy them now."],
   ["Why is the syrup a good idea for your son?",["It tastes like fruit.","It looks like water.","It works in one hour."],"inference","He hates medicine, but this syrup is strawberry."]];
  I.text={genre:"Travel forum",title:"💊 How do I buy medicine in London?",
@@ -418,7 +420,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   prod:[["How much and how often, with a day or every","Quanto e de quanto em quanto tempo, com a day ou every","Give her one tablet twice a day."],
    ["When, with before, after, with or at","Quando, com before, after, with ou at","Give it to her after dinner."],
    ["Something not to do, with don't","Uma coisa para não fazer, com don't","Don't give her coffee at night."]],
-  need:[["\\b(once|twice|times)\\b.*\\b(day|week)\\b|\\bevery\\s+\\w+|\\ba (day|week)\\b|\\bin 24 hours\\b","Say how often: twice a day, every six hours.","Diga a frequência: twice a day, every six hours."],
+  need:[["\\b(once|twice|times)\\b.*\\b(day|week|daily)\\b|\\bevery\\s+\\w+|\\ba (day|week)\\b|\\bin 24 hours\\b","Say how often: twice a day, every six hours.","Diga a frequência: twice a day, every six hours."],
    ["\\b(before|after|with|at|in the (morning|afternoon|evening))\\b","Say when: before lunch, after meals, with food, at night.","Diga quando: before lunch, after meals, with food, at night."],
    ["\\b(don't|do not|never)\\s+\\w+","Use don't + verb: Don't give her coffee.","Use don't + verbo: Don't give her coffee."]],
   checks:[["\\b(once|twice|(two|three|four|\\d+) times) (for|by|in|at|to) (a |the )?(day|week)\\b","Say how often with a: three times a day.","Diga a frequência com a: three times a day."],
@@ -476,7 +478,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   pt:"três vezes por dia = three times a day · a cada oito horas = every eight hours",
   bad:["Take it three times for day.",'Take it three times '+y("a")+' day.'],
   tip:'In Portuguese, we say “três vezes por dia”. In English, use '+y("a")+', not for: three times '+y("a")+' day, once '+y("a")+' week.',
-  qs:[["___ more than two tablets a day.",["Don't take","Not take","No taking"]],["Drink a glass of water ___ two hours.",["every","all","for"]],["Why did you need to write on the bottle?",["It looked like juice.","It was for your mum.","It was too old."]]],
+  qs:[["___ more than two tablets a day.",["Don't take","Not take","No take"]],["Drink a glass of water ___ two hours.",["every","all","for"]],["Why did you need to write on the bottle?",["It looked like juice.","It was for your mum.","It was too old."]]],
   ptx:{rule:"Comece com o verbo: Take, Give, Shake. Na instrução negativa, use don't + verbo.",n:["Faça, não faça","De quanto em quanto tempo?","Quando?"],u:["O verbo vem primeiro, sem you.","Use a day ou every + horas.","Use before, after, with ou at."],note:[null,null,null],
    leg:leg("Rosa = os outros verbos da história","Amarelo = instruções"),
    tip:'Em português, dizemos “três vezes por dia”. Em inglês, use '+y("a")+', e não for: three times '+y("a")+' day, once '+y("a")+' week.'}};
@@ -493,11 +495,13 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.quiz=[["Do you have anything ___ a sore throat?",["for","to","of"],"Say the problem with for: anything for a sore throat."],["My wife ___ a terrible cold.",["has","is with","have"],"In English you have a cold."],["___ any throat sweets?",["Do you have","Have","Has you"],"In a shop, the question is Do you have…?"],["___ I need to see a doctor for this?",["Do","Am","Have"],"Need is a verb, so the question starts with Do."]].concat(m.quiz);
  m.speed=[["Do I need a prescription?",1],["I'm with a cold.",0,"I have a cold."],["I have a sore throat.",1],["Can I have something of a cough?",0,"Can I have something for a cough?"],["Take it three times for day.",0,"Take it three times a day."],["Take one tablet at night.",1],["No take this with coffee.",0,"Don't take this with coffee."],["Shake well before use.",1]];
  XA.out(id,["Take two tablets twice ___ day.","Take it three times ___.","Can I have something ___ a cold?|for|to|of","I have a ___ nose.|","Which sentence is correct?|Do you have any sunscreen?","Which word means remédio?","I want a remedy for headache.","Take one tablet three times ___ day."]);
+ BD["Are you tired all the time?"]=BD["Are you tired all the time?"].replace("cansado o","cansado(a) o");
+ [["I need something ___ a","Say the problem with for: something for a headache."],["Do I need a ___ for these","The doctor gives you a prescription. A recipe is for cooking, and a receipt is from a shop."],["Take this ___, before","With night, use at: at night."],["I have a ___ nose. I","When you have a cold, you often have a runny nose.",["runny","runner","run"]],["Don't ___ more than six","After don't, use the verb with no to and no -ing."],["Put some ___ on the cut","Antiseptic cream cleans a cut. Syrup is for a cough, and drops are for your eyes."]].forEach(function(n){m.quiz.forEach(function(q){if(q[0].indexOf(n[0])===0){q[2]=n[1];if(n[2])q[1]=n[2]}})});
  CAN[id]="buy medicine at a pharmacy, say your symptoms and understand the instructions";PTX_CAN[id]="Eu consigo comprar remédio na farmácia, dizer os meus sintomas e entender as instruções.";
  PTX_LS[id]={
   l1:{sit:{t:"Uma farmácia em Londres"},convQs:[
    ["Por que você vai à farmácia?",["Para comprar remédio para duas pessoas.","Para comprar remédio só para o seu filho.","Para deixar uma receita lá."],"Você quer alguma coisa para a sua dor de cabeça e alguma coisa para o seu filho."],
-   ["Como você explica os seus sintomas?",["É por causa do tempo.","É por causa da comida.","É por causa do voo."],"Você diz “It's the cold weather!”"],
+   ["Na sua opinião, por que você está doente?",["Aqui é inverno.","Você comeu comida ruim.","Você fez um voo longo."],"Você diz “It's the cold weather!”"],
    ["Você precisa ir ao médico antes de comprar os comprimidos.",["Falso","Verdadeiro","O texto não diz"],"Você não precisa de receita, então pode comprar agora."],
    ["Por que o xarope é uma boa ideia para o seu filho?",["Ele tem gosto de fruta.","Ele parece água.","Ele funciona em uma hora."],"O menino odeia remédio, mas este xarope é de morango."]],
    textQs:[

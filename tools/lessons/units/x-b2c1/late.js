@@ -80,7 +80,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["them","Two months already! So, how are you finding Dublin?","Dois meses já! E aí, o que está achando de Dublin?"],
    ["me","I love it! But I **should have bought** a travel card on day one. I've spent a fortune on bus tickets.","Estou adorando! Mas eu devia ter comprado um cartão de transporte no primeiro dia. Gastei uma fortuna em passagem de ônibus."],
    ["them","Oh no! You **could have asked** me. There's a spare card in that drawer.","Ah, não! Você podia ter me pedido. Tem um cartão sobrando naquela gaveta."],
-   ["me","In that drawer? The one where I put my bus tickets every day?","Naquela gaveta? Aquela onde eu guardo as minhas passagens todo dia?"],
+   ["me","In that drawer? The one where I put my bus tickets every day!","Naquela gaveta? Aquela onde eu guardo as minhas passagens todo dia!"],
    ["them","That's the one! And tell me, why are your shoes on the radiator?","Essa mesma! E me diga, por que os seus sapatos estão em cima do aquecedor?"],
    ["me","I got soaked yesterday. I **shouldn't have left** my umbrella at home.","Fiquei ensopado(a) ontem. Não devia ter deixado o guarda-chuva em casa."],
    ["them","Welcome to Ireland! And have you made any Irish friends?","Bem-vindo(a) à Irlanda! E você já fez amigos irlandeses?"],
@@ -93,7 +93,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   brk:[0,4,8],ans:[-1,3,7,11],
   convQs:[
    ["What are you and Aoife mainly talking about?",["How your stay has gone so far.","How you can save money on transport.","What you'll do after the semester."],"gist","You look back on two months in Dublin, with its good moments and its mistakes."],
-   ["“You could have asked me.” What does Aoife mean?",["She'd have been happy to help.","She'd rather you asked someone else.","She asked you, but you didn't listen."],"paraphrase","She had a spare card, so it was possible to help you, but you didn't ask."],
+   ["“You could have asked me.” What does Aoife mean?",["She'd have been happy to help.","She wanted you to ask someone else.","She asked you, but you didn't listen."],"paraphrase","She had a spare card, so it was possible to help you, but you didn't ask."],
    ["What would you do differently in your first weeks?",["Look for local company sooner.","Choose a house near the university.","Stay at home whenever it rained."],"inference","You only spent time with other Brazilians, and now you think that it was a mistake."],
    ["What does Aoife offer you at the end?",["A private performance.","A place in the family band.","A lift to the mountains."],"paraphrase","On Monday, the family will play the whole concert again, just for you."]],
   nuT:B,nuEx:{},
@@ -151,8 +151,8 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ptx:{rule:"Use should have + particípio para uma boa ideia que não aconteceu.",n:["Um arrependimento","Um erro","Uma bronca gentil"],u:["Era uma boa ideia, mas não aconteceu.","Shouldn’t have quer dizer que aconteceu e foi um erro.","Era possível, e a outra pessoa teria ajudado."],note:["✗ should have went",null,null],
    leg:leg("Rosa = o que aconteceu de verdade","Amarelo = o que você pensa disso agora"),
    tip:'Pense em “devia ter comprado”: '+y("should have bought")+'. A última peça é sempre o particípio: gone, taken, left. Na fala, você vai ouvir '+y("should’ve")+'.'}};
- XB.out(id,["I needn't have","You ___ have cooked for me","The lecture hall was half empty","You needn't","We needn't","She needn't","By Christmas, I'll be knowing","They will be waiting us","This time tomorrow, I ___ to Dublin.","Which sentence is correct?|This time next year, I'll be living abroad."]);
- XB.fix(id,{"When you arrive, you may have ___ shock.|culture":"cultured|culturing","Choque cultural in English is…|culture shock":"shock of culture|culture choke"});
+ XB.out(id,["I needn't have","You ___ have cooked for me","The lecture hall was half empty","You needn't","We needn't","She needn't","By Christmas, I'll be knowing","I had a cultural shock.","They will be waiting us","This time tomorrow, I ___ to Dublin.","Which sentence is correct?|This time next year, I'll be living abroad."]);
+ XB.fix(id,{"By December, I ___ my course.|will have finished":"will have finish|will finished","By the time you read this, I ___ in Canada.|will have arrived":"will have arrive|will arrived","When you arrive, you may have ___ shock.|culture":"cultured|culturing","Choque cultural in English is…|culture shock":"shock of culture|culture choke"});
  m.build=["I'll be living near the sea.","Will you be bringing your guitar?","We won't be having classes in August.","She'll be helping the new students."];
  ["By June, I'll have finished my second year.","This time next year, I'll be living in Dublin.","I should have packed warmer clothes."].forEach(function(s){if(m.raceX.indexOf(s)<0)m.raceX.push(s)});
  m.quiz=[["This time next month, we ___ on a beach in Spain.",["will be lying","will lying","will be lie"],"The action will be in progress at that moment: will be and -ing."],
@@ -233,7 +233,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   warm:[
    ["Good afternoon. I'm calling ___ your advert for a driver.",["about","of","at"],"recall","Give the reason with I'm calling about and a noun."],
    ["I only heard every second word. You were ___ up.",["breaking","cutting","falling"],"recall","When the sound comes and goes, the person is breaking up."],
-   ["Could you ___ on while I find a pen?",["hold","wait","keep"],"recall","Hold on means wait on the line."],
+   ["I'm on a train now. Can I ___ you back at six?",["call","return","speak"],"recall","Call back means phone the person again."],
    ["She's talking, but there's no sound. She's ___.",["on mute","in mute","at silent"],"recall","When the microphone is off, the person is on mute."]],
   conv:[
    ["them","Hi, it's Rachel Moore from Maple Foods in Toronto. **Could you tell me when our coffee report will be ready?**","Oi, aqui é a Rachel Moore, da Maple Foods, em Toronto. Você pode me dizer quando o nosso relatório sobre café vai ficar pronto?"],
@@ -312,9 +312,9 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ptx:{rule:"Ninguém vê o seu sorriso numa ligação. Use uma abertura gentil e depois sujeito + verbo.",n:["Peça uma informação","Sim ou não? whether","Peça um favor"],u:["O sujeito vem antes do verbo.","Use whether ou if quando não há palavra de pergunta.","Escolha a abertura e depois confira o verbo."],note:[null,null,null],
    leg:leg("Rosa = os outros verbos da história","Amarelo = aberturas gentis e ordem normal"),
    tip:'“Queria saber se você poderia…” é '+y("I was wondering if you could")+'. “Você se importaria de…” é '+y("Would you mind")+' e o verbo com -ing.'}};
- XB.out(id,["My battery is about to die.","Just a moment, please. I'll ___ you through","Sorry, you're ___ up.|","Sorry, you're breaking ___.","Could you hold ___, please?","We ___ the numbers yet.","The parcel ___ arrived yet.","Which sentence is correct?|It hasn't arrived yet."]);
+ XB.out(id,["My battery is about to die.","It didn't arrive yet.","Have a problem with the connection?","Just a moment, please. I'll ___ you through","Sorry, you're ___ up.|","Sorry, you're breaking ___.","Could you hold ___, please?","We ___ the numbers yet.","The parcel ___ arrived yet.","Which sentence is correct?|It hasn't arrived yet."]);
  XB.fix(id,{"I'm calling ___ the contract.|about":"of|at","You're on ___. Unmute, please.|mute":"silence|silent","Which sentence is correct?|I'm calling about the invoice.":"I'm calling for talk about the invoice.|I'm call about the invoice.","Your colleague is talking on the video call, but nobody can hear them. You say:|You're on mute.":"You're in silence.|You're at mute.","I'll send you a follow-up ___.|email":"mailing|emailing","Could you ___ your camera on?|turn":"make|do"});
- BK[id].g.push("Let me ___ you through to the right department.|put|pass|call");
+ BK[id].g.push("Let me ___ you through to the right department.|put|give|call");
  BK[id].x.push("Which sentence is correct?|Do you know whether she's in?|Do you know whether is she in?|Do you know that whether she's in?","You want to finish a call and continue it later. You say:|I'll call you back.|I'll call you behind.|I'll call back to you.");
  m.build=["I'm calling about the late delivery.","Could you hold on a moment, please?","I'll call you back in ten minutes.","I think you're still on mute."];
  m.quiz=[["Sorry, you're ___ up. Can you repeat that?",["breaking","cutting","falling"],"When the sound comes and goes, the person is breaking up."],
@@ -351,7 +351,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  GR[id].qc=[["Rents have ___ sharply in our area.",["risen","raised","rose"]],["There was a ___ drop in temperature at night.",["sudden","suddenly","suddenness"]],["The road is closed ___ a fallen tree.",["because of","because","so"]],["The last bus has gone, ___ means we're walking.",["which","what","who"]]];
  XB.par(id,[
   [[["**Verb + adverb**.",["Sales **rose sharply** in July."]],["**Adjective + noun**.",["There was **a slight fall** in Europe."]],["**by**: the size of the change.",["Total sales **rose by** eight per cent."]]],
-   {tips:["Keep the pairs together: rose sharply, a sharp rise.","The past of rise is rose, and the past of fall is fell.","We raised our prices has an object. Sales rose doesn't have one."],tl:[["As vendas subiram muito.","Sales rose sharply."],["Houve uma pequena queda.","There was a slight fall."],["Elas subiram 8%.","They rose by 8%."]],note:"Portuguese uses subir for both ideas. English says Sales rose, but We raised our prices. Portuguese says subiram 8%, and English adds by: rose by 8%."},
+   {tips:["Keep the pairs together: rose sharply, a sharp rise.","The past of rise is rose, and the past of fall is fell.","We raised our prices has an object. Sales rose doesn't have one."],tl:[["As vendas subiram muito.","Sales rose sharply."],["Houve uma pequena queda.","There was a slight fall."],["Elas subiram 8%.","They rose by 8%."]],note:"Portuguese uses subir for both ideas. English says Sales rose, but We raised our prices. Portuguese says subiram 8%, and English usually adds by: rose by 8%."},
    "Sales ROSE SHARPLY. It was A SHARP RISE.","rose,fell,sharply,slightly,a slight fall,a dramatic increase,doubled,levelled off,peak,by",["subiram muito|rose sharply","uma pequena queda|a slight fall","subiram 8%|rose by 8%"]],
   [[["**The cause**: due to or because of + noun.",["The fall was **due to** the cost of shipping."]],["**The effect**: as a result or so.",["**As a result**, two buyers left.","A big chain called us, **so** orders jumped."]],["**What it means**: which means.",["Orders have doubled, **which means** the team can't keep up."]]],
    {tips:["After due to and because of, use a noun. After because, use a sentence.","As a result starts a new sentence, and a comma follows it.","Which means explains the whole idea before it."],tl:[["Foi por causa da greve.","It was due to the strike."],["Como resultado, perdemos clientes.","As a result, we lost customers."],["Os pedidos dobraram, o que significa mais trabalho.","Orders doubled, which means more work."]],note:"Portuguese says o que significa. English uses which, not what, for the whole idea before it: Orders doubled, which means more work."},
@@ -446,7 +446,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    tip:'“Subir” tem dois verbos em inglês. Sales '+y("rose")+' sozinhas, mas we '+y("raised")+' our prices. E não esqueça o '+y("by")+': they rose '+y("by")+' 8%.'}});
  Object.assign(GSL[id][B],{
   story:'Ms Okoye '+r("wants")+' reasons. The fall in Europe '+r("was")+' '+y("due to")+' the cost of shipping. You '+r("raised")+' your prices. '+y("As a result")+', two buyers '+r("left")+'. Online orders '+r("have doubled")+', '+y("which means")+' the team '+r("can’t keep up")+'.',
-  vis:XB.rows("Cause: shipping got more expensive. Effect: as a result, prices went up.",[["🚢 cause",y("due to")+" the cost of shipping"],["📉 effect",y("As a result")+", two buyers left."]]),
+  vis:XB.rows("Cause: shipping got more expensive. Effect: as a result, two buyers left.",[["🚢 cause",y("due to")+" the cost of shipping"],["📉 effect",y("As a result")+", two buyers left."]]),
   rule:"Due to gives the cause. As a result, so and which means give the effect.",
   uses:[{n:"The cause",v:{s:[["due to","k"],["+ noun","n"],["because","k"],["+ sentence","n"]]},u:"After due to and because of, use a noun.",e:"The fall was [due to] the cost of shipping."},
    {n:"The effect",v:{two:[["new sentence","**As a result**, …",1],["same sentence","…, **so** …",1]]},u:"Say what happened next.",e:"[As a result], two German buyers left."},
@@ -565,10 +565,10 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   checks:[["\\b((provided|providing)( that)?|as long as|on condition that)\\s+(we|you|they|it|he|she|i|the \\w+)\\s+(will|would)\\b","After a condition, use the present: Provided that you deliver on time, we'll sign.","Depois da condição, use o presente: Provided that you deliver on time, we'll sign."],
    ["\\bwilling\\s+(?!to\\b)[a-z]+ing\\b","Use willing to and the verb: Would you be willing to wait?","Use willing to e o verbo: Would you be willing to wait?"],
    ["\\bin condition that\\b","Say on condition that.","Diga on condition that."],
-   ["\\bif (we|i|you|they) would\\b(?! like)","For a careful hypothesis, say Were we to or If we were to.","Para uma hipótese cuidadosa, diga Were we to ou If we were to."]],
+   ["(^|[.!?,]\\s*)if (we|i|they) would\\b(?! like)","For a careful hypothesis, say Were we to or If we were to.","Para uma hipótese cuidadosa, diga Were we to ou If we were to."]],
   prac:[
    ["You can use my car, as long as you ___ it back clean.",["bring","will bring","would bring"],"grammar","After as long as, use the present, even about the future."],
-   ["___ we to pay for a whole year now, would the price go down?",["Were","Would","Had"],"grammar","Were we to pay means If we were to pay. It explores an idea without a promise."],
+   ["___ we to pay for a whole year now, would the price go down?",["Were","Would","Should"],"grammar","Were we to pay means If we were to pay. It explores an idea without a promise."],
    ["Would you be willing ___ the furniture?",["to leave","leaving","leave"],"grammar","After willing, use to and the verb."],
    ["They'll lend us the hall on ___ that we tidy up afterwards.",["condition","case","agreement"],"grammar","On condition that is a strong way to say only if."],
    ["We'd be happy to train your staff, but we'd need something in ___.",["return","turn","change"],"vocab","In return means in exchange for something that you give."],
@@ -581,7 +581,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
   warm:[
    ["Provided that the weather ___ dry, the wedding will be outdoors.",["stays","will stay","would stay"],"recall","After provided that, use the present, even about the future."],
-   ["Were they ___ the hotel, dozens of people would lose their jobs.",["to close","closing","close"],"recall","Were they to close means If they were to close."],
+   ["Were they ___ the hotel, dozens of people would lose their jobs.",["to close","to closing","close"],"recall","Were they to close means If they were to close."],
    ["Would the school be willing ___ us the projector?",["to lend","lending","lend"],"recall","After willing, use to and the verb."],
    ["I'll share my recipe ___ you keep it secret.",["on condition that","in condition that","on condition of"],"recall","The phrase is on condition that, and then a sentence."]],
   conv:[
@@ -656,6 +656,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   bad:["It might be worth to add two chargers.","It might be worth "+y("adding")+" two chargers."],
   tip:'“Parece haver um problema” has no subject in Portuguese. In a careful English sentence, start with '+y("There")+': '+y("There seems to be")+' a problem.',
   qs:[["The results would ___ to suggest a clear improvement.",["appear","appears","appearing"]],["It might be worth ___ a second opinion.",["getting","to get","get"]],["Why does the speaker mention diesel prices?",["They may partly explain the big saving.","They show that diesel is cheaper now.","They prove that the vans have failed."]]]});
+ XB.out(id,["Now I'll pass to the costs."]);
  XB.fix(id,{"Let me begin ___ giving you some background.|by":"in|for","To ___ up, the proposal is low-risk.|sum":"resume|summary"});
  m.build=["I'd like to begin with a question.","This brings me to the results.","I'll come back to that later.","To sum up, we need your help."];
  ["I'd like to begin by outlining the problem.","It might be worth looking at the costs.","There seems to be a misunderstanding.","What we need is a clear plan."].forEach(function(s){if(m.raceX.indexOf(s)<0)m.raceX.push(s)});

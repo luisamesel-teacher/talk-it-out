@@ -152,7 +152,7 @@ var XT={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   pt:"se ela ganhar = if she wins · se chover = if it rains · a pizza vai queimar = the pizza will burn",
   bad:["If she will win, she'll get the cup.",'If she '+y("wins")+', she\'ll get the cup.'],
   tip:'In Portuguese, we say “se ela ganhar” and “se chover”. In English, use the simple present after if: '+y("if she wins")+', '+y("if it rains")+'.',
-  qs:[["If he ___ his racket again, the umpire will be angry.",["throws","will throw","throw"]],["The crowd ___ wild if she wins.",["will go","go","will to go"]],["What's the danger in the story?",["A burnt dinner.","A broken racket.","A wet court."]]],
+  qs:[["If he ___ his racket again, the umpire will be angry.",["throws","will throw","throw"]],["The crowd ___ wild if she wins.",["will go","going","will to go"]],["What's the danger in the story?",["A burnt dinner.","A broken racket.","A wet court."]]],
   ptx:{rule:"Depois de if, use o presente. No resultado, use will + verbo.",n:["Um resultado possível","O resultado primeiro","Negativas e perguntas"],u:["Primeiro a possibilidade, depois o resultado.","Quando o if vem depois, não use vírgula.","Use don’t ou doesn’t depois de if. Na pergunta, comece com will."],note:["✗ If she will win",null,null],two:[null,["if primeiro","if depois"],null],
    leg:LEG("Rosa = os outros verbos da história","Amarelo = if + presente, e o resultado com will"),
    tip:'Em português, dizemos “se ela ganhar” e “se chover”. Em inglês, use o presente simples depois de if: '+y("if she wins")+', '+y("if it rains")+'.'}};
@@ -524,7 +524,7 @@ var XT={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  EXP[id]=["c|That's your headline!|you've heard the best part of the story|Essa é a sua manchete!|The winner is seventy? That's your headline!","c|Not at all.|a strong way to say no|De jeito nenhum.|Was it difficult? Not at all.","c|so far behind|a long way after the others|tão atrás|Why are we so far behind the others?"].concat(EXP[id],["c|I can't possibly comment.|you know the answer, but you don't want to say it|Não posso comentar de jeito nenhum.|Is the boss leaving? I can't possibly comment."]);
  CAN[id]="report a race, with the facts in the first place";
  XT.out(id,["The race ___ by Norris.","The race ___ by Verstappen.","The race won by Norris.","He ___ on the last lap.|was overtaken|was overtook|overtook by","The tyres ___ quickly.","He ___ a penalty.","The front wing is damaged, so it needs","Two mechanics ___ hurt","The crash could ___","The brakes need ___","The car ___ damaged when"]);
- XT.fix(id,{"The ___ flag ends the race.|chequered":"blue|yellow"});
+ XT.fix(id,{"The ___ flag ends the race.|chequered":"blue|yellow","She ___ a five-second penalty.|was given":"was gave|given"});m.sit.who="Your editor";
  XT.home(id,function(l,x){return l==="passrep"?2:l==="passive"||l==="passive2"?(/should have been/.test(x)?0:1):l==="vocab"?null:0});
 })();
 
@@ -624,9 +624,9 @@ var XT={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["A suggestion (suggested or recommended + -ing)","Uma sugestão (suggested ou recommended + -ing)","My sister suggested taking a dance class."],
    ["A promise, an apology or a thank you","Uma promessa, um pedido de desculpas ou um agradecimento","My friend apologised for forgetting my birthday."]],
   need:[["\\b(told|tell|tells|advise[sd]?|remind(s|ed)?|warn(s|ed)?|asked|asks|encourage[sd]?|persuade[sd]?|convince[sd]?|urge[sd]?|order(s|ed)?|beg(s|ged)?|invite[sd]?)\\s+[\\w' ]+?\\s+(not\\s+)?to\\s+\\w+|\\bwarn(s|ed)?\\s+\\w+\\s+(about|against)\\b|\\badvised\\s+(\\w+\\s+)?against\\b","Use advised, warned or reminded + person + to: My doctor advised me to walk every day.","Use advised, warned ou reminded + pessoa + to: My doctor advised me to walk every day."],
-   ["\\b(suggest(s|ed)?|recommend(s|ed)?)\\s+(not\\s+)?(\\w+ing\\b|that\\b|(i|we|he|she|they|you)\\s+\\w+|(a|an|the|some|my|this|that)\\s+\\w+)","Use suggested + -ing: My sister suggested taking a dance class.","Use suggested + -ing: My sister suggested taking a dance class."],
-   ["\\b(promise[sd]?|offer(s|ed)?|agree[sd]?|refuse[sd]?)\\s+((me|us|him|her|them)\\s+)?((not\\s+)?to\\b|that\\b|(i|we|he|she|they)\\b)|\\b(apologi[sz]e[sd]?|thank(s|ed)?)\\b[\\w' ]*\\sfor\\s+\\w+","Use promised to, apologised for or thanked me for: My friend apologised for forgetting my birthday.","Use promised to, apologised for ou thanked me for: My friend apologised for forgetting my birthday."]],
-  checks:[["\\b(suggest|recommend)(ed|s)?\\s+(me|him|her|us|them|you)\\s+to\\b","After suggest, use -ing: She suggested taking a class.","Depois de suggest, use -ing: She suggested taking a class."],
+   ["\\brecommend(s|ed)?\\s+\\w+\\s+to\\s+\\w+|\\b(suggest(s|ed)?|recommend(s|ed)?)\\s+(not\\s+)?(\\w+ing\\b|that\\b|(i|we|he|she|they|you)\\s+\\w+|(a|an|the|some|my|this|that)\\s+\\w+)","Use suggested + -ing: My sister suggested taking a dance class.","Use suggested + -ing: My sister suggested taking a dance class."],
+   ["\\b(promise[sd]?|offer(s|ed)?|agree[sd]?|refuse[sd]?)\\s+((me|us|him|her|them)\\s+)?((not\\s+)?to\\b|that\\b|(i|we|he|she|they)\\b)|\\b(apologi[sz]e[sd]?|thank(s|ed)?|said sorry|said thank you)\\b[\\w' ]*\\sfor\\s+\\w+","Use promised to, apologised for or thanked me for: My friend apologised for forgetting my birthday.","Use promised to, apologised for ou thanked me for: My friend apologised for forgetting my birthday."]],
+  checks:[["\\bsuggest(ed|s)?\\s+(me|him|her|us|them|you)\\s+to\\b","After suggest, use -ing: She suggested taking a class.","Depois de suggest, use -ing: She suggested taking a class."],
    ["\\bsuggest(ed|s)?\\s+to\\s+(go|do|take|start|try|eat|sleep|study|walk|run|rest|buy|talk|call|learn|make|read|drink|see|visit|change|stop)\\b","After suggest, use -ing: She suggested taking a class.","Depois de suggest, use -ing: She suggested taking a class."],
    ["\\bsaid\\s+(me|him|her|us|them)\\b","Use told with a person: She told me…","Com a pessoa, use told: She told me…"],
    ["\\b(advise|remind|warn|invite|encourage)(d|ed|s)?\\s+(me|him|her|us|them)\\s+(don't|for|of)\\b","Use to or not to after the person: She warned me not to be late.","Depois da pessoa, use to ou not to: She warned me not to be late."],
@@ -667,7 +667,7 @@ var XT={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   pt:"aconselhou ele a tentar = advised him to try · sugeriu que ele fizesse = suggested doing",
   bad:["Marta suggested him to do yoga.",'Marta '+y("suggested doing")+' yoga.'],
   tip:'In Portuguese, we say “sugeriu que ele fizesse ioga”. In English, don\'t put him to after suggest. Say '+y("suggested doing")+' yoga.',
-  qs:[["The nurse reminded my dad ___ his tablets.",["to take","taking","take"]],["My friends recommended ___ the old town.",["visiting","us to visit","to visit"]],["What changed in Tiago's life?",["His opinion of yoga.","His opinion of judo.","His opinion of school."]]],
+  qs:[["The nurse reminded my dad ___ his tablets.",["to take","taking","take"]],["My friends suggested ___ the old town.",["visiting","us to visit","to visit"]],["What changed in Tiago's life?",["His opinion of yoga.","His opinion of judo.","His opinion of school."]]],
   ptx:{rule:"Cada verbo tem a sua estrutura. Aprenda os dois juntos.",n:["Pessoa + to","Sem pessoa antes do verbo","Preposição + -ing"],u:["Advise, remind, warn, invite e encourage são assim.","Promise e refuse pedem to. Suggest e recommend pedem -ing.","Aprenda apologise for, thank for e accuse of."],note:["✗ advised to him",null,"✗ for shout"],
    leg:LEG("Rosa = os outros verbos da história","Amarelo = verbos para contar o que foi dito"),
    tip:'Em português, dizemos “sugeriu que ele fizesse ioga”. Em inglês, não coloque him to depois de suggest. Diga '+y("suggested doing")+' yoga.'}};

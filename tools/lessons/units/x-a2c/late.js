@@ -7,6 +7,9 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  build:function(id,B){var m=mod(id);m.build.concat(m.raceX).forEach(function(s){if(B.indexOf(s)<0&&m.raceX.indexOf(s)<0)m.raceX.push(s)});m.build=B},
  /* new wrong options for an old item: opt(list,"start of the item","right|wrong|wrong") */
  opt:function(L,a,o){var n=0;L.forEach(function(x,i){if(typeof x==="string"&&x.indexOf(a)===0){L[i]=a+o;n++}});if(!n)throw new Error("XC.opt "+a)},
+ /* new wrong options for an old game sentence, in all the lists (q = text, r = right answer) */
+ old:function(id,q,r,w){var n=0,f=function(a){(a||[]).forEach(function(x,i){if(typeof x==="string"){var p=x.split("|");if(p[0]===q&&p[1]===r){a[i]=[q,r].concat(w).join("|");n++}}})};
+  Object.keys(LSNX).forEach(function(k){var S=LSNX[k][id];if(S)f(S.q)});if(LSN1[id])f(LSN1[id].q);Object.keys(BK[id]).forEach(function(k){f(BK[id][k])});if(!n)throw new Error("XC.old "+q)},
  base:{warmLabel:"Do you remember?",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"]},
  warm:function(n){return {warmDone:["Warm-up: you remembered Lesson "+n,"Aquecimento: você relembrou a Lesson "+n]}},
  gx:function(a){return a.map(function(t){return [null,null,t]})}};
@@ -45,13 +48,13 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["What is the problem with Mr Diaz's pens?",["Customers don't give them back.","He often leaves them at home.","They are too expensive for him."],"inference","People borrow them, and he never sees them again."],
   ["Why is the ATM at the university good for you?",["You don't pay extra there.","You can open an account there.","Your roommate works there."],"inference","Some ATMs charge three dollars, but this bank's ATMs are free."],
   ["You gave Kim fifty dollars last week.",["False","True","The text doesn't say"],"tfng","Kim lent you the money. You have to pay her back."]];
- I.text.body="My first month in New York was amazing, but expensive! Here are my tips. First, open an account at a local bank. I paid three dollars every time I used my Brazilian card. Second, don't buy everything. Other people can **lend** you things. I **borrowed** a winter coat from a classmate and a lamp from Mr Lee next door. Third, write down the money you **owe**. In week two I **borrowed** twenty dollars from my roommate, and then I forgot about it. She waited for two weeks and said nothing. I felt terrible! Finally, find free things to do. Many museums have free days, and a walk in the park costs nothing. I **can't afford** a big musical yet, but my neighbour Rosa works at a theatre. Last night she **lent** me a book with all the songs. Now I sing in the shower. Sorry, Mr Lee!";
- I.text.pt="O meu primeiro mês em Nova York foi incrível, mas caro! Aqui vão as minhas dicas. Primeiro, abra uma conta num banco local. Eu paguei três dólares toda vez que usei o meu cartão brasileiro. Segundo, não compre tudo. Outras pessoas podem emprestar coisas para você. Peguei emprestado um casaco de inverno de uma pessoa da minha turma e uma luminária do Mr Lee, que mora ao lado. Terceiro, anote o dinheiro que você deve. Na segunda semana, peguei vinte dólares emprestados da minha colega de quarto e depois esqueci. Ela esperou duas semanas e não disse nada. Eu me senti péssimo(a)! Por fim, procure coisas de graça. Muitos museus têm dias gratuitos, e uma caminhada no parque não custa nada. Ainda não tenho dinheiro para um grande musical, mas a minha vizinha Rosa trabalha num teatro. Ontem à noite ela me emprestou um livro com todas as músicas. Agora eu canto no chuveiro. Desculpe, Mr Lee!";
+ I.text.body="My first month in New York was amazing, but expensive! Here are my tips. First, open an account at a local bank. I paid three dollars every time I used my Brazilian card. Second, don't buy everything. Other people can **lend** you things. I **borrowed** a winter coat from a classmate and a lamp from Mr Lee next door. Third, write down the money you **owe**. In week two I **borrowed** twenty dollars from my roommate, and then I forgot about it. She waited for two weeks and said nothing. I felt terrible! Finally, find free things to do. Many museums have free days, and a walk in the park costs nothing. I **can't afford** a big musical yet, but my neighbour Stella works at a theatre. Last night she **lent** me a book with all the songs. Now I sing in the shower. Sorry, Mr Lee!";
+ I.text.pt="O meu primeiro mês em Nova York foi incrível, mas caro! Aqui vão as minhas dicas. Primeiro, abra uma conta num banco local. Eu paguei três dólares toda vez que usei o meu cartão brasileiro. Segundo, não compre tudo. Outras pessoas podem emprestar coisas para você. Peguei emprestado um casaco de inverno de uma pessoa da minha turma e uma luminária do Mr Lee, que mora ao lado. Terceiro, anote o dinheiro que você deve. Na segunda semana, peguei vinte dólares emprestados da minha colega de quarto e depois esqueci. Ela esperou duas semanas e não disse nada. Eu me senti péssimo(a)! Por fim, procure coisas de graça. Muitos museus têm dias gratuitos, e uma caminhada no parque não custa nada. Ainda não tenho dinheiro para um grande musical, mas a minha vizinha Stella trabalha num teatro. Ontem à noite ela me emprestou um livro com todas as músicas. Agora eu canto no chuveiro. Desculpe, Mr Lee!";
  I.textQs=[
-  ["What is the blog post about?",["Living in a big city with little money.","Finding a cheap flat in New York.","Getting a job in a theatre."],"gist","The writer gives tips for an expensive city."],
+  ["What is the blog post about?",["Living in a big city with little money.","Finding a cheap apartment in New York.","Getting a job in a theatre."],"gist","The writer gives tips for an expensive city."],
   ["Where did the writer get the winter coat?",["From another student.","From a shop near the bank.","From the neighbour next door."],"paraphrase","A classmate is another student. Mr Lee lent the lamp."],
   ["Why did the writer feel terrible?",["The roommate waited a long time for her money.","The roommate was angry and shouted.","The roommate didn't want to lend any money."],"inference","The writer forgot about the twenty dollars, and she waited for two weeks."],
-  ["The writer went to a musical last night.",["False","True","The text doesn't say"],"tfng","The writer can't afford a musical yet. Rosa only lent a book of songs."]];
+  ["The writer went to a musical last night.",["False","True","The text doesn't say"],"tfng","The writer can't afford a musical yet. Stella only lent a book of songs."]];
  I.l2=Object.assign({},XC.base,XC.warm(1),{who:"Bank clerk",name:"Mr Diaz",
   sit:{t:"Saving up for Boston",en:"A month later, you go back to the bank in New York. You want to save money for a weekend trip, and Mr Diaz helps you again.",pt:"Um mês depois, você volta ao banco em Nova York. Você quer juntar dinheiro para viajar num fim de semana, e o Mr Diaz ajuda você de novo.",pic:"🚌🎁💳"},
   warm:[
@@ -93,14 +96,14 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   checks:[["\\bhow (much|many) costs?\\b","Ask How much does it cost? or How much is it?","Pergunte How much does it cost? ou How much is it?"],
    ["^\\s*how much (it|this|that|he|she) costs?\\b","In a question, use does: How much does it cost?","Na pergunta, use does: How much does it cost?"],
    ["\\bhow many (is|are|does it cost|do they cost)\\b","For prices, use How much: How much is it?","Para preços, use How much: How much is it?"],
-   ["\\b(pay|pays|paid|paying) (the|my|her|his|our|your|their) (dinner|lunch|breakfast|tickets?|coffee|drinks?|trip|hotel|food|meal|room|flight|hostel)\\b","Say pay for + the thing you buy: I paid for the tickets.","Diga pay for + a coisa que você compra: I paid for the tickets."],
+   ["\\b(pay|pays|paid|paying) (the|my|her|his|our|your|their) (dinner|lunch|breakfast|tickets?|coffee|drinks?|trip|food|meal|room|flight)\\b","Say pay for + the thing you buy: I paid for the tickets.","Diga pay for + a coisa que você compra: I paid for the tickets."],
    ["\\b(pay|pays|paid) (in|on|of) (a |the |my )?(credit |debit )?card\\b","Say by card: I pay by card.","Diga by card: I pay by card."],
    ["\\b(is|are|was|were) costs?\\b","Use costs or is, not both: The ticket costs forty dollars.","Use costs ou is, não os dois: The ticket costs forty dollars."]],
   prac:[
    ["How much ___ these gloves?",["are","is","do"],"grammar","These gloves is plural, so use are."],
    ["How much ___ this lamp cost?",["does","is","do"],"grammar","With the verb cost, use does in the question."],
    ["My uncle paid ___ dinner last night.",["for","to","of"],"grammar","Say pay for + the thing you buy."],
-   ["The boat tour ___ ten dollars a person.",["costs","cost","is cost"],"grammar","The boat tour is one thing, so the verb needs -s."],
+   ["The boat tour ___ ten dollars a person.",["costs","costing","is cost"],"grammar","Say costs, with -s and no is. The boat tour is one thing."],
    ["You can pay ___ card or in cash here.",["by","in","on"],"grammar","Say by card, but in cash."],
    ["The shop ___ sells these bags is closed today.",["that","who","where"],"grammar","The shop is a thing here, and it sells bags. Use that."],
    ["A hotel is ___ than a hostel.",["more expensive","expensiver","most expensive"],"grammar","Expensive is a long word. Use more … than."]],
@@ -157,20 +160,20 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.quiz=[0,1,2,7,3,4,5,6,8].map(function(i){return m.quiz[i]});
  ["You want the other person to give it. Use lend.","You take it for a short time. Use borrow.","You don't have the money for it, so you can't afford it.","You need to pay him back, so you owe him money.","These shoes is plural, so use are.","Say pay for + the thing you buy.","The money you get back is your change.","An ATM is a machine that gives you cash.","After like, use the verb with -ing: I like saving."].forEach(function(t,i){m.quiz[i][2]=t});
  m.quiz[6][1]=["change","rest","price"];m.quiz[7][1]=["ATM","address","entrance"];
- XC.opt(BK[id].g,"Can I pay ___ card?|by|","of|in");XC.opt(BK[id].g,"I'm ___ money for a new bike.|saving|","guarding|economising");
+ XC.opt(BK[id].g,"Can I pay ___ card?|by|","of|in");XC.old(id,"Eating out in New York ___ a lot.","costs",["costing","is cost"]);XC.opt(BK[id].g,"I'm ___ money for a new bike.|saving|","guarding|economising");
  XC.build(id,["Can you lend me twenty dollars?","I can't afford a new laptop.","My sister borrowed my boots.","They don't owe us anything."]);
  CAN[id]="open a bank account, borrow and lend things, ask for prices and say how I pay";PTX_CAN[id]="Eu consigo abrir uma conta no banco, pegar emprestado e emprestar coisas, perguntar preços e dizer como eu pago.";
  PTX_LS[id]={
   l1:{sit:{t:"Num banco em Nova York"},convQs:[
    ["O que acontece no banco?",["Você vira cliente do banco.","Você pega dinheiro emprestado do banco.","Você pergunta sobre um cartão perdido."],"Você abre uma conta e aprende a usar o aplicativo."],
-   ["Qual é o problema com as canetas do Mr Diaz?",["Os clientes não devolvem.","Ele sempre esquece as canetas em casa.","Elas são caras demais para ele."],"As pessoas pegam emprestado, e ele nunca mais vê as canetas."],
+   ["Qual é o problema com as canetas do Mr Diaz?",["Os clientes não devolvem.","Ele muitas vezes deixa as canetas em casa.","Elas são caras demais para ele."],"As pessoas pegam emprestado, e ele nunca mais vê as canetas."],
    ["Por que o caixa eletrônico da universidade é bom para você?",["Você não paga nada a mais lá.","Você pode abrir uma conta lá.","A sua colega de quarto trabalha lá."],"Alguns caixas cobram três dólares, mas os deste banco são de graça."],
    ["Você deu cinquenta dólares para a Kim na semana passada.",["Falso","Verdadeiro","O texto não diz"],"Foi a Kim que emprestou o dinheiro. Você tem que devolver."]],
    textQs:[
    ["Sobre o que é o post do blog?",["Viver numa cidade grande com pouco dinheiro.","Achar um apartamento barato em Nova York.","Conseguir um emprego num teatro."],"Quem escreve dá dicas para uma cidade cara."],
    ["Onde a pessoa que escreve conseguiu o casaco de inverno?",["Com outro estudante.","Numa loja perto do banco.","Com o vizinho do lado."],"Classmate é colega de turma. O Mr Lee emprestou a luminária."],
    ["Por que a pessoa que escreve se sentiu péssima?",["A colega de quarto esperou muito tempo pelo dinheiro.","A colega de quarto ficou brava e gritou.","A colega de quarto não quis emprestar dinheiro."],"A pessoa esqueceu os vinte dólares, e a colega esperou duas semanas."],
-   ["A pessoa que escreve foi a um musical ontem à noite.",["Falso","Verdadeiro","O texto não diz"],"Ela ainda não tem dinheiro para um musical. A Rosa só emprestou um livro de músicas."]]},
+   ["A pessoa que escreve foi a um musical ontem à noite.",["Falso","Verdadeiro","O texto não diz"],"Ela ainda não tem dinheiro para um musical. A Stella só emprestou um livro de músicas."]]},
   l2:{sit:{t:"Juntando dinheiro para ir a Boston"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Preços e pagamento",prodStep:"Sua vez: o dinheiro de uma viagem",
    warm:XC.gx(["Você quer que a outra pessoa dê a coisa por pouco tempo. Use lend.","Você pegou por pouco tempo, e foi na semana passada. Use borrowed.","Você precisa devolver o dinheiro, então você deve: owe.","Use can't afford quando você não tem dinheiro para uma coisa."]),
    convQs:[
@@ -178,7 +181,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["Você não usa muito dinheiro em espécie agora.",["Verdadeiro","Falso","O texto não diz"],"Você paga quase tudo com cartão."],
    ["Quanto a Kim vai pagar pelo ônibus?",["Nada.","Sessenta dólares.","Quarenta dólares."],"É aniversário dela, e você vai pagar a passagem."],
    ["Qual é o conselho do Mr Diaz?",["Escolher um dia melhor para comprar.","Levar dinheiro para a rodoviária.","Viajar com a filha dele."],"As passagens custam quarenta dólares às terças, e não sessenta."]],
-   prac:XC.gx(["These gloves está no plural, então use are.","Com o verbo cost, use does na pergunta.","Diga pay for + a coisa que você compra.","The boat tour é uma coisa só, então o verbo leva -s.","Diga by card, mas in cash.","Aqui a loja é uma coisa, e ela vende bolsas. Use that.","Expensive é uma palavra longa. Use more … than."])}};
+   prac:XC.gx(["These gloves está no plural, então use are.","Com o verbo cost, use does na pergunta.","Diga pay for + a coisa que você compra.","Diga costs, com -s e sem is. The boat tour é uma coisa só.","Diga by card, mas in cash.","Aqui a loja é uma coisa, e ela vende bolsas. Use that.","Expensive é uma palavra longa. Use more … than."])}};
  LESSON_GAME[id]=["penalty","zap"];
 })();
 
@@ -191,7 +194,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.sit.turns=[
   ["Hi! Nice to meet you. Come in. This is the room.",["Hi! Thanks. It's really bright. Is there a desk?","Hi! Thanks. Is very bright. Have a desk?","Hi! Thanks. It's very bright. Has a desk?"],"Ask with Is there…? when you want to know if something exists."],
   ["Yes, there's a desk and a wardrobe. The bathroom is next door.",["Great. How much is the rent?","Great. How much costs the rent?","Great. How many is the rent?"],"Ask for the price with How much is…?"],
-  ["It's 650 euros a month.",["Are the bills included?","The bills are included?","Is included the bills?"],"In a question, are comes first: Are the bills included?"],
+  ["It's 650 euros a month.",["Are the bills included?","Do the bills included?","Is included the bills?"],"In a question, are comes first: Are the bills included?"],
   ["Yes, water, electricity and internet are included.",["Perfect. Are there any shops near here?","Perfect. Is there any shops near here?","Perfect. Have any shops near here?"],"Shops is plural, so use Are there any…?"],
   ["Yes, there's a supermarket on the corner. The contract is for six months.",["OK. Can I move in on the first of March?","OK. I can move in in first of March?","OK. Can I move in at first March?"],"Use on with a date: on the first of March."]];
  I.grN=1;
@@ -240,7 +243,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["me","Oh no! Where can I stay **for** five days?","Ah, não! Onde posso ficar por cinco dias?"],
    ["them","Do you have a friend with a sofa?","Você tem algum amigo com um sofá?"],
    ["me","Yes, but her parents are visiting her that week!","Tenho uma amiga, mas os pais dela vão visitá-la nessa semana!"],
-   ["them","Hmm. My mother has a small room. She usually rents it **in** summer.","Hmm. A minha mãe tem um quartinho. Ela costuma alugar no verão."],
+   ["them","Hmm. My mother has a small room. She usually rents it out **in** summer.","Hmm. A minha mãe tem um quartinho. Ela costuma alugar no verão."],
    ["me","Really? Is it expensive?","Sério? É caro?"],
    ["them","No, but be careful. She has dinner **at** six, and she cooks for ten people!","Não, mas cuidado. Ela janta às seis e cozinha para dez pessoas!"],
    ["me","That's not a problem. That's a dream! When can I see the studio?","Isso não é um problema. É um sonho! Quando posso ver o estúdio?"],
@@ -262,7 +265,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   need:[["\\bon\\b","Use on with a day or a date: on Friday, on 5 June.","Use on com dia ou data: on Friday, on 5 June."],
    ["\\bfor\\b","Use for with a period: for three months.","Use for com um período: for three months."],
    ["\\bfrom\\b.*\\b(to|until|till)\\b","Use from and to: from June to August.","Use from e to: from June to August."]],
-  checks:[["\\b(in|at) (the )?(first|second|third|fourth|fifth|\\d+(st|nd|rd|th)|\\w+th) of\\b","Use on with a date: on the first of March.","Use on com datas: on the first of March."],
+  checks:[["\\b(in|at) (the )?(first|second|third|fourth|fifth|\\d+(st|nd|rd|th)|(?!north|south|month)\\w+th) of\\b","Use on with a date: on the first of March.","Use on com datas: on the first of March."],
    ["\\b(in|at) (monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\\b","Use on with a day: on Friday.","Use on com dias: on Friday."],
    ["\\bon (january|february|march|april|may|june|july|august|september|october|november|december)\\b(?!,? (\\d|the |first|second|third|\\w+th\\b))","Use in with a month alone: in June.","Use in só com o mês: in June."],
    ["\\b(since|during) (a|one|two|three|four|five|six|seven|eight|nine|ten|\\d+) (years?|months?|weeks?|days?|nights?)\\b","Use for with a period: for two months.","Use for com um período: for two months."],
@@ -329,6 +332,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.quiz[4][1]=["landlord / landlady","neighbour","flatmate"];
  m.quiz=[0,2,1,3,4,7,8,5,6].map(function(i){return m.quiz[i]});
  XC.opt(BK[id].g,"She is my ___. I pay the rent to her.|landlady|","flatmate|neighbour");
+ XC.old(id,"The contract is ___ March to August.","from",["since","on"]);XC.old(id,"The rooms are cheaper ___ June to August.","from",["on","since"]);XC.old(id,"The studio is free ___ September to June.","from",["at","on"]);
  XC.build(id,["Is there a washing machine?","How much is the rent?","Is there space for my bike?","Are there any clean glasses?"]);
  CAN[id]="visit a room, ask about the rent and the house, and agree the dates";PTX_CAN[id]="Eu consigo visitar um quarto, perguntar sobre o aluguel e a casa e combinar as datas.";
  PTX_LS[id]={
@@ -394,7 +398,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["You can call the centre on Sunday.",["False","True","The text doesn't say"],"tfng","You can call from Monday to Friday. On other days, use the app."],
   ["It's Saturday morning, and you have a small problem. What can you do?",["Go to the clinic without a phone call.","Wait for the hospital to open.","Call the centre before 8 am."],"inference","You don't need to call before you visit the walk-in clinic."],
   ["What does the centre ask you to do when your plans change?",["Tell them the day before.","Go to the hospital.","Fill in a new form."],"paraphrase","24 hours before is the day before."]];
- I.l2=Object.assign({},XC.base,XC.warm(1),{who:"Receptionist",name:"Ben",
+ I.l2=Object.assign({},XC.base,XC.warm(1),{who:"Receptionist",name:"Ethan",
   sit:{t:"Finding a good time",en:"You have an appointment at the health centre on Thursday, but now you can't go. You call to change it, and it's a very busy week.",pt:"Você tem uma consulta no posto de saúde na quinta, mas agora não pode ir. Você liga para mudar, e é uma semana muito cheia.",pic:"📞🗓️😅"},
   warm:[
    ["I'd like ___ to Dr Lee, please.",["to speak","speak","speaking"],"recall","After I'd like, use to + verb."],
@@ -402,7 +406,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["My son needs ___ new glasses.",["to get","get","getting"],"recall","After need, use to + verb."],
    ["Sorry, I can't ___ your name on the list.",["find","to find","finding"],"recall","After can't, use the verb with no to."]],
   conv:[
-   ["them","Bondi Health Centre, Ben speaking. How can I help?","Bondi Health Centre, aqui é o Ben. Como posso ajudar?"],
+   ["them","Bondi Health Centre, Ethan speaking. How can I help?","Bondi Health Centre, aqui é o Ethan. Como posso ajudar?"],
    ["me","Hi. I have an appointment on Thursday, but I can't come. I**'m flying** to Melbourne that day.","Oi. Tenho uma consulta na quinta, mas não posso ir. Vou viajar de avião para Melbourne nesse dia."],
    ["them","No problem. Can you come on Monday at nine?","Sem problema. Você pode vir na segunda às nove?"],
    ["me","Sorry, I**'m working** on Monday. I**'m meeting** three clients before lunch!","Desculpe, vou trabalhar na segunda. Tenho reunião com três clientes antes do almoço!"],
@@ -415,10 +419,10 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["them","Ha ha! Wait, there's one more time. Saturday at half past seven in the morning?","Haha! Espere, tem mais um horário. Sábado às sete e meia da manhã?"],
    ["me","On a Saturday? Oh dear! Well, I**'m not doing** anything then.","Num sábado? Puxa! Bom, não tenho nada marcado nessa hora."],
    ["them","Great. I'll change it now. See you on Saturday!","Ótimo. Vou mudar agora. Até sábado!"],
-   ["me","Thanks, Ben. After this week, I'm really going to need a doctor!","Obrigado(a), Ben. Depois desta semana, vou precisar mesmo de um médico!"]],
+   ["me","Thanks, Ethan. After this week, I'm really going to need a doctor!","Obrigado(a), Ethan. Depois desta semana, vou precisar mesmo de um médico!"]],
   brk:[0,2,6,10],ans:[-1,5,8,12],
   convQs:[
-   ["Why is this call so long?",["It's hard to find a good time.","Ben can't find your name.","The doctor is asking questions."],"gist","You are busy every day, and Dr Lee is busy on Friday."],
+   ["Why is this call so long?",["It's hard to find a good time.","Ethan can't find your name.","The doctor is asking questions."],"gist","You are busy every day, and Dr Lee is busy on Friday."],
    ["Why is Tuesday afternoon a bad time for you?",["You have to meet a person from your family.","You have to talk to three clients.","You have to take a plane to Brazil."],"inference","Your sister is arriving, and you need to be at the airport."],
    ["Dr Lee is seeing patients on Friday.",["False","True","The text doesn't say"],"tfng","She isn't working on Friday. She's going to a wedding."],
    ["How do you feel about the new time?",["It's very early, but it's OK.","It's perfect for your Saturdays.","It's very late in the day."],"feeling","You say “Oh dear!”, but you have nothing in your calendar then."]],
@@ -429,10 +433,10 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   prod:[["Why you can't come: say what is in your calendar","Por que você não pode ir: diga o que está na sua agenda","I can't come on Monday because I'm working."],
    ["Why another day is bad too: say what another person is doing","Por que outro dia também é ruim: diga o que outra pessoa vai fazer","My parents are arriving on Tuesday."],
    ["Ask if the doctor or another person is working on a day","Pergunte se o médico ou outra pessoa vai trabalhar num dia","Is the doctor working on Friday?"]],
-  need:[["\\b(i'm|i am|we're|we are)\\s+(\\w+\\s+){0,2}\\w+ing\\b","Use am or are + -ing: I'm working on Monday.","Use am ou are + -ing: I'm working on Monday."],
+  need:[["(\\b(am|is|are)|'m|'s|'re)\\s+(\\w+\\s+){0,2}\\w+ing\\b","Use am or are + -ing: I'm working on Monday.","Use am ou are + -ing: I'm working on Monday."],
    ["(\\b(is|are|isn't|aren't)|'s|'re)\\s+(\\w+\\s+){0,2}\\w+ing\\b","Use is or are + -ing: My parents are arriving on Tuesday.","Use is ou are + -ing: My parents are arriving on Tuesday."],
    ["\\b(is|are)\\s+(\\w+\\.?\\s+){1,4}\\w+ing\\b|\\bwho('s| is)\\s+\\w+ing\\b","Start with is or are: Is the doctor working on Friday?","Comece com is ou are: Is the doctor working on Friday?"]],
-  checks:[["\\bi (working|travelling|traveling|going|flying|meeting|having|seeing|visiting|studying|staying|taking|doing)\\b","Don't forget am: I'm working on Monday.","Não esqueça am: I'm working on Monday."],
+  checks:[["^(?!.*\\bam i\\b).*\\bi (working|travelling|traveling|going|flying|meeting|having|seeing|visiting|studying|staying|taking|doing)\\b","Don't forget am: I'm working on Monday.","Não esqueça am: I'm working on Monday."],
    ["\\b(i'm|i am) (work|travel|go|fly|meet|have|see|visit|study|stay|take)\\b","After am, use the verb with -ing: I'm working.","Depois de am, use o verbo com -ing: I'm working."],
    ["^(?!.*\\b(is|are|was|were)\\b).*\\b(he|she|they|we|parents|sister|brother|mother|father|boss) (working|travelling|traveling|going|flying|meeting|having|seeing|visiting|arriving|coming)\\b","Don't forget is or are: My sister is arriving.","Não esqueça is ou are: My sister is arriving."],
    ["\\b(do|does) (the |my |dr\\.? )?\\w+ (working|coming|seeing|going|having|meeting|arriving|travelling|staying)\\b","Use is or are, not does: Is the doctor working?","Use is ou are, não does: Is the doctor working?"],
@@ -483,7 +487,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    leg:leg("Rosa = os outros verbos da história","Amarelo = o que você pede"),
    tip:'Em português, o verbo vem logo depois de “quero” e “preciso”. Em inglês, coloque '+y("to")+' no meio: I want '+y("to")+' register, I need '+y("to")+' register. Com can, não tem to.'}};
  GSL[id][Q]={
-  story:'Ben '+r("asks")+': “What '+y("are")+' you '+y("doing")+' on Tuesday?” Your sister'+y("\'s arriving")+' that day. On Wednesday you'+y("\'re having")+' dinner with your boss. Friday? Dr Lee '+y("isn\'t working")+'. So you '+r("choose")+' Saturday at half past seven. Good luck!',
+  story:'Ethan '+r("asks")+': “What '+y("are")+' you '+y("doing")+' on Tuesday?” Your sister'+y("\'s arriving")+' that day. On Wednesday you'+y("\'re having")+' dinner with your boss. Friday? Dr Lee '+y("isn\'t working")+'. So you '+r("choose")+' Saturday at half past seven. Good luck!',
   leg:leg("Pink = the other verbs in the story","Yellow = in the calendar: am / is / are + -ing"),
   rule:"Is it in the calendar? Use am, is or are + -ing with a day or a time.",
   uses:[{n:"In the calendar",v:{ic:"🗓️",cap:"**Monday**: I’m working. **Thursday**: I’m flying."},u:"The day is fixed, and other people know about it.",e:"I[’m working] on Monday."},
@@ -520,7 +524,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   l2:{sit:{t:"Procurando um bom horário"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Compromissos marcados: I'm working on Tuesday",prodStep:"Sua vez: ache outro horário",
    warm:XC.gx(["Depois de I'd like, use to + verbo.","Na pergunta, can vem antes de I.","Depois de need, use to + verbo.","Depois de can't, use o verbo sem to."]),
    convQs:[
-   ["Por que esta ligação é tão longa?",["É difícil achar um bom horário.","O Ben não consegue achar o seu nome.","A médica está fazendo perguntas."],"Você está ocupado(a) todos os dias, e a Dra. Lee está ocupada na sexta."],
+   ["Por que esta ligação é tão longa?",["É difícil achar um bom horário.","O Ethan não consegue achar o seu nome.","A médica está fazendo perguntas."],"Você está ocupado(a) todos os dias, e a Dra. Lee está ocupada na sexta."],
    ["Por que terça à tarde é um horário ruim para você?",["Você tem que encontrar uma pessoa da sua família.","Você tem que falar com três clientes.","Você tem que pegar um avião para o Brasil."],"A sua irmã vai chegar, e você precisa estar no aeroporto."],
    ["A Dra. Lee vai atender pacientes na sexta.",["Falso","Verdadeiro","O texto não diz"],"Ela não vai trabalhar na sexta. Ela vai a um casamento."],
    ["O que você acha do novo horário?",["É muito cedo, mas tudo bem.","É perfeito para os seus sábados.","É muito tarde."],"Você diz “Oh dear!”, mas não tem nada na agenda nessa hora."]],
@@ -539,7 +543,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  I.conv=[
   ["them","Hi! Are you the new designer? I'm Megan. Welcome to the team!","Oi! Você é a pessoa nova do design? Eu sou a Megan. Boas-vindas à equipe!"],
   ["me","Thanks! It's my first day, so I'm a bit nervous.","Obrigado(a)! É o meu primeiro dia, então estou com um friozinho na barriga."],
-  ["them","Don't worry! This is your desk. We usually **start** at nine, but on Fridays we **finish** at four.","Não se preocupe! Esta é a sua mesa. A gente geralmente começa às nove, mas às sextas termina às quatro."],
+  ["them","Don't worry! This is your desk. We usually **start** at nine and **finish** at five, but at four on Fridays.","Não se preocupe! Esta é a sua mesa. A gente geralmente começa às nove e termina às cinco, mas às sextas termina às quatro."],
   ["me","Great! And where **do** you **have** lunch?","Ótimo! E onde vocês almoçam?"],
   ["them","I usually **go** to the park, but this week I**'m eating** at my desk.","Eu geralmente vou ao parque, mas esta semana estou comendo na minha mesa."],
   ["me","Oh no! What **are** you **working** on?","Ah, não! No que você está trabalhando?"],
@@ -561,12 +565,12 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  I.text.pt="Olá e boas-vindas!\n\nAqui vão algumas informações para a sua primeira semana. O escritório abre às 8h30, e a maioria das pessoas começa às nove. Às sextas terminamos às quatro.\n\nTemos uma reunião de equipe toda terça. Este mês o Tom está pintando a sala de reunião, então estamos usando a cozinha. É pequena, mas o café é de graça!\n\nTraga uma foto para o seu crachá na segunda. O almoço não é de graça, mas tem um micro-ondas, e muita gente traz comida de casa.\n\nEu geralmente trabalho na mesa perto da porta, mas esta semana estou trabalhando de casa. Pode me ligar a qualquer hora!\n\nAté logo,\nLinda Park\nGerente do escritório";
  I.textQs=[
   ["Why did Linda write this email?",["To help a new worker.","To invite the team to lunch.","To find a new meeting room."],"gist","She writes about times, meetings, the badge and lunch."],
-  ["Where is the team having its meetings this month?",["Next to the microwave.","In the meeting room.","At Linda's house."],"inference","Tom's painting the meeting room, so they're using the kitchen."],
+  ["Where is the team having its meetings this month?",["In a room with free coffee.","In the meeting room.","At Linda's house."],"inference","Tom's painting the meeting room, so they're using the kitchen."],
   ["Linda works from home every week.",["False","True","The text doesn't say"],"tfng","She usually works by the door. She's working from home only this week."],
   ["What does the new worker need to take to the office on Monday?",["A picture for an ID card.","Coffee for the team.","Paint for a room."],"paraphrase","A badge is a card with your name and photo."]];
  I.cans=[["I can talk about my routine at work: I usually start at nine.","Eu sei falar da minha rotina no trabalho: I usually start at nine."],["I can say what I'm doing now or this week: I'm designing a website.","Eu sei dizer o que estou fazendo agora ou nesta semana: I'm designing a website."],["I can ask about a task: What are you working on?","Eu sei perguntar sobre uma tarefa: What are you working on?"]];
  I.l2=Object.assign({},XC.base,XC.warm(1),{who:"Manager",name:"Linda",
-  sit:{t:"A job from your manager",en:"It's your second week at Brightline Design. Your manager Linda stops at your desk. She has a job for you, and you want to ask her something too.",pt:"É a sua segunda semana na Brightline Design. A sua gerente, Linda, para na sua mesa. Ela tem um trabalho para você, e você também quer pedir uma coisa a ela.",pic:"✏️🕒🙏"},
+  sit:{t:"A job from your manager",en:"It's your third week at Brightline Design. Your manager Linda stops at your desk. She has a job for you, and you want to ask her something too.",pt:"É a sua terceira semana na Brightline Design. A sua gerente, Linda, para na sua mesa. Ela tem um trabalho para você, e você também quer pedir uma coisa a ela.",pic:"✏️🕒🙏"},
   warm:[
    ["I usually ___ the bus, but today I'm walking.",["take","am taking","takes"],"recall","Usually shows a routine, so use the present simple."],
    ["Shh! The boss ___ to a client right now.",["is talking","talks","talk"],"recall","It's happening right now, so use is + -ing."],
@@ -652,18 +656,18 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   prod:[["Where you, a friend or someone in your family works","Onde você, um amigo ou alguém da sua família trabalha","My sister works for a small bank."],
    ["When you started a job, a course or a hobby, with ago","Quando você começou um trabalho, um curso ou um hobby, com ago","I started my English course two months ago."],
    ["Ask the new person about his or her job","Pergunte à pessoa sobre o trabalho dela","What do you do?"]],
-  need:[["\\bwork(s|ed|ing)?\\s+(\\w+\\s+)?(for|in|at|from|with|on)\\b","Use work for, work in or work at: My sister works for a small bank.","Use work for, work in ou work at: My sister works for a small bank."],
+  need:[["\\bwork(s|ed|ing)?\\s+([\\w-]+\\s+){0,3}(for|in|at|from|with|on)\\b","Use work for, work in or work at: My sister works for a small bank.","Use work for, work in ou work at: My sister works for a small bank."],
    ["\\bago\\b","Use ago: I started two months ago.","Use ago: I started two months ago."],
    ["\\b(what|where|who|when|how|do|does|did|are|is)\\b.*\\b(you|your)\\b","Ask a question: What do you do?","Faça uma pergunta: What do you do?"]],
   checks:[["\\bcompany of (technology|tech|design|software|marketing|food|clothes|fashion|cars?|travel|sales|transport|insurance|construction|engineering|energy|music|tourism)\\b","Put the type first: a tech company.","Coloque o tipo antes: a tech company."],
    ["\\bi have\\s+(\\d+|a|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(years?|months?|weeks?)\\s+(here|in|at|on|of)\\b","Use ago: I started here two years ago.","Use ago: I started here two years ago."],
    ["\\bago (\\d+|a|one|two|three|four|five|six|seven|eight|nine|ten)\\b","Ago comes after the time: two years ago.","Ago vem depois do tempo: two years ago."],
-   ["\\bwhat (do|does) (you|he|she) work\\b","Ask What do you do?","Pergunte What do you do?"],
-   ["^(?!.*\\b(do|does|did|doesn't|didn't|can|could)\\b).*\\b(he|she|sister|brother|mother|father|mum|dad|wife|husband|friend|son|daughter) work (for|in|at)\\b","With he or she, the verb needs -s: She works for a bank.","Com he ou she, o verbo leva -s: She works for a bank."]],
+   ["\\bwhat (do|does) (you|he|she) work\\b(?! (on|as)\\b)","Ask What do you do?","Pergunte What do you do?"],
+   ["^(?!.*\\b(do|does|did|doesn't|didn't|can|could|and)\\b).*\\b(he|she|sister|brother|mother|father|mum|dad|wife|husband|friend|son|daughter) work (for|in|at)\\b","With he or she, the verb needs -s: She works for a bank.","Com he ou she, o verbo leva -s: She works for a bank."]],
   prac:[
    ["My cousin works ___ a big toy company.",["for","of","to"],"grammar","Use work for with a company."],
    ["My mum works ___ the train station.",["at","of","to"],"grammar","Use work at with a place."],
-   ["He started this job six weeks ___.",["ago","before","since"],"grammar","Count back from now with ago: six weeks ago."],
+   ["He started this job six weeks ___.",["ago","for","since"],"grammar","Count back from now with ago: six weeks ago."],
    ["What ___ your parents do? — They're teachers.",["do","are","does"],"grammar","Your parents is plural, so use do in the question."],
    ["My brother works for ___.",["a software company","a company of software","company software"],"grammar","The type comes first: a software company."],
    ["I'm interested ___ fashion and design.",["in","for","on"],"grammar","Learn it as one piece: interested in."],
@@ -682,7 +686,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   pt:"Com a empresa, use work for: I work for a tech company. Com a área ou a equipe, use work in: in sales, in marketing. Com o lugar, use work at: at the airport. “Comecei há dois anos” é I started two years ago. “O que você faz?” é What do you do?",
   form:[["work for + company","I work for a tech company."],["work in + area or team","He works in marketing."],["work at + place","They work at the airport."],["when you started","I started here two years ago."],["ask","What do you do?"],["✗","a company of technology, I have two years here"]],
   ex:["I work for a small design company.","My sister works in sales.","I started this job six months ago."],bad:["I work in a company of technology.","I work for a tech company."]});
- GR[id].qc=[["Linda ___ a new chair, so she's looking online.",["wants","is wanting","want"]],["This week Tom ___ in the kitchen.",["is working","works","work"]],["Could you ___ me your email address?",["give","to give","giving"]],["My aunt works ___ a food company.",["for","of","to"]]];
+ GR[id].qc=[["Linda ___ a new chair, so she's looking online.",["wants","is wanting","want"]],["This week Tom ___ in the kitchen.",["is working","working","is work"]],["Could you ___ me your email address?",["give","to give","giving"]],["My aunt works ___ a food company.",["for","of","to"]]];
  XC.par(id,[
   [[["**Present simple**: routines.",["We usually **start** at nine."]],["**am / is / are + -ing**: now, today, this week, this month.",["This week I**'m eating** at my desk."]],["**know**, **like**, **want**, **need**, **understand**: no -ing.",["I **need** to print my contract."]]],
    {tips:["Usually, never and every Monday show a routine.","Now, today and this week show something temporary.","Say I need, not I'm needing."],tl:[["Eu geralmente começo às nove.","I usually start at nine."],["O Tom está consertando a impressora.","Tom's fixing the printer."],["Esta semana estou comendo na minha mesa.","This week I'm eating at my desk."]],note:"In Portuguese, you can say “Escrevo um relatório agora”. In English, now needs -ing: I'm writing a report now."},
@@ -700,7 +704,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   rule:"Use the present simple for routines. Use am, is or are + -ing for now or this week.",
   uses:[{n:"Routines",v:{ic:"🗓️",cap:"usually, never, **every Monday**"},u:"You do it again and again.",e:"We usually [start] at nine."},
    {n:"Now or this week",v:{ic:"💻",cap:"now, today, **this week**"},u:"It’s happening now, or only for a short time.",e:"This week I[’m eating] at my desk."},
-   {n:"No -ing",v:{s:[["know","v"],["like","v"],["want","v"],["need","v"]],note:"✗ I’m needing help now"},u:"These verbs don’t use -ing, also with now.",e:"I [need] to print my contract now."}],
+   {n:"No -ing",v:{s:[["know","v"],["like","v"],["want","v"],["need","v"]],note:"✗ I’m needing help now"},u:"These verbs don’t use -ing, even with now.",e:"I [need] to print my contract now."}],
   pt:"Eu começo às nove = I start at nine · Esta semana estou comendo aqui = This week I'm eating here",
   bad:["Right now I write a report.",'Right now I'+y("'m writing")+' a report.'],
   tip:'In Portuguese, “Escrevo um relatório agora” is possible. In English, now needs -ing: I'+y("'m writing")+' a report now. For a routine, there is no am: I '+r("write")+' reports every Friday.',
@@ -732,7 +736,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   pt:"empresa de tecnologia = a tech company · Comecei há duas semanas = I started two weeks ago",
   bad:["I have two years in this company.",'I '+y("started")+' here two years '+y("ago")+'.'],
   tip:'“O que você faz?” is '+y("What do you do?")+' The first do makes the question, and the second do is the verb “fazer”. Answer with your job: I’m a designer.',
-  qs:[["She works ___ a travel company.",["for","of","to"]],["They joined the team a month ___.",["ago","before","since"]],["Who is at the airport in the story?",["Sofia's sister.","Megan.","Your manager."]]],
+  qs:[["She works ___ a travel company.",["for","of","to"]],["They joined the team a month ___.",["ago","for","since"]],["Who is at the airport in the story?",["Sofia's sister.","Megan.","Your manager."]]],
   ptx:{rule:"Work for com a empresa, in com a área ou a equipe, at com o lugar.",n:["Trabalhar numa empresa","Work in ou work at?","Quando você começou"],u:["O tipo da empresa vem antes.","Use in para a área ou equipe e at para o lugar.","Use o past simple e coloque ago no fim."],note:[null,null,"✗ I have two weeks here"],
    leg:leg("Rosa = os outros verbos da história","Amarelo = palavras sobre trabalho"),
    tip:'“O que você faz?” é '+y("What do you do?")+' O primeiro do faz a pergunta, e o segundo do é o verbo “fazer”. Responda com a sua profissão: I’m a designer.'}};
@@ -751,7 +755,7 @@ var XC={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["O que você descobre sobre a impressora?",["Ela tem o mesmo problema toda semana.","Ela é nova e funciona muito bem.","Ela fica no parque perto do escritório."],"Ela nunca funciona às segundas, e o Tom conserta toda segunda."]],
    textQs:[
    ["Por que a Linda escreveu este e-mail?",["Para ajudar uma pessoa nova na empresa.","Para convidar a equipe para almoçar.","Para achar uma sala de reunião nova."],"Ela escreve sobre horários, reuniões, o crachá e o almoço."],
-   ["Onde a equipe está fazendo as reuniões este mês?",["Ao lado do micro-ondas.","Na sala de reunião.","Na casa da Linda."],"O Tom está pintando a sala de reunião, então eles estão usando a cozinha."],
+   ["Onde a equipe está fazendo as reuniões este mês?",["Numa sala com café de graça.","Na sala de reunião.","Na casa da Linda."],"O Tom está pintando a sala de reunião, então eles estão usando a cozinha."],
    ["A Linda trabalha de casa toda semana.",["Falso","Verdadeiro","O texto não diz"],"Ela geralmente trabalha perto da porta. Só esta semana está trabalhando de casa."],
    ["O que a pessoa nova precisa levar ao escritório na segunda?",["Uma foto para um cartão de identificação.","Café para a equipe.","Tinta para uma sala."],"Badge é um crachá, com o seu nome e a sua foto."]]},
   l2:{sit:{t:"Um trabalho da sua gerente"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Pedidos educados no trabalho: Can you…? Could you…? Could I…?",prodStep:"Sua vez: pedidos educados",

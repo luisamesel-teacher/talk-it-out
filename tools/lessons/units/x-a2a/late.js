@@ -151,7 +151,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.match=[["✈️","plane"],["🚆","train"],["🚌","bus"],["🚇","underground"],["🚕","taxi"],["🚲","bike"],["⛴️","boat"],["🎫","ticket"]];
  m.build=["How long does it take to get there?","I usually go to work by bus.","The tourists got in the first taxi.","We got off the bus at the museum."];
  XA.race(id,["What time does the next train leave?"]);
- XA.out(id,/quicker by metro|faster than my car|takes longer in the rain|^I got in the train at 8|^He got in the plane/);
+ XA.out(id,/quicker by metro|faster than my car|takes longer in the rain|^I got in the train at 8|^He got in the plane|by foot/);XA.opt(id,["She goes to school ___ foot.|on|with|in"]); /* “by foot” is possible English */
  m.speed.push(["We went to the beach with bus.",0,"We went to the beach by bus."],["Does the train stops here?",0,"Does the train stop here?"]);
  m.quiz[0][2]="Use by + transport, with no article: by bus, by train, by car.";m.quiz[1][2]="You get on a bus, a train or a plane. You get in a car or a taxi.";m.quiz[2][2]="A single ticket is for one way. A return ticket is to go and come back.";m.quiz[3][2]="In a question, use does before it: How long does it take?";m.quiz[4][2]="You wait for a train on a platform, for a plane at a gate and for a bus at a stop.";
  m.quiz.push(["There were no taxis, so we came home ___ foot.",["on","with","in"],"When you walk, you go on foot."],["The airport bus ___ every fifteen minutes.",["leaves","leave","is leave"],"The airport bus is one thing, so the verb has -s."],["What time ___ the last boat come back?",["does","do","is"],"The last boat is one thing, so use does in the question."]);
@@ -184,16 +184,16 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.g="Anything, nothing, everything · Who are you staying with?";
  Object.assign(m.sit,{t:"Security at the airport",who:"Security officer",pic:"🧳🛃🦖",en:"You spent a week in London with your daughter, Lara. Now you're flying to Los Angeles. At security, an officer wants to look in your bags.",pt:"Você passou uma semana em Londres com a sua filha, Lara. Agora vocês vão voar para Los Angeles. Na segurança, uma agente quer olhar as suas malas."});
  m.sit.turns=[
-  ["Customs, good afternoon. Do you have anything to declare?",["No, we have nothing to declare.","No, we don't have nothing.","No, we have anything."],"Use only one negative: We have nothing, or We don't have anything."],
+  ["Good morning. Do you have anything in your pockets?",["No, I have nothing in them.","No, I don't have nothing in them.","No, I have anything in them."],"Use only one negative: I have nothing, or I don't have anything."],
   ["Is everything in this suitcase yours?",["Yes, everything is mine.","Yes, everything are mine.","Yes, all the thing is mine."],"Everything takes a singular verb: everything is."],
-  ["Are you bringing any food?",["No, I don't have anything to eat.","No, I don't have nothing to eat.","No, I not have anything to eat."],"The verb is negative, so use anything."],
+  ["Do you have any food in your bag?",["No, I don't have anything to eat.","No, I don't have nothing to eat.","No, I not have anything to eat."],"The verb is negative, so use anything."],
   ["Did anyone give you a bag to carry?",["No, nobody gave me a bag.","No, nobody didn't give me a bag.","No, anybody gave me a bag."],"Nobody is already negative, so the verb is positive."]];
  GRSET(id,"Anything, nothing, everything · answer short",{t:A,use:"Use any- in questions and after a negative verb. Use no- with a positive verb. Use every- for all the things, people or places.",pt:"Em português dizemos “não temos nada”, com dois negativos. Em inglês, use só um: We have nothing ou We don't have anything. Everything e everybody levam o verbo no singular: Everything is here.",
   form:[["things","Do you have anything to declare? No, nothing."],["people","Did anyone help you? No, nobody."],["places","We didn't go anywhere."],["all","Everything is in this suitcase."],["✗","We don't have nothing. Everything are here."]],ex:["Is everything in these trays yours?","There isn't anything dangerous in it.","No, nobody. We packed everything at the hotel."],bad:["We don't have nothing to declare.","We don't have anything to declare."],warn:["Luggage has no plural. Say How much luggage? or How many **bags**?"]});
  GRMOVE(id,A,0);
  GRADD(id,1,{t:Q,use:"When the answer starts with a preposition, the question ends with it: With Carol. Who are you staying with?",pt:"Em português, a preposição abre a pergunta: “Com quem você vai ficar?”. Em inglês, ela vai para o fim: Who are you staying with? A ordem da pergunta não muda.",
   form:[["from","Where are you coming from?"],["with","Who did you travel with?"],["for (reason)","What are you here for?"],["to, about, at","Who is she talking to?"],["✗","With who you are staying? Who are you staying?"]],ex:["Where are you coming from?","Who are you staying with?","What are you here for?"],bad:["With who you are staying?","Who are you staying with?"]},null);
- I.grN=1;I.who="Security officer";I.name="Priya";
+ I.grN=1;I.who="Security officer";I.name="Zara";
  I.conv=[
   ["them","Hello! Is **everything** in these trays yours?","Olá! Tudo nestas bandejas é de vocês?"],
   ["me","Yes, **everything**. The pink backpack is my daughter's.","Sim, tudo. A mochila rosa é da minha filha."],
@@ -213,8 +213,8 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  I.convQs=[
   ["What is happening in this conversation?",["Someone is checking your bags.","Someone is looking for a lost bag.","Someone is selling you a toy."],"gist","You are at security, and the officer looks in your trays and in the backpack."],
   ["Who is travelling with you?",["Your child.","Your boss.","Nobody."],"inference","The pink backpack is your daughter's, so she is with you."],
-  ["Why does Priya want to open the backpack?",["She isn't sure what's inside.","She thinks it's very heavy.","She needs to put a bottle in it."],"inference","The machine can see a strange thing, and she wants to know what it is."],
-  ["Why does Priya laugh at the end?",["The strange thing is only a toy.","Lara drinks the water very fast.","You're afraid of the dinosaur."],"inference","The green thing is Rex, a toy that walks and sings."]];
+  ["Why does Zara want to open the backpack?",["She isn't sure what's inside.","She thinks it's very heavy.","She needs to put a bottle in it."],"inference","The machine can see a strange thing, and she wants to know what it is."],
+  ["Why does Zara laugh at the end?",["The strange thing is only a toy.","Lara drinks the water very fast.","You're afraid of the dinosaur."],"inference","The green thing is Rex, a toy that walks and sings."]];
  I.text={genre:I.text.genre,title:"📱 Message to Grandma",body:"Hi Grandma! We're at the gate in London, and our plane to Los Angeles leaves in an hour. Don't worry, **nothing** is wrong! Security was funny. **Nobody** knew what was moving in Lara's backpack. It was Rex! **Everyone** laughed, and the officer took a photo with him. Lara didn't eat **anything** this morning, so now she's having a giant sandwich. I didn't buy **anything**, because **everything** in the shops is expensive. Before we land, we need to write about our food on a form. We only have your cookies, and we're going to eat them all on the plane. So we'll have **nothing** to declare! Love you!",
   pt:"Oi, vó! Estamos no portão em Londres, e o nosso avião para Los Angeles sai daqui a uma hora. Não se preocupe, não tem nada errado! A segurança foi engraçada. Ninguém sabia o que estava se mexendo na mochila da Lara. Era o Rex! Todo mundo riu, e a agente tirou uma foto com ele. A Lara não comeu nada hoje de manhã, então agora está comendo um sanduíche gigante. Eu não comprei nada, porque tudo nas lojas é caro. Antes de pousar, precisamos escrever sobre a nossa comida num formulário. Só temos os seus biscoitos, e vamos comer todos no avião. Então não vamos ter nada a declarar! Te amo!"};
  I.textQs=[
@@ -256,7 +256,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   prodIntro:["You're on a long flight, and the person next to you is friendly. Write 3 questions.","Você está num voo longo, e a pessoa do seu lado é simpática. Escreva 3 perguntas."],
   prodDone:["Real task: you started a conversation with a traveller","Tarefa real: você puxou conversa com um viajante"],prodUnit:["questions","perguntas"],
   prod:[["Ask about the place the person comes from. End with from.","Pergunte de onde a pessoa vem. Termine com from.","Which city are you from?"],
-   ["Ask about the person's company on the trip. End with with.","Pergunte com quem a pessoa viaja ou vai ficar. Termine com with.","Who are you travelling with?"],
+   ["Ask about the other people on the trip. End with with.","Pergunte com quem a pessoa viaja ou vai ficar. Termine com with.","Who are you travelling with?"],
    ["Ask one more question. End with to, for, about, in or at.","Faça mais uma pergunta. Termine com to, for, about, in ou at.","What is your book about?"]],
   need:[["\\b(where|which|what|who)\\b.*\\bfrom\\b","Start with where or which, and end with from: Which city are you from?","Comece com where ou which e termine com from: Which city are you from?"],
    ["\\b(who|whom|what|which)\\b.*\\bwith\\b","Start with who, and end with with: Who are you travelling with?","Comece com who e termine com with: Who are you travelling with?"],
@@ -330,8 +330,8 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   l1:{sit:{t:"A segurança do aeroporto"},convQs:[
    ["O que está acontecendo nesta conversa?",["Alguém está conferindo as suas malas.","Alguém está procurando uma mala perdida.","Alguém está vendendo um brinquedo para você."],"Você está na segurança, e a agente olha as bandejas e a mochila."],
    ["Quem está viajando com você?",["A sua filha.","O seu chefe.","Ninguém."],"A mochila rosa é da sua filha, então ela está com você."],
-   ["Por que a Priya quer abrir a mochila?",["Ela não tem certeza do que tem dentro.","Ela acha que é muito pesada.","Ela precisa colocar uma garrafa nela."],"A máquina mostra uma coisa estranha, e ela quer saber o que é."],
-   ["Por que a Priya ri no final?",["A coisa estranha é só um brinquedo.","A Lara bebe a água muito rápido.","Você tem medo do dinossauro."],"A coisa verde é o Rex, um brinquedo que anda e canta."]],
+   ["Por que a Zara quer abrir a mochila?",["Ela não tem certeza do que tem dentro.","Ela acha que é muito pesada.","Ela precisa colocar uma garrafa nela."],"A máquina mostra uma coisa estranha, e ela quer saber o que é."],
+   ["Por que a Zara ri no final?",["A coisa estranha é só um brinquedo.","A Lara bebe a água muito rápido.","Você tem medo do dinossauro."],"A coisa verde é o Rex, um brinquedo que anda e canta."]],
    textQs:[
    ["Por que a pessoa está mandando esta mensagem?",["Para contar da viagem a alguém da família.","Para pedir mais biscoitos para a avó.","Para dizer que o avião está atrasado."],"A mensagem dá notícias para a avó: a segurança, a comida e o próximo voo."],
    ["Por que a Lara está com tanta fome?",["Ela não tomou café da manhã.","Ela não gosta de sanduíche.","O Rex comeu a comida dela."],"Ela não comeu nada de manhã."],
@@ -386,7 +386,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["What is the review about?",["A customer's visit to a store.","A clerk's first day at work.","A recipe for a big breakfast."],"gist","The writer went shopping and gives an opinion about the store."],
   ["What does the writer think of the people who work there?",["They are really helpful.","They are too busy to help.","They don't know the store."],"feeling","The staff are great, and a clerk helped with the list."],
   ["Why does the writer give four stars and not five?",["There are no small sizes.","The bread wasn't fresh.","The store is far away."],"inference","The one problem is that everything is very big."],
-  ["What happened after the shopping?",["The writer was hungry.","The writer lost the apples.","The neighbours ate the chocolate."],"inference","The writer ate a whole bar of chocolate in the car."]];
+  ["What happened after the shopping?",["The writer ate something sweet.","The writer lost the apples.","The neighbours ate the chocolate."],"inference","The writer ate a whole bar of chocolate in the car."]];
  I.l2={who:"Store clerk",name:"Dana",
   sit:{t:"Shopping for a picnic",en:"A week later, you're back at FreshMart. You're going to have a picnic in the park with your friends, and you don't want to spend a lot of money.",pt:"Uma semana depois, você volta ao FreshMart. Você vai fazer um piquenique no parque com os amigos e não quer gastar muito.",pic:"🧺🍑🧊"},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
@@ -394,7 +394,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["We ate two ___ of bread at the party!",["loaves","loafs","loaf"],"recall","One loaf, two loaves."],
    ["Can you open this jar ___ olives for me?",["of","from","with"],"recall","Use of between the container and the food: a jar of olives."],
    ["My sister bought three ___ of soup.",["cans","can","canned"],"recall","Three is plural, so say cans."],
-   ["I'd like a ___ of chocolate, please.",["bar","loaf","bunch"],"recall","With chocolate, say a bar."]],
+   ["There was a small ___ of soap in the bathroom.",["bar","loaf","slice"],"recall","Soap comes in bars, like chocolate."]],
   conv:[
    ["them","Hi again! How were the chocolate balls?","Oi de novo! Como ficaram as bolinhas de chocolate?"],
    ["me","Everybody loved them! Today I'm shopping for a picnic. **Where can I find** paper plates?","Todo mundo adorou! Hoje estou fazendo compras para um piquenique. Onde encontro pratos de papel?"],
@@ -436,7 +436,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["Excuse me, where ___ sun cream?",["can I find","I can find","can I to find"],"grammar","In a question, can comes before I, and find has no to."],
    ["How much ___ these plastic forks?",["are","is","do"],"grammar","These forks are plural, so use are."],
    ["How much ___ this picnic blanket?",["is","are","costs"],"grammar","This blanket is one thing, so use is after how much."],
-   ["How much are the cookies? — ___ two dollars.",["They're","It's","Their"],"grammar","The cookies are plural, so answer with They're."],
+   ["How much are the cookies? — ___ two dollars.",["They're","They","Their"],"grammar","The cookies are plural, so answer with They're."],
    ["Which question is right?",["How much is a bag of oranges?","How much are a bag of oranges?","How much costs a bag of oranges?"],"grammar","You ask about one bag, so use is."],
    ["You ___ bring a hat. It's very sunny in the park.",["should","should to","have"],"grammar","For advice, use should + verb, with no to."],
    ["We need two ___ of orange juice for the picnic.",["cartons","carton","loaves"],"grammar","Two is plural, and juice comes in cartons."]],
@@ -446,7 +446,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   form:[["a can of","two cans of condensed milk"],["a carton of","a small carton of milk"],["a box of, a bag of","a box of cocoa, a bag of rice"],["a jar of, a bottle of","a jar of honey, a bottle of water"],["a loaf of","one loaf of bread, two loaves of bread"],["a bar of, a piece of","a bar of chocolate, a piece of butter"],["✗","two breads, a bottle water"]],ex:["Two cans of condensed milk, please.","You should get a loaf of bread.","A small carton of milk is OK."],bad:["I bought two bottle of water and a bread.","I bought two bottles of water and a loaf of bread."],warn:["Loaf changes in the plural: two **loaves**. A gallon is an American size, almost four litres."]});
  GRSET(id,Q,{use:"Ask Where can I find…? for the place. Ask How much is…? for one thing and How much are…? for two or more.",pt:"Onde encontro…? é Where can I find…?, com can antes de I. Para o preço, use How much is…? com uma coisa e How much are…? com duas ou mais. Não diga How much costs.",
   form:[["the place","Where can I find paper plates?"],["one thing","How much is the lemonade? It's $3."],["two or more","How much are the strawberries? They're $6."],["another way","How much does it cost?"],["✗","Where I can find ice? How much costs the cheese?"]],ex:["Where can I find ice?","How much is one peach?","How much are these strawberries?"],bad:["Where I can find the rice?","Where can I find the rice?"]});
- GR[id].qc=[["I'd like a ___ of chocolate.",["bar","loaf","bunch"]],["There are three ___ on the table.",["bottles of water","bottle of waters","bottles water"]],["Where can I ___ the rice?",["find","to find","finding"]],["How much ___ those red apples?",["are","is","costs"]]];
+ GR[id].qc=[["I'd like a ___ of chocolate.",["bar","loaf","pair"]],["There are three ___ on the table.",["bottles of water","bottle of waters","bottles water"]],["Where can I ___ the rice?",["find","to find","finding"]],["How much ___ those red apples?",["are","is","costs"]]];
  XA.par(id,[
   [[["**container + of + food**.",["I need **a can of** tuna.","Can I have **a bottle of** water?"]],["The **container** has the plural.",["two **cartons of** milk","three **loaves of** bread"]],["**a piece of**, **a slice of**: a part of it.",["**a small piece of** butter","two **slices of** cheese"]]],
    {tips:["Milk, bread and rice have no plural. Count the container.","One loaf, two loaves.","Don't forget of: a bottle of water."],tl:[["Uma caixa de leite","a carton of milk"],["Um pão de forma","a loaf of bread"],["Duas latas de refrigerante","two cans of soda"],["Uma barra de chocolate","a bar of chocolate"]],note:"Portuguese says “caixa” for milk and for cereal. English has two words: a carton of milk, a box of cereal. Portuguese counts “um pão”, and English counts a loaf of bread."},
@@ -490,7 +490,7 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  m.build=["There's a jar of honey on the shelf.","I need a carton of milk.","She bought two loaves of bread.","Can I pay by card?"];
  XA.race(id,["Where can I find the milk?","How much is a loaf of bread?"]);
  XA.out(id,/^I bought two milks|^A box of milk|^This honey ___ more|costs more in summer|is enough\.|isn't enough\.|too much for one lemon/);
- XA.opt(id,["A ___ of chocolate, please.|bar|loaf|bunch","I need a ___ of milk.|carton|loaf|bar","Can you buy a ___ of bread?|loaf|bar|jar","A ___ of soap.|bar|loaf|bunch","A ___ of jam, please.|jar|loaf|bar"]);
+ XA.opt(id,["How much are the napkins? — ___ $2.|They're|Their|There are","A ___ of cereal.|box|loaf|slice","A ___ of chips (UK: crisps).|bag|bar|loaf","A ___ of chocolate, please.|bar|loaf|pair","I need a ___ of milk.|carton|loaf|bar","Can you buy a ___ of bread?|loaf|bar|jar","A ___ of soap.|bar|loaf|slice","A ___ of jam, please.|jar|loaf|bar"]);
  m.speed.push(["We need two bottle of water.",0,"We need two bottles of water."],["How much are the eggs?",1]);
  m.quiz[0][2]="Milk comes in a carton.";m.quiz[1][2]="A loaf is one whole bread.";m.quiz[2][2]="Chocolate and soap come in bars.";m.quiz[3][2]="After can I, use the verb with no to.";m.quiz[4][2]="Apples are plural, so use are.";m.quiz[5][2]="You pay at the checkout. An aisle is the space between the shelves.";
  m.quiz.push(["My uncle gave us three ___ of honey from his farm.",["jars","jar","loaves"],"Three is plural, and honey comes in jars."],["How much ___ these orange flowers?",["are","is","does"],"These flowers are plural, so use are."]);
@@ -505,9 +505,9 @@ var XA={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["Sobre o que é a avaliação?",["A visita de um cliente a uma loja.","O primeiro dia de trabalho de uma atendente.","Uma receita para um café da manhã grande."],"A pessoa foi fazer compras e dá uma opinião sobre a loja."],
    ["O que a pessoa acha de quem trabalha lá?",["São muito prestativos.","Estão ocupados demais para ajudar.","Não conhecem a loja."],"Os funcionários são ótimos, e uma atendente ajudou com a lista."],
    ["Por que a pessoa dá quatro estrelas, e não cinco?",["Não há tamanhos pequenos.","O pão não estava fresco.","A loja fica longe."],"O único problema é que tudo é muito grande."],
-   ["O que aconteceu depois das compras?",["A pessoa estava com fome.","A pessoa perdeu as maçãs.","Os vizinhos comeram o chocolate."],"A pessoa comeu uma barra inteira de chocolate no carro."]]},
+   ["O que aconteceu depois das compras?",["A pessoa comeu uma coisa doce.","A pessoa perdeu as maçãs.","Os vizinhos comeram o chocolate."],"A pessoa comeu uma barra inteira de chocolate no carro."]]},
   l2:{sit:{t:"Compras para um piquenique"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Onde encontro…? Quanto custa…? Quanto custam…?",prodStep:"Sua vez: pergunte na loja",
-   warm:[[null,null,"Um loaf, dois loaves."],[null,null,"Use of entre a embalagem e a comida: a jar of olives."],[null,null,"Three é plural, então diga cans."],[null,null,"Com chocolate, diga a bar."]],
+   warm:[[null,null,"Um loaf, dois loaves."],[null,null,"Use of entre a embalagem e a comida: a jar of olives."],[null,null,"Three é plural, então diga cans."],[null,null,"Soap (sabonete) vem em bars, como o chocolate."]],
    convQs:[
    ["Por que você está no FreshMart hoje?",["Para preparar um almoço ao ar livre.","Para devolver frutas estragadas.","Para comprar mais chocolate para a Dana."],"Você está comprando comida e outras coisas para um piquenique no parque."],
    ["“On sale” quer dizer que a limonada…",["tem um preço especial.","é novidade na loja.","está gelada e fresca."],"Você leva duas garrafas por 3 dólares, então o preço de hoje é especial."],

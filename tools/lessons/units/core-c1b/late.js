@@ -16,9 +16,9 @@
  /* ---------- Lesson 1 · the essay clinic: formal register only (retake: the way in which…) ---------- */
  I.grN=1;
  I.conv=[
-  ["them","Right, let's look at your draft. Your opening line is “I think social media is bad.” It's clear, but it reads a bit like a text message, doesn't it?",""],
+  ["them","Right, your draft opens with “I think social media is bad.” It's clear, but it reads like a text message.",""],
   ["me","Fair enough. Maybe: “**It is widely believed that** social media **harms** young people.”",""],
-  ["them","Much better. That's impersonal, and you've avoided “bad”. Now, in paragraph two you wrote “Schools should get rid of phones.”",""],
+  ["them","Much better. That's impersonal. Now, paragraph two: “Schools should get rid of phones.”",""],
   ["me","Ah, a phrasal verb. Let me try one precise verb: “Schools should **eliminate** phones.”",""],
   ["them","It's correct, but it sounds rather extreme. I'd go for “**restrict** the use of phones”. A good essay persuades; it doesn't shout.",""],
   ["me","Point taken. So “Lots of teens get stuff online” becomes “**A significant number of** teenagers **purchase** goods online.”",""],
@@ -116,7 +116,7 @@
   ex:[Y("Furthermore")+", many residents come after work.",Y("On balance")+", the benefits outweigh the costs."],
   tip:"According to is for other people: According to the council, costs are rising. For your own opinion, say "+Y("In my view")+" or "+Y("I would argue that")+".",
   qs:[["“___ I appreciate the need to save money, this plan is unfair.”",["While","Despite","However"]],["Which is a formal way to give your opinion?",["I would argue that…","According to me…","For my opinion…"]],["Why do you mention the council's costs in the email?",["To concede a point first.","To ask for a discount.","To end the email politely."]]]});
- GRSET(id,E,{form:[["opinion","In my view, the plan will work. I would argue that it is necessary."],["add","Furthermore, it is cheap. In addition, it saves time."],["contrast","It is cheap. However, it is slow. Although it is cheap, it is slow."],["despite","Despite the cost, the project was approved."],["concession","While some argue that it is a waste of time, I believe it is worth it."],["result and conclusion","As a result, many students sleep less. On balance, the risks are greater."]]});
+ GRSET(id,E,{pt:"No essay do C1, a variedade conta na nota de Language, e os conectivos contam na de Organisation: vários jeitos de opinar (in my view, I would argue that), conectivos escolhidos pela função e uma concessão antes de discordar (While some argue…).",form:[["opinion","In my view, the plan will work. I would argue that it is necessary."],["add","Furthermore, it is cheap. In addition, it saves time."],["contrast","It is cheap. However, it is slow. Although it is cheap, it is slow."],["despite","Despite the cost, the project was approved."],["concession","While some argue that it is a waste of time, I believe it is worth it."],["result and conclusion","As a result, many students sleep less. On balance, the risks are greater."]]});
 
  /* ---------- Lesson 3 · a proposal: report language (retake: suggested adding, objected to paying) ---------- */
  var U=I.l3.nu;delete I.l3.nu;
@@ -144,7 +144,7 @@
   form:["It is recommended that the room "+Y("be moved")+".","that + base verb","I would suggest "+Y("moving")+" the room.","suggest + -ing"],
   ex:[Y("The majority of")+" those asked would come after school.","It is recommended that more sockets "+Y("be installed")+"."],
   bad:["I would suggest to install more sockets.","I would suggest "+Y("installing")+" more sockets."],
-  tip:"After "+Y("suggest")+" and "+Y("recommend")+", never use to. Use "+Y("-ing")+", or "+Y("that")+" + person + base verb: I suggest that the centre "+Y("open")+" earlier.",
+  tip:"Never put to + verb right after "+Y("suggest")+" or "+Y("recommend")+". Use "+Y("-ing")+", or "+Y("that")+" + person + base verb: I suggest that the centre "+Y("open")+" earlier.",
   qs:[["It is recommended that the gym ___ at six.",["open","to open","opening"]],["Which sentence suits a proposal?",["It has been noted that the room is noisy.","I can't stand the noise in that room.","That room is way too noisy for me."]],["In the proposal, what should happen to the study room?",["It should move upstairs.","It should close at six.","It should join the gym."]]]};
  Object.assign(I.l3,{
   sit:Object.assign({},I.l3.sit,{pic:"📋🤫💡"}),
@@ -192,6 +192,9 @@
  GR[id].qc=[["Please ___ the office for details.",["contact","contact with","contact to"]],["The internet has changed the way ___ people work. (formal)",["in which","which","on which"]],["___, it is a positive change.",["In my view","According to me","For my opinion"]],["___ studying hard, he failed.",["Despite","Despite of","However"]],["It is recommended that the pool ___ earlier.",["open","to open","opening"]],["I would suggest ___ another survey.",["carrying out","to carry out","carry out"]]];
  CAN[id]="make a text sound formal with precise verbs and impersonal structures: It could be argued that…";
  if(typeof PTX_CAN!=="undefined"&&PTX_CAN[id])PTX_CAN[id]="Eu consigo deixar um texto formal com verbos precisos e estruturas impessoais: It could be argued that…";
+ I.l3.checks.forEach(function(c){if(/suggested\|recommend/.test(c[0]))c[0]="\\b(suggest|recommend)(s|ed)?\\s+to\\s+[a-z]+|\\bsuggest(s|ed)?\\s+(you|him|her|them|us)\\s+to\\s+[a-z]+"});
+ /* the note about "I suggest that he be" belongs to the report lesson, not to mixed conditionals */
+ if(typeof USUK!=="undefined"&&USUK["c1-2"]){var sj=USUK["c1-2"].filter(function(n){return /subjunctive/.test(n.en)});USUK["c1-2"]=USUK["c1-2"].filter(function(n){return sj.indexOf(n)<0});sj.forEach(function(n){n.pt=/^report/i});USUK[id]=(USUK[id]||[]).concat(sj)}
  STAGS[id]+=" report proposal relatório proposta recomendação it is recommended that";
  })();
 
@@ -224,11 +227,11 @@
   ["What do we learn about the charts?",["Some of Mark's work was unnecessary.","Mark was told to do them by himself.","The client has already received them."],"inference","Needn't have done = he did it, but there was no need. Half of them already existed."],
   ["The speaker accepts a small part of the blame.",["True","False","The text doesn't say"],"tfng","“I could have called you, too” is self-criticism."]];
  I.ans=[-1,3,7,9];
- I.text.body="Dear Sam, My flatmate used my laptop last week without telling me. She **might have asked** first! When I mentioned it, she just laughed, so I went to my room and said nothing. Then I went away for a few days, and she let my plants die. She **could** at least **have said** sorry. I'm fond of her, but I'm losing patience. — Tired in Leeds\n\nDear Tired, Sharing a home is never easy. You **could have agreed** on some house rules when she moved in, but it isn't too late. And you **shouldn't have gone** quiet when she laughed. She probably thought that you didn't mind! Choose a calm moment and sort it out together. Say what happened and how you felt, and avoid “You never…” or “You always…”, which sound like an attack. — Sam";
+ I.text.body="Dear Jo, My flatmate used my laptop last week without telling me. She **might have asked** first! When I mentioned it, she just laughed, so I went to my room and said nothing. Then I went away for a few days, and she let my plants die. She **could** at least **have said** sorry. I'm fond of her, but I'm losing patience. — Tired in Leeds\n\nDear Tired, Sharing a home is never easy. You **could have agreed** on some house rules when she moved in, but it isn't too late. And you **shouldn't have gone** quiet when she laughed. She probably thought that you didn't mind! Choose a calm moment and sort it out together. Say what happened and how you felt, and avoid “You never…” or “You always…”, which sound like an attack. — Jo";
  I.textQs=[
   ["What is the reader's main problem?",["A flatmate who treats other people's things carelessly.","A flatmate who has broken a laptop and won't pay for it.","A flatmate who wants to change the rules of the house."],"gist","The laptop and the plants show the same problem: she doesn't respect other people's things."],
   ["How does the reader feel about the flatmate?",["Still fond of her, but less and less patient.","Angry enough to ask her to leave the flat.","Amused by her, but worried about the laptop."],"feeling","The reader is fond of her, but is losing patience."],
-  ["Why does Sam criticise the reader's silence?",["The flatmate may have misread it.","The flatmate needed some advice.","The flatmate was trying to say sorry."],"inference","Sam says that she probably thought the reader didn't mind."],
+  ["Why does Jo criticise the reader's silence?",["The flatmate may have misread it.","The flatmate needed some advice.","The flatmate was trying to say sorry."],"inference","Jo says that she probably thought the reader didn't mind."],
   ["Why should the reader avoid “You never…”?",["It puts people on the defensive.","It makes a short talk too long.","It isn't true in this situation."],"inference","It sounds like an attack, so the other person starts to defend herself."],
   ["“sort it out” in the text means…",["solve the problem","clean the kitchen","share the costs"],"vocab","Sort something out = deal with a problem successfully."]];
  m.sit.turns=[
@@ -347,6 +350,10 @@
    ["A friend shows you a weak business plan. Which comment is the most tactful?",["I'm not sure the numbers quite add up.","The numbers are completely wrong.","You clearly can't add up."],"grammar","I'm not sure… and quite make the criticism softer."],
    ["You wouldn't mind feeding my cat this weekend, ___?",["would you","do you","wouldn't you"],"grammar","The sentence is negative, so the tag is positive: would you? It's a careful request."],
    ["You couldn't lend me a pen, ___?",["could you","couldn't you","can you"],"grammar","A negative sentence with could and a positive tag make a tactful request."]]});
+ I.l3.need=[
+   ["\\b(i can see|i see|i (do |really |quite )*(think|agree|understand|appreciate|like|love|see|value|welcome|enjoy)|thank(s| you)|appeal\\w*|attractive|benefits?|advantages?|(good|great|interesting|excellent) (idea|proposal|plan|suggestion|point))\\b","Recognise the good side: I can see the appeal of a longer weekend.","Reconheça o lado bom: I can see the appeal of a longer weekend."],
+   ["\\b(not (entirely |quite |completely |so )?(sure|convinced|certain)|(i'd|i would) have thought|wonder\\w*|might|may|could|perhaps|slightly|a little|a bit|concern\\w*|worr\\w*|doubts?|afraid)\\b","Soften your concern: I'm not sure it would suit the support team.","Suavize a sua preocupação: I'm not sure it would suit the support team."],
+   ["\\b(wondering|hoping|could (you|we)|would you|would it be possible|grateful|(might|may|could) be worth|perhaps we|if (you|we) could)\\b","Suggest something and ask politely: It might be worth a trial. I was wondering if you could share the figures.","Sugira algo e peça com educação: It might be worth a trial. I was wondering if you could share the figures."]];
  Object.assign(G[S],{
   story:'Ms Shaw '+R("wants")+' a four-day week with longer days. You '+R("disagree")+', gently: “'+Y("I'm not sure")+' it\'s the best option. '+Y("It might be worth trying")+' it first.” Then you '+R("ask")+': “'+Y("I was wondering if you could")+' share the figures.”',
   vis:vis("From direct to tactful: share the figures; could you share the figures; I was wondering if you could share the figures",MU("direct")+Y("▮▯▯")+SP("Share the figures.")+MU("polite")+Y("▮▮▯")+SP("Could you share the figures?")+MU("tactful")+Y("▮▮▮")+SP(Y("I was wondering if you could")+" share the figures.")),
@@ -415,11 +422,11 @@
    {n:"What … is · All … is",v:{s:[["What I need","k"],["is","k"],["a long holiday","v"]],note:"All I want is… = only this"},u:"Start with What or All. The important part comes last.",e:"[What] I don't understand [is] why he left."},
    {n:"Focus on the verb",v:{s:[["I","n"],["did","k"],["read","v"],["it!","n"]],note:"stress did"},u:"To insist on an action, add do, does or did.",e:"I [did read] the proposal carefully."}],
   tip:"English never drops "+Y("It")+": "+Y("It was")+" Rosa "+Y("who")+" called, not “Was Rosa who called”. After "+Y("What")+" + subject + verb, use only "+Y("is")+", never “it's”.",
-  qs:[["“What worries me ___ losing the garden.”",["is","it's","are"]],["“___ the children who use the garden most.”",["It's","They're","What's"]],["“All we're asking for is a vote.” This means…",["We only want a vote.","We all want to vote.","We want everyone's vote."]]]});
+  qs:[["“What worries me ___ losing the garden.”",["is","it's","are"]],["“___ the children who use the garden most.”",["It's","Is","What's"]],["“All we're asking for is a vote.” This means…",["We only want a vote.","We all want to vote.","We want everyone's vote."]]]});
 
- /* ---------- Lesson 5 · Jess and the concert: regret and hesitation (with the uses of rather; retake: regret saying × regret to say) ---------- */
+ /* ---------- Lesson 5 · Molly and the concert: regret and hesitation (with the uses of rather; retake: regret saying × regret to say) ---------- */
  Object.assign(I.l5,{
-  sit:{t:"A regret and a mini-test",en:"Your friend Jess tells you about a concert that she nearly missed. Then you do a mini-test with the grammar of this module.",pt:"A sua amiga Jess conta sobre um show que ela quase perdeu. Depois você faz um miniteste com a gramática deste módulo.",pic:"🎤🍜⏰"},
+  sit:{t:"A regret and a mini-test",en:"Your friend Molly tells you about a concert that she nearly missed. Then you do a mini-test with the grammar of this module.",pt:"A sua amiga Molly conta sobre um show que ela quase perdeu. Depois você faz um miniteste com a gramática deste módulo.",pic:"🎤🍜⏰"},
   warmLabel:REM,warmDone:WD(4),
   warm:[
    ["What I love about winter ___ the silence in the streets.",["is","it's","there's"],"recall","After What + subject + verb, use is, with no extra it."],
@@ -443,10 +450,10 @@
    ["me","All right. But this time, I'm looking after your ticket. And your noodles!",""]],
   brk:[0,5,9],
   convQs:[
-   ["What is Jess's story about?",["A near miss with an embarrassing side.","A concert that started an hour late.","A quarrel that spoilt a special night."],"gist","She got the time wrong, arrived just in time and became the star of a funny video."],
-   ["How does Jess feel about the video?",["Unhappy that everyone can see it.","Proud that so many people like it.","Sorry that it wasn't any longer."],"feeling","“I'd rather he hadn't” = he put it online, and she isn't happy about it."],
-   ["Why does the speaker say “I regret to say”?",["To tease Jess by sounding serious.","To apologise for missing the concert.","To give Jess some really bad news."],"inference","Regret to say is for formal bad news. Here it's a joke about a funny video."],
-   ["What is keeping Jess from booking today?",["Money is a bit tight.","The date isn't certain.","She's had enough of music."],"inference","The tickets are rather expensive, and she's waiting to be paid."]],
+   ["What is Molly's story about?",["A near miss with an embarrassing side.","A concert that started an hour late.","A quarrel that spoilt a special night."],"gist","She got the time wrong, arrived just in time and became the star of a funny video."],
+   ["How does Molly feel about the video?",["Unhappy that everyone can see it.","Proud that so many people like it.","Sorry that it wasn't any longer."],"feeling","“I'd rather he hadn't” = he put it online, and she isn't happy about it."],
+   ["Why does the speaker say “I regret to say”?",["To tease Molly by sounding serious.","To apologise for missing the concert.","To give Molly some really bad news."],"inference","Regret to say is for formal bad news. Here it's a joke about a funny video."],
+   ["What is keeping Molly from booking today?",["Money is a bit tight.","The date isn't certain.","She's had enough of music."],"inference","The tickets are rather expensive, and she's waiting to be paid."]],
   ans:[-1,4,6,12],
   nuT:RG,nuLabel:"New grammar in the story",nuEyebrow:["New grammar","Gramática nova"],nuEx:{},
   prodIntro:["Look back at something small that went wrong. Then say how you feel about a decision that you haven't made yet.","Lembre de algo pequeno que deu errado. Depois diga como você se sente sobre uma decisão que ainda não tomou."],
@@ -475,7 +482,7 @@
    ["___ annoys me is the noise, not the heat.",["What","It","That"],"grammar","Use What… is to put the focus on the noise."]],
   cans:[["I can talk about a regret: I regret shouting. If only I'd listened!","Eu sei falar de um arrependimento: I regret shouting. If only I'd listened!"],["I can say how I feel about what other people did: I'd rather you hadn't told him.","Eu sei dizer o que sinto sobre o que os outros fizeram: I'd rather you hadn't told him."],["I can show that I haven't decided, and recognise it in others: I'm in two minds.","Eu sei mostrar que ainda não decidi e reconhecer isso nos outros: I'm in two minds."]]});
  Object.assign(G[RG],{
-  story:'Jess '+R("stopped")+' for noodles and nearly '+R("missed")+' the concert. “'+Y("If only I'd checked")+' the ticket!” Her brother '+R("put")+' a video online. “'+Y("I'd rather he hadn't")+'!” Will she go again in May? “'+Y("I'm in two minds")+'.”',
+  story:'Molly '+R("stopped")+' for noodles and nearly '+R("missed")+' the concert. “'+Y("If only I'd checked")+' the ticket!” Her brother '+R("put")+' a video online. “'+Y("I'd rather he hadn't")+'!” Will she go again in May? “'+Y("I'm in two minds")+'.”',
   vis:vis("Four uses of rather: I'd rather not go is my choice; I'd rather you waited is about another person, now; I'd rather you hadn't told him is about another person, in the past; rather expensive means quite expensive",MU("my choice")+Y("rather")+SP("I'd rather "+Y("not go")+".")+MU("you, now")+Y("rather")+SP("I'd rather you "+Y("waited")+".")+MU("you, past")+Y("rather")+SP("I'd rather you "+Y("hadn't told")+" him.")+MU("= quite")+Y("rather")+SP("It's "+Y("rather")+" expensive.")),
   rule:"Regret looks back at a choice. Hesitation is a choice that you haven't made yet.",
   uses:[
@@ -486,12 +493,13 @@
   ex:[Y("In hindsight")+", that was rather silly.",Y("I'd rather not")+" decide just yet."],
   bad:["I regret to not say goodbye.","I "+Y("regret not saying")+" goodbye."],
   tip:"After "+Y("I'd rather")+" + person, go one step back: "+Y("waited")+" is about now, and "+Y("hadn't told")+" is about the past.",
-  qs:[["“I'm in two minds about May.” How does Jess feel?",["Undecided.","Excited.","Disappointed."]],["My brother put the video online. I'd rather he ___.",["hadn't","hasn't","doesn't"]],["Which sentence is about a mistake in the past?",["I regret shouting at him.","I regret to say we're closed.","I'd rather not shout."]]]});
+  qs:[["“I'm in two minds about May.” How does Molly feel?",["Undecided.","Excited.","Disappointed."]],["My brother put the video online. I'd rather he ___.",["hadn't","hasn't","doesn't"]],["Which sentence is about a mistake in the past?",["I regret shouting at him.","I regret to say we're closed.","I'd rather not shout."]]]});
  GRSET(id,RG,{
   use:"Regret looks back at something you did or didn't do: I regret not…, In hindsight…, If only I'd… When another person did it, say I'd rather you hadn't… Hesitation shows that you haven't decided: I'm in two minds, It's hard to say, I'd rather not decide yet. In C1 Listening and Reading, many questions ask about this attitude.",
   pt:"Arrependimento: I regret not saying goodbye (me arrependo de não ter me despedido), In hindsight, If only I'd… Sobre o que outra pessoa fez: I'd rather you hadn't told him (preferia que você não tivesse contado). Hesitação: I'm in two minds (estou na dúvida). Regret to say dá uma má notícia: lamento dizer.",
   form:[["regret + -ing","I regret not saying goodbye."],["regret to + verb","We regret to inform you that the course is full."],["you, in the past","I'd rather you hadn't told him."],["you, now","I'd rather you waited outside."],["my own choice","I'd rather not go tonight."],["rather = quite","The tickets are rather expensive."],["hesitation","I'm in two minds about it. It's hard to say."]],
   warn:["After **I'd rather** + another person, use the **past simple** for now (I'd rather you **waited**) and the **past perfect** for the past (I'd rather you **hadn't waited**)."]});
+ I.l5.name="Molly";HLT[id][1]=["vive interrompendo|will keep interrupting","Queria que você não gritasse|I wish you wouldn't shout"];
  GX[id][4].tips=["Regret + -ing is about the past: I regret not checking the time. Regret to gives bad news: We regret to inform you that the event is cancelled.","I'd rather you hadn't told him means that you told him, and I'm not happy about it.","Be in two minds means that you can't decide: I'm in two minds about moving."];
  GX[id][4].tl=[["Me arrependo de não ter me despedido.","I regret not saying goodbye."],["Preferia que você não tivesse contado.","I'd rather you hadn't told them."],["Estou na dúvida.","I'm in two minds."]];
  if(HLT[id]&&HLT[id][4])HLT[id][4]=["Me arrependo de não ter|I regret not","Preferia que você não tivesse|I'd rather you hadn't","Estou na dúvida|I'm in two minds"];
@@ -534,14 +542,14 @@
  I.text.body=I.text.body.replace("**took off**","took off");
  m.sit.turns=[
   m.sit.turns[0],
-  m.sit.turns[1],
+  [m.sit.turns[1][0],[m.sit.turns[1][1][0].replace("worth two marks","worth up to two marks")].concat(m.sit.turns[1][1].slice(1)),m.sit.turns[1][2]],
   ["And Part 3? The word in capitals is LEGAL, and the sentence is about a crime.",["I'd check the meaning first. It probably needs a prefix: illegal.","I'd check the meaning first. It probably needs a prefix: unlegal.","I'd check the meaning first. It probably need a prefix: illegal."],"Read the whole sentence. Before l, the negative prefix is often il-."],
-  ["What will you do if you run out of time in Part 8?",["I'll read the questions first and scan the texts for the answers.","I'll read the questions first and scan the texts for find the answers.","I'll read the questions at first and to scan the texts for the answers."],"Part 8 asks you to find information, so you needn't read every word."]];
+  ["You keep running out of time. How will you read faster in Part 8?",["I'll read the questions first and scan the texts for the answers.","I'll read the questions first and scan the texts for find the answers.","I'll read the questions at first and to scan the texts for the answers."],"Part 8 asks you to find information, so you needn't read every word."]];
  if(typeof SITX!=="undefined"&&SITX[id])Object.assign(SITX[id],{b:["I can't spend too long","I'll write something anyway","It probably needs a prefix","scan the texts"],
-  pt:[SITX[id].pt[0],SITX[id].pt[1],["E a Part 3? A palavra em maiúsculas é LEGAL, e a frase fala de um crime.","Eu conferiria o sentido primeiro. Provavelmente precisa de um prefixo: illegal."],["O que você vai fazer se faltar tempo na Part 8?","Vou ler as perguntas primeiro e procurar as respostas nos textos."]],
+  pt:[SITX[id].pt[0],[SITX[id].pt[1][0],SITX[id].pt[1][1].replace("vale dois pontos","vale até dois pontos")],["E a Part 3? A palavra em maiúsculas é LEGAL, e a frase fala de um crime.","Eu conferiria o sentido primeiro. Provavelmente precisa de um prefixo: illegal."],["Sempre falta tempo para você. Como você vai ler mais rápido na Part 8?","Vou ler as perguntas primeiro e procurar as respostas nos textos."]],
   q:["What will the student do in Part 4 if unsure?",["Write something anyway","Leave it blank","Ask the examiner"]],
   rem:["Remember the exam teacher? Every answer is a strategy: “I'll write something anyway”, “I'll read the questions first”. The guide shows the strategy for each part.","Lembra do professor da prova? Cada resposta é uma estratégia: “I'll write something anyway”, “I'll read the questions first”. O guia mostra a estratégia de cada parte."]});
- m.build=["Never leave an answer blank.","Contractions count as two words.","Underline the words that support your answer.","This gap calls for a negative adjective."];
+ m.build=["Never leave an answer blank.","Most contractions count as two words.","Underline the words that support your answer.","This gap calls for a negative adjective."];
  m.match=[["1️⃣","choose the word that fits"],["2️⃣","write one word in each gap"],["3️⃣","change the word in capitals"],["4️⃣","rewrite with the key word"],["7️⃣","put the missing paragraphs back"],["8️⃣","match the questions to the texts"]];
  WV[id]=WV[id].map(function(x){return /\|interaction\|/.test(x)?"🪤|trap||something that looks easy but makes many people choose the wrong answer":/\|word limit\|/.test(x)?"👀|scan||to look through a text quickly to find particular information":x});
  exp1(id,["c|That's reassuring.|Something makes you less worried.|Isso me tranquiliza.|There are no negative marks? That's reassuring.","c|run out of time|to have no time left|ficar sem tempo|I ran out of time before the last question."]);
@@ -593,7 +601,7 @@
    ["What's your ___ on this idea?",["view","think","mean"],"grammar","What's your view on…? invites your partner to speak."],
    ["We've discussed all the options, so shall we try to ___ a decision?",["reach","arrive","get at"],"grammar","Reach a decision = decide together."],
    ["Only when the music stopped ___ how late it was.",["did we realise","we realised","we did realise"],"grammar","After Only when… at the beginning, the main verb is inverted: did we realise."],
-   ["Part 4 (RATHER): Please don't tell anyone. → I'd rather ___ anyone.",["you didn't tell","you don't tell","you to not tell"],"grammar","After I'd rather + person, use the past simple for now or the future."]],
+   ["Part 4 (RATHER): Please don't wake the baby. → I'd ___ the baby.",["rather you didn't wake","rather you don't wake","rather you to not wake"],"grammar","After I'd rather + person, use the past simple for now or the future."]],
   cans:[["I can plan my time for Writing: forty-five minutes for each task.","Eu sei planejar o meu tempo no Writing: quarenta e cinco minutos para cada texto."],["I can react to my partner and invite them to respond: That's a fair point, but how do you feel about…?","Eu sei reagir ao parceiro e convidá-lo a responder: That's a fair point, but how do you feel about…?"],["I can lead a discussion to a decision: Shall we try to reach a decision?","Eu sei conduzir uma conversa até uma decisão: Shall we try to reach a decision?"]]});
  I.l2.need=[
    ["\\b(because|since|as|so that|that's why|the reason|due to|otherwise|so)\\b","Give an opinion with a reason: I'd say…, because…","Dê uma opinião com um motivo: I'd say…, because…"],
@@ -610,15 +618,21 @@
  })();
 
  /* ---------- games: options that could also be right, and "wrong" sentences that are possible English ---------- */
+ GX["c1-6"][0].note="Many Part 1 and Part 2 errors come from fixed phrases translated word by word. Learn them as blocks.";if(typeof C1SAY!=="undefined"&&C1SAY["c1-6"]&&C1SAY["c1-6"][0])C1SAY["c1-6"][0].note=GX["c1-6"][0].note;
  var FIX={
+  "In Part 4, you ___ change the key word.":"can|should","___ was the noise that kept me awake.":"What|Which","We need to ___ awareness of plastic waste.":"rise|lift","I was wondering if you ___ help me.":"could to|can to",
   "I am writing to express my concern ___ the proposed changes.":"of|to","___ to the council, the library costs £2m a year.":"Accordingly|Regarding","The aim of this report is ___ the new canteen.":"evaluate|for evaluate","Which closing is right for this formal email?":"Lots of love,|See you soon,",
   "I was wondering if you ___ send her an update.":"can to|could to","I was wondering if you ___ help me with this.":"could to|would to","It wasn't until March ___ I got the offer.":"which|what",
   "Shall we ___ on to the next picture?":"follow|change","Shall we ___ on to the next option?":"follow|change","That's a ___ point.":"truth|fairly","How do you ___ about that option?":"opinion|believe","So we're ___, then?":"agree|agreement","That's a fair ___. Price matters.":"points|agree"},
   OUT=["I am writing to express my concern with the proposal.","I take your idea, but I disagree.","I was wondering if you can help me.","I was wondering if you can help.","How do you think about this option?","I'd go to the cheaper tickets."],
-  one=function(x){if(Array.isArray(x)){if(Array.isArray(x[1])&&FIX[x[0]])x[1]=[x[1][0]].concat(FIX[x[0]].split("|"));return x}if(typeof x!=="string")return x;var p=x.split("|");return FIX[p[0]]?p[0]+"|"+p[1]+"|"+FIX[p[0]]:x},
+  /* a real Part 4 answer has three to six words with the key word in it; can't (cannot) counts as one word */
+  RN={"Part 4 (TOO): It was so cold that we couldn't swim. → It was ___ to swim.":"Part 4 (TOO): The sea was so cold that we couldn't swim. → The sea was ___ in.|too cold to swim|very cold to swim|too cold for swim","Part 4 (SINCE): I haven't seen her for ages. → It's ages ___ I last saw her.":"Part 4 (SINCE): I last played chess ten years ago. → It's ___ played chess.|ten years since I last|ten years that I last|ten years ago I last"},
+  C0="Contractions count as two words.",C1="Most contractions count as two words.",ren=function(L){for(var i=0;i<(L||[]).length;i++)if(L[i]===C0)L[i]=C1},
+  one=function(x){if(typeof x==="string"&&RN[x.split("|")[0]])return RN[x.split("|")[0]];if(Array.isArray(x)){if(Array.isArray(x[1])&&FIX[x[0]])x[1]=[x[1][0]].concat(FIX[x[0]].split("|"));return x}if(typeof x!=="string")return x;var p=x.split("|");return FIX[p[0]]?p[0]+"|"+p[1]+"|"+FIX[p[0]]:x},
   all=function(L){for(var i=0;i<(L||[]).length;i++)L[i]=one(L[i])},
   cut=function(L){for(var i=(L||[]).length-1;i>=0;i--)if(OUT.indexOf(String(Array.isArray(L[i])?L[i][0]:L[i]).split("|")[0])>=0)L.splice(i,1)};
- ["c1-4","c1-5","c1-6"].forEach(function(id){var m=mod(id);
-  [LSN1].concat(Object.keys(LSNX).map(function(n){return LSNX[n]})).forEach(function(S){if(S&&S[id]){all(S[id].q);cut(S[id].z)}});
+ if(BD[C0]){BD[C1]="a"+BD[C0].replace(/\|Contrações contam/,"|A maioria das contrações conta");if(typeof BDE!=="undefined"&&BDE[C0])BDE[C1]=BDE[C0]}
+ ["c1-4","c1-5","c1-6"].forEach(function(id){var m=mod(id);ren(m.raceX);
+  [LSN1].concat(Object.keys(LSNX).map(function(n){return LSNX[n]})).forEach(function(S){if(S&&S[id]){all(S[id].q);cut(S[id].z);ren(S[id].b)}});
   Object.keys(BK[id]||{}).forEach(function(k){all(BK[id][k])});if(typeof CUQ!=="undefined")all(CUQ[id]);if(typeof XQ!=="undefined")all(XQ[id]);all(m.quiz);cut(ZAPX[id]);cut(m.speed)});
 })();

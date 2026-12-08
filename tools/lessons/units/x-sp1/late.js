@@ -19,7 +19,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
   ["Hey! Did you watch the match last night?",["Yes! It was amazing. We won two-one.","Yes! Was amazing. We gained two-one.","Yes! It is amazing. We win two-one."],"The match is finished, so use was and won. You win a match."],
   ["No way! And the goals?",["Rafa scored in the first half, and Nico scored a penalty.","Rafa made a goal in the first time, and Nico did a penalty.","Rafa scores in the first half, and Nico score a penalty."],"You score a goal. A match has two halves."],
   ["And their goal?",["They scored after a mistake by our goalkeeper.","They scored after a mistake of the our goalkeeper.","They scoreds after a mistake by our goalkeeper."],"The past of score is scored, for every person."],
-  ["Was the referee OK?",["No! He didn't give us a penalty.","No! He didn't gave us a penalty.","No! He not give us a penalty."],"After didn't, use the base verb: didn't give."]];
+  ["Was the referee OK?",["No! He didn't see a foul on Rafa.","No! He didn't saw a foul on Rafa.","No! He not see a foul on Rafa."],"After didn't, use the base verb: didn't see."]];
  I.grN=1;
  I.conv=[
   ["them","Hey! **Did** you **watch** the match last night? I **was** at work.","Oi! Você viu o jogo ontem à noite? Eu estava no trabalho."],
@@ -55,7 +55,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
   warm:[
    ["Brazil ___ Japan three-one last night.",["beat","won","beated"],"recall","You beat a team. You win a match. The past of beat is beat."],
-   ["My sister ___ a goal in her first match.",["scored","made","score"],"recall","You score a goal. The past of score is scored."],
+   ["My sister ___ a goal in her first match.",["scored","marked","score"],"recall","You score a goal. The past of score is scored."],
    ["We didn't ___ the cup last year.",["win","won","winned"],"recall","After didn't, use the base verb: win."],
    ["They ___ the final, so they cried.",["lost","losed","lose"],"recall","The past of lose is lost."]],
   conv:[
@@ -93,7 +93,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
    ["\\bwho\\s+did\\s+(win|score|come|go|start|dance|sing|pay|lose)\\b","Who is the person in the action, so don't use did: Who won? Who came?","Who é quem fez a ação, então não use did: Who won? Who came?"],
    ["\\bwhat\\s+did\\s+happen(ed)?\\b","Don't use did with happened: What happened?","Não use did com happened: What happened?"],
    ["\\bdid\\s+(you|they|we|he|she|it)\\s+(won|went|saw|met|played|had|ate|scored|danced|came|got|did|liked|enjoyed|talked|bought|took|sat)\\b","After did, use the base verb: Who did you meet?","Depois de did, use o verbo na forma base: Who did you meet?"],
-   ["\\b(who|where|what|when)\\s+(you|they)\\s+\\w+","Use did before the person: Who did you meet?","Use did antes da pessoa: Who did you meet?"],
+   ["(^|[.?!]\\s*)(who|where|what|when)\\s+(you|they)\\s+\\w+","Use did before the person: Who did you meet?","Use did antes da pessoa: Who did you meet?"],
    ["\\b(made|did|make|do)\\s+(a|the|two|three|\\d+)\\s+goals?\\b","You score a goal: Who scored the goal?","Fazer gol é score a goal: Who scored the goal?"]],
   prac:[
    ["Who ___ the window? There's glass on the floor!",["broke","did broke","breaked"],"grammar","Who is the person in the action, so there's no did. The past of break is broke."],
@@ -153,7 +153,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
  m.quiz=[
   ["We ___ the match three-nil.",["won","beat","gained"],"You win a match, a game or a cup."],
   ["We ___ Rovers three-nil.",["beat","won","gained"],"You beat a team or a person."],
-  ["Rafa ___ two goals last Sunday.",["scored","made","did"],"You score a goal."],
+  ["Rafa ___ two goals last Sunday.",["scored","marked","did"],"You score a goal."],
   ["It was cold, so the fans ___ stay after the match.",["didn't","weren't","not"],"For the past negative, use didn't + base verb."],
   ["The match ended one-one. It was a ___.",["draw","tie-break","loss"],"When the two teams have the same score, it's a draw."],
   ["The person who controls the match is the ___.",["referee","judge","coach"],"The referee controls the match and shows the cards."],
@@ -303,7 +303,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
   pt:"não pode = can't · tem que = have to · não precisa = don't have to",
   bad:["You don't can touch the net.",'You '+y("can't touch")+' the net.'],
   tip:'“Não pode” is '+y("can't")+', and “não precisa” is '+y("don't have to")+'. They are very different: one is a rule, and the other is your choice.',
-  qs:[["Dogs ___ come in. Look at the sign!",["can't","don't have to","haven't"]],["There's a lot of food here. You ___ bring any.",["don't have to","mustn't","haven't"]],["What surprises you about Emma?",["She plays very well.","She has new shoes.","She knows the rules."]]],
+  qs:[["Dogs ___ come in. Look at the sign!",["can't","don't have to","haven't"]],["There's a lot of food here. You ___ bring any.",["don't have to","don't must","haven't"]],["What surprises you about Emma?",["She plays very well.","She has new shoes.","She knows the rules."]]],
   ptx:{rule:"can't = não é permitido. have to = é necessário. don't have to = você escolhe.",n:["Pode ou não pode","É necessário","Não é necessário"],u:["Can e can’t nunca mudam. Não use to.","Não há escolha.","Tudo bem se você fizer, e tudo bem se não fizer."],note:[null,"he, she, it: has to",null],two:[null,null,["🚫 não é permitido","🤷 você escolhe"]],
    leg:leg("Rosa = os outros verbos da história","Amarelo = as regras do jogo"),
    tip:'“Não pode” é '+y("can't")+', e “não precisa” é '+y("don't have to")+'. São bem diferentes: um é uma regra, e o outro é escolha sua.'}};
@@ -317,7 +317,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
   pt:"A gente tem que pagar? = Do we have to pay? · Ela tem que vir? = Does she have to come?",
   bad:["Does she has to pay?",y("Does")+' she '+y("have to")+' pay?'],
   tip:'In Portuguese, the question has the same words: “Ela tem que pagar?”. In English, start with '+y("do")+' or '+y("does")+': '+y("Does")+' she '+y("have to")+' pay?',
-  qs:[["___ the children have to take off their shoes?",["Do","Does","Are"]],["What time does your bus ___ leave?",["have to","has to","must to"]],["Is Emma's passport necessary?",["No, it isn't.","Yes, for all the games.","Yes, but only on Saturday."]]],
+  qs:[["___ the children have to take off their shoes?",["Do","Does","Are"]],["What time does your dad ___ get up?",["have to","has to","must to"]],["Is Emma's passport necessary?",["No, it isn't.","Yes, for all the games.","Yes, but only on Saturday."]]],
   ptx:{rule:"Coloque do ou does antes da pessoa e have to depois da pessoa.",n:["Do ou does?","Com palavra interrogativa","Respostas curtas"],u:["Depois de does, use have to, sem -s.","A palavra interrogativa vem primeiro.","Repita do ou does, e não have."],note:[null,null,"✗ Yes, I have"],
    leg:leg("Rosa = os outros verbos da história","Amarelo = do ou does + have to"),
    tip:'Em português, a pergunta tem as mesmas palavras: “Ela tem que pagar?”. Em inglês, comece com '+y("do")+' ou '+y("does")+': '+y("Does")+' she '+y("have to")+' pay?'}};
@@ -369,10 +369,10 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
  m.sit.en="You are watching the Olympics on TV with your American friend Kyle. The women's final is starting.";
  m.sit.pt="Você está assistindo às Olimpíadas na TV com o Kyle, um amigo americano. A final feminina vai começar.";
  m.sit.turns=[
-  ["Who's the fastest swimmer in this race?",["The American in lane four. She's faster than everyone.","The American in lane four. She's more fast than everyone.","The American in lane four. She's the more fast."],"Fast is a short word, so use faster and the fastest."],
+  ["Who's the fastest swimmer in this race?",["The Australian in lane four. She's faster than everyone.","The Australian in lane four. She's more fast than everyone.","The Australian in lane four. She's the more fast."],"Fast is a short word, so use faster and the fastest."],
   ["Is the 100 metres harder than the 200?",["No, the 200 is harder. You need more energy.","No, the 200 is more hard. You need more energy.","No, the 200 is hardest than. You need more energy."],"Hard is a short word, so use harder."],
   ["Wow! Did she break the world record?",["Yes! It's the best time in history.","Yes! It's the better time of history.","Yes! It's the most good time in history."],"Good, better, the best."],
-  ["And which medal did the Brazilian win?",["She won bronze. It's her best result.","She won bronze. It's her better result of all.","She won bronze. It's her most good result."],"The best is for number one. With her, don't use the."]];
+  ["And which medal did the Brazilian win?",["She won silver. It's her best result.","She won silver. It's her better result of all.","She won silver. It's her most good result."],"The best is for number one. With her, don't use the."]];
  I.grN=1;
  I.conv=[
   ["them","The final is starting! Who's **the fastest** swimmer?","A final vai começar! Quem é a nadadora mais rápida?"],
@@ -568,7 +568,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
   ["me","Yes! I jumped off the sofa and broke a lamp.","Vi! Pulei do sofá e quebrei um abajur."],
   ["them","Ha ha! My favourite is Andre Ortiz. He**'s been** my hero **for** ten years.","Haha! O meu favorito é o Andre Ortiz. Ele é meu ídolo há dez anos."],
   ["me","Ten years! How many titles **has** he **won**?","Dez anos! Quantos títulos ele já ganhou?"],
-  ["them","Two so far. He won the first one in 2019, when I was at university.","Dois até agora. Ele ganhou o primeiro em 2019, quando eu estava na faculdade."],
+  ["them","Two so far. He won the first one in 2019, when I was in college.","Dois até agora. Ele ganhou o primeiro em 2019, quando eu estava na faculdade."],
   ["me","And how many games **have** you **seen** this season?","E quantos jogos você já viu nesta temporada?"],
   ["them","All of them! My uncle played for this club, so my tickets are free.","Todos! O meu tio jogou neste clube, então os meus ingressos são de graça."],
   ["me","Free? We**'ve known** each other **for** ten minutes, but I already love your family!","De graça? A gente se conhece há dez minutos, mas eu já adoro a sua família!"]];
@@ -576,7 +576,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
  I.convQs=[
   ["What are you and Dana mainly talking about?",["The players and games you love.","The best way to buy cheap tickets.","The reasons why the team is losing."],"gist","You both talk about your favourite players and the season."],
   ["What is true about Jamal Reed this season?",["He's taken part in every game.","He's made 500 three-pointers so far.","He's had a few weeks off."],"paraphrase","He hasn't missed a single game, so he's played in all of them."],
-  ["Dana was a child when Ortiz won his first title.",["False","True","The text doesn't say"],"tfng","He won it in 2019, and she was at university then."],
+  ["Dana was a child when Ortiz won his first title.",["False","True","The text doesn't say"],"tfng","He won it in 2019, and she was in college then, not at school."],
   ["Why can Dana go to so many games?",["Someone in her family helps her.","She works at the arena.","She's a good friend of Andre Ortiz."],"inference","Her uncle played for the club, so she doesn't pay for her tickets."]];
  I.text.body="It's only January, but Jamal Reed **has** already **had** an amazing season. He **has scored** 510 points in eighteen games, and he **hasn't missed** a single one. Reed **has played** for the club **since** 2018, and fans **have watched** him grow from a nervous rookie into a leader. Last night he scored 41 points against the Lions, and the crowd sang his name for five minutes. “I**'ve worked** really hard on my shooting **since** the summer,” he said after the game. “My neighbours **haven't slept** well **for** months!” The team **has won** fifteen games so far. Can they win the title? I**'ve followed** this club **for** twenty years, and I**'ve** never **felt** so positive.";
  I.text.pt="Ainda é janeiro, mas Jamal Reed já teve uma temporada incrível. Ele fez 510 pontos em dezoito jogos e não ficou fora de nenhum. Reed joga no clube desde 2018, e os torcedores o viram crescer de novato nervoso a líder. Ontem à noite ele fez 41 pontos contra os Lions, e a torcida cantou o nome dele por cinco minutos. “Trabalhei muito o meu arremesso desde o verão”, disse ele depois do jogo. “Os meus vizinhos não dormem bem há meses!” O time ganhou quinze jogos até agora. Será que pode ser campeão? Acompanho este clube há vinte anos e nunca me senti tão otimista.";
@@ -600,19 +600,19 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
    ["me","Seriously? **Did** you **use to wear** gloves?","Sério? Vocês usavam luvas?"],
    ["them","Sometimes! And we **didn't use to have** screens, so a man called Bob **used to shout** the score!","Às vezes! E a gente não tinha telão, então um homem chamado Bob gritava o placar!"],
    ["me","Poor Bob! **Did** many fans **use to come**?","Coitado do Bob! Vinham muitos torcedores?"],
-   ["them","About two hundred. My mum **used to make** soup for all of them!","Uns duzentos. A minha mãe fazia sopa para todos eles!"],
+   ["them","About two hundred. My mom **used to make** soup for all of them!","Uns duzentos. A minha mãe fazia sopa para todos eles!"],
    ["me","That's so sweet! And what was your best moment?","Que fofa! E qual foi o seu melhor momento?"],
    ["them","The 1998 final. I scored in the last second, and we won by one point.","A final de 1998. Marquei no último segundo, e ganhamos por um ponto."],
    ["me","Amazing! And what do you do now?","Incrível! E o que você faz agora?"],
    ["them","I've coached children for twenty years. Jamal Reed **used to be** in my under-14 team!","Treino crianças há vinte anos. O Jamal Reed era do meu time sub-14!"],
    ["me","No way! He's my favourite player! What was he like?","Não acredito! Ele é o meu jogador favorito! Como ele era?"],
-   ["them","Short and shy! But he stayed after every class to practise, and he loved my mum's soup.","Baixinho e tímido! Mas ele ficava depois de toda aula para treinar e adorava a sopa da minha mãe."],
+   ["them","Short and shy! But he stayed after every class to practise, and he loved my mom's soup.","Baixinho e tímido! Mas ele ficava depois de toda aula para treinar e adorava a sopa da minha mãe."],
    ["me","So that's the secret! Does she still make it?","Então esse é o segredo! Ela ainda faz a sopa?"]],
   brk:[0,3,7,11],ans:[-1,2,4,12],
   convQs:[
    ["What does Marcus mainly talk about?",["The club in the past.","His plans for the next season.","The rules of a basketball school."],"gist","He remembers the old gym, the fans, the final and young Jamal."],
    ["What do we learn about training in the 1990s?",["The players were often cold.","The players had two gyms.","The players trained in the evening."],"inference","The old gym had no heating."],
-   ["How did the fans know the score?",["Somebody called it out.","It was on a big screen.","Marcus's mum wrote it down."],"paraphrase","There were no screens, so Bob used to shout the score."],
+   ["How did the fans know the score?",["Somebody called it out.","It was on a big screen.","Marcus's mom wrote it down."],"paraphrase","There were no screens, so Bob used to shout the score."],
    ["Why did Jamal become so good?",["He worked very hard.","He was taller than the others.","He was louder than the others."],"inference","He was short and shy, but he stayed after every class to practise."]],
   nuT:Q,nuLabel:"Same grammar, new use",nuEyebrow:["Same grammar, new use","Mesma gramática, novo uso"],nuEx:{},
   prodStep:"Your turn: Then and now",prodTitle:["Talk about your life in the past","Fale da sua vida no passado"],
@@ -641,7 +641,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
  GRSET(id,A,{use:"Use have or has + participle for a career or a season that continues: He's played here since 2018. He's scored 500 points this season. For one finished game, use the past simple.",pt:"Use have ou has + particípio para uma carreira ou temporada que continua: He has played here since 2018 (Ele joga aqui desde 2018). Para um jogo que já terminou, use o past simple: He scored 40 points last night. For é para o período, e since é para o início.",
   form:[["a career","He's played for this team since 2018."],["this season, so far","He's scored more than 500 points this season."],["for + period","He's been my hero for ten years."],["since + start","He's been here since 2018."],["a finished game","He made eight three-pointers last week."]],ex:["He's played for this team since 2018.","He hasn't missed a single game.","How many titles has he won?"],bad:["He plays for this team since 2018.","He's played for this team since 2018."]});
  GRADD(id,1,{t:Q,use:"Use used to + verb for habits and situations that were normal in the past, but not now. With did and didn't, write use to. For one moment, use the past simple.",pt:"Used to + verbo mostra o que era normal no passado e não é mais: We used to train in an old gym (A gente treinava num ginásio velho). Com did e didn't, escreva use to, sem -d. Para um momento só, use o past simple: I scored in the last second.",
-  form:[["positive","We used to train in an old gym."],["negative","We didn't use to have screens."],["question","Did many fans use to come?"],["a situation","Jamal used to be in my team."],["one moment","I scored in the last second."]],ex:["My mum used to make soup for all of them!","We didn't use to have screens.","Did you use to wear gloves?"],bad:["We use to train in an old gym.","We used to train in an old gym."]});
+  form:[["positive","We used to train in an old gym."],["negative","We didn't use to have screens."],["question","Did many fans use to come?"],["a situation","Jamal used to be in my team."],["one moment","I scored in the last second."]],ex:["My mom used to make soup for all of them!","We didn't use to have screens.","Did you use to wear gloves?"],bad:["We use to train in an old gym.","We used to train in an old gym."]});
  GR[id].qc=[["My cousin ___ three medals so far.",["has won","wins","is winning"]],["I've been a member of this club ___ April.",["since","for","in"]],["We ___ a dog, but now we have two cats.",["used to have","use to have","are used to have"]],["Did your parents ___ in the same street?",["use to live","used live","use to living"]]];
  XP1.par(id,[
   [[["**have / has** + participle: a career or a season that continues.",["He**'s played** for this team since 2018."]],["**for** + a period. **since** + the start.",["He's been my hero **for** ten years.","He's been here **since** 2018."]],["past simple: one finished game.",["He **made** eight three-pointers last week."]]],

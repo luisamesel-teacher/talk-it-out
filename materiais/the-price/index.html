@@ -196,6 +196,10 @@ var BANK = [
  ["Rarely ___ a politician admit a mistake so openly.",["does one hear","one hears","one does hear","hears one"],"Rarely + does + subject + verb: Rarely does one hear…","Inversion",3]
 ];
 
+/* 08/12: link com ?no=cleft (módulos antes do c1-5, que ensina cleft sentences): essas perguntas ficam de fora */
+var NOCLEFT=/[?&#]no=cleft\b/.test(location.search+location.hash);
+if(NOCLEFT)BANK=BANK.filter(function(q){return q[3]!=="Cleft sentences"});
+
 /* escada: 12 degraus, 2 seguros */
 var LADDER=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000];
 var SAFE=[3,7];               /* índices: £1,000 e £25,000 */
@@ -236,7 +240,7 @@ function start(){
   unkey(); app.className=""; app.innerHTML="";
   var bt=best();
   app.appendChild(h("div",{class:"card"},
-    h("span",{class:"label"},"C1 · Inversion · mixed conditionals · cleft sentences"),
+    h("span",{class:"label"},"C1 · Inversion · mixed conditionals"+(NOCLEFT?"":" · cleft sentences")),
     h("h1",null,"💸 The Price"),
     h("p",{class:"sub"},"Every right answer is worth money. How high can you climb?"),
     h("ol",{class:"how"},
