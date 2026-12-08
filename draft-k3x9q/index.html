@@ -56759,5 +56759,82 @@ var LSANC={"a1-4|g":{1:5},"a1-4#3|g":{0:3}};
     ".tvg-b{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #3b3f8f;background:#1f2456;color:#eef1f8;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}.tvg-b:hover{border-color:#ffd166}.tvg-b:focus-visible{outline:3px solid #ffd166;outline-offset:2px}.tvg-b.on{background:#ffd166;border-color:#ffd166;color:#12152e}.tvg-d1{margin-left:auto;border-color:#3ccf9f}"+
     "@media(max-width:600px){.tvg-row>b{width:100%}.tvg-b{padding:0 12px}.tvg-d1{margin-left:0}}";document.head.appendChild(st);
 })();
+/* ---------- LUISA-HWM (08/12): homework + My mistakes.
+   1) Homework quiz = 5 questions; at the end of each task the student goes on with the HOMEWORK (next task / back to it), never with the module's next activity; ✕ also goes back to it. While a task can be done, Home shows a homework strip.
+   2) My mistakes shows only what matters most: up to 3 points, up to 3 mistakes each (errFocus). Nothing is erased from S.err: when a point is beaten, the next one comes in.
+   3) Rematch = 5 questions. Options always have the same shape and come from the original question when it is in a bank; mistakes that make no sense as a question (commas, tubes, next word…) stay out. ---------- */
+(function(){
+  if(window.ONLY_GAMES||typeof rematch!=="function"||typeof hwStart!=="function")return;
+  var RN=5,QN=5,OUT=/^(commas|tubes|doll|race|darts|num|spell|mail|essay|lift|kwt|inv|mock)$/,COURSE=/^(lesson|quiz|cp|chat|write|build|speed|warmup)$/;
+  /* ---- options ---- */
+  function pl(s){try{return lsPlain(String(s==null?"":s)).trim()}catch(e){return String(s==null?"":s).trim()}}
+  /* "She ___ here." + "She has here." → "has" (games and the Final test save the whole sentence as the right answer) */
+  function gap(q,x){var g=q.split("___");if(g.length!==2)return x;var a=g[0].trim(),b=g[1].trim();if(x.length<=a.length+b.length||x.indexOf(a)!==0||(b&&x.slice(-b.length)!==b)||!(a||b))return x;return x.slice(a.length,x.length-b.length).trim()}
+  var IX=null;
+  function index(){if(IX)return IX;IX={};function add(q,o){q=pl(q);o=o.map(pl);if(q&&o.length>1&&o[0]){var k=q+"|"+o[0];if(!IX[k])IX[k]=o.slice(0,4)}}
+    function walk(v,d){if(!v||d>7)return;if(typeof v==="string"){if(v.indexOf("|")>0&&v.length<400){var a=v.split("|");if(a.length===4&&(/___/.test(a[0])||/[?:…]$/.test(a[0].trim())))add(a[0],a.slice(1))}return}
+      if(Array.isArray(v)){if(typeof v[0]==="string"&&Array.isArray(v[1])&&v[1].length>1&&v[1].every(function(x){return typeof x==="string"}))add(v[0],v[1]);v.forEach(function(x){walk(x,d+1)});return}
+      if(typeof v==="object")Object.keys(v).forEach(function(k){walk(v[k],d+1)})}
+    try{M.concat(X).forEach(function(m){walk(m.quiz,0);walk(m.sit&&m.sit.turns,0)})}catch(e){}
+    [typeof BK!=="undefined"&&BK,typeof INPUT2!=="undefined"&&INPUT2,typeof LSN1!=="undefined"&&LSN1,typeof LSN2!=="undefined"&&LSN2,typeof LSN3!=="undefined"&&LSN3].forEach(function(v){if(v)try{walk(v,0)}catch(e){}});return IX}
+  rmItem=function(e){var q=pl(e.q),got=pl(e.got),right=pl(e.right),none=!got||/^(—|-|\(.*\)|\?)$/.test(got);
+    if(!q||!right||OUT.test(e.k)||right.length>140)return null;
+    if(/^“.*”$/.test(q)){var s=q.slice(1,-1);if(right.indexOf(s)===0||right.indexOf(" ")<0)return null;return {e:e,q:"Which one is correct?",opts:[right,s],ans:right}}
+    if(/ \/ /.test(right))return null;
+    if(e.k==="sort"||e.k==="pool"){if(none||got===right)return null;return {e:e,q:"What kind of word is “"+q+"”?",opts:[right,got],ans:right}}
+    if(e.k==="build"){if(none||got===right)return null;return {e:e,q:"Which one is correct?",opts:[right,got],ans:right}}
+    var G=q.split("___").length===2;if(G){right=gap(q,right);got=gap(q,got)}
+    var B=index()[q+"|"+right];if(B)return {e:e,q:q,opts:B.slice(),ans:B[0]};
+    if(none||got===right||got.length>140)return null;
+    var a=right.split(/\s+/).length,b=got.split(/\s+/).length;if(G?Math.abs(a-b)>3:Math.max(a,b)>3*Math.min(a,b)+1)return null;
+    return {e:e,q:q,opts:[right,got],ans:right}};
+  /* ---- what matters most ---- */
+  function groups(){var L=errVis().filter(function(e){return rmItem(e)}),T={},G={},now=Date.now(),O=["A1","A2","B1","B2","C1"],my=4;try{if(S.ob)my=Math.max(0,O.indexOf(lmCurLv()))}catch(x){}
+    L=L.map(function(e){var ty=nbType(e)||"";if(ty)T[ty]=(T[ty]||0)+1;return {e:e,ty:ty,k:nbKey(e)}});
+    L.forEach(function(o){var e=o.e,tm=/^g:/.test(o.k)&&mod(o.k.slice(2)),n=o.ty?T[o.ty]:1;o.s=(COURSE.test(e.k)?2:1)+(now-(e.d||0)<14*864e5?1:0)+2*(n-1);if(tm&&O.indexOf(tm.lv)>my)o.s/=2;(G[o.k]=G[o.k]||[]).push(o)});
+    var K=Object.keys(G).map(function(k){var g=G[k].sort(function(a,b){return b.s-a.s||(b.e.d||0)-(a.e.d||0)});return {k:k,L:g,s:g.reduce(function(t,o){return t+o.s},0)*(k==="other"?.3:1)}}).sort(function(a,b){return b.s-a.s});
+    var R=K.filter(function(g){return g.s>=3});return (R.length?R:K).slice(0,3).map(function(g){return {k:g.k,L:g.L.slice(0,3).map(function(o){return o.e})}})}
+  window.errFocus=function(){return groups().reduce(function(a,g){return a.concat(g.L)},[])};
+  rmPool=function(){var d=today();return errFocus().filter(function(e){var r=e.rw||[];return !(r.length&&(r[r.length-1]===d||d-r[0]<2))}).map(rmItem).filter(Boolean)};
+  function title(k){if(/^g:/.test(k)){var m=mod(k.slice(2));if(m)return m.lv+" · "+m.t}var T=k==="other"?null:qwTgt(k);return T?String(T.title).replace(/^[^A-Za-z0-9“]+/,""):"Other"}
+  mistakes=function(){var a=app();cur={k:"mistakes"};a.appendChild(backBtn());var G=groups(),n=rmPool().length,w=h("div",{class:"hwm"});a.appendChild(w);
+    w.appendChild(h("h1",null,"My mistakes"));
+    if(!G.length){w.appendChild(h("p",null,"Nothing to practise right now. Well done!"));return}
+    w.appendChild(h("p",{class:"hint"},G.length===1?"One point to work on now.":"The "+G.length+" points that help you most right now."));
+    w.appendChild(h("section",{class:"card hwm-r"},h("div",null,h("b",null,"⚔️ Rematch"),h("p",null,n?"Win a question on 2 different days and it leaves this page.":"You're done for now. Come back in 2 days.")),n?h("button",{type:"button",class:"btn",onclick:rematch},"Start →"):null));
+    G.forEach(function(g){var T=g.k==="other"?null:qwTgt(g.k),d=h("details",{class:"nbgroup"},h("summary",null,h("b",null,title(g.k))));
+      if(T)d.appendChild(h("p",null,h("button",{type:"button",class:"btn ghost",onclick:T.go},T.btn)));g.L.forEach(function(e){d.appendChild(nbCard(e))});w.appendChild(d)});
+    window.scrollTo(0,0)};
+  var rm=rematch;rematch=function(){var P=rmPool,H=window.HWT&&HWT.t==="rematch"?{id:HWT.hw,ti:HWT.ti}:null,L=shuffle(P()).slice(0,RN),first=true;
+    rmPool=function(){if(first){first=false;return L}return P()};try{rm.apply(this,arguments)}finally{rmPool=P}
+    var a=document.getElementById("app");if(!a)return;a.classList.add("hwm-rm");var mo=new MutationObserver(fix);
+    function fix(){if(!a.querySelector(".mhead")||!/Rematch/.test(a.querySelector(".mhead").textContent)){mo.disconnect();a.classList.remove("hwm-rm");return}
+      var hi=a.querySelector(".mhead .hint"),HT="Win a question on 2 different days and it leaves My mistakes.";if(hi&&hi.textContent!==HT)hi.textContent=HT;var f1=a.querySelector(".rmfb .btn");if(f1&&!f1._s){f1._s=1;setTimeout(function(){try{f1.scrollIntoView({block:"nearest"})}catch(e){}},30)}
+      var bk=a.querySelector("p>.link");if(bk&&bk.textContent!=="← My mistakes"&&!H)bk.textContent="← My mistakes";if(bk&&H&&!bk._h){bk._h=1;bk.textContent="← Homework";bk.onclick=null;var nb=h("button",{class:"link",onclick:function(){go("homework")}},"← Homework");nb._h=1;bk.replaceWith(nb)}
+      [].forEach.call(a.querySelectorAll(".rmfb .btn"),function(b){if(b.textContent!=="Next →")b.textContent="Next →"});
+      var end=a.querySelector("section.card>h2");if(end&&!end._h){end._h=1;[].forEach.call(a.querySelectorAll("section.card>.rowend>.hint"),function(x){x.textContent=x.textContent.replace(/^\d+ mistakes? → /,"").split(/: /)[0]});var row=[].filter.call(a.querySelectorAll("section.card>.rowend"),function(x){return x.querySelector(".btn")}).pop();if(row){if(H){row.innerHTML="";hwNext(row,H.id)}else if(row.firstChild)row.firstChild.textContent="My mistakes"}}}
+    mo.observe(a,{childList:true,subtree:true});fix()};
+  /* ---- homework ---- */
+  function open1(w){for(var i=0;i<w.tasks.length;i++){var k=w.tasks[i];if(k.best==null&&!(k.unlock&&k.unlock>today()))return i}return -1}
+  function can(){return hwPending().filter(function(w){return open1(w)>=0})}
+  function hwNext(row,id){var w=hwList().filter(function(x){return x.id===id})[0],i=w?open1(w):-1;
+    if(i>=0)row.appendChild(h("button",{type:"button",class:"btn",onclick:function(){hwStart(w,i)}},"Next homework task →"));
+    row.appendChild(h("button",{type:"button",class:"btn"+(i>=0?" ghost":""),onclick:function(){go("homework")}},i>=0?"My homework":"✓ Back to homework"))}
+  function isQ(m,k){var H=window.HWT;return !!(H&&H.t==="quiz"&&k==="quiz"&&m&&m.id===H.m)}
+  var qi=quizItems;quizItems=function(m){var L=qi.apply(this,arguments);return isQ(m,"quiz")&&L?L.slice(0,QN):L};
+  var sh=shell;shell=function(m,k){var r=sh.apply(this,arguments);if(isQ(m,k)){var b=document.querySelector("#app .leavebtn");if(b)b.addEventListener("click",function(){if(location.hash==="#"+m.id||!document.body.contains(b))setTimeout(function(){window.HWT=null;go("homework")},0)})}return r};
+  var fi=finish;finish=function(m,k){var id=isQ(m,k)?HWT.hw:null,r=fi.apply(this,arguments);
+    if(id)try{var c=document.querySelector("#app .card.res"),row=c&&c.querySelector(".rowend");document.body.classList.add("hwm-q");if(row){row.innerHTML="";hwNext(row,id);var bk=c.querySelector(":scope > .link");if(bk)bk.remove()}}catch(e){console.error(e)}return r};
+  function strip(){try{var a=document.getElementById("app");if(!a||GHOST||!S.name||window.NINTH||a.querySelector(".hwm-s"))return;var W=can();if(!W.length)return;var w=W[0],i=open1(w);
+    var el=h("button",{type:"button",class:"hwm-s",onclick:function(){go("homework")}},h("span",{"aria-hidden":"true"},"📚"),h("span",null,h("b",null,"Homework"),h("small",null,w.from||"From your last lesson")),h("span",{class:"hwm-go"},w.tasks.some(function(t){return t.best!=null})?"Continue →":"Start →"));
+    var o=a.querySelector(".obtoday");if(o)o.insertBefore(el,o.firstChild);else a.insertBefore(el,a.firstChild)}catch(e){console.error(e)}}
+  window.addEventListener("hashchange",function(){document.body.classList.remove("hwm-q")});
+  var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);strip();return r};
+  var hm=home;home=function(){var r=hm.apply(this,arguments);strip();return r};
+  var st=document.createElement("style");st.textContent=".hwm{max-width:720px;margin:0 auto;display:grid;gap:12px;padding-bottom:88px}.hwm h1,.hwm>p{margin:0}.hwm .nbgroup{margin:0}.hwm-r{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:16px}.hwm-r p{margin:4px 0 0;font-size:16px}.hwm-r b{font-size:18px}.hwm-r .btn{flex:none}"+
+    "body.hwm-q .qwtoast{display:none!important}#app.hwm-rm .mhead{margin:0 auto 12px}#app.hwm-rm .mhead h1{font-size:28px;margin:4px 0}#app.hwm-rm .opts{margin-top:12px;gap:8px}#app.hwm-rm .opt{min-height:48px;padding-top:8px;padding-bottom:8px}#app.hwm-rm .rmfb .fb{margin-top:8px}#app.hwm-rm section.card{padding:16px}#app.hwm-rm section.card>.rowend{margin-top:8px;align-items:center;flex-wrap:nowrap}#app.hwm-rm section.card>.rowend>.hint{margin:0}"+
+    "#app.hwm-rm>*{max-width:640px;margin-left:auto;margin-right:auto}#app.hwm-rm{padding-bottom:96px}#app.hwm-rm .rmfb .rowend{justify-content:flex-start;margin-top:12px}"+
+    ".hwm-s{display:flex;align-items:center;gap:12px;width:100%;max-width:480px;margin:0 auto 12px;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid #4cc9f0;border-bottom-width:4px;background:#1f2456;color:#eef1f8;font:inherit;text-align:left;cursor:pointer}.hwm-s>span:first-child{font-size:24px;line-height:1}.hwm-s>span:nth-child(2){flex:1;min-width:0}.hwm-s b{display:block;font-size:16px}.hwm-s small{display:block;font-size:14px;color:var(--muted)}.hwm-go{font-weight:800;color:#ffd166;font-size:16px}.hwm-s:hover,.hwm-s:focus-visible{border-color:#ffd166}";document.head.appendChild(st);
+})();
 </script>
 </body></html>
