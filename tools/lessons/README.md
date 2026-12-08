@@ -9,4 +9,4 @@ As unidades entram em ordem alfabética, e a ordem dos módulos extras no caminh
 4. `REVIEW.md`: revisão por quem não escreveu.
 5. `python3 tools/lessons/bld.py --repo`: grava todas as unidades nos dois arquivos e as etiquetas em `tools/labels`. Depois `node tools/labels/check.js draft-k3x9q` e `arcade`.
 
-Outros: `slides.js` (altura de cada slide de gramática), `pool.js` (frases por lição), `stale.js` (português que não bate com a pergunta), `dump.js` (texto das lições para revisão). `mod.js` novo também precisa entrar em GOALTAG, BETA_OK e, se for de trabalho, MESBIZ.
+Outros: `slides.js` (altura de cada slide de gramática), `pool.js` (frases por lição), `stale.js` (português que não bate com a pergunta), `dump.js` (texto das lições para revisão). `mod.js` novo também precisa entrar em GOALTAG, BETA_OK e, se for de trabalho, MESBIZ. Extra do A1 entra também em QLX (script das etiquetas), com a posição no caminho: 0 = logo depois do a1-1.
