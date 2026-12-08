@@ -5,7 +5,7 @@
   leg=function(a,b){return '<div class="gsleg"><span><i class="gsdot"></i>'+a+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+b+'</span></div>'};
  GSL[ID]={};
  GSL[ID][E]={
-  story:'Gareth '+R("finds")+' a coffee stain and '+R("wants")+' 200 pounds. “I only '+R("drink")+' tea, so I '+Y("can't have done")+' it.” Then you '+R("show")+' him two photos. In the first, his cup '+R("is")+' full. In the second, it'+R("'s")+' empty. “Oh dear. I '+Y("must have spilt")+' it!”',
+  story:'Gareth '+R("finds")+' a coffee stain and '+R("wants")+' 200 pounds. “I only '+R("drink")+' tea, so I '+Y("can't have done")+' it.” Then you '+R("show")+' him a photo from your first day. The stain '+R("is")+' already there! “Oh dear. I '+Y("must have missed")+' it!”',
   leg:leg("Pink = the evidence and the story","Yellow = what the evidence proves"),
   rule:"Give your evidence first. Then say what it proves with must have or can't have.",
   uses:[
@@ -17,7 +17,7 @@
   pt:"Deve ter sido ele = It must have been him · Não posso ter sido eu = It can't have been me",
   bad:["It must been there before I moved in.","It "+Y("must have been")+" there before I moved in."],
   tip:'Must be is a guess about now: It must be old. For the past, use '+Y("must have been")+': It '+Y("must have been")+' there before.',
-  qs:[["The lock isn't broken, so a thief ___ in this way.",["can't have come","must have come","can't have came"]],["This letter has been opened. Somebody ___ it.",["must have read","must have readed","can't have read"]],["What do the two photos show in the story?",["The coffee was Gareth's.","The stain was very old.","The rug was always there."]]],
+  qs:[["The lock isn't broken, so a thief ___ in this way.",["can't have come","must have come","can't have came"]],["This letter has been opened. Somebody ___ it.",["must have read","must have readed","can't have read"]],["What does the photo show in the story?",["The stain was there before you.","The coffee was Gareth's.","The carpet was clean at first."]]],
   ptx:{rule:"Mostre primeiro a prova. Depois diga o que ela indica com must have ou can't have.",n:["A prova diz que sim","A prova diz que não","Quem foi? Ninguém sabe"],u:["Você tem quase certeza de que aconteceu.","O que você sabe torna isso impossível.","Use been + particípio quando você não sabe quem foi."],note:[null,null,null],
    leg:leg("Rosa = as provas e a história","Amarelo = o que as provas indicam"),
    tip:'Must be é um palpite sobre agora: It must be old. Para o passado, use '+Y("must have been")+': It '+Y("must have been")+' there before.'}};

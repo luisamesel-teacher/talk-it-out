@@ -187,16 +187,16 @@
    ["me","Great! And where is the centre?","Ótimo! E onde fica o centro?"],
    ["them","We're on Mill Road, behind the library.","Ficamos na Mill Road, atrás da biblioteca."],
    ["me","Oh, I'm next to the library now! Could you tell me **where the entrance is**?","Ah, estou do lado da biblioteca agora! Você poderia me dizer onde é a entrada?"],
-   ["them","Look for a big blue door. Oh, I think I can see you. Nice goggles!","Procure uma porta azul grande. Ah, acho que estou vendo você. Belos óculos de natação!"],
-   ["me","Er… thank you. Do you know **whether there's a class** tonight?","É… obrigado(a). Você sabe se tem aula hoje à noite?"],
-   ["them","There is, and I'm sure you're ready. Come in!","Tem, e com certeza você já está a postos. Entre!"]],
+   ["them","Look for a big blue door. It's next to the car park.","Procure uma porta azul grande. Fica ao lado do estacionamento."],
+   ["me","I can see it, thank you! Do you know **whether there's a class** tonight?","Estou vendo, obrigado(a)! Você sabe se tem aula hoje à noite?"],
+   ["them","There is, at seven, and there are still two places. Come in!","Tem, às sete, e ainda há duas vagas. Pode entrar!"]],
   brk:[0,5,9],
   convQs:[
    ["Why are you calling?",["To find out about swimming lessons.","To book the pool for a Saturday party.","To ask for a job as a swimming teacher."],"gist","You ask about times, classes, the price and the place. ⟦Você pergunta sobre horários, aulas, preço e lugar.⟧"],
    ["Who could easily go to the swimming classes?",["Someone who works in the daytime.","Someone who is only free at weekends.","Someone who works every evening."],"inference","The classes are on Tuesday and Thursday evenings. ⟦As aulas são às terças e quintas à noite.⟧"],
    ["You have to pay before you can try a class.",["False","True","The text doesn't say"],"tfng","You don't pay anything for the first class. ⟦A primeira aula é grátis.⟧"],
-   ["How does Amy know who you are?",["You look ready for a swim.","You're standing at the blue door.","You're carrying a library book."],"inference","You are wearing swimming goggles in the street! ⟦Você está de óculos de natação na rua!⟧"]],
-  ans:[-1,4,6,10],
+   ["What do you find out when Amy gives you the address?",["You're already very close.","You're in the wrong part of town.","You need to take a bus."],"inference","The centre is behind the library, and you're next to the library now. ⟦O centro fica atrás da biblioteca, e você está do lado dela.⟧"]],
+  ans:[-1,4,6,9],
   nuT:D,nuEx:{},
   nuX:[{ey:["Useful expressions","Expressões úteis"],t:"Useful expressions: a polite email",use:"These sentences work in almost any email to a school, a club or a shop.",pt:"Estas frases servem para quase todo e-mail a uma escola, um clube ou uma loja.",form:[["start","I'm writing to ask about your evening course."],["ask","I'd also like to know if there is a free class."],["end","I look forward to hearing from you."]],ex:["I'm writing to ask about your photography course.","I'd also like to know if there are evening classes.","I look forward to hearing from you soon."],bad:[["I look forward to hear from you.","I look forward to hearing from you."],["I want know about the course.","I'd like to know about the course."]]}],
   prodStep:"Your turn: An email to a course",prodIntro:["Write the three parts of the email.","Escreva as três partes do e-mail."],prodDone:["Real task: write to a course","Tarefa real: escreva para um curso"],
@@ -219,7 +219,7 @@
   cans:[["I can ask politely: Could you tell me what time the pool opens?","Eu sei perguntar com educação: Could you tell me what time the pool opens?"],["I can ask yes or no questions politely: I'd like to know if there are classes.","Eu sei perguntar com if: I'd like to know if there are classes."],["I can write a short email to a school or a club.","Eu sei escrever um e-mail curto para uma escola ou um clube."]]});
  I.l3.nuEx[D]=["Could you tell me what time the pool opens on Saturdays?","I'd also like to know if there are classes for adults.","Do you know how much a month costs?","Could you tell me where the entrance is?"];
  Object.assign(G[D],{
-  story:'You '+r("call")+' a sports centre. “Could you tell me what time '+y("the pool opens")+'? Do you know how much '+y("a month costs")+'?” Then you '+r("ask")+' where '+y("the entrance is")+'. Amy '+r("sees")+' a person with swimming goggles in the street. It'+r("'s")+' you!',
+  story:'You '+r("call")+' a sports centre. “Could you tell me what time '+y("the pool opens")+'? Do you know how much '+y("a month costs")+'?” Then you '+r("ask")+' where '+y("the entrance is")+'. It'+r("'s")+' next to the car park, and you '+r("can see")+' it already!',
   leg:leg("Pink = the other verbs","Yellow = subject + verb, with no do"),
   rule:"After Could you tell me or Do you know, use subject + verb, with no do.",
   uses:[{n:"Subject + verb",v:{two:[["direct","Where **is it**?",0],["indirect","Do you know where **it is**?",1]]},u:"Put the subject first, and then the verb.",e:"Do you know where the entrance [is]?"},
@@ -229,7 +229,7 @@
   pt:"Você sabe onde fica? = Do you know where it is?",
   bad:["Could you tell me where is the entrance?","Could you tell me where the entrance "+y("is")+"?"],
   tip:'In Portuguese, “onde é a entrada” works in both questions. In English, the order changes: Where '+y("is the entrance")+'? Do you know where '+y("the entrance is")+'?',
-  qs:[["Could you tell me what ___?",["this word means","does this word mean","means this word"]],["Do you know ___ the shop sells towels?",["if","what","does"]],["How does Amy recognise you in the story?",["By something you're wearing.","By the sound of your voice.","By the book you're carrying."]]]});
+  qs:[["Could you tell me what ___?",["this word means","does this word mean","means this word"]],["Do you know ___ the shop sells towels?",["if","what","does"]],["Where is the entrance in the story?",["Near the car park.","Inside the library.","Behind the pool."]]]});
 
  /* ---------- Lesson 4 · should we move?: contrast ---------- */
  Object.assign(G[C],{

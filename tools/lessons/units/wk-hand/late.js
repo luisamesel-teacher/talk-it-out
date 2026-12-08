@@ -20,7 +20,7 @@
    leg:leg("Rosa = os outros verbos da história","Amarelo = will be + -ing"),
    tip:'Em português dizemos “enquanto eu estiver fora”. Em inglês, use o presente depois de while: '+y("while I'm away")+'. A outra parte leva '+y("will be")+' e -ing.'}};
  G["Changed plans at work: We were going to launch on Monday"]={
-  story:'Mrs Bloom '+r("has emptied")+' her best shelves. You '+y("were going to launch")+' the clock on Monday. Its voice '+y("was going to say")+' “Good morning” softly, but it '+r("shouted")+' “Get up!” You '+r("say")+' sorry and '+r("give")+' her a new date.',
+  story:'Mrs Bloom '+r("has emptied")+' her best shelves. You '+y("were going to launch")+' the clock on Monday. The battery '+y("was going to last")+' a year, but it '+r("stopped")+' after two weeks. You '+r("say")+' sorry and '+r("give")+' her a new date.',
   leg:leg("Pink = what really happened","Yellow = the old plan"),
   vis:rows("Old plan: we were going to launch on Monday. New plan: we're going to launch on the fifteenth.",[["📅 ✗ Monday","We "+y("were going to launch")+"."],["📅 ✓ the 15th","We "+r("are going to launch")+"."]]),
   rule:"Use was or were going to for the old plan. Then give the reason and the new plan.",
@@ -30,7 +30,7 @@
   pt:"Íamos lançar na segunda, mas infelizmente houve um atraso = We were going to launch on Monday, but unfortunately there’s been a delay",
   bad:["We would launch it on Monday, but it broke.","We "+y("were going to launch")+" it on Monday, but it broke."],
   tip:'“Íamos lançar” is an old plan, so say '+y("were going to launch")+'. With a client, add '+y("but unfortunately")+' and finish with the new date.',
-  qs:[["We ___ you last Friday, but we had no new date.",["were going to call","are going to call","were going call"]],["The old date was Monday. We ___ on the fifteenth instead.",["are going to launch","were going to launch","are going launch"]],["In the story, what was the plan for the voice?",["To wake people up gently.","To wake people up by shouting.","To tell people the weather."]]],
+  qs:[["We ___ you last Friday, but we had no new date.",["were going to call","are going to call","were going call"]],["The old date was Monday. We ___ on the fifteenth instead.",["are going to launch","were going to launch","are going launch"]],["In the story, why is there a delay?",["The battery needs more work.","The box isn't printed yet.","The shelves aren't empty."]]],
   ptx:{rule:"Use was ou were going to para o plano antigo. Depois dê o motivo e o plano novo.",n:["Suavize a má notícia","Plano antigo ou novo?","Um plano para uma coisa"],u:["Comece com o plano antigo. Depois dê o motivo.","Was e were mostram o plano antigo. Instead mostra o novo.","Você não precisa dizer quem faz. Use be e o particípio."],note:[null,null,null],
    leg:leg("Rosa = o que aconteceu de verdade","Amarelo = o plano antigo"),
    tip:'“Íamos lançar” é um plano antigo, então diga '+y("were going to launch")+'. Com um cliente, acrescente '+y("but unfortunately")+' e termine com a data nova.'}};

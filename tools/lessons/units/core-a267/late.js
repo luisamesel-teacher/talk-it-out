@@ -211,13 +211,13 @@
    ["them","Is she carrying a guitar?","Ela está carregando um violão?"],
    ["me","Yes, a huge one! Megan! … She's waving. **What's she like**, by the way?","Está, um enorme! Megan! … Ela está acenando. Aliás, como ela é, que jeito ela tem?"],
    ["them","Oh, she's lovely! She's very **funny**, but a bit **shy** at first.","Ah, ela é um amor! É muito engraçada, mas um pouco tímida no começo."],
-   ["me","Shy? Lucy, she's singing to the whole station!","Tímida? Lucy, ela está cantando para a estação inteira!"]],
+   ["me","Shy? Lucy, she's talking to everybody on the platform!","Tímida? Lucy, ela está conversando com todo mundo na plataforma!"]],
   brk:[0,3,7,10],ans:[-1,2,6,12],
   convQs:[
    ["Why do you ask so many questions about Megan?",["I have to find her at the station.","I want to buy her a raincoat.","I need a flatmate too."],"gist","You don't know Megan, and you have to meet her at the station."],
    ["“Her train gets in at 3:15” means that…",["it arrives at 3:15.","it leaves at 3:15.","it's fifteen minutes late."],"vocab","When a train, a bus or a plane gets in, it arrives."],
    ["Why isn't the woman by the door Megan?",["The woman isn't alone.","The woman has dark hair.","The woman is too tall."],"inference","Megan is travelling alone, and that woman is with a man."],
-   ["What surprises you at the end?",["Megan doesn't look shy.","Megan hasn't got a guitar.","Megan doesn't see you."],"inference","Lucy says Megan is a bit shy, but Megan is singing to everybody."]],
+   ["What surprises you at the end?",["Megan doesn't look shy.","Megan hasn't got a guitar.","Megan doesn't see you."],"inference","Lucy says Megan is a bit shy, but Megan is talking to everybody."]],
   nuT:L,nuLabel:"New grammar",nuEyebrow:NG,nuEx:{},
   prod:[["Height or age, with is","Altura ou idade, com is","My dad is quite tall."],["Hair, eyes or a beard, with has got or has","Cabelo, olhos ou barba, com has got ou has","He's got short grey hair and a beard."],["Which person, with with or in","Qual é a pessoa, com with ou in","He's the man with glasses in a blue jacket."]],
   prac:A.l4.prac.slice(0,6).map(function(q,i){return [q[0],i===3?["with","from","has"]:q[1],"grammar",["The question about appearance is What does she look like? Don't use how.","The adjectives come before hair, and there is no a.","Hair is uncountable, so use is.","Use with to say which person: the girl with the guitar.","Use wear for hats and clothes.","What's he like? asks about personality, not about hair or height."][i]]}).concat([
@@ -232,7 +232,7 @@
    ["Por que você faz tantas perguntas sobre a Megan?",["Tenho que encontrá-la na estação.","Quero comprar uma capa de chuva para ela.","Também preciso dividir o meu apartamento."],"Você não conhece a Megan e tem que buscá-la na estação."],
    ["“Her train gets in at 3:15” quer dizer que…",["ele chega às 3h15.","ele sai às 3h15.","ele está quinze minutos atrasado."],"Quando um trem, um ônibus ou um avião gets in, ele chega."],
    ["Por que a mulher perto da porta não é a Megan?",["A mulher não está sozinha.","A mulher tem cabelo escuro.","A mulher é alta demais."],"A Megan está viajando sozinha, e aquela mulher está com um homem."],
-   ["O que surpreende você no final?",["A Megan não parece tímida.","A Megan não tem violão.","A Megan não vê você."],"A Lucy diz que a Megan é um pouco tímida, mas ela está cantando para todo mundo."]],
+   ["O que surpreende você no final?",["A Megan não parece tímida.","A Megan não tem violão.","A Megan não vê você."],"A Lucy diz que a Megan é um pouco tímida, mas ela está conversando com todo mundo."]],
   prac:[[null,null,"A pergunta sobre a aparência é What does she look like? Não use how."],[null,null,"Os adjetivos vêm antes de hair, e sem a."],[null,null,"Hair é incontável, então use is."],[null,null,"Use with para mostrar qual pessoa: the girl with the guitar, a moça do violão."],[null,null,"Para chapéu e roupa, use wear."],[null,null,"What's he like? pergunta sobre o jeito da pessoa, não sobre cabelo ou altura."],[null,null,"A minha mãe está de um lado e o meu pai do outro: between my parents."]]});
  G[L]={story:y("You {are} at the station. “[What does] Megan [look like]?” “[She's] tall, and [she's got] long red hair.” Then you {see} a tall girl [in] a yellow coat. “Great! And [what's] she [like]?” “Funny, but a bit shy.”"),
   leg:leg("Pink = the other verbs in the story","Yellow = how you describe a person"),

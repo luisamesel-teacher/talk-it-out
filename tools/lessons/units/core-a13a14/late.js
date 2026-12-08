@@ -5,7 +5,7 @@
   pt=function(id,t){return GR[id].pts.filter(function(p){return p.t===t})[0]};
  /* ---- can ---- */
  set("a1-3","Can",{
-  story:'Ana <b class="gsr">wants</b> ideas for the weekend. “You <b class="gsy">can use</b> a free bike,” Grace <b class="gsr">says</b>. “But I <b class="gsy">can\'t ride</b> a bike!” “There<b class="gsr">\'s</b> a class. My grandad <b class="gsr">is</b> the teacher, and he <b class="gsy">can ride</b> with no hands!”',
+  story:'Ana <b class="gsr">wants</b> ideas for the weekend. “You <b class="gsy">can use</b> a free bike,” Grace <b class="gsr">says</b>. “But I <b class="gsy">can\'t ride</b> a bike!” “There<b class="gsr">\'s</b> a class. My grandad <b class="gsr">is</b> the teacher, and he <b class="gsy">can teach</b> anyone!”',
   leg:leg("Pink = the other verbs in the story","Yellow = can + verb"),
   vis:'<div role="img" aria-label="can and can\'t plus a verb with no to: possibility, ability and permission" class="gsvis"><span style="color:var(--muted)">✅ possible</span><b class="gsy">can</b><span>use a free bike</span><span style="color:var(--muted)">❌ not able</span><b class="gsy">can\'t</b><span>ride a bike</span><span style="color:var(--muted)">🙋 is it OK?</span><b class="gsy">Can I</b><span>take photos?</span></div>',
   rule:"Use can + verb for ability, possibility and permission. Can is the same for everyone.",

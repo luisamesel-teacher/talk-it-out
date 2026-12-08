@@ -29,7 +29,7 @@
   tip:'Portuguese uses até for two ideas. For a deadline, say '+y("by")+': I'+y("'ll have finished by")+' six. For the whole time, say until: I’ll be here until six.',
   qs:[["By ten tonight, the children ___ asleep.",["will have fallen","will be fallen","have fallen"]],["By the time dinner ___, I'll have laid the table.",["is ready","will be ready","was ready"]],["In the story, what won't be ready on Thursday?",["One part of the whale.","The walls and the lights.","Any of the forty pieces."]]]};
  G["Be about to, be due to"]={
-  story:'Your train '+y("was due to")+' leave at 8:15, but there '+r("is")+' a problem with the driver. Your sister’s baby '+y("is due")+' tomorrow! Then Hazel’s boss '+r("calls")+'. She '+r("takes")+' her coffee and '+r("says")+', “Come on, we'+y("'re about to")+' leave!” Hazel '+r("is")+' the driver.',
+  story:'Your train '+y("was due to")+' leave at 8:15, but there '+r("is")+' a problem with the driver. Your sister’s baby '+y("is due")+' tomorrow! Then Hazel’s boss '+r("calls")+'. She'+r("'s")+' late for work! At last, the driver '+r("arrives")+'. “Look,” she '+r("says")+', “we'+y("'re about to")+' leave!”',
   leg:leg("Pink = the other verbs in the story","Yellow = about to and due"),
   vis:rows("About to means in the next moments. Due to means at a fixed time.",[["⚡ any second","We"+y("'re about to")+" leave."],["🕙 timetable","The train "+y("is due to")+" leave at ten."]]),
   rule:"Use be about to for the next moments. Use be due to for something with a fixed time.",
@@ -39,9 +39,9 @@
   pt:"Já estamos saindo = We’re about to leave · O trem deve sair às dez = The train is due to leave at ten",
   bad:["Hurry! The train is about leaving.","Hurry! The train "+y("is about to leave")+"."],
   tip:'For a timetable, Portuguese says “o trem deve chegar às dez”. English says '+y("is due to")+' arrive. With a noun, due to means because of: late due to the snow.',
-  qs:[["Catch that vase! It's ___ to fall.",["about","due","near"]],["The doctor's next visit is ___ on Tuesday.",["due","due to","about"]],["In the story, why can't the train leave?",["Its driver is on the platform.","Its passengers are having coffee.","Its next stop is closed today."]]]};
+  qs:[["Catch that vase! It's ___ to fall.",["about","due","near"]],["The doctor's next visit is ___ on Tuesday.",["due","due to","about"]],["In the story, why can't the train leave at 8:15?",["Its driver isn't there yet.","Its passengers are having coffee.","Its next stop is closed today."]]]};
  G["Was going to: plans that changed"]={
-  story:'You '+y("were going to walk")+' for ten days, but you '+r("hurt")+' your ankle. An old couple '+r("offered")+' you a room on their farm. You '+y("were only going to stay")+' for two nights, but you '+r("learnt")+' to make cheese and '+r("left")+' two weeks later!',
+  story:'You '+y("were going to walk")+' for ten days, but you '+r("hurt")+' your ankle. You '+r("found")+' a cheap room on a farm. You '+y("were only going to stay")+' for two nights, but you '+r("learnt")+' to make cheese and '+r("left")+' a week later!',
   leg:leg("Pink = what really happened","Yellow = the old plan"),
   vis:rows("The plan was to walk for ten days. What really happened: I hurt my ankle.",[["📝 the plan","We "+y("were going to walk")+"."],["💥 the facts","I "+r("hurt")+" my ankle."]]),
   rule:"Use was or were going to + verb for a past plan that changed.",

@@ -139,14 +139,14 @@
   ["me","Oh no! My phone's dying, and my cable is at the hotel.","Ah, não! Meu celular está descarregando, e o meu cabo está no hotel."],
   ["them","Here, take this one. You can charge your phone on the bus.","Toma, pega este. Você pode carregar o celular no ônibus."],
   ["me","That's so kind! But you need it, **don't you**?","Que gentileza! Mas você precisa dele, não precisa?"],
-  ["them","No, keep it. People leave them on my bus every week. I drive the 46!","Não, pode ficar. As pessoas esquecem cabos no meu ônibus toda semana. Eu dirijo o 46!"],
-  ["me","You're the driver? Then it can't leave without you, **can it**?","Você é a motorista? Então ele não pode sair sem você, né?"]];
+  ["them","No, I'm fine. Just give it back when I get off. I'm taking the 46 too!","Não, tranquilo. É só me devolver quando eu descer. Eu também vou pegar o 46!"],
+  ["me","Thank you! Then we can wait together, **can't we**?","Obrigado(a)! Então a gente pode esperar junto, né?"]];
  I.brk=[0,4,9];
  I.convQs=[
   ["What is happening in this conversation?",["Two strangers are chatting at a bus stop.","Two friends are planning a day out in Dublin.","A driver is explaining how to use the bus app."],"gist","You and Maeve meet at the bus stop and start talking about the weather. ⟦Vocês se conhecem no ponto e puxam papo sobre o tempo.⟧"],
   ["When Maeve says “Lovely weather, isn't it?”, she…",["is being funny about the rain.","really enjoys cold, wet days.","wants to know the forecast."],"inference","It's raining, so she says the opposite to make a joke. ⟦Está chovendo. Ela diz o contrário, de brincadeira.⟧"],
   ["You wanted to buy a children's umbrella.",["False","True","The text doesn't say"],"tfng","You only saw that it was for children after you left the shop. ⟦Você só percebeu fora da loja.⟧"],
-  ["Why is Maeve at the bus stop?",["She's going to work.","She's going to the hotel.","She's meeting a friend."],"inference","She drives the 46, so she's waiting for her bus. ⟦Ela dirige o 46 e está esperando o ônibus dela.⟧"]];
+  ["Why is Maeve at the bus stop?",["She's waiting for the same bus as you.","She's going to drive the next bus.","She's meeting a friend there at eleven."],"paraphrase","She says that she's taking the 46 too. ⟦Ela também vai pegar o 46.⟧"]];
  I.ans=[-1,1,5,12];
  I.text.body="Want to chat with people in Ireland? Start with the weather. It's almost the national sport! Say “Cold today, **isn't it**?” or “It didn't stop raining all night, **did it**?” and nearly everyone will answer. Don't take jokes too seriously. If people laugh at your umbrella, they probably like you! When you leave the bus, thank the driver. If you don't understand a word, just ask. People love explaining their slang. And before you go, smile and say “Mind yourself!”, which means “Take care!”";
  I.text.pt="Quer conversar com as pessoas na Irlanda? Comece pelo tempo. É quase o esporte nacional! Diga “Cold today, isn't it?” ou “It didn't stop raining all night, did it?”, e quase todo mundo vai responder. Não leve as piadas muito a sério. Se as pessoas rirem do seu guarda-chuva, é provável que tenham gostado de você! Quando descer do ônibus, agradeça ao motorista. Se não entender uma palavra, é só perguntar. As pessoas adoram explicar as gírias delas. E, antes de ir embora, sorria e diga “Mind yourself!”, que quer dizer “Se cuida!”.";

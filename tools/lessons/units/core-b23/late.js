@@ -108,7 +108,7 @@
   pt:"Paramos para comer = We stopped to eat · Paramos de comer = We stopped eating",
   bad:["It stopped to rain.","It "+Y("stopped raining")+"."],
   tip:'The rain finished, so it '+Y("stopped raining")+'. Use stop to only for the reason: We '+Y("stopped to eat")+'.',
-  qs:[["It's a long drive. Let's stop ___ something to eat.",["to buy","buying","buy"]],["I clearly remember ___ the iron in my bag.",["putting","to put","put"]],["“I don't remember turning it off.” What does it mean?",["I have no memory of it.","I know that I left it on.","I must turn it off later."]]]};
+  qs:[["It's a long drive. Let's stop ___ something to eat.",["to buy","buying","buy"]],["I clearly remember ___ the iron this morning.",["unplugging","to unplug","unplug"]],["“I don't remember turning it off.” What does it mean?",["I have no memory of it.","I know that I left it on.","I must turn it off later."]]]};
 
  /* ---------- Lesson 1 · the new office: only the causative ---------- */
  I.grN=1;

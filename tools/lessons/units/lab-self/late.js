@@ -4,7 +4,7 @@
   lg=function(a,b){return '<div class="gsleg"><span><i class="gsdot"></i>'+a+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+b+'</span></div>'};
  GSL[id]={};
  GSL[id][A]={
-  story:'Your grandmother <b class="gsy">used to</b> rule the street. Every morning, she<b class="gsy">\'d</b> shout at a scruffy cat, and you <b class="gsy">were used to</b> the noise. Then, one night, you <b class="gsr">came</b> down and <b class="gsr">saw</b> her feeding it from a silver spoon.',
+  story:'Your grandmother <b class="gsy">used to</b> rule the street. Every morning, she<b class="gsy">\'d</b> shout at a scruffy cat, and you <b class="gsy">were used to</b> the noise. Then, one night, you <b class="gsr">came</b> down and <b class="gsr">saw</b> her feeding it the fish left over from dinner.',
   tl:{aria:"Timeline: your grandmother shouted at the cat every morning, then one night you came down and saw her feeding it",
    real:[{x:145,t:"daily",lab:"shouted",rest:"",sub:"again and again"},{x:420,t:"one night",lab:"came",rest:" down",sub:"just once"}],spans:[{x1:50,x2:240}],ghost:[],
    boxes:[{x1:8,x2:300,to:145,l:["She<tspan class=\"gsy\">'d shout</tspan> at the cat","every morning."]},{x1:330,x2:632,to:420,l:["One night, I <tspan class=\"gsr\">came</tspan>","down and <tspan class=\"gsr\">saw</tspan> them."]}],arrow:null,now:575},

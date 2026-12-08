@@ -333,7 +333,7 @@ var XB1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
   ["them","**I'm not sure about that.** Who has time to do it?","Não tenho certeza disso. Quem tem tempo para fazer isso?"],
   ["me","I do. I'm going to make a plan this week.","Eu tenho. Vou fazer um plano esta semana."],
   ["them","Brilliant. Then **I agree** with you.","Ótimo. Então concordo com você."],
-  ["me","Just one thing. **In my opinion**, “Slow Snail” is a strange name for a fast app.","Só uma coisa. Na minha opinião, “Slow Snail” (caracol lento) é um nome estranho para um aplicativo rápido."],
+  ["me","Just one thing. **In my opinion**, the name is too long for an app.","Só uma coisa. Na minha opinião, o nome é longo demais para um aplicativo."],
   ["them","Oh. That was my idea. I thought about it for weeks!","Ah. A ideia foi minha. Pensei nisso durante semanas!"],
   ["me","Well… now that I look at it again, **I think it's** very original!","Bom… olhando de novo, acho que é bem original!"]];
  I.brk=[0,4,6,11];I.ans=[-1,3,10,12];

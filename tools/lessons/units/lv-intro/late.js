@@ -1,6 +1,6 @@
 /* B2 · Introducing yourself properly: slide decks, Portuguese × English of the guide, games */
 (function(){
- var ID="lv-intro",F="A formal letter: in response to, proof of, a reason for",S2="Telling your story: I came by mistake, which was lucky",
+ var ID="lv-intro",F="A formal letter: in response to, proof of, a reason for",S2="Telling your story: I found a job here, which was lucky",
   Y=function(s){return '<b class="gsy">'+s+'</b>'},R=function(s){return '<b class="gsr">'+s+'</b>'},
   leg=function(a,b){return '<div class="gsleg"><span><i class="gsdot"></i>'+a+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+b+'</span></div>'};
  GSL[ID]={};
@@ -22,17 +22,17 @@
    leg:leg("Rosa = os outros verbos da história","Amarelo = substantivo + preposição, e discuss sem preposição"),
    tip:'Em português, dizemos “motivo de” ou “motivo para”. Antes de substantivo ou -ing, o inglês só tem uma forma: a '+Y("reason for")+' moving.'}};
  GSL[ID][S2]={
-  story:'You '+R("wanted")+' a course in Canada, but you '+R("clicked")+' on Edinburgh'+Y(", which")+' '+R("was")+' lucky. You '+R("live")+' with Bernard'+Y(", whose")+' idea of a busy day '+R("is")+' crossing the kitchen. He '+R("loves")+' being outdoors'+Y(", which is why")+' you '+R("want")+' to join the garden club.',
+  story:'You '+R("came")+' to Edinburgh for a short course, but you '+R("found")+' a job'+Y(", which")+' '+R("changed")+' your plans. You '+R("live")+' with Bernard'+Y(", whose")+' idea of a busy day '+R("is")+' crossing the kitchen. He '+R("loves")+' being outdoors'+Y(", which is why")+' you '+R("want")+' to join the garden club.',
   leg:leg("Pink = the verbs in the story","Yellow = the comments and the details"),
   rule:"Give a fact, and then comment on it: a comma and which. Add details with whose.",
   uses:[
-   {n:"Comment on a fact",v:{s:[["I came by mistake","n"],[", which","k"],["was lucky","v"]],ar:1,note:"✗ , what was lucky"},u:"Say what you think about everything before the comma.",e:"I[’m] from Belém**, which** [explains] the two coats."},
+   {n:"Comment on a fact",v:{s:[["I found a job here","n"],[", which","k"],["was lucky","v"]],ar:1,note:"✗ , what was lucky"},u:"Say what you think about everything before the comma.",e:"I[’m] from Belém**, which** [explains] the two coats."},
    {n:"Give the result",v:{s:[["He loves grass","n"],[", which is why","k"],["we’re here","v"]],ar:1},u:"It means “and that’s the reason why”.",e:"I [work] from home**, which is why** I [joined] the club."},
    {n:"Add a detail",v:{s:[["Mr Baird","n"],[", whose","k"],["strawberries","n"]],note:"his strawberries → whose strawberries"},u:"Use whose to make the person interesting.",e:"I [live] with Rita**, whose** cooking [is] famous."}],
   form:["fact + "+Y(", which")+" + verb","your comment","person + "+Y(", whose")+" + noun","a detail about the person"],
   ex:["I can't drive"+Y(", which is why")+" I cycle everywhere.","My boss"+Y(", whose")+" office is tiny"+Y(",")+" has a huge dog."],
   pt:", o que foi uma sorte = , which was lucky · , e é por isso que = , which is why · , cujos morangos = , whose strawberries",
-  bad:["I came here by mistake, what was lucky.","I came here by mistake"+Y(", which")+" was lucky."],
+  bad:["I found a job here, what was lucky.","I found a job here"+Y(", which")+" was lucky."],
   tip:'“Cujo” is formal in Portuguese, so people avoid it. '+Y("Whose")+' is normal in conversation: my neighbour'+Y(", whose")+' dog you know.',
   qs:[["I talk to everyone on the bus, ___ my kids hate.",["which","what","who"]],["This is Nuno, ___ bread we all love.",["whose","who's","which"]],["Why are you in Edinburgh in the story?",["You chose the wrong place online.","You couldn't find a flat in Canada.","You wanted to work in a garden."]]],
   ptx:{rule:"Dê um fato e depois comente: vírgula e which. Acrescente detalhes com whose.",n:["Comente um fato","Diga o resultado","Acrescente um detalhe"],u:["Diga o que você acha de tudo o que veio antes da vírgula.","Significa “e é por isso que”.","Use whose para deixar a pessoa interessante."],note:["✗ , what was lucky",null,"his strawberries → whose strawberries"],
@@ -40,7 +40,7 @@
    tip:'“Cujo” é formal em português, então as pessoas evitam. '+Y("Whose")+' é normal na conversa: my neighbour'+Y(", whose")+' dog you know.'}};
  if(typeof GXWHY!=="undefined")GXWHY[ID]=[
   {x:["I am writing in response of your ad","We discussed about the rent"],pt:["Escrevo [em resposta ao] seu anúncio.","[Discutimos sobre] o aluguel."],en:["I am writing [in response to] your ad.","We [discussed] the rent."],tip:"Learn the noun with its preposition. The verb discuss has none."},
-  {x:["I came by mistake, what was lucky","My friend that his dad is a diver"],pt:["Vim por engano, [o que] foi uma sorte.","Tenho um amigo [que o pai dele] é mergulhador."],en:["I came by mistake, [which] was lucky.","I have a friend [whose] dad is a diver."],tip:"Comment with a comma and which. Use whose for possession."}];
+  {x:["I found a job here, what was lucky","My friend that his dad is a diver"],pt:["Achei um emprego aqui, [o que] foi uma sorte.","Tenho um amigo [que o pai dele] é mergulhador."],en:["I found a job here, [which] was lucky.","I have a friend [whose] dad is a diver."],tip:"Comment with a comma and which. Use whose for possession."}];
  if(typeof PTX_CAN!=="undefined")PTX_CAN[ID]="Eu consigo escrever uma carta formal de apresentação a um proprietário e contar a minha história a um grupo de novos vizinhos.";
  /* Bridge cars with the verbs of this module, and the Bridge Words card in the Arcade */
  if(typeof BRMOD!=="undefined")BRMOD[ID]=[

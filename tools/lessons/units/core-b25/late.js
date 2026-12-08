@@ -19,18 +19,18 @@
   tip:'In Portuguese, “sugerir” can take a person: “me sugeriu”. After '+Y("suggest")+', go straight to -ing: A friend '+Y("suggested writing")+' a message.',
   qs:[["Your sister advised you ___ a few days.",["to wait","waiting","wait"]],["Grace's friend suggested ___ a message.",["writing","to write","her to write"]],["“He denied doing anything wrong.” What did Callum say?",["“I didn't do it.”","“I'm sorry I did it.”","“I won't do it again.”"]]]};
  GSL[ID]["Passive reporting: It is said that… / He is believed to…"]={
-  story:'Somebody '+R("has bought")+' the old cinema. The buyer '+Y("is believed to live")+' abroad, and she'+Y("'s said to have paid")+' in cash. '+Y("It's rumoured that")+' she '+R("wants")+' to open a hotel for cats!',
+  story:'Somebody '+R("has bought")+' the old cinema. The buyer '+Y("is believed to live")+' abroad, and she'+Y("'s said to have paid")+' in cash. '+Y("It's rumoured that")+' she '+R("wants")+' to turn it into flats. But the new sign '+R("says")+' something different!',
   leg:leg("Pink = the other verbs in the story","Yellow = what people say or believe"),
   vis:grid("People say she lives abroad. It is said that she lives abroad. She is said to live abroad.",[["active","People say","she lives abroad."],["It…","It is said","that she lives abroad."],["person…","She is said","to live abroad."]]),
   rule:"Report what people say without saying who: It is said that… or She is said to…",
   uses:[
-   {n:"It + passive + that",v:{s:[["It","k"],["is rumoured","v"],["that + sentence","n"]]},u:"Start with It. After that, use a normal sentence.",e:"**It** [is rumoured] **that** she loves cats."},
-   {n:"Person or thing + to",v:{s:[["The buyer","n"],["is believed","v"],["to live abroad","k"]]},u:"Start with the person or thing. Then use to + verb.",e:"The place [is known] **to be** haunted."},
+   {n:"It + passive + that",v:{s:[["It","k"],["is rumoured","v"],["that + sentence","n"]]},u:"Start with It. After that, use a normal sentence.",e:"**It** [is rumoured] **that** a gym is opening."},
+   {n:"Person or thing + to",v:{s:[["The buyer","n"],["is believed","v"],["to live abroad","k"]]},u:"Start with the person or thing. Then use to + verb.",e:"The roof [is known] **to be** in terrible condition."},
    {n:"About the past",v:{t:{now:230,d:[[110,"paid","o",76]],tx:[[172,24,"people say it now","cu-ty"]]}},u:"People say it now, but it happened before: to have + participle.",e:"She [is said] **to have paid** in cash."}],
   pt:"Dizem que ela mora no exterior = She is said to live abroad · Dizem que ela pagou = She is said to have paid",
-  bad:["Is said that the cinema is haunted.",Y("It")+" is said that the cinema is haunted."],
+  bad:["Is said that the cinema will reopen.",Y("It")+" is said that the cinema will reopen."],
   tip:'In Portuguese, the sentence can start with “Dizem que”. English needs a subject, so start with '+Y("It")+' or with the '+Y("person")+': '+Y("She is said to")+' live abroad.',
-  qs:[["The buyer is believed ___ abroad.",["to live","living","that lives"]],["An architect is reported ___ the cinema last week.",["to have visited","to visit","that he visited"]],["“She's said to have paid in cash.” Are we sure about it?",["No, it's only what people say.","Yes, the buyer confirmed it.","Yes, somebody saw the money."]]]};
+  qs:[["The buyer is believed ___ abroad.",["to live","living","that lives"]],["A priest is reported ___ the cinema last week.",["to have visited","to visit","that he visited"]],["“She's said to have paid in cash.” Are we sure about it?",["No, it's only what people say.","Yes, the buyer confirmed it.","Yes, somebody saw the money."]]]};
  GSL[ID]["Phrasal verbs: three-part verbs"]={
   story:'At the office, you '+Y("put up with")+' drills all day. Your manager '+Y("comes up with")+' new ideas, and you can\'t '+Y("keep up with")+' her. Tessa '+R("bakes")+' twenty loaves a day and '+Y("runs out of")+' bread by nine.',
   leg:leg("Pink = the other verbs in the story","Yellow = verbs with three parts"),

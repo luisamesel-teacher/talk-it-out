@@ -104,7 +104,7 @@
   OF=["\\b(should|could|would|must|might)\\s+of\\b","Write have, not of: should have, must have. They sound almost the same.","Escreva have, e não of: should have, must have. O som é quase igual."],
   PP=["\\b(should|could|must|might|may|can't|couldn't|would|shouldn't|wouldn't)(\\s+not)?\\s+have\\s+(went|ate|saw|did|took|wrote|forgot|spoke|came|ran|drank|gave|broke|began|chose|drove|wore|knew)\\b","After have, use the participle: gone, eaten, seen, done, taken…","Depois de have, use o particípio: gone, eaten, seen, done, taken…"];
  Object.assign(I.l2,N,{
-  sit:{t:"A mystery in the kitchen",en:"You come home from work. Your flatmate Nina shows you the kitchen. The fruit bowl is empty, and the window is open.",pt:"Você chega em casa do trabalho. A Nina, que mora com você, mostra a cozinha. A fruteira está vazia, e a janela está aberta.",pic:"🍌🪟🕵️"},
+  sit:{t:"A mystery in the kitchen",en:"You come home from work. Your flatmate Nina shows you the kitchen. The fruit bowl is empty, and the milk has gone.",pt:"Você chega em casa do trabalho. A Nina, que mora com você, mostra a cozinha. A fruteira está vazia, e o leite sumiu.",pic:"🍌🥛🔑"},
   warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
   warm:[
    ["If you ___ me your size, I'd have bought you the T-shirt.",["had told","would have told","have told"],"recall","You didn't tell me. In the if part, use had + participle."],
@@ -112,26 +112,26 @@
    ["What ___ if nobody had found your wallet?",["would you have done","would have you done","had you done"],"recall","In a question, you comes after would: What would you have done?"],
    ["If it ___ so cold, we'd have eaten in the garden.",["hadn't been","wouldn't have been","hasn't been"],"recall","It was cold. To imagine the opposite, use hadn't + participle."]],
   conv:[
-   ["them","Come and look at the kitchen! Somebody's eaten all the fruit!","Vem ver a cozinha! Alguém comeu todas as frutas!"],
+   ["them","Come and look at the kitchen! Somebody's eaten all the fruit, and the milk has gone, too!","Vem ver a cozinha! Alguém comeu todas as frutas, e o leite também sumiu!"],
    ["me","Well, it **can't have been** me. I've been at work all day.","Bom, não pode ter sido eu. Passei o dia todo no trabalho."],
    ["them","But nobody **can have come** in. I locked the door when I went out this morning.","Mas ninguém pode ter entrado. Eu tranquei a porta quando saí hoje de manhã."],
-   ["me","And the window? You **must have forgotten** to close it. Look!","E a janela? Você deve ter esquecido de fechar. Olha!"],
-   ["them","Oops. I opened it while I was cooking. I **might have left** it like that.","Ops. Eu abri enquanto cozinhava. Pode ser que eu tenha deixado assim."],
-   ["me","So somebody **could have climbed** in! Is anything else missing?","Então alguém pode ter entrado por ali! Está faltando mais alguma coisa?"],
+   ["me","That's strange. Is anything else missing?","Que estranho. Está faltando mais alguma coisa?"],
    ["them","No. My laptop and my wallet were on the table, and they're both still here.","Não. Meu laptop e a minha carteira estavam na mesa, e os dois continuam aqui."],
    ["me","Then it **can't have been** a thief. Thieves don't leave a wallet and take the bananas.","Então não pode ter sido um ladrão. Ladrão não deixa a carteira e leva as bananas."],
-   ["them","Hang on, look at these tiny footprints by the sink. And what's that noise on the roof?","Peraí, olha estas pegadas minúsculas perto da pia. E que barulho é esse no telhado?"],
-   ["me","It's a monkey! And it's wearing your sunglasses!","É um macaco! E está usando os seus óculos de sol!"],
-   ["them","My sunglasses! It **must have taken** them from the shelf.","Meus óculos! Ele deve ter pegado da prateleira."],
-   ["me","It's lucky I took my sandwich to work. If I'd left it here, it would have had that, too.","Ainda bem que levei o meu sanduíche para o trabalho. Se eu tivesse deixado aqui, ele teria comido também."],
-   ["them","OK, close the window before it comes back for my hat!","Tá, fecha a janela antes que ele volte para pegar o meu chapéu!"]],
-  brk:[0,4,8],
+   ["them","That's true. And look, there's a clean bowl by the sink. I didn't leave it there.","É verdade. E olha, tem uma tigela limpa perto da pia. Não fui eu que deixei ali."],
+   ["me","So somebody **must have had** breakfast here and washed up! Does anyone else have a key?","Então alguém deve ter tomado café aqui e lavado a louça! Mais alguém tem a chave?"],
+   ["them","My sister has a spare one! She **might have come** by before work.","Minha irmã tem uma cópia! Pode ser que ela tenha passado aqui antes do trabalho."],
+   ["me","Check your phone. She **could have sent** you a message.","Olha o seu celular. Ela pode ter mandado uma mensagem."],
+   ["them","Oh yes, I **must have missed** it! “Thanks for breakfast! I'll bring more milk tonight.”","Ah, é, eu não devo ter visto! “Obrigada pelo café da manhã! Levo mais leite hoje à noite.”"],
+   ["me","It's lucky I took my sandwich to work. If I'd left it here, she'd have eaten that, too!","Ainda bem que levei o meu sanduíche para o trabalho. Se eu tivesse deixado aqui, ela teria comido também!"],
+   ["them","Ha! I'll ask her to bring some fruit as well.","Haha! Vou pedir para ela trazer umas frutas também."]],
+  brk:[0,3,6,9],
   convQs:[
-   ["What are you and Nina doing?",["Working out what happened at home.","Arguing about who should buy more fruit.","Deciding if you should call the police."],"gist","You look at the evidence together and find out who took the fruit."],
-   ["Why does Nina talk about the door?",["To show that nobody could get in.","To explain why she was late today.","To find out who has the other key."],"inference","She locked it, so she's almost sure that nobody came in."],
-   ["Why do you think it wasn't a thief?",["Valuable things are still there.","The window is much too small.","Nothing at all has disappeared."],"inference","The laptop and the wallet are still on the table. Only the fruit has gone."],
-   ["The monkey ate your sandwich.",["False","True","The text doesn't say"],"tfng","You took it to work. “If I'd left it here” means that you didn't leave it there."]],
-  ans:[-1,2,7,11],
+   ["What are you and Nina doing?",["Working out what happened at home.","Arguing about who should buy more fruit.","Deciding if you should call the police."],"gist","You look at the evidence together and find out who took the fruit and the milk."],
+   ["Why does Nina talk about the door?",["To show that nobody could get in.","To explain why she was late today.","To ask you for a new key."],"inference","She locked it, so she's almost sure that nobody came in."],
+   ["Why do you think it wasn't a thief?",["Valuable things are still there.","The neighbours didn't see anyone.","Nothing at all has disappeared."],"inference","The laptop and the wallet are still on the table. Only some food has gone."],
+   ["Nina's sister ate your sandwich.",["False","True","The text doesn't say"],"tfng","You took it to work. “If I'd left it here” means that you didn't leave it there."]],
+  ans:[-1,2,5,11],
   nuT:MH,nuEx:{},
   prodStep:"Your turn: solve three small mysteries",prodTitle:["Solve three small mysteries","Resolva três pequenos mistérios"],prodIntro:["Think of real things: a lost object, a strange noise, a friend who didn't answer. Say what you know, and make a guess.","Pense em coisas reais: um objeto perdido, um barulho estranho, um amigo que não respondeu. Diga o que você sabe e dê um palpite."],prodDone:["Real task: solve three small mysteries","Tarefa real: resolver três pequenos mistérios"],prodUnit:["guesses","palpites"],
   prod:[
@@ -153,20 +153,20 @@
    ["The dog looks very pleased. Which guess is about the past?",["It must have found my lunch.","It must be looking for my lunch.","It must want my lunch."],"grammar","Must have + participle looks back. The other two are guesses about now."],
    ["We ran all the way and got there just ___ to see the bride arrive.",["in time","on time","at time"],"vocab","In time to do something means early enough. On time means at the planned hour."],
    ["If the lift ___ broken down, I wouldn't have met my neighbours.",["hadn't","wouldn't have","hasn't"],"grammar","The lift broke down. To imagine the opposite, use if + hadn't + participle."]],
-  cans:[["I can say what I'm almost sure happened: It must have come in.","Eu sei dizer o que quase com certeza aconteceu: It must have come in."],["I can say what can't have happened: It can't have been me.","Eu sei dizer o que não pode ter acontecido: It can't have been me."],["I can say what may have happened: I might have left it open.","Eu sei dizer o que talvez tenha acontecido: I might have left it open."]]});
+  cans:[["I can say what I'm almost sure happened: Somebody must have had breakfast here.","Eu sei dizer o que quase com certeza aconteceu: Somebody must have had breakfast here."],["I can say what can't have happened: It can't have been me.","Eu sei dizer o que não pode ter acontecido: It can't have been me."],["I can say what may have happened: She might have come by before work.","Eu sei dizer o que talvez tenha acontecido: She might have come by before work."]]});
  delete I.l2.nuX;
- I.l2.nuEx[MH]=["You must have forgotten to close it.","It can't have been me. I've been at work all day.","I might have left it like that."];
+ I.l2.nuEx[MH]=["Somebody must have had breakfast here.","It can't have been me. I've been at work all day.","She might have come by before work."];
  Object.assign(G[MH],{
-  story:'The fruit bowl '+R("is")+' empty, and the window '+R("is")+' open. “It '+Y("can't have been")+' me. I was at work!” Nina '+R("looks")+' at the window. “I '+Y("might have left")+' it like that.” Then you '+R("see")+' a monkey on the roof. It '+Y("must have come")+' in that way!',
-  vis:'<div class="gsvis gsstrip" role="img" aria-label="Evidence: an empty bowl, an open window, a monkey on the roof. Guess: it must have come in through the window."><span>🍌 🪟 🐒</span><span aria-hidden="true">→</span><span class="gsxtra">It '+Y("must have come")+' in through the window.<small>evidence → you\'re almost sure</small></span></div>',
+  story:'The fruit '+R("has gone")+', and you '+R("were")+' at work. “It '+Y("can't have been")+' me!” There\'s a clean bowl by the sink, so somebody '+Y("must have had")+' breakfast here. Nina\'s sister '+R("has")+' a key. “She '+Y("might have come")+' by before work.”',
+  vis:'<div class="gsvis gsstrip" role="img" aria-label="Evidence: no bananas, no milk, a clean bowl. Guess: somebody must have had breakfast here."><span>🍌 🥛 🥣</span><span aria-hidden="true">→</span><span class="gsxtra">Somebody '+Y("must have had")+' breakfast here.<small>evidence → you\'re almost sure</small></span></div>',
   rule:"To guess about the past, use must, might or can't + have + participle.",
   uses:[
-   {n:"Almost sure: yes",v:{m:95,lab:"must have"},u:"What you know says that it happened.",e:"You [must have forgotten] to close it."},
-   {n:"Maybe",v:{m:50,lab:"might · may · could have"},u:"It’s possible, but you aren’t sure.",e:"I [might have left] it like that."},
+   {n:"Almost sure: yes",v:{m:95,lab:"must have"},u:"What you know says that it happened.",e:"Somebody [must have had] breakfast here."},
+   {n:"Maybe",v:{m:50,lab:"might · may · could have"},u:"It’s possible, but you aren’t sure.",e:"She [might have come] by before work."},
    {n:"Almost sure: no",v:{m:5,lab:"can’t have"},u:"What you know says that it didn’t happen.",e:"It [can’t have been] a thief."}],
-  bad:["It must came in through the window.","It "+Y("must have come")+" in through the window."],
+  bad:["She must came before work.","She "+Y("must have come")+" before work."],
   tip:"When you are almost sure that something didn't happen, use "+Y("can't have")+": It "+Y("can't have been")+" me. With nobody, the verb is positive: Nobody "+Y("can have come")+" in.",
-  qs:[["The window's open, and the bananas are gone. An animal ___ in.",["must have come","can't have come","must came"]],["I locked the door, so nobody ___ in that way.",["can have come","can't have come","can came"]],["“I might have left it like that,” says Nina. How sure is she?",["She thinks it's possible.","She's completely sure.","She's sure that she didn't."]]]});
+  qs:[["There's a clean bowl by the sink. Somebody ___ breakfast here.",["must have had","can't have had","must had"]],["I locked the door, so nobody ___ in without a key.",["can have come","can't have come","can came"]],["“She might have come by before work,” says Nina. How sure is Nina?",["She thinks it's possible.","She's completely sure.","She's sure it didn't happen."]]]});
 
  /* ---------- Lesson 3 · the concert: past perfect continuous ---------- */
  Object.assign(I.l3,N,{

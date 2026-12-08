@@ -16,7 +16,7 @@
   tip:"Portuguese says “se a tampa estiver aberta”, with a special form. English uses the ordinary present: if the lid "+Y("is")+" open.",
   qs:[["If the recycling ___ clean, they don't take it.",["isn't","aren't","won't be"]],["What ___ if the truck doesn't come?",["happens","happen","is happen"]],["What's the problem with the bin in the story?",["The lid doesn't close.","It's the wrong colour.","There's cheese on it."]]]};
  GSL[ID]["Making a deal: If you cook, I'll wash up"]={
-  story:'The bill '+R("is")+' 180 pounds! “'+Y("If")+' you only '+Y("sing")+' two songs in the shower, we'+Y("'ll save")+' hot water,” Jodie '+R("says")+'. But she '+R("has")+' eight lamps for her tomatoes. “'+Y("If")+' you '+Y("move")+' them to the window, I'+Y("'ll stop")+' singing!”',
+  story:'The bill '+R("is")+' 180 pounds! “'+Y("If")+' you only '+Y("sing")+' two songs in the shower, we'+Y("'ll save")+' hot water,” Jodie '+R("says")+'. But she '+R("has")+' three lamps for her plants. “'+Y("If")+' you '+Y("move")+' them to the window, I'+Y("'ll stop")+' singing!”',
   leg:leg("Pink = the other verbs in the story","Yellow = the deal: if + present, will + verb"),
   rule:"To make a deal, use If you + present. Then say your part with I'll + verb.",
   uses:[
@@ -26,7 +26,7 @@
   pt:"Se você cozinhar, eu lavo a louça = If you cook, I'll wash up",
   bad:["If we will use less power, we'll pay less.","If we "+Y("use")+" less power, we"+Y("'ll pay")+" less."],
   tip:"In Portuguese, a deal can take the present: “eu lavo a louça”. In English, your promise needs will: I"+Y("'ll wash up")+".",
-  qs:[["If you carry the plants, I ___ the door.",["'ll open","opened","opening"]],["We'll pay less if Jodie ___ the lamps off.",["turns","will turn","turn"]],["Why does Jodie have eight lamps?",["To help her plants grow.","To save some money.","To sing at night."]]]};
+  qs:[["If you carry the plants, I ___ the door.",["'ll open","opened","opening"]],["We'll pay less if Jodie ___ the lamps off.",["turns","will turn","turn"]],["Why does Jodie have three lamps?",["To help her plants grow.","To save some money.","To sing at night."]]]};
  if(typeof GXWHY!=="undefined")GXWHY[ID]=[
   {x:["If the lid will be open, they leave it"],pt:["Se a tampa [estiver] aberta, eles não levam."],en:["If the lid [is] open, they don't take it."],tip:"Use the ordinary present after if."},
   {x:["If we will use less power, we'll pay less"],pt:["Se você [cozinhar], eu [lavo] a louça.","Se a gente [usar] menos energia, [vai pagar] menos."],en:["If you [cook], I[’ll wash up].","If we [use] less power, we[’ll pay] less."],tip:"Use the present after if, and will in your promise."}];

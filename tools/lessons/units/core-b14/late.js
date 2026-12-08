@@ -97,14 +97,14 @@
   ["me","Don't worry. He**'s been offered** some money, and he**'s been invited** to the exhibition.","Não se preocupe. Ofereceram dinheiro a ele, e ele foi convidado para a exposição."],
   ["them","Not bad! But are you sure it's true? So many stories **are invented** these days.","Nada mal! Mas você tem certeza de que é verdade? Tantas histórias são inventadas hoje em dia."],
   ["me","Well, it **was published** by the local paper. Look, here's a photo of the field.","Bom, foi publicada pelo jornal local. Olha, aqui tem uma foto do campo."],
-  ["them","Wait, I know that place! That's my uncle's farm! I have to call him!","Espera, eu conheço esse lugar! É a fazenda do meu tio! Tenho que ligar para ele!"]];
+  ["them","What a lovely story! Now I want a metal detector too!","Que história linda! Agora eu também quero um detector de metais!"]];
  I.brk=[0,4,8];
  I.convQs=[
   ["What is the conversation mainly about?",["A young person's surprising discovery.","A museum that has lost a Roman coin.","A boy who wants to sell his metal detector."],"gist","Jake found a Roman coin on his second day with a metal detector."],
   ["What do we learn about Jake?",["He's new to this hobby.","He lives near a museum.","He has a box of old coins."],"inference","It was only his second day with a metal detector."],
   ["Part of the coin isn't clear any more.",["True","False","The text doesn't say"],"tfng","“Badly damaged” means that one side is in very bad condition."],
-  ["Why does Sam want to call his uncle?",["The coin was found on his land.","He works for the local paper.","He knows a lot about old coins."],"inference","Sam sees the photo of the field and recognises his uncle's farm."]];
- I.ans=[-1,3,5,11];
+  ["What does Jake get for his discovery?",["Some money and an invitation.","A job with the museum experts.","A better metal detector."],"paraphrase","He's been offered some money, and he's been invited to the exhibition."]];
+ I.ans=[-1,3,5,9];
  I.text.body="A Roman coin **was found** last weekend in a field near Bristol. It is almost 2,000 years old. Jake Turner, 16, was out with his new metal detector for only the second time. “On my first day, I found ten bottle tops,” he laughed. One side of the coin **was badly damaged**, but the other side is still beautiful. It **was taken** to the city museum, where it **is being cleaned** by experts. An exhibition **is being prepared** for January, and Jake's whole class **has been invited**. His science teacher isn't surprised by the story. “Jake asks more questions than anybody I know,” she says.";
  I.text.pt="Uma moeda romana foi encontrada no fim de semana passado num campo perto de Bristol. Ela tem quase 2.000 anos. Jake Turner, de 16 anos, tinha saído com seu detector de metais novo apenas pela segunda vez. “No meu primeiro dia, encontrei dez tampinhas de garrafa”, ele riu. Um lado da moeda foi muito danificado, mas o outro ainda é bonito. Ela foi levada ao museu da cidade, onde está sendo limpa por especialistas. Uma exposição está sendo preparada para janeiro, e a turma inteira do Jake foi convidada. A professora de ciências dele não se surpreendeu com a história. “O Jake faz mais perguntas do que qualquer pessoa que eu conheço”, ela diz.";
  I.textQs=[

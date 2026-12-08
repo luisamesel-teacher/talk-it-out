@@ -1,4 +1,6 @@
 # Brief: B1, B2, C1, interest modules and Advanced Lab (owner approved 08/12)
+
+**PLAUSIBLE, ALWAYS (owner, 08/12).** Every situation is something that really happens to ordinary people, with sentences the student will really need. Humour is welcome when it is real life: the wrong order and a polite complaint, missing a tour, the wrong train, a misspelt name, an email to the wrong person. Never absurd plots, odd coincidences, funny animals, eccentric characters or surprise endings. What holds the student is a real problem and the feeling "this will happen to me, and I will know what to say".
 You own ONE unit folder `tools/lessons/units/<unit>/` and deliver FINISHED work (level of a good Cambridge coursebook). The owner will see everything together and wants no rework: pedagogy, layout, labels and games right the first time.
 
 ## Read first, in this order
@@ -8,7 +10,7 @@ You own ONE unit folder `tools/lessons/units/<unit>/` and deliver FINISHED work 
 Write only in your unit folder. No git, no sub-agents, no generator scripts for language. The machine has 2 CPUs shared by everybody: run ONE browser test at a time, 2–3 lessons per run, timeout 600000.
 
 ## Level
-- B1: conversation lines ≤ 20 words (max 24); B2 ≤ 24 (max 28); C1 ≤ 28 (max 32). 10–14 lines, pieces of 2–5 lines. Natural people talking, a reason to talk, a small twist. Questions: mostly inference, paraphrase, attitude, true/false/not given. From B2 the wrong options are close in meaning (Cambridge style) but clearly wrong in the text.
+- B1: conversation lines ≤ 20 words (max 24); B2 ≤ 24 (max 28); C1 ≤ 28 (max 32). 10–14 lines, pieces of 2–5 lines. Natural people talking, a reason to talk. Questions: mostly inference, paraphrase, attitude, true/false/not given. From B2 the wrong options are close in meaning (Cambridge style) but clearly wrong in the text.
 - Language: B1 and above everything visible is English; explanations in English. Portuguese is behind a button: conversation lines keep their 3rd item (PT), `sit.pt`, slide decks keep `pt` (contrast), `bad` and `ptx` (or `GSPTX`) when the level's existing decks have them: copy what the neighbours in raw have. `PTX_LS` exists only for A1–A2: not needed from B1 on (the checker's "PT layer" warnings do not count from B1 on). C1 has no Portuguese boxes: follow the existing C1 decks.
 - B2 and C1 `B` lines of the bank still have 9 columns; leave the emoji column as "-"? NO: write a short emoji clue at B1; at B2/C1 leave it empty but keep the TAB.
 

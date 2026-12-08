@@ -70,15 +70,15 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
    ["them","Ouch! Poor Theo! **What happened** after the match?","Ai! Coitado do Theo! O que aconteceu depois do jogo?"],
    ["me","Theo didn't say a word on the bus. Then somebody asked for his seat!","O Theo não disse uma palavra no ônibus. Aí alguém pediu o lugar dele!"],
    ["them","Really? **Who wanted** his seat?","Sério? Quem queria o lugar dele?"],
-   ["me","Nico! His car broke down, so he took our bus home!","O Nico! O carro dele quebrou, então ele pegou o nosso ônibus para casa!"],
-   ["them","No way! And what did Theo do?","Não acredito! E o que o Theo fez?"],
-   ["me","He gave Nico his seat, and then he danced for him!","Ele deu o lugar para o Nico e depois dançou para ele!"]],
+   ["me","An old Rovers fan! He was very tired after the match.","Um senhor que torce para o Rovers! Ele estava muito cansado depois do jogo."],
+   ["them","A Rovers fan! And what did Theo do?","Um torcedor do Rovers! E o que o Theo fez?"],
+   ["me","He gave the man his seat, and they talked about football all the way home!","Ele deu o lugar para o senhor, e os dois falaram de futebol o caminho todo!"]],
   brk:[0,4,8,12],ans:[-1,1,7,12],
   convQs:[
    ["What does Mia want to know?",["How your Sunday was.","Where to buy a scarf.","When the next match is."],"gist","Mia asks about the match and about the bus home."],
    ["What do we learn about your scarf?",["It was a present.","It was Mia's idea.","It was very cheap."],"paraphrase","Theo gave you the scarf."],
    ["How did Rovers get their goal?",["The ball touched a United player.","Their striker used his head.","The goalkeeper dropped the ball."],"paraphrase","The ball hit a United defender and went into the wrong goal."],
-   ["How did Theo's feelings change on the bus?",["He was sad, and then he was happy.","He was angry, and then he was bored.","He was happy, and then he was tired."],"inference","First he didn't say a word. Then he met Nico, and he danced."]],
+   ["How did Theo's feelings change on the bus?",["He was sad, and then he was happy.","He was angry, and then he was bored.","He was happy, and then he was tired."],"inference","First he didn't say a word. Then he talked about football all the way home."]],
   nuT:Q,nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],nuEx:{},
   prodStep:"Your turn: Ask about a match",prodTitle:["Ask a friend about a match or a party","Pergunte a um amigo sobre um jogo ou uma festa"],
   prodIntro:["Your friends went to a match or a party, but you stayed at home. Write 3 questions for them.","Os seus amigos foram a um jogo ou a uma festa, mas você ficou em casa. Escreva 3 perguntas para eles."],
@@ -133,12 +133,12 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
    leg:leg("Rosa = as outras ações da história","Amarelo = win, beat e score"),
    tip:'Em português, “ganhar” serve para o jogo e para o time. Em inglês, você '+y("win")+' o jogo e '+y("beat")+' o time.'}};
  GSL[id][Q]={
-  story:'Mia '+r("sees")+' your scarf. “'+y("Who gave")+' you that?” “Theo.” Then she '+r("asks")+' about the match. “'+y("Who won")+'?” “Nobody!” And “'+y("who wanted")+' Theo\'s seat?” It '+r("was")+' Nico, the star of the match!',
+  story:'Mia '+r("sees")+' your scarf. “'+y("Who gave")+' you that?” “Theo.” Then she '+r("asks")+' about the match. “'+y("Who won")+'?” “Nobody!” And “'+y("who wanted")+' Theo\'s seat?” It '+r("was")+' an old Rovers fan!',
   leg:leg("Pink = the other verbs in the story","Yellow = who + the verb, with no did"),
   rule:"Is who the person in the action? Then don't use did.",
   uses:[{n:"Who did it?",v:{s:[["Who","k"],["scored?","v"]],note:"✗ Who did scored?"},u:"Nico scored. Put who in the place of Nico.",e:"[Who scored] for United?"},
    {n:"What happened?",v:{s:[["What","k"],["happened?","v"]],note:"✗ What did happened?"},u:"Ask about the events, with no did.",e:"[What happened] after the match?"},
-   {n:"Another person in the action",v:{two:[["Nico scored.","**Who scored?**",1],["You met Nico.","**Who did you meet?**",1]]},u:"The person is you, they or she? Use did.",e:"Who **did you** [meet] on the bus?"}],
+   {n:"Another person in the action",v:{two:[["Nico scored.","**Who scored?**",1],["You met a fan.","**Who did you meet?**",1]]},u:"The person is you, they or she? Use did.",e:"Who **did you** [meet] on the bus?"}],
   pt:"Quem marcou? = Who scored? · O que aconteceu? = What happened? · Quem você encontrou? = Who did you meet?",
   bad:["Who did scored the goal?",y("Who scored")+' the goal?'],
   tip:'Think of the answer. '+y("Nico")+' scored, so change only the name: '+y("Who")+' scored? It\'s the same as “Quem marcou?”.',
@@ -181,7 +181,7 @@ var XP1={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '
    ["O que a Mia quer saber?",["Como foi o seu domingo.","Onde comprar um cachecol.","Quando é o próximo jogo."],"A Mia pergunta sobre o jogo e sobre a volta de ônibus."],
    ["O que ficamos sabendo sobre o seu cachecol?",["Foi um presente.","Foi ideia da Mia.","Foi muito barato."],"O Theo deu o cachecol para você."],
    ["Como o Rovers conseguiu o gol?",["A bola tocou num jogador do United.","O atacante deles usou a cabeça.","O goleiro soltou a bola."],"A bola bateu num zagueiro do United e entrou no gol errado."],
-   ["Como mudaram os sentimentos do Theo no ônibus?",["Ele estava triste e depois ficou feliz.","Ele estava bravo e depois ficou entediado.","Ele estava feliz e depois ficou cansado."],"Primeiro ele não disse uma palavra. Depois conheceu o Nico e dançou."]],
+   ["Como mudaram os sentimentos do Theo no ônibus?",["Ele estava triste e depois ficou feliz.","Ele estava bravo e depois ficou entediado.","Ele estava feliz e depois ficou cansado."],"Primeiro ele não disse uma palavra. Depois falou de futebol o caminho todo."]],
    prac:XP1.pt(["Who é a pessoa que fez a ação, então não tem did. O passado de break é broke.","Com What happened, não tem did.","Quem faz a ação é you, então use did + you + verbo na forma base.","Mr Reis é quem fez a ação, então não tem did.","As pessoas é que fizeram a ação, então não tem did.","A ação estava em andamento. Com I, use was + -ing.","Seats está no plural, então use there weren't."])}};
  LESSON_GAME[id]=["penalty","duel"];
 })();

@@ -51,14 +51,14 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["me","That's so kind! I can't wait to meet them.","Que gentileza! Mal posso esperar para conhecer a família."],
   ["them","There's just one thing. They have a family band. From seven to nine every evening, they**'ll be practising** in the living room.","Só tem um detalhe. Eles têm uma banda de família. Das sete às nove, toda noite, vão estar ensaiando na sala."],
   ["me","Oh, I love a bit of music! What do they play?","Ah, eu adoro um pouco de música! O que eles tocam?"],
-  ["them","The drums. All five of them.","Bateria. Os cinco."],
+  ["them","Two guitars, a violin and the drums. Very loudly!","Duas guitarras, violino e bateria. Bem alto!"],
   ["me","I see. Then from seven to nine every evening, I**'ll be studying** in the library!","Entendi. Então, das sete às nove, toda noite, eu vou estar estudando na biblioteca!"]];
  I.brk=[0,4,8];I.ans=[-1,3,7,10];
  I.convQs=[
   ["What is the purpose of this meeting?",["To get ready for a term in another country.","To choose between two families in Dublin.","To find a part-time job for the next semester."],"gist","You and Dr Kelly talk about your studies, your money and your host family in Dublin."],
   ["Why is September a good time for you to go?",["One stage of your degree will be over.","Your courses in Dublin will be easier then.","You'll have saved enough money by then."],"paraphrase","By September, you'll have finished your second year."],
   ["On weekdays, you'll be working in the evenings.",["False","True","The text doesn't say"],"tfng","You'll be working only at weekends, because you need your evenings to study."],
-  ["What changes your mind about evenings at the Nolans'?",["The instrument that they play.","The time when they have dinner.","The size of their living room."],"inference","You love the idea of music until you hear about five people playing the drums."]];
+  ["What changes your mind about evenings at the Nolans'?",["The noise that they make.","The time when they have dinner.","The size of their living room."],"inference","You love the idea of music until you hear that they play very loudly."]];
  I.text={genre:"Email",title:"✉️ Welcome to our noisy home!",
   body:"Hi! We're so happy that you**'ll be staying** with us! Here are a few useful things.\n\nOn Saturday, the whole family **will be waiting** for you at Arrivals. You can't miss my husband Declan, because he**'ll be wearing** his lucky orange hat. After that, we**'ll be taking** you straight home for a big bowl of soup.\n\nYour room is at the back of the house. It's the quietest one, although “quiet” means something different here. You **won't be sharing** a bathroom with the children, who can spend hours in there.\n\nOn Monday, I**'ll be driving** to work past the university, so you can come with me. From Tuesday, the bus is easy.\n\nOne last question: **will** you **be bringing** warm clothes? Nobody ever believes us about the rain!\n\nSee you on Saturday,\nAoife Nolan",
   pt:"Oi! Estamos muito felizes porque você vai ficar com a gente! Aqui vão algumas informações úteis.\n\nNo sábado, a família inteira vai estar esperando você no desembarque. Não tem como não ver o meu marido, Declan, porque ele vai estar com o chapéu laranja da sorte. Depois, vamos levar você direto para casa, para uma tigela grande de sopa.\n\nO seu quarto fica nos fundos da casa. É o mais silencioso, embora “silencioso” tenha outro significado aqui. Você não vai dividir o banheiro com as crianças, que conseguem passar horas lá dentro.\n\nNa segunda, vou passar de carro pela universidade a caminho do trabalho, então você pode ir comigo. A partir de terça, é fácil ir de ônibus.\n\nUma última pergunta: você vai trazer roupas quentes? Ninguém nunca acredita na gente sobre a chuva!\n\nAté sábado,\nAoife Nolan"};
@@ -69,7 +69,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["Aoife works at the university.",["The text doesn't say","True","False"],"tfng","She drives past the university on her way to work, but she doesn't say where she works."],
   ["Why does she ask about warm clothes?",["Other people have arrived unprepared.","The house has no heating at the moment.","The weather report for Saturday is bad."],"inference","Nobody ever believes the family about the rain."]];
  I.l2=Object.assign({},XB.nl,{who:"Host mum",name:"Aoife",
-  sit:{t:"Two months in Dublin",en:"You've been in Dublin for two months. At dinner, your host mum Aoife asks how things are going, and you look back on your first weeks.",pt:"Você está em Dublin há dois meses. No jantar, a sua mãe anfitriã, Aoife, pergunta como estão as coisas, e você relembra as primeiras semanas.",pic:"🚌☔🥁"},
+  sit:{t:"Two months in Dublin",en:"You've been in Dublin for two months. At dinner, your host mum Aoife asks how things are going, and you look back on your first weeks.",pt:"Você está em Dublin há dois meses. No jantar, a sua mãe anfitriã, Aoife, pergunta como estão as coisas, e você relembra as primeiras semanas.",pic:"🚌☔🎸"},
   warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
   warm:[
    ["This time next month, we ___ in our new flat.",["'ll be sleeping","'ll sleeping","'ll be sleep"],"recall","For an action in progress at a future moment, use will be and -ing."],
@@ -88,7 +88,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
    ["them","It isn't too late. Doesn't the university have a hiking club?","Ainda dá tempo. A universidade não tem um clube de trilhas?"],
    ["me","Yes, I signed up this morning! We'll be climbing our first mountain on Sunday.","Tem, eu me inscrevi hoje de manhã! No domingo, vamos subir a nossa primeira montanha."],
    ["them","On Sunday? But that's our big concert! We **should have told** you sooner.","No domingo? Mas é o nosso grande show! A gente devia ter avisado você antes."],
-   ["me","The one with all five drum kits? Oh dear, I **should have checked** the date first!","Aquele com as cinco baterias? Puxa, eu devia ter conferido a data antes!"],
+   ["me","The one you've been practising for? Oh dear, I **should have checked** the date first!","Aquele para o qual vocês estão ensaiando? Puxa, eu devia ter conferido a data antes!"],
    ["them","Don't be sad. On Monday, we'll play the whole thing again, just for you!","Não fique triste. Na segunda, a gente toca tudo de novo, só para você!"]],
   brk:[0,4,8],ans:[-1,3,7,11],
   convQs:[
@@ -122,7 +122,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  I.l2.nuEx[B]=["I should have bought a travel card on day one.","I shouldn't have left my umbrella at home.","You could have asked me."];
  GSL[id]={};
  GSL[id][A]={
-  story:'Dr Kelly '+r("asks")+' you to close your eyes. This time next year, you'+y("'ll be living")+' with a host family and '+y("speaking")+' English all day. You '+r("love")+' the plan. But every evening, the Nolans '+y("will be practising")+' the drums!',
+  story:'Dr Kelly '+r("asks")+' you to close your eyes. This time next year, you'+y("'ll be living")+' with a host family and '+y("speaking")+' English all day. You '+r("love")+' the plan. But every evening, the Nolans '+y("will be practising")+' very loudly in the living room!',
   leg:leg("Pink = the other verbs in the story","Yellow = will be + -ing"),
   vis:XB.rows("Now: you live in Brazil. This time next year: you will be living in Dublin.",[["📍 now","You "+r("live")+" in Brazil."],["📅 next year","You"+y("'ll be living")+" in Dublin."]]),
   rule:"Use will be + -ing to picture your life at a future moment.",
@@ -206,24 +206,24 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   ["them","Oh dear! **Could you hold on** a second while I look up your order?","Puxa! Você pode aguardar um segundo enquanto eu procuro o seu pedido?"],
   ["me","Of course. It's number 4471.","Claro. É o número 4471."],
   ["them","**Thanks for holding.** Your boxes left the UK last Monday, but they're stuck at customs in São Paulo.","Obrigado por aguardar. As suas caixas saíram do Reino Unido na segunda passada, mas estão paradas na alfândega em São Paulo."],
-  ["me","Is there any way to have them delivered by Thursday? We've invited two hundred dogs, and those are their party hats!","Tem algum jeito de recebermos até quinta? Convidamos duzentos cachorros, e aqueles são os chapéus de festa deles!"],
-  ["them","Two hundred dogs? Then we can't let them down. First of all, I'll…","Duzentos cachorros? Então não podemos decepcioná-los. Antes de mais nada, eu vou…"],
+  ["me","Is there any way to have them delivered by Thursday? We've invited two hundred people, and those are their welcome bags!","Tem algum jeito de recebermos até quinta? Convidamos duzentas pessoas, e aquelas são as sacolas de boas-vindas delas!"],
+  ["them","Two hundred people? Then we can't let them down. First of all, I'll…","Duzentas pessoas? Então não podemos decepcioná-las. Antes de mais nada, eu vou…"],
   ["me","Oliver? You've gone quiet. I think **you're on mute**.","Oliver? Você ficou sem som. Acho que você está no mudo."],
   ["them","Sorry! I've just given the best answer of my career, and nobody heard it!","Desculpe! Acabei de dar a melhor resposta da minha carreira, e ninguém ouviu!"],
   ["me","What a shame! Could you say it again?","Que pena! Você pode repetir?"],
-  ["them","If they're still at customs tomorrow, I'll send new hats by air, for free. **I'll call you back** before five!","Se elas ainda estiverem na alfândega amanhã, mando chapéus novos por avião, de graça. Ligo de volta antes das cinco!"]];
+  ["them","If they're still at customs tomorrow, I'll send new bags by air, for free. **I'll call you back** before five!","Se elas ainda estiverem na alfândega amanhã, mando sacolas novas por avião, de graça. Ligo de volta antes das cinco!"]];
  I.brk=[0,4,8];I.ans=[-1,3,7,11];
  I.convQs=[
   ["Why are you talking to Oliver?",["You need something that is late.","You want to change your order.","You've paid too much for a delivery."],"gist","Your boxes haven't arrived, and you need them for an event on Friday."],
   ["Why do you ask Oliver to turn his camera off?",["To make his voice clearer.","To hide your own screen.","To save his phone battery."],"inference","He's breaking up, and a call without video needs less internet."],
-  ["What do we learn about the guests at your event?",["They have four legs.","They're coming from the UK.","They've bought their own hats."],"paraphrase","You've invited two hundred dogs, and the boxes have their party hats."],
-  ["What will Oliver do if the problem continues?",["Replace the goods at no cost.","Return the money for the hats.","Collect the boxes himself."],"paraphrase","He'll send new hats by air, for free."]];
- I.text={genre:"Follow-up email",title:"✉️ Re: Order 4471, party hats",
-  body:"Hello again,\n\nThank you for your call this morning, and I'm sorry about **the bad line**. At least you didn't hear me singing while you were **on hold**.\n\nAs promised, I've **been on the phone** to customs. Your boxes left the airport an hour ago, and they should reach your office on Wednesday afternoon. That's two days before your event.\n\nIf there are any more delays, I'll **give you a call** straight away, and we'll send new hats by air at no extra cost.\n\nCould you let me know who will sign for the boxes? I tried to **get through to** your reception twice, but the line was busy.\n\nPlease don't hesitate to call me. My direct number is below, so nobody needs to **put you through**.\n\nBest regards,\nOliver Grant\nCustomer Service",
-  pt:"Olá de novo,\n\nObrigado pela sua ligação hoje de manhã, e desculpe pela ligação ruim. Pelo menos você não me ouviu cantando enquanto aguardava na linha.\n\nComo prometido, falei por telefone com a alfândega. As suas caixas saíram do aeroporto há uma hora e devem chegar ao seu escritório na quarta à tarde. São dois dias antes do seu evento.\n\nSe houver mais algum atraso, ligo para você na mesma hora, e mandamos chapéus novos por avião, sem custo extra.\n\nVocê poderia me avisar quem vai assinar o recebimento das caixas? Tentei falar com a sua recepção duas vezes, mas a linha estava ocupada.\n\nNão hesite em me ligar. O meu número direto está abaixo, então ninguém precisa transferir a sua ligação.\n\nAtenciosamente,\nOliver Grant\nAtendimento ao Cliente"};
+  ["What do we learn about the guests at your event?",["There will be a lot of them.","They're coming from the UK.","They've paid for their own bags."],"paraphrase","You've invited two hundred people, and the boxes have their welcome bags."],
+  ["What will Oliver do if the problem continues?",["Replace the goods at no cost.","Return the money for the bags.","Collect the boxes himself."],"paraphrase","He'll send new bags by air, for free."]];
+ I.text={genre:"Follow-up email",title:"✉️ Re: Order 4471, welcome bags",
+  body:"Hello again,\n\nThank you for your call this morning, and I'm sorry about **the bad line**. At least you didn't hear me singing while you were **on hold**.\n\nAs promised, I've **been on the phone** to customs. Your boxes left the airport an hour ago, and they should reach your office on Wednesday afternoon. That's two days before your event.\n\nIf there are any more delays, I'll **give you a call** straight away, and we'll send new bags by air at no extra cost.\n\nCould you let me know who will sign for the boxes? I tried to **get through to** your reception twice, but the line was busy.\n\nPlease don't hesitate to call me. My direct number is below, so nobody needs to **put you through**.\n\nBest regards,\nOliver Grant\nCustomer Service",
+  pt:"Olá de novo,\n\nObrigado pela sua ligação hoje de manhã, e desculpe pela ligação ruim. Pelo menos você não me ouviu cantando enquanto aguardava na linha.\n\nComo prometido, falei por telefone com a alfândega. As suas caixas saíram do aeroporto há uma hora e devem chegar ao seu escritório na quarta à tarde. São dois dias antes do seu evento.\n\nSe houver mais algum atraso, ligo para você na mesma hora, e mandamos sacolas novas por avião, sem custo extra.\n\nVocê poderia me avisar quem vai assinar o recebimento das caixas? Tentei falar com a sua recepção duas vezes, mas a linha estava ocupada.\n\nNão hesite em me ligar. O meu número direto está abaixo, então ninguém precisa transferir a sua ligação.\n\nAtenciosamente,\nOliver Grant\nAtendimento ao Cliente"};
  I.textQs=[
   ["Why does Oliver write this email?",["To report what he did after the call.","To apologise for losing the boxes.","To ask for a different delivery date."],"gist","He called customs, and now he gives you the news."],
-  ["Oliver's company will charge you for new hats if there's another delay.",["False","True","The text doesn't say"],"tfng","They'll send new hats at no extra cost."],
+  ["Oliver's company will charge you for new bags if there's another delay.",["False","True","The text doesn't say"],"tfng","They'll send new bags at no extra cost."],
   ["When should the boxes arrive?",["In time for the event.","On the morning of the event.","Too late for the event."],"inference","They should arrive on Wednesday, two days before the event."],
   ["What does Oliver still need from you?",["A person's name.","Your direct number.","A signed contract."],"paraphrase","He asks who will sign for the boxes."],
   ["“Please don't hesitate to call me.” What does Oliver mean?",["You can call whenever you like.","You should call only in an emergency.","You must call before you decide."],"paraphrase","Don't hesitate means that you don't need to feel shy about calling."]];
@@ -284,7 +284,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
  I.l2.nuEx[B]=["Could you tell me when our coffee report will be ready?","Do you happen to know whether prices are going up?","I was wondering if you could explain the report."];
  GSL[id]={};
  GSL[id][A]={
-  story:'You '+r("need")+' two hundred hats for dogs. “'+y("I'm calling about")+' our boxes,” you '+r("say")+'. Oliver '+r("looks up")+' the order: “'+y("Could you hold on")+' a second?” Then his voice '+r("disappears")+'. “Oliver? I think '+y("you're on mute")+'!”',
+  story:'You '+r("need")+' two hundred welcome bags for an event. “'+y("I'm calling about")+' our boxes,” you '+r("say")+'. Oliver '+r("looks up")+' the order: “'+y("Could you hold on")+' a second?” Then his voice '+r("disappears")+'. “Oliver? I think '+y("you're on mute")+'!”',
   leg:leg("Pink = the verbs in the story","Yellow = fixed phrases for calls"),
   rule:"Calls have fixed phrases. Learn each one as a whole piece.",
   uses:[{n:"Say why you’re calling",v:{s:[["calling about","k"],["+ noun","n"],["calling to","k"],["+ verb","n"]]},u:"Use about and a noun, or to and a verb.",e:"I’m calling [about] our boxes."},
@@ -293,7 +293,7 @@ var XB={y:function(s){return '<b class="gsy">'+s+'</b>'},r:function(s){return '<
   pt:"Estou ligando por causa do pedido = I’m calling about the order · A sua voz está cortando = You’re breaking up",
   bad:["I'm calling for talk about the order.","I"+y("'m calling about")+" the order."],
   tip:'“Estou ligando para falar do pedido” never takes for in English. Say '+y("I'm calling about")+' the order, or '+y("I'm calling to")+' ask about the order.',
-  qs:[["Hi, I'm calling ___ the invoice you sent.",["about","of","at"]],["Thanks for ___. I've found your booking.",["holding","hold","to hold"]],["In the story, why does Oliver's voice disappear?",["His microphone is off.","He has ended the call.","He's looking for the hats."]]],
+  qs:[["Hi, I'm calling ___ the invoice you sent.",["about","of","at"]],["Thanks for ___. I've found your booking.",["holding","hold","to hold"]],["In the story, why does Oliver's voice disappear?",["His microphone is off.","He has ended the call.","He's looking for the boxes."]]],
   ptx:{rule:"As ligações têm frases prontas. Aprenda cada uma como um bloco.",n:["Diga o motivo da ligação","Resolva um problema","Aguarde e volte"],u:["Use about e um substantivo, ou to e um verbo.","Comece com Sorry. Soa mais educado.","Peça para a pessoa aguardar e depois agradeça."],note:[null,null,null],
    leg:leg("Rosa = os verbos da história","Amarelo = frases prontas para ligações"),
    tip:'“Estou ligando para falar do pedido” nunca leva for em inglês. Diga '+y("I'm calling about")+' the order ou '+y("I'm calling to")+' ask about the order.'}};

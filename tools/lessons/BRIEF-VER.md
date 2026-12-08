@@ -1,4 +1,6 @@
 # Brief: the same lesson in the student's interest (travel or work)
+
+**PLAUSIBLE, ALWAYS (owner, 08/12).** Every situation is something that really happens to ordinary people, with sentences the student will really need. Humour is welcome when it is real life: the wrong order and a polite complaint, missing a tour, the wrong train, a misspelt name, an email to the wrong person. Never absurd plots, odd coincidences, funny animals, eccentric characters or surprise endings. What holds the student is a real problem and the feeling "this will happen to me, and I will know what to say".
 The site teaches the same grammar, in the same order, to everybody. What changes is the CONTEXT: a traveller learns the past simple telling a trip, a professional telling a week at work. You write the version of existing lessons for one goal. Rules, games and warm-up are shared: do not touch them. Finished work: the owner is an experienced teacher.
 
 **Be economical.** Read only this file and `.nw/src/<module>.md` (general lessons: point, conversation, slides, tasks). Do not read other briefs, the site, or screenshots folders. Write the file in one or two goes, run the checker, fix, finish. No sub-agents, no git. One scratch folder: `.nw/<unit>`.
@@ -27,7 +29,7 @@ B1 and above: no `pt`. The strings are normal JS; escape quotes.
 Also check and override when they still tell the general story: `gs.tip`, `gs.leg`, `gs.vnow`, `nuX` ("Useful expressions" card) and the examples inside `need` hints. A `rep` pair must not contain emojis: give the full `vis` instead. Models: `units/zv-travel-a2b/late.js`, `units/zv-travel-b1/late.js` (read one lesson, not the file).
 
 ## Quality
-- A real situation of that goal, with a reason to talk and a small twist. People talking, not a drill. The point ≥ 5 times in **bold**, and only the point in bold. Short lines: A1 ≤ 12 words, A2 ≤ 14, B1 ≤ 18, B2 ≤ 22. British English. "me" = the student: no name, no gender ("Obrigado(a)"), except A1/a2-1 work: Ana is fine only if the general lesson uses her.
+- A real situation of that goal, with a reason to talk. People talking, not a drill. The point ≥ 5 times in **bold**, and only the point in bold. Short lines: A1 ≤ 12 words, A2 ≤ 14, B1 ≤ 18, B2 ≤ 22. British English. "me" = the student: no name, no gender ("Obrigado(a)"), except A1/a2-1 work: Ana is fine only if the general lesson uses her.
 - ONE right answer, first in the array. Put every wrong option in the gap: if it is possible English (US too), change it. Same size and form; the right one is not usually the longest. Questions: inference, paraphrase, true/false/not given ("True","False","The text doesn't say"), at most one detail; never word matching.
 - `brk`: pieces of 2–5 lines; never between a question and its answer. `ans` = line where each question can be answered (-1 gist); one question per piece; not the very last line.
 - Grammar and words only up to that lesson (order A1→B2 in `.nw/src`); explanations say why. Portuguese natural. One idea per sentence, no "·" or "—" chains.

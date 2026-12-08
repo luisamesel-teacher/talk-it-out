@@ -19,17 +19,17 @@
    leg:leg("Rosa = os fatos","Amarelo = aqui começa o seu comentário"),
    tip:'Em português, o comentário começa com “o que”. Em inglês, começa com '+y("which")+', nunca com what. Diga which made everybody laugh, e não which it made.'}};
  G[P]={
-  story:'“'+y("Built")+' in 1890, the theatre '+r("was paid")+' for by a farmer. '+y("Having heard")+' his wife, people '+r("wanted")+' a cinema!” Then Astrid '+r("sees")+' the mayor’s statue. “'+y("Turned")+' round by a storm, he now '+r("points")+' at the bakery.”',
+  story:'“'+y("Built")+' in 1890, the theatre '+r("is")+' the oldest in the region. '+y("Damaged")+' by a storm, it '+r("was closed")+' for ten years. '+y("Having collected")+' enough money, people '+r("repaired")+' it.” Astrid '+r("loves")+' your walking tour!',
   leg:leg("Pink = the main verbs","Yellow = the fact that comes first"),
   vis:'<div class="gsvis gsstrip" role="img" aria-label="The theatre was built in 1890. Drop the theatre was. Built in 1890, the theatre is still open."><span><s>The theatre was</s> built in 1890.</span><span aria-hidden="true">→</span><span class="gsxtra">'+y("Built")+' in 1890, the theatre…</span></div>',
   rule:"Start with a participle and a fact. Right after the comma, name the place or the person.",
-  uses:[{n:"What was done to it",v:{s:[["Built in 1890,","k"],["the theatre","n"],["is open","v"]],note:"✗ Was built, ✗ Building"},u:"The place or the person received the action.",e:"[Known] for his love of sleep, he worked after lunch."},
-   {n:"What came first",v:{s:[["1 Having heard her,","k"],["2 people decided","n"]],ar:1},u:"Use having + participle when the subject did it.",e:"[Having heard] her, people wanted a cinema."},
-   {n:"Why not",v:{two:[["long","**Because I don’t have** a guidebook, …",0],["short","**Not having** a guidebook, …",1]]},u:"Use not + -ing for a negative reason.",e:"[Not having] a guidebook, I ask my grandmother."}],
+  uses:[{n:"What was done to it",v:{s:[["Built in 1890,","k"],["the theatre","n"],["is open","v"]],note:"✗ Was built, ✗ Building"},u:"The place or the person received the action.",e:"[Known] for his kindness, he was loved by everyone."},
+   {n:"What came first",v:{s:[["1 Having paid,","k"],["2 we left","n"]],ar:1},u:"Use having + participle when the subject did it.",e:"[Having collected] enough money, they repaired it."},
+   {n:"Why not",v:{two:[["long","**Because it doesn’t have** a view, …",0],["short","**Not having** a view, …",1]]},u:"Use not + -ing for a negative reason.",e:"[Not having] a view, the café is cheap."}],
   pt:"Construído em 1890, o teatro… = Built in 1890, the theatre… · Conhecida por… = Known for…",
   bad:["Was built in 1890, the theatre is still open.",y("Built")+" in 1890, the theatre is still open."],
   tip:'Portuguese does this too: Construído em 1890, o teatro… Check the subject. '+y("Built")+' in 1890, you can see the theatre means that you were built in 1890!',
-  qs:[["___ by a famous architect, the library looks like a shell.",["Designed","Designing","Was designed"]],["Made of ice, ___.",["the hotel melts every spring","you can only visit the hotel in winter","guests love the hotel"]],["In the story, why does the statue point at the bakery?",["The weather moved it.","The mayor loved bread.","The baker paid for it."]]],
+  qs:[["___ by a famous architect, the library looks like a shell.",["Designed","Designing","Was designed"]],["Made of ice, ___.",["the hotel melts every spring","you can only visit the hotel in winter","guests love the hotel"]],["In the story, why was the theatre closed?",["The weather damaged it.","Nobody went there.","It was too expensive."]]],
   ptx:{rule:"Comece com um particípio e um fato. Logo depois da vírgula, diga o lugar ou a pessoa.",n:["O que fizeram com ele","O que veio primeiro","Por que não"],u:["O lugar ou a pessoa recebeu a ação.","Use having + particípio quando o próprio sujeito fez a ação.","Use not + -ing para um motivo negativo."],note:[null,null,null],
    leg:leg("Rosa = os verbos principais","Amarelo = o fato que vem primeiro"),
    tip:'O português faz igual: Construído em 1890, o teatro… Confira o sujeito. '+y("Built")+' in 1890, you can see the theatre quer dizer que você foi construído em 1890!'}};

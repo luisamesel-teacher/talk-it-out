@@ -26,8 +26,8 @@
    "Formal: WITH WHOM, IN WHICH. With friends: the preposition goes to the END.","with whom,to whom,in which,on which,of whom,of which",["com quem|with whom","em que|in which","duas das quais|two of whom"],null]);
  GRADD(id,2,{t:P,
   use:"Use a participle clause to join two ideas in few words, mostly in writing. Having + past participle means that this happened first. The -ing form gives a reason or says what was happening at the same time. The two parts must have the same subject.",
-  pt:"A oração com particípio junta duas ideias em poucas palavras, sobretudo na escrita. Having + particípio (tendo feito) mostra o que aconteceu primeiro. A forma com -ing dá o motivo (não tendo garagem, como não tinha garagem) ou diz o que acontecia ao mesmo tempo. O sujeito das duas partes tem que ser o mesmo.",
-  form:[["first this, then that","Having finished the boat, he noticed the problem."],["reason","Feeling tired, I went to bed. Not knowing the way, we asked a policeman."],["at the same time","Walking home, I saw a fox."],["negative","Not having a garage, he worked in the kitchen."],["same subject","Having finished dinner, we washed up. (We finished, and we washed up.)"]],
+  pt:"A oração com particípio junta duas ideias em poucas palavras, sobretudo na escrita. Having + particípio (tendo feito) mostra o que aconteceu primeiro. A forma com -ing dá o motivo (não tendo carro, como não tinha carro) ou diz o que acontecia ao mesmo tempo. O sujeito das duas partes tem que ser o mesmo.",
+  form:[["first this, then that","Having finished the course, they opened a café."],["reason","Feeling tired, I went to bed. Not knowing the way, we asked a policeman."],["at the same time","Walking home, I saw a fox."],["negative","Not having a classroom, he taught them in his kitchen."],["same subject","Having finished dinner, we washed up. (We finished, and we washed up.)"]],
   ex:["Having lost my keys, I called a neighbour.","Not speaking Greek, she pointed at the menu.","Waiting for the train, I read the whole paper."],
   bad:["Having finish the course, she found a job.","Having finished the course, she found a job."]},
   [[["**Having + past participle**: this happened **first**.",["**Having finished** dinner, we went out.","**Having lost** my keys, I called a neighbour."]],["**-ing**: a **reason**, or two things at the **same time**.",["**Feeling** tired, I went to bed.","**Walking** home, I saw a fox."]],["The negative is **not + -ing**.",["**Not knowing** the way, we asked for help."]]],
@@ -118,19 +118,19 @@
 
  /* ---------- Lesson 3 · forty words, no more: participle clauses ---------- */
  G[P]={
-  story:y("Having retired")+' from his bakery, Walter '+r("decided")+' to build a boat. '+y("Not having")+' a garage, he '+r("worked")+' in the kitchen. '+y("Having finished")+' the boat, he '+r("noticed")+' that it '+r("was")+' wider than the door!',
+  story:y("Having retired")+' from his bakery, Walter '+r("started")+' free classes for teenagers. '+y("Not having")+' a classroom, he '+r("taught")+' them in his kitchen. '+y("Having finished")+' the course, two of them '+r("opened")+' a café.',
   leg:leg("Pink = the main verbs","Yellow = the participle clauses"),
-  vis:vis("Having finished means after he finished. Not having means because he didn't have.",[["after","Having finished","the boat, he noticed…"],["because","Not having","a garage, he worked…"]]),
+  vis:vis("Having finished means after they finished. Not having means because he didn't have.",[["after","Having finished","the course, they opened…"],["because","Not having","a classroom, he taught…"]]),
   rule:"Having + past participle = this happened first. The -ing form = a reason or the same time.",
-  uses:[{n:"First this, then that",v:{s:[["1 Having finished the boat,","k"],["2 he saw the door","n"]],ar:1},u:"Use having + past participle for the first action.",e:"**Having lost** my keys, I [called] a neighbour."},
-   {n:"The reason",v:{two:[["long","**Because I didn’t know** it, …",0],["short","**Not knowing** it, …",1]]},u:"Use -ing. For the negative, put not before it.",e:"**Not having** a garage, he [worked] in the kitchen."},
-   {n:"The same person",v:{s:[["Having retired,","k"],["Walter","n"],["built a boat","v"]],note:"Who retired? Walter. Who built it? Walter."},u:"Both parts need the same subject.",e:"**Walking** home, I [saw] a fox."}],
+  uses:[{n:"First this, then that",v:{s:[["1 Having finished the course,","k"],["2 they opened a café","n"]],ar:1},u:"Use having + past participle for the first action.",e:"**Having lost** my keys, I [called] a neighbour."},
+   {n:"The reason",v:{two:[["long","**Because I didn’t know** it, …",0],["short","**Not knowing** it, …",1]]},u:"Use -ing. For the negative, put not before it.",e:"**Not having** a classroom, he [taught] in his kitchen."},
+   {n:"The same person",v:{s:[["Having retired,","k"],["Walter","n"],["taught them","v"]],note:"Who retired? Walter. Who taught them? Walter."},u:"Both parts need the same subject.",e:"**Walking** home, I [saw] a fox."}],
   form:[y("Having finished")+" dinner, we went out.","having + past participle",y("Not knowing")+" the way, we asked for help.","(not) + verb-ing"],
   ex:[y("Having read")+" the reviews, we chose another hotel.",y("Feeling")+" tired, I went to bed."],
   pt:"Tendo terminado, depois de terminar = Having finished · Por não ter, como não tinha = Not having",
   bad:["Having finish the course, she found a job.",y("Having finished")+" the course, she found a job."],
   tip:'Portuguese often uses an infinitive: “depois de terminar”, “por não ter”. English uses '+y("having finished")+' and '+y("not having")+'. These forms are common in texts, not in a chat.',
-  qs:[["Having ___ the film twice, I know every line.",["seen","saw","see"]],["Not ___ to be late, she took a taxi.",["wanting","want","wanted"]],["Why did Walter work in the kitchen in the story?",["He had no other place for it.","He still made bread every day.","He wanted to be near the door."]]]};
+  qs:[["Having ___ the film twice, I know every line.",["seen","saw","see"]],["Not ___ to be late, she took a taxi.",["wanting","want","wanted"]],["In the story, why did Walter teach in his kitchen?",["He had no other place for it.","He wanted to save on electricity.","He was making lunch for his family."]]]};
 
  /* ---------- Lesson 4 · a profile for the newsletter: verb, noun and preposition, and the mini-test of the module ---------- */
  Object.assign(I.l4,{

@@ -1,4 +1,6 @@
 # Independent review of the new A1 lessons
+
+**PLAUSIBLE, ALWAYS (owner, 08/12).** Every situation is something that really happens to ordinary people, with sentences the student will really need. Humour is welcome when it is real life: the wrong order and a polite complaint, missing a tour, the wrong train, a misspelt name, an email to the wrong person. Never absurd plots, odd coincidences, funny animals, eccentric characters or surprise endings. What holds the student is a real problem and the feeling "this will happen to me, and I will know what to say".
 You did not write them. Read BRIEF.md (same folder) and, with the Projects tool, claude/manual/pedagogia.md and claude/mapa-espiral.md. Then read the given material completely, line by line, as a demanding Cambridge examiner AND as a Brazilian beginner who knows only the earlier lessons. Look for, in this order:
 1. Wrong or doubtful English; a rule that is false or too simple; a question with two right answers or none (test every wrong option in the gap, also in American English); an answer that does not follow from the conversation; a question that appears before the line that answers it.
 2. Something tested (warm, prac, slide question, game item, options) that is taught only later in the path; more than one new point in a lesson; "Do you remember?" that is not the grammar of the previous lesson.

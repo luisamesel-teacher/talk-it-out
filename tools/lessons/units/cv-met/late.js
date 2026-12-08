@@ -18,14 +18,14 @@
    leg:leg("Rosa = os outros verbos da história","Amarelo = como você descreve uma pessoa"),
    tip:'Em português, uma pergunta serve para tudo: “Como ele é?”. Em inglês são duas. <b class="gsy">What\'s he like?</b> He\'s kind. <b class="gsy">What does he look like?</b> He\'s short.'}};
  GSL[id][Q]={
-  story:'It <b class="gsy">was raining</b>, and you <b class="gsy">were waiting</b> for the bus. A woman <b class="gsy">was holding</b> a yellow umbrella. You <b class="gsr">knew</b> that umbrella! Then a lorry <b class="gsr">went</b> past, and you both <b class="gsr">got</b> wet. That <b class="gsr">was</b> the day you <b class="gsr">met</b> Iris.',
+  story:'It <b class="gsy">was raining</b>, and you <b class="gsy">were waiting</b> for the bus. A woman <b class="gsy">was holding</b> a yellow umbrella. You <b class="gsr">didn\'t have</b> one! Then a lorry <b class="gsr">went</b> past, and you both <b class="gsr">got</b> wet. That <b class="gsr">was</b> the day you <b class="gsr">met</b> Iris.',
   tl:{aria:"Timeline: you were waiting for the bus in the rain when a lorry went past",real:[{x:360,t:"18:10",lab:"went",rest:" past",sub:"it happened"}],spans:[{x1:150,x2:520,y:130,w:9}],ghost:[],boxes:[{x1:8,x2:300,to:200,l:['It <tspan class="gsy">was raining</tspan>.','You <tspan class="gsy">were waiting</tspan>…']},{x1:330,x2:632,to:470,l:['…when a lorry','<tspan class="gsr">went</tspan> past!']}],arrow:null,now:575},
   vrows:[{t:"18:00",k:"real",tx:'It <b class="gsy">was raining</b>. You <b class="gsy">were waiting</b>…'},{t:"18:10",k:"real",tx:'…when a lorry <b class="gsr">went</b> past!'}],
   leg:leg("Pink = what happened: past simple","Yellow = the scene: was / were + -ing"),
   rule:"The scene: was / were + -ing. What happened: past simple.",
   uses:[{n:"The scene",v:{ic:"🌧️🚏",cap:"**was raining**, **was waiting**"},u:"The weather, the place and what people were doing.",e:"It [was raining], and I [was waiting] for the bus."},
    {n:"What happened",v:{t:{d:[[50,"saw","o"],[115,"laughed","o"],[180,"talked","o"]]}},u:"The story moves with the past simple.",e:"We [missed] the bus, and we [had] coffee."},
-   {n:"In the middle",v:{t:{sp:[[50,180,"was looking","y",72]],d:[[130,"went past","o"]]}},u:"Something happened in the middle of the scene: when.",e:"I [was looking] at it **when** a lorry [went] past."}],
+   {n:"In the middle",v:{t:{sp:[[50,180,"was looking","y",72]],d:[[130,"went past","o"]]}},u:"Something happened in the middle of the scene: when.",e:"I [was looking] at my phone **when** a lorry [went] past."}],
   pt:"estava chovendo = it was raining · eu estava esperando = I was waiting · um caminhão passou = a lorry went past",
   bad:["Was raining, and I was wait for the bus.",'It <b class="gsy">was raining</b>, and I <b class="gsy">was waiting</b> for the bus.'],
   tip:'Paint the picture first: <b class="gsy">It was raining</b>. In Portuguese, “Estava chovendo” has no subject. In English, remember <b class="gsy">it</b>.',

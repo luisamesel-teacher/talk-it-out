@@ -31,7 +31,7 @@
   tip:'Portuguese and English prefixes don’t always match: insuportável is '+y("unbearable")+' and inesquecível is '+y("unforgettable")+'. Check each word once, then learn it whole.',
   qs:[["“You can't avoid the queue.” In fewer words: “The queue is ___.”",["unavoidable","inavoidable","unavoiding"]],
    ["The actor was ___ late for everything, and the crew joked about it.",["notoriously","notorious","notoriety"]],
-   ["Why did people sign a petition?",["They wanted the clock to stay wrong.","They wanted the trains to be on time.","They wanted a new clock at the station."]]]};
+   ["Why did people sign a petition?",["They didn't want to lose the clock.","They wanted the trains to be on time.","They wanted a new clock at the station."]]]};
  /* the C1 guide and Write it: plain sentence → C1 sentence */
  if(typeof C1PARA!=="undefined")Object.assign(C1PARA,{
   "I ran the project for two years.":"I was in charge of the project for two years. → I ran…",
