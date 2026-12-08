@@ -7,7 +7,7 @@
  G["Future continuous: will be doing"]={
   story:'Julia '+r("got")+' a scholarship! This time next month, she'+y("'ll be studying")+' in Kyoto. In the afternoons, she'+y("'ll be serving")+' customers in a bakery. You '+r("ask")+' politely, “'+y("Will")+' you '+y("be using")+' your bike?” Julia '+r("laughs")+'. She '+r("knows")+' what you want!',
   leg:leg("Pink = the other verbs in the story","Yellow = will be + -ing"),
-  vis:rows("Now Julia is packing. This time next month, she will be studying in Kyoto. The action is in progress then.",[["📍 now","She "+r("is")+" in Brazil."],["📅 next month","She"+y("'ll be studying")+" in Kyoto."]]),
+  vis:rows("Now Julia is in Brazil. This time next month, she will be studying in Kyoto. The action is in progress then.",[["📍 now","She "+r("is")+" in Brazil."],["📅 next month","She"+y("'ll be studying")+" in Kyoto."]]),
   rule:"Use will be + -ing for an action in progress at a moment in the future.",
   uses:[{n:"In progress then",v:{t:{now:60,sp:[[140,250,"","y"]],d:[[195,"9 p.m.","o",76]]}},u:"The action starts before that moment and continues after it.",e:"At nine, I[’ll be sitting] in class."},
    {n:"Already in the plan",v:{s:[["🌅 classes","n"],["🥐 bakery","n"]],ar:1},u:"It’s part of your routine or timetable in the future.",e:"I[’ll be helping] at the bakery."},
@@ -27,9 +27,9 @@
   pt:"Até sexta, vamos ter pintado = By Friday, we’ll have painted · Vou ficar até sexta = I’ll stay until Friday",
   bad:["Until Friday, we will have finished.",y("By")+" Friday, we"+y("'ll have finished")+"."],
   tip:'Portuguese uses até for two ideas. For a deadline, say '+y("by")+': I'+y("'ll have finished by")+' six. For the whole time, say until: I’ll be here until six.',
-  qs:[["By ten o'clock, the children ___ asleep.",["will have fallen","will be fallen","have fallen"]],["By the time dinner ___, I'll have laid the table.",["is ready","will be ready","was ready"]],["In the story, what won't be ready on Thursday?",["One part of the whale.","The walls and the lights.","Any of the forty pieces."]]]};
+  qs:[["By ten tonight, the children ___ asleep.",["will have fallen","will be fallen","have fallen"]],["By the time dinner ___, I'll have laid the table.",["is ready","will be ready","was ready"]],["In the story, what won't be ready on Thursday?",["One part of the whale.","The walls and the lights.","Any of the forty pieces."]]]};
  G["Be about to, be due to"]={
-  story:'Your train '+y("was due to")+' leave at 8:15, but there '+r("is")+' a problem with the driver. Your sister’s baby '+y("is due")+' tomorrow! Then Grace’s boss '+r("calls")+'. She '+r("takes")+' her coffee and '+r("says")+', “Come on, we'+y("'re about to")+' leave!” Grace '+r("is")+' the driver.',
+  story:'Your train '+y("was due to")+' leave at 8:15, but there '+r("is")+' a problem with the driver. Your sister’s baby '+y("is due")+' tomorrow! Then Hazel’s boss '+r("calls")+'. She '+r("takes")+' her coffee and '+r("says")+', “Come on, we'+y("'re about to")+' leave!” Hazel '+r("is")+' the driver.',
   leg:leg("Pink = the other verbs in the story","Yellow = about to and due"),
   vis:rows("About to means in the next moments. Due to means at a fixed time.",[["⚡ any second","We"+y("'re about to")+" leave."],["🕙 timetable","The train "+y("is due to")+" leave at ten."]]),
   rule:"Use be about to for the next moments. Use be due to for something with a fixed time.",
@@ -58,4 +58,6 @@
   {x:["The train is about leaving","The train is due arrive at ten"],pt:["O trem [já vai sair].","O trem [deve chegar] às dez."],en:["The train [is about to leave].","The train [is due to arrive] at ten."],tip:"About to is for the next moments. Due to is for a fixed time."},
   {x:["I would call you yesterday, but I forgot","I was going call you"],pt:["[Eu ia ligar], mas esqueci."],en:["I [was going to call], but I forgot."],tip:"An old plan is was or were going to + verb."}];
  LESSON_GAME[id]=["tennis","race","zap","penalty"];
+ PTX_CAN[id]="Eu consigo dizer o que vou estar fazendo num momento do futuro e perguntar com educação sobre os planos das pessoas.";
+ if(window.REVX)REVX[id]=[["b2-3","Did you remember ___ the host family a present?|to buy|buying|buy"],["b2-2","I wish I ___ for the scholarship last year.|had applied|applied|would apply"],["b2-1","My train, ___ was two hours late, had no heating.|which|that|who"],["b2-3","We're having the museum walls ___ this week.|painted|paint|painting"]];
 })();

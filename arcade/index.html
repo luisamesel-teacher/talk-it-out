@@ -9916,7 +9916,7 @@ var QWRULES=[
  ["usedwith","g:c1-1",function(G,R){return /\bused (with|for|at) \b/.test(G)&&/\bused to\b/.test(R)}],
  ["nthtime","g:c1-1",function(G,R){var rx=/\b(first|second|third|fourth|last) time (that )?(i|you|he|she|we|they) ('ve|have|has|had)\b/,mr=R.match(rx);if(!mr)return false;var mg=G.match(/\b(first|second|third|fourth|last) time (that )?(i|you|he|she|we|they) ([a-z']+)/);return !mg||mg[4]!==mr[4]}],
  ["ratherpast","g:c1-1",function(G,R){return /\b'?d rather (you|he|she|we|they)\b/.test(R)&&(/\b'?d rather (you|he|she|we|they) (don't|doesn't|won't|will|would|call|come|read|tell|smoke|play|do|go)\b/.test(G)||(/\b'?d rather (you|he|she|we|they) had\b/.test(R)&&!/\b'?d rather (you|he|she|we|they) had\b/.test(G)))}],
- ["wishpast2","g:c1-1",function(G,R){return /\b(wish|if only) (i|you|he|she|we|they) hadn't\b/.test(R)&&/\b(wish|if only) (i|you|he|she|we|they) (didn't|wouldn't|don't)\b/.test(G)}],
+ ["wishpast2","g:b2-2",function(G,R){return /\b(wish|if only) (i|you|he|she|we|they) hadn't\b/.test(R)&&/\b(wish|if only) (i|you|he|she|we|they) (didn't|wouldn't|don't)\b/.test(G)}],
   /* 28/11: QA-05, PROF-09, PROF-10, DRIVE-05 (tested on every wrong option of every module) */
   ["ppdid","g:a2-5",function(G,R,D,RAW){if(/,\s*[a-z']+ [a-z]+\s*\?\s*$/i.test(RAW||""))return false;return /^(did|was|were|do|does)$/.test(D.g.trim())&&/^(have|has|'ve|'s)$/.test(D.r.trim())&&/\b(have|has|'ve|'s) (never |ever |already |just |not |n't )?\w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|eard|ent|et|ad|een|ot|ound|uck)\b/.test(R)}],
  ["anuncount","g:a1-4",function(G,R,D){var U="(information|advice|news|furniture|homework|bread|money|luggage)";return new RegExp("\\ban? "+U+"\\b").test(G)&&!new RegExp("\\ban? "+U+"\\b").test(R)}],
@@ -10001,6 +10001,8 @@ function qwtBase(w){w=String(w||"");if(QWT_IRR[w])return QWT_IRR[w];return w.rep
 function qwtStems(w){w=String(w||"");var o={};o[w]=1;if(QWT_IRR[w])o[QWT_IRR[w]]=1;
   [["ing",""],["ing","e"],["ed",""],["ed","e"],["d",""],["es",""],["s",""],["ies","y"],["ied","y"],["ier","y"],["iest","y"],["er",""],["est",""],["er","e"],["est","e"]].forEach(function(p){if(w.length>p[0].length+1&&w.slice(-p[0].length)===p[0]){var b=w.slice(0,-p[0].length)+p[1];o[b]=1;if(/([^aeiou])\1$/.test(b))o[b.slice(0,-1)]=1}});return o}
 function qwtSame(x,y){if(x===y)return false;var a=qwtStems(x),b=qwtStems(y);for(var k in a)if(b[k])return true;return false}
+/* wish: + past → b1-2 · + past perfect → b2-2 · + would → c1-1 */
+function qwWish(R){var s=String(R).replace(/^.*?\b(wish|wishes|if only)\b/,"").replace(/ '(d|t)\b/g,"'$1");return /\bhadn't\b|(\bhad|'d)( never| not)? (?!children|women|men\b|seven|ten\b)(been|done|gone|had|met|put|cut|read|left|said|\w+(ed|en|wn|ne|ght|ept|ade|ost|aid|old|ard|ent))\b/.test(s)?"b2-2":/\bwould(n't)?\b/.test(s)?"c1-1":"b1-2"}
 function qwTopic(G,R,deep){
   var nz=function(s){return String(s).replace(/ '(s|m|re|ll|ve|d|t)\b/g,"'$1").trim().split(" ").filter(Boolean)};
   var a=nz(G),b=nz(R),i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;var j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
@@ -10012,6 +10014,9 @@ function qwTopic(G,R,deep){
     if(dg.length+dr.length>8)return null}
   if(inR(/\b(can i have|could i have|i'd like|i would like|would you like|can i get|may i have|i'll have|i will have)\b/)&&!/\b(can i have|could i have|i'd like|i would like|would you like|can i get|may i have)\b/.test(GS))return "a1-4";
   if(/\bwith (hunger|thirst|cold|fear|sleep|heat|sono)\b/.test(GS))return "a1-1";
+  /* three-part phrasal verbs and passive reporting → b2-5 */
+  var P3=/\b(put(ting|s)? up with|(run|runs|ran|running) out of|(come|comes|came|coming) up with|keep(s|ing)? up with|kept up with|(get|gets|got|getting) (away with|round to)|(make|makes|made|making) up for|(fall|falls|fell|fallen|falling) out with|look(s|ed|ing)? up to|(cut|cutting) (down|back) on|drop(s|ped|ping)? out of)\b/,PRP=/\b(is|are|was|were|been) (widely )?(said|believed|thought|rumoured|reported|known|expected) (to (be|have)\b|that\b)/;
+  if(inR(P3)&&!P3.test(GS)||inR(PRP)&&!PRP.test(GS))return "b2-5";
   if(dg.some(function(w){return w==="but"||w==="so"})&&!dr.some(function(w){return w==="but"||w==="so"})&&inR(/\b(although|though|because|even though|since|as)\b/))return "b1-5";
   if(dg.indexOf("used")>=0&&dr.indexOf("used")<0&&!inR(/\bused\b/))return "b1-1";
   if(one&&qwtSame(g1,r1)&&/s$/.test(g1)&&/s$/.test(r1)&&!/ss$/.test(r1))return "a1-2";
@@ -10029,14 +10034,14 @@ function qwTopic(G,R,deep){
     if(has(["is","are","was","were","do","does","did","can","will","have","has"]))return "a1-1";
     return "a2-7"}
   if(inR(/\b(what (i|we|you|they|he|she) (need|want|like|love|hate|mean|did|said)|it was \w+ (who|that)|all (i|we) (want|need))\b/)&&has(BE.concat(["was","were","who","that","what","it"])))return "c1-2";
-  if(inR(/\b(i wish|if only|i'd rather|would rather|it's time)\b/))return "c1-1";
+  if(inR(/\b(i wish|(he|she) wishes|if only)\b/))return qwWish(RS);if(inR(/\b(i'd rather|would rather|it's time)\b/))return "c1-1";
   if(inR(/^ ?(never|rarely|seldom|hardly|no sooner|not only|little did|under no circumstances)\b/)||inR(/^ ?had (i|we|you|he|she|they) \w+(ed|en|wn)\b/))return "c1-2";
   if(inR(/\b(should|could|must|might|may|can't|couldn't|would|wouldn't|shouldn't|mustn't|needn't) (not )?have (\w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ilt|old|ard)|been|seen|done|gone|had|made|said|told|left|lost|kept|sent|spent|felt|thought|bought|brought|caught|taught|met|got|put|read|cut)\b/)&&has(["have","'ve","should","could","must","might","may","can't","would","wouldn't","shouldn't","couldn't","mustn't"].concat(Object.keys(QWT_IRR)))&&!/\bif\b/.test(RS))return "b2-2";
   if(inR(/\bif\b.*\bhad\b.*\b(would|could|might)(n't| not)? have\b|\b(would|could|might)(n't| not)? have\b.*\bif\b.*\bhad\b/))return "b2-2";
   if(inR(/\b(said|told|asked|wanted to know|explained|promised|admitted)\b/)&&has(["can","could","couldn't","can't","will","would","won't","wouldn't","is","was","am","are","were","have","had","has","do","did","does","if","whether","i","he","she","they","we"].concat(BE)))return "b1-4";
   if(inR(/\b(if|unless|as soon as|until|in case|provided|as long as)\b/)&&has(["will","'ll","won't","would","'d","wouldn't","were","was","had","could","might","is","are","does","do","doesn't","don't","gets","get","leave","leaves","rains","rain","i'll","he'll","she'll","we'll","they'll","it'll","you'll"])&&!has(["who","which","that"]))return "b1-2";
   if(has(["said","told","say","tell","says","tells","saying","telling"])&&!has(["used"]))return "b1-4";
-  if(inR(/\bwill (not )?be \w+ing\b|\bwill (not )?have \w+(ed|en|wn|ne)\b|\bwon't have \w+(ed|en)\b/))return "b2-1";
+  if(inR(/(\bwill|'ll|\bwon't)( not| i| you| he| she| it| we| they)? (be (?!interesting|boring|exciting|amazing|surprising|relaxing|missing|nothing|something)\w+ing|have (been|done|gone|\w+(ed|en|wn|ne|ght|old|ent|ept)))\b/))return "b2-4";
   if(inR(/\b(have|has|'ve|'s|haven't|hasn't) been \w+ing\b|\bhow long have\b/)&&has(["been","have","has","for","since","'ve","is","are","am","was","living","working","studying","waiting","learning","playing"]))return "b1-1";
   if(inR(/\bhad been \w+ing\b/))return "b2-2";
   if(has(["by"])&&inR(/\b(is|are|was|were|be|been|being|get|got)( not)? \w+(ed|en|wn|ne|ght|ung|ept|ade|ost|aid|ood|ilt|old|ent|un)\b/))return "b1-4";
@@ -10182,7 +10187,7 @@ var QWCHAT={
  "I enjoy to work from home too, but I miss to see my colleagues.":"g:b1-5","I enjoy work from home too, but I miss see my colleagues.":"g:b1-5","Would you mind check the internet contract?":"g:b1-5",
  "Yes, I do. Let's get on, will we?":"g:b1-6",
  "Maybe! It could being scary, but it would be amazing.":"g:b1-3","Maybe! It can to be scary, but it would be amazing.":"g:b1-3",
- "Let's paint them by a painter before Monday.":"g:b2-3","Yes. Is said that she is very demanding.":"g:b2-3","Yes. She is said that she is very demanding.":"g:b2-3",
+ "Let's paint them by a painter before Monday.":"g:b2-3","Yes. Is said that she is very demanding.":"g:b2-5","Yes. She is said that she is very demanding.":"g:b2-5",
  "Sure. I'll ask them if could they come on Friday.":"g:b2-3","Sure. I'll ask whether can they come on Friday.":"g:b2-3",
  "It was at first, but I've used to the weather now.":"g:c1-1",
  "I'm still weighing up the pros and cons. If I would know earlier, I decided by now.":"g:c1-2","I'm still weighing the pros and cons. Had I knew earlier, I'd decided by now.":"g:c1-2","Not really. Never have I regret taking a calculated risk.":"g:c1-2",
@@ -10324,7 +10329,7 @@ QWRULES.unshift(
  ["labwouldbase","g:c1-2",function(G,R,D){return /^ (if|had) /.test(R)&&/\bwould( not|n't)? (been|had (\w+ed|taken|been|got|spoken|met|done|seen|gone))\b/.test(G)&&/\bwould( not|n't)? (be|have)\b/.test(R)}],
  ["labstativewould","g:a1-5",function(G,R,D){var re=/\b(would|will|could|might)( not|n't)? be (knowing|liking|loving|hating|wanting|needing|understanding|believing|preferring)\b/;return re.test(G)&&!re.test(R)}],
  ["labmixtime","g:c1-2",function(G,R,D){var T=/^(now|by now|yesterday|last week|last year)$/;return /^ (if|had) /.test(R)&&/\b(would|could|might)\b/.test(R)&&T.test(D.g.trim())&&T.test(D.r.trim())}],
- ["wishpp","g:c1-1",function(G,R,D){return /\b(wish|if only)\b/.test(R)&&/\bhad\b/.test(D.r)&&!/\bhad\b/.test(D.g)||/\b(should|could|would|must) (told|said|gone|done|been|had|taken|seen|known)\b/.test(G)&&/\b(should|could|would|must)( not|n't)? have\b/.test(R)}],
+ ["wishpp","g:b2-2",function(G,R,D){if(/\b(wish|if only)\b/.test(R)&&/\bhad\b/.test(D.r)&&!/\bhad\b/.test(D.g))return "g:"+qwWish(R);return /\b(should|could|would|must) (told|said|gone|done|been|had|taken|seen|known)\b/.test(G)&&/\b(should|could|would|must)( not|n't)? have\b/.test(R)}],
  ["ratherpast2","g:c1-1",function(G,R,D){return /\b'?d rather (you|we|they|he|she)\b/.test(R)&&D.g!==D.r&&/\b(don't|doesn't|won't|do|go|come|tell|stay|leave)\b/.test(D.g)}],
  ["nolonger","g:c1-1",function(G,R,D){return /\bno longer\b/.test(R)&&!/\bno longer\b/.test(G)}],
  ["agessince","g:c1-1",function(G,R,D){return /\bit's (ages|years|months) since\b/.test(R)&&!/\bsince\b/.test(D.g)&&D.g!==D.r}],
@@ -11571,8 +11576,8 @@ QWRULES.push(
  ["envmodalto","g:a2-3",function(G,R){return /\b(should|must|might) to [a-z]+/.test(G)&&!/\b(should|must|might) to\b/.test(R)&&/\b(should|must|might) [a-z]+/.test(R)}],
  ["envuncount","g:planet",function(G,R){return /\b(a (pollution|rubbish|waste|nature|energy|food)|foods|a nature)\b/.test(G)&&/\b(pollution|rubbish|waste|nature|energy|food)\b/.test(R)&&!/\ba (pollution|rubbish|waste|nature|energy|food)\b/.test(R)}],
  ["abshouldhave","g:b2-2",function(G,R){return /\b(should|could|must)(n't| not)? (of|[a-z]+ed|studied|went|did|took|made|had)\b/.test(G)&&!/\b(should|could|must)(n't| not)? have\b/.test(G)&&/\b(should|could|must)(n't| not)? have [a-z]+/.test(R)}],
- ["abfutperf","g:b2-1",function(G,R){return /\b(will|'ll) have [a-z]+(ed|en|ne|ad|wn|ght|ung)\b/.test(R)&&!/\b(will|'ll) have\b/.test(G)&&/\b(will|'ll) [a-z]+|\b(am|is|are) [a-z]+ing\b/.test(G)}],
- ["abfutcont","g:b2-1",function(G,R){return /\b(will|'ll) be [a-z]+ing\b/.test(R)&&!/\b(will|'ll) be\b/.test(G)}],
+ ["abfutperf","g:b2-4",function(G,R){return /\b(will|'ll) have [a-z]+(ed|en|ne|ad|wn|ght|ung)\b/.test(R)&&!/\b(will|'ll) have\b/.test(G)&&/\b(will|'ll) [a-z]+|\b(am|is|are) [a-z]+ing\b/.test(G)}],
+ ["abfutcont","g:b2-4",function(G,R){return /\b(will|'ll) be [a-z]+ing\b/.test(R)&&!/\b(will|'ll) be\b/.test(G)}],
  ["wkassist","g:work",function(G,R){return /\bassist(ed|s|ing)? (to )?(the|a|an) (meeting|class|lecture|training|conference)\b/.test(G)&&/\battend/.test(R)}],
  ["wkreunion","g:work",function(G,R){return /\breunions?\b/.test(G)&&/\bmeetings?\b/.test(R)}],
  ["wkmind","g:work",function(G,R){return /\b(would|do) you mind (to [a-z]+|[a-z]+)\b/.test(G)&&/\b(would|do) you mind [a-z]+ing\b/.test(R)&&!/\b(would|do) you mind [a-z]+ing\b/.test(G)}],
@@ -19418,8 +19423,8 @@ if(window.SUPPT)Object.assign(SUPPT,{"After a comma, use who or which, never tha
  zap("c1-1",["Until Friday I will have finished it.|By Friday I will have finished it."]);
 
  QWRULES.push(
-  ["futperf","g:b2-1",function(G,R){return /(\bwill|'ll) have \w+(ed|en|wn|ne|t|ght|ung|ound)\b/.test(R)&&!/(\bwill|'ll) have\b/.test(G)}],
-  ["futcont","g:b2-1",function(G,R){return /(\bwill|'ll) be \w+ing\b/.test(R)&&/(\bwill|'ll) have \w+/.test(G)}]
+  ["futperf","g:b2-4",function(G,R){return /(\bwill|'ll) have \w+(ed|en|wn|ne|t|ght|ung|ound)\b/.test(R)&&!/(\bwill|'ll) have\b/.test(G)}],
+  ["futcont","g:b2-4",function(G,R){return /(\bwill|'ll) be \w+ing\b/.test(R)&&/(\bwill|'ll) have \w+/.test(G)}]
  );
 })();
 /* LUISA-23 (28/11, aceita): notas "Don't worry too much" (desvios comuns de nativos, sem estigma) e "You might hear…" (formas regionais ou informais para reconhecer, não para usar em prova). A2+, no máximo 1 por módulo, no guia (no ponto ligado) e no feedback quando o aluno escolhe a forma de nativo. */
@@ -22961,7 +22966,7 @@ function dwLine(hit){var L=DWNL[hit[1].k],mm=mod(hit[0]),lo=mm&&(mm.lv==="A1"||m
 
  /* detector: pronoun after a separable particle, and three-part verbs missing a part */
  QWRULES.push(["pvpron","g:b2-2",function(G,R){var re=/\b(put|turn|call|give|let|pick|bring|take|fill|look|leave|throw|play|rule|pull|lay|hand|sort|break|write|work|figure|cut|try|switch)(s|ed|ting|ing)? (off|on|up|down|back|out|in|away|over|aside) (it|them|him|her|me|us)\b/;return re.test(G)&&!re.test(R)&&/\b(it|them|him|her|me|us) (off|on|up|down|back|out|in|away|over|aside)\b/.test(R)}],
-  ["pv3part","g:b2-2",function(G,R){var P=[["put up","with"],["get away","with"],["make up","for"],["own up","to"],["fall out","with"],["look up","to"],["keep up","with"],["do away","with"],["live up","to"],["back out","of"],["cut back","on"],["brush up","on"],["come up","with"],["run out","of"]];
+  ["pv3part","g:b2-5",function(G,R){var P=[["put up","with"],["get away","with"],["make up","for"],["own up","to"],["fall out","with"],["look up","to"],["keep up","with"],["do away","with"],["live up","to"],["back out","of"],["cut back","on"],["brush up","on"],["come up","with"],["run out","of"]];
    for(var i=0;i<P.length;i++){var a=P[i][0].replace(" ","\\w* "),re=new RegExp("\\b"+a+" "+P[i][1]+"\\b"),miss=new RegExp("\\b"+a+"( (the|it|this|that|a|my|your|his|her)\\b|$|\\s*$)");if(re.test(R)&&!re.test(G)&&miss.test(G))return true}return false}]);
 })();
 

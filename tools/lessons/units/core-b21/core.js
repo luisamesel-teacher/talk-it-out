@@ -32,7 +32,7 @@ LSNEW["b2-1"]={
  ans:[-1,2,6,12],
  nuT:"Preposition + whom / which",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
  nuEx:{"Preposition + whom / which":["The man on the left is Peter Lane, with whom she wrote her first songs.","This is the piano on which she composed “Rain in June”.","She received thousands of letters, most of which she answered by hand."]},
- prodStep:"Your turn: Be the guide",prodTitle:["You are the guide in your own home","Você é o guia da sua própria casa"],prodIntro:["One day, your home is a museum. Write 3 formal sentences for the visitors.","Um dia, a sua casa vira museu. Escreva 3 frases formais para os visitantes."],prodDone:["Real task: guide visitors formally","Tarefa real: guiar visitantes com formalidade"],prodUnit:["sentences","frases"],
+ prodStep:"Your turn: Be the guide",prodTitle:["You are the guide in your own home","Você é guia na sua própria casa"],prodIntro:["One day, your home is a museum. Write 3 formal sentences for the visitors.","Um dia, a sua casa vira museu. Escreva 3 frases formais para os visitantes."],prodDone:["Real task: guide visitors formally","Tarefa real: guiar visitantes com formalidade"],prodUnit:["sentences","frases"],
  prod:[
   ["A person in a photo, with a preposition + whom","Uma pessoa numa foto, com preposição + whom","This is my uncle Paulo, from whom I learned to cook."],
   ["An object or a room, with a preposition + which","Um objeto ou um cômodo, com preposição + which","This is the table at which my family had lunch every Sunday."],
@@ -79,7 +79,7 @@ LSNEW["b2-1"]={
   ["me","“Finally! I've always wanted a bigger kitchen.”","“Até que enfim! Eu sempre quis uma cozinha maior.”"]],
  brk:[0,4,9],
  convQs:[
-  ["What are you and Priya doing?",["Making a text fit a small space.","Choosing objects for an exhibition.","Checking if a strange story is true."],"gist","The caption has ninety words, and you two are cutting it. ⟦A legenda tem noventa palavras, e vocês dois estão cortando.⟧"],
+  ["What are you and Priya doing?",["Making a text fit a small space.","Choosing objects for an exhibition.","Checking if a strange story is true."],"gist","The caption has ninety words, and you two are cutting it. ⟦A legenda tem noventa palavras, e vocês estão cortando.⟧"],
   ["Why don't you agree with the limit?",["You think the story deserves more.","You think visitors like long texts.","You think there's no time to change it."],"inference","A man built a boat in his kitchen. You think forty words aren't enough. ⟦Um homem construiu um barco na cozinha. Para você, quarenta palavras são pouco.⟧"],
   ["Walter's daughters helped him to design the boat.",["The text doesn't say","True","False"],"tfng","We only know that they painted it. ⟦Só sabemos que elas pintaram o barco.⟧"],
   ["What had Walter failed to plan?",["How to get the boat outside.","How to pay for the materials.","How to paint the wood blue."],"inference","The boat was wider than the door, so it couldn't leave the kitchen. ⟦O barco era mais largo que a porta, então não saía da cozinha.⟧"]],

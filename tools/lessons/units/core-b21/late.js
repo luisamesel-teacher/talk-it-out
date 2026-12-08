@@ -72,15 +72,16 @@
   ["The uncle's kitchen has taken longer than a whole city.",["True","False","The text doesn't say"],"tfng","The city took less than four years. His kitchen started six years ago, and it isn't ready. ⟦A cidade levou menos de quatro anos. A cozinha começou há seis e ainda não está pronta.⟧"],
   ["Why wasn't Leo's cousin happy at the museum?",["The outside gave her the wrong idea.","The rooms were too dark and scary.","The exhibition about space was closed."],"inference","It looks like a flying saucer, so she expected aliens. ⟦O museu parece um disco voador, então ela esperava ver ETs.⟧"]];
  I.ans=[-1,3,6,10];
- I.text.body="Marta Vieira da Silva**, who** grew up in a small town in Alagoas**,** is often called the best female footballer of all time. As a girl, she played with boys**, which** wasn't easy in a place where many people thought football was only for men. At fourteen, she travelled to Rio de Janeiro**, where** a coach **whose** team needed new players gave her a chance. She has won FIFA's World Player award six times, and she has scored more World Cup goals than any other player, men included. Today Marta**, whose** story has inspired girls all over the world**,** also speaks out for equal opportunities in sport.";
- I.text.pt="Marta Vieira da Silva, que cresceu numa cidade pequena de Alagoas, é muitas vezes chamada de a melhor jogadora de futebol de todos os tempos. Quando menina, jogava com os meninos, o que não era fácil num lugar onde muita gente achava que futebol era só para homens. Aos catorze anos, foi para o Rio de Janeiro, onde um técnico cujo time precisava de novas jogadoras lhe deu uma chance. Ela ganhou seis vezes o prêmio da FIFA de melhor jogadora do mundo e marcou mais gols em Copas do Mundo do que qualquer outra pessoa, incluindo os homens. Hoje a Marta, cuja história inspira meninas do mundo todo, também defende oportunidades iguais no esporte.";
+ I.text.body="Marta Vieira da Silva**, who** grew up in a small town in Alagoas**,** is often called the best female footballer of all time. As a girl, she played with boys**, which** wasn't easy in a place where many people thought football was only for men. At fourteen, she travelled to Rio de Janeiro**, where** a coach **whose** team needed new players gave her a chance. She has won FIFA's World Player award six times, and by 2023 she had scored more World Cup goals than any other player, men included. Today Marta**, whose** story has inspired girls all over the world**,** also speaks out for equal opportunities in sport.";
+ I.text.pt="Marta Vieira da Silva, que cresceu numa cidade pequena de Alagoas, é muitas vezes chamada de a melhor jogadora de futebol de todos os tempos. Quando menina, jogava com os meninos, o que não era fácil num lugar onde muita gente achava que futebol era só para homens. Aos catorze anos, foi para o Rio de Janeiro, onde um técnico cujo time precisava de novas jogadoras lhe deu uma chance. Ela ganhou seis vezes o prêmio da FIFA de melhor jogadora do mundo e, até 2023, tinha marcado mais gols em Copas do Mundo do que qualquer outra pessoa, incluindo os homens. Hoje a Marta, cuja história inspira meninas do mundo todo, também defende oportunidades iguais no esporte.";
  I.textQs=[
   ["What is the main idea of the profile?",["How a girl from a small town became a legend.","Why people in Alagoas used to dislike football.","How a young player became a coach in Rio."],"gist","It tells Marta's story from her childhood to her records. ⟦O texto conta a história da Marta, da infância aos recordes.⟧"],
   ["“Gave her a chance” is closest to…",["let her show her talent","paid for her trip to Rio","made her the team captain"],"vocab","To give someone a chance is to let them try. ⟦Dar uma chance é deixar a pessoa tentar.⟧"],
   ["Why was it hard for Marta to play with boys?",["People felt the sport wasn't for girls.","The boys were much older and stronger.","Her family wanted her to study more."],"inference","Many people there thought football was only for men. ⟦Muita gente ali achava que futebol era só para homens.⟧"],
-  ["What does “men included” tell us about her record?",["No man has scored more at World Cups.","She has also played in men's teams.","Some men have scored as many as she has."],"inference","The comparison is with every player, men and women. ⟦A comparação é com todos, homens e mulheres.⟧"],
+  ["What does “men included” tell us about her record?",["No man had scored more by then.","She has also played in men's teams.","Some men had scored as many goals."],"inference","The comparison is with every player, men and women. ⟦A comparação é com todos, homens e mulheres.⟧"],
   ["Marta was the first girl in her town to play football.",["The text doesn't say","True","False"],"tfng","She played with boys, but we don't know about other girls. ⟦Ela jogava com meninos, mas não sabemos de outras meninas.⟧"]];
  ["For extra information, use commas and who, never that.","A place needs where, between commas.","The wings are the plane's, so use whose. Who's means who is.","Which comments on the whole idea before the comma."].forEach(function(x,i){m.sit.turns[i][2]=x});
+ m.sit.pic="🏛️🎤🛸";
  m.build=m.build.concat(["Her brother, who is a chef, never eats breakfast.","The hotel, whose garden is famous, is closed today."]);
  BD["Her brother, who is a chef, never eats breakfast."]="sslvoodvo|Say something surprising about a cook.|O irmão dela, que é chef, nunca toma café da manhã.";
  BD["The hotel, whose garden is famous, is closed today."]="sslsvavad|Tell a tourist some bad news.|O hotel, cujo jardim é famoso, está fechado hoje.";
@@ -181,7 +182,7 @@
   pracLabel:"Mini-test",
   prac:[
    ["We spent an hour ___ the colour of the door.",["discussing","discussing about","discussing on"],"grammar","The verb discuss goes straight to the object. ⟦O verbo discuss vai direto ao objeto.⟧"],
-   ["Is there an easy answer ___ this question?",["to","of","for"],"grammar","The verb has no preposition, but the noun does: an answer to. ⟦O verbo answer não tem preposição, mas o substantivo tem: an answer to.⟧"],
+   ["Is there an easy answer ___ this question?",["to","of","at"],"grammar","The verb has no preposition, but the noun does: an answer to. ⟦O verbo answer não tem preposição, mas o substantivo tem: an answer to.⟧"],
    ["My sister has applied ___ a place on a cooking show.",["for","to","at"],"grammar","You apply for the thing you want. ⟦Use apply for com a coisa que você quer conseguir.⟧"],
    ["I need to make a decision ___ my job.",["about","of","at"],"grammar","Say make a decision, and then about. ⟦Diga make a decision (tomar uma decisão), seguido de about.⟧"],
    ["He's doing ___ into the history of football.",["research","a research","researches"],"grammar","You can't count research, so there is no a and no plural. ⟦Research é incontável: não leva a nem plural.⟧"],
@@ -206,6 +207,9 @@
 
  /* ---------- lesson games ---------- */
  LESSON_GAME[id]=["commas","race","hoops","bridgecar"];
+ /* a discussion of the budget is right too */
+ var fxD=function(x){return x==="We had a long discussion ___ the budget.|about|of|with"?"We had a long discussion ___ the budget.|about|to|at":x};
+ [1,2,3,4].forEach(function(n){var S=LSNX[n]&&LSNX[n][id];if(S)S.q=S.q.map(fxD)});Object.keys(BK[id]).forEach(function(k){BK[id][k]=BK[id][k].map(fxD)});
  /* “There's a lack in music schools” is possible English in another context */
  [1,2,3,4].forEach(function(n){var S=LSNX[n]&&LSNX[n][id];if(S)S.z=S.z.filter(function(x){return x.indexOf("There's a lack in music schools")<0})});
  if(ZAPX[id])ZAPX[id]=ZAPX[id].filter(function(x){return x.indexOf("There's a lack in music schools")<0});

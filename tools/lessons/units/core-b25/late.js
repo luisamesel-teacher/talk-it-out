@@ -16,7 +16,7 @@
    {n:"-ing",v:{two:[["only -ing","suggest, deny, admit",0],["preposition + -ing","apologise **for**, insist **on**, accuse him **of**",1]]},u:"Some of these verbs also need a preposition.",e:"You could [apologise] **for shouting**."}],
   pt:"Ela me sugeriu esperar = She suggested waiting · Ela me aconselhou a esperar = She advised me to wait",
   bad:["She suggested me to write to him.","She "+Y("suggested writing")+" to him."],
-  tip:'In Portuguese, a person can come after “sugerir”. After '+Y("suggest")+', go straight to -ing: A friend '+Y("suggested writing")+' a message.',
+  tip:'In Portuguese, “sugerir” can take a person: “me sugeriu”. After '+Y("suggest")+', go straight to -ing: A friend '+Y("suggested writing")+' a message.',
   qs:[["Your sister advised you ___ a few days.",["to wait","waiting","wait"]],["Grace's friend suggested ___ a message.",["writing","to write","her to write"]],["“He denied doing anything wrong.” What did Callum say?",["“I didn't do it.”","“I'm sorry I did it.”","“I won't do it again.”"]]]};
  GSL[ID]["Passive reporting: It is said that… / He is believed to…"]={
   story:'Somebody '+R("has bought")+' the old cinema. The buyer '+Y("is believed to live")+' abroad, and she'+Y("'s said to have paid")+' in cash. '+Y("It's rumoured that")+' she '+R("wants")+' to open a hotel for cats!',
@@ -57,6 +57,11 @@
   bad:["It was quite good play.","It was "+Y("quite a")+" good play."],
   tip:'In Portuguese, we say “uma peça bem longa”. In English, '+Y("quite")+' comes before '+Y("a")+': '+Y("quite a")+' long play.',
   qs:[["The woman next to you had ___ long nap.",["quite a","quite","fairly a"]],["The second half was ___ slower than the first.",["rather","fairly","pretty"]],["“The detective was only fairly convincing.” What does it mean?",["He was acceptable.","He was excellent.","He was terrible."]]]};
+ GXWHY[ID]=[
+  {x:["She suggested me to wait","He apologised by shouting"],pt:["Ela [me sugeriu esperar].","Ele [pediu desculpas por gritar]."],en:["She [suggested waiting].","He [apologised for shouting]."],tip:"Learn each verb with its pattern."},
+  {x:["Is said that she is rich","She is said that is rich"],pt:["[Dizem que] ela é rica."],en:["[It is said that] she is rich.","She [is said to be] rich."],tip:"The sentence needs a subject: It, or the person."},
+  {x:["I can't put up it with","I'm looking forward to see you"],pt:["Eu não [aguento isso].","[Não vejo a hora de te ver]."],en:["I can't [put up with it].","I'm [looking forward to seeing] you."],tip:"The object goes after the third part. A verb there takes -ing."},
+  {x:["It was quite long play","It was fairly a long play"],pt:["Foi [uma peça bem longa]."],en:["It was [quite a long] play.","It was [a fairly long] play."],tip:"Quite goes before a. Fairly and pretty go after it."}];
  LESSON_GAME[ID]=["tennis","race","hoops","darts"];
  if(window.REVX)REVX[ID]=[["b2-4","This time tomorrow, we ___ over the Atlantic.|will be flying|will have fly|are fly"],["b2-3","I must get my glasses ___ before the trip.|repaired|repair|repairing"],["b2-2","If I ___ the truth, I wouldn't have shouted.|had known|would have known|have known"],["b2-1","My cousin, ___ voice is amazing, is in the play too.|whose|who|which"]];
 })();

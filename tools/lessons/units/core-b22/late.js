@@ -51,7 +51,7 @@
   ["me","Ben! **If** you **had set** an alarm, you **would have woken up** in time.","Ben! Se você tivesse colocado o despertador, teria acordado a tempo."],
   ["them","I know, I know. And then I couldn't find my passport. It was in my other bag.","Eu sei, eu sei. E aí não achei o meu passaporte. Estava na outra bolsa."],
   ["me","It always is! Did you get to the airport at all?","Sempre está! Você chegou a ir ao aeroporto?"],
-  ["them","Yes, but the gate had just closed. For once, the plane was on time! **If** it **had been** late, I**'d have caught** it.","Sim, mas o portão tinha acabado de fechar. Pela primeira vez, o avião estava no horário! Se tivesse atrasado, eu teria pegado."],
+  ["them","Yes, but the gate had just closed. For once, the plane was on time! **If** it **had been** late, I**'d have caught** it.","Sim, mas o portão tinha acabado de fechar. Justo dessa vez, o avião estava no horário! Se tivesse atrasado, eu teria pegado."],
   ["me","What a shame! **Would** they **have waited** for you **if** you**'d called** from the taxi?","Que pena! Eles teriam esperado se você tivesse ligado do táxi?"],
   ["them","No chance. So I took the next flight, which cost a fortune.","Sem chance. Então peguei o voo seguinte, que custou uma fortuna."],
   ["me","Well, look on the bright side. You got there in the end.","Bom, veja o lado bom. No fim você chegou."],
@@ -74,6 +74,7 @@
   ["What does Sam think about the year in Canada?",["It wasn't certain to be a success.","It was certain to end very badly.","It was better than the photos show."],"inference","Sam says you might have loved it, but you might have felt lonely. Nobody knows."],
   ["“At the last minute” means…",["very close to the deadline","a minute after the programme started","during the final minutes of a call"],"vocab","At the last minute = very late, just before it was too late. ⟦Na última hora.⟧"],
   ["“Regretful” can try to join a similar programme again.",["True","False","The text doesn't say"],"tfng","Programmes like that open every year, so they can apply next year."]];
+ m.sit.pic="⏰✈️😴";
  m.sit.turns=[
   ["I missed my flight to Lisbon last week. I overslept!",["Oh no! If you had set an alarm, you would have caught it.","Oh no! If you would have set an alarm, you would have caught it.","Oh no! If you had set an alarm, you would had caught it."],"Use if + had + participle, and then would have + participle."],
   ["I know. And the plane left exactly on time!",["If it had been late, you might have made it.","If it has been late, you might have made it.","If it had be late, you might have made it."],"In the if part, use had + participle: if it had been."],
@@ -83,7 +84,7 @@
   pt:[["Perdi o meu voo para Lisboa semana passada. Dormi demais!","Ah, não! Se você tivesse colocado o despertador, teria pegado."],["Eu sei. E o avião saiu exatamente no horário!","Se tivesse atrasado, talvez você tivesse conseguido."],["Então comprei outra passagem. Custou uma fortuna.","Teria sido mais barato se você tivesse comprado pela internet?"],["Mas sentei ao lado de uma mulher que quer me entrevistar!","Você não teria conhecido essa mulher se não tivesse perdido o voo!"]],
   q:["Why did the friend miss the flight?",["He slept too long.","The plane left early.","He went to the wrong airport."]],
   rem:["Remember the missed flight? \"If you had set an alarm, you would have caught it\" imagines a different past. \"You wouldn't have met her\" is the imagined result.","Lembra do voo perdido? \"If you had set an alarm, you would have caught it\" imagina um passado diferente. \"You wouldn't have met her\" é o resultado imaginado."]});
- m.build=["If I had known, I would have come.","You would have loved the view from our hotel.","If we had taken a taxi, we would have arrived in time.","She would have called you if she had heard the news."];
+ m.build=["If I had known, I would have come.","You would have loved the view from our hotel.","If we'd taken a taxi, we'd have arrived in time.","She'd have called you if she'd heard the news."];
  Object.assign(G[C3],{
   story:'At 22:00 Ben '+R("fell asleep")+' on the sofa without an alarm. He '+R("woke up")+' at 10:00 and '+R("missed")+' his flight. You '+R("told")+' him: “'+Y("If")+' you '+Y("had set")+' an alarm, you '+Y("would have woken up")+' in time!”',
   uses:[
@@ -147,7 +148,7 @@
   prac:[
    ["Their car's gone, and nobody's answering the door. They ___ out.",["must have gone","must have went","must had gone"],"grammar","You have good reasons, so you're almost sure: must have + participle."],
    ["Eva ___ this letter. It's in French, and she doesn't speak a word of it!",["can't have written","must have written","can't have wrote"],"grammar","She doesn't speak French, so you're almost sure she didn't write it."],
-   ["I'm not sure where my glasses are. I ___ them at the gym.",["might have left","must have left","can't have left"],"grammar","You aren't sure, so it's only possible: might have."],
+   ["I ___ my glasses at the gym. It's possible, but I'm really not sure.",["might have left","must have left","can't have left"],"grammar","You aren't sure, so it's only possible: might have."],
    ["Nobody ___ my password. I've never told anyone.",["can have guessed","can't have guessed","can guessed"],"grammar","Nobody is already negative, so the verb is positive: nobody can have guessed."],
    ["The dog looks very pleased. Which guess is about the past?",["It must have found my lunch.","It must be looking for my lunch.","It must want my lunch."],"grammar","Must have + participle looks back. The other two are guesses about now."],
    ["We ran all the way and got there just ___ to see the bride arrive.",["in time","on time","at time"],"vocab","In time to do something means early enough. On time means at the planned hour."],
@@ -339,7 +340,8 @@
   "Would you have come if I ___ you?":"have invited|would have invited","I wouldn't have been late if the taxi ___ on time.":"has arrived|would have arrived","If I'd known about the party, I ___.":"will have gone|had gone",
   "If you hadn't fallen asleep, you ___ the flight.":"won't have missed|hadn't missed","If Ben ___ that flight, he wouldn't have met his new boss.":"has caught|would have caught","If they ___ the date, Ben would have started in May.":"haven't changed|wouldn't have changed",
   "That ___ have been me. I opened it while I was cooking.":"can|might to","She ___ have seen me. She was looking the other way.":"must|can","She ___ have seen us. She wasn't there.":"must|can","Ben got the job, so the interview ___ gone badly.":"must have|can have",
-  "Nina asks: “Who ate the bananas?” You're sure it wasn't you. You say:":"It must have been me.|It can't be me yesterday.","We ___ have left the fruit on the table.":"didn't should|shouldn't to"},
+  "Nina asks: “Who ate the bananas?” You're sure it wasn't you. You say:":"It must have been me.|It can't be me yesterday.","We ___ have left the fruit on the table.":"didn't should|shouldn't to",
+  "Which sentence is a criticism?":"You must have closed the window.|You can't have closed the window."},
   fx=function(x){if(typeof x!=="string")return x;var p=x.split("|");return FX[p[0]]?p[0]+"|"+p[1]+"|"+FX[p[0]]:x};
  [1,2,3,4,5].forEach(function(n){var S=LSNX[n]&&LSNX[n][id];if(S)S.q=S.q.map(fx)});Object.keys(BK[id]).forEach(function(k){BK[id][k]=BK[id][k].map(fx)});
  BK[id].x=BK[id].x.map(function(x){return x.replace("They mustn't have closed the gate already. It's only 9:40.","They can't have close the gate already. It's only 9:40.")});

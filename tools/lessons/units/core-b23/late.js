@@ -93,7 +93,7 @@
    {n:"Ask for information",v:{s:[["whether","k"],["+ subject + verb","n"]]},u:"Use Could you let me know, or Could you find out.",e:"Could you find out **whether** someone [can sign] for them?"},
    {n:"Ask for a favour",v:{ic:"🙂",cap:"softer than **I want**"},u:"Use I was wondering if or I’d be grateful if, usually with could.",e:"**I was wondering if** you [could write] to our new client."},
    {alt:1,n:"Would you mind…?",v:{s:[["mind","k"],["+ -ing","v"]],note:"“Not at all” means yes, I’ll do it."},u:"After mind, use -ing.",e:"Would you mind [checking] it before I send it?"}],
-  qs:[["Could you ask him which day ___ best?",["suits him","does suit him","him suits"]],["Would you mind ___ it before I send it?",["checking","to check","check"]],["Why does Helen change the first line of your email?",["To sound more polite.","To make it shorter.","To correct the grammar."]]]});
+  qs:[["Could you ask him which day ___ best?",["suits him","does suit him","him suits"]],["Would you mind ___ it before I send it?",["checking","to check","check"]],["“Would you mind checking it?” “Not at all.” What will Helen do?",["She'll check the email.","She'll refuse to check it.","She'll check it if she has time."]]]});
  G[IM]={
   story:'You '+Y("remembered to lock")+' the door, but you don\'t '+Y("remember turning")+' the iron off! You '+Y("try calling")+' your neighbour, and nobody '+R("answers")+'. Ruby '+R("sees")+' a café. “Let\'s '+Y("stop to have")+' a coffee.” You can\'t '+Y("stop thinking")+' about the iron!',
   leg:leg("Yellow = remember, stop or try + the next verb"),
@@ -145,6 +145,7 @@
   ["What may happen if you ask for a locker on Friday?",["There may be none left.","You may have to share yours.","You may get one on Wednesday."],"inference","There are only six, and the first people to ask will get them. ⟦São só seis, e quem pede primeiro leva.⟧"]];
  m.build=["I had my car repaired yesterday.","We're having the piano moved upstairs.","Did you get your visa extended?","She has her shirts made in London."];
  [["We're having the piano moved upstairs.","svoovd|Explain why the men are in your house.|Estamos mandando levar o piano lá para cima."],["Did you get your visa extended?","vsvoov|Ask a friend who lives abroad.|Você conseguiu prorrogar o seu visto?"],["She has her shirts made in London.","svoovdd|Talk about an elegant boss.|Ela manda fazer as camisas em Londres."]].forEach(function(x){BD[x[0]]=x[1]});
+ m.sit.pic="🏢🎨🔑";
  m.sit.turns=[m.sit.turns[0],m.sit.turns[1],
   ["We only have two keys for nine people.",["I'll get some more cut at lunchtime.","I'll get cut some more at lunchtime.","I'll get some more cutting at lunchtime."],"The object goes before the participle: get some more cut."],
   ["And is the internet ready?",["Yes, we had it installed yesterday.","Yes, we had it install yesterday.","Yes, we had installed it by them yesterday."],"Use had + object + participle: had it installed."],
