@@ -16,7 +16,7 @@
   pt:"Se você achar uma passagem barata, compre = If you find a cheap ticket, buy it · Se chover = If it rains",
   bad:["If you will find a cheap ticket, buy it.","If you "+y("find")+" a cheap ticket, "+y("buy")+" it."],
   tip:'Portuguese has a special form after se: se você achar, se chover. English uses the simple present: if you '+y("find")+', if it '+y("rains")+'. Never put will after this if.',
-  qs:[["If you see a taxi, ___ it!",["stop","stopping","to stop"]],["If the castle ___ closed, we'll go to the lake.",["is","will be","be"]],["In the story, what is plan B for bad weather?",["Going to the museums.","Going to another city.","Calling Hugo's mother."]]]};
+  qs:[["If you meet my cousin in Rome, ___ hello!",["say","saying","to say"]],["If the castle ___ closed, we'll go to the lake.",["is","will be","be"]],["In the story, what is plan B for bad weather?",["Going to the museums.","Going to another city.","Calling Hugo's mother."]]]};
  G["Asking for advice: What would you do in my place?"]={
   story:'Somebody '+r("snores")+' in your hostel room. “'+y("What would")+' you '+y("do")+' in my place?” Ingrid '+r("has")+' an answer: “'+y("If I were")+' you, I'+y("’d talk")+' to the person. '+y("If")+' I '+y("snored")+', I'+y("’d want")+' to know.” She '+r("doesn’t know")+' that it '+r("is")+' her!',
   leg:leg("Pink = the real situation","Yellow = the imagined situation and the advice"),

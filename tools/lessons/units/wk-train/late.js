@@ -9,7 +9,7 @@
   leg:leg("Pink = past simple: the story","Yellow = present perfect: your experience"),
   rule:"Use have or has + participle for your work experience. Use the past simple for the story.",
   uses:[{n:"Ask",v:{s:[["Have","v"],["you","n"],["ever","k"],["given…?","v"]]},u:"Ever asks about all your life until now.",e:"[Have] you **ever** [given] a talk?"},
-   {n:"Say how many times",v:{two:[["✅✅✅","six **times**",1],["❌","**never**",1]]},u:"Give a number, or say never.",e:"I[’ve done] this course **six times**."},
+   {n:"Say how many times",v:{two:[["✅ × 6","six **times**",1],["❌","**never**",1]]},u:"Give a number, or say never.",e:"I[’ve done] this course **six times**."},
    {n:"Then tell the story",v:{s:[["I’ve given one.","k"],["It was last year.","v"]],ar:1},u:"Change to the past simple for the details.",e:"I**’ve given** one talk. It [was] last year."}],
   pt:"Você já fez uma apresentação? = Have you ever given a talk? · Já fiz seis vezes = I've done it six times",
   bad:["Have you ever gave a talk?",'Have you ever '+Y("given")+' a talk?'],

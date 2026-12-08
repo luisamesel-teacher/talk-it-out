@@ -28,13 +28,13 @@
    {n:"In the middle",v:{t:{sp:[[50,180,"was looking","y",72]],d:[[130,"went past","o"]]}},u:"Something happened in the middle of the scene: when.",e:"I [was looking] at it **when** a lorry [went] past."}],
   pt:"estava chovendo = it was raining · eu estava esperando = I was waiting · um caminhão passou = a lorry went past",
   bad:["Was raining, and I was wait for the bus.",'It <b class="gsy">was raining</b>, and I <b class="gsy">was waiting</b> for the bus.'],
-  tip:'Paint the picture first: <b class="gsy">It was raining</b>. In Portuguese, “Estava chovendo” has no subject. In English, the weather always needs <b class="gsy">it</b>.',
+  tip:'Paint the picture first: <b class="gsy">It was raining</b>. In Portuguese, “Estava chovendo” has no subject. In English, remember <b class="gsy">it</b>.',
   qs:[["The sun ___, and children were playing on the beach.",["was shining","were shining","shining"]],["I was looking at the map when a woman ___ me.",["helped","was help","helping"]],["What was the woman doing in the story?",["Holding an umbrella.","Driving a lorry.","Getting on a bus."]]],
   ptx:{rule:"A cena: was / were + -ing. O que aconteceu: past simple.",n:["A cena","O que aconteceu","No meio da cena"],u:["O tempo, o lugar e o que as pessoas estavam fazendo.","A história anda com o past simple.","Uma coisa aconteceu no meio da cena: when."],note:[null,null,null],cap:["**was raining**, **was waiting**",null,null],
    leg:leg("Rosa = o que aconteceu: past simple","Amarelo = a cena: was / were + -ing"),
-   tip:'Primeiro pinte o quadro: <b class="gsy">It was raining</b>. Em português, “Estava chovendo” não tem sujeito. Em inglês, o tempo sempre precisa de <b class="gsy">it</b>.'}};
+   tip:'Primeiro pinte o quadro: <b class="gsy">It was raining</b>. Em português, “Estava chovendo” não tem sujeito. Em inglês, não esqueça o <b class="gsy">it</b>.'}};
  GXWHY[id]=[{x:["How is he like?","What he is like?"],pt:["[Como] ele [é]?","[Do que] ele [gosta]?"],en:["[What's] he [like]?","[What does] he [like]?"],tip:"Para o jeito da pessoa, pergunte What's he like?"},
-  {x:["was raining (sem it)","I was wait"],pt:["[Estava chovendo].","Eu [estava esperando]."],en:["[It was raining].","I [was waiting]."],tip:"A cena usa was ou were + -ing, e o tempo sempre precisa de it."}];
+  {x:["was raining (sem it)","I was wait"],pt:["[Estava chovendo].","Eu [estava esperando]."],en:["[It was raining].","I [was waiting]."],tip:"A cena usa was ou were + -ing, e It was raining precisa do it."}];
  PTX_CAN[id]="Eu consigo descrever os meus amigos e a minha família e contar como conheci alguém.";
  PTX_LS[id]={
  l1:{sit:{t:"As fotos na sua geladeira"},convQs:[

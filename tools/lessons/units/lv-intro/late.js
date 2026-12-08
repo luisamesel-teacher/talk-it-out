@@ -16,11 +16,11 @@
   ex:["There was no "+Y("damage to")+" the walls.","Please "+Y("contact")+" my present landlord."],
   pt:"em resposta ao seu anúncio = in response to your advertisement · o meu motivo para me mudar = my reason for moving",
   bad:["I am writing in response of your advertisement.","I am writing "+Y("in response to")+" your advertisement."],
-  tip:'In Portuguese, you can say “motivo de”, “motivo para” or “motivo da”. In English, there is only one: a '+Y("reason for")+' moving.',
+  tip:'In Portuguese, you can say “motivo de” or “motivo para”. Before a noun or -ing, English has only one: a '+Y("reason for")+' moving.',
   qs:[["I have a strong preference ___ flats with big windows.",["for","of","to"]],["You're welcome to ___ my manager at any time.",["contact","contact with","contact to"]],["Why does Moira change your letter in the story?",["It sounds too informal.","It has too many facts.","It doesn't mention Bernard."]]],
   ptx:{rule:"Para um tom formal, use um substantivo com a sua preposição: in response to, proof of, a reason for.",n:["Da conversa para a carta","Mostre os fatos","Sem preposição"],u:["Um substantivo com a sua preposição soa mais profissional.","Aprenda o substantivo junto com a preposição.","Estes verbos formais vão direto ao objeto."],note:[null,"a complaint about, experience of","✗ discuss about, ✗ contact with"],
    leg:leg("Rosa = os outros verbos da história","Amarelo = substantivo + preposição, e discuss sem preposição"),
-   tip:'Em português, dizemos “motivo de”, “motivo para” ou “motivo da”. Em inglês, só existe uma forma: a '+Y("reason for")+' moving.'}};
+   tip:'Em português, dizemos “motivo de” ou “motivo para”. Antes de substantivo ou -ing, o inglês só tem uma forma: a '+Y("reason for")+' moving.'}};
  GSL[ID][S2]={
   story:'You '+R("wanted")+' a course in Canada, but you '+R("clicked")+' on Edinburgh'+Y(", which")+' '+R("was")+' lucky. You '+R("live")+' with Bernard'+Y(", whose")+' idea of a busy day '+R("is")+' crossing the kitchen. He '+R("loves")+' being outdoors'+Y(", which is why")+' you '+R("want")+' to join the garden club.',
   leg:leg("Pink = the verbs in the story","Yellow = the comments and the details"),

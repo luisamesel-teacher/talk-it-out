@@ -5,7 +5,7 @@
   vis=function(al,L){return '<div role="img" aria-label="'+al+'" class="gsvis">'+L.map(function(x){return '<span style="color:var(--muted)">'+x[0]+'</span><b class="gsy">'+x[1]+'</b><span>'+x[2]+'</span>'}).join("")+'</div>'},
   G=GSL[id]={};
  G["Choosing at the counter: I'd rather have the smaller one"]={
-  story:'Fiona '+r("asks")+', “'+y("Would")+' you '+y("rather have")+' a manual or an automatic?” You '+r("choose")+' an automatic. You'+y("’d rather have")+' a small car '+y("than")+' a big one. A satnav? You'+y("’d rather not")+'. But you '+r("take")+' the free map and the yellow car!',
+  story:'Tessa '+r("asks")+', “'+y("Would")+' you '+y("rather have")+' a manual or an automatic?” You '+r("choose")+' an automatic. You'+y("’d rather have")+' a small car '+y("than")+' a big one. A satnav? You'+y("’d rather not")+'. But you '+r("take")+' the free map and the yellow car!',
   leg:leg("Pink = the other verbs in the story","Yellow = would rather, the choices"),
   vis:vis("The small car is your choice. The big car is the other choice, after than.",[["👍","I’d rather have","a small car"],["👎","than","a big one"]]),
   rule:"Use would rather have for the thing you want, and than for the other choice.",

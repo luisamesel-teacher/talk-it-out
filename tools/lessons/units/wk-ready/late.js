@@ -21,7 +21,7 @@
     leg:lg("Rosa = os outros verbos da história","Amarelo = o quanto você tem certeza do prazo"),
     tip:'Em português dizemos “talvez fique pronto”. Em inglês, coloque <b class="gsy">might</b> antes do verbo: It <b class="gsy">might be</b> ready.'}};
  GSL[id][D]={
-  story:'Mr Doyle <b class="gsr">doesn\'t answer</b> your emails. Marcus <b class="gsr">thinks</b> he <b class="gsy">must be</b> angry. But he <b class="gsr">loved</b> the design, so he <b class="gsy">can\'t be</b> angry. It<b class="gsr">\'s</b> spring, and he <b class="gsr">sells</b> plants. His team <b class="gsy">must be working</b> day and night!',
+  story:'Mr Doyle <b class="gsr">doesn\'t answer</b> your emails. Felix <b class="gsr">thinks</b> he <b class="gsy">must be</b> angry. But he <b class="gsr">loved</b> the design, so he <b class="gsy">can\'t be</b> angry. It<b class="gsr">\'s</b> spring, and he <b class="gsr">sells</b> plants. His team <b class="gsy">must be working</b> day and night!',
   leg:lg("Pink = what you know","Yellow = your guesses"),
   rule:"Before you complain, guess a kind reason with must be, can't be or might be.",
   uses:[{n:"Guess, don’t accuse",v:{two:[["😠","Why don’t you answer?",0],["🙂","You **must be** very busy.",1]]},u:"Start with a good reason. Then ask again.",e:"You [must be] very busy, so I’ll be quick."},
@@ -32,7 +32,7 @@
   tip:'In Portuguese, “deve estar” is a guess. In English, use <b class="gsy">must be</b> with no to: She <b class="gsy">must be</b> in a meeting.',
   qs:[["Mr Doyle's line is always busy. He ___ to a lot of customers.",["must be talking","must talking","must to be talking"]],
       ["He sent us flowers yesterday! He ___ angry.",["can't be","must be","mustn't be"]],
-      ["Why are you sure that Mr Doyle is busy?",["It's spring, and he sells plants.","He told Marcus on the phone.","He wrote it in his last email."]]],
+      ["Why are you sure that Mr Doyle is busy?",["It's spring, and he sells plants.","He told Felix on the phone.","He wrote it in his last email."]]],
   ptx:{rule:"Antes de reclamar, dê um palpite gentil com must be, can't be ou might be.",n:["Dê um palpite, não acuse","Quanta certeza você tem?","Acontecendo agora"],u:["Comece com um bom motivo. Depois pergunte de novo.","Olhe os fatos antes de escolher.","Acrescente um verbo com -ing depois de be."],note:[null,null,null],
     leg:lg("Rosa = o que você sabe","Amarelo = os seus palpites"),
     tip:'Em português, “deve estar” é um palpite. Em inglês, use <b class="gsy">must be</b>, sem to: She <b class="gsy">must be</b> in a meeting.'}};

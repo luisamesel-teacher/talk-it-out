@@ -29,7 +29,7 @@
   pt:"Construído em 1890, o teatro… = Built in 1890, the theatre… · Conhecida por… = Known for…",
   bad:["Was built in 1890, the theatre is still open.",y("Built")+" in 1890, the theatre is still open."],
   tip:'Portuguese does this too: Construído em 1890, o teatro… Check the subject. '+y("Built")+' in 1890, you can see the theatre means that you were built in 1890!',
-  qs:[["___ by a famous architect, the library looks like a shell.",["Designed","Designing","Was designed"]],["Surrounded by trees, ___.",["the lake is very quiet","you can't see the lake","we swam in the lake"]],["In the story, why does the statue point at the bakery?",["The weather moved it.","The mayor loved bread.","The baker paid for it."]]],
+  qs:[["___ by a famous architect, the library looks like a shell.",["Designed","Designing","Was designed"]],["Made of ice, ___.",["the hotel melts every spring","you can only visit the hotel in winter","guests love the hotel"]],["In the story, why does the statue point at the bakery?",["The weather moved it.","The mayor loved bread.","The baker paid for it."]]],
   ptx:{rule:"Comece com um particípio e um fato. Logo depois da vírgula, diga o lugar ou a pessoa.",n:["O que fizeram com ele","O que veio primeiro","Por que não"],u:["O lugar ou a pessoa recebeu a ação.","Use having + particípio quando o próprio sujeito fez a ação.","Use not + -ing para um motivo negativo."],note:[null,null,null],
    leg:leg("Rosa = os verbos principais","Amarelo = o fato que vem primeiro"),
    tip:'O português faz igual: Construído em 1890, o teatro… Confira o sujeito. '+y("Built")+' in 1890, you can see the theatre quer dizer que você foi construído em 1890!'}};

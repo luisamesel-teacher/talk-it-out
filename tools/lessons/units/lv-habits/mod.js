@@ -111,8 +111,8 @@ INPUT2["lv-habits"].l2={who:"Friend",name:"Elliot",
   ["Say what you want to do (I'd rather…)","Diga o que você quer fazer (I'd rather…)","I'd rather learn to paint."],
   ["Ask your friend to choose a day or a time (Would you rather…?)","Peça para o seu amigo escolher um dia ou horário (Would you rather…?)","Would you rather go on Monday or on Friday?"]],
  need:[
-  ["\\b(?:'d|would)\\s+(?:much\\s+)?rather\\s+not\\b(?!\\s+to\\b)","Use I'd rather not: Thanks, but I'd rather not run in the morning.","Use I'd rather not: Thanks, but I'd rather not run in the morning."],
-  ["\\b(?:'d|would)\\s+(?:much\\s+)?rather\\s+(?!not\\b|to\\b)\\w+","Use I'd rather and a verb: I'd rather learn to paint.","Use I'd rather e um verbo: I'd rather learn to paint."],
+  ["\\b(?:'d|would)\\s+(?:(?:much|really)\\s+)?rather\\s+not\\b(?!\\s+to\\b)","Use I'd rather not: Thanks, but I'd rather not run in the morning.","Use I'd rather not: Thanks, but I'd rather not run in the morning."],
+  ["\\b(?:'d|would)\\s+(?:(?:much|really)\\s+)?rather\\s+(?!not\\b|to\\b)\\w+","Use I'd rather and a verb: I'd rather learn to paint.","Use I'd rather e um verbo: I'd rather learn to paint."],
   ["\\bwould\\s+(?:\\w+\\s+){1,3}rather\\s+(?!to\\b)\\w+","Start with Would you rather and a verb: Would you rather go on Monday or on Friday?","Comece com Would you rather e um verbo: Would you rather go on Monday or on Friday?"]],
  checks:[
   ["\\brather\\s+(?:not\\s+)?to\\s+\\w+","After rather, use the verb with no to: I'd rather paint.","Depois de rather, use o verbo sem to: I'd rather paint."],

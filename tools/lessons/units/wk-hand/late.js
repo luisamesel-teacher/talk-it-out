@@ -15,12 +15,12 @@
   pt:"O Dev vai testar o relógio enquanto eu estiver fora = Dev will be testing the clock while I’m away",
   bad:["While I'll be away, Dev will testing it.","While I"+y("'m")+" away, Dev "+y("will be testing")+" it."],
   tip:'Portuguese says “enquanto eu estiver fora”. English uses the present after while: '+y("while I'm away")+'. The other part takes '+y("will be")+' and -ing.',
-  qs:[["Next week, Dev ___ Mrs Bloom's calls.",["will be taking","will taking","will be taken"]],["Who will be feeding Kevin while you ___ in Wales?",["are","will be","were"]],["In the story, why can't you answer a text at noon?",["You'll be in the water.","You'll be on the plane.","You'll be in a meeting."]]],
+  qs:[["Next week, Dev ___ Mrs Bloom's calls.",["will be taking","will taking","will be taken"]],["Who will be feeding Kevin while Imogen ___ in Wales?",["is","will be","was"]],["In the story, why can't you answer a text at noon?",["You'll be in the water.","You'll be on the plane.","You'll be in a meeting."]]],
   ptx:{rule:"Ao passar o trabalho, use will be + -ing para dizer quem vai ficar com cada tarefa.",n:["Um nome para cada tarefa","Quando você não pode","while + presente"],u:["A tarefa já está no plano para aquele período.","Diga o que vai estar acontecendo naquele momento.","Depois de while, use o presente para falar do futuro."],note:[null,null,null],
    leg:leg("Rosa = os outros verbos da história","Amarelo = will be + -ing"),
    tip:'Em português dizemos “enquanto eu estiver fora”. Em inglês, use o presente depois de while: '+y("while I'm away")+'. A outra parte leva '+y("will be")+' e -ing.'}};
  G["Changed plans at work: We were going to launch on Monday"]={
-  story:'Mrs Bloom '+r("has printed")+' two thousand posters. You '+y("were going to launch")+' the clock on Monday. Its voice '+y("was going to say")+' “Good morning” softly, but it '+r("shouted")+' “Get up!” You '+r("say")+' sorry and '+r("give")+' her a new date.',
+  story:'Mrs Bloom '+r("has emptied")+' her best shelves. You '+y("were going to launch")+' the clock on Monday. Its voice '+y("was going to say")+' “Good morning” softly, but it '+r("shouted")+' “Get up!” You '+r("say")+' sorry and '+r("give")+' her a new date.',
   leg:leg("Pink = what really happened","Yellow = the old plan"),
   vis:rows("Old plan: we were going to launch on Monday. New plan: we're going to launch on the fifteenth.",[["📅 ✗ Monday","We "+y("were going to launch")+"."],["📅 ✓ the 15th","We "+r("are going to launch")+"."]]),
   rule:"Use was or were going to for the old plan. Then give the reason and the new plan.",

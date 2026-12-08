@@ -29,7 +29,7 @@
   pt:"Eu estava esperando havia uma hora quando… = I’d been waiting for an hour when… · Estou esperando desde maio = I’ve been waiting since May",
   bad:["I was waiting since noon when they told me.","I"+y("’d been waiting")+" since noon when they told me."],
   tip:'“Estava esperando havia uma hora” isn’t was waiting. Say I '+y("had been waiting")+' for an hour. Use '+y("for")+' with a period and '+y("since")+' with the start.',
-  qs:[["I ___ for two hours when the desk opened.",["had been queuing","have been queuing","had been queue"]],["They'd been promising an answer ___ 3 January.",["since","for","during"]],["In the story, why did Colin approve the full amount?",["Your facts were clear.","You shouted at him.","Your bag was never found."]]],
+  qs:[["We were hungry because we ___ since dawn.",["had been travelling","have been travelling","had been travel"]],["They'd been promising an answer ___ 3 January.",["since","for","during"]],["In the story, why did Colin approve the full amount?",["Your facts were clear.","You shouted at him.","Your bag was never found."]]],
   ptx:{rule:"Use had been + -ing com for ou since para mostrar há quanto tempo o problema durava.",n:["For + quanto tempo","Since + quando começou","Esperando até hoje"],u:["A espera continuou até acontecer alguma coisa.","Um horário exato deixa o seu pedido mais forte.","Ainda não terminou, então use have been + -ing."],note:[null,null,null],
    leg:leg("Rosa = um fato depois do outro","Amarelo = há quanto tempo aquilo acontecia"),
    tip:'“Estava esperando havia uma hora” não é was waiting. Diga I '+y("had been waiting")+' for an hour. Use '+y("for")+' com um período e '+y("since")+' com o começo.'}};

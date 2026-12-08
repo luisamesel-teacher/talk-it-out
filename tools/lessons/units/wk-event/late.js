@@ -13,7 +13,7 @@
   pt:"não é tão grande quanto = isn't as big as · é tão bonito quanto = is as pretty as",
   bad:["The boat isn't as big than the café.",'The boat isn\'t <b class="gsy">as big as</b> the café.'],
   tip:'In a group, be kind about other people\'s ideas. It <b class="gsy">isn\'t as good as</b> the café sounds nicer than “It\'s worse than the café”.',
-  qs:[["The pizza place isn't ___ cheap as the café.",["as","more","than"]],["Your plan is as ___ as mine.",["good","better","best"]],["Why don't you choose the boat in the story?",["It's too small for the team.","It's too noisy for a party.","It's too far from the café."]]],
+  qs:[["The pizza place isn't ___ cheap as the café.",["as","more","than"]],["The new plan is as ___ as the old one.",["good","better","best"]],["Why don't you choose the boat in the story?",["It's too small for the team.","It's too noisy for a party.","It's too far from the café."]]],
   ptx:{rule:"Diferente: not as + adjetivo + as. Igual: as + adjetivo + as.",n:["Diga não com gentileza","Igual","Pergunte ao grupo"],u:["O segundo lugar é melhor para você.","Os dois lugares são iguais.","Confira uma ideia antes de escolher."],note:[null,null,null],
    leg:leg("Rosa = os verbos da história","Amarelo = as + adjetivo + as"),
    tip:'Em português são duas palavras: “tão … quanto”. Em inglês, as aparece duas vezes: <b class="gsy">as</b> good <b class="gsy">as</b>. No grupo, It <b class="gsy">isn\'t as good as</b> the café é mais gentil do que “It\'s worse than the café”.'}};

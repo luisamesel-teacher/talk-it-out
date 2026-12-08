@@ -113,7 +113,7 @@ INPUT2["lv-bins"].l2={who:"Flatmate",name:"Jodie",
  need:[
   ["\\b(if|unless)\\b.*(\\bwill|'ll|\\bwon't|\\bcan)\\b|(\\bwill|'ll|\\bwon't|\\bcan)\\b.*\\b(if|unless)\\b","Use if + present and will: If you cook on Sunday, I'll clean the kitchen.","Use if + presente e will: If you cook on Sunday, I'll clean the kitchen."],
   ["\\b(if|unless)\\b.*(\\bwill|'ll|\\bwon't|\\bcan)\\b|(\\bwill|'ll|\\bwon't|\\bcan)\\b.*\\b(if|unless)\\b","Use if + present and will: If we turn off the lights, we'll save money.","Use if + presente e will: If we turn off the lights, we'll save money."],
-  ["\\b(will|won't)\\s+\\w+.*\\bif\\b.*\\?|\\bif\\b.*\\b(will|won't)\\s+\\w+.*\\?","Ask with will and if: What will we do if the next bill is higher?","Pergunte com will e if: What will we do if the next bill is higher?"]],
+  ["\\b(will|won't|what'll)\\s+\\w+.*\\bif\\b.*\\?|\\bif\\b.*\\b(will|won't)\\s+\\w+.*\\?","Ask with will and if: What will we do if the next bill is higher?","Pergunte com will e if: What will we do if the next bill is higher?"]],
  checks:[
   ["\\b(if|unless)\\s+(i|you|he|she|it|we|they|(my|the)\\s+\\w+)(\\s+(will|won't)|'ll)\\b","Don't put will after if. Use the present: If you cook, I'll wash up.","Não coloque will depois de if. Use o presente: If you cook, I'll wash up."],
   ["(\\bwill|'ll|\\bwon't)\\s+to\\s+\\w+","After will, use the verb with no to: I'll pay.","Depois de will, use o verbo sem to: I'll pay."],

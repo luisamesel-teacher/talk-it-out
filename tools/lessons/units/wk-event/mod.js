@@ -1,6 +1,6 @@
 /* ---------- A2 · The team event (2 lessons: (not) as … as to choose together · too many × not enough) ---------- */
 addTopic({m:{id:"wk-event",lv:"A2",trk:"work",t:"The team event",g:"Choosing with (not) as … as · Too many, too much, not enough",v:"Places, parties & things you need",
- sit:{t:"Where is the party?",who:"Coworker",en:"You and Farah are planning the team's summer party. Thirty people are coming, and you have three places to choose from.",pt:"Você e a Farah estão organizando a festa de verão da equipe. Vão trinta pessoas, e vocês têm três lugares para escolher.",
+ sit:{t:"Where is the party?",pic:"⛵🌳🎳",who:"Coworker",en:"You and Farah are planning the team's summer party. Thirty people are coming, and you have three places to choose from.",pt:"Você e a Farah estão organizando a festa de verão da equipe. Vão trinta pessoas, e vocês têm três lugares para escolher.",
  turns:[
   ["Hi! Are you planning the party? What about the old cinema?",["It isn't as big as the café.","It isn't as big than the café.","It isn't as bigger as the café."],"Use as two times, with the normal adjective: as big as."],
   ["True. And the hotel? Is it very expensive?",["No, it's as cheap as the café.","No, it's as cheap like the café.","No, it's as cheaper as the café."],"The two prices are the same: as cheap as."],
@@ -64,7 +64,7 @@ INPUT2["wk-event"].l2={who:"Coworker",name:"Luke",
  sit:{t:"One hour before the party",en:"It's the day of the party. You and Luke are at the garden café, and you are checking everything before the team arrives.",pt:"É o dia da festa. Você e o Luke estão no café com jardim e conferem tudo antes de a equipe chegar.",pic:"🪑🥗🥤"},
  warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 1","Aquecimento: você relembrou a Lesson 1"],
  warm:[
-  ["My office isn't as warm ___ yours.",["as","than","like"],"recall","Use as two times: as warm as."],
+  ["My office isn't as warm ___ my flat.",["as","than","like"],"recall","Use as two times: as warm as."],
   ["The second test was as ___ as the first one.",["easy","easier","easiest"],"recall","Between as and as, use the normal adjective."],
   ["“The taxi isn't as fast as the train.” Which one is faster?",["The train.","The taxi.","They are the same."],"recall","Not as fast as means that the second one, the train, is faster."],
   ["Is your new phone ___ the old one?",["as good as","as better as","as good than"],"recall","Use as + good + as."]],
@@ -105,7 +105,7 @@ INPUT2["wk-event"].l2={who:"Coworker",name:"Luke",
   ["\\btoo\\s+(many|much)\\b","Use too many or too much: We have too much orange juice.","Use too many ou too much: We have too much orange juice."],
   ["\\b(i'll|we'll|i\\s+will|we\\s+will|(can|could|will)\\s+(you|we|i|someone|somebody|anyone|anybody|\\w+))\\b","Use I'll or Can you…?: I'll bring some plates.","Use I'll ou Can you…?: I'll bring some plates."]],
  checks:[
-  ["\\btoo many\\s+(money|time|water|milk|rice|sugar|salt|meat|food|bread|cheese|coffee|tea|juice|butter|furniture|noise|work|salad|ice|space|music|information)\\b","You can't count it, so use too much: too much food.","Não dá para contar, então use too much: too much food."],
+  ["\\btoo many\\s+(money|time|water|milk|rice|sugar|salt|meat|food|bread|cheese|coffee|tea|juice|butter|furniture|noise|work|salad|ice|space|music|information)\\b(?!\\s+(?!is\\b|was\\b)\\w+s\\b)","You can't count it, so use too much: too much food.","Não dá para contar, então use too much: too much food."],
   ["\\btoo much\\s+(people|friends|guests|chairs|tables|plates|glasses|cups|forks|knives|spoons|cakes|sandwiches|pizzas|balloons|bottles|boxes|drinks|things|napkins)\\b","It's plural, so use too many: too many cups.","Está no plural, então use too many: too many cups."],
   ["\\benough\\s+(big|good|cheap|strong|long|hot|cold|warm|large|loud|clean)\\b(?!\\s+\\w+)","Enough comes after the adjective: cold enough.","Enough vem depois do adjetivo: cold enough."],
   ["\\benough of\\s+(?!(it|them|this|that|these|those|the|my|your|our|everything)\\b)\\w+","Say enough and the thing, with no of: enough plates.","Diga enough e a coisa, sem of: enough plates."],

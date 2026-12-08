@@ -1,0 +1,7 @@
+# Independent review of interest modules, Lab and C1 (08/12)
+Read REVIEW.md, BRIEF.md, BRIEF-B1B2.md (and BRIEF-EXTRAS.md for `x-*` and `core-c1*`). You did not write the lessons. For every unit in your task read EVERYTHING: conversation, questions, text, role-play, module quiz/speed/match, slides, guide, Portuguese (A2), "Your turn" checks (try natural right answers, also in other persons), every bank line. Besides the list in REVIEW.md check:
+- the module uses only grammar of the main path up to its position (path.js prints the order) and the retakes of its row in claude/mapa-producao-a2-c1.md are really there;
+- two modules of the same interest do not tell the same story; names do not clash inside a level (Leo, Bia, Sam belong to Ana's world);
+- no gender or name for "you" in extras; family friendly; no real brands; no `whereas` below B2; British English except where the place is American;
+- `sit.pic` in every lesson.
+Build `python3 tools/lessons/bld.py <review name>` (all units), readable text with dump.js into `.nw/<review name>/`. Fix directly, minimal edits, only in the unit folders of your task. Then tst.js on all their lessons from that build (2–3 at a time, timeout 600000), label checker at 0 for your modules, and LOOK at phone and notebook screenshots of at least one lesson per module. Two CPUs are shared: one browser at a time. Temporary files only in `.nw/<review name>`. No git, no sub-agents. Reply ≤ 10 lines.

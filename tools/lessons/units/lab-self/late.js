@@ -28,7 +28,7 @@
     {n:"It’s already done",v:{s:[["I wish","n"],["you hadn’t","k"],["told them","v"]]},u:"Use I wish, hadn’t and the participle.",e:"I wish you [hadn’t told] everyone."},
     {n:"It’s a habit",v:{s:[["I wish","n"],["you’d","k"],["stop","v"],["calling so early","n"]]},u:"Use I wish, would and the verb.",e:"I wish you[’d stop] calling me at seven."}],
   bad:["I'd rather you don't tell anyone.",'I\'d rather you <b class="gsy">didn\'t tell</b> anyone.'],
-  tip:'Portuguese also goes back to a past form: “Preferia que você não <b>contasse</b>” is I\'d rather you <b class="gsy">didn\'t tell</b> anyone. English has no that and no to here.',
+  tip:'Portuguese also goes back to a past form: “Preferia que você não <b>contasse</b>” is I\'d rather you <b class="gsy">didn\'t tell</b> anyone. There is no to here, and that is usually left out.',
   qs:[["I'd rather you ___ my surname online.",["didn't use","don't use","not to use"]],
       ["Your friend gave your number to a stranger yesterday. What do you say?",["I wish you hadn't done that.","I wish you won't do that again.","I wish you didn't do that yesterday."]],
       ["“I'd rather you left it.” What should Priya do about the chat?",["Nothing more.","Write an apology.","Leave the group."]]]};
@@ -46,11 +46,13 @@
   ["I regret not saying no at the start.","ONLY","If","no at the start!",["only I had said"],["would","say","have"],"If only and the past perfect show a strong regret."],
   ["I'd prefer to talk about it face to face.","RATHER","I","about it face to face.",["would rather talk"],["to","talking","prefer"],"The verb comes right after rather, with no to."]
  ].forEach(function(r){KWT.push(r.concat([id]))});
- /* Advanced Lab: the same game, with no exam words (the Cambridge version stays in the other modules) */
+ /* no mini exam in the Lab, nor for a Lab student in the other modules (c1-6 is the optional exam module); formal register (lift) comes after c1-4 */
+ (function(){var hg=hasGame;hasGame=function(m,k){if(m&&k==="mock"&&(m.trk==="lab"||m.id!=="c1-6"&&typeof obLab==="function"&&obLab()))return false;if(m&&k==="lift"&&(m.id===id||m.id==="lab-ideas"))return false;return hg.apply(this,arguments)}})();
+ /* Advanced Lab, and every module of a Lab student: the same game, with no exam words (the Cambridge version stays in the other modules) */
  if(typeof wkwt==="function"&&GAMES.kwt){var s=String(wkwt);
   [["🎓 Part 4 · Key word transformation","🗜️ Say it another way"],['"Task "+Math.min(ri+1,ROUNDS)+" / "+ROUNDS+" · "+marks+" marks"','"Sentence "+Math.min(ri+1,ROUNDS)+" / "+ROUNDS'],["Two marks! Perfect.","Perfect!"],["Exactly what the examiner wants.","That sounds really natural."],["Half right: 1 mark! Look at the other half.","Half right! Look at the other half."],['"✓ Correct · 2 marks":hm?"½ 1 mark · Answer":"✗ Answer · 0 marks"','"✓ Correct":hm?"½ Half right":"✗ Answer"'],['" transformations · "+marks+" / "+(2*ROUNDS)+" marks"','" sentences"']
   ].forEach(function(r){if(s.indexOf(r[0])<0)console.error("lab kwt: "+r[0]);s=s.split(r[0]).join(r[1])});
-  var labK=(0,eval)("("+s+")"),k0=GAMES.kwt,h0=HOW.kwt,c0=COACH.kwt,isLab=function(m){m=m&&(m.base||m);return !!m&&m.trk==="lab"},
+  var labK=(0,eval)("("+s+")"),k0=GAMES.kwt,h0=HOW.kwt,c0=COACH.kwt,isLab=function(m){m=m&&(m.base||m);return !!m&&(m.trk==="lab"||m.id!=="c1-6"&&typeof obLab==="function"&&obLab())},
    c1=[[".kwtask","The same meaning, in different words."]].concat(c0.slice(1));
   GAMES.kwt=function(m){var L=isLab(m);COACH.kwt=L?c1:c0;return (L?labK:k0).apply(this,arguments)};
   HOW.kwt=function(){var a=h0.apply(this,arguments);return cur&&isLab(mod(cur.m))?a.map(function(x){return [x[0],x[1].replace(" per task, like a real exam"," per sentence")]}):a};

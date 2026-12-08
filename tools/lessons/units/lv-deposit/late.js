@@ -22,7 +22,7 @@
    leg:leg("Rosa = as provas e a história","Amarelo = o que as provas indicam"),
    tip:'Must be é um palpite sobre agora: It must be old. Para o passado, use '+Y("must have been")+': It '+Y("must have been")+' there before.'}};
  GSL[ID][C]={
-  story:'135 pounds '+R("are")+' missing. You '+R("stay")+' calm: “I '+Y("should have received")+' nine hundred.” Nobody '+R("called")+' you before: “Somebody '+Y("could have phoned")+' me.” Ms Bevan '+R("agrees")+': “You '+Y("should have been told")+'.” Then she '+R("sees")+' your receipt for two keys: “We '+Y("shouldn't have charged")+' you!”',
+  story:'135 pounds '+R("is")+' missing. You '+R("stay")+' calm: “I '+Y("should have received")+' nine hundred.” Nobody '+R("called")+' you before: “Somebody '+Y("could have phoned")+' me.” Ms Bevan '+R("agrees")+': “You '+Y("should have been told")+'.” Then she '+R("sees")+' your receipt for two keys: “We '+Y("shouldn't have charged")+' you!”',
   leg:leg("Pink = what really happened","Yellow = what was right, wrong or possible"),
   rule:"Talk about what should have happened. Don't attack the person.",
   uses:[
@@ -31,16 +31,16 @@
    {n:"An easy thing nobody did",v:{s:[["Somebody","n"],["could have","k"],["phoned me","v"]],note:"It was possible, but it didn’t happen."},u:"The word “somebody” sounds softer than “you”.",e:"Somebody [could have phoned] me."}],
   form:["I "+Y("should have")+" + participle","I had to do it, or it had to happen","I "+Y("should have been")+" + participle","another person had to do it"],
   ex:["This "+Y("should have been")+" in the contract.","You "+Y("could")+" at least "+Y("have sent")+" an email."],
-  pt:"Eu devia ter sido avisado = I should have been told · Alguém podia ter me ligado = Somebody could have phoned me",
+  pt:"Eu devia ter sido avisado(a) = I should have been told · Alguém podia ter me ligado = Somebody could have phoned me",
   bad:["I should have told about the fee. Nobody told me!","I "+Y("should have been told")+" about the fee."],
-  tip:'In Portuguese, you need “sido”: eu devia ter sido avisado. In English, you need '+Y("been")+': I '+Y("should have been told")+'.',
+  tip:'In Portuguese, you need “sido”: eu devia ter sido avisado(a). In English, you need '+Y("been")+': I '+Y("should have been told")+'.',
   qs:[["The keys ___ to my new address, but they went to the old one.",["should have been sent","should have sent","should been sent"]],["The office ___ me a new bill. They had my email!",["could have sent","could have send","can have sent"]],["What changes Ms Bevan's mind about the key?",["A paper from Gareth.","A photo of the door.","A call from the bank."]]],
   ptx:{rule:"Fale do que devia ter acontecido. Não ataque a pessoa.",n:["Diga qual era o certo","Eles é que deviam avisar","Algo fácil que ninguém fez"],u:["Comece com o valor certo ou a atitude certa.","Use been + particípio quando a outra pessoa é que devia agir.","A palavra “somebody” soa mais suave do que “you”."],note:[null,null,"Era possível, mas não aconteceu."],
    leg:leg("Rosa = o que aconteceu de verdade","Amarelo = o que era certo, errado ou possível"),
-   tip:'Em português, você precisa de “sido”: eu devia ter sido avisado. Em inglês, você precisa de '+Y("been")+': I '+Y("should have been told")+'.'}};
+   tip:'Em português, você precisa de “sido”: eu devia ter sido avisado(a). Em inglês, você precisa de '+Y("been")+': I '+Y("should have been told")+'.'}};
  if(typeof GXWHY!=="undefined")GXWHY[ID]=[
   {x:["It must been there before","I can't have did it"],pt:["[Deve ter sido] o agente.","[Não posso ter sido] eu."],en:["It [must have been] the agent.","It [can't have been] me."],tip:"Use must or can't, and then have + participle."},
-  {x:["I should have told about the fee","They could asked me"],pt:["Eu [devia ter sido avisado].","Alguém [podia ter me ligado]."],en:["I [should have been told].","Somebody [could have phoned] me."],tip:"If another person had to act, use been + participle."}];
+  {x:["I should have told about the fee","They could asked me"],pt:["Eu [devia ter sido avisado(a)].","Alguém [podia ter me ligado]."],en:["I [should have been told].","Somebody [could have phoned] me."],tip:"If another person had to act, use been + participle."}];
  if(typeof PTX_CAN!=="undefined")PTX_CAN[ID]="Eu consigo usar provas para mostrar quem causou um estrago e reclamar com calma de uma cobrança errada.";
  if(typeof LESSON_GAME!=="undefined")LESSON_GAME[ID]=["duel","race"];
 })();
