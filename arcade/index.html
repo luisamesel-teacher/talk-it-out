@@ -56744,7 +56744,7 @@ var LSANC={"a1-4|g":{1:5},"a1-4#3|g":{0:3}};
     if(on){var X=miss(m,on),N=lsCount(m.id);if(X.length)el.appendChild(h("p",null,X.length===N?"This module has no "+info(on)[2]+" version yet. You see the general one.":"Still general: Lesson "+X.join(", ")))}
     return el}
   var mp=modHub;modHub=function(m,sub){if(tv()){try{goalvSync()}catch(e){}}var r=mp.apply(this,arguments);
-    try{var a=document.getElementById("app"),o=a&&a.querySelector(".tvg");if(o)o.remove();if(a&&!sub&&tv()&&m&&INPUT2[m.id]&&M.indexOf(m)>=0)a.insertBefore(barEl(m),a.firstChild)}catch(e){console.error(e)}return r};
+    try{var a=document.getElementById("app"),o=a&&a.querySelector(".tvg");if(o)o.remove();if(a&&!sub&&!/^#?(home)?$/.test(location.hash)&&tv()&&m&&INPUT2[m.id]&&M.indexOf(m)>=0)a.insertBefore(barEl(m),a.firstChild)}catch(e){console.error(e)}return r};
   var ts=tvSet;tvSet=function(v){if(!v)off();return ts.apply(this,arguments)};
   var gs=ghostStart;ghostStart=function(){off();return gs.apply(this,arguments)};
   var st=document.createElement("style");st.textContent=".tvg{max-width:760px;margin:0 auto 12px}.tvg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.tvg-row>b{font-size:16px;margin-right:4px}.tvg p{margin:8px 0 0;font-size:15px;color:var(--muted)}"+
@@ -56807,8 +56807,14 @@ var LSANC={"a1-4|g":{1:5},"a1-4#3|g":{0:3}};
       var end=a.querySelector("section.card>h2");if(end&&!end._h){end._h=1;[].forEach.call(a.querySelectorAll("section.card>.rowend>.hint"),function(x){x.textContent=x.textContent.replace(/^\d+ mistakes? → /,"").split(/: /)[0]});var row=[].filter.call(a.querySelectorAll("section.card>.rowend"),function(x){return x.querySelector(".btn")}).pop();if(row){if(H){row.innerHTML="";hwNext(row,H.id)}else if(row.firstChild)row.firstChild.textContent="My mistakes"}}}
     mo.observe(a,{childList:true,subtree:true});fix()};
   /* ---- homework ---- */
+  /* one at a time (08/12, Luisa): only the newest homework counts; older unfinished ones never come back (S.hwCut), nor after it is done, deleted or a week old. With none waiting, one catch-up. */
+  CU_MAX=1;
+  hwPending=function(){var R=hwList().filter(function(w){return !w.cu}),n=R.reduce(function(a,w){return !a||(w.created||0)>(a.created||0)?w:a},null);
+    if(n&&(n.created||0)>=(S.hwCut||0)){S.hwCut=n.created||0;if(!n.doneAt&&Date.now()<=n.due)return [n]}
+    try{return cuActive().filter(cuReady).slice(0,1)}catch(e){return []}};
+  var mk=hwMake;hwMake=function(){var w=mk.apply(this,arguments);if(w){var k=0;S.hw=hwList().filter(function(x){return x.cu||++k<=20})}return w};
   function open1(w){for(var i=0;i<w.tasks.length;i++){var k=w.tasks[i];if(k.best==null&&!(k.unlock&&k.unlock>today()))return i}return -1}
-  function can(){return hwPending().filter(function(w){return open1(w)>=0})}
+  function can(){return hwPending().filter(function(w){return !w.cu&&open1(w)>=0})}
   function hwNext(row,id){var w=hwList().filter(function(x){return x.id===id})[0],i=w?open1(w):-1;
     if(i>=0)row.appendChild(h("button",{type:"button",class:"btn",onclick:function(){hwStart(w,i)}},"Next homework task →"));
     row.appendChild(h("button",{type:"button",class:"btn"+(i>=0?" ghost":""),onclick:function(){go("homework")}},i>=0?"My homework":"✓ Back to homework"))}
@@ -56823,10 +56829,13 @@ var LSANC={"a1-4|g":{1:5},"a1-4#3|g":{0:3}};
   window.addEventListener("hashchange",function(){document.body.classList.remove("hwm-q")});
   var ot=obToday;obToday=function(){var r=ot.apply(this,arguments);strip();return r};
   var hm=home;home=function(){var r=hm.apply(this,arguments);strip();return r};
+  /* Teacher view (08/12, Luisa): "Today" is the same Home the student has; the list of everything stays at #catalogue ("All content" in the teacher band) */
+  var lo=lmOn;lmOn=function(){if(window.TIO_TEACHER&&tvOn()&&/^#?(home)?$/.test(location.hash))return !!(S&&S.ob&&S.name&&!window.NINTH);return lo.apply(this,arguments)};
+  var br=bar;bar=function(){var r=br.apply(this,arguments);try{var t=document.getElementById("tvband");if(t&&!t._a){t._a=1;t.firstChild.textContent="👀 Teacher view";t.insertBefore(h("button",{type:"button",class:"tv-all",onclick:function(){go("catalogue")}},"All content"),t.lastChild)}}catch(e){}return r};
   var st=document.createElement("style");st.textContent=".hwm{max-width:720px;margin:0 auto;display:grid;gap:12px;padding-bottom:88px}.hwm h1,.hwm>p{margin:0}.hwm .nbgroup{margin:0}.hwm-r{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:16px}.hwm-r p{margin:4px 0 0;font-size:16px}.hwm-r b{font-size:18px}.hwm-r .btn{flex:none}"+
-    "body.hwm-q .qwtoast{display:none!important}#app.hwm-rm .mhead{margin:0 auto 12px}#app.hwm-rm .mhead h1{font-size:28px;margin:4px 0}#app.hwm-rm .opts{margin-top:12px;gap:8px}#app.hwm-rm .opt{min-height:48px;padding-top:8px;padding-bottom:8px}#app.hwm-rm .rmfb .fb{margin-top:8px}#app.hwm-rm section.card{padding:16px}#app.hwm-rm section.card>.rowend{margin-top:8px;align-items:center;flex-wrap:nowrap}#app.hwm-rm section.card>.rowend>.hint{margin:0}"+
+    "#tvband{white-space:nowrap}#tvband .tv-all{background:transparent;color:#ffd166;border:2px solid #ffd166}body.hwm-q .qwtoast{display:none!important}#app.hwm-rm .mhead{margin:0 auto 12px}#app.hwm-rm .mhead h1{font-size:28px;margin:4px 0}#app.hwm-rm .opts{margin-top:12px;gap:8px}#app.hwm-rm .opt{min-height:48px;padding-top:8px;padding-bottom:8px}#app.hwm-rm .rmfb .fb{margin-top:8px}#app.hwm-rm section.card{padding:16px}#app.hwm-rm section.card>.rowend{margin-top:8px;align-items:center;flex-wrap:nowrap}#app.hwm-rm section.card>.rowend>.hint{margin:0}"+
     "#app.hwm-rm>*{max-width:640px;margin-left:auto;margin-right:auto}#app.hwm-rm{padding-bottom:96px}#app.hwm-rm .rmfb .rowend{justify-content:flex-start;margin-top:12px}"+
-    ".hwm-s{display:flex;align-items:center;gap:12px;width:100%;max-width:480px;margin:0 auto 12px;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid #4cc9f0;border-bottom-width:4px;background:#1f2456;color:#eef1f8;font:inherit;text-align:left;cursor:pointer}.hwm-s>span:first-child{font-size:24px;line-height:1}.hwm-s>span:nth-child(2){flex:1;min-width:0}.hwm-s b{display:block;font-size:16px}.hwm-s small{display:block;font-size:14px;color:var(--muted)}.hwm-go{font-weight:800;color:#ffd166;font-size:16px}.hwm-s:hover,.hwm-s:focus-visible{border-color:#ffd166}";document.head.appendChild(st);
+    ".hwm-s{display:flex;align-items:center;gap:12px;width:100%;max-width:480px;margin:12px auto;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid #4cc9f0;border-bottom-width:4px;background:#1f2456;color:#eef1f8;font:inherit;text-align:left;cursor:pointer}.hwm-s>span:first-child{font-size:24px;line-height:1}.hwm-s>span:nth-child(2){flex:1;min-width:0}.hwm-s b{display:block;font-size:16px}.hwm-s small{display:block;font-size:14px;color:var(--muted)}.hwm-go{font-weight:800;color:#ffd166;font-size:16px}.hwm-s:hover,.hwm-s:focus-visible{border-color:#ffd166}";document.head.appendChild(st);
 })();
 </script>
 </body></html>
