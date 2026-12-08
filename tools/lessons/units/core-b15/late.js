@@ -1,7 +1,7 @@
 /* b1-5 Opinions · one point per lesson (numbers are the FINAL ones) */
 (function(){
  var id="b1-5",I=INPUT2[id],m=mod(id),G=GSL[id],
-  V="Verb + -ing or to + verb",R="Relative clauses, level 2",D="Indirect questions",C="Contrast: although, despite, whereas",P="Purpose: to, so that, in order to",
+  V="Verb + -ing or to + verb",R="Relative clauses, level 2",D="Indirect questions",C="Contrast: although, even though, despite",P="Purpose: to, so that, in order to",
   leg=function(a,b){return '<div class="gsleg"><span><i class="gsdot"></i>'+a+'</span><span><i class="gsdot" style="background:var(--gsy)"></i>'+b+'</span></div>'},
   vis=function(al,L){return '<div role="img" aria-label="'+al+'" class="gsvis">'+L.map(function(x){return '<span style="color:var(--muted)">'+x[0]+'</span><b class="gsy">'+x[1]+'</b><span>'+x[2]+'</span>'}).join("")+'</div>'},
   y=function(s){return '<b class="gsy">'+s+'</b>'},r=function(s){return '<b class="gsr">'+s+'</b>'},

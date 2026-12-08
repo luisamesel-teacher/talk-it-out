@@ -30,8 +30,8 @@ LSNEW["b1-5"]={
   ["Why might Leo say no this time?",["The last job was hard on his body.","He hasn't got enough time this year.","He doesn't like the sound of a piano."],"inference","He carried the sofa, and he still talks about his back. ⟦Ele carregou o sofá e até hoje reclama das costas.⟧"],
   ["Why do you suggest the guitar to Theo?",["It's easier to take up the stairs.","It's better for the new neighbours.","It's cheaper than piano lessons."],"inference","There are four floors with no lift, and a piano is very heavy. ⟦São quatro andares sem elevador, e um piano é muito pesado.⟧"]],
  ans:[-1,3,8,12],
- nuT:"Contrast: although, despite, whereas",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
- nuEx:{"Contrast: although, despite, whereas":["Riverside is quiet, whereas Oak Hill never sleeps.","Although the kitchen is tiny, the living room is huge.","I loved it, despite the stairs.","Despite having only two shops, Riverside feels like home."]},
+ nuT:"Contrast: although, even though, despite",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"Contrast: although, even though, despite":["Riverside is quiet, whereas Oak Hill never sleeps.","Although the kitchen is tiny, the living room is huge.","I loved it, despite the stairs.","Despite having only two shops, Riverside feels like home."]},
  prodStep:"Your turn: Your area, good and bad",prodTitle:["Tell a friend about your area","Conte a um amigo como é o seu bairro"],prodIntro:["A friend wants to move to your area. Write 3 honest sentences about the good and the bad sides.","Um amigo quer se mudar para o seu bairro. Escreva 3 frases sinceras sobre os lados bons e ruins."],prodDone:["Real task: describe your area","Tarefa real: descreva o seu bairro"],prodUnit:["sentences","frases"],
  prod:[
   ["A good side and a bad side, with although","Um lado bom e um lado ruim, com although","Although my street is noisy, I love living here."],
