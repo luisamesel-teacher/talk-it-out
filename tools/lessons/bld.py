@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""bld.py NAME unit1 [unit2…]  → /home/claude/talk-it-out/.nw/NAME/draft-k3x9q/index.html with the units inside (preview)
+"""bld.py NAME unit1 [unit2…]  → /home/claude/talk-it-out/.nw/NAME/draft-k3x9q/index.html (and arcade) with the units inside (preview)
    bld.py --repo unit1…         → writes the units into the real files (always all the units: what is not in units/ leaves the page)"""
 import sys,os,re,json,shutil,subprocess
 S=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(S))
@@ -64,10 +64,10 @@ else:
     for x in ['img','media']:
         if not os.path.exists(f'{o}/{x}'): os.symlink(f'{R}/{x}',f'{o}/{x}')
     shutil.rmtree(o+'/tools',ignore_errors=True); shutil.copytree(R+'/tools',o+'/tools')
-    open(o+'/arcade/index.html','w').write('/*QL-DATA*//*QL-END*/')
-    t=rd(R+'/draft-k3x9q/index.html')
-    for k,x in slot.items(): t=put(t,k,x)
-    open(o+'/draft-k3x9q/index.html','w',encoding='utf8').write(t)
+    for d in ['draft-k3x9q','arcade']:
+        t=rd(f'{R}/{d}/index.html')
+        for k,x in slot.items(): t=put(t,k,x)
+        open(f'{o}/{d}/index.html','w',encoding='utf8').write(t)
     labels(o+'/tools/labels'); subprocess.run(['node',o+'/tools/labels/build.js'],check=True)
     # syntax of every inline script
     h=rd(o+'/draft-k3x9q/index.html'); n=0
