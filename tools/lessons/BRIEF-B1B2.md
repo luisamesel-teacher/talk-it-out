@@ -34,7 +34,7 @@ An old game sentence whose wrong version is possible English, or that has two ri
 
 ## Interest modules (2 lessons, like `units/wk-1-team`) and Advanced Lab
 Unit files: `mod.js` (addTopic…), `late.js` (decks, `LESSON_GAME`), `bank.tsv`, `titles.json` when the title of the point is new (map it to the plan's label). Module ids and track are given in your task. The point is RECYCLED from the main path, with something added (column "Soma" of the plan): the title should say it (e.g. "Talking about arrangements: I'm meeting the team at ten"). Slides short, centred on the situation and the added part. Lesson 1: 52 Q + 52 Z + 52 B of its label; Lesson 2: 16 Q + 12 Z + 12 B. "You" = man or woman, no name.
-`trk`: "work", "living", "travel", "talk" (Conversation) or "lab". Registration, position in the path and pictures of the map are done by the main session.
+`trk`: "work", "living", "travel", "talk" (Conversation) or "lab". End `mod.js` with one line, `XREG("your-id");`: position, goals and map come from the table XPOS (README). New core modules: `addCore("b2-4",{…})`. A lesson can bring its own emojis: `sit.pic`.
 Old interest modules that are being adjusted: one point per lesson (the plan says which, section 5 types 2 and 3); Lesson 2 uses a point in a harder problem; warm/brk/ans/labels/games as above.
 
 ## Final reply ≤ 10 lines: new, changed, counts per lesson (Q/Z/B of the own label), tests, real doubts only.
