@@ -116,4 +116,4 @@ INPUT2["wk-cust"].l2={who:"Customer",name:"Mr Reid",
   ["We're sorry. We ___ your order to the wrong address yesterday.",["sent","send","did sent"],"grammar","Yesterday is in the past. The past of send is sent."],
   ["Your wife ___ call us again. I have all the information.",["doesn't have to","don't have to","mustn't to"],"grammar","This is from Lesson 1. It isn't necessary, so use doesn't have to."]],
  cans:[["I can offer help to a customer: I'll check your order now.","Eu sei oferecer ajuda a um cliente: I'll check your order now."],["I can make a promise: It won't happen again.","Eu sei fazer uma promessa: It won't happen again."],["I can explain what went wrong: We sent the wrong tent.","Eu sei explicar o que deu errado: We sent the wrong tent."]]};
-XREG("wk-cust");
+XREG("wk-cust",{goals:"fun"});

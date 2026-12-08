@@ -2379,9 +2379,9 @@ body[data-page="game"] .gtop .diff .lvpill small{font-size:11px;letter-spacing:0
    A new module: one line after it, XREG("wk-busy") (tools/lessons/README.md). */
 var XPOS={
 A1:{travel:"tr-hotel tr-tickets tr-coffee tr-help",live:"lv-home lv-neigh lv-errand",work:"firstjob wk-team wk-phone"},
-A2:{travel:"transport airport market eatout doctor pharmacy money",live:"transport renting market health doctor pharmacy money",work:"office wk-busy wk-cust wk-event wk-train money",talk:"- - - eatout - cv-met"},
-B1:{travel:"tr-locals tr-plan tr-road safety tr-review",live:"flatmates lv-bins lv-habits safety bankreg",work:"work meetings wk-ready wk-wrong - tech",talk:"- planet - - - tech",exam:"- - - - - planet"},
-B2:{travel:"tr-story tr-luggage tr-fixed tr-halfway",live:"lv-intro lv-deposit lv-landlord abroad",work:"results wk-lessons calls wk-hand",talk:"- - - - cv-people",exam:"- - - - abroad"},
+A2:{travel:"transport airport market eatout doctor pharmacy money",live:"transport renting market health doctor pharmacy money",work:"office - - - - money",talk:"- - - eatout - cv-met"},
+B1:{travel:"- - - safety",live:"flatmates lv-bins lv-habits safety bankreg",work:"work meetings - - - tech",talk:"- planet - - - tech",exam:"- - - - - planet"},
+B2:{travel:"-",live:"lv-intro lv-deposit lv-landlord abroad",work:"results - calls",talk:"- - - - cv-people",exam:"- - - - abroad"},
 C1:{lab:"lab-self lab-ideas lab-word lab-tone persuade",exam:"- - - - - persuade"}};
 var XAT=null,XNEW={};/* XNEW: core modules created after the first students (addCore) */
 function xList(lv,g){var s=(XPOS[lv]||{})[g],o=[];if(s)s.split(" ").forEach(function(w,i){w.split("+").forEach(function(id){if(id!=="-")o.push([id,i+1])})});return o}
@@ -35840,7 +35840,7 @@ GOALV.travel["a1-5"].l4={who:"Receptionist",name:"Emma",
       for(var n=2;n<=9;n++){var D=v["l"+n];if(!D||!I["l"+n])continue;N["l"+n]=Object.assign({},I["l"+n],strip(D,true));if(D.cuts)LSCUTS[id+"#"+n]=D.cuts}
       INPUT2[id]=N})}
   function sync(){try{var g=key();if(g!==ON)apply(g)}catch(e){console.error(e)}}
-  window.goalvSync=sync;window.goalvOn=function(){return ON};window.goalvOrig=function(){return ORIG};
+  /* versions added at the end of the page (tools/lessons, V(…)) */window.goalvRe=function(){var g=ON;if(g)restore();ON=null;sync()};window.goalvSync=sync;window.goalvOn=function(){return ON};window.goalvOrig=function(){return ORIG};
   var a0=app;app=function(){sync();return a0.apply(this,arguments)};
   var l0=lesson;lesson=function(){sync();return l0.apply(this,arguments)};
   var n0=lessonN;lessonN=function(){sync();return n0.apply(this,arguments)};
@@ -35853,7 +35853,7 @@ var GOALV_GS={travel:{"a1-1": {"Verb to be": {"story": "It<b class=\"gsy\">'s</b
   function gsV(m,D,t){var g=window.goalvOn&&goalvOn(),id=String(((m&&m.base)||m||{}).id||"").split("#")[0],V=g&&GOALV_GS[g]&&GOALV_GS[g][id]&&GOALV_GS[g][id][t];if(!V)return D;
     var k=g+"|"+id+"|"+t;if(C[k]&&C[k].b===D)return C[k].d;var R=Object.assign({},D);
     Object.keys(V).forEach(function(f){if(f!=="rep"&&f!=="ptx")R[f]=V[f]});
-    if(V.rep&&D.vis){var v=D.vis;V.rep.forEach(function(p){v=v.split(p[0]).join(p[1])});R.vis=v}
+    if(V.rep)["vis","aria","tl","vrows","vnow"].forEach(function(f){if(D[f]==null||V[f]!==undefined)return;var o=typeof D[f]!=="string",q=function(x){return o?JSON.stringify(String(x)).slice(1,-1):x},v=o?JSON.stringify(D[f]):D[f];V.rep.forEach(function(p){v=v.split(q(p[0])).join(q(p[1]))});try{R[f]=o?JSON.parse(v):v}catch(e){}})
     if(V.ptx&&D.ptx)R.ptx=Object.assign({},D.ptx,V.ptx);C[k]={b:D,d:R};return R}
   window.goalvGs=gsV;
   lsGs=function(m,s,b){try{if(s&&s.gs){if(!s.gs0)s.gs0=s.gs;s.gs=gsV(m,s.gs0,s.p&&s.p.t)}}catch(e){console.error(e)}return g0.apply(this,arguments)}})();

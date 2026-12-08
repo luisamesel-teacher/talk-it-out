@@ -119,4 +119,4 @@ INPUT2["wk-ready"].l2={who:"Coworker",name:"Felix",
   ["Has the bank called? — No, they haven't called ___.",["yet","already","just"],"grammar","Use yet at the end of a negative sentence. The call is still possible."],
   ["The photos ___ ready tonight. I'm not sure.",["might be","will definitely be","might"],"grammar","You aren't sure, so it's only possible: they might be ready."]],
  cans:[["I can find a kind reason for a silence: He must be really busy.","Eu sei achar um motivo gentil para um silêncio: He must be really busy."],["I can say what isn't possible: He can't be angry.","Eu sei dizer o que não é possível: He can't be angry."],["I can write a reminder that isn't rude: You must be very busy, so I'll be quick.","Eu sei escrever um lembrete sem ser grosseiro(a): You must be very busy, so I'll be quick."]]};
-XREG("wk-ready");
+XREG("wk-ready",{goals:"fun"});

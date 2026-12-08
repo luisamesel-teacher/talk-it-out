@@ -120,4 +120,4 @@ INPUT2["tr-halfway"].l2={who:"Friend",name:"Freya",
   ["Take some cash. The market ___ likely to accept cards.",["isn't","doesn't","won't"],"grammar","Likely is an adjective, so it needs be: isn't likely to. ⟦Likely é adjetivo e precisa de be: isn't likely to.⟧"],
   ["I can't meet you at two tomorrow. I ___ the river then.",["'ll be crossing","'ll have cross","'ll crossing"],"grammar","At two, the action is in progress: will be + -ing. ⟦Às duas, a ação está em andamento: will be + -ing.⟧"]],
  cans:[["I can say what the total will be on a certain day: By Friday, we'll have visited six countries.","Eu sei dizer qual vai ser o total num certo dia: By Friday, we'll have visited six countries."],["I can ask about a total: How much will we have saved by the end?","Eu sei perguntar sobre um total: How much will we have saved by the end?"],["I can say that it will be too late: By the time we get there, it'll have closed.","Eu sei dizer que vai ser tarde demais: By the time we get there, it'll have closed."]]};
-XREG("tr-halfway");
+XREG("tr-halfway",{goals:"fun"});

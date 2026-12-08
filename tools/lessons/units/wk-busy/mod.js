@@ -113,4 +113,4 @@ INPUT2["wk-busy"].l2={who:"Coworker",name:"Megan",
   ["I'm on the phone. ___ the door, please?",["Could you close","You could close","Could you to close"],"grammar","For a polite request, use Could you + verb, with no to."],
   ["We're meeting the students at the front door ___ Monday at ten.",["on","in","at"],"grammar","Use on with days and at with hours: on Monday at ten."]],
  cans:[["I can share the jobs at work: I'll do the paperwork.","Eu sei dividir as tarefas no trabalho: I'll do the paperwork."],["I can use make with the right words: make a phone call, make a decision.","Eu sei usar make com as palavras certas: make a phone call, make a decision."],["I can ask a coworker for help: Could you give me a hand?","Eu sei pedir ajuda a um colega: Could you give me a hand?"]]};
-XREG("wk-busy");
+XREG("wk-busy",{goals:"fun"});

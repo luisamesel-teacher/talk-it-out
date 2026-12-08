@@ -117,4 +117,4 @@ INPUT2["tr-luggage"].l2={who:"Claims department",name:"Colin",
   ["It's 20 June today. I ___ for my refund since 1 June.",["have been waiting","had been waiting","am waiting"],"grammar","You're still waiting today, so use have been + -ing. ⟦Você ainda espera hoje, então use have been + -ing.⟧"],
   ["My claim isn't in the system. It ___ by accident.",["must have been deleted","must have deleted","must been deleted"],"grammar","Somebody deleted it, but you don't know who: must have been + participle. ⟦Alguém apagou, mas você não sabe quem: must have been + particípio.⟧"]],
  cans:[["I can say exactly how long a problem had been happening: I'd been queuing since one o'clock.","Eu sei dizer exatamente há quanto tempo um problema acontecia: I'd been queuing since one o'clock."],["I can separate the past from today: I'd been waiting for an hour. I've been waiting since May.","Eu sei separar o passado de hoje: I'd been waiting for an hour. I've been waiting since May."],["I can ask a company for my money back with facts, not anger.","Eu sei pedir o meu dinheiro de volta a uma empresa com dados, sem brigar."]]};
-XREG("tr-luggage");
+XREG("tr-luggage",{goals:"fun"});

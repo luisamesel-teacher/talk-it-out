@@ -119,4 +119,4 @@ INPUT2["tr-plan"].l2={who:"Roommate",name:"Ingrid",
   ["If you arrive before me, ___ the bed by the window.",["take","taking","to take"],"grammar","This is a real plan with an instruction, so start with the verb. ⟦É um plano real com uma instrução, então comece com o verbo.⟧"],
   ["You're very tired. You ___ drive tonight.",["shouldn't","don't should","shouldn't to"],"grammar","For direct advice, use shouldn't + verb. ⟦Para um conselho direto, use shouldn't + verbo.⟧"]],
  cans:[["I can ask for advice: What would you do in my place?","Eu sei pedir um conselho: What would you do in my place?"],["I can give advice: If I were you, I'd talk to the person.","Eu sei dar um conselho: If I were you, I'd talk to the person."],["I can imagine how somebody feels: How would you feel if somebody told you?","Eu sei imaginar como alguém se sente: How would you feel if somebody told you?"]]};
-XREG("tr-plan");
+XREG("tr-plan",{goals:"fun"});

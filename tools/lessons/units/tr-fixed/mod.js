@@ -121,4 +121,4 @@ INPUT2["tr-fixed"].l2={who:"Hotel manager",name:"Mr Beaumont",
   ["We'd like to leave at five, ___ avoid the traffic.",["in order to","so that","for to"],"grammar","Before a verb, use in order to. ⟦Antes do verbo, use in order to.⟧"],
   ["Could the hotel ___ my jacket cleaned by tomorrow?",["have","make","do"],"grammar","Someone else will do the job: have + object + participle. ⟦Outra pessoa vai fazer o serviço: have + objeto + particípio.⟧"]],
  cans:[["I can make a special request: I was wondering if we could have a room with a view.","Eu sei fazer um pedido especial: I was wondering if we could have a room with a view."],["I can give a reason for my request: so that my partner doesn't find it.","Eu sei dar o motivo do meu pedido: so that my partner doesn't find it."],["I can ask people politely not to do something: Would you mind not mentioning it?","Eu sei pedir com educação que não façam algo: Would you mind not mentioning it?"]]};
-XREG("tr-fixed");
+XREG("tr-fixed",{goals:"fun"});

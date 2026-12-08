@@ -130,4 +130,4 @@ INPUT2["tr-review"].l2={who:"Friend",name:"Omar",
   ["The view from our window was ___ amazing!",["absolutely","very","a bit"],"grammar","Amazing is already strong, so it goes with absolutely. ⟦Amazing já é forte, então combina com absolutely.⟧"],
   ["Do you know ___ the hotel has answered my review?",["if","has","what"],"grammar","The answer is yes or no, so use if. ⟦A resposta é sim ou não, então use if.⟧"]],
  cans:[["I can write a fair review: Although the room was tiny, it was spotless.","Eu sei escrever uma avaliação justa: Although the room was tiny, it was spotless."],["I can make a problem sound small: Despite one cold shower, I'd stay here again.","Eu sei deixar um problema parecer pequeno: Despite one cold shower, I'd stay here again."],["I can say that something surprised me: It was delicious, even though I had to wait.","Eu sei dizer que algo me surpreendeu: It was delicious, even though I had to wait."]]};
-XREG("tr-review");
+XREG("tr-review",{goals:"fun"});

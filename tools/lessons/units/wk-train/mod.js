@@ -121,4 +121,4 @@ INPUT2["wk-train"].l2={who:"Classmate",name:"Kofi",
   ["Kofi ___ me the photos two hours ago.",["sent","has sent","has send"],"grammar","Two hours ago is a finished time, so use the past simple."],
   ["Can I use your phone? I need to ___ a call.",["make","do","say"],"grammar","With call, use make: make a call."]],
  cans:[["I can ask if a task is ready: Have you made the slides yet?","Eu sei perguntar se uma tarefa está pronta: Have you made the slides yet?"],["I can say what is done: I've already made five.","Eu sei dizer o que já está feito: I've already made five."],["I can say what isn't done: I haven't finished the last one yet.","Eu sei dizer o que falta fazer: I haven't finished the last one yet."]]};
-XREG("wk-train");
+XREG("wk-train",{goals:"fun"});

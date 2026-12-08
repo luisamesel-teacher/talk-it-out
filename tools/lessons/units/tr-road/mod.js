@@ -127,4 +127,4 @@ INPUT2["tr-road"].l2={who:"Friend",name:"Kim",
   ["Take a jacket. It ___ cold in the mountains tomorrow.",["might be","might is","might to be"],"grammar","This is a prediction. Might works for the future too, with no to. ⟦É uma previsão. Might também serve para o futuro, sem to.⟧"],
   ["I'd rather ask a farmer ___ drive round in circles.",["than","that","as"],"grammar","With I'd rather, compare two choices with than. ⟦Com I'd rather, compare duas opções com than.⟧"]],
  cans:[["I can use a clue to make a guess: The sun is behind us, so this can't be the right road.","Eu sei usar uma pista para dar um palpite: The sun is behind us, so this can't be the right road."],["I can say that something probably exists: There must be a café near here.","Eu sei dizer que algo deve existir: There must be a café near here."],["I can guess what is happening now: They must be closing.","Eu sei dar um palpite sobre o que está acontecendo agora: They must be closing."]]};
-XREG("tr-road");
+XREG("tr-road",{goals:"fun"});

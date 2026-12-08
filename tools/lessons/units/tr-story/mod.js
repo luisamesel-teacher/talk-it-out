@@ -117,4 +117,4 @@ INPUT2["tr-story"].l2={who:"Visitor",name:"Astrid",
   ["The tower leans to the left, ___ photographers happy.",["which makes","what makes","which it makes"],"grammar","Which comments on the whole idea. Don't add it. ⟦Which comenta a ideia toda. Não acrescente it.⟧"],
   ["This square ___ the fish market, but now it's full of cafés.",["used to be","use to be","is used to be"],"grammar","It was different in the past, so say used to be. ⟦No passado era diferente, então diga used to be.⟧"]],
  cans:[["I can present a place like a guide: Built in 1890, it was paid for by a farmer.","Eu sei apresentar um lugar como guia: Built in 1890, it was paid for by a farmer."],["I can put the events of a story in order: Having heard her, people decided to build a cinema.","Eu sei pôr em ordem os fatos de uma história: Having heard her, people decided to build a cinema."],["I can give a fact and comment on it: He shows everyone the best cheese bread, which nobody minds.","Eu sei dar uma informação e comentar: He shows everyone the best cheese bread, which nobody minds."]]};
-XREG("tr-story");
+XREG("tr-story",{goals:"fun"});

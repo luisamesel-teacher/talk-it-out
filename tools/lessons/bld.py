@@ -3,7 +3,7 @@
    bld.py --repo unit1…         → writes the units into the real files (always all the units: what is not in units/ leaves the page)"""
 import sys,os,re,json,shutil,subprocess
 S=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(S))
-a=sys.argv[1:]; repo=a[0]=='--repo'; name=a[0]; units=a[1:] or sorted(os.listdir(S+'/units'))
+a=sys.argv[1:]; repo=a[0]=='--repo'; name=a[0]; units=sorted(set(a[1:] or os.listdir(S+'/units')))
 if repo and set(units)!=set(os.listdir(S+'/units')): sys.exit('--repo writes ALL the units: leave the list empty')
 rd=lambda p:open(p,encoding='utf8').read() if os.path.exists(p) else ''
 slot={k:'' for k in ['core','mod','travel','late']}; bank={}; labs=[]; rel=[]; titles={}; err=0

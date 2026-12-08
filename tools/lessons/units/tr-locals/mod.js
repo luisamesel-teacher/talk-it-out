@@ -118,4 +118,4 @@ INPUT2["tr-locals"].l2={who:"Neighbour",name:"Morag",
   ["They ___ the old theatre in 2003.",["closed","used to close","have closed"],"grammar","It happened once, and we know the year, so use the past simple. ⟦Aconteceu uma vez, e o ano está na frase, então use o past simple.⟧"],
   ["My neighbour ___ tourists around the town since 2010.",["has been showing","is showing","shows"],"grammar","It started in 2010 and it continues, so use has been + -ing. ⟦Começou em 2010 e continua, então use has been + -ing.⟧"]],
  cans:[["I can say what existed in a place: There used to be forty boats here.","Eu sei dizer o que existia num lugar: There used to be forty boats here."],["I can ask about an old building: What did it use to be?","Eu sei perguntar sobre um prédio antigo: What did it use to be?"],["I can separate one event from how things were: They built the bridge in 1980.","Eu sei separar um acontecimento de como as coisas eram: They built the bridge in 1980."]]};
-XREG("tr-locals");
+XREG("tr-locals",{goals:"fun"});

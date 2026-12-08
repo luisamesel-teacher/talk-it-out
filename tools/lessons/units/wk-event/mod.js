@@ -119,4 +119,4 @@ INPUT2["wk-event"].l2={who:"Coworker",name:"Luke",
   ["This year we ___ have the party on a boat. We have the tickets!",["are going to","going to","are go to"],"grammar","It's a plan, so use are going to + verb."],
   ["The garden is ___ than the hall, so let's eat outside.",["nicer","as nice","more nice"],"grammar","With than, use the comparative: nicer."]],
  cans:[["I can say that I need more: There aren't enough chairs.","Eu sei dizer que está faltando: There aren't enough chairs."],["I can say that there is more than I need: We have too many cups.","Eu sei dizer que tem demais: We have too many cups."],["I can offer to solve a problem: I'll buy some bread.","Eu sei me oferecer para resolver um problema: I'll buy some bread."]]};
-XREG("wk-event");
+XREG("wk-event",{goals:"fun"});

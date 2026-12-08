@@ -120,4 +120,4 @@ INPUT2["wk-wrong"].l2={who:"Manager",name:"Grace",
   ["(\\bhad|'d)\\s+"+P,"Use had and the participle for the earlier fact: When you called me, I'd already left the office.","Use had e o particípio para o fato anterior: When you called me, I'd already left the office."],
   ["(\\bhadn't|\\bhad not|\\bhad never|'d never|'d not|\\b(nobody|no one|nothing) had)\\s+"+P,"Use hadn't and the participle: I hadn't seen the new address.","Use hadn't e o particípio: I hadn't seen the new address."],
   ["\\bhad to\\s+(\\w+ly\\s+)?\\w+","Use had to and the verb: I had to go back and start again.","Use had to e o verbo: I had to go back and start again."]]})();
-XREG("wk-wrong");
+XREG("wk-wrong",{goals:"fun"});

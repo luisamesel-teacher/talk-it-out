@@ -131,4 +131,4 @@ INPUT2["wk-lessons"].l2={who:"Client",name:"Ms Carver",
   ["The van went to the wrong town. We ___ the address.",["should have confirmed","should have confirm","should confirmed"],"grammar","It was the right thing to do, but nobody did it: should have + participle."],
   ["The delay was ___ a problem with the tickets.",["due to","due","because"],"grammar","Before a noun, use due to or because of."]],
  cans:[["I can explain what would have prevented a problem: If we'd tested it, we would have found the mistakes.","Eu sei explicar o que teria evitado um problema: If we'd tested it, we would have found the mistakes."],["I can show that I understand the client: If we'd told you, you could have changed your posters.","Eu sei mostrar que entendo o cliente: If we'd told you, you could have changed your posters."],["I can admit a mistake at work: That was our fault, and I'm sorry.","Eu sei admitir um erro no trabalho: That was our fault, and I'm sorry."]]};
-XREG("wk-lessons");
+XREG("wk-lessons",{goals:"fun"});

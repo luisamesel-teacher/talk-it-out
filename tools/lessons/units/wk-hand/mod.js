@@ -119,4 +119,4 @@ INPUT2["wk-hand"].l2={who:"Client",name:"Mrs Bloom",
   ["The shop isn't opening this Friday any more. We ___ it next Tuesday instead.",["'re going to open","were going to open","'re going open"],"grammar","This is the new plan, not the old one, so use be in the present."],
   ["I can't see the client at ten. I ___ the clocks then.",["'ll be testing","'ll testing","was testing"],"grammar","At ten, the action will be in progress: will be and -ing."]],
  cans:[["I can explain a plan that changed: We were going to launch on Monday, but unfortunately there's been a delay.","Eu sei explicar um plano que mudou: We were going to launch on Monday, but unfortunately there's been a delay."],["I can say sorry formally: Please accept our apologies for any inconvenience.","Eu sei pedir desculpas formalmente: Please accept our apologies for any inconvenience."],["I can give the new plan: We're going to launch on the fifteenth instead.","Eu sei dar o plano novo: We're going to launch on the fifteenth instead."]]};
-XREG("wk-hand");
+XREG("wk-hand",{goals:"fun"});
