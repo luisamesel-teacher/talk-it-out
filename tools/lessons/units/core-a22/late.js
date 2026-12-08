@@ -23,7 +23,7 @@
  I.brk=[0,4,8];I.ans=[-1,3,7,10];
  I.convQs=[
   ["What is the conversation about?",["Getting ready for a short break.","Choosing a hotel for a long holiday.","Inviting more friends to the beach."],"gist","You and Jake plan your weekend in Paraty."],
-  ["Why isn't the rain a problem for the trip?",["They aren't travelling today.","They have a big umbrella.","Their hotel is near the beach."],"inference","The rain is coming now, but the trip is in two weeks."],
+  ["Why isn't the rain a problem for the trip?",["We aren't travelling today.","We have a big umbrella.","Our hotel is near the beach."],"inference","The rain is coming now, but the trip is in two weeks."],
   ["What is true about you and diving?",["It's a wish, not a plan.","It's my plan for the trip.","It's a sport I do every year."],"paraphrase","You want to try it, but you aren't going to do it this time. Want to is a wish. Going to is a plan."],
   ["What is Jake's mistake?",["He took the wrong charger.","He lost his new charger.","He left his bag at home."],"inference","The charger in his bag is yours."]];
  I.text={genre:"Message",title:"💬 Jake → Paraty trip group",
@@ -37,7 +37,7 @@
  P.l1={sit:{t:"Planejando uma viagem de fim de semana"},
   convQs:[
    ["Sobre o que é a conversa?",["Os preparativos para uma viagem curta.","A escolha de um hotel para férias longas.","Um convite para mais amigos irem à praia."],"Você e o Jake planejam o fim de semana em Paraty."],
-   ["Por que a chuva não é um problema para a viagem?",["Eles não viajam hoje.","Eles têm um guarda-chuva grande.","O hotel deles fica perto da praia."],"A chuva está chegando agora, mas a viagem é daqui a duas semanas."],
+   ["Por que a chuva não é um problema para a viagem?",["A gente não viaja hoje.","A gente tem um guarda-chuva grande.","O nosso hotel fica perto da praia."],"A chuva está chegando agora, mas a viagem é daqui a duas semanas."],
    ["O que é verdade sobre você e o mergulho?",["É um desejo, não um plano.","É o meu plano para a viagem.","É um esporte que eu faço todo ano."],"Você quer experimentar, mas não vai fazer isso desta vez. Want to é um desejo. Going to é um plano."],
    ["Qual é o erro do Jake?",["Ele pegou o carregador errado.","Ele perdeu o carregador novo dele.","Ele deixou a mochila em casa."],"O carregador que está na mochila dele é o seu."]],
   textQs:[
@@ -84,9 +84,14 @@
    [null,null,"Depois de will, o verbo fica sem -s e sem to."],
    [null,null,"Dá para ver que vai acontecer. Use is going to."]]};
 
+ /* o exemplo de there will be fica no assunto do módulo */
+ GR[id].pts[GRIX(id,WI)].form=GR[id].pts[GRIX(id,WI)].form.map(function(f){return f[0]==="there will be"?[f[0],"There will be twelve people at lunch. · Will there be music? — No, there won't. (✗ Will have twelve people.)"]:f});
+
  /* ---------- Lesson 3: plan, decision or arrangement ---------- */
+ /* Bia é a filha da Ana (A1): a irmã é Gabi */
+ [LSN1,LSN2,LSN3].forEach(function(L){if(L[id])L[id].q=L[id].q.map(function(x){return x.replace(/^Bia says: “We need/,"Gabi says: “We need").replace(/^Bia's car/,"Gabi's car")})});
  Object.assign(I.l3,{
-  sit:{t:"A phone call: Mum's birthday",en:"Your sister Bia calls you. Mum's birthday is on Sunday, and you need to organise it.",pt:"Sua irmã Bia liga para você. O aniversário da mãe de vocês é no domingo, e vocês precisam organizar tudo."},
+  name:"Gabi",sit:{t:"A phone call: Mum's birthday",en:"Your sister Gabi calls you. Mum's birthday is on Sunday, and you need to organise it.",pt:"Sua irmã Gabi liga para você. O aniversário da mãe de vocês é no domingo, e vocês precisam organizar tudo."},
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
   warm:[
    ["“These bags are very heavy!” “Wait, I ___ you.”",["'ll help","help","'ll to help"],"recall","It is an offer made now. Use I'll + verb."],
@@ -104,13 +109,13 @@
    ["me","No problem. **I'm meeting** Lia in town at eight, so **I'll go** after that.","Sem problema. Vou encontrar a Lia no centro às oito, então eu vou depois."],
    ["them","Thanks! **I'll send** you his flight number. And please don't tell Mum!","Valeu! Eu te mando o número do voo. E, por favor, não conta para a mãe!"],
    ["me","**I won't say** a word. Oh no… She's calling me right now!","Não vou dizer uma palavra. Ah, não… Ela está me ligando agora!"],
-   ["them","Don't answer! You're terrible at keeping secrets!","Não atende! Você é péssimo(a) para guardar segredo!"]],
+   ["them","Don't answer! You're terrible at keeping secrets!","Não atende! Você é péssima para guardar segredo!"]],
   brk:[0,4,8],ans:[-1,3,7,9],
   convQs:[
-   ["What are you and Bia organising?",["A special day for Mum.","A surprise party for Dad.","A family trip to Recife."],"gist","You plan Mum's birthday, with a lunch, a cake and a surprise."],
-   ["What did Bia decide before the call?",["To bake something for Mum.","To book the Italian restaurant.","To work on Saturday."],"inference","She says “I'm going to make her favourite chocolate cake”. It was her plan before the call."],
+   ["What are you and Gabi organising?",["A special day for Mum.","A surprise party for Dad.","A family trip to Recife."],"gist","You plan Mum's birthday, with a lunch, a cake and a surprise."],
+   ["What did Gabi decide before the call?",["To bake something for Mum.","To book the Italian restaurant.","To work on Saturday."],"inference","She says “I'm going to make her favourite chocolate cake”. It was her plan before the call."],
    ["When are you going to see Lia on Saturday?",["Before Dad lands.","After Dad lands.","When I'm at work."],"inference","You are meeting Lia at eight, and the flight lands at eleven."],
-   ["Bia thinks you can keep a secret.",["False","True","The text doesn't say"],"tfng","False. She says you are terrible at keeping secrets."]],
+   ["Gabi thinks you can keep a secret.",["False","True","The text doesn't say"],"tfng","False. She says you are terrible at keeping secrets."]],
   nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
   nuEx:{"Plan, decision or arrangement?":["I'm going to make her favourite chocolate cake. (a plan)","I'll call that Italian place now. (a decision now)","I'm meeting Lia in town at eight. (an arrangement)"]},
   prodStep:"Your turn: Answer a friend's message",prodTitle:["Answer a friend's message","Responda à mensagem de um amigo"],prodIntro:["Your friend asks, “Are you free this weekend?” Write 3 sentences.","O seu amigo pergunta: “Você está livre neste fim de semana?” Escreva 3 frases."],prodDone:["Real task: tell a friend about your weekend","Tarefa real: contar a um amigo como vai ser o seu fim de semana"],prodUnit:["sentences","frases"],
@@ -129,7 +134,7 @@
    ["\\b(i|we|they|he|she) (meeting|working|having|seeing|playing|travelling|leaving|visiting)\\b","Add be: I'm meeting my sister.","Falta o be: I'm meeting my sister."],
    ["\\bin (the )?\\d{1,2}(:\\d+)?( ?(am|pm|a\\.m|p\\.m|o'clock))?\\b(?! (days|weeks|hours|minutes|months))","Use at for the time: at six.","Para o horário, use at: at six."]],
   prac:[
-   ["We ___ dinner with Tom tonight. We booked a table.",["'re having","will have","have"],"grammar","It is arranged with another person. Use the present continuous."],
+   ["We ___ dinner with Tom tonight. We booked a table.",["'re having","having","'re have"],"grammar","It is arranged with another person. Use are + -ing."],
    ["“Someone's at the door.” “OK, I ___ it.”",["'ll open","'m going to open","open"],"grammar","You decide now, so use will."],
    ["“Why do you have all that paint?” “I ___ my bedroom.”",["'m going to paint","'ll paint","paint"],"grammar","You bought the paint, so the plan existed before. Use going to."],
    ["I can't go out on Friday at six. I ___ the dentist then.",["'m seeing","'ll seeing","seeing"],"grammar","It has a day and a time. Use am + -ing."],
@@ -140,12 +145,12 @@
  P.l3={sit:{t:"Uma ligação: o aniversário da mãe"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Plano, decisão ou compromisso marcado?",prodStep:"Sua vez: responda à mensagem de um amigo",
   warm:[[null,null,"É uma oferta feita na hora. Use I'll + verbo."],[null,null,"Para prometer com “não”, use won't + verbo."],[null,null,"Depois de will, use be: it will be cold."],[null,null,"É um plano. Use are going to + verbo."]],
   convQs:[
-   ["O que você e a Bia estão organizando?",["Um dia especial para a mãe.","Uma festa surpresa para o pai.","Uma viagem da família para Recife."],"Vocês planejam o aniversário da mãe, com almoço, bolo e uma surpresa."],
-   ["O que a Bia decidiu antes da ligação?",["Fazer um doce para a mãe.","Reservar o restaurante italiano.","Trabalhar no sábado."],"Ela diz “I'm going to make her favourite chocolate cake”. Esse plano já existia antes da ligação."],
+   ["O que você e a Gabi estão organizando?",["Um dia especial para a mãe.","Uma festa surpresa para o pai.","Uma viagem da família para Recife."],"Vocês planejam o aniversário da mãe, com almoço, bolo e uma surpresa."],
+   ["O que a Gabi decidiu antes da ligação?",["Fazer um doce para a mãe.","Reservar o restaurante italiano.","Trabalhar no sábado."],"Ela diz “I'm going to make her favourite chocolate cake”. Esse plano já existia antes da ligação."],
    ["Quando você vai ver a Lia no sábado?",["Antes de o pai pousar.","Depois que o pai pousar.","Quando eu estiver no trabalho."],"O encontro com a Lia é às oito, e o voo pousa às onze."],
-   ["A Bia acha que você sabe guardar segredo.",["Falso","Verdadeiro","O texto não diz"],"Falso. Ela diz que você é terrível para guardar segredo."]],
+   ["A Gabi acha que você sabe guardar segredo.",["Falso","Verdadeiro","O texto não diz"],"Falso. Ela diz que você é péssima para guardar segredo."]],
   prac:[
-   [null,null,"É um compromisso marcado com outra pessoa. Use o present continuous."],
+   [null,null,"É um compromisso marcado com outra pessoa. Use are + -ing."],
    [null,null,"Você decide na hora, então use will."],
    [null,null,"Você já comprou a tinta, então o plano existia antes. Use going to."],
    [null,null,"Tem dia e hora marcados. Use am + -ing."],
@@ -154,10 +159,10 @@
    [null,null,"Para o horário fixo de um trem, use o present simple."]]};
  GR[id].pts[GRIX(id,PL)].form=GR[id].pts[GRIX(id,PL)].form.concat([["timetable","Buses, trains and flights use the present simple: The train leaves at 7. · Her flight lands at eleven."]]);
  Object.assign(G[PL],{
-  story:'Bia '+r("has")+' a plan for Mum\'s birthday: “I'+y("'m going to make")+' a cake.” Her father '+y("is arriving")+' on Saturday night. Ana '+r("decides")+' during the call: “I'+y("'ll pick")+' him up!”',
+  story:'Gabi '+r("has")+' a plan for Mum\'s birthday: “I'+y("'m going to make")+' a cake.” Her father '+y("is arriving")+' on Saturday night. Ana '+r("decides")+' during the call: “I'+y("'ll pick")+' him up!”',
   vis:'<div role="img" aria-label="Three futures: plan with going to, arrangement with present continuous, decision now with will" class="gsvis" style="grid-template-columns:auto auto"><span style="color:var(--muted)">🗒️ plan</span><b class="gsy">I\'m going to make a cake</b><span style="color:var(--muted)">📅 fixed date</span><b class="gsy">Dad is arriving</b><span style="color:var(--muted)">⚡ decided now</span><b class="gsy">I\'ll pick him up</b></div>',
   tip:'Use '+y("going to")+' for a plan, '+y("-ing")+' for a fixed time and '+y("will")+' for a decision now: Dad '+y("is arriving")+' at eleven, and I'+y("'ll pick")+' him up.',
-  qs:[["We ___ for Paraty on Friday at 7 a.m. It's all booked.",["'re leaving","'ll leaving","leaving"]],["“There's no milk.” — “Really? I ___ some now.”",["'ll buy","'m buying","'m going to buy"]],["Who decides during the call in the story?",["Ana.","Bia.","Dad."]]]});
+  qs:[["We ___ for Paraty on Friday at 7 a.m. It's all booked.",["'re leaving","'ll leaving","leaving"]],["“There's no milk.” — “Really? I ___ some now.”",["'ll buy","buy","'m going to buy"]],["Who decides during the call in the story?",["Ana.","Gabi.","Dad."]]]});
  G[PL].uses[0].e="I[’m going to take] my camera on the trip.";G[PL].uses[1].e="We[’re meeting] on Friday at half past six.";
  pt(PL,{tip:'Use '+y("going to")+' para um plano, '+y("-ing")+' para algo marcado e '+y("will")+' para decidir agora: Dad '+y("is arriving")+' at eleven, and I'+y("'ll pick")+' him up.'});
 

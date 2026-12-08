@@ -84,6 +84,10 @@
   prac:[[null,null,"Com they, use were + -ing: were playing."],[null,null,"Na pergunta, were vem antes de you: What were you doing?"],[null,null,"A ação longa pede was + -ing: was washing."],[null,null,"A ação curta fica no past simple: woke up."],[null,null,"Antes de -ing, use wasn't ou weren't. Com he, use wasn't."],[null,null,"Go é irregular. No past simple, é went."],[null,null,"Dia da semana pede on. Por isso, on a Friday night."]]};
 
  /* ---------- Lesson 3: -ed or -ing ---------- */
+ /* Leo é o marido da Ana e Sam é o colega de apartamento (A1): o amigo da Lição 3 é Finn e o colega de trabalho da Lição 4 é Joel */
+ I.l3.name="Finn";I.l3.sit=Object.assign({},I.l3.sit,{en:"Your friend Finn calls you. Last night you went to a concert and something went wrong.",pt:"Seu amigo Finn liga para você. Ontem à noite você foi a um show e algo deu errado."});
+ I.l4.name="Joel";I.l4.sit=Object.assign({},I.l4.sit,{en:"It is Monday. Your colleague Joel asks about your trip to the mountains. Later, you write a short post about it.",pt:"É segunda-feira. Seu colega Joel pergunta sobre a sua viagem para a serra. Depois, você escreve um post curto sobre ela."});
+ [LSN1,LSN2,LSN3].forEach(function(L){if(L[id])L[id].q=L[id].q.map(function(x){return x.replace(/^Leo asks: “How was/,"Finn asks: “How was").replace(/^Sam asks: “Are you afraid/,"Joel asks: “Are you afraid")})});
  Object.assign(I.l3,{
   warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
   warm:[
@@ -106,8 +110,8 @@
    ["me","No! I sang every word. I was so happy that I forgot the rain.","Não! Eu cantei cada palavra. Fiquei tão feliz que esqueci a chuva."]],
   brk:[0,4,8],
   convQs:[
-   ["What is the call mainly about?",["A night out with some problems.","A concert that Leo didn't enjoy.","A plan to see a band next week."],"gist","You tell Leo about a concert where some things went wrong."],
-   ["How did you feel before the concert?",["I couldn't wait for it.","I was worried about the rain.","I didn't really want to go."],"feeling","Leo says you were so excited about it."],
+   ["What is the call mainly about?",["A night out with some problems.","A concert that Finn didn't enjoy.","A plan to see a band next week."],"gist","You tell Finn about a concert where some things went wrong."],
+   ["How did you feel before the concert?",["I couldn't wait for it.","I was worried about the rain.","I didn't really want to go."],"feeling","Finn says you were so excited about it."],
    ["Why was it hard to hear the singer?",["The speakers didn't work well.","The singer had a cold that night.","The rain outside was very loud."],"inference","The sound was terrible, so the problem was the speakers."],
    ["The concert ended with a song you love.",["True","False","The text doesn't say"],"tfng","True. At the end, they played your favourite song."]],
   ans:[-1,2,7,9],
@@ -126,15 +130,15 @@
  PL.l3={sit:{t:"Uma ligação: o que aconteceu ontem à noite?"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Sentimentos: -ed ou -ing?",prodStep:"Sua vez: conte para um amigo como você se sentiu",
   warm:[[null,null,"Com they e -ing, use were: Were they sleeping?"],[null,null,"A chuva estava em andamento, então use was + -ing: was raining."],[null,null,"Depois de while vem a ação longa: he was playing."],[null,null,"A ação curta fica no past simple: rang."]],
   convQs:[
-   ["Sobre o que é a ligação, principalmente?",["Uma noite fora com alguns problemas.","Um show de que o Leo não gostou.","Um plano de ver uma banda na semana que vem."],"Você conta para o Leo sobre um show em que algumas coisas deram errado."],
-   ["Como você se sentia antes do show?",["Eu mal podia esperar.","Eu estava preocupada com a chuva.","Eu não queria muito ir."],"O Leo diz que você estava muito animada com o show."],
+   ["Sobre o que é a ligação, principalmente?",["Uma noite fora com alguns problemas.","Um show de que o Finn não gostou.","Um plano de ver uma banda na semana que vem."],"Você conta para o Finn sobre um show em que algumas coisas deram errado."],
+   ["Como você se sentia antes do show?",["Eu mal podia esperar.","Eu estava preocupada com a chuva.","Eu não queria muito ir."],"O Finn diz que você estava muito animada com o show."],
    ["Por que era difícil ouvir o cantor?",["As caixas de som não funcionavam bem.","O cantor estava resfriado naquela noite.","A chuva lá fora fazia muito barulho."],"O som estava péssimo, então o problema eram as caixas de som."],
    ["O show terminou com uma música que você adora.",["Verdadeiro","Falso","O texto não diz"],"Verdadeiro. No final, eles tocaram a sua música favorita."]],
   prac:[[null,null,"Como a pessoa se sente leva -ed: bored."],[null,null,"A viagem causa o sentimento, então use -ing: exciting."],[null,null,"É o sentimento de uma pessoa, então use -ed: interested."],[null,null,"A situação causa o sentimento, então use -ing: annoying."],[null,null,"Quem sentiu foi a mãe, então use -ed: surprised."],[null,null,"Ação curta e terminada fica no past simple: missed."],[null,null,"A ação longa pede was + -ing: was singing."]]};
  up(F,{story:y('Ana {was} [excited] about the concert, but it {was} a bit [disappointing]. The band {was} [amazing], but the sound {was} terrible. Ana {wasn\'t} [bored]. She {was} just [disappointed].'),
   vis:'<div role="img" aria-label="-ed adjectives say how a person feels; -ing adjectives describe the thing that causes the feeling" class="gsvis"><span style="color:var(--muted)">🙁 the person feels</span><b class="gsy">-ed</b><span>Ana was <b class="gsy">disappointed</b>.</span><span style="color:var(--muted)">🎤 the thing causes it</span><b class="gsy">-ing</b><span>The sound was <b class="gsy">disappointing</b>.</span></div>',
   tip:y("Use [-ed] for how you feel and [-ing] for the thing that causes it: Ana was disappoint[ed] because the sound was disappoint[ing]."),
-  qs:[["After the long walk, the children were very ___.",["tired","tiring","tire"]],["I love this book about the sea. It's so ___!",["interesting","interested","interest"]],["Leo says “I'm bored.” What does he mean?",["He has nothing fun to do.","People think he isn't fun.","He wants to go to bed."]]]});
+  qs:[["After the long walk, the children were very ___.",["tired","tiring","tire"]],["I love this book about the sea. It's so ___!",["interesting","interested","interest"]],["Finn says “I'm bored.” What does he mean?",["He has nothing fun to do.","People think he isn't fun.","He wants to go to bed."]]]});
  G[F].uses[0].e="I [was] **surprised** when I heard my name.";
  pt(F,{tip:y("Use [-ed] para o que você sente e [-ing] para a coisa que causa: Ana was disappoint[ed] because the sound was disappoint[ing].")});
 
@@ -152,22 +156,22 @@
    ["them","Ha! I'm **afraid of** heights too. Did you go up?","Ha! Eu também tenho medo de altura. Você subiu?"],
    ["me","Yes, I did. The view was amazing. I'm so glad I tried it.","Subi. A vista era incrível. Estou tão feliz que tentei."],
    ["them","Nice. Did you do anything else?","Que legal. Você fez mais alguma coisa?"],
-   ["me","We visited a chocolate factory. My son is really **interested in** machines.","A gente visitou uma fábrica de chocolate. O meu filho se interessa muito por máquinas."],
+   ["me","We visited a chocolate factory. My nephew is really **interested in** machines.","A gente visitou uma fábrica de chocolate. O meu sobrinho se interessa muito por máquinas."],
    ["them","Chocolate! You're lucky. Was it expensive?","Chocolate! Que sorte. Foi caro?"],
    ["me","No, it wasn't. And they gave us free samples!","Não. E eles deram amostras grátis!"],
    ["them","I'm **jealous of** you now. Did you take photos?","Agora estou com inveja de você. Você tirou fotos?"],
    ["me","Lots! I want to post them, but I'm not very **good at** writing captions.","Muitas! Quero postar, mas não sou muito boa em escrever legendas."],
    ["them","Easy! “I was **afraid of** the mountain, but not the chocolate.”","Fácil! “Eu estava com medo da montanha, mas não do chocolate.”"],
-   ["me","Ha! You're really **good at** this. Thanks, Sam!","Ha! Você é muito bom nisso. Obrigada, Sam!"]],
+   ["me","Ha! You're really **good at** this. Thanks, Joel!","Ha! Você é muito bom nisso. Obrigada, Joel!"]],
   brk:[0,4,8],
   convQs:[
-   ["What do you tell Sam about?",["A family trip with a scary moment.","A work trip to a chocolate factory.","A trip you want to take with him."],"gist","You went to the mountains with your family, and the cable car was scary at first."],
+   ["What do you tell Joel about?",["A family trip with a scary moment.","A work trip to a chocolate factory.","A trip you want to take with him."],"gist","You went to the mountains with your family, and the cable car was scary at first."],
    ["How do you feel about the cable car now?",["I'm happy that I went up.","I'm still a bit afraid of it.","I'm sorry it cost so much."],"feeling","You say “I'm so glad I tried it”. Glad means happy."],
-   ["Why was the factory a good place for your son?",["He likes to see how things work.","He wanted chocolate for his friends.","He needed photos for his school."],"inference","He is interested in machines, and a factory has a lot of them."],
-   ["“I'm not very good at writing captions.” What do you need?",["Some words for my photos.","A better camera for my trips.","More time to choose my photos."],"inference","A caption is a short text under a photo. Sam gives you one."]],
+   ["Why was the factory a good place for your nephew?",["He likes to see how things work.","He wanted chocolate for his friends.","He needed photos for his school."],"inference","He is interested in machines, and a factory has a lot of them."],
+   ["“I'm not very good at writing captions.” What do you need?",["Some words for my photos.","A better camera for my trips.","More time to choose my photos."],"inference","A caption is a short text under a photo. Joel gives you one."]],
   ans:[-1,3,7,9],
   nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
-  nuEx:{"Adjective + preposition: afraid of, good at, interested in":["I was a bit afraid of the cable car at first.","My son is really interested in machines.","I'm not very good at writing captions."]},
+  nuEx:{"Adjective + preposition: afraid of, good at, interested in":["I was a bit afraid of the cable car at first.","My nephew is really interested in machines.","I'm not very good at writing captions."]},
   prodStep:"Your turn: Write a post about a trip",prodDone:["Real task: write a post about a trip","Tarefa real: escreva um post sobre uma viagem"],
   prac:[
    ["My daughter is really good ___ maths.",["at","in","on"],"grammar","Good takes at: good at maths."],
@@ -177,22 +181,22 @@
    ["We were tired ___ waiting, so we left.",["of","with","about"],"grammar","When you don't want to wait any more, you're tired of waiting."],
    ["My uncle is good at ___ old bikes.",["repairing","repair","to repair"],"grammar","After a preposition, the verb takes -ing: good at repairing."],
    ["The walk up the hill was ___, but the view was great.",["tiring","tired","tire"],"grammar","The walk causes the feeling, so use -ing: tiring."]],
-  cans:[["I can say what people like and fear: My son is interested in machines.","Eu sei dizer do que as pessoas gostam e têm medo: My son is interested in machines."],["I can say what I do well: I'm good at cooking.","Eu sei dizer o que faço bem: I'm good at cooking."],["I can write a short post about a trip: I was excited about the snow.","Eu sei escrever um post curto sobre uma viagem: I was excited about the snow."]]});
+  cans:[["I can say what people like and fear: My nephew is interested in machines.","Eu sei dizer do que as pessoas gostam e têm medo: My nephew is interested in machines."],["I can say what I do well: I'm good at cooking.","Eu sei dizer o que faço bem: I'm good at cooking."],["I can write a short post about a trip: I was excited about the snow.","Eu sei escrever um post curto sobre uma viagem: I was excited about the snow."]]});
  I.l4.prod[0][0]="Where did you go, and who did you go with?";
  PL.l4={sit:{t:"Segunda no trabalho: a sua viagem de fim de semana"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",prodStep:"Sua vez: um post sobre uma viagem",nuT:"Adjetivo + preposição: afraid of, good at, interested in",
   warm:[[null,null,"O trânsito causa o sentimento, então use -ing: annoying."],[null,null,"É o sentimento do pai, então use -ed: disappointed."],[null,null,"O museu causa o sentimento, então use -ing: interesting."],[null,null,"Como a pessoa se sente leva -ed: tired."]],
   convQs:[
-   ["Sobre o que você fala com o Sam?",["Uma viagem em família com um momento de medo.","Uma viagem de trabalho a uma fábrica de chocolate.","Uma viagem que você quer fazer com ele."],"Você foi para a serra com a família, e no começo teve medo do bondinho."],
+   ["Sobre o que você fala com o Joel?",["Uma viagem em família com um momento de medo.","Uma viagem de trabalho a uma fábrica de chocolate.","Uma viagem que você quer fazer com ele."],"Você foi para a serra com a família, e no começo teve medo do bondinho."],
    ["Como você se sente agora sobre o bondinho?",["Estou feliz por ter subido.","Ainda tenho um pouco de medo dele.","Lamento que tenha custado tanto."],"Você diz “I'm so glad I tried it”. Glad quer dizer feliz."],
-   ["Por que a fábrica foi um bom lugar para o seu filho?",["Ele gosta de ver como as coisas funcionam.","Ele queria chocolate para os amigos.","Ele precisava de fotos para a escola."],"Ele se interessa por máquinas, e uma fábrica tem muitas."],
-   ["“I'm not very good at writing captions.” Do que você precisa?",["De umas palavras para as minhas fotos.","De uma câmera melhor para as minhas viagens.","De mais tempo para escolher as minhas fotos."],"Caption é o texto curto embaixo da foto. O Sam dá uma ideia para você."]],
+   ["Por que a fábrica foi um bom lugar para o seu sobrinho?",["Ele gosta de ver como as coisas funcionam.","Ele queria chocolate para os amigos.","Ele precisava de fotos para a escola."],"Ele se interessa por máquinas, e uma fábrica tem muitas."],
+   ["“I'm not very good at writing captions.” Do que você precisa?",["De umas palavras para as minhas fotos.","De uma câmera melhor para as minhas viagens.","De mais tempo para escolher as minhas fotos."],"Caption é o texto curto embaixo da foto. O Joel dá uma ideia para você."]],
   prac:[[null,null,"Em português é “bom em”, mas em inglês good pede at: good at maths."],[null,null,"Interested pede in: interested in history."],[null,null,"“Medo de” é afraid of."],[null,null,"“Orgulhoso de” é proud of."],[null,null,"Quem não quer mais esperar está tired of waiting."],[null,null,"Depois de preposição, o verbo leva -ing: good at repairing."],[null,null,"A subida causa o sentimento, então use -ing: tiring."]]};
- up(A,{story:y('Ana {was} a bit [afraid of] the cable car, but she {went} up. Her son {is} [interested in] machines, so they {visited} a factory. Sam {is} [good at] writing captions!'),
+ up(A,{story:y('Ana {was} a bit [afraid of] the cable car, but she {went} up. Her nephew {is} [interested in] machines, so they {visited} a factory. Joel {is} [good at] writing captions!'),
   vis:'<div role="img" aria-label="Adjective plus fixed preposition: afraid of, good at, interested in" class="gsvis"><span style="color:var(--muted)">😨</span><b class="gsy">afraid of</b><span>heights · the dark</span><span style="color:var(--muted)">👍</span><b class="gsy">good at</b><span>drawing · maths</span><span style="color:var(--muted)">🏭</span><b class="gsy">interested in</b><span>machines · music</span></div>',
-  tip:y("Learn each adjective with its preposition: Ana's son is interested [in] machines, and Sam is afraid [of] heights."),
-  qs:[["My little brother is afraid ___ big dogs.",["of","from","with"]],["I'm very interested ___ old cars.",["in","on","about"]],["What is Sam good at?",["Writing captions.","Making chocolate.","Going up mountains."]]]});
+  tip:y("Learn each adjective with its preposition: Ana's nephew is interested [in] machines, and Joel is afraid [of] heights."),
+  qs:[["My little brother is afraid ___ big dogs.",["of","from","with"]],["I'm very interested ___ old cars.",["in","on","about"]],["What is Joel good at?",["Writing captions.","Making chocolate.","Going up mountains."]]]});
  G[A].uses[2].u="Compare: the English preposition is often different.";
- pt(A,{tip:y("Aprenda cada adjetivo junto com a preposição: Ana's son is interested [in] machines, and Sam is afraid [of] heights.")});
+ pt(A,{tip:y("Aprenda cada adjetivo junto com a preposição: Ana's nephew is interested [in] machines, and Joel is afraid [of] heights.")});
 
  /* ---------- Lesson 5: one negative only ---------- */
  Object.assign(I.l5,{

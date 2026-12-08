@@ -26,16 +26,17 @@
  I.brk=[0,3,8,11];
  I.convQs=[
   ["What is the conversation about?",["Finding a good phone at a good price.","Finding a phone with a great camera.","Repairing a phone that is very old."],"gist","You compare two phones and buy the cheaper one."],
-  ["Why don't you buy the most popular phone?",["The price is very high.","The battery is bad.","The camera is old."],"paraphrase","It costs more than your last holiday."],
+  ["What's the problem with the most popular phone?",["The price is very high.","The battery is bad.","The camera is old."],"paraphrase","It costs more than your last holiday."],
   ["The cheap phone is lighter than the popular one.",["False","True","The text doesn't say"],"tfng","The cheap phone is a little heavier."],
   ["“Ha! Not me” means…",["I'm faster than most people.","I need more than an hour.","I don't like any of these phones."],"inference","Most people need an hour, but you choose now."]];
  I.ans=[-1,7,10,12];
  I.text.body="I bought this phone last month. It isn't **the fastest** phone in the shop, but it works well for me. The camera is **better than** my old one, and the battery lasts **longer**: almost two days! The screen is a little small, and the phone is **heavier than** I expected. There are a few problems with the music app, but nothing serious. If you don't have much money and you don't need **the best** camera, it's a great choice. — Ana S.";
  ["She likes it. She only talks about a few small problems.","It lasts longer, so she charges it less often.","It's a great choice for people who don't need the best camera.","The review doesn't say how she paid."].forEach(function(x,i){I.textQs[i][3]=x});
  I.textQs[3][1]=["The text doesn't say","True","False"];
+ ["Ela gosta do celular. Só fala de alguns probleminhas.","A bateria dura mais, então ela carrega menos vezes.","É uma ótima escolha para quem não precisa da melhor câmera."].forEach(function(x,i){P.l1.textQs[i][2]=x});
  Object.assign(P.l1,{convQs:[
   ["Sobre o que é a conversa?",["Encontrar um bom celular por um bom preço.","Encontrar um celular com uma câmera ótima.","Consertar um celular que é muito velho."],"Você compara dois celulares e compra o mais barato."],
-  ["Por que você não compra o celular mais popular?",["O preço é muito alto.","A bateria é ruim.","A câmera é velha."],"Ele custa mais que as suas últimas férias."],
+  ["Qual é o problema do celular mais popular?",["O preço é muito alto.","A bateria é ruim.","A câmera é velha."],"Ele custa mais que as suas últimas férias."],
   ["O celular barato é mais leve que o popular.",["Falso","Verdadeiro","O texto não diz"],"O celular barato é um pouco mais pesado."],
   ["“Ha! Not me” quer dizer…",["Eu sou mais rápida(o) que a maioria das pessoas.","Eu preciso de mais de uma hora.","Eu não gosto de nenhum destes celulares."],"A maioria das pessoas precisa de uma hora, mas você escolhe na hora."]]});
  /* the real-life chat of the shop had one as … as turn (now Lesson 5) */
@@ -104,7 +105,7 @@
    ["It's ___ cold today, so wear a coat.",["very","absolutely","too much"],"grammar","Cold is a normal adjective, so use very."],
    ["These shoes are ___ small. My feet hurt!",["too","too much","absolutely"],"grammar","Small is an adjective, so use too with no much."],
    ["Which sentence is right?",["The soup is really hot.","The soup is too much hot.","The soup is absolutely hot."],"grammar","Hot is a normal adjective, so use really or very."],
-   ["Brazil is ___ than Portugal.",["much bigger","more bigger","very bigger"],"grammar","With -er, use much to make it stronger."]],
+   ["My new job is ___ than my old job.",["easier","more easy","easyer"],"grammar","Easy ends in -y, so it changes to easier."]],
   cans:[["I can describe a place: The flat is very close to my work.","Eu sei descrever um lugar: The flat is very close to my work."],["I can say something is a problem: The kitchen is too small.","Eu sei dizer que algo é um problema: The kitchen is too small."],["I can say I love something: The view is absolutely amazing!","Eu sei dizer que adoro algo: The view is absolutely amazing!"]]});
  I.l2.nuEx[V]=["Flat A is really far from the centre.","Flat B is very close to my work.","The kitchen is too small for two people!","The view is absolutely amazing!"];
  P.l2={sit:{t:"Escolhendo um apartamento com um amigo"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",prodStep:"Sua vez: descreva a sua casa",
@@ -114,7 +115,7 @@
    ["Por que o Rafa gosta do apartamento B?",["O trabalho dele não fica longe de lá.","Tem mais espaço que o apartamento A.","A cozinha é boa para cozinhar."],"O apartamento B é muito perto do trabalho dele."],
    ["O apartamento B é mais barato que o A.",["Falso","Verdadeiro","O texto não diz"],"O apartamento B custa duzentos reais a mais."],
    ["Qual é o principal problema do apartamento A?",["O trajeto de ônibus é longo demais.","A cozinha é pequena demais.","A vista não é muito boa."],"São duas horas de ônibus todo dia."]],
-  prac:[[null,null,"Amazing é um adjetivo forte, então use absolutely."],[null,null,"A bolsa é mais pesada do que você quer. É um problema, então use too."],[null,null,"Cold é um adjetivo normal, então use very."],[null,null,"Small é um adjetivo, então use too, sem much."],["Qual frase está certa?",null,"Hot é um adjetivo normal, então use really ou very."],[null,null,"Com -er, use much para deixar a comparação mais forte."]]};
+  prac:[[null,null,"Amazing é um adjetivo forte, então use absolutely."],[null,null,"A bolsa é mais pesada do que você quer. É um problema, então use too."],[null,null,"Cold é um adjetivo normal, então use very."],[null,null,"Small é um adjetivo, então use too, sem much."],["Qual frase está certa?",null,"Hot é um adjetivo normal, então use really ou very."],[null,null,"Easy termina em -y, então vira easier."]]};
  G[V].uses[0].e="This street [is] **very** quiet at night.";
  G[V].uses[1].u="They are already very strong. Use absolutely or really.";
  up(V,{story:'Flat B <b class="gsr">is</b> <b class="gsy">very</b> close to Rafa\'s work, but the kitchen <b class="gsr">is</b> <b class="gsy">too</b> small. The view from flat A <b class="gsr">is</b> <b class="gsy">absolutely</b> amazing, but the flat <b class="gsr">is</b> <b class="gsy">really</b> far from the centre.',
@@ -201,7 +202,7 @@
   vis:vis("a few and too many with plural nouns, a little and too much with uncountable nouns, enough with both",[["🍅","a few, too many","+ plural: tomatoes"],["🍚","a little, too much","+ uncountable: rice"],["✅","enough","the right amount"]]),
   rule:"Plural nouns: a few, too many. Uncountable nouns: a little, too much. Use enough with both.",
   tip:'In Portuguese, “suficiente” can come after the thing. In English, <b class="gsy">enough</b> comes before a thing and after an adjective: <b class="gsy">enough</b> rice, big <b class="gsy">enough</b>.',
-  qs:[["Can I have ___ milk in my coffee, please?",["a little","a few","a little of"]],["There are ___ cars in the city centre. It's awful!",["too many","too much","enough of"]],["Why don't Ana and Rafa buy a dessert in the story?",["They can't pay for it.","They have a cake at home.","They don't like sweet things."]]]},
+  qs:[["Can I have ___ milk in my coffee, please?",["a little","a few","a little of"]],["There are ___ tourists here. Let's find a quiet street.",["too many","too much","enough of"]],["Why don't Ana and Rafa buy a dessert in the story?",["They can't pay for it.","They have a cake at home.","They don't like sweet things."]]]},
   {rule:"Substantivos no plural: a few, too many. Incontáveis: a little, too much. Use enough com os dois.",u:["Plural: a few. Mais do que você quer: too many.","Incontável: a little. Mais do que você quer: too much.","Antes de um substantivo, mas depois de um adjetivo."],
    tip:'Em português, “suficiente” pode vir depois da coisa: arroz suficiente. Em inglês, <b class="gsy">enough</b> vem antes da coisa e depois do adjetivo: <b class="gsy">enough</b> rice, big <b class="gsy">enough</b>.'});
  GR[id].pts[GRIX(id,Q)].pt="A few (alguns) vai com plural, e a little (um pouco) vai com incontável. Too much e too many = demais. Enough vem ANTES do substantivo (enough money) e DEPOIS do adjetivo (old enough).";
@@ -233,11 +234,11 @@
    {n:"How to build it",v:{s:[["as","k"],["good","n"],["as","k"]],note:"✗ as better as, ✗ as good than"},u:"Use the normal adjective. Don’t use -er or more.",e:"My coffee [is] **as good as** your coffee."}],
   pt:"as big as = tão grande quanto · not as hot as = não tão quente quanto",
   bad:["This hotel isn't as good than that one.",'This hotel isn\'t <b class="gsy">as good as</b> that one.'],
-  tip:'Portuguese has two words: “tão bom quanto”. English uses the same word two times: <b class="gsy">as</b> good <b class="gsy">as</b>. Than is for better, cheaper and more expensive.',
+  tip:'Portuguese has two words: “tão … quanto”. English uses the same word two times: <b class="gsy">as</b> good <b class="gsy">as</b>. Than is for better, cheaper and more expensive.',
   qs:[["My bag is as heavy ___ a fridge!",["as","than","like"]],["The beach isn't as ___ as the pool today.",["busy","busier","busiest"]],["Which hotel has the bigger breakfast in the story?",["The beach hotel.","The mountain hotel.","They are the same."]]],
   ptx:{rule:"Igual: as + adjetivo + as. Diferente: not as + adjetivo + as.",n:["Igual","Diferente","Como montar"],u:["As duas coisas são iguais.","A segunda coisa é maior, mais quente ou melhor.","Use o adjetivo normal. Não use -er nem more."],note:[null,null,null],
    leg:leg("Rosa = os verbos da história","Amarelo = as + adjetivo + as"),
-   tip:'Em português são duas palavras: “tão bom quanto”. Em inglês, a mesma palavra aparece duas vezes: <b class="gsy">as</b> good <b class="gsy">as</b>. Than é para better, cheaper e more expensive.'}};
+   tip:'Em português são duas palavras: “tão … quanto”. Em inglês, a mesma palavra aparece duas vezes: <b class="gsy">as</b> good <b class="gsy">as</b>. Than é para better, cheaper e more expensive.'}};
  P.l5={sit:{t:"Dois pacotes de viagem"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",prodStep:"Sua vez: compare dois lugares",
   warm:[[null,null,"Photos está no plural, então use a few."],[null,null,"People está no plural, e tem mais gente do que você quer."],[null,null,"Precisamos de mais tempo, então we don't have enough."],[null,null,"Enough vem depois do adjetivo: big enough."]],
   convQs:[
@@ -253,3 +254,5 @@
  /* so / such is not taught in this module: these sentences stay in the module bank (Arcade) but leave the lesson games */
  [1,2,3].forEach(function(n){var S=LSNX[n]&&LSNX[n][id];if(S)["z","b"].forEach(function(k){S[k]=S[k].filter(function(x){return !/\b(such|so (tired|excited|quiet|hard))\b/.test(x)})})});
 })();
+/* the Portuguese page of the text uses the same words as the lesson */
+["a2-4"].forEach(function(id){var T=typeof PTX_TEXT!=="undefined"&&PTX_TEXT[id]&&PTX_TEXT[id].l1,I=INPUT2[id],P=PTX_LS[id].l1.textQs;if(!T||!P)return;if(I.text.pt)T.p=[I.text.pt];T.qs.forEach(function(q,i){q.q=P[i][0]||q.q;q.o=P[i][1]||q.o;q.x=P[i][2]||q.x})});

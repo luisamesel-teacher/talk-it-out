@@ -133,7 +133,7 @@
  I.brk=[0,4,8];
  m.sit.en="You're at a party in London. You start talking to Tom, and you like the same music.";m.sit.pt="Você está numa festa em Londres. Começa a conversar com o Tom, e vocês gostam da mesma música.";
  I.convQs=[
-  ["What is the conversation about?",["Meeting someone new at a party.","Two old friends talking about a concert.","Planning a trip to the museums in London."],"gist","They meet at a party and talk about their experiences."],
+  ["What is the conversation about?",["Meeting someone new at a party.","Two old friends talking about a concert.","Planning a trip to the museums in London."],"gist","You meet Tom at a party and talk about your experiences."],
   ["Why does Tom say “Lucky you!”?",["You've seen the band, and he hasn't.","You've met the band, and he hasn't.","You've got tickets, and he hasn't."],"inference","Tom loves this band, but he's never seen them live."],
   ["This is your first time in this house.",["False","True","The text doesn't say"],"tfng","“I've been to this house before” means this is not the first time."],
   ["What do you think about the quiz night?",["It's new for you, but you want to go.","You've been to one, and you liked it.","You want to go to a museum, not a quiz."],"inference","You've never been to one, but you say “I'm ready!”"]];
@@ -174,7 +174,7 @@
    ["Why are you talking to Grace?",["You want to work for her.","You want to book a room.","You want to buy a coffee."],"gist","It's an interview for a summer job at her hostel."],
    ["You work in the café now.",["False","True","The text doesn't say"],"tfng","You left in July last year. “I've worked in a café” is about your life so far."],
    ["What does the coffee story show about you?",["You're calm with difficult people.","You often forget people's orders.","You don't like serving coffee."],"inference","The man shouted, but you smiled and made him a new coffee."],
-   ["“Can you start on Monday?” What does Grace mean?",["The job is yours.","The hostel opens on Monday.","You need a second interview."],"paraphrase","She asks when you can start work, so you have the job."]],
+   ["“Can you start on Monday?” What does Grace mean?",["The job is yours.","The hostel opens on Monday.","You need a second interview."],"paraphrase","She wants you to start work on Monday, so you have the job."]],
   ans:[-1,3,7,10],
   nuT:C,nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
   prodStep:"Your turn: Prepare for an interview",prodTitle:["Prepare for an interview","Prepare-se para uma entrevista"],prodIntro:["Think of a job you'd like. Write 3 sentences about your experience.","Pense num trabalho que você gostaria de ter. Escreva 3 frases sobre a sua experiência."],prodDone:["Real task: prepare for an interview","Tarefa real: prepare-se para uma entrevista"],prodUnit:["sentences","frases"],
@@ -220,7 +220,7 @@
    ["Por que você está conversando com a Grace?",["Você quer trabalhar para ela.","Você quer reservar um quarto.","Você quer comprar um café."],"É uma entrevista para um emprego de verão no hostel dela."],
    ["Você trabalha no café agora.",["Falso","Verdadeiro","O texto não diz"],"Você saiu em julho do ano passado. “I've worked in a café” fala da sua vida até agora."],
    ["O que a história do café mostra sobre você?",["Você tem calma com pessoas difíceis.","Você costuma esquecer os pedidos.","Você não gosta de servir café."],"O homem gritou, mas você sorriu e fez outro café para ele."],
-   ["“Can you start on Monday?” O que a Grace quer dizer?",["O emprego é seu.","O hostel abre na segunda.","Você precisa de uma segunda entrevista."],"Ela pergunta quando você pode começar, então o emprego é seu."]],
+   ["“Can you start on Monday?” O que a Grace quer dizer?",["O emprego é seu.","O hostel abre na segunda.","Você precisa de uma segunda entrevista."],"Ela quer que você comece na segunda, então o emprego é seu."]],
   prac:[[null,null,"In 2019 é um tempo terminado, então use o past simple: went."],[null,null,"Pergunta com When sobre o passado pede did: When did you meet him?"],[null,null,"In her life quer dizer até agora, então use o present perfect."],[null,null,"Last year é um tempo terminado, então a resposta usa o past simple: ate."],[null,null,"Two years ago é um tempo terminado, então use o past simple: bought."],["Qual frase está certa?",null,"In June diz quando aconteceu, então use o past simple."],[null,null,"Para experiências de vida, pergunte com have + particípio: Have you ever been…?"]]};
  P.l3={sit:{t:"Dia de mudança"},warmLabel:"Você lembra?",nuLabel:"Gramática nova",nuT:"Novidades: just, already, yet",prodStep:"Sua vez: conte as novidades",
   nuX:[{t:"Expressões úteis: been ou gone?",use:"Been quer dizer que a pessoa foi e já voltou. Gone quer dizer que a pessoa foi e ainda está lá.",form:["Foi e voltou","Ainda está lá","A sua vida até agora"]}],
@@ -243,3 +243,5 @@
  ["I have saw that film.|I have seen that film.","Have you ever went to London?|Have you ever been to London?","Have you ate breakfast?|Have you eaten breakfast?","We have buy the tickets.|We have bought the tickets.","He has write three books.|He has written three books."].forEach(function(x){if(ZAPX[ID].indexOf(x)>=0&&LSN1[ID].z.indexOf(x)<0)LSN1[ID].z.push(x)});
 })();
 if(typeof PTXD!=="undefined")PTXD=null;if(typeof PTXD2!=="undefined")PTXD2=null;
+/* the Portuguese page of the text uses the same words as the lesson */
+["a2-5"].forEach(function(id){var T=typeof PTX_TEXT!=="undefined"&&PTX_TEXT[id]&&PTX_TEXT[id].l1,I=INPUT2[id],P=PTX_LS[id].l1.textQs;if(!T||!P)return;if(I.text.pt)T.p=[I.text.pt];T.qs.forEach(function(q,i){q.q=P[i][0]||q.q;q.o=P[i][1]||q.o;q.x=P[i][2]||q.x})});

@@ -1,0 +1,60 @@
+/* b1-5 · Lesson 4 (contrast: should we move?) */
+LSNEW["b1-5"]={
+4:{who:"Flatmate",name:"Theo",
+ sit:{t:"Should we move?",en:"The rent of your flat in Oak Hill is going up. Today you and your flatmate Theo saw a flat in Riverside, another part of the city. Now you are comparing the two areas.",pt:"O aluguel do seu apartamento em Oak Hill vai subir. Hoje você e o Theo, que divide o apartamento com você, viram um apartamento em Riverside, outro bairro da cidade. Agora vocês comparam os dois bairros."},
+ warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 3","Aquecimento: você relembrou a Lesson 3"],
+ warm:[
+  ["Could you tell me where ___?",["the lift is","is the lift","the lift it is"],"recall","After Could you tell me, the subject comes before the verb. ⟦Depois de Could you tell me, o sujeito vem antes do verbo.⟧"],
+  ["Do you know how much ___?",["they pay","do they pay","pay they"],"recall","There is no do in an indirect question. ⟦A pergunta indireta não tem do.⟧"],
+  ["I'd like to know ___ the flat has a balcony.",["if","that","does"],"recall","For a yes or no answer, use if or whether. ⟦Quando a resposta é sim ou não, use if ou whether.⟧"],
+  ["Do you know why the last tenants ___?",["left","did leave","did they leave"],"recall","With no did, the verb shows the past: left. ⟦Sem did, o verbo mostra o passado: left.⟧"]],
+ conv:[
+  ["them","OK, let's be honest. What did you think of Riverside?","Tá, vamos ser sinceros. O que você achou de Riverside?"],
+  ["me","I liked it! There's less traffic, and you can hear the birds.","Gostei! Tem menos trânsito, e dá para ouvir os passarinhos."],
+  ["them","True, but there are fewer shops. I counted two, and one only sells hats!","É verdade, mas tem menos lojas. Contei duas, e uma só vende chapéus!"],
+  ["me","Both areas have good points. Riverside is quiet, **whereas** Oak Hill never sleeps.","Os dois bairros têm pontos bons. Riverside é tranquilo, enquanto Oak Hill nunca dorme."],
+  ["them","And the flat? **Although** the kitchen is tiny, the living room is huge.","E o apartamento? Embora a cozinha seja minúscula, a sala é enorme."],
+  ["me","I loved it, **despite** the stairs. Four floors with no lift is free exercise!","Eu adorei, apesar das escadas. Quatro andares sem elevador é exercício de graça!"],
+  ["them","You say that now. **However**, somebody has to carry my piano!","Você diz isso agora. No entanto, alguém tem que carregar o meu piano!"],
+  ["me","Ah, the piano. Maybe Leo can help us again?","Ah, o piano. Será que o Leo pode ajudar a gente de novo?"],
+  ["them","Leo carried our sofa last year, and he still talks about his back.","O Leo carregou o nosso sofá no ano passado e até hoje fala das costas dele."],
+  ["me","Hmm. And the bus to work takes longer from Riverside.","Hum. E o ônibus para o trabalho demora mais saindo de Riverside."],
+  ["them","True, but **in spite of** the distance, it's a better journey. I'd finally get a seat!","É, mas, apesar da distância, a viagem é melhor. Eu finalmente iria sentado!"],
+  ["me","So we both want it, **although** it's far and there's no lift?","Então nós dois queremos, embora seja longe e não tenha elevador?"],
+  ["them","Yes! **Despite** having only two shops, Riverside feels like home.","Sim! Apesar de só ter duas lojas, em Riverside eu me sinto em casa."],
+  ["me","Then let's call the owner. And Theo? It's time to learn the guitar!","Então vamos ligar para o dono. E, Theo? Está na hora de aprender violão!"]],
+ brk:[0,4,9],
+ convQs:[
+  ["What are you and Theo trying to decide?",["If you should live somewhere else.","If you should buy a flat together.","If you should sell some furniture."],"gist","You compare Oak Hill and Riverside, and in the end you want to move. ⟦Vocês comparam os dois bairros e, no fim, querem se mudar.⟧"],
+  ["Theo was pleased with the shops in Riverside.",["False","True","The text doesn't say"],"tfng","He only counted two, and one of them just sells hats. ⟦Ele só contou duas, e uma delas só vende chapéus.⟧"],
+  ["Why might Leo say no this time?",["The last job was hard on his body.","He hasn't got enough time this year.","He doesn't like the sound of a piano."],"inference","He carried the sofa, and he still talks about his back. ⟦Ele carregou o sofá e até hoje reclama das costas.⟧"],
+  ["Why do you suggest the guitar to Theo?",["It's easier to take up the stairs.","It's better for the new neighbours.","It's cheaper than piano lessons."],"inference","There are four floors with no lift, and a piano is very heavy. ⟦São quatro andares sem elevador, e um piano é muito pesado.⟧"]],
+ ans:[-1,3,8,12],
+ nuT:"Contrast: although, despite, whereas",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
+ nuEx:{"Contrast: although, despite, whereas":["Riverside is quiet, whereas Oak Hill never sleeps.","Although the kitchen is tiny, the living room is huge.","I loved it, despite the stairs.","Despite having only two shops, Riverside feels like home."]},
+ prodStep:"Your turn: Your area, good and bad",prodTitle:["Tell a friend about your area","Conte a um amigo como é o seu bairro"],prodIntro:["A friend wants to move to your area. Write 3 honest sentences about the good and the bad sides.","Um amigo quer se mudar para o seu bairro. Escreva 3 frases sinceras sobre os lados bons e ruins."],prodDone:["Real task: describe your area","Tarefa real: descreva o seu bairro"],prodUnit:["sentences","frases"],
+ prod:[
+  ["A good side and a bad side, with although","Um lado bom e um lado ruim, com although","Although my street is noisy, I love living here."],
+  ["A surprise, with despite or in spite of","Uma surpresa, com despite ou in spite of","Despite the traffic, I never get to work late."],
+  ["Your area and another area, with whereas","O seu bairro e outro bairro, com whereas","My area is quiet, whereas the city centre is always busy."]],
+ need:[
+  ["\\b(although|though)\\b","Use although and a full sentence: Although my street is noisy, I love living here.","Use although e uma frase completa: Although my street is noisy, I love living here."],
+  ["\\b(despite|in spite of)\\b","Use despite or in spite of: Despite the traffic, I never get to work late.","Use despite ou in spite of: Despite the traffic, I never get to work late."],
+  ["\\b(whereas|while)\\b","Use whereas between the two areas: My area is quiet, whereas the city centre is busy.","Use whereas entre os dois bairros: My area is quiet, whereas the city centre is busy."]],
+ checks:[
+  ["\\bdespite of\\b","Despite has no of: Despite the traffic.","Despite não tem of: Despite the traffic."],
+  ["\\bin spite (?!of\\b)\\w+","In spite needs of: In spite of the traffic.","In spite precisa de of: In spite of the traffic."],
+  ["\\b(despite|in spite of)\\s+(i|he|she|it|we|they|there)('|\\s)","After despite, use a noun or -ing. With a subject and a verb, use although.","Depois de despite, use substantivo ou -ing. Com sujeito e verbo, use although."],
+  ["(^|[.!?]\\s*)(although|though|even though)\\b[^.!?]*,\\s*but\\b","Use although or but, not both.","Use although ou but, não os dois."],
+  ["(^|[.!?]\\s*)although\\s*,","There is no comma after although: Although it's noisy, I like it.","Não há vírgula depois de although: Although it's noisy, I like it."],
+  ["\\bwhereas of\\b","Whereas has no of. Use it with a subject and a verb.","Whereas não tem of. Use com sujeito e verbo."]],
+ prac:[
+  ["___ the garden is small, the children love it.",["Although","Despite","However,"],"grammar","A subject and a verb come next: the garden is. Use although. ⟦Depois vem sujeito e verbo, então use although.⟧"],
+  ["We slept well ___ the noise from the street.",["despite","although","despite of"],"grammar","The noise is a noun, so use despite, with no of. ⟦The noise é um substantivo, então use despite, sem of.⟧"],
+  ["My street has five cafés, ___ hers has only one.",["whereas","despite","in spite of"],"grammar","Whereas compares two facts, and each one has its own verb. ⟦Whereas compara dois fatos, cada um com o seu verbo.⟧"],
+  ["Despite ___ far from the office, he's never late.",["living","he lives","to live"],"grammar","After despite, the verb takes -ing. ⟦Depois de despite, o verbo leva -ing.⟧"],
+  ["Which sentence is right?",["I like this area, although it's noisy.","Although I like this area, but it's noisy.","I like this area, despite it's noisy."],"grammar","Although is enough. Don't add but. ⟦Although já basta. Não coloque but.⟧"],
+  ["There's ___ traffic here than in the city centre.",["less","fewer","few"],"grammar","You can't count traffic, so use less. ⟦Não dá para contar traffic, então use less.⟧"],
+  ["___ flats have a balcony, so it's hard to choose.",["Both","Both of","The both"],"grammar","Use both before a plural noun, with no of. ⟦Use both antes de um substantivo no plural, sem of.⟧"]],
+ cans:[["I can give two sides of an idea: Although it's noisy, I like it.","Eu sei mostrar os dois lados de uma ideia: Although it's noisy, I like it."],["I can say something is surprising: I loved it, despite the stairs.","Eu sei dizer que algo surpreende: I loved it, despite the stairs."],["I can compare two places: Riverside is quiet, whereas Oak Hill is busy.","Eu sei comparar dois lugares: Riverside is quiet, whereas Oak Hill is busy."]]}
+};

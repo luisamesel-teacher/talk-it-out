@@ -1,7 +1,7 @@
 /* a2-4 · Lesson 4 (quantities, the barbecue) and Lesson 5 (not as … as, two holidays) */
 LSNEW["a2-4"]={
 4:{who:"Flatmate",name:"Rafa",
- sit:{t:"A barbecue on a small budget",en:"You and your flatmate Rafa are having a barbecue tonight. Eight friends are coming, and you only have a hundred reais. You are at the supermarket.",pt:"Você e o Rafa, que divide o apartamento com você, vão fazer um churrasco hoje à noite. Oito amigos vão, e vocês só têm cem reais. Vocês estão no supermercado."},
+ sit:{t:"A barbecue on a small budget",en:"You and your flatmate Rafa are having a barbecue tonight. Eight friends are coming, and you only have a hundred reais. You are at the supermarket.",pt:"Você e o Rafa, que divide o apartamento com você, vão fazer um churrasco hoje à noite. Oito amigos vão, e vocês só têm cem reais. Vocês estão no supermercado.",pic:"🛒🍅🍖"},
  warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 3","Aquecimento: você relembrou a Lesson 3"],
  warm:[
   ["Your son draws very ___.",["well","good","nice"],"recall","Well tells us how he draws."],
@@ -15,7 +15,7 @@ LSNEW["a2-4"]={
   ["me","OK. Is this bag big **enough**?","Tá. Este pacote é grande o suficiente?"],
   ["them","Ana, that's five kilos! That's **too much** rice for one night.","Ana, são cinco quilos! É arroz demais para uma noite."],
   ["me","Ha! OK, the small bag. We need some onions and **a few** tomatoes, too.","Haha! Tá, o pacote pequeno. A gente também precisa de cebola e de alguns tomates."],
-  ["them","Now the meat. This is the cheapest, and it's on sale.","Agora a carne. Esta é a mais barata, e está em promoção."],
+  ["them","Now the meat. This is the cheapest, and it's on offer.","Agora a carne. Esta é a mais barata, e está em promoção."],
   ["me","Perfect. How much is everything?","Perfeito. Quanto dá tudo?"],
   ["them","Ninety-four reais. Oh no! We don't have **enough** money for a dessert.","Noventa e quatro reais. Ah, não! Não temos dinheiro suficiente para uma sobremesa."],
   ["me","Don't worry. I asked our friends to bring something sweet.","Não se preocupe. Pedi para os nossos amigos levarem alguma coisa doce."],
@@ -27,7 +27,7 @@ LSNEW["a2-4"]={
   ["What are you and Rafa doing?",["Buying cheap food for some friends.","Cooking a big dinner for your family.","Choosing a restaurant for a party."],"gist","Eight friends are coming, and you only have a hundred reais."],
   ["Why don't you take the first bag of rice?",["It's more than you need.","It costs more than the meat.","There's a lot of rice at home."],"inference","Five kilos is too much rice for one night."],
   ["After the shopping, you and Rafa still have a little money.",["True","False","The text doesn't say"],"tfng","You have a hundred reais and you pay ninety-four."],
-  ["Why are there eight cakes?",["Everybody had the same idea.","Rafa asked for a cake from each friend.","They were on sale at the supermarket."],"inference","You asked for something sweet, and all your friends chose a cake."]],
+  ["Why are there eight cakes?",["Everybody had the same idea.","Rafa asked every friend for a cake.","They were on offer at the supermarket."],"inference","You asked for something sweet, and all your friends chose a cake."]],
  ans:[-1,5,8,11],
  nuT:"How much? a few, a little, too much, enough",nuLabel:"New grammar",nuEyebrow:["New grammar","Gramática nova"],
  nuEx:{"How much? a few, a little, too much, enough":["We need some onions and a few tomatoes, too.","That's too much rice for one night.","Is this bag big enough?","We don't have enough money for a dessert."]},
@@ -56,7 +56,7 @@ LSNEW["a2-4"]={
   ["There isn't ___ milk in the fridge.",["any","some","many"],"grammar","With isn't, use any."]],
  cans:[["I can say how much there is: We have a few eggs and a little rice.","Eu sei dizer quanto tem: We have a few eggs and a little rice."],["I can say there is more than I want: That's too much rice.","Eu sei dizer que tem mais do que eu quero: That's too much rice."],["I can say if something is enough: This bag isn't big enough.","Eu sei dizer se algo é suficiente: This bag isn't big enough."]]},
 5:{who:"Travel assistant",name:"Nora",
- sit:{t:"Two holiday packages",en:"You want to travel with your sister in July. Nora works at a travel agency, and she has two packages for you.",pt:"Você quer viajar com a sua irmã em julho. A Nora, que trabalha numa agência de viagens, tem dois pacotes para você."},
+ sit:{t:"Two holiday packages",en:"You want to travel with your sister in July. Nora works at a travel agency, and she has two packages for you.",pt:"Você quer viajar com a sua irmã em julho. A Nora, que trabalha numa agência de viagens, tem dois pacotes para você.",pic:"🏖️⛰️🧥"},
  warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 4","Aquecimento: você relembrou a Lesson 4"],
  warm:[
   ["I took ___ photos. Do you want to see them?",["a few","a little","much"],"recall","Photos is plural, so use a few."],

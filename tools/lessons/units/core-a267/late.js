@@ -46,6 +46,7 @@
    ["“Bills included” quer dizer…",["que o aluguel inclui água e luz.","que você paga água e luz separadamente.","que os estudantes pagam o aluguel juntos."],"Você paga £400, e a água e a luz já estão nesse valor."],
    ["Quem provavelmente NÃO ficaria feliz neste apartamento?",["Alguém que ouve música alta tarde da noite.","Um estudante que estuda muito.","Alguém que precisa de ônibus para a universidade."],"Eles querem alguém que seja silencioso à noite."],
    ["É difícil chegar à universidade saindo do apartamento.",["Falso","Verdadeiro","O texto não diz"],"Falso. O ônibus que vai para a universidade para na porta."]]});
+ M6.sit.en="You are at your friend Lucy's birthday party. You don't know many people, so Lucy tells you who they are.";M6.sit.pt="Você está na festa de aniversário da sua amiga Lucy. Você não conhece muita gente, então a Lucy conta quem é quem.";
  M6.sit.turns[3]=["And who's the man with the guitar?",["He's the musician who played at my cousin's wedding.","He's the musician which played at my cousin's wedding.","He's the musician where played at my cousin's wedding."],"People → who."];
  G[R].rule="Use who for people, which for things and where for places. That can replace who or which.";
  pt(R,{rule:"Use who para pessoas, which para coisas e where para lugares. That pode substituir who ou which."});
@@ -289,6 +290,7 @@
  A.text.body="Not sure what to wear tonight? Keep it simple! Choose one special piece, like a **lovely red silk** shirt or a **long black** dress. Then add comfortable shoes. Remember: you're going to sit, eat and maybe dance! Choose your clothes the day before, not five minutes before you leave. Take a **nice warm** jacket, because some restaurants are cold. And please, don't wear **new white** trainers to a dinner with tomato sauce… we've all made that mistake! 😉";
  A.text.pt="Não sabe o que vestir hoje à noite? Simplifique! Escolha uma peça especial, como uma camisa linda de seda vermelha ou um vestido preto longo. Depois, acrescente sapatos confortáveis. Lembre-se: você vai sentar, comer e talvez dançar! Escolha a roupa no dia anterior, não cinco minutos antes de sair. Leve uma jaqueta boa e quentinha, porque alguns restaurantes são frios. E, por favor, não use tênis brancos novos num jantar com molho de tomate… todo mundo já cometeu esse erro!";
  [["One special piece is enough, and the rest can be simple."],["You're going to sit, eat and maybe dance."],["Tomato sauce on white trainers is a bad idea."],["The blog gives advice. It doesn't say where the writer went."]].forEach(function(x,i){A.textQs[i][3]=x[0]});
+ A.textQs[1][1][0]="Maybe there's dancing after dinner.";PL.l1.textQs[1][1][0]="Talvez tenha dança depois do jantar.";
  A.textQs[0][1]=["Choose one special thing.","Wear old clothes to dinner.","Buy something new for every party."];
  PL.l1.textQs[0][1]=["Escolha uma coisa especial.","Use roupas velhas no jantar.","Compre algo novo para cada festa."];PL.l1.textQs[0][2]="Uma peça especial já basta, e o resto pode ser simples.";
  PL.l1.textQs[2][2]="Molho de tomate em tênis branco é uma péssima ideia.";PL.l1.textQs[3][2]="O blog dá conselhos. Ele não diz aonde a autora foi.";PL.l1.textQs[1][2]="Você vai sentar, comer e talvez dançar.";
@@ -338,9 +340,9 @@
   nuT:W,nuLabel:"New grammar",nuEyebrow:NG,nuEx:{},
   prodStep:"Your turn: 3 sentences about your clothes",
   prac:[
-   ["It's cold. ___ your coat before you go out.",["Put on","Wear on","Try"],"grammar","Put on is the action. After that, you wear the coat."],
+   ["It's cold. ___ your coat before you go out.",["Put on","Wear on","Dress"],"grammar","Put on is the action. After that, you wear the coat."],
    ["My brother ___ a tie to work every day.",["wears","uses","puts"],"grammar","For clothes, say wear, not use."],
-   ["Can I ___ these jeans? Where are the changing rooms?",["try on","wear","put"],"grammar","In a shop, you try clothes on to see if they are the right size."],
+   ["Can I ___ these jeans? Where are the changing rooms?",["try on","put","prove"],"grammar","In a shop, you try clothes on to see if they are the right size."],
    ["This hat is too hot. I'm going to take it ___.",["off","out","on"],"grammar","Take off is the opposite of put on."],
    ["What a lovely hat! Can I ___?",["try it on","try on it","prove it"],"grammar","With it and them, the word goes in the middle: try it on."],
    ["Which is right?",["I'm wearing a red dress.","I'm using a red dress.","I'm dressing a red dress."],"grammar","For clothes on your body, say wear."],
@@ -464,6 +466,7 @@
    ["My parents sold their car, but we still have ___.",["ours","our","us"],"grammar","Ours means our car. There is no noun after it."],
    ["That's not my coat. ___ you pass me the green one, please?",["Could","Are","Do"],"grammar","Use Could you to ask for help politely."]]});
  A.l4.conv=A.l4.conv.map(function(c){return c.slice()});
+ A.l4.conv[9][1]=A.l4.conv[9][1].replace("You tried it on in my room.","You wore it all night!");A.l4.conv[9][2]=A.l4.conv[9][2].replace("Você experimentou no meu quarto.","Você usou a noite toda!");
  A.l4.nuEx[H]=["Whose jacket is this? It's mine!","They're my brother's.","They're my neighbours'. They always forget theirs!"];
  Object.assign(PL.l4,{nuLabel:"Gramática nova",warmLabel:"Você lembra?",
   warm:[[null,null,"Depois de could I, use o verbo sem to."],[null,null,"É a outra pessoa que confere o preço, então use Could you."],["Qual pergunta está certa?",null,"A ordem é could + I + verbo: Could I have a bag?"]],
@@ -481,3 +484,7 @@
  LESSON_GAME["a2-7"]=["doll","penalty","darts","tennis"];
  if(typeof PTXD!=="undefined")PTXD=null;if(typeof PTXD2!=="undefined")PTXD2=null;
 })();
+/* the Portuguese page of the text uses the same words as the lesson */
+["a2-6","a2-7"].forEach(function(id){var T=typeof PTX_TEXT!=="undefined"&&PTX_TEXT[id]&&PTX_TEXT[id].l1,I=INPUT2[id],P=PTX_LS[id].l1.textQs;if(!T||!P)return;if(I.text.pt)T.p=[I.text.pt];T.qs.forEach(function(q,i){q.q=P[i][0]||q.q;q.o=P[i][1]||q.o;q.x=P[i][2]||q.x})});
+INPUT2["a2-6"].l2.prodIntro=["Think of your own life. Write 3 sentences.","Pense na sua vida. Escreva 3 frases."];
+INPUT2["a2-7"].l2.prodIntro=["A friend wants to know your style. Write 3 sentences.","Um amigo quer conhecer o seu estilo. Escreva 3 frases."];

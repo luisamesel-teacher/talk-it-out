@@ -1,5 +1,5 @@
 LSNEW["a2-5"]={3:{who:"Friend",name:"Tom",
- sit:{t:"Moving day",en:"You're moving to a new flat today. Your friend Tom comes to help, but your flatmate Ben isn't there.",pt:"Hoje você vai se mudar para um apartamento novo. Seu amigo Tom vem ajudar, mas o Ben, que divide o apartamento com você, não está lá."},
+ sit:{t:"Moving day",en:"You're moving to a new flat today. Your friend Tom comes to help, but your flatmate Ben isn't there.",pt:"Hoje você vai se mudar para um apartamento novo. Seu amigo Tom vem ajudar, mas o Ben, que divide o apartamento com você, não está lá.",pic:"📦🚐☕"},
  warmLabel:"Do you remember?",warmDone:["Warm-up: you remembered Lesson 2","Aquecimento: você relembrou a Lesson 2"],
  warm:[
   ["My cousin ___ married last Saturday.",["got","has got","has get"],"recall","Last Saturday is a finished time, so use the past simple: got."],
