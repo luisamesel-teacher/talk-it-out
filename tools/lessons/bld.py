@@ -6,7 +6,7 @@ S=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(os.path.dirname(
 a=sys.argv[1:]; repo=a[0]=='--repo'; name=a[0]; units=a[1:] or sorted(os.listdir(S+'/units'))
 if repo and set(units)!=set(os.listdir(S+'/units')): sys.exit('--repo writes ALL the units: leave the list empty')
 rd=lambda p:open(p,encoding='utf8').read() if os.path.exists(p) else ''
-slot={k:'' for k in ['core','mod','travel','late']}; bank={}; labs=[]; titles={}; err=0
+slot={k:'' for k in ['core','mod','travel','late']}; bank={}; labs=[]; rel=[]; titles={}; err=0
 for u in units:
     d=f'{S}/units/{u}/'
     for k in slot:
@@ -17,6 +17,8 @@ for u in units:
         for i,l in enumerate(rd(d+fn).split('\n'),1):
             if not l.strip(): continue
             f=l.split('\t'); k=f[0]
+            if k=='R':  # R new-label module existing item (changes the label of a question that already exists)
+                rel.append((f[1],f[2],f[3])); continue
             if k=='L':  # L label module item
                 labs.append((f[1],f[2],f[3])); continue
             if k not in 'QZB' or len(f)<5: print(u,fn,'line',i,'bad format:',l[:90]); err=1; continue
@@ -38,6 +40,12 @@ def put(t,k,x):
 def labels(dst):
     p=dst+'/points.json'; P=json.load(open(p,encoding='utf8')); P['titles'].update(titles); json.dump(P,open(p,'w',encoding='utf8'),ensure_ascii=False,indent=1) if titles else None
     f=dst+'/labels.tsv'; t=rd(f).rstrip('\n'); have=set('|'.join(l.split('\t')[2].split('|')[:2]) for l in t.split('\n')[1:] if l.count('\t')>=2)
+    if rel:
+        R2={'|'.join(q.split('|')[:2]):(l,m) for l,m,q in rel}; L=t.split('\n'); hit=set()
+        for i,x in enumerate(L[1:],1):
+            c=x.split('\t'); k='|'.join(c[2].split('|')[:2]) if len(c)>2 else ''
+            if k in R2: c[0]=R2[k][0]; L[i]='\t'.join(c); hit.add(k)
+        t='\n'.join(L); [print('R line not found in labels.tsv:',k) for k in R2 if k not in hit]
     add=[]
     for l,m,q in labs:
         k='|'.join(q.split('|')[:2])

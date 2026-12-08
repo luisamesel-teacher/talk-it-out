@@ -1,0 +1,3 @@
+/* Lição nova num módulo que já existe (08/12): a unidade escreve LSNEW["a2-1"]={2:{…lição…}} no core.js. O primeiro bloco do late.js monta a ordem final; daí em diante tudo usa a numeração FINAL. O progresso salvo é convertido por IDMIGS.
+   Ordem: sem LSORD, as lições novas entram na posição dada e as antigas andam. Com LSORD["b1-2"]=[1,0,3,2,0] cada posição diz qual lição ANTIGA fica ali (0 = nova, de LSNEW). A posição 1 é sempre o objeto do módulo. */
+var LSNEW={},LSORD={"b1-2":[1,0,3,2,0],"b1-3":[1,2,3,0],"b1-4":[1,2,0,3],"b1-5":[1,2,3,0,4],"b1-6":[1,2,3,0,0],"b2-1":[1,0,0,3],"b2-2":[1,2,3,4,0],"b2-3":[1,2,3,0]};
