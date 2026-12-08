@@ -56730,5 +56730,34 @@ var LSANC={"a1-4|g":{1:5},"a1-4#3|g":{0:3}};
     ".btrow{display:grid;grid-template-columns:minmax(150px,2fr) repeat(8,minmax(56px,1fr));gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}.btrow .adn{text-align:left;display:flex;flex-direction:column}.bthead small{opacity:.75}"+
     "@media(max-width:700px){.btcard{overflow-x:auto}.btrow{min-width:640px}}";document.head.appendChild(st);
 })();
+/* ---------- LUISA-TVG (08/12): Teacher view · lesson versions. With "all content" on, a module page shows the versions by goal at the top (General, Travelling, Working…, from GOALV);
+   the choice (window.GOALV_FORCE) stays for every module and lesson until Exit. "First day" opens day 1 of the level as a brand-new student with that goal, on the ghost view (nothing is saved). ---------- */
+(function(){
+  if(typeof GOALV==="undefined"||typeof modHub!=="function"||typeof ghostStart!=="function")return;
+  function tv(){return !!(window.TIO_TEACHER&&!GHOST&&tvOn())}
+  function off(){if(window.GOALV_FORCE!==undefined){delete window.GOALV_FORCE;try{goalvSync()}catch(e){}}}
+  function info(g){return OBG.filter(function(x){return x[0]===g})[0]||[g,"",g]}
+  function miss(m,g){var V=(GOALV[g]||{})[m.id]||{},L=[];for(var n=1;n<=lsCount(m.id);n++)if(!V["l"+n])L.push(n);return L}
+  var BACK=null;
+  function day1(m){var g=goalvOn()||"conf",id=m.id,f=window.GOALV_FORCE;BACK={id:id,f:f};delete window.GOALV_FORCE;
+    ghostStart({name:"a new student ("+(g==="conf"?"General":info(g)[2])+")",raw:{data:{name:"Ana",birthYear:1990,policyOk:1,tourDone:1,wnew:1,lang:S.lang,theme:S.theme,ob:{goal:g,exam:null,mins:15,know:"none",start:m.lv,d:Date.now()}}}});
+    setTimeout(function(){if(GHOST)lesson(mod(id))},60)}
+  var ge=ghostEnd;ghostEnd=function(stay){var b=BACK;BACK=null;if(!b||!GHOST)return ge.apply(this,arguments);
+    if(LS){LS=null;document.body.classList.remove("lsn-on")}ge.call(this,true);if(b.f!==undefined)window.GOALV_FORCE=b.f;if(stay)return;
+    if(location.hash==="#mod/"+b.id)route();else go("mod/"+b.id)};
+  function barEl(m){var on=goalvOn(),L=[[null,"🌎","General"]].concat(Object.keys(GOALV).map(function(g){return info(g)})),row=h("div",{class:"tvg-row",role:"group","aria-label":"Lesson version"},h("b",null,"Version"));
+    L.forEach(function(x){var s=x[0]===on;row.appendChild(h("button",{type:"button",class:"tvg-b"+(s?" on":""),"aria-pressed":s?"true":"false",onclick:function(){window.GOALV_FORCE=x[0];goalvSync();route()}},x[1]+" "+x[2]))});
+    if(typeof D1AHA!=="undefined"&&D1AHA[m.id])row.appendChild(h("button",{type:"button",class:"tvg-b tvg-d1",title:"Day 1 as a new student sees it. Nothing is saved.",onclick:function(){day1(m)}},"🌱 First day"));
+    var el=h("div",{class:"tvg"},row);
+    if(on){var X=miss(m,on),N=lsCount(m.id);if(X.length)el.appendChild(h("p",null,X.length===N?"This module has no "+info(on)[2]+" version yet. You see the general one.":"Still general: Lesson "+X.join(", ")))}
+    return el}
+  var mp=modHub;modHub=function(m,sub){if(tv()){try{goalvSync()}catch(e){}}var r=mp.apply(this,arguments);
+    try{var a=document.getElementById("app"),o=a&&a.querySelector(".tvg");if(o)o.remove();if(a&&!sub&&tv()&&m&&INPUT2[m.id]&&M.indexOf(m)>=0)a.insertBefore(barEl(m),a.firstChild)}catch(e){console.error(e)}return r};
+  var ts=tvSet;tvSet=function(v){if(!v)off();return ts.apply(this,arguments)};
+  var gs=ghostStart;ghostStart=function(){off();return gs.apply(this,arguments)};
+  var st=document.createElement("style");st.textContent=".tvg{max-width:760px;margin:0 auto 12px}.tvg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.tvg-row>b{font-size:16px;margin-right:4px}.tvg p{margin:8px 0 0;font-size:15px;color:var(--muted)}"+
+    ".tvg-b{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #3b3f8f;background:#1f2456;color:#eef1f8;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}.tvg-b:hover{border-color:#ffd166}.tvg-b:focus-visible{outline:3px solid #ffd166;outline-offset:2px}.tvg-b.on{background:#ffd166;border-color:#ffd166;color:#12152e}.tvg-d1{margin-left:auto;border-color:#3ccf9f}"+
+    "@media(max-width:600px){.tvg-row>b{width:100%}.tvg-b{padding:0 12px}.tvg-d1{margin-left:0}}";document.head.appendChild(st);
+})();
 </script>
 </body></html>
